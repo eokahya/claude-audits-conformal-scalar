@@ -1,0 +1,25 @@
+(A) nonlocal part of (138)
+Box exp(cy) - H^2[(4y-y^2)f'' + D(2-y)f']                                   residual = 0  OK
+(B) (139)-(141)
+(139)                                                                       residual = 0  OK
+(140)                                                                       residual = 0  OK
+(141)                                                                       residual = 0  OK
+(142) nonlocal part                                                         residual = 0  OK
+(C) local coefficients (142)-(146)
+(142) delta coefficient = (4pi)^(D/2) H^-D/Gamma(D/2-1)                     residual = 0  OK
+(143) -> (144): local coefficient                                           residual = 0  OK
+(145): local coefficient = 16 (D-2) N                                       residual = 0  OK
+(146): local part = N[8/(D-2) Box/H^2 - 8]                                  residual = 0  OK
+(146): factor 4^(1-D) 4^(D-2) = 1/4                                         residual = 0  OK
+flat limit: residue at D=4 of (145) local coefficient vs flat dim reg       residual = 0  OK
+    (the finite parts differ by the subtraction scale: ratio = 2**(4 - D)*H**(D - 4))
+(D) (148)-(150) as operator identities on phi = g(a) exp(ik.x)
+(148)                                                                       residual = 0  OK
+(149)                                                                       residual = 0  OK
+(150)                                                                       residual = 0  OK
+(E) (147) local part and the (1/y)^(D+1) rule used for the corrected Totals
+(147): local part = N[4/((D-2)(D-1)D) B^2 - 4/((D-1)D) B]                   residual = 0  OK
+Bop y^-D = 2D(D+2) y^(-D-1) - D y^-D                                        residual = 0  OK
+Bop y^(1-D) = 2D(D-1) y^-D  (= (139))                                       residual = 0  OK
+Bop y^-n = 2n(2n+2-D) y^(-n-1) + n(D-n-1) y^-n (general n)                  residual = 0  OK
+ALL CHECKS PASSED

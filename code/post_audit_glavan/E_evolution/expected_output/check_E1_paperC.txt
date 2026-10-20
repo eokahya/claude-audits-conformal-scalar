@@ -1,0 +1,76 @@
+E1. Paper C (arXiv:1708.01831v3 = PRD 96, 105003 + Erratum) as printed; units G H^2/pi = kappa^2 H^2/(4pi)^2
+
+(1a) C (56) = Erratum (6), C (58) = Erratum (7), C (44), as printed
+   C (56): u~ ~ (1/sqrt(2k)){1 - (kappa^2 H^2/pi^2)[-(3603/(2^9 15)) a ln a + (50033/(2^10 15)) a]}
+   => u~1/u~0 (nonlocal) = 1201*La*a/160 - 50033*a/960 ;   C (44): u~1/u~0 (local) = La*(3/4 - Delta_c4)
+  [ok]   C (56): u~1/u~0 = (1201/160) a ln a - (50033/960) a
+  [ok]   C (58) nonlocal terms = (56)/a with kappa^2 = 16 pi G (G H^2 [(3603/(2^5 15 pi)) ln a - 50033/(2^6 15 pi)])
+   C (58) local term -G H^2 (Dc4 - 3/4) ln(a)/a = (44)/a without the factor 1/pi (audit typo C71)
+   physical frame (C (58)): u_CC sqrt(2k) -> 1/a + G H^2 [2.38931 ln a - 16.5896] + ...: a non-redshifting term;
+   relative to the tree mode 1/a it grows like a ln a (the claimed secular growth).
+   |kappa^2 u~1/u~0| = 1 at G H^2 = 1e-10 after N* = 19.62 e-folds (Dc4 = 0)
+  [ok]   printed breakdown after 19.6 e-folds (audit T32-5, G12d D6)
+
+(1b) C's printed result Tables VIII-X (Totals as printed), definition-sign chain, corrected operator
+   RHS of (27) = a[(-1201/40) ln a + (42827/240)]  (printed Totals with weights 1, 1, 1/12)
+  [ok]   A = -1201/40, B = 42827/240 (audit T32, G12d)
+  [ok]   paper's own step ((28)+(31)) reproduces the bracket of (56) with outer sign +1 (printed -1: audit T32-1)
+   corrected operator (c = 1), exact particular solution: u~1/u~0 (nonlocal) = (-1201/80) a ln a + (13409/120) a
+  [ok]   u~1/u~0 = -(1201/80) a ln a + (13409/120) a [= kappa^2H^2/pi^2 x (-1201/1280, 13409/1920), audit G12d]
+   local part: the printed local line of C (43) (Delta c family, 4-point 2, 9/40, ln(aa') terms) on the tree mode:
+     16*pi**2*Delta_c1 x (S1): non-falling source 0
+     64*pi**2*Delta_c1 x (S5): non-falling source 0
+     16*pi**2*Delta_c2 x (S2): non-falling source 0
+     16*pi**2*Delta_c3 x (S3): non-falling source 16*pi**2*Delta_c3
+     16*pi**2*Delta_c4 x (S4): non-falling source 0
+                 11/4 x (ln(aa') S2): non-falling source -33/4
+                 9/40 x (S6): non-falling source 0
+                 11/2 x (ln(aa') S6): non-falling source 11/2
+                    2 x (S3): non-falling source 2
+                   -6 x (ln(aa') S3): non-falling source -12*La
+                 -3/2 x (ln(aa') S4): non-falling source 0
+   total non-falling local source 16*pi**2*Delta_c3 - 12*La - 3/4;  corrected operator: u~1/u~0 (local) = 16*pi**2*Delta_c3*La - 6*La**2 + 45*La/4
+  [ok]   local: (16 pi^2 Dc3 + 45/4) ln a - 6 ln^2 a; Dc1, Dc2, Dc4 give no non-falling source (audit G12d D4)
+  [ok]   without the -6 ln(aa')H^4 term (dropped by C): (16 pi^2 Dc3 - 3/4) ln a; C (44) prints -(Dc4 - 3/4) ln a (sign reversed, Dc4 for 16 pi^2 Dc3: audit B19)
+   physical frame: u_CC sqrt(2k) -> 1/a + (G H^2/pi)[-(1201/80) ln a + 13409/120] + (local) ln(a)/a ...: still non-redshifting
+   |kappa^2 u~1/u~0| = 1 at G H^2 = 1e-10 after N* = 19.01 e-folds (Dc3 = 0)
+  [ok]   secular growth with breakdown after about 20 e-folds remains
+
+(1c) C's printed input Tables I-III (rows without nabla^2, G10 transcription), all later steps correct,
+     exact late-time engine (G10 route L, copied), k -> 0 (C (54)), weights as printed (1/144, 1, 1/12)
+   Table I: a[(-1/40) ln a + (9/80)]; non-falling rest: 7*La**2/240 - 5*La/48 - 29/48 - 7*pi**2/360
+   Table II: a[(0) ln a + (11/2)]; non-falling rest: 41*La**2/3 + 167*La/6 - 461/12 + 8*pi**2/9
+   Table III: a[(0) ln a + (16)]; non-falling rest: 32*La**2/3 - 40*La - 64*pi**2/9 + 23
+   total (G10 engine as in the audit): a[(-1/40) ln a + (1729/80)] + 1949*La**2/80 - 589*La/48 - 749*pi**2/120 - 769/48
+  [ok]   A = -1/40, B = 1729/80 (audit T31 step Totals, G10b)
+   missing in G10 (ln a part of the printed ln(aa') entry of Table II row 4, gamma = -30): 30*La**2 - 30*La
+  [ok]   the missing ln a part is +30 ln^2 a - 30 ln a (an inconsistency of the audit's G10 code; no conclusion uses it)
+   total, complete: a[(-1/40) ln a + (1729/80)] + 4349*La**2/80 - 2029*La/48 - 749*pi**2/120 - 769/48
+  [ok]   non-falling rest (4349/80) ln^2 a - (2029/48) ln a - 769/48 - 749 pi^2/120 (= T33 k^0, independent engine)
+   corrected operator: u~1/u~0 (nonlocal) = (-1/80) a ln a + (433/40) a + 4349*La**3/240 - 36239*La**2/480 - 749*pi**2*La/120 + 5399*La/40
+  [ok]   u~1/u~0 = -(1/80) a ln a + (433/40) a + ... (audit G12d, T33)
+  [ok]   subleading: (4349/240) ln^3 a - (36239/480) ln^2 a (T33 derived operator, k^0)
+   plus the printed local line of C (43) as in (1b): (16 pi^2 Dc3 + 45/4) ln a - 6 ln^2 a
+   |kappa^2 u~1/u~0| = 1 at G H^2 = 1e-10 after N* = 21.81 e-folds
+   finite k (T33 closed forms for the printed inputs; eta_i = -1/H, k in units of H a(eta_i)):
+     k     F(k)                 a ln a coef (A/2)          a coef (B/2 - 3A/4)        |A(k)/A(0)|
+     0.3   (0.98021468 + 0.14776791j) (-0.0122527 - 0.0018471j)  (10.610948 + 1.5986618j)   0.9913
+  [ok]   k = 0.3: equal to the stored T33 values (part (f), derived operator)
+     1     (0.80270649 + 0.42369101j) (-0.0100338 - 0.00529614j) (8.6905839 + 4.5837443j)   0.9077
+  [ok]   k = 1: equal to the stored T33 values (part (f), derived operator)
+     3     (0.23744793 + 0.40617206j) (-0.0029681 - 0.00507715j) (2.5764056 + 4.3949097j)   0.4705
+  [ok]   k = 3: equal to the stored T33 values (part (f), derived operator)
+  [ok]   k -> 0: F -> 1, h -> 3, i.e. A -> -1/40, B -> 1729/80
+   => with the printed inputs the a ln a and a terms survive at finite k, with k-dependent complex coefficients
+      (|F| = 0.99, 0.91, 0.47 at k/H = 0.3, 1, 3): (54) is the k|eta_i| -> 0 limit, not exact, for these inputs.
+
+Counterterms and secular growth for input (1)
+   Dc1 (S1 + 4 S5) : non-falling source per unit coefficient = 0
+   Dc2 S2          : non-falling source per unit coefficient = 0
+   Dc3 S3          : non-falling source per unit coefficient = 1
+   Dc4 S4          : non-falling source per unit coefficient = 0
+  [ok]   a finite counterterm gives at most a constant source (-> c ln a); it cannot cancel a ln a, a or ln^2 a
+   (1a)-(1c): the a ln a and a terms come from the nonlocal tables (their large-|y| tails, audit T31/T33) and the
+   -6 ln^2 a from the printed local ln(aa')H^4 term (fixed coefficient); no choice of Dc1..Dc4 removes the growth.
+
+E1: ALL CHECKS PASSED

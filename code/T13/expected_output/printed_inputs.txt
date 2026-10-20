@@ -1,0 +1,34 @@
+sign13          [B (13), p.3]: 1
+pref14          [B (14), p.3]: -1/2
+q14             [B (14), p.3]: {'eta_h2': 1/8, 'eta_hh': -1/4, 'h_hmn': -1/2, 'hmr_hrn': 1}
+tA              [B (42), p.6]: (2, -2/(D - 3))
+tB              [B (43), p.6]: -4
+tC              [B (44), p.6]: (2/((D - 3)*(D - 2)), D - 3)
+k               [B (45), p.6]: H**(D - 2)*gamma(D - 1)/((4*pi)**(D/2)*gamma(D/2))
+A_y0_over_N     [B (46), p.6]: -Pc*gamma(D - 1)/gamma(D/2)
+lnaa_coeff_45   [B (45), p.6]: 1
+B_y0_over_N     [B (47), p.7]: -gamma(D - 2)/gamma(D/2)
+C_y0_over_N     [B (48), p.7]: gamma(D - 3)/gamma(D/2)
+A_series        [B (46)]: series coefficients (functions of n)
+B_series        [B (47)]: series coefficients (functions of n)
+C_series        [B (48)]: series coefficients (functions of n)
+iDcf_in_47_48   [B (47)-(48) with (32)]: F
+box55           [B (55), p.7]: {'c_tt': -1, 'c_t': 2 - D, 'c_xx': 1}
+
+sequential pass -- ledger status of each input (CORRECTED_INPUTS == INPUTS: True):
+  sign13          T01-2c / T01 (4): the definition is for phi~ and M~^2 (rescaled frame); value +1 unchanged
+  pref14          no ledger entry; T01 (3) confirms B (14) as printed
+  q14             no ledger entry; T01 (3) confirms B (14) as printed
+  tA              no ledger entry; T02 (1): tensor factors = KW07 (I.22)-(I.24), they invert the kinetic operator
+  tB              no ledger entry; T02 (1)
+  tC              no ledger entry; T02 (1)
+  k               no ledger entry; T02-4 concerns the label A(y) of iDelta_A in B (59), not B (45) used here
+  A_y0_over_N     no ledger entry; T02 (2): series (46)-(48) solve D_I iDelta_I = i delta
+  lnaa_coeff_45   no ledger entry (B (45) carries k ln(aa') explicitly; cf. T02-4)
+  B_y0_over_N     no ledger entry
+  C_y0_over_N     no ledger entry
+  A_series        no ledger entry
+  B_series        T02-2 (reading of iDelta_cf only)
+  C_series        T02-2 (reading only)
+  iDcf_in_47_48   T02-2: iDelta_cf = F(y) inside the series; value "F" (no effect at coincidence)
+  box55           T02-1 (B (29) must read g^ = a^2 eta, R^ = D(D-1)H^2) and T02 (3): (55) confirmed; value unchanged

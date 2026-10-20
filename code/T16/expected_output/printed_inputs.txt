@@ -1,0 +1,42 @@
+INPUTS:
+  (31) : y = aa'H^2[Dx^2 - (|Deta| - i delta)^2]
+  (55) : Box = -a^-2 d_0^2 - (D-2) H a^-1 d_0 + a^-2 Lap
+  (56) : d'_i = -d_i, Lap' = Lap, d^2 = -d_0^2 + Lap
+  (58) : i Delta_cf = (aa')^{D/2-1} F(y),  F = H^{D-2} Gamma(D/2-1) (4/y)^{D/2-1} / (4 pi)^{D/2}  (F proportional to y^{1-D/2}; the flat propagator)
+  (59) : i Delta_{A,B,C} -> A(y), B(y), C(y) in the normal parts
+  (62) : {1: -1, 2: C_A, 3: -1, 4: -1, 5: 1, 6: 1, 7: 1, 8: 1, 9: -C_C}
+  (62) structure : ["d_i d'_i[A d_j d'_j cf]", "d_0 d'_0[A d_0 d'_0 cf]", "d_i d'_0[A d_i d'_0 cf]", "d_0 d'_i[A d_0 d'_i cf]", "d_0 d'_0[B d_i d'_i cf]", "d_i d'_0[B d_0 d'_i cf]", "d_0 d'_i[B d_i d'_0 cf]", "d_i d'_i[B d_0 d'_0 cf]", "d_0 d'_0[C d_0 d'_0 cf]"]
+  (63) : {'C_A': (D - 1)/(D - 3), 'C_C': (2*D - 4)/(D - 3)}
+  (73) : (a' d_0 + a d'_0) f(y) = -(D-1) H aa' f + Lap I[f] / (2H)          (= KW07 (I.86))
+  (74) : (a d_0 + a' d'_0) f(y) = H (a+a')^2 y f' + (D-1) H aa' f - Lap I[f] / (2H)   (= KW07 (I.88))
+  (84) : I[f](y) = int^y dy' f(y')            (= KW07 (I.68))
+  (85) : f {A'' d_rho y d'_sigma y + A' d_rho d'_sigma y} = d_rho d'_sigma I^2[fA''] + d_rho d'_sigma y I[f'A']  (= KW07 (I.70))
+  (90)-(100) : {'alpha': "(aa')^{D/2+1} Box^2", 'beta1': "(aa')^{D/2+1} H^2 Box", 'beta2': "(aa')^{D/2}(a^2+a'^2) H^2 Box", 'gamma1': "(aa')^{D/2+1} H^4", 'gamma2': "(aa')^{D/2}(a^2+a'^2) H^4", 'gamma3': "(aa')^{D/2}(a+a')^2 H^4 = 2 gamma1 + gamma2", 'delta': "(aa')^{D/2-1}(a^2+a'^2) Lap Box", 'eps1': "(aa')^{D/2} H^2 Lap", 'eps2': "(aa')^{D/2-1}(a^2+a'^2) H^2 Lap", 'eps3': "(aa')^{D/2-1}(a+a')^2 H^2 Lap = 2 eps1 + eps2", 'zeta': "(aa')^{D/2-1} Lap^2"}
+PRINTED TARGETS (non-row items):
+  headers : {'alpha': 'C_A f(A) + C_C f(C)', 'beta2': 'C_A f(A) + f(B) + C_C f(C)', 'gamma1': 'C_A f(A) + f(B) + C_C f(C)', 'gamma2': 'C_A f(A) + f(B) + C_C f(C)', 'gamma3': 'C_A f(A) + f(B) + C_C f(C)', 'delta': 'C_A f(A) + f(B) + C_C f(C)', 'eps1': 'C_A f(A) + f(B) + C_C f(C)', 'eps2': 'C_A f(A) + f(B) + C_C f(C)', 'eps3': 'C_A f(A) + f(B) + C_C f(C)', 'zeta': 'C_A f(A) + f(B) + C_C f(C)'}
+  header_note : Table XII header prints "f_{beta2(A)}" for the B term; Table XIX prints A in the C row.
+  (101) : -d_i d'_i[iD_A d_i d'_i iD_cf] = -(zeta I^2[AF''] + 2(D-1) eps1 I[A'F'])
+  (102) : {'eps3': [(D-1)yI[BF'']+y^2[BF'']]/2, 'note': "printed gamma2 y[B'F']' (prime)"}
+  (103) : -iM^2_3ptK = -kappa^2 {alpha f_alpha + beta2 f_beta2 + gamma1..3 + delta + eps1..3 + zeta}
+  (83) : d_0 d'_0[(aa')^n f] = (aa')^n{1/2 (a+a')^2 [(D-1)yf' + y^2 f''] + 1/2 (a^2+a'^2)[Box f + H^2 y f'] + [n^2 - (D-1)(n - (D-2)/2)] H^2 aa' f + 1/2 [n - (D-2)/2] Lap I[f] - Lap f}   (no H^2 on the first term)
+  (87) : f d'_0 d'_0 A = d'_0 d'_0 I^2[fA''] + (d'_0 d'_0 y) I[F'A']   (F' printed)
+  (80) 3rd term : +d'_i d_0[(aa')^{D/2-1}(D/2-1) H a' B d'_i F]
+  (82) lhs : +kappa^2 C_C d_0 d'_0[iD_C d_0 d'_0 iD_cf] = -kappa^2 C_C {...}
+Rows (A = y^q, F = y^(1-D/2)), number of power terms per row:
+  Table XI    alpha   {'A_CA': 1, 'A_unit': 0, 'B': 0, 'C': 1}
+  Table XII   beta2   {'A_CA': 2, 'A_unit': 0, 'B': 1, 'C': 2}
+  Table XIII  gamma1  {'A_CA': 2, 'A_unit': 0, 'B': 1, 'C': 2}
+  Table XIV   gamma2  {'A_CA': 2, 'A_unit': 0, 'B': 1, 'C': 2}
+  Table XV    gamma3  {'A_CA': 2, 'A_unit': 0, 'B': 1, 'C': 2}
+  Table XVI   delta   {'A_CA': 2, 'A_unit': 1, 'B': 1, 'C': 2}
+  Table XVII  eps1    {'A_CA': 3, 'A_unit': 2, 'B': 2, 'C': 3}
+  Table XVIII eps2    {'A_CA': 1, 'A_unit': 1, 'B': 2, 'C': 1}
+  Table XIX   eps3    {'A_CA': 2, 'A_unit': 1, 'B': 1, 'C': 2}
+  Table XX    zeta    {'A_CA': 3, 'A_unit': 2, 'B': 2, 'C': 3}
+VARIANTS:
+  g1_quarter : Table XIII f_gamma1(A),(C): (D^2-4D+4) -> (D^2-4D+4)/4 in the [AF] and I[A'F] entries
+  e1_half : Table XVII f_eps1(A),(C): -(D/2-1)(D/4)(I[AF]/2 - [AF]) -> -(D/2-1)(D/2)(...)
+  e3_y2 : Table XIX f_eps3(A),(C): y^2 I[A'F'] -> y^2 [A'F']
+  e3_I2 : Table XIX f_eps3(A): broken glyph in (1/2)(D-1) y I^[A'F'] read as I^2[A'F'] (sequential pass; the C row prints I)
+  g1B_half : Table XIII f_gamma1(B): (1/4) -> (1/2)  (as in (102))
+  e2B_yBF1 : Table XVIII f_eps2(B): -(1/2) y[BF] -> -(1/2) y[BF']

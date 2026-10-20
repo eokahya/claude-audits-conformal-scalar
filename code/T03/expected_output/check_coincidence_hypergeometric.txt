@@ -1,0 +1,32 @@
+== (a) d'Alembertian on functions of y and on ln a (explicit coordinates) ==
+  D=4: a^(D-2)(dy)^2 = a^D H^2 (4y-y^2): True;  D_A y = a^D H^2 D(2-y): True  => D_A f(y) = a^D H^2[(4y-y^2)f''+D(2-y)f'];   D_A ln a = -(D-1)H^2 a^D : True
+  D=5: a^(D-2)(dy)^2 = a^D H^2 (4y-y^2): True;  D_A y = a^D H^2 D(2-y): True  => D_A f(y) = a^D H^2[(4y-y^2)f''+D(2-y)f'];   D_A ln a = -(D-1)H^2 a^D : True
+== (b) recursions of the ODEs for the printed coefficients (symbolic D, n) ==
+  A: n=0:  (D/2) a_1 = (D-1) k : True    n>=1 homogeneous: True
+  B: n=0:  (D/2) b_1 = (D-2) b_0 : True    n>=0 homogeneous: True
+  C: n=0:  (D/2) c_1 = 2(D-3) c_0 : True    n>=0 homogeneous: True
+  non-integer powers satisfy the homogeneous recursion:  A True   B True   C True
+== (c) connection formula: closed forms -> printed coefficients ==
+  B: leading K G(D/2-1)(4/y)^(D/2-1): True;  (y/4)^0 coefficient = printed n=0: True;  (y/4)^1 coefficient = printed n=1: True
+  C: leading K G(D/2-1)(4/y)^(D/2-1): True;  (y/4)^0 coefficient = printed n=0: True;  (y/4)^1 coefficient = printed n=1: True
+  A: leading K G(D/2-1)(4/y)^(D/2-1): True;  (y/4)^1 coefficient = printed n=1 of (48): True
+== (d) series (48)-(50) vs closed forms, numerically (units of K) ==
+  D=3.3, y=0.4:  dA/dy 7.89e-30,  B 1.58e-30,  C 1.58e-30
+  D=3.3, y=1.2:  dA/dy 3.94e-31,  B 0.0,  C 1.58e-30
+  D=3.3, y=2.8:  dA/dy 9.86e-32,  B 1.97e-31,  C 0.0
+  D=4.7, y=0.4:  dA/dy 5.05e-29,  B 6.31e-30,  C 3.16e-30
+  D=4.7, y=1.2:  dA/dy 0.0,  B 7.89e-31,  C 3.16e-30
+  D=4.7, y=2.8:  dA/dy 3.16e-30,  B 1.58e-30,  C 1.18e-30
+== (e) coincidence limits from the closed forms at Re D < 0 (numerical, H = 1) ==
+  D=-0.6, direction ['0.3', '0.8', '-0.5'], eps=0.0001:  max |numerical - predicted|/P over all I, (a,b), same/cross = 0.0158
+  D=-0.6, direction ['0.3', '0.8', '-0.5'], eps=1.0e-8:  max |numerical - predicted|/P over all I, (a,b), same/cross = 6.25e-5
+  D=-0.6, direction ['0.3', '0.8', '-0.5'], eps=1.0e-12:  max |numerical - predicted|/P over all I, (a,b), same/cross = 2.49e-7
+  D=-0.6, direction ['-0.6', '0.2', '0.9'], eps=0.0001:  max |numerical - predicted|/P over all I, (a,b), same/cross = 0.0181
+  D=-0.6, direction ['-0.6', '0.2', '0.9'], eps=1.0e-8:  max |numerical - predicted|/P over all I, (a,b), same/cross = 7.26e-5
+  D=-0.6, direction ['-0.6', '0.2', '0.9'], eps=1.0e-12:  max |numerical - predicted|/P over all I, (a,b), same/cross = 2.89e-7
+  D=-1.4, direction ['0.3', '0.8', '-0.5'], eps=0.0001:  max |numerical - predicted|/P over all I, (a,b), same/cross = 0.000156
+  D=-1.4, direction ['0.3', '0.8', '-0.5'], eps=1.0e-8:  max |numerical - predicted|/P over all I, (a,b), same/cross = 1.52e-8
+  D=-1.4, direction ['0.3', '0.8', '-0.5'], eps=1.0e-12:  max |numerical - predicted|/P over all I, (a,b), same/cross = 1.52e-12
+  D=-1.4, direction ['-0.6', '0.2', '0.9'], eps=0.0001:  max |numerical - predicted|/P over all I, (a,b), same/cross = 0.00018
+  D=-1.4, direction ['-0.6', '0.2', '0.9'], eps=1.0e-8:  max |numerical - predicted|/P over all I, (a,b), same/cross = 1.72e-8
+  D=-1.4, direction ['-0.6', '0.2', '0.9'], eps=1.0e-12:  max |numerical - predicted|/P over all I, (a,b), same/cross = 1.71e-12

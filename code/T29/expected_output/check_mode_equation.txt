@@ -1,0 +1,20 @@
+1. d^2 Phi~1 = (-u~1'' - k^2 u~1) e^{ik.x}: True
+2. physical-time form of (-d_eta^2 - k^2):
+   f = t**2                    conf - (-a^2[f''+Hf'+k^2f/a^2]) = 0 ;  conf - (-a^2[f''+3Hf'+k^2f/a^2]) = 2 a^2 H f' : True
+   f = exp(3*H*t)              conf - (-a^2[f''+Hf'+k^2f/a^2]) = 0 ;  conf - (-a^2[f''+3Hf'+k^2f/a^2]) = 2 a^2 H f' : True
+   f = sin(H*t)                conf - (-a^2[f''+Hf'+k^2f/a^2]) = 0 ;  conf - (-a^2[f''+3Hf'+k^2f/a^2]) = 2 a^2 H f' : True
+   f = t*exp(-H*t)             conf - (-a^2[f''+Hf'+k^2f/a^2]) = 0 ;  conf - (-a^2[f''+3Hf'+k^2f/a^2]) = 2 a^2 H f' : True
+   f = t*exp(H*t)              conf - (-a^2[f''+Hf'+k^2f/a^2]) = 0 ;  conf - (-a^2[f''+3Hf'+k^2f/a^2]) = 2 a^2 H f' : True
+   f = log(exp(H*t) + 1)       conf - (-a^2[f''+Hf'+k^2f/a^2]) = 0 ;  conf - (-a^2[f''+3Hf'+k^2f/a^2]) = 2 a^2 H f' : True
+   => derived operator  d_t^2 + H d_t + k^2/a^2, source prefactor -1/a^2: True
+3. tree mode: (-d_eta^2-k^2)u~0 = 0: True ; Wronskian = I ; late-time value sqrt(2)/(2*sqrt(k))
+   derived operator on u~0 : 0 ;  printed operator on u~0 : 2*I*H**2*eta*k * u~0
+   => True
+4. frames: D=4 identity: True ; general-D identity: True ; original-frame operator = -[d_t^2+(D-1)Hd_t+k^2/a^2+xiR]: True ; xi R at D=4 = 2*H**2
+5. A (130)/B (177): a^4(Box - R/6)phi - int aa'M~^2 phi' = a[d^2 phi~ - m phi~] : True
+   printed (R phi/6 without a^4) minus correct = 2*(H*eta - 1)*(H*eta + 1)*(H**2*eta**2 + 1)*F(eta)/(H*eta**3)  (= 2H^2(a^4-1) phi~/a)
+6. int_{t_i}^t dt'/a = eta - eta_i and int_t^{t_i} = eta_i - eta: True
+   B (2): u_B / (u~0/a) = exp(-I*k*exp(-H*t_i)/H)  (constant phase);  Wronskian = I
+   A (133): u_A / conj(u~0/a) = exp(I*k*exp(-H*t_i)/H)  (constant phase);  Wronskian = -I  -> negative frequency
+results: [True, True, True, True, True, True]
+ALL OK  runtime 0.9 s

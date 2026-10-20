@@ -1,0 +1,2 @@
+Lap formula (via eps1) agrees with chain-rule engine: True
+Box formula (B (55)) agrees with Bop: True

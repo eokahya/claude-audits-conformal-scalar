@@ -1,0 +1,51 @@
+== general D (units kappa^2 k; local in units i kappa^2 k, kernel convention) ==
+  nonlocal, G form   : {'LQ': -2*(D - 4)/(D - 3), 'X': -(D - 1)/(D - 3), 'Z3': -1, 'Z4': -1}   [LQ = L Lap^2 G, X = H(a'd0+a d0')Lap G, Z3 = H a' d0' Lap G, Z4 = H a d0 Lap G; Z3+Z4 = -X]
+  nonlocal, F basis  : {'LQ': -2*(D - 4)/(D - 3), 'H2aa_LapF': 2/(D - 3), 'Lap2_IF': -1/(D - 3), 'H2a2pa2_LapF': 0}
+  local (kernel)     : (H2a2*(D - 1) + LHad0*(D**2 - 3*D + 2) - 4*LLap + LaBox*(D - 1))/(D - 3)
+  local (CL)         : (Had0*(2 - 2*D) + LHad0*(D**2 - 3*D + 2) - 4*LLap + LaBox*(D - 1))/(D - 3)
+== D = 4, term by term: derived vs printed ==
+  (68) nonlocal derived: -B6*L
+        printed: -B6*L   agree: True
+        local   derived: 0
+        printed: 0   agree: True
+  (69) nonlocal derived: 3*B3 - 3*B5/2 + 3*B6*L
+        printed: B1*(-15*L - 24) + B2*(9*L/2 + 6)   agree: False
+        local   derived: 3*H2a2 + 6*LHad0 - 6*LLap + 3*LaBox
+        printed: -6*LH2a2 + 6*LHad0 - 3*LLap + 3*LaBox   agree: False
+  (70) nonlocal derived: -B6*L - P3 - Q3
+        printed: (1 - 2*L)*(P3 + Q3)   agree: False
+        local   derived: LLap
+        printed: LLap   agree: True
+  (71) nonlocal derived: -B6*L - P4 - Q4
+        printed: (1 - 2*L)*(P4 + Q4)   agree: False
+        local   derived: LLap
+        printed: LLap   agree: True
+  (72) nonlocal derived (basis): -2*B3y - B4 - B4y - B5
+       nonlocal derived (y F' = -F): 2*B3 - B5
+       printed: B1*(-15*L - 24) + B2*(9*L/2 + 6) + B5*(L - 1/2) - B6*L - (6*B3 + 4*B3y)*(L - 1/2) - (2*B4 + 2*B4y)*(L - 1/2)   agree: False
+       local derived: 3*H2a2 + 6*LHad0 - 4*LLap + 3*LaBox | printed: -6*LH2a2 + 6*LHad0 - LLap + 3*LaBox   agree: False
+== bookkeeping on printed values ==
+  printed (68)+(69)+(70)+(71) nonlocal == printed (72): True
+  printed local sum == printed (72) local: True
+  printed Table I == printed (72) with y-calculus: False
+  printed Table I == printed (72) with x-calculus: True
+  printed (72) evaluated with y-calculus (correct reading of (84)):
+      (aa')^3 H^4                  -30*L/x - 48/x
+      (aa')^2 H^2 Lap              36*L*log(x) - 4*L/x + 48*log(x) + 2/x
+      (aa')(a^2+a'^2) H^2 Lap      0
+      (aa') Lap^2                  8*L*log(x) - 2*L/x - 4*log(x)
+== Table I: derived (y-calculus) vs printed ==
+  (aa')^3 H^4                  derived: 0              printed: -30*L/x - 48/x
+  (aa')^2 H^2 Lap              derived: 4/x            printed: L*(9*log(x) + 20/x) + 12*log(x) - 10/x
+  (aa')(a^2+a'^2) H^2 Lap      derived: 0              printed: 12*L/x - 6/x
+  (aa') Lap^2                  derived: -8*log(x)      printed: L*(2*log(x) - 2/x) - log(x)
+  derived with x-calculus (for reference): {"(aa')^3 H^4": 0, "(aa')^2 H^2 Lap": 4/x, "(aa')(a^2+a'^2) H^2 Lap": 0, "(aa') Lap^2": -2*log(x)}
+== (75): F at D = 4 with y = 4x: H**2/(16*pi**2*x)  printed: H**2/(16*pi**2*x)  agree: True
+== corrected_outputs() (sequential pass; corrected inputs = printed inputs) ==
+  nonlocal_generalD_units_kappa2_k: {'LQ': -2*(D - 4)/(D - 3), 'H2aa_LapF': 2/(D - 3), 'Lap2_IF': -1/(D - 3), 'H2a2pa2_LapF': 0}
+  local_generalD_units_i_kappa2_k_kernel: (H2a2*(D - 1) + LHad0*(D**2 - 3*D + 2) - 4*LLap + LaBox*(D - 1))/(D - 3)
+  local_generalD_units_i_kappa2_k_CL: (Had0*(2 - 2*D) + LHad0*(D**2 - 3*D + 2) - 4*LLap + LaBox*(D - 1))/(D - 3)
+  nonlocal_D4_units_kappa2_k: 2*B3 - B5
+  local_D4_units_i_kappa2_k_kernel: 3*H2a2 + 6*LHad0 - 4*LLap + 3*LaBox
+  TableI_corrected_units_kappa2H4_over_(4pi)^4: {"(aa')^3 H^4": 0, "(aa')^2 H^2 Lap": 4/x, "(aa')(a^2+a'^2) H^2 Lap": 0, "(aa') Lap^2": -8*log(x)}
+  kinetic_ln_total_with_T13_D4: 0

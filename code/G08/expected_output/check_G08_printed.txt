@@ -1,0 +1,83 @@
+====================================================================================================
+(e1) local ln-sector terms at D = 4, units i kappa^2 k/H^2 = i kappa^2/(8 pi^2)
+     columns: (L S2, L S6, L S3, L S4 | S2, S6, S3, S4)
+====================================================================================================
+   printed  B (57) kinetic 4-point                         (-1/4, -1/2, 0, -1/2 | 0, -1/2, 0, 0)
+   printed  B (64) (2k ln a of (49) dropped)               (0, 0, 0, 0 | 0, 0, 0, 0)
+   printed  B (69) term 2 log, local                       (3, 6, -6, -3 | 0, 0, 0, 0)
+   printed  B (70)+(71) terms 3,4 log, local               (0, 0, 0, 2 | 0, 0, 0, 0)
+   printed  B (108) cross local                            (0, 0, 0, 0 | 0, 0, 0, 0)
+   printed  A (64) CC-CC 3-point (ln dropped)              (0, 0, 0, 0 | 0, 0, 0, 0)
+   printed  A (59) conformal 4-point, ln share (implicit)  (0, 0, 0, 0 | 0, 0, 2, 0)
+   printed  B (72) = (69)+(70)+(71), local                 (3, 6, -6, -1 | 0, 0, 0, 0)
+            check against the render of (72): L[3a^2Box + 6Ha d0 - 6H^2a^2 - Lap]  -> True
+   printed  TOTAL (all printed ln-sector local terms)      (11/4, 11/2, -6, -3/2 | 0, -1/2, 2, 0)
+   direct   kinetic 4-point                                (-3, -6, 0, 4 | 0, 0, -3, 0)
+   direct   kinetic 3-point                                (3, 6, 0, -4 | 0, 0, 3, 0)
+   direct   cross 3-point                                  (0, 0, 0, 0 | 0, 0, -2, 0)
+   direct   CC-CC 3-point                                  (0, 0, 0, 0 | 0, 0, 0, 0)
+   direct   conformal 4-point                              (0, 0, 0, 0 | 0, 0, 2, 0)
+   direct   TOTAL                                          (0, 0, 0, 0 | 0, 0, 0, 0)
+
+   (57) + (72) ln coefficients, units i kappa^2/(8pi^2): ['11/4', '11/2', '-6', '-3/2']
+   same in units i kappa^2/(4pi)^2 (x 2)               : ['11/2', '11', '-12', '-3']
+   printed line of B (152) = (165) = (174) = C (11) = (43), units i kappa^2/(4pi)^2: ['11/4', '11/2', '-6', '-3/2']
+   ratio printed line / own inputs: ['1/2']  -> the printed line is HALF of its own inputs (T23-4 confirmed)
+   direct (= corrected) line at D = 4: (0, 0, 0, 0); exact D: -(D-4)(D+1)/(4(D-3)) x {(D-1) L d^2 - 4 L Lap} + non-log -(D-4)(D+1)/(4(D-3)) H^2 a^2 (check_G08_sector.py)
+   printed non-log local terms of the ln sector: -1/2 S6 (B (57), spurious, T13-7b) and the implicit +2 S3 of A (59);
+   direct non-log: kinetic -3 + 3 = 0, conformal/cross +2 - 2 = 0 (S3).
+   C (11)/(43) H^4 bracket [2 - 6 ln(aa')]: the 2 is the full conformal 4-point (A (59)); in the ln sector
+   its ln share (+4 in i kappa^2/(4pi)^2) is cancelled by the cross local log term (-4, T19-3) that B (108) omits.
+
+(e1b) B (64) vs (49): the 2k ln a dropped by (64) is the inner delta of term 2 with i Delta_A -> k ln(aa')
+   kappa^2 C_A d0 d0'[k ln(aa') i delta] == i kappa^2 C_A k {-L d0^2 + H^2a^2} delta (T14 (6)): True
+   at D = 4 (units i kappa^2 k/H^2; L S2, L S6, L S3, L S4 | S3): (3, 6, 0, -3 | +3)
+   printed (69) delta term                                    : (3, 6, -6, -3 | 0)
+   -> (64) drops the 2k ln a of (49) consistently with B's split (local/log/normal), because (69) carries the
+      inner-delta log piece; but (69)'s delta term has a spurious -6 L S3 and lacks +3 S3 (and the kink term
+      -3 L S4 of the canonical split, T15-1).
+
+====================================================================================================
+(e2) nonlocal ln-sector kernels at x != x', D = 4 (units kappa^2 H^8/(4pi)^4 unless stated)
+====================================================================================================
+  P1: t=-1, t'=-3/2, |dx|^2=361/900, ln(aa')=-1.2163953
+     direct, kinetic (2H(a-a') d0 Lap G)                        7016.19951868
+     direct, cross (2/3 H^2(a^2+a'^2) Lap G, kappa^2 units)     451.242567171
+     ledger T15 (2) kinetic - direct                            0  (exact)
+     ledger Table I' - direct kinetic                           0  (exact)
+     ledger Table II' (x1/12) - direct cross                    0  (exact)
+     printed (72) nonlocal                      value         396159.163; ratio to direct    56.4635; ln(aa') coefficient kernel -322886.7
+     printed Table I                            value        374530.3063; ratio to direct    53.3808; ln(aa') coefficient kernel -310250.99
+     printed (112) (kappa~^2 = kappa^2/144)     value       -17.71999069; ratio to direct -0.0392693; ln(aa') coefficient kernel 0.0
+     printed Table II (kappa~^2 = kappa^2/144)  value       -22.61965733; ratio to direct -0.0501275; ln(aa') coefficient kernel 0.0
+     printed Table I + Table II/144             value        374507.6867; ratio to direct    50.1521; ln(aa') coefficient kernel -310250.99
+     printed (112) with kappa kappa~ (x12)      ratio to direct -0.471232; Table II x12 ratio -0.60153
+  P2: t=-2, t'=-1/2, |dx|^2=21/4, ln(aa')=-0.81093022
+     direct, kinetic (2H(a-a') d0 Lap G)                        7.02331961591
+     direct, cross (2/3 H^2(a^2+a'^2) Lap G, kappa^2 units)     1.76883605141
+     ledger T15 (2) kinetic - direct                            0  (exact)
+     ledger Table I' - direct kinetic                           0  (exact)
+     ledger Table II' (x1/12) - direct cross                    0  (exact)
+     printed (72) nonlocal                      value        15.50472174; ratio to direct    2.20761; ln(aa') coefficient kernel -23.450084
+     printed Table I                            value       -20.45048882; ratio to direct    -2.9118; ln(aa') coefficient kernel 5.0821521
+     printed (112) (kappa~^2 = kappa^2/144)     value      -0.1029653339; ratio to direct -0.0582108; ln(aa') coefficient kernel 0.0
+     printed Table II (kappa~^2 = kappa^2/144)  value      -0.8491930431; ratio to direct  -0.480086; ln(aa') coefficient kernel 0.0
+     printed Table I + Table II/144             value       -21.29968186; ratio to direct   -2.42258; ln(aa') coefficient kernel 5.0821521
+     printed (112) with kappa kappa~ (x12)      ratio to direct -0.698529; Table II x12 ratio -5.76103
+  P3: t=-1/3, t'=-1/4, |dx|^2=34659/1002001, ln(aa')=1.6739764
+     direct, kinetic (2H(a-a') d0 Lap G)                        199765.626075
+     direct, cross (2/3 H^2(a^2+a'^2) Lap G, kappa^2 units)     61411.0141623
+     ledger T15 (2) kinetic - direct                            0  (exact)
+     ledger Table I' - direct kinetic                           0  (exact)
+     ledger Table II' (x1/12) - direct cross                    0  (exact)
+     printed (72) nonlocal                      value       -7074324.088; ratio to direct   -35.4131; ln(aa') coefficient kernel -4246327.3
+     printed Table I                            value       -5741492.378; ratio to direct   -28.7411; ln(aa') coefficient kernel -3091824.4
+     printed (112) (kappa~^2 = kappa^2/144)     value       -2303.281059; ratio to direct  -0.037506; ln(aa') coefficient kernel 0.0
+     printed Table II (kappa~^2 = kappa^2/144)  value        -9544.82267; ratio to direct  -0.155425; ln(aa') coefficient kernel 0.0
+     printed Table I + Table II/144             value       -5751037.201; ratio to direct   -22.0197; ln(aa') coefficient kernel -3091824.4
+     printed (112) with kappa kappa~ (x12)      ratio to direct -0.450072; Table II x12 ratio -1.8651
+
+  ln(aa') coefficient kernel of the direct ln sector at D = 4: 0 (exact; check_G08_pointwise.py).
+  The printed Table I ln(aa') entries are copied verbatim into B Table VI rows 4, 9, 12, 14 (p. 23)
+  and from there into C Table II (T28: faithful copy), so the nonzero kernel above also sits in
+  B (152)/(174) and C (11)/(43) through '+ Table VI' / '+ Table II'.

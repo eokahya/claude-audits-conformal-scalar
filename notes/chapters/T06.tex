@@ -1,0 +1,457 @@
+% =====================================================================
+% T06 -- Paper A: identity Table VI, F d0^2 d0'^2 A
+% =====================================================================
+\providecommand{\TzsDp}{{\partial'_0}}
+\providecommand{\TzsI}[2][]{I^{#1}\!\left[#2\right]}
+\providecommand{\TzsFA}{FA^{(4)}}
+
+\section[T06: \PA: identity Table VI, \texorpdfstring{$F\,\partial_0^2\partial_0'^{2}A$}{F d0\textasciicircum 2 d0'\textasciicircum 2 A}]{T06: \PA: identity Table VI, $F\,\partial_0^2\partial_0'^{2}A$}
+\label{sec:T06}
+
+\subsection{Goal, inputs and conventions}
+\label{sec:T06:goal}
+
+\paragraph{Goal.} \PA{} (arXiv:1409.7753v2, p.~21) states Table~VI without derivation (``similar, but much more tedious work'', p.~10).
+The table writes $F(y)\partial_0^2\partial_0'^2A(y)$ as a sum $\sum_X X[f_X(y)]$ over the eleven external operators \eqA{80}--\eqA{90}.
+We derive this decomposition from its inputs, then compare it row by row with the printed table, and test both by code.
+The targets are all eleven rows ($\alpha,\beta_1,\beta_2,\gamma_1,\gamma_2,\gamma_3,\delta,\epsilon_1,\epsilon_2,\epsilon_3,\zeta$).
+Table~VI is also used with $A\to C$; everything below holds for arbitrary $F$ and $A$.
+
+\paragraph{Inputs (none of them is Table VI or a row of Tables IX--XIX).}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \tP\ \eqA{33}: $y=aa'H^2\{\|\Delta\vec x\|^2-\Delta\eta^2\}$ ($i\delta$ irrelevant here), $a=-1/(H\eta)$, $\Delta\eta=\eta-\eta'$.
+\item \tP\ \eqA{61}: on functions of $\Delta\vec x$, $\partial'_i=-\partial_i$ and $\nabla'^2=\nabla^2$.
+\item \tP\ \eqA{62}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$.
+\item \tP\ \eqA{74}: the four-derivative extraction identity (re-derived in Sec.~\ref{sec:T06:74} and checked by code).
+\item \tP\ \eqA{79}: $aa'H^2\|\Delta\vec x\|^2f=-\tfrac12(D-1)I[f]-\frac{\nabla\cdot\nabla'}{4aa'H^2}I^2[f]$.
+\item \tP\ \eqA{80}--\eqA{90}: $\alpha=(aa')^2\square^2$, $\beta_1=(aa')^2H^2\square$, $\beta_2=aa'(a^2+a'^2)H^2\square$, $\gamma_1=(aa')^2H^4$,
+$\gamma_2=aa'(a^2+a'^2)H^4$, $\gamma_3=aa'(a+a')^2H^4$, $\delta=(a^2+a'^2)\nabla^2\square$, $\epsilon_1=aa'H^2\nabla^2$, $\epsilon_2=(a^2+a'^2)H^2\nabla^2$,
+$\epsilon_3=(a+a')^2H^2\nabla^2$, $\zeta=\nabla^4$. The factors of $a,a'$ stand to the left of the derivatives.
+\item \tP\ \KW{} identities, re-derived and verified in the prior audit (ch05, Task~12; they hold for any $f$ and do not depend on integration constants):
+\begin{align}
+&(\partial_0+\TzsDp)f(y)=H(a+a')\,y\,f'(y), \tag{I.84}\\
+&(a'\partial_0+a\TzsDp)f(y)=-(D-1)Haa'f(y)+\frac{\nabla^2}{2H}I[f](y), \tag{I.86}\\
+&(a\partial_0+a'\TzsDp)f(y)=H(a+a')^2y\,f'(y)+(D-1)Haa'f(y)\notag\\
+&\hspace{9.5em}-\frac{\nabla^2}{2H}I[f](y), \tag{I.88}\\
+&\square f(y)=\square' f(y)=H^2\big[(4y-y^2)f''+D(2-y)f'\big]\quad\text{(pointwise).} \tag{I.93}
+\end{align}
+\end{itemize}
+
+\paragraph{Notation.} \tA\ $m\equiv aa'$, $n\equiv a^2+a'^2$, $s\equiv y-2$, $u\equiv aa'H^2\|\Delta\vec x\|^2$, and
+\begin{equation}
+\begin{gathered}
+g\equiv\TzsI[4]{\TzsFA},\qquad J_1\equiv I[F'A']+I^2[F'A'']+I^3[F'A^{(3)}],\\
+J_2\equiv I[F'A'']+I^2[F'A^{(3)}],\qquad J_3\equiv I[F'A^{(3)}].
+\end{gathered}
+\label{eq:T06:notation}
+\end{equation}
+Then $g'=I^3[\TzsFA]$, $g''=I^2[\TzsFA]$ and $I[g]=I^5[\TzsFA]$.
+
+\paragraph{Conventions.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \tA\ \emph{Pointwise identities.} As \eqA{69}--\eqA{74}, Table~VI is an identity between ordinary (naive) derivatives at $x\neq x'$.
+The $\delta$-function content of external $\square$'s is dealt with later, in the localization \eqA{105}--\eqA{114}. It is not part of this task.
+\item \tA\ \emph{Integration constants.} $I^n$ is the indefinite integral \eqA{68}. We use the generic-power convention: for $F=y^p$, $A=y^q$ with generic $p,q$, every function involved is a finite sum of powers $y^{p+q+k}$, and $I[y^\sigma]=y^{\sigma+1}/(\sigma+1)$ with zero constant.
+Under this convention the integration-by-parts relations used below hold exactly, e.g.\ $I[FA''']=FA''-I[F'A'']$.
+The actual propagator functions are sums of such powers in dimensional regularization, so the convention covers them.
+\item \tA\ $\nabla\cdot\nabla'=-\nabla^2$ on functions of $\Delta\vec x$ \eqA{61}. Hence \eqA{79} reads
+\begin{equation}
+u\,f(y)=-\tfrac12(D-1)I[f](y)+\frac{\nabla^2}{4aa'H^2}I^2[f](y).
+\label{eq:T06:79}
+\end{equation}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Derivation}
+\label{sec:T06:der}
+
+\subsubsection{Step 1: Eq.~(A.74) and its temporal case \tD}
+\label{sec:T06:74}
+
+\paragraph{Re-derivation of \eqA{74}.} Write $y_{\rho}\equiv\partial_\rho y$, $y_{\alpha'}\equiv\partial'_\alpha y$, and so on. The chain rule gives
+\begin{align*}
+\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta A={}&A^{(4)}y_\rho y_\sigma y_{\alpha'}y_{\beta'}
++A^{(3)}\big[y_{\rho\sigma}y_{\alpha'}y_{\beta'}+y_{\alpha'\beta'}y_\rho y_\sigma+y_{\rho\alpha'}y_\sigma y_{\beta'}\\
+&+y_{\rho\beta'}y_\sigma y_{\alpha'}+y_{\sigma\alpha'}y_\rho y_{\beta'}+y_{\sigma\beta'}y_\rho y_{\alpha'}\big]\\
+&+A''\big[y_{\rho\sigma}y_{\alpha'\beta'}+y_{\rho\alpha'}y_{\sigma\beta'}+y_{\rho\beta'}y_{\sigma\alpha'}+y_\rho y_{\sigma\alpha'\beta'}\\
+&+y_\sigma y_{\rho\alpha'\beta'}+y_{\alpha'}y_{\beta'\rho\sigma}+y_{\beta'}y_{\alpha'\rho\sigma}\big]+A'y_{\rho\sigma\alpha'\beta'}.
+\end{align*}
+The same expansion applies to $\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta I^4[\TzsFA]$, with $A^{(k)}$ replaced by $I^{4-k}[\TzsFA]$.
+Subtracting, $F\partial^4A-\partial^4I^4[\TzsFA]$ has the same structures, with coefficients $FA^{(k)}-I^{4-k}[\TzsFA]$. Repeated integration by parts gives
+\begin{equation*}
+FA^{(3)}-I[\TzsFA]=J_3,\qquad FA''-I^2[\TzsFA]=J_2,\qquad FA'-I^3[\TzsFA]=J_1 .
+\end{equation*}
+For example, $FA''-I[FA^{(3)}-J_3]=FA''-\big(FA''-I[F'A'']\big)+I^2[F'A^{(3)}]=J_2$.
+This is \eqA{74}, provided the symmetrizations have unit weight, e.g.\ $4\partial_{(\rho}y\,\partial_{\sigma)}\partial'_{(\alpha}y\,\partial'_{\beta)}y$ equals the four mixed $A^{(3)}$ terms.
+The printed identity is therefore correct (code check (S1)).
+
+\paragraph{Temporal case.} For $\rho=\sigma=\alpha=\beta=0$, write $Y_{ij}\equiv\partial_0^i\TzsDp^jy$. Then
+\begin{equation}
+F\partial_0^2\TzsDp^2A=\partial_0^2\TzsDp^2\,g+\mathcal R,\qquad
+\mathcal R\equiv Y_{22}\,J_1+K_2\,J_2+K_3\,J_3,
+\label{eq:T06:split}
+\end{equation}
+\begin{equation}
+K_2\equiv2Y_{10}Y_{12}+2Y_{01}Y_{21}+Y_{20}Y_{02}+2Y_{11}^2,\qquad
+K_3\equiv4Y_{10}Y_{01}Y_{11}+Y_{10}^2Y_{02}+Y_{01}^2Y_{20}.
+\label{eq:T06:K}
+\end{equation}
+
+\subsubsection{Step 2: temporal derivatives of $y$ \tD}
+From \eqA{33}, with $\partial_0a=Ha^2$ and $H\Delta\eta=(a-a')/(aa')$ (so that $2aa'H^2\Delta\eta=2H(a-a')$):
+\begin{equation}
+\begin{aligned}
+Y_{10}&=H\big[as+2a'\big], & Y_{01}&=H\big[a's+2a\big],\\
+Y_{20}&=2H^2\big[a^2s+aa'\big], & Y_{02}&=2H^2\big[a'^2s+aa'\big], & Y_{11}&=H^2\big[ms+2n\big],\\
+Y_{21}&=H^3\big[2a^2a's+2aa'^2+4a^3\big], & Y_{12}&=H^3\big[2aa'^2s+2a^2a'+4a'^3\big], & Y_{22}&=4H^4\big[m^2s+mn\big].
+\end{aligned}
+\label{eq:T06:yder}
+\end{equation}
+For instance, $Y_{20}=\partial_0\{H[a(y-2)+2a']\}=H^2a^2s+HaY_{10}$, and $Y_{21}=\partial_0Y_{11}=H^2[Ha^2a's+aa'Y_{10}+4Ha^3]$.
+
+\subsubsection{Step 3: the term $\partial_0^2\TzsDp^2g$ \tD}
+From \eqA{62}, $\partial_0^2=-a^2\square-(D-2)Ha\partial_0+\nabla^2$, as an operator identity on any function of $x$. The same holds with primes.
+Unprimed operators commute with $a'$ and with primed operators. On functions of $y$, $\square'g=\square g$ by (I.93) and $\nabla'^2g=\nabla^2g$ by \eqA{61}. The product of the two three-term operators therefore splits into six groups:
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item[(1)] $(-a^2\square)(-a'^2\square')g=(aa')^2\square(\square g)=\alpha\,[g]$.
+\item[(2)] $(-a^2\square)(-(D-2)Ha'\TzsDp g)+(-(D-2)Ha\partial_0)(-a'^2\square'g)=(D-2)Haa'\,(a\TzsDp+a'\partial_0)\square g$.
+By (I.86) with $f=\square g=H^2\mathcal G$, $\mathcal G\equiv(4y-y^2)g''+D(2-y)g'$:
+\begin{equation}
+\text{(2)}=-(D-1)(D-2)\,\beta_1[g]+\tfrac12(D-2)\,\epsilon_1\big[I[\mathcal G]\big],\qquad
+I[\mathcal G]=4I[yg'']-I[y^2g'']+2D\,g-D\,I[yg'].
+\tag{T06.g2}\label{eq:T06:g2}
+\end{equation}
+Here $I[\mathcal G]$ is integrated term by term ($I[g']=g$), with no integration by parts.
+\item[(3)] $(-a^2\square)\nabla'^2g+\nabla^2(-a'^2\square'g)=-(a^2+a'^2)\nabla^2\square g=-\delta[g]$.
+\item[(4)] $(D-2)^2H^2aa'\,\partial_0\TzsDp g$. Use $2\partial_0\TzsDp=(\partial_0+\TzsDp)^2-\partial_0^2-\TzsDp^2$. By (I.84), and with $(\partial_0+\TzsDp)(a+a')=H(a^2+a'^2)$,
+\[(\partial_0+\TzsDp)^2g=H^2\big[n\,yg'+(a+a')^2\,y(yg')'\big].\]
+From the operator identity and (I.88),
+\[\partial_0^2g+\TzsDp^2g=-n\square g-(D-2)H^2\big[(a+a')^2yg'+(D-1)mg\big]+\tfrac12(D-2)\nabla^2I[g]+2\nabla^2g .\]
+Hence
+\begin{equation}
+\begin{aligned}
+\text{(4)}={}&\tfrac12(D-2)^2\Big\{\gamma_2[yg']+\gamma_3\big[y(yg')'+(D-2)yg'\big]+\beta_2[g]+(D-1)(D-2)\gamma_1[g]\\
+&\qquad\qquad-\tfrac12(D-2)\epsilon_1\big[I[g]\big]-2\epsilon_1[g]\Big\}.
+\end{aligned}
+\tag{T06.g4}\label{eq:T06:g4}
+\end{equation}
+\item[(5)] $(-(D-2)Ha\partial_0)\nabla'^2g+\nabla^2(-(D-2)Ha'\TzsDp g)=-(D-2)H\nabla^2(a\partial_0+a'\TzsDp)g$. By (I.88):
+\begin{equation}
+\text{(5)}=-(D-2)\,\epsilon_3[yg']-(D-1)(D-2)\,\epsilon_1[g]+\tfrac12(D-2)\,\zeta\big[I[g]\big].
+\tag{T06.g5}\label{eq:T06:g5}
+\end{equation}
+\item[(6)] $\nabla^2\nabla'^2g=\zeta[g]$.
+\end{itemize}
+Each group is checked separately by code (S5). Their sum equals $\partial_0^2\TzsDp^2g$ (S5).
+Group (4) could also be left multiplicative, $\partial_0\TzsDp g=g''Y_{10}Y_{01}+g'Y_{11}$. We extract the derivatives instead, which is the procedure of the paper. Both versions are valid identities, and they differ only by an element of the kernel.
+
+\subsubsection{Step 4: the remainder $\mathcal R$ \tD}
+By homogeneity and the symmetry $x\leftrightarrow x'$ ($a\leftrightarrow a'$), each of $Y_{22}$, $K_2$, $K_3$ is $H^4$ times a symmetric quartic in $a,a'$, i.e.\ a combination of $m^2$, $mn$, $n^2$.
+Expanding with \eqref{eq:T06:yder} and using $a^4+a'^4=n^2-2m^2$, $a^3a'+aa'^3=mn$:
+\begin{equation*}
+\begin{aligned}
+2Y_{10}Y_{12}+2Y_{01}Y_{21}&=H^4\big[8m^2s^2+20mns-16m^2+16n^2\big],\\
+Y_{20}Y_{02}&=H^4\big[4m^2s^2+4mns+4m^2\big],\qquad 2Y_{11}^2=H^4\big[2m^2s^2+8mns+8n^2\big],\\
+4Y_{10}Y_{01}Y_{11}&=H^4\big[4m^2s^3+16mns^2+16n^2s+16m^2s+32mn\big],\\
+Y_{10}^2Y_{02}+Y_{01}^2Y_{20}&=H^4\big[4m^2s^3+10mns^2+8n^2s+8mn\big].
+\end{aligned}
+\end{equation*}
+Therefore
+\begin{equation}
+\begin{aligned}
+Y_{22}&=H^4\big[4s\,m^2+4\,mn\big],\\
+K_2&=H^4\big[(14s^2-12)\,m^2+32s\,mn+24\,n^2\big],\\
+K_3&=H^4\big[(8s^3+16s)\,m^2+(26s^2+40)\,mn+24s\,n^2\big],
+\end{aligned}
+\label{eq:T06:K23}
+\end{equation}
+and $\mathcal R=H^4\big[m^2\,\mathcal P+mn\,\mathcal Q+n^2\,\mathcal S\big]$ with
+\begin{equation}
+\mathcal P=4sJ_1+(14s^2-12)J_2+(8s^3+16s)J_3,\quad
+\mathcal Q=4J_1+32sJ_2+(26s^2+40)J_3,\quad
+\mathcal S=24J_2+24sJ_3 .
+\label{eq:T06:PQS}
+\end{equation}
+The terms $m^2\mathcal P$ and $mn\mathcal Q$ are $\gamma_1[\mathcal P]$ and $\gamma_2[\mathcal Q]$. The term $n^2$ is not an operator prefactor.
+From $u=y+aa'H^2\Delta\eta^2=y+(a-a')^2/(aa')$ we get $n=(a-a')^2+2m=m(u-y+2)$. With \eqref{eq:T06:79}:
+\begin{equation}
+H^4n^2\mathcal S=H^4nm\,u\,\mathcal S+H^4nm(2-y)\mathcal S
+=\gamma_2\Big[(2-y)\mathcal S-\tfrac12(D-1)I[\mathcal S]\Big]+\tfrac14\,\epsilon_2\big[I^2[\mathcal S]\big].
+\label{eq:T06:n2}
+\end{equation}
+
+\subsubsection{Result \tD}
+Collecting \eqref{eq:T06:g2}--\eqref{eq:T06:g5}, groups (1), (3), (6), \eqref{eq:T06:PQS} and \eqref{eq:T06:n2}, with
+$\mathcal Q+(2-y)\mathcal S=4J_1+(8y-16)J_2+(2y^2-8y+48)J_3$:
+\begin{resultbox}[{Derived Table VI: $F\partial_0^2\partial_0'^2A=\sum_X X[f_X]$ (all $I^k[FA^{(4)}]$ abbreviated $I^k$)}]
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.86\textwidth}@{}}
+$\alpha$ & $I^4$\\
+$\beta_1$ & $-(D-2)(D-1)\,I^4$\\
+$\beta_2$ & $\tfrac12(D-2)^2\,I^4$\\
+$\gamma_1$ & $\tfrac12(D-2)^3(D-1)I^4+4(y-2)J_1+(14y^2-56y+44)J_2+8(y-2)(y^2-4y+6)J_3$\\
+$\gamma_2$ & $\tfrac12(D-2)^2yI^3+4J_1+(8y-16)J_2+(2y^2-8y+48)J_3$\newline
+ $\;-12(D-1)\big(I^2[F'A'']+I^3[F'A^{(3)}]\big)+(D-1)\big(24I^2[F'A^{(3)}]-12I[yI[F'A^{(3)}]]\big)$\\
+$\gamma_3$ & $\tfrac12(D-2)^2\big(y^2I^2+yI^3\big)+\tfrac12(D-2)^3yI^3$\\
+$\delta$ & $-I^4$\\
+$\epsilon_1$ & $(D-2)D\,I^4+2(D-2)I[yI^2]-\tfrac12(D-2)I[y^2I^2]-\tfrac12(D-2)D\,I[yI^3]-\tfrac14(D-2)^3I^5-(D-2)^2I^4-(D-2)(D-1)I^4$\\
+$\epsilon_2$ & $6\big(I^3[F'A'']+I^4[F'A^{(3)}]\big)+6I^2[yI[F'A^{(3)}]]-12I^3[F'A^{(3)}]$\\
+$\epsilon_3$ & $-(D-2)\,yI^3$\\
+$\zeta$ & $I^4+\tfrac12(D-2)I^5$
+\end{tabular}
+\end{resultbox}
+\noindent The $\gamma_2$ terms with $(D-1)$ are $-\tfrac12(D-1)I[\mathcal S]$, and the $\epsilon_2$ entry is $\tfrac14I^2[\mathcal S]$.
+The code verifies that this hand-simplified table equals the output of \texttt{assemble()} (compare\_tables.py, last line).
+
+% ---------------------------------------------------------------------
+\subsection{Comparison with the printed Table VI}
+\label{sec:T06:cmp}
+
+The decomposition is not unique. Exact relations among the operators include $\gamma_3=2\gamma_1+\gamma_2$, $\epsilon_3=2\epsilon_1+\epsilon_2$, $\square f(y)=H^2\times$(function of $y$), and, by $n=m(u-y+2)$ and \eqref{eq:T06:79},
+\begin{equation}
+\gamma_2[f]=\gamma_1\Big[(2-y)f-\tfrac12(D-1)I[f]\Big]+\tfrac14\,\epsilon_1\big[I^2[f]\big]\qquad\text{for every }f .
+\label{eq:T06:kernel}
+\end{equation}
+Correctness is therefore judged on the sum over operators (Sec.~\ref{sec:T06:code}). Row-by-row agreement is then interpreted in that light.
+
+\begin{center}
+\small
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Row & \PA{} prints & Relation to the derived row\\
+\midrule
+$\alpha$ & $I^4$ & identical\\
+$\beta_1$ & $\tfrac12(D-2)^2I^4$ & equals the derived $\beta_2$: \textbf{$\beta_1$ and $\beta_2$ exchanged}\\
+$\beta_2$ & $-(D-2)(D-1)I^4$ & equals the derived $\beta_1$\\
+$\gamma_1$ & $\ldots-20(D-1)I\big[yI[F'A'']+yI^2[FA^{(3)}]\big]$ & with the prime restored, $yI^2[F'A^{(3)}]$: derived row $+\big[(2-y)f-\tfrac12(D-1)I[f]\big]$, see \eqref{eq:T06:fker}\\
+$\gamma_2$ & $\ldots-32y\big(I[F'A'']+I^2[FA^{(3)}]\big)\ldots$; stray ``]'' after $yI^3[FA^{(4)}]$ & with the prime restored, $I^2[F'A^{(3)}]$: derived row $-f$\\
+$\gamma_3$ & $\tfrac12(D-2)^2(y^2I^2+yI^3)+\tfrac12(D-2)^3yI^3$ & identical\\
+$\delta$ & $-I^4[FA^{(4)}](y)$ & identical\\
+$\epsilon_1$ & first two lines as derived, with ``$\tfrac12(D-2)2D$''; third line $I^2[J_1]+10I^2[yJ_2]-4I^2[J_2]+\ldots$ & the first two lines are identical to the derived row if ``$\tfrac12(D-2)2D$'' $=\tfrac12(D-2)\cdot2D$; the rest is $+\tfrac14I^2[f]$\\
+$\epsilon_2$ & $6(I^3[F'A'']+I^4[F'A^{(3)}])+6I^2[yI[F'A^{(3)}]]-12I^3[F'A^{(3)}]$ & identical\\
+$\epsilon_3$ & $-(D-2)yI^3$ & identical\\
+$\zeta$ & $I^4+\tfrac12(D-2)I^5)$; stray ``)'' & identical\\
+\bottomrule
+\end{longtable}
+\end{center}
+After the two corrections the printed table equals the derived one plus the kernel element \eqref{eq:T06:kernel}, with
+\begin{equation}
+f=4J_1+(40y-16)J_2+(28y^2-56y+48)J_3 .
+\label{eq:T06:fker}
+\end{equation}
+In other words, the printed table rewrites the part $f$ of the $mn$ coefficient of $\mathcal R$ with $n=m(u-y+2)$, i.e.\ as $m^2(u-y+2)f$, and then converts $m^2uf$ with \eqref{eq:T06:79}. This is natural for the $J_1$ term, since $Y_{22}=4H^4m^2u$ exactly.
+We checked by hand that $f+\mathcal Q_{\rm printed}=\mathcal Q+(2-y)\mathcal S$ and $\mathcal P_{\rm printed}-(2-y)f=\mathcal P$, coefficient by coefficient in $J_1,J_2,J_3$. Here $\mathcal P_{\rm printed}=(12+40y-26y^2)J_2+(-48y+64y^2-20y^3)J_3$ and $\mathcal Q_{\rm printed}=-32yJ_2+(48y-26y^2)J_3$ are the printed $(D-1)$-free polynomial parts of $\gamma_1$ and $\gamma_2$.
+The code confirms this exactly (compare\_tables.py).
+
+\begin{discbox}[Discrepancies in the printed Table VI]
+\begin{enumerate}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{$\beta_1\leftrightarrow\beta_2$ exchanged.} The $\tfrac12(D-2)^2I^4$ term comes from $aa'(a^2+a'^2)H^2\square$, i.e.\ group (4). The $-(D-1)(D-2)I^4$ term comes from $(aa')^2H^2\square$, i.e.\ group (2).
+With the primes restored but the $\beta$ entries as printed, the identity still fails. The residual is exactly $\tfrac12(D-2)(3D-4)(\beta_1-\beta_2)\big[I^4[FA^{(4)}]\big]$, nonzero for $D\neq2,\tfrac43$; at $D=4$ its relative size at the test points of check\_printed\_table.py is $0.017$--$0.29$. With the two entries exchanged the identity holds exactly.
+Tables X and XI of \PA{} use the correct assignment ($f_{\beta_1}^{(1a)}=-(D-2)(D-1)I^4$, $f_{\beta_2}^{(1a)}=\tfrac12(D-2)^2I^4$). We only looked this up to classify the error; it is not used as an input.
+Their printed Totals were evaluated with this assignment. Both rows multiply the same combination $C_{1a}I^4[FA^{(4)}]+C_{1c}I^4[FC^{(4)}]$, so the Totals must have the ratio $f_{\beta_1}/f_{\beta_2}=-2(D-1)/(D-2)$.
+The printed coefficients of $(1/y)^{D-2}$, $(D-1)/128$ and $-(D-2)/256$ times a common factor, have exactly this ratio. The $1/y$ terms, $\tfrac{9H^4}{16\pi^4}$ and $-\tfrac{3H^4}{16\pi^4}$, have the ratio $-3$, its value at $D=4$. The Table VI assignment would give $-(D-2)/(2(D-1))=-\tfrac13$ at $D=4$ (verifier's check by hand on the printed Totals).
+This proportionality was re-checked by hand in the sequential pass (Sec.~\ref{sec:T06:seq}); it does not depend on $C_{1a}$, $C_{1c}$ (cf.\ ledger T04-2). T08 reports that the Totals themselves are reproduced (T08's result, not re-checked here).
+\textbf{Classification: typo} (labels exchanged in Table VI only).
+\item \textbf{Missing primes.} In $\gamma_1$, $yI^2[FA^{(3)}]$ should be $yI^2[F'A^{(3)}]$; in $\gamma_2$, $I^2[FA^{(3)}]$ should be $I^2[F'A^{(3)}]$.
+Both belong to the pattern $J_2=I[F'A'']+I^2[F'A^{(3)}]$, which appears correctly everywhere else in the table.
+Without the primes the identity fails, even with the $\beta$'s exchanged.
+The prime-less forms are copied verbatim into the rows $(1a)$ and $(1c)$ of Tables XII and XIII (pp.~23--24, inspected in the verification, Sec.~\ref{sec:T06:verify}).
+T08 reports that the printed Totals of Tables XII and XIII are reproduced with the primed terms (T08's variants V3/V4; not re-checked here). On T08's evidence, the paper's own evaluation therefore used the primed form.
+\textbf{Classification: typo (provisional)}, in Table VI and in the copied rows of Tables XII and XIII. The classification rests on T08 for the Totals, and T08 must confirm it in the sequential pass. Within T06 it is established that the printed rows are wrong and that restoring the primes fixes them.
+\item \textbf{$\epsilon_1$, ``$\tfrac12(D-2)2D$''.} This must be read as $\tfrac12(D-2)\cdot 2D=(D-2)D$; it is the term $\tfrac12(D-2)\cdot2D\,I[g']$ of $\tfrac12(D-2)I[\mathcal G]$.
+The alternative reading $\tfrac12(D-2)^2D$ fails the identity at $D=5$ and $D=4.37$, and exactly in general $D$. The two readings differ by $\tfrac12D(D-2)(4-D)$, so they coincide only at $D=0,2,4$.
+In the 800- and 1200-dpi renderings the ``2'' sits on the baseline at full size; it is not an exponent. The literal reading is therefore the product, and it is correct.
+\textbf{Not an error} (unsimplified coefficient).
+\item \textbf{Stray brackets} in $\gamma_2$ (``$yI^3[FA^{(4)}]]$'', copied into Table XIII) and in $\zeta$ (``$)$''): purely typographical, no content.
+The ``$(y)$'' after the $\delta$ entry is the explicit argument, as in \eqA{68}; it is not an error.
+\item The remaining row differences in $\gamma_1$, $\gamma_2$ and $\epsilon_1$ are \textbf{not errors}. They are the kernel element \eqref{eq:T06:kernel}, \eqref{eq:T06:fker}, i.e.\ an equally valid split.
+\end{enumerate}
+\end{discbox}
+
+% ---------------------------------------------------------------------
+\subsection{Code checks \texorpdfstring{\tC}{}}
+\label{sec:T06:code}
+The scripts are in \texttt{code/T06/} (README.md; outputs in \texttt{expected\_output/}).
+The test engine (\texttt{checklib.py}, \texttt{check\_exact.py}) is independent of the analytic reduction: it uses none of (I.84)--(I.93), \eqA{74} or \eqA{79}.
+It builds $y$ from \eqA{33} in explicit conformal coordinates and $\square$ from \eqA{62}, and differentiates by brute force.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{check\_steps.py} (30 digits, $D=4,5$ Cartesian, $f=y^s$):
+(S1) \eqA{74} in the temporal case and in one mixed case $(0,1,0,2)$;
+(S2) the operator identity for $\partial_0^2$;
+(S3) (I.93) and $\square'f=\square f$;
+(S4) (I.84), (I.86), (I.88);
+(S5) each of the groups (1)--(6) in its reduced form, and their sum;
+(S6) \eqref{eq:T06:K23}, $n=m(u-y+2)$, \eqref{eq:T06:79};
+(S7) the kernel relation \eqref{eq:T06:kernel}.
+All \texttt{True}.
+\item \textbf{check\_derived\_table.py}: pointwise test of the derived table with $F=y^p$, $A=y^q$ for two generic rational pairs $(p,q)$, at $D=4$ (three points) and $D=5$ (Cartesian), and at $D=4.37$ and $5.9$ (radial Laplacian). The relative residuals are $\le2\times10^{-28}$ at 30 digits.
+Two negative controls (dropping $\delta$; doubling the $I^5$ coefficient of $\zeta$) give relative residuals $0.47$ and $0.19$.
+\item \textbf{check\_printed\_table.py}: the printed table as printed fails (relative residual $1$--$10^4$). With only the primes restored it fails, and with only the $\beta$'s exchanged it fails. With both corrections it passes ($\le6\times10^{-29}$). The reading $\tfrac12(D-2)^2D$ in $\epsilon_1$ fails at $D=5$ and $D=4.37$.
+\item \textbf{check\_exact.py}: an \emph{exact} symbolic test in generic $p$, $q$ and general $D$, with the radial Laplacian. Here $X[y^\sigma]/y^\sigma$ is a rational function, and the residual numerator is expanded.
+Derived table: residual $\equiv0$. Printed table with both corrections: $\equiv0$. As printed, or with only one correction: $\neq0$.
+\item \textbf{compare\_tables.py}: exact entry-by-entry comparison. After the corrections, printed $-$ derived is nonzero only in $\gamma_1,\gamma_2,\epsilon_1$, and equals the components of the kernel element with \eqref{eq:T06:fker}. The hand-simplified derived table equals \texttt{assemble()}.
+\item \textbf{derived.py}: the function \texttt{assemble()}, with arguments \texttt{inputs}, \texttt{F}, \texttt{A}, rebuilds the table from the inputs dictionary of \texttt{printed\_inputs.py}, which holds the coefficients of \eqA{62}, (I.84), (I.86), (I.88), (I.93), \eqA{79}, and the structure weights of \eqA{74}. A corrected input can therefore be propagated.
+\item \textbf{verify\_algebraic.py} (added in the verification, Sec.~\ref{sec:T06:verify}): an exact, coordinate-free re-test with the verifier's own transcriptions of both tables. It imports nothing from the scripts above.
+\item \textbf{verify\_nonpower.py} (added in the verification): a 40-digit test with non-power $F$, $A$ at non-integer $D$.
+\item \textbf{seq\_check.py} (sequential pass): a new, independent exact test in symbolic $D$ (Sec.~\ref{sec:T06:seq}).
+\item \textbf{verify\_quasipoly.py} (added in round 2 of the verification): an exact test with quasi-polynomial $F$, $A$, symbolic $D$ and exact rationals. On $\{P(y)e^{ky}\}$, $I$ is the unique inverse of $d/dy$.
+\end{itemize}
+Scope of the checks: they test the pointwise identity for power functions, which covers the dimensionally regulated propagator functions term by term. The verify scripts add non-power and quasi-polynomial test functions. They do not test the $\delta$-function content of the external operators, which is outside the scope of Table~VI.
+
+% ---------------------------------------------------------------------
+\subsection{Independent verification \texorpdfstring{\tC}{}}
+\label{sec:T06:verify}
+An adversarial re-check of this section was done after it was written. It used other routes where possible.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Transcription.} Table~VI was re-read from p.~21 rendered at 500 and 800~dpi, independently of \texttt{printed\_targets.py}, and again in round 2 at 600 and 1200~dpi (the transcription in verify\_quasipoly.py). All transcriptions agree term by term.
+In particular, the second $F$ in the last $\gamma_1$ term and in the $-32y(\ldots)$ term of $\gamma_2$ carries no prime, while the adjacent $F'A''$ clearly does. The ``2'' in ``$\tfrac12(D-2)2D$'' is full-size on the baseline, like the 2 inside $(D-2)$, unlike the raised exponents of $(D-2)^3$ and $(D-2)^2$ on the next line.
+The inputs \eqA{33}, \eqA{61}, \eqA{62}, \eqA{68}, \eqA{74}, \eqA{79} and \eqA{80}--\eqA{90} were re-read from pp.~5 and 8--10.
+\item \textbf{Downstream copies (round 2).} On pp.~22--24, Tables X/XI use the derived $\beta$ assignment, and their Totals have the ratio that this assignment requires (Sec.~\ref{sec:T06:cmp}, item~1). Tables XII and XIII repeat the unprimed forms in their rows $(1a)$ and $(1c)$, and XIII also repeats the stray bracket.
+\item \textbf{By hand.} We re-derived \eqref{eq:T06:yder}, $K_2$, $K_3$ and \eqref{eq:T06:K23}; (I.84), (I.86), (I.88) and (I.93) from \eqA{33} and \eqA{62}; the groups (2), (4) and (5); \eqref{eq:T06:79} from \eqA{33}; the kernel relation \eqref{eq:T06:kernel}; and the identification of $\mathcal P_{\rm printed}$ and $\mathcal Q_{\rm printed}$. We found no discrepancy.
+\item \textbf{Re-run.} All ten runnable scripts reproduce their \texttt{expected\_output} files exactly (re-run on 2026-10-19). These are the seven scripts of the original analysis (including printed\_inputs.py) and the three verify\_*.py scripts.
+\item \textbf{verify\_algebraic.py} (exact, coordinate-free). Every quantity is a polynomial in $a,a',y$ times derivatives of a placeholder function. The rules come directly from \eqA{33} and \eqA{62}:
+$\partial_0a=Ha^2$, $\partial_0y=H[a(y-2)+2a']$, the primed analogues, $\nabla^2G(y)=H^2[2(D-1)aa'G'+4(aa'y+(a-a')^2)G'']$, and $\square$ from \eqA{62}. None of (I.84)--(I.93), \eqA{74} or \eqA{79} is used.
+The engine reproduces (I.93). It agrees with brute-force differentiation ($D=4$, Cartesian) for the left-hand side and for all eleven operators.
+With symbolic $p$, $q$ and $D$: the residual of the derived table vanishes identically, and the printed table's residual vanishes only with both corrections. The reading $\tfrac12(D-2)^2D$ fails. The residuals with one correction are, exactly,
+\begin{align*}
+\text{primes restored only:}&\quad \tfrac12(D-2)(3D-4)\,(\beta_1-\beta_2)\big[I^4[FA^{(4)}]\big],\\
+\text{$\beta$'s exchanged only:}&\quad \gamma_1\big[-20(D-1)\,I[yI^2[(F-F')A^{(3)}]]\big]+\gamma_2\big[-32y\,I^2[(F-F')A^{(3)}]\big].
+\end{align*}
+So each correction removes exactly its own residual. Printed (corrected) minus derived equals the kernel element \eqref{eq:T06:kernel} with \eqref{eq:T06:fker}, row by row.
+\item \textbf{verify\_nonpower.py} (40 digits). Here $F=y^{17/10}e^{-y/3}$ and $A=y^{49/20}(1+y/5)^{-1/2}$, and $I^n$ is the Cauchy formula $\int_0^y$ (all boundary terms at $0$ vanish, since $p+q>3$).
+At $D=3.3$, $6.7$ and $4$ (three points $(a,a',y)$), the derived and the corrected printed tables hold to $<10^{-40}$. The printed table as printed, and with only one correction, fails with relative residuals $0.05$--$0.45$.
+\item \textbf{verify\_quasipoly.py} (round 2; exact, other function class). Here $F=P_F(y)e^{c_1y}$ and $A=P_A(y)e^{c_2y}$, with polynomials $P_F$, $P_A$. Every entry then lies in $V_k=\{P(y)e^{ky}\}$, $k=c_1+c_2\neq0$, on which $d/dy$ is invertible.
+$I$ is its inverse, $I[Pe^{ky}]=e^{ky}\sum_j(-1)^jP^{(j)}/k^{j+1}$, so there is no constant to choose.
+An own chain-rule engine works in explicit coordinates ($y=(r^2-\Delta\eta^2)/(\eta\eta')$, radial Laplacian, $\square$ from \eqA{62}) and evaluates every term exactly at rational points, with $D$ symbolic.
+The test uses three points, one of them timelike, and three pairs $(F,A)$. The derived table and the doubly corrected printed table hold identically in $D$, and every other variant fails.
+The one-correction residuals equal the closed forms above. The reading $\tfrac12(D-2)^2D$ leaves a residual $\propto D(D-2)(D-4)$. Printed (corrected) $-$ derived $=K[f]$ row by row.
+The derivation uses $I$ only as a two-sided inverse of $d/dy$ on the functions involved. Consistently with this, the table holds in all three realisations of $I$ tested: zero-constant powers, the Cauchy integral from 0, and quasi-polynomials.
+\item \textbf{Distributional reading (argument, not a computation).} The identity is tested pointwise. For exponents with large enough real part, every term on both sides is differentiable often enough, with locally integrable highest derivatives, that its distributional derivatives equal the pointwise ones. So the pointwise identity is then also an identity between distributions.
+Both sides are analytic in the exponents, so the distributional identity continues, without explicit contact terms, to all generic exponents, where no individual term has a pole.
+Two points are not covered. (i) At exceptional exponents, where individual terms have poles, contact terms could be shared out differently among the operators. (ii) Contact terms of $\partial_0^2\partial_0'^2A$ on the left-hand side multiply $F$ and its derivatives at coincidence, which vanish in dimensional regularization (argument).
+Both points belong to the 3-point set-up \eqA{60}, \eqA{66} and to the localization \eqA{105}--\eqA{114}, and were not examined here.
+\end{itemize}
+
+\paragraph{Reader flags on this section (rulings).}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Flag 9, $\beta_1/\beta_2$ swapped between Table VI and Tables X/XI: \textbf{confirmed error} in Table VI (typo). Tables X/XI are right, and the ratio of their printed Totals agrees with the derived assignment (Sec.~\ref{sec:T06:cmp}, item~1).
+\item Flag 19, possible missing primes in $\gamma_1$ and $\gamma_2$, copied into Tables XII/XIII: \textbf{confirmed error} (typo). The copies in rows $(1a)$, $(1c)$ of XII/XIII were inspected. T08 reports that the Totals use the primed form.
+\item Flag 19, ``$\tfrac12(D-2)2D$'' in $\epsilon_1$ ambiguous: \textbf{not an error}. The 2 is a full-size factor on the baseline, so the coefficient reads $D(D-2)$, which is correct. The two readings differ by $\tfrac12D(D-2)(4-D)$, so the other reading fails for every $D\neq0,2,4$.
+\item Flag 19, stray brackets in Tables VI, XIII and XIX: \textbf{confirmed} for Table VI ($\gamma_2$ ``$]]$'', $\zeta$ ``$)$''); typographical, no content. Table XIII copies the $\gamma_2$ bracket in its rows $(1a)$, $(1c)$; Table XIX was not examined.
+The same flag notes $FB^{(4)}$ for $FC^{(4)}$ in Table XIII $(1c)$. That misprint is visible on p.~24, but it belongs to T08.
+\item Flag 15, integration constants dropped: \textbf{not an error} for Table VI. Table VI and \eqA{74} hold with $I$ a two-sided inverse of $d/dy$ on the functions involved.
+With generic (dimensionally regulated) powers this sets all constants to zero. The table also holds in the two other constant-free realisations tested (verify\_nonpower.py, verify\_quasipoly.py). The handling of constants downstream of Table VI is outside T06 (\textbf{undetermined} here).
+\item Flag 14, naive versus distributional reading of \eqA{69}--\eqA{74}: \textbf{not an error} for Table VI at generic exponents, by the argument above (argument only). Exceptional exponents and the contact terms of the 3-point structures are outside T06 (\textbf{undetermined} here).
+The same flag says the dropped $k\ln(aa')$ term of $i\Delta_A$ is annihilated. For the Table VI structure this is confirmed: $\partial_0\partial_0'\ln(aa')=0$ (checked symbolically), so $F\partial_0^2\partial_0'^2[k\ln(aa')]=0$.
+The other $A$-structures of \eqA{60} each contain $\nabla^2$ or $\partial_0^2\partial_0'^2$ (read off \eqA{60}), but they are not part of T06.
+\item Flag 23, Tables VI--VIII stated without derivation: for Table VI, \textbf{addressed} by this section.
+\item Flags that name ``Table VI'' of \PB{} (overall sign of the normal parts; $x$ versus $y$ derivatives; Table~I term missing from \PB{} Table~VI; surviving $\ln(aa')$ terms) or of \PC{} (the $K=3$ rows, (E1)) concern different tables with the same number. They are not part of T06 (owners T24, T26, T28 and later tasks).
+\item Flag 24, Tables VI--VIII typeset under the ``Appendix B'' heading: \textbf{confirmed}, cosmetic. On p.~20 the ``Appendix A'' heading (spelled ``Indentities'') is followed only by Table V. The ``Appendix B'' heading closes p.~20, and Tables VI--VIII stand on p.~21.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Sequential pass: corrected inputs, re-check, inherited versus new errors}
+\label{sec:T06:seq}
+
+\paragraph{Ledger impact on the inputs \tD.} We went through every entry of the corrections ledger handed to T06 (T01--T05, T09, T10, T13, T14, T15). None of them changes an input of this task:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item T05 confirmed \eqA{74}, \eqA{79} and \eqA{80}--\eqA{90} as printed. Its integration-constant convention ($I[y^s]=y^{s+1}/(s+1)$, no free constants) and its distributional statement on \eqA{74} are the conventions used here.
+T05-3 and T05-4 correct captions of Tables XV and XIV, and T05-2 a row label of Table V. These are not inputs of Table VI.
+\item T04-1 (overall factor $-4\tilde\kappa^2$) and T04-2 ($C_{1c}$, $C_{3c}$) change the coefficients that \emph{multiply} the Table VI functions in \eqA{91} and Tables IX--XIX. The identity $F\partial_0^2\partial_0'^2A=\sum_XX[f_X]$ holds for arbitrary $F$, $A$ and does not contain them.
+\item The frame, sign and counterterm entries (T01, T02, T03, T09, T10, T13, T14) concern other equations. T15 concerns \PB{} (69)--(72) and \PB{} Table~I (kinetic logarithm terms), not \PA{} Table~VI.
+\end{itemize}
+So the corrected inputs equal the printed ones (\texttt{printed\_inputs.py}: \texttt{CORRECTIONS} is empty), and \texttt{derived.py} confirms that \texttt{assemble(CORRECTED\_INPUTS)} equals \texttt{assemble(INPUTS)}. The derived table of Sec.~\ref{sec:T06:der} is the corrected output of T06.
+No error of Table VI is inherited from an upstream ledger item. All Table VI findings are therefore \emph{new} in this step.
+
+\paragraph{Adversarial re-check \tC.}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Transcription.} We re-read Table VI from the 300- and 600-dpi renders of p.~21 and made a fourth, independent transcription (in \texttt{seq\_check.py}). It agrees with the earlier ones term by term.
+The 600-dpi crop shows $yI^2[FA^{(3)}]$ (last $\gamma_1$ term) and $I^2[FA^{(3)}]$ (in $-32y(\ldots)$ of $\gamma_2$) without a prime, next to primed $F'A''$. It also shows the ``2'' of ``$\tfrac12(D-2)2D$'' at full size on the baseline.
+\item \textbf{By hand.} We redid the following by hand:
+\begin{itemize}[leftmargin=12pt,itemsep=0pt]
+\item $Y_{10}$, $Y_{01}$, $Y_{11}$, $Y_{21}$, $Y_{22}=4H^4m^2u$, and $u=y+(a-a')^2/(aa')$;
+\item \eqref{eq:T06:79} from the radial form $\nabla^2G=H^2[2(D-1)mG'+4muG'']$;
+\item (I.86), as $(a'\partial_0+a\TzsDp)f=2Hmuf'$ followed by \eqref{eq:T06:79};
+\item group (2) and the $\beta$ coefficients;
+\item the kernel relation \eqref{eq:T06:kernel} and the $n^2$ conversion \eqref{eq:T06:n2};
+\item the comparison coefficient by coefficient: $(14y^2-56y+44)+(2-y)(40y-16)=12+40y-26y^2$, $8(y-2)(y^2-4y+6)+(2-y)(28y^2-56y+48)=-48y+64y^2-20y^3$, $-\tfrac12(D-1)I[f]=$ the printed $(D-1)$ terms of $\gamma_1$, and $\tfrac14I^2[f]=$ the third line of $\epsilon_1$.
+\end{itemize}
+We found no discrepancy.
+\item \textbf{$\beta$ assignment from the printed Totals (by hand, p.~22).} Tables IX, X and XI all act on the same combination $C_{1a}I^4[FA^{(4)}]+C_{1c}I^4[FC^{(4)}]$. The printed Totals obey Total(X) $=-(D-2)(D-1)\,$Total(IX) and Total(XI) $=\tfrac12(D-2)^2\,$Total(IX) exactly, in both the $(1/y)^{D-2}$ term and the $1/y$ term ($-\tfrac{3H^4}{32\pi^4}\to+\tfrac{9H^4}{16\pi^4}$ and $-\tfrac{3H^4}{16\pi^4}$).
+So the paper's own evaluation used the derived $\beta$ assignment, independently of T08 and of the values of $C_{1a}$, $C_{1c}$. This is relevant because T04-2 corrects $C_{1c}$.
+\item \textbf{seq\_check.py} (exact, new, imports nothing). It uses explicit conformal coordinates with $H=1$, the radial Laplacian and $\square$ from \eqA{62}, with $F=y^p$, $A=y^q$ for two rational pairs. Each operator ratio $X[y^\sigma]/y^\sigma$ is computed with symbolic $\sigma$ and $D$ and evaluated exactly at three points (one with irrational $r$).
+The residuals are exact rational functions of $D$:
+\begin{itemize}[leftmargin=12pt,itemsep=0pt]
+\item derived table: $\equiv0$; printed table with both corrections: $\equiv0$;
+\item as printed: $\neq0$;
+\item primes only: $\propto(D-2)(3D-4)$;
+\item $\beta$ swap only: $\neq0$;
+\item reading $\tfrac12(D-2)^2D$ in $\epsilon_1$: $\propto D(D-2)(D-4)$;
+\item $\sum_XX[K_X]\equiv0$ for the kernel element.
+\end{itemize}
+Row by row, printed(corrected) $-$ derived $+K[f]=0$ identically. Runtime is about 5~s, in a single process.
+\item \textbf{Resumed pass (after an interruption, 2026-10-19).} The ledger now also contains T15; it changes no T06 input.
+We rendered pp.~21--22 once more (220~dpi) and re-read Table~VI and Tables IX--XI directly.
+Table~VI: $\beta_1=\tfrac12(D-2)^2I^4$, $\beta_2=-(D-2)(D-1)I^4$; $\gamma_1$ ends in $-20(D-1)I[yI[F'A'']+yI^2[FA^{(3)}]]$ and $\gamma_2$ contains $-32y(I[F'A'']+I^2[FA^{(3)}])$, both without the prime on the second $F$; the ``2'' of ``$\tfrac12(D-2)2D$'' is full size on the baseline.
+We re-checked by hand that the printed $(D-1)$ terms of $\gamma_1$ (with the prime restored) equal $-\tfrac12(D-1)I[f]$ term by term: $-2(D-1)I[J_1]$, $+8(D-1)I[J_2]$, $-20(D-1)I[yJ_2]$ and $-(D-1)I[(14y^2-28y+24)J_3]$.
+Tables IX--XI: $(D-1)(D+2)(D+4)/(128(D+1))=-(D-2)(D-1)\times[-(D+2)(D+4)/(128(D-2)(D+1))]$, $-(D-2)(D+2)(D+4)/(256(D+1))=\tfrac12(D-2)^2\times[\ldots]$, and $\tfrac{9}{16}=-6\cdot(-\tfrac{3}{32})$, $-\tfrac{3}{16}=2\cdot(-\tfrac{3}{32})$ for the $1/y$ terms. This confirms again that the paper's own evaluation used the derived $\beta$ assignment.
+seq\_check.py was re-run and reproduces \texttt{expected\_output/seq\_check.txt} exactly; printed\_inputs.py and derived.py were re-run (one at a time) after the ledger comment was updated, with unchanged results.
+\end{itemize}
+
+\paragraph{Inherited versus new errors.}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Item & Status & Downstream effect\\
+\midrule
+$\beta_1\leftrightarrow\beta_2$ exchanged in Table VI & new; typo & none: Tables X/XI and their Totals use the derived assignment (checked by hand on p.~22)\\
+Missing primes in $\gamma_1$, $\gamma_2$ (copied into Tables XII/XIII $(1a)$, $(1c)$) & new; typo (provisional) & none, if the Totals of XII/XIII were evaluated with $F'$ (T08 first draft says so). T08 must confirm this in the sequential pass; otherwise the entry becomes substantive (finite, nonlocal)\\
+Stray brackets ($\gamma_2$ ``$]]$'', $\zeta$ ``$)$'') & new; typo & none\\
+``$\tfrac12(D-2)2D$'' in $\epsilon_1$ & not an error & ---\\
+Row differences in $\gamma_1$, $\gamma_2$, $\epsilon_1$ & not an error (kernel element) & later tasks may use either split; only sums over operators are meaningful\\
+Anything inherited from the ledger & none & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Hand-offs.} T07 and T08 should use the derived rows, or the printed rows with the two corrections, together with the corrected multipliers of T04-1 and T04-2. T08 must confirm, in the sequential pass, which form of the $\gamma_1$, $\gamma_2$ rows the Totals of Tables XII and XIII were computed with. Table VI with $A\to C$ needs nothing new.
+
+% ---------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T06:verdict}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+Target & Finding & Verdict\\
+\midrule
+$\alpha$, $\gamma_3$, $\delta$, $\epsilon_2$, $\epsilon_3$, $\zeta$ & identical to the derived rows & confirmed\\
+$\beta_1$, $\beta_2$ & entries exchanged; Tables X/XI use the correct assignment & typo\\
+$\gamma_1$ & missing prime in $yI^2[F'A^{(3)}]$ (copied into Tables XII/XIII; T08 reports that their Totals use the primed form); otherwise equal to the derived row up to the kernel element & typo\\
+$\gamma_2$ & missing prime in $I^2[F'A^{(3)}]$ (same remark); stray bracket; otherwise kernel-equivalent & typo\\
+$\epsilon_1$ & ``$\tfrac12(D-2)2D$'' $=\tfrac12(D-2)\cdot2D=(D-2)D$ (the 2 is on the baseline); kernel-equivalent to the derived row & confirmed (unsimplified coefficient)\\
+Table VI as a whole & holds exactly (generic $p,q,D$) after the $\beta$ exchange and the two primes; fails as printed & typo\\
+\eqA{74} (input) & re-derived by hand for general indices (unit-weight symmetrization); checked by code in the temporal case and one mixed case & confirmed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T06:record}
+\begin{enumerate}[leftmargin=14pt,itemsep=1pt]
+\item Read the task, the style guide and the structural map. Read \PA{} pp.~9--11, i.e.\ \eqA{60}--\eqA{91}, including the rendered page with \eqA{76}--\eqA{90}, and the prior derivation of \KW{} (I.81)--(I.93) (prior audit ch05).
+\item Re-derived \eqA{74} by hand (Sec.~\ref{sec:T06:74}). Derived the temporal $y$-derivatives, the six-group split of $\partial_0^2\TzsDp^2g$, and the projection of $\mathcal R$ (Steps 2--4), \emph{before} looking at Table~VI.
+\item Encoded the derivation in \texttt{derived.py}. Its $\mathcal P,\mathcal Q,\mathcal S$ agree with the hand values \eqref{eq:T06:PQS}. Tested the derived table pointwise (passed).
+\item Only then rendered p.~21 (600 dpi) and transcribed Table~VI into \texttt{printed\_targets.py}.
+\item Tested the printed table and its variants. Both the $\beta$ exchange and the primes are needed and sufficient. Confirmed exactly in generic $p,q,D$.
+\item Identified the remaining row differences as the kernel element \eqref{eq:T06:kernel} with \eqref{eq:T06:fker}, by hand and by code.
+\item Looked up Tables X/XI (after the derivation, for classification only): they use the correct $\beta$ assignment.
+\item Read the plan's ``risks'' section only after finishing. It anticipates non-uniqueness, which we handled by judging on the sum and identifying the kernel element explicitly.
+\item Sequential pass (2026-10-19): read the corrections ledger and the corrected outputs of T01--T05, T09, T10, T13 and T14. No entry changes a T06 input, so \texttt{CORRECTIONS} is empty and \texttt{assemble(CORRECTED\_INPUTS)} equals \texttt{assemble(INPUTS)} (\texttt{derived.py}).
+\item Re-transcribed Table VI from the 300- and 600-dpi renders. Redid by hand the $y$-derivatives, \eqref{eq:T06:79}, (I.86), group (2), the kernel relation and the coefficient comparison. Checked by hand the proportionality of the printed Totals of Tables IX--XI (p.~22).
+\item Wrote and ran \texttt{seq\_check.py} (a new, independent exact test). Re-ran \texttt{printed\_inputs.py} and \texttt{derived.py}. The scripts were run one at a time; the other scripts were not re-run, because their inputs are unchanged.
+\item Ruled on the reader flags again (Sec.~\ref{sec:T06:verify}); the rulings are unchanged. The classification of the missing primes stays provisional (typo) until T08's sequential pass.
+\item Resumed the sequential pass after an interruption: added T15 to the ledger review (no effect), re-rendered pp.~21--22 and re-read Table~VI and the Totals of Tables IX--XI, re-checked the $(D-1)$ terms of $\gamma_1$ by hand, re-ran seq\_check.py (identical output), printed\_inputs.py and derived.py, one at a time. Added the ruling on the \PB/\PC{} ``Table VI'' flags (not this table). No verdict changed.
+\end{enumerate}

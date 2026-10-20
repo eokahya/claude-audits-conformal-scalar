@@ -1,0 +1,21 @@
+== (A) finite part of (158), coefficients in units H^4/(4pi)^4, limit D -> 4 of exact-D prefactors ==
+  (aa')^3 Box^2 L        derived 24     printed 24    
+  (aa')^3 H^2 Box L      derived -48    printed -48   
+  (aa')^3 H^2 Box W      derived -72    printed -72   
+  (158) finite part confirmed: True
+  (the second line of (158) prints the 1/y term as (aa')^(D/2+1) Box 3H^4/(2pi^4)(1/y), without the H^2 of beta1; the last line has it: intermediate-line typo)
+== (B) pointwise check at D = 4, x != x' (Bx f = (4y-y^2) f'' + 4(2-y) f') ==
+  Bx[f_beta1(D=4)] - {Bx^2[24 L] + Bx[-48 L - 72 W]} = 0
+== (C) all eleven Totals: limit D -> 4 of the exact-D nonlocal coefficients vs derived.py (D = 4 values) ==
+  alpha   exact-D limits {j: (L coef, W coef)} = {}
+  beta1   exact-D limits {j: (L coef, W coef)} = {0: (-48, -72), 1: (24, 0)}
+  beta2   exact-D limits {j: (L coef, W coef)} = {0: (-8, 4), 1: (2, 1), 2: (1, 0)}
+  gamma1  exact-D limits {j: (L coef, W coef)} = {0: (752, -370), 1: (-434, 29), 2: (29, 0)}
+  gamma2  exact-D limits {j: (L coef, W coef)} = {0: (-294, 147), 1: (166, -19/2), 2: (-19/2, 0)}
+  gamma3  exact-D limits {j: (L coef, W coef)} = {0: (-50, 25), 1: (36, -11/2), 2: (-11/2, 0)}
+  delta   exact-D limits {j: (L coef, W coef)} = {0: (0, -4)}
+  eps1    exact-D limits {j: (L coef, W coef)} = {0: (8, -4), 1: (-4, 0)}
+  eps2    exact-D limits {j: (L coef, W coef)} = {0: (16/3, 136/3), 1: (-8/3, 0)}
+  eps3    exact-D limits {j: (L coef, W coef)} = {0: (-88/3, 260/3), 1: (44/3, 0)}
+  zeta    exact-D limits {j: (L coef, W coef)} = {0: (0, -4)}
+  all limits equal the D = 4 values used in derived.py: True

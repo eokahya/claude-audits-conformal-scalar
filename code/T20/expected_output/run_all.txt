@@ -1,0 +1,10 @@
+printed_inputs.py            exit=0  matches expected_output: True
+derived.py                   exit=0  matches expected_output: True
+check_identities.py          exit=0  matches expected_output: True
+check_operators.py           exit=0  matches expected_output: True
+check_worked_example.py      exit=0  matches expected_output: True
+check_exact_P.py             exit=0  matches expected_output: True
+check_rows_pointwise.py      exit=0  matches expected_output: True
+check_2A_relations.py        exit=0  matches expected_output: True
+diag_B_root.py               exit=0  matches expected_output: True
+ALL OK

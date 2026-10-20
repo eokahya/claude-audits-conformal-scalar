@@ -1,0 +1,369 @@
+% G02 -- global pointwise test of Table IV of Paper A at D = 4 (analog of the prior check_tableX_global.py)
+% Paper A = arXiv:1409.7753v2: (13), (22), (26) pp. 3-4; (27), (33)-(34) p. 5; (42)-(50) p. 6; (60)-(64) p. 8;
+%   (66)-(67) p. 9; (80)-(91) p. 10; (105)-(114) p. 13; Table IV p. 16; (123), (129) p. 17; Tables IX-XIX pp. 22-27.
+% Code: code/G02/ (check_engine.py, check_G02_direct.py, check_G02_tableIV.py; run one at a time)
+\providecommand{\GzTwoS}{\mathcal{S}}
+\providecommand{\GzTwoU}{U}
+\section{G02: Global pointwise test of Table IV at \texorpdfstring{$D=4$}{D=4} (Paper A)}
+\label{G02:sec}
+
+\subsection{Summary}
+\label{G02:summary}
+
+\begin{resultbox}[G02 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} At $D=4$ and $x\neq x'$, two quantities are compared at three rational spacelike point pairs, in exact arithmetic (30-digit decimals are printed):
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item[(a)] the conformal--conformal 3-point self-mass, evaluated directly
+    \begin{itemize}[leftmargin=*,itemsep=0pt]
+    \item from the definition \eqA{13} with the vertex \eqA{22}, normalization included (the operator of $\delta S/\delta\phi$ is obtained from the printed Lagrangian by an Euler--Lagrange routine);
+    \item from the printed \eqA{26};
+    \end{itemize}
+    both with the actual $D=4$ propagators $A(y)+k\ln(aa')$, $B$, $C$, $F$ and naive derivatives;
+  \item[(b)] the 13 operators of Table~IV acting on their coefficient functions, as printed and in the T12 variants.
+  \end{itemize}
+\item \textbf{(a) vanishes exactly.} It is zero at every point, by both routes and with both index placements of \eqA{26}; it is also zero at an extra timelike point. The single contributions that cancel are large: up to $9\times10^5$ in units $\tilde\kappa^2H^4/(4\pi)^4$ at the spacelike points, and the $1/y$ and $\ln y$ parts are each nonzero. This is a further independent confirmation of the premise of T08-1, and the first that starts from \eqA{13} and \eqA{22} themselves.
+\item \textbf{Constant ratios.} Since (a)$\,\equiv0$, no ratio between (a) and (b) exists on shell.
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The corrected Table~IV gives $0=0$. G02 is therefore blind to its normalization and sign (T04-1, T11-5).
+  \item The printed Table~IV gives $\GzTwoS=2.30\times10^4,\ 2.13\times10^5,\ 26.5$, which is $28$--$53\%$ of its largest single row. No normalization or sign can match (a). It fails.
+  \item Off shell, with deformed propagators, the definition route equals exactly $+4$ times the printed \eqA{26} at every point. This confirms T04-1 in this engine.
+  \end{itemize}
+\item \textbf{T12 variants.} Recomposed \eqA{114} alone (T09-2), corrected Totals without the logarithms, and each leave-one-out variant are all nonzero. The fully corrected Table~IV (T12, booking V5) vanishes exactly, and so does the direct sum $\sum_X(aa')X[\text{Total}_X]$ without any localization. Rebuilt from our own reading of the Totals, the printed table is exactly the printed Totals assembled with T12's form $T_1+T_2+T_3$, row by row.
+\item \textbf{New: the global constraint fixes the corrected values.} Fix the other nine printed Totals and demand (b)$\,=\,$(a)$\,=0$. Then the $D=4$ coefficients of $f_{\epsilon_1}$ ($1/y^2$, $1/y$, $\ln y$) and of $f_\zeta$ ($\ln y$) are determined uniquely. They are exactly the ledger values of T07-1/T08 and T08-1: $(-\frac25,-\frac{21}{32},\frac9{32},-\frac1{32})H^4/\pi^4$.
+\item \textbf{Limits.} The pointwise $D=4$ identity constrains only 24 of the 55 $D=4$ Total coefficients, so by itself it cannot locate an error. It does not see contact terms, non-integer $D$, or the overall factor of Table~IV.
+\item \textbf{Ledger.} Nothing is overturned. Refinements are recorded for T08-1 (the corrected values are pinned by the global constraint; caveat on attribution) and T04-1 (factor $+4$ confirmed off shell; no nonlocal consequence). T09-2 (with T12's refinement), T04-2, T04-3, T11-5 and T12-1 are confirmed.
+\end{enumerate}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{G02:goal}
+
+\paragraph{Goal.} The plan entry for G02 asks for a global pointwise test of \PA's Table~IV at $D=4$, the analog of the prior \texttt{check\_tableX\_global.py}. For spacelike $x\neq x'$, where local terms vanish, compare:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item (a) the conformal--conformal (CC--CC) 3-point self-mass evaluated directly, from \eqA{13} with \eqA{22} and from \eqA{26};
+\item (b) $-\tilde\kappa^2(aa')$ times the 13 operators of Table~IV on their functions, as printed and in the T12 variants (recomposed \eqA{114}, corrected Totals).
+\end{itemize}
+Report constant ratios and residuals with 30 digits at three points. The baseline is the corrected ledger; the printed versions are reported alongside.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ For side (a): the definition \eqA{13} (p.~3); the vertex \eqA{22} and the printed \eqA{26} (p.~4); $\langle\phi\phi'\rangle=i\Delta_{\rm cf}$ \eqA{27} with \eqA{63} (pp.~5, 8); the propagator \eqA{42}, \eqA{44}--\eqA{46} and the series \eqA{47}--\eqA{50} (p.~6); $y$ of \eqA{33}. As controls only: \eqA{66}, \eqA{67} (p.~9) and \eqA{61} (p.~8).
+\item \tP\ For side (b): Table~IV (p.~16); the Totals of Tables IX--XIX (pp.~22--27); the nonlocal parts of \eqA{112}--\eqA{114} (p.~13); the operators \eqA{80}--\eqA{90} and \eqA{91} (p.~10); $\Box$ of \eqA{62}.
+\item All were re-read from renders for G02: Table~IV at 400\,dpi, the Totals at 300\,dpi, the rest at 150\,dpi. Our reading of the 11 Totals at $D=4$ (Table~\ref{G02:tab:totals}) agrees entry by entry with T12's.
+\item \tA\ Ledger corrections used for the variants:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item T09-2: (A.114$'$), i.e.\ \eqA{106} applied to all of \eqA{113};
+  \item T07-1: the Table~XVI Total as recomputed by T08, with $D=4$ values $-\frac25$ ($1/y^2$) and $-\frac{21}{32}$ ($1/y$), in units $H^4/\pi^4$;
+  \item T08-1: $f_{\epsilon_1}\supset+\frac9{32}\ln y$, $f_\zeta\supset-\frac1{32}\ln y$, also in $H^4/\pi^4$;
+  \item T12's corrected rows (booking V5).
+  \end{itemize}
+  For the discussion we also use T04-1, T04-2, T04-3 and T11-5.
+\item Not used on side (a): \eqA{60}, \eqA{66}, \eqA{67}, \eqA{61}, any identity table, any Total, Table~IV. The only exception is the explicit control (66).
+\end{itemize}
+
+\paragraph{Conventions.} \tA\
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Metric and background: $\eta={\rm diag}(-1,1,1,1)$, $\bar\eta={\rm diag}(0,1,1,1)$, $a=-1/(H\eta)$, $a'=-1/(H\eta')$, $y=aa'H^2(\|\vec x-\vec x'\|^2-(\eta-\eta')^2)$.
+\item Table~IV variables: $x=y/4$ (the paper's clash with the spacetime point), $\lambda\equiv\ln x/x$, $\omega\equiv1/x$, $\sigma=a^2+a'^2$, $u=\sigma/(aa')$.
+\item Units: $N=H^2/16\pi^2$ is set to 1 in the propagators, and $\tilde\kappa=1$. The unit of Table~IV is $\GzTwoU=H^4/(4\pi)^4=N^2$, so every kernel below is in units $\tilde\kappa^2\GzTwoU$. We take $H=\frac32$, so that a wrong power of $H$ cannot hide.
+\item Frame: everything is the rescaled-frame kernel $\tilde M^2$ (T01-2c); the physical one is $aa'$ times it.
+\item Reading of (b): the Table~IV operators already contain the factor $(aa')^{D/2-1}\to aa'$ of \eqA{91}; for example, row~1 is $(aa')^3\Box^3/H^2=aa'\cdot\alpha\cdot\Box/H^2$. The plan's ``$-\tilde\kappa^2(aa')$ times the operators'' is therefore $-\tilde\kappa^2\GzTwoU$ times the rows. Since (a)$\,\equiv0$, an extra factor $aa'\neq0$ would not change any conclusion.
+\end{itemize}
+We write $\GzTwoS\equiv\sum_{r=1}^{13}O_r[g_r]$, in units $\GzTwoU$, with $\tilde\kappa$ stripped. The paper's \eqA{91} then predicts $-iM^2_{\rm 3pt}\big|_{\rm nonlocal}=-\tilde\kappa^2\GzTwoU\,\GzTwoS$; \eqA{129} prints $+$, and the ledger (T04-1, T11-5) has $-4\tilde\kappa^2\GzTwoU\,\GzTwoS$.
+
+\paragraph{Points.} \tA\ All points share $x'$: $\eta'=-\frac59$ ($a'=\frac65$) and $\vec x'=(\frac17,-\frac25,\frac3{11})$. The point $x$ is $x'+\Delta\vec x$ at $\eta=-1/(Ha)$:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+point & $a$ & $\Delta\vec x$ & $y$ & $u$\\
+\midrule
+P1 & $2$ & $(\frac12,-\frac13,\frac25)$ & $\frac{3821}{1500}\approx2.547$ & $\frac{34}{15}$\\
+P2 & $1$ & $(\frac13,\frac15,-\frac14)$ & $\frac{6521}{12000}\approx0.543$ & $\frac{61}{30}$\\
+P3 & $\frac13$ & $(2,-\frac32,\frac54)$ & $\frac{7421}{1440}\approx5.153$ & $\frac{349}{90}$\\
+T1 (timelike, side (a) only) & $2$ & $(\frac1{10},0,\frac1{20})$ & $-\frac{239}{1200}$ & $\frac{34}{15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{G02:method}
+
+\paragraph{(a1) From the definition.} \tD\ The vertex is \emph{not} typed by hand. sympy's \texttt{euler\_equations} is applied to the printed
+\begin{equation*}
+\mathcal L_{\rm 3pt}=-\tilde\kappa\,\phi^2\big(-\partial_\mu\partial^\mu h+\partial_\mu\partial_\nu h^{\mu\nu}\big),
+\tag{A.22}
+\end{equation*}
+with $\phi$ and the ten components $h_{\mu\nu}(x)$ as independent fields. The coefficients of $\partial_m\partial_nh_{ab}$ in $\delta S/\delta\phi$ are then read off: 18 terms, reconstruction residual $0$. They equal $-2\tilde\kappa\phi R_1$ with $R_1=-\partial^2h+\partial_\mu\partial_\nu h^{\mu\nu}$ (\texttt{check\_engine} E1). The definition \eqA{13} then gives
+\begin{equation}
+-i\tilde M^2_{\rm 3pt}(x;x')=i\cdot i\cdot\big\langle\phi(x)\phi(x')\big\rangle_0
+\sum_{(ab,mn)}\sum_{(cd,rs)}c_{ab,mn}\,c_{cd,rs}\;\partial_m\partial_n\partial'_r\partial'_s\,
+\big\langle h_{ab}(x)h_{cd}(x')\big\rangle_0,
+\label{G02:def}
+\end{equation}
+with $\langle\phi\phi'\rangle_0=aa'F(y)$ and $\langle h_{ab}h'_{cd}\rangle_0=\sum_I[T^I]_{abcd}\,i\Delta_I$ \eqA{42}, \eqA{44}--\eqA{46}. The sum runs over all components; there is no pre-contracted operator and no $\partial'_i=-\partial_i$ shortcut.
+
+\paragraph{(a2) From the printed (26).} \tP\ We evaluate
+\begin{equation*}
+-\tilde\kappa^2i\Delta_{\rm cf}\Big\{\partial^2\partial'^2i[{}^\alpha{}_\alpha\Delta^\beta{}_\beta]
+-[\partial_\mu\partial_\nu\partial'^2+\partial'_\mu\partial'_\nu\partial^2]\,i[{}^\alpha{}_\alpha\Delta^{\mu\nu}]
++\partial_\mu\partial_\nu\partial'_\alpha\partial'_\beta\, i[{}^{\mu\nu}\Delta^{\alpha\beta}]\Big\}.
+\tag{A.26}
+\end{equation*}
+The middle term is taken in two placements: as printed (trace on the $x$ pair in both members), and as \eqA{24}--\eqA{25} give it (ledger T04-3).
+
+\paragraph{Propagators at $D=4$.} \tD\ \texttt{check\_engine} E3 takes the $D\to4$ limits of the printed series:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item every summand of the $n$-series of \eqA{48}--\eqA{50} vanishes at $D=4$ (symbolic $n$);
+\item the two pole terms of $A$ combine to $-2\ln y+{\rm const}$.
+\end{itemize}
+Hence, in units $N$:
+\begin{equation*}
+i\Delta_A=\frac4y-2\ln y+c_A+2\ln(aa'),\qquad i\Delta_B=i\Delta_C=F=\frac4y,\qquad k=2N .
+\end{equation*}
+Derivatives are exact sympy derivatives in all eight coordinates. Every term carries two unprimed and two primed derivatives, so all logarithms are differentiated away and every value is an exact rational.
+
+\paragraph{Controls on side (a).} \tC\
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item (k) The $k\ln(aa')$ term and the constant $c_A$ alone.
+\item (s) The split of the kernel into its $1/y$ part ($T^A+T^B+T^C$ on $4/y$) and its $-2\ln y$ part.
+\item (c1) $C\to1.01\,C$ and (c2) $A\to A+y$: off-shell deformations, which make the kernel nonzero, so that the ratio (a1)/(a2) can be read.
+\item (c3) An added pair-\emph{non}-symmetric tensor $\delta^0_m\delta^0_n\bar\eta_{rs}/y^2$, for which the two placements of the middle term of \eqA{26} differ.
+\item (66) The seven structures of \eqA{66}, evaluated directly with \eqA{61}, once with the printed \eqA{67} and once with the \eqA{60} coefficients (T04-2).
+\end{itemize}
+
+\paragraph{(b) Operator engine.} \tD\ Table~IV needs up to six derivatives ($\Box^3$). A function of $(x,x')$, with $x'$ fixed, is held as a pair $(P,Q)$ meaning $P\ln(y/4)+Q$, with $P,Q$ in the rational-function field $\mathbb Q(\eta,x_1,x_2,x_3)$ and $\partial\ln(y/4)=\partial y/y$. The operators are applied literally in Cartesian conformal coordinates: $\Box=-a^{-2}\partial_\eta^2-2Ha^{-1}\partial_\eta+a^{-2}\nabla^2$ \eqA{62} and $\nabla^2=\partial_1^2+\partial_2^2+\partial_3^2$. Values at the points are exact, $P_0\ln(y_0/4)+Q_0$ with rational $P_0,Q_0$. The engine shares no code with T12's jets (\texttt{check\_08}) or its $(y,u)$ reduction (\texttt{check\_02}).
+
+\texttt{check\_engine} checks it:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item E4: against $\Box f(y)=H^2[(4y-y^2)f''+4(2-y)f']$ (the pointwise part of \eqA{105}) and $\nabla^2f(y)=aa'H^2[4(y+u-2)f''+6f']$; this includes $\Box^3\lambda$, $\nabla^2\Box\omega$ and $\nabla^4\ln x$, and $[\Box,\nabla^2]=0$;
+\item E5: against plain sympy differentiation;
+\item E6: the localization lemma. At $x\neq x'$ the nonlocal parts of \eqA{112}, \eqA{113} and (A.114$'$) equal $y^{-2}$, $y^{-3}$, $y^{-4}$ exactly. The printed \eqA{114} and the form $T_1+T_2+T_3$ do not; their deviations agree with T12's closed forms.
+\end{itemize}
+
+\paragraph{Variants of (b).} \tD\ We read the Totals at $D=4$ ourselves (Table~\ref{G02:tab:totals}). Rows are assembled by composing $(aa')X$ \eqA{80}--\eqA{90} with the nonlocal forms, $(aa')X\circ(\Box/H^2)^n$, and sorting the result into the 13 rows (\texttt{assemble\_rows}).
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item V0: printed Table~IV (our transcription).
+\item V1: printed Totals with (A.114$'$). This is T12's ``recomposed (114)'' variant, i.e.\ only T09-2 applied.
+\item V1u: printed Totals with the form $T_1+T_2+T_3$ (T12's mechanism for the printed table).
+\item V1p: printed Totals with \eqA{114} exactly as printed.
+\item V2: corrected Totals (T07-1) with (A.114$'$), without the T08-1 logarithms.
+\item V3: V2 plus the logarithms (T12's corrected table). V3T: T12's corrected rows as transcribed from its result box.
+\item LOO: V3 with one correction undone (T09-2 or T07-1; undoing T08-1 gives V2).
+\item DIR: $\sum_X(aa')X[f_X]$ with $f_X$ the $D=4$ Total as a function of $y$, \emph{without} any localization. By the lemma E6 this equals the correctly localized table at $x\neq x'$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\caption{G02: our reading of the Totals of Tables IX--XIX at $D=4$, in units $\GzTwoU=H^4/(4\pi)^4$, i.e.\ $256\times$ the printed values in $H^4/\pi^4$. Here $f_X=P_0y^{-4}+P_1y^{-3}+P_2y^{-2}+Iy^{-1}+c\ln y$. Corrected entries (ledger) are in brackets.}
+\label{G02:tab:totals}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$X$ (Table) & $P_0$ & $P_1$ & $P_2$ & $I$ & $c$\\
+\midrule
+$\alpha$ (IX) & $0$ & $0$ & $-\frac{48}5$ & $-24$ & $0$\\
+$\beta_1$ (X) & $0$ & $0$ & $\frac{288}5$ & $144$ & $0$\\
+$\beta_2$ (XI) & $0$ & $0$ & $-\frac{96}5$ & $-48$ & $0$\\
+$\gamma_1$ (XII) & $-\frac{18432}5$ & $-\frac{11904}5$ & $-\frac{1104}5$ & $-432$ & $0$\\
+$\gamma_2$ (XIII) & $\frac{13824}5$ & $\frac{9408}5$ & $\frac{1632}5$ & $48$ & $0$\\
+$\gamma_3$ (XIV) & $0$ & $0$ & $0$ & $48$ & $0$\\
+$\delta$ (XV) & $0$ & $0$ & $0$ & $8$ & $0$\\
+$\epsilon_1$ (XVI) & $0$ & $0$ & $\frac{768}5$ $[-\frac{512}5]$ & $216$ $[-168]$ & $0$ $[72]$\\
+$\epsilon_2$ (XVII) & $0$ & $0$ & $-\frac{288}5$ & $0$ & $0$\\
+$\epsilon_3$ (XVIII) & $0$ & $0$ & $\frac{128}5$ & $-16$ & $0$\\
+$\zeta$ (XIX) & $0$ & $0$ & $0$ & $0$ & $0$ $[-8]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Inverse problem and rank.} \tD\
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item (inv) Keep the other nine printed Totals fixed. Treat the $D=4$ coefficients $(P_2,I,c)$ of $f_{\epsilon_1}$ and $c$ of $f_\zeta$ as unknowns, and solve DIR$\,=0$ exactly.
+\item (rank) Let all 55 coefficients (11 operators $\times\{y^{-4},y^{-3},y^{-2},y^{-1},\ln y\}$) be free. The rank of the linear map to $\GzTwoS$ is computed at 40 seeded spacelike points, from the $\ln$ and rational parts, in exact rational arithmetic. It is cross-checked symbolically in the $(y,u)$ reduction, where $\Box\to H^2L$ and $\nabla^2\to aa'H^2M$.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Results}
+\label{G02:results}
+
+\paragraph{Side (a).} \tC\ Table~\ref{G02:tab:a} lists the results (\texttt{check\_G02\_direct.py}). The kernel is \emph{exactly} zero at all four points, by both routes and with both placements. The four terms of the bracket of \eqA{26} (printed placement), multiplied by $-i\Delta_{\rm cf}$, are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item P1: $(-6150.97,\ 3075.49,\ 3075.49,\ 0)$;
+\item P2: $(-69519.3,\ 34759.6,\ 34759.6,\ 0)$;
+\item P3: $(-5.957,\ 2.979,\ 2.979,\ 0)$.
+\end{itemize}
+\tD\ The double-divergence term vanishes identically at $D=4$ (E7): its $T^A$ part carries a factor $(D-4)$, and its $T^B$ and $T^C$ parts cancel for $B=C=F$. So the cancellation is between the trace--trace term and the two mixed terms.
+\begin{table}[ht]
+\centering\small
+\caption{G02 side (a): $-i\tilde M^2_{\rm 3pt}$ at $D=4$ in units $\tilde\kappa^2\GzTwoU$, with exact values. ``Largest'' is the largest of the 150 nonzero contributions to \eqref{G02:def}, multiplied by $|i\Delta_{\rm cf}|$. ``Split'' gives the $1/y$ part and the $-2\ln y$ part of \eqref{G02:def}.}
+\label{G02:tab:a}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+point & (13)+(22) & (26) printed & (26) T04-3 & largest & split ($1/y$ ; $\ln y$)\\
+\midrule
+P1 & $0$ & $0$ & $0$ & $1.9\times10^4$ & $\mp12301.944046068251\ldots$\\
+P2 & $0$ & $0$ & $0$ & $8.8\times10^5$ & $\mp139038.53223125240\ldots$\\
+P3 & $0$ & $0$ & $0$ & $11.1$ & $\mp11.914233588287423\ldots$\\
+T1 & $0$ & $0$ & $0$ & $2.1\times10^9$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Controls of side (a).} \tC\
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item (k) The $k\ln(aa')$ term and the constant $c_A$ give exactly $0$ at P1--P3.
+\item (c1), (c2) The kernel becomes nonzero. For $C\to1.01C$: (a1) $=127.285$, $-7251.09$, $0.331341$ at P1--P3. For $A\to A+y$: $-36277.2$, $-43147.1$, $-34.9726$. The ratio (13)+(22) : (26) is \emph{exactly} $4$ at all six (point, deformation) pairs, in both placements. The sign is $+$.
+\item (c3) With the pair-asymmetric tensor added, (a1)/(a2) is exactly $4$ for the placement of \eqA{24}--\eqA{25}. For the printed placement it is $2.754$, $-5.274$, $-3.353$.
+\item (66) Evaluated directly, \eqA{66} with the \eqA{60} coefficients $(-12,-4,8,4,9,1,-3)$ gives $0$ at all points. With the printed \eqA{67} ($C_{1c}=4$, $C_{3c}=\frac32$) it gives $-1.0258\times10^4$, $-3.2168\times10^5$, $-9.5852$.
+\end{itemize}
+
+\paragraph{Side (b).} \tC\ \texttt{check\_G02\_tableIV.py}. The exact row bookkeeping gives:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item V1u$\,=\,$V0 in all 13 rows;
+\item V3$\,=\,$V3T (T12's corrected rows) in all 13 rows;
+\item V1 differs from V0 only in rows 3, 4, 7, 8;
+\item V3 differs from V0 in rows 3, 4, 7, 8, 9, 10, 13.
+\end{itemize}
+Table~\ref{G02:tab:b} lists the pointwise sums.
+\begingroup\small
+\begin{longtable}{@{}llrl@{}}
+\caption{G02 side (b): $\GzTwoS=\sum_rO_r[g_r]$ in units $\tilde\kappa^2\GzTwoU$, from exact values printed to 30 digits, and $\rho=|\GzTwoS|/\max_r|O_r[g_r]|$.}\label{G02:tab:b}\\
+\toprule
+variant & point & $\GzTwoS$ (30 digits) & $\rho$\\
+\midrule\endfirsthead
+\toprule
+variant & point & $\GzTwoS$ (30 digits) & $\rho$\\
+\midrule\endhead
+V0 printed & P1 & $23018.3224466051097586389562397$ & $0.525$\\
+ & P2 & $212947.879904730293267637035060$ & $0.339$\\
+ & P3 & $26.4897233604094583343102696261$ & $0.281$\\
+V1 (T09-2 only) & P1 & $24318.6178398479365427922057977$ & $0.592$\\
+ & P2 & $214709.638869788329140166472681$ & $0.342$\\
+ & P3 & $31.1493738896993465920176365912$ & $0.361$\\
+V1u ($T_1+T_2+T_3$) & P1--P3 & identical to V0 & \\
+V1p ((114) as printed) & P1 & $35621.5552201631281819746462793$ & $0.485$\\
+ & P2 & $261075.530937609084865488406279$ & $0.415$\\
+ & P3 & $63.5746896919914068982729466209$ & $0.508$\\
+V2 (T07-1, no logs) & P1 & $-3162.55506153711980062737282100$ & $0.077$\\
+ & P2 & $-1636.56921061355205702685975014$ & $0.0026$\\
+ & P3 & $-4.44728317309149188601532640257$ & $0.052$\\
+LOO T09-2 & P1 & $-1300.29539324282678415324955803$ & $0.030$\\
+ & P2 & $-1761.75896505803587252943762166$ & $0.0028$\\
+ & P3 & $-4.65965052928988825770736696505$ & $0.049$\\
+LOO T07-1 & P1 & $27481.1729013850563434195786187$ & $0.669$\\
+ & P2 & $216346.208080401881197193332431$ & $0.344$\\
+ & P3 & $35.5966570627908384780329629938$ & $0.412$\\
+\textbf{V3 corrected (= T12)} & P1--P3 & $\mathbf{0}$ \textbf{exactly} & $0$\\
+\textbf{V3T (T12 rows)} & P1--P3 & $\mathbf{0}$ \textbf{exactly} & $0$\\
+DIR printed Totals & P1--P3 & identical to V1 (exact) & \\
+\textbf{DIR corrected + logs} & P1--P3 & $\mathbf{0}$ \textbf{exactly} & \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Comparison and ratios.} \tD\ Side (a) is exactly $0$ at P1--P3. For each variant the kernel of side (b) is $c\,\tilde\kappa^2\GzTwoU\,\GzTwoS$, with $c=-1$ \eqA{91}, $c=+1$ \eqA{129} as printed, or $c=-4$ (T04-1, T11-5). The residual (b)$-$(a) is therefore $c\,\GzTwoS$. The ``required constant'' that would make (b) equal (a) is $0$ for every nonzero variant, and undetermined for V3. No normalization and no sign can reconcile the printed table with the direct kernel. Conversely, the zero of V3 tests neither the factor $-4$ nor the sign.
+
+\paragraph{Attribution of the printed failure.} \tD\ Since $\GzTwoS({\rm V3})=0$, we can write
+\[
+\GzTwoS({\rm V0})=\underbrace{[{\rm V0}-{\rm V1}]}_{\rm T09\text{-}2}+\underbrace{[{\rm V1}-{\rm V2}]}_{\rm T07\text{-}1}+\underbrace{[{\rm V2}-{\rm V3}]}_{\rm T08\text{-}1} .
+\]
+The three parts are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item P1: $23018.32=-1300.30+27481.17-3162.56$;
+\item P2: $212947.88=-1761.76+216346.21-1636.57$;
+\item P3: $26.490=-4.660+35.597-4.447$.
+\end{itemize}
+The T07-1 part (the Table~XVI Total) dominates. $\GzTwoS({\rm V0})$ is not proportional to any single part; for example, $\GzTwoS({\rm V0})/[{\rm V2}-{\rm V3}]=-7.28,\,-130.1,\,-5.96$.
+
+\paragraph{Closed forms of T12 and T08.} \tC\ The following are evaluated with this engine:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item T12's $\hat\Sigma$ for the printed inputs, $[-16(9y^3-14y^2+160y+960)+32u(9y^2+88y+288)-768u^2]/y^4$, which is V1;
+\item T12's $\GzTwoS({\rm V1})-\GzTwoS({\rm V0})=(\frac{48}5-\frac{36}5u)(2y\ln\frac y4-3y-8)/y^2$;
+\item T08's image of the logarithms, i.e.\ $-$V2, $16(48u^2-18uy^2+16uy-192u+9y^3+34y^2-32y+192)/y^4$.
+\end{itemize}
+All are in units $(aa')^3H^4\GzTwoU$, and all agree to $\le4\times10^{-47}$, i.e.\ exactly within the 50-digit working precision.
+
+\paragraph{Inverse problem.} \tC\ Each of the four unknown images is rational (no $\ln y$), so each point gives one non-trivial equation. With P1--P3 alone the system has rank 3: it leaves a one-parameter family, which contains the ledger values. Adding three more points (E0--E2) gives rank 4, and the exact unique solution is
+\[
+\big(P_2^{\epsilon_1},I^{\epsilon_1},c^{\epsilon_1},c^\zeta\big)=\big(-\tfrac{512}5,-168,72,-8\big)\,\GzTwoU
+=\big(-\tfrac25,-\tfrac{21}{32},\tfrac9{32},-\tfrac1{32}\big)\frac{H^4}{\pi^4},
+\]
+which is \emph{exactly} the ledger (T07-1 via T08; T08-1). The printed values are $(\frac{768}5,216,0,0)\,\GzTwoU$.
+
+\paragraph{Rank.} \tC\
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item The $80\times55$ matrix has rank 24. The $(y,u)$ count gives the same: 27 monomials, rank 24.
+\item The null space has dimension 31: 10 trivial directions ($\gamma_3=2\gamma_1+\gamma_2$, $\epsilon_3=2\epsilon_1+\epsilon_2$, five basis functions each) and 21 non-trivial ones. T12's relation $\zeta[f]=\gamma_1[P^2f]+\gamma_2[QPf]+\epsilon_2[Qf]$ is one source of these; it is re-verified in $(y,u)$ for all five basis functions (residuals $0$).
+\item No basis image vanishes identically, so no single misprinted coefficient can escape the test.
+\item The corrected vector lies in the kernel at all 40 points; the printed one does not.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Analysis: the printed versions and the ledger}
+\label{G02:analysis}
+
+\paragraph{How the printed versions fare.} \tD\
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{(26) as printed} vanishes pointwise at $D=4$, like the definition. It is $\frac14$ of the definition, but this is invisible on shell; it is seen in the off-shell controls (T04-1). Its index placement is immaterial for the actual propagator (T04-3).
+\item \textbf{(66) with the printed (67)} does not vanish at $D=4$. The printed chain \eqA{26}$\to$\eqA{66} is broken already at the level of the direct kernel (T04-2). The Totals, however, were computed with the \eqA{60} values (T04-2, G01).
+\item \textbf{Printed Table IV} fails at every point, by $28$--$53\%$ of its largest row. No normalization or sign can repair it, because the direct kernel is identically zero. Its nonzero sum is the superposition of three inherited errors: the missing $\Box/H^2$ on the last group of \eqA{114} (T09-2), the Table~XVI Total (T07-1) and the dropped logarithms (T08-1). The assembly from the printed Totals adds no further error (V1u$\,=\,$V0).
+\item \textbf{The paper's ``$+$Table IV'' with its own (91) normalization}: $-\tilde\kappa^2\GzTwoU\,\GzTwoS({\rm V0})=-2.30\times10^4,\,-2.13\times10^5,\,-26.5$ against a direct value of $0$.
+\end{itemize}
+
+\paragraph{Ledger entries confirmed (no change).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{T08-1.} Both the premise ($\langle R_1R_1'\rangle=0$ at $D=4$, $x\neq x'$) and the decisive test (the corrected Table~IV is a pointwise null combination) hold. They are re-derived here with a new engine on each side.
+\item \textbf{T09-2} with T12's refinement: only the missing $\Box/H^2$ propagated into Table~IV. The printed table equals the printed Totals assembled with $T_1+T_2+T_3$, row by row, while \eqA{114} as printed gives yet another, nonzero result (V1p).
+\item \textbf{T07-1.} The printed XVI Total breaks the cancellation (LOO); its $D=4$ consequence is pinned by (inv).
+\item \textbf{T04-1, T04-2, T04-3}: see the controls.
+\item \textbf{T11-5.} Our own assembly reproduces the printed rows with the $+$ (bracket-coefficient) convention, so in \eqA{91}'s normalization Table~IV enters with $-\tilde\kappa^2$. The printed ``$+$'' of \eqA{129} is thus confirmed to be the opposite sign; G02 cannot test the sign pointwise.
+\item \textbf{T12-1.} 21 non-trivial null directions exist, so the row contents, including the $\nabla^4$ row, are not fixed by the kernel at $x\neq x'$.
+\end{itemize}
+
+\paragraph{Refinements.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{T08-1 (values).} The $D=4$ coefficients that the ledger corrects in $f_{\epsilon_1}$ (T07-1: $1/y^2$, $1/y$) and adds to $f_{\epsilon_1}$ and $f_\zeta$ (T08-1: $\ln y$) follow \emph{uniquely} from the global constraint (b)$\,=\,$(a)$\,=0$, given the other nine printed Totals (all confirmed by T08). This route does not use the rows of Tables XVI and XIX, Table~VII, or the iterated integrals behind $f_{\epsilon_1}$ and $f_\zeta$; it confirms the numbers $-\frac25,-\frac{21}{32},+\frac9{32},-\frac1{32}$ independently of how T07 and T08 obtained them.
+\item \textbf{Caveat on attribution.} The constraint has rank 24 out of 55. Other repairs (for instance T12's booking V5b, which moves the correction into $\gamma_1,\gamma_2$) lie in the same solution space. The location of the error in Table~XVI therefore rests on the row-level analyses (T07, T08, G01), not on G02.
+\item \textbf{T04-1.} Within an engine that starts from the printed Lagrangian \eqA{22}, the factor is exactly $+4$, not $-4$, at six off-shell (point, deformation) pairs. On shell at $D=4$ the CC--CC 3-point kernel vanishes for $x\neq x'$. So T04-1 has no nonlocal consequence in \PA; it acts only on local terms, which are absorbed. This agrees with T12's ``moot after T08-1''.
+\end{itemize}
+
+\paragraph{Not tested by G02.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Contact terms. All points have $x\neq x'$. The finite local content of the corrected table ($L_{\rm hid}$, of counterterm form by T11) is G09's.
+\item The overall factor and sign of Table~IV in $-iM^2$; both are invisible because the kernel is zero.
+\item Non-integer $D$, and the exact-$D$ coefficients of the Totals. Only their $D=4$ values enter.
+\item The parts of the full $f_X$ beyond the Totals and logarithms (the dropped analytic terms). That the sum of their images vanishes is an inference: the full kernel is zero (side (a)) and so is DIR(corrected). It holds only if the decomposition identity is exact for the actual propagators, which G01 tested with generic powers.
+\item Combined errors along the 21 non-trivial null directions.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdict}
+\label{G02:verdict}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+Item & Finding & Verdict\\
+\midrule\endhead
+(a) direct kernel at $D=4$, $x\neq x'$ & exactly $0$ from \eqA{13}+\eqA{22} and from \eqA{26} (both placements), three spacelike points and one timelike point & confirms T08-1 premise\\
+Ratio \eqA{13}+\eqA{22} : \eqA{26} & $+4$ exactly off shell; undetermined on shell & T04-1 confirmed\\
+Printed Table~IV & $\GzTwoS\neq0$ ($28$--$53\%$ of largest row); no constant can match (a) & \textbf{fails}\\
+T12 variants V1, V2, LOO & all nonzero & each correction necessary\\
+Corrected Table~IV (T12, V5) and DIR & exactly $0$ = (a) & \textbf{pass}\\
+Printed (66)+(67) & nonzero at $D=4$; zero with the \eqA{60} coefficients & T04-2 confirmed\\
+Inverse problem & unique solution = ledger values of T07-1/T08-1 & refinement (values pinned)\\
+Rank of the global constraint & 24 of 55; no single coefficient invisible & limitation stated\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\paragraph{Code.} \tC\ The folder is \texttt{code/G02/}. All scripts were run one at a time; outputs are in \texttt{expected\_output/}.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \texttt{g02lib.py}: machinery and transcriptions;
+\item \texttt{check\_engine.py}: E1--E7, $\sim35$\,s;
+\item \texttt{check\_G02\_direct.py}: side (a), $\sim3$\,s;
+\item \texttt{check\_G02\_tableIV.py}: side (b), $\sim2$\,min.
+\end{itemize}

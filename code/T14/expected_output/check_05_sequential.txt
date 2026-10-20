@@ -1,0 +1,42 @@
+== (a) contraction (62)-(63) by brute-force index sums, exact rationals ==
+  D = 4: -V V' T^I == printed (62) terms (+ crossed pair, which vanishes by homogeneity): True
+  D = 5: -V V' T^I == printed (62) terms (+ crossed pair, which vanishes by homogeneity): True
+  D = 6: -V V' T^I == printed (62) terms (+ crossed pair, which vanishes by homogeneity): True
+== (b) complete delta content of terms 2, 8, 9 (constant coincident values), momentum space ==
+  term 2 (per unit C_A kappa^2 A_c): local = {'d0^2': -I, 'lap': -I}  remainder numerator = s**2  (only |p|^2: canonical nonlocal part lap^2 iDcf)
+    inner delta part == {d0^2: -i}; outer content == {lap: -i} : True
+  term 8 (per unit kappa^2 B_c): local = {'d0^2': 0, 'lap': -I}  == inner delta part {lap: -i} (no outer content): True
+== (c) fresh canonical delta engine ==
+  d0 d0' iDcf == i delta - lap iDcf : True
+  (c1) inner-delta local parts == (64'), (65), (66') [per kappa^2, A_c, B_c, C_c kept symbolic]: True True True
+  (67') sum, per kappa^2: {'a2Box': -I*k*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2, 'Had0': -I*k*(D - 2)*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2, 'lap': I*k*(D**3*Pc - 6*D**2*Pc + D**2 + 11*D*Pc - 4*D - 6*Pc + 5)/((D - 3)**2*(D - 2)), 'H2a2': 0}
+       == i k {-X a^2Box - (D-2) X H a d0 + (X + 1/(D-2)) lap}, X = C_A Pc + 2/(D-3)^2 : True
+  (c2) group1 + group2 + group3 == full term 2 bracket (identity of (64), lines 2-3): True
+       outer-delta content of groups 1+2 : {'a2Box': 0, 'Had0': 0, 'lap': 0, 'H2a2': I*A_c*D*(2 - D)/4}
+       == -(D(D-2)/4) H^2 a^2 i A_c delta (no other structure) : True
+       printed (64) extra coefficient -(D-2)(3D-8)/4 equals it at D = 4: True ; in general D: difference printed - content = -(D - 4)*(D - 2)/2
+       full term-2 bracket, all delta content (inner + outer): {'a2Box': I*A_c, 'Had0': I*A_c*(D - 2), 'lap': -2*I*A_c, 'H2a2': 0}  == i A_c {a^2 Box + (D-2) H a d0 - 2 lap} : True
+  (c3) -C_C C_c x (groups 1+2) at D = 4, per i H^2 a^2 (units i kappa^2 H^2/(4pi)^2): 8*I*h  == printed +8 : True
+== (d) delta x k ln(aa') piece of term 2 (inner delta only): two equivalent forms ==
+  operator form 2 i C_A k {L[a^2Box + (D-2)Had0 - lap] - H a d0} : True
+  symmetric form i C_A k {ln(aa')[a^2Box + (D-2)Had0 - lap] + H^2 a^2} : True
+== (e) complete local content of the logarithm contributions (terms 1-4) + T13 4-point terms ==
+  term 1: delta part action on f, per i k : 0
+  term 2: delta part action on f, per i k : -2*(D - 1)*(t*lna(t)*Derivative(f(t, x), (t, 2)) + t*lna(t)*Derivative(f(t, x), (x, 2)) - Derivative(f(t, x), t))/(t*(D - 3))
+  term 3: delta part action on f, per i k : 2*lna(t)*Derivative(f(t, x), (x, 2))
+  term 4: delta part action on f, per i k : 2*lna(t)*Derivative(f(t, x), (x, 2))
+  complete local log content == i k {C_A[ln(aa')(d^2 - 2 lap) + H^2a^2] + 2 ln(aa') lap} : True
+  sum with T13's corrected finite 4-point terms, coefficient of each derivative of f:
+     d(f(t, x), t)                -I*k*(D - 4)*(D - 1)*(D + 1)/(2*t*(D - 3))
+     d(f(t, x), (x, 2))           -I*k*(D - 5)*(D - 4)*(D + 1)*lna(t)/(2*(D - 3))
+     d(f(t, x), (t, 2))           I*k*(D - 4)*(D - 1)*(D + 1)*lna(t)/(2*(D - 3))
+  every coefficient carries the factor (D-4), so the sum vanishes at D = 4 : True
+  remainder (canonical nonlocal part) of the log contributions, per k, keys (n, l) = d0^n lap^l iDcf: {(0, 2): -2*(D - 4)*(lna(t) + lna(tp))/(D - 3), (1, 1): 2*(t - tp)/(t*tp*(D - 3))}
+  remainder == k{(C_A - 3) ln(aa') lap^2 + (C_A - 1) H (a - a') d0 lap} iDcf : True ; at D = 4: C_A - 3 = 0 , C_A - 1 = 2
+== (f) T10 row test and d_j shares (units k/H^2), Laurent parts, combination with T13 ==
+  shares agree with (c) : True
+  T10 row test (d5 - 2(D-2) d1, d6 - (D-2)[d2 - (D-2) d1]) = (0, 0)  passes exactly in D: True
+  T14 shares, Laurent (1/eps residue, finite): {'d1': (0, 0), 'd2': (-6, 2), 'd3': (0, 0), 'd4': (6, -3/2), 'd5': (0, 0), 'd6': (-12, -2)}
+  printed (67): d6 - (D-2) d2 = 2*(D - 4) (O(D-4): passes at the order printed);  printed - derived d3 (Laurent): (12, 11)
+  kinetic local shares, 4-point (T13) + 3-point (T14), Laurent: {'d2': (0, 11/2), 'd3': (0, -3), 'd4': (-2, -7/2), 'd6': (0, 11)}
+  Pc coefficient of d2(T13) + d2(T14) = (D - 4)*(D - 1)*(D + 1)/(4*(D - 3))  (vanishes at D = 4, so the d2 and d6 poles cancel)

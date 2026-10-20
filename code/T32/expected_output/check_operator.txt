@@ -1,0 +1,12 @@
+1. (-d_eta^2 - k^2) F(t(eta)) rewritten in t:
+    -k**2*F(t) - (H*Derivative(F(t), t) + Derivative(F(t), (t, 2)))*exp(2*H*t)
+    difference to -a^2 [d_t^2 + 1 H d_t + k^2/a^2] F : 0
+    difference to -a^2 [d_t^2 + 3 H d_t + k^2/a^2] F : 2*H*exp(2*H*t)*Derivative(F(t), t)
+2. general D: [d_t^2+(D-1)H d_t+xi R+k^2/a^2](a^{-(D-2)/2} F) - a^{-(D-2)/2}[d_t^2+H d_t+k^2/a^2]F = 0
+   D = 4: xi R = 2*H**2  (physical-frame CC operator d_t^2 + 3H d_t + 2H^2 + k^2/a^2)
+3. [d_t^2 + 1 H d_t + k^2/a^2] u~0 / u~0 = 0
+3. [d_t^2 + 3 H d_t + k^2/a^2] u~0 / u~0 = -2*I*H*k*exp(-H*t)
+4. [d_t^2 + 3 H d_t + k^2/a^2] u_MMC = 0 ;  u_MMC(eta -> 0) = sqrt(2)*H/(2*k**(3/2))
+5. mass shift m^2: exact u~ ~ a^mu, d mu/d m^2 at m^2 = 0 = -1/H**2
+   operator d_t^2 + 1 H d_t: u~1 = (-m2/H**2) ln a ;  coefficient of m^2 ln a: -1/H**2  matches exact: True
+   operator d_t^2 + 3 H d_t: u~1 = (-m2/(3*H**2)) ln a ;  coefficient of m^2 ln a: -1/(3*H**2)  matches exact: False

@@ -1,0 +1,13 @@
+== T18: functional derivatives of the cubic vertices, Euler-Lagrange operator (sympy) ==
+   couplings kept independent: kappa (kinetic vertex B (21)), kappa_t (conformal vertex B (19))
+D = 3
+  B (24): EL == printed (coupling kappa~): True
+  B (25): EL == printed (coupling kappa~): True
+  B (26): EL == printed (coupling kappa~): False | EL - printed vanishes for kappa_t = kappa (i.e. is prop. to kappa - kappa_t): True  | EL == printed with kappa~ -> kappa: True
+  B (27): EL == printed (coupling kappa~): False | EL - printed vanishes for kappa_t = kappa (i.e. is prop. to kappa - kappa_t): True  | EL == printed with kappa~ -> kappa: True
+D = 4
+  B (24): EL == printed (coupling kappa~): True
+  B (25): EL == printed (coupling kappa~): True
+  B (26): EL == printed (coupling kappa~): False | EL - printed vanishes for kappa_t = kappa (i.e. is prop. to kappa - kappa_t): True  | EL == printed with kappa~ -> kappa: True
+  B (27): EL == printed (coupling kappa~): False | EL - printed vanishes for kappa_t = kappa (i.e. is prop. to kappa - kappa_t): True  | EL == printed with kappa~ -> kappa: True
+Conclusion: (24), (25) agree as printed; (26), (27) agree only with the kinetic coupling kappa of (21).

@@ -1,0 +1,75 @@
+INPUTS (Paper A arXiv:1409.7753v2 unless stated)
+  13       A (13), p. 3                                   -i M^2_3pt(x;x') == < i dS/dphi(x) * i dS/dphi(x') >_0   (free-theory expectation value)
+  16       A (16), p. 3                                   g~_{mu nu} = eta_{mu nu} + kappa h_{mu nu},  phi~ == phi  (all fields are the rescaled ones)
+  22       A (22), p. 4                                   L_3pt = -kappa_t phi^2 ( -h^{,mu}_{,mu} + h^{mu nu}_{,mu nu} ) == L_3a + L_3b
+  kappa_t  A (19) (definition after it), p. 4; B (19), p. 4 kappa*(D - 2)/(8*D - 8)
+  31       A (31), p. 5                                   ghat_{mu nu} = a^2 eta_{mu nu},  Rhat = D(D-1)H^2
+  32       A (32), p. 5                                   etabar_{mu nu} = eta_{mu nu} + delta^0_mu delta^0_nu,  deltabar^mu_nu = delta^mu_nu - delta^mu_0 delta^0_nu
+  33       A (33), p. 5                                   y = a a' H^2 { |x-x'|^2 - (|eta-eta'| - i delta)^2 },  a = -1/(H eta)
+  34       A (34), p. 5                                   H**(D - 2)*(4/y)**(D/2 - 1)*gamma(D/2 - 1)/(4*pi)**(D/2)
+  41_43    A (41)-(43), p. 6                              i[_{mu nu} Delta_{rho sigma}](x;x') = sum_{I=A,B,C} [_{mu nu} T^I_{rho sigma}] i Delta_I(x;x'),  D_I i Delta_I = i delta^D
+  44       A (44), p. 6                                   T^A_{mu nu rho sigma} = 2 etabar_{mu(rho} etabar_{sigma)nu} - 2/(D-3) etabar_{mu nu} etabar_{rho sigma}
+  45       A (45), p. 6                                   T^B_{mu nu rho sigma} = -4 delta^0_(mu etabar_nu)(rho delta^0_sigma)
+  46       A (46), p. 6                                   T^C_{mu nu rho sigma} = 2/((D-3)(D-2)) [(D-3) delta^0_mu delta^0_nu + etabar_{mu nu}] [(D-3) delta^0_rho delta^0_sigma + etabar_{rho sigma}]
+  47       A (47), p. 6                                   i Delta_A(x;x') = A(y) + k ln(a a')
+  48_50    A (48)-(50), p. 6                              A(y), i Delta_B = B(y), i Delta_C = C(y): functions of y only (series in y); only this property is used in T04
+  63       A (63), p. 8                                   i Delta_cf = Gamma(D/2-1)/(4 pi)^(D/2) (4/Dx^2)^(D/2-1) = (a a')^(D/2-1) F(y)
+
+T^I component arrays: T_components(Dv) (literal transcription of A (32), (44)-(46)).
+
+PRINTED TARGETS (comparison only)
+  23       A (23), p. 4                             -iM^2_3pt = < i dS3a/dphi(x) i dS3a/dphi(x') + i dS3a(x) i dS3b(x') + i dS3b(x) i dS3a(x') + i dS3b(x) i dS3b(x') >_0
+  24       A (24), p. 4                             dS_3a/dphi(x) = -kappa_t [ -2 phi(x) d_mu d^mu h(x) ]
+  25       A (25), p. 4                             dS_3b/dphi(x) = -kappa_t [ 2 phi(x) d_mu d_nu h^{mu nu}(x) ]
+  26       A (26), p. 4                             -iM^2_3pt = -kappa_t^2 i Delta_cf { d^2 d'^2 i[^a_a Delta^b_b] - [d_mu d_nu d'^2 + d'_mu d'_nu d^2] i[^a_a Delta^{mu nu}] + d_mu d_nu d'_a d'_b i[^{mu nu} Delta^{ab}] }
+  27       A (27), p. 5                             i Delta_cf(x;x') = < phi(x) phi(x') >_0
+  60       A (60), p. 8                             
+  61       A (61), p. 8                             d'_i = -d_i,  nabla'^2 = nabla^2,  d^2 = -d_0^2 + nabla^2
+  64       A (64), p. 8 and text                    i Delta_{A,B,C} == A(y), B(y), C(y)  (de Sitter breaking term of i Delta_A dropped)
+  65       A (65), p. 8                             F d0^2 d0'^2 A,  F nabla^4 A,  F nabla^2 [d0^2 + d0'^2] A,  F nabla^2 d0 d0' A
+  66       A (66), p. 9                             -iM^2_3pt = -kappa_t^2 (aa')^(D/2-1) { C1a F d0^2 d0'^2 A + C2a F nabla^4 A + C3a F nabla^2 [d0^2+d0'^2] A + Cb F nabla^2 d0 d0' B + C1c F d0^2 d0'^2 C + C2c F nabla^4 C + C3c F nabla^2 [d0^2+d0'^2] C }
+  67       A (67), p. 9                             
+  134      A (134), p. 18                           T^A + T^B + T^C = 2 eta_{mu(rho} eta_{sigma)nu} - 2/(D-2) eta_{mu nu} eta_{rho sigma}
+  B20      B (20), p. 4 (arXiv:1704.05880v3)        identical to A (26), including the prefactor -kappa_t^2 and the index placement
+  B24_25   B (24)-(25), p. 5                        identical to A (24)-(25) (explicit factors 2)
+  B28      B (28), p. 5                             cross part: kappa_t^2 { 2 d'_mu[ d'_nu iDcf d_rho d^rho i[^{mu nu} Delta^g_g] ] - ... }
+
+  printed (26)/(60)/(66)/B(20) prefactor : -kappa**2*(D - 2)**2/(8*D - 8)**2
+  printed (67):
+     C1a  = (4 - 4*D)/(D - 3)
+     C2a  = (4 - 2*D)/(D - 3)
+     C3a  = (4*D - 8)/(D - 3)
+     Cb   = 4
+     C1c  = 2*(D - 2)/(D - 3)
+     C2c  = 2/((D - 3)*(D - 2))
+     C3c  = (D - 1)/((D - 3)*(D - 2))
+  printed (60) bracket (per I, operator placeholders d0, d0p, L):
+     A : 2*(-D*L**2 + 2*D*L*d0**2 + 2*D*L*d0p**2 - 2*D*d0**2*d0p**2 + 2*L**2 - 4*L*d0**2 - 4*L*d0p**2 + 2*d0**2*d0p**2)/(D - 3)
+     B : 4*L*d0*d0p
+     C : 2*(D*d0**2 - L - d0**2)*(D*d0p**2 - L - d0p**2)/((D - 3)*(D - 2))
+
+SEQUENTIAL PASS: ledger status of the T04 inputs
+  T01-1     A (12) label (sqrt(-g~)R~, not R~): not a T04 input; the linear term kappa R1 of (15)/(22) is confirmed
+  T01-2a    A (2)/B (1) curvature term: not a T04 input
+  T01-2b    B (1) index: not a T04 input
+  T01-2c    READING: (26)/(66) is the rescaled-frame kernel M~^2 of phi~ = a^(D/2-1) phi; physical M^2 = (aa')^(D/2-1) M~^2 (no value change)
+  T01-out4  READING: definition -iM~^2 = <i dS3/dphi~(x) i dS3/dphi~(x')>_0 (= A (13)); T01 already states the CC-CC exchange is -4 kappa_t^2 <phi~phi~'>_0 <R1 R1'>_0 (hand-off to T04, not a ledger entry)
+  T02-1     B (29) background: not a T04 input (A (31) is used)
+  T02-2     READING: in A (49)-(50) i Delta_cf means F(y); T04 uses only that A, B, C are functions of y with the leading term F(y) -- true only in this reading; (aa')^(D/2-1) multiplies the scalar line only
+  T02-3     B (18)/A (20) trace notation: A (20) used only as <h h'> = i[Delta] (no value change)
+  T02-4     READING: i Delta_A = A(y) + k ln(aa'); the label of A (64) is the inherited item T02-4; dropping k ln(aa') in the 3-pt part is exact (T04 target, confirmed)
+  T02-out5  delta rule [d0 d0' G]_sing = i a^(2-D) delta^D for G = A, B, C: hand-off "contact terms of A (60)" ruled on in T04 (they multiply F(y) and vanish in dim. reg.)
+  T03-1..6  4-point part: not T04 inputs
+  T03-out7  frame split of the 4-point vertex: pointer only; the cubic split into kinetic and conformal parts is frame dependent in the same way (A (66) is the rescaled-frame CC-CC part)
+  T09-1..2  A (114): downstream of T04 (T11/T12), not T04 inputs
+  T10-1..9  counterterms: downstream of T04, not T04 inputs; T10-4/T10-5 hand-off numbers for Paper A scale with the T04-1 factor (X6 - 2 X2 = -1/5, or 0 with the corrected gamma2 entry)
+  T13-1..7c Paper B kinetic 4-point part (B (17), (52)-(57)): not T04 inputs
+  T13-out   coincidence limits and the ln(aa') delta rule (Lemma B): not used; in T04 k ln(aa') is annihilated before any delta function appears, and no delta term survives multiplication by F(y)
+  CORRECTED_INPUTS equal the printed INPUTS in value: True
+     reading of 13    : rescaled-frame kernel of phi~ (ledger T01-2c; T01 corrected output 4)
+     reading of 47    : k ln(aa') kept in i Delta_A (ledger T02-4)
+     reading of 48_50 : i Delta_cf in (49)-(50) = F(y) (ledger T02-2)
+
+DOWNSTREAM PRINTED ITEMS (propagation statements only)
+  A_TableIV  A Table IV, p. 16 (arXiv:1409.7753v2), re-typed from a 150 dpi render;  Coef. of kappa_t^2 H^4/(4 pi)^4,  kappa_t = (D-2) kappa/(8(D-1));  enters as "+Table IV" in A (123), (129);  13 rows
+  C_TableI   C Table I, p. 10 (arXiv:1708.01831v3), re-typed separately from a 130 dpi render;  Coeff. of kappa_t^2 H^4/(4 pi)^4, with kappa_t^2 = ((D-2)/(8(D-1)))^2 kappa^2 (C, Appendix A sentence; Erratum E, item 3, keeps this for Table I);  enters as "+Table I" in C (11), (34), (43);  13 rows

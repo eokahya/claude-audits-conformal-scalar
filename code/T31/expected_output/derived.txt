@@ -1,0 +1,73 @@
+=== key integrals from: printed  (entries in kappa^2 units: weights 1/144, 1, 1/12 included) ===
+Table VIII:
+   row 1: a[(0) ln a + (0)]   [a^0 part: -L_a**2/20 + 7*L_a/20 - 21/40 + pi**2/30]
+   row 2: a[(0) ln a + (0)]   [a^0 part: -L_a**2/8 + 13*L_a/15 - 311/240 + pi**2/12]
+   row 3: a[(0) ln a + (0)]   [a^0 part: 89*L_a**2/240 - 41*L_a/16 - 89*pi**2/360 + 439/120]
+   row 4: a[(0) ln a + (0)]   [a^0 part: -43*L_a**2/240 + 71*L_a/48 - 147/80 + 43*pi**2/360]
+   row 5: a[(1/20) ln a + (-9/40)]
+   row 6: a[(11/40) ln a + (-43/40)]
+   row 7: a[(-1/2) ln a + (101/48)]
+   row 8: a[(3/20) ln a + (-83/120)]
+   Total : a[(-1/40) ln a + (9/80)]
+Table IX:
+   row 1: a[(0) ln a + (0)]   [a^0 part: -4*L_a**2/3 + 28*L_a/3 - 14 + 8*pi**2/9]
+   row 2: a[(0) ln a + (0)]   [a^0 part: 3*L_a**2 - 18*L_a - 2*pi**2 + 51/2]
+   row 3: a[(0) ln a + (0)]   [a^0 part: -25*L_a**2 + 128*L_a - 359/2 + 50*pi**2/3]
+   row 4: a[(0) ln a + (0)]   [a^0 part: 67*L_a**2 - 122*L_a - 44*pi**2/3 + 136]
+   row 5: a[(4/3) ln a + (-6)]
+   row 6: a[(-14/3) ln a + (58/3)]
+   row 7: a[(-2/3) ln a + (2/3)]
+   row 8: a[(4) ln a + (-17/2)]
+   Total : a[(0) ln a + (11/2)]
+Table X:
+   row 1: a[(0) ln a + (0)]   [a^0 part: 0]
+   row 2: a[(0) ln a + (0)]   [a^0 part: 9*L_a**2/2 - 27*L_a - 3*pi**2 + 153/4]
+   row 3: a[(0) ln a + (0)]   [a^0 part: 63*L_a**2/2 - 443*L_a/3 - 21*pi**2 + 823/4]
+   row 4: a[(0) ln a + (0)]   [a^0 part: -76*L_a**2/3 + 413*L_a/3 - 565/3 + 152*pi**2/9]
+   row 5: a[(-2/3) ln a + (3)]
+   row 6: a[(28/3) ln a + (-113/3)]
+   row 7: a[(-89/3) ln a + (649/6)]
+   row 8: a[(21) ln a + (-115/2)]
+   Total : a[(0) ln a + (16)]
+(E1) late-time value (Box^3/H^2): -4*L_a**2/3 + 28*L_a/3 - 14 + 8*pi**2/9
+(E2) late-time value          : 4*L_a*a/3 - 6*a
+=== key integrals from: engine  (entries in kappa^2 units: weights 1/144, 1, 1/12 included) ===
+Table VIII:
+   row 1: a[(0) ln a + (0)]   [a^0 part: -L_a**2/20 + 7*L_a/20 - 21/40 + pi**2/30]
+   row 2: a[(0) ln a + (0)]   [a^0 part: -L_a**2/8 + 13*L_a/15 - 311/240 + pi**2/12]
+   row 3: a[(0) ln a + (0)]   [a^0 part: 89*L_a**2/240 - 41*L_a/16 - 89*pi**2/360 + 439/120]
+   row 4: a[(0) ln a + (0)]   [a^0 part: -43*L_a**2/240 + 71*L_a/48 - 147/80 + 43*pi**2/360]
+   row 5: a[(1/20) ln a + (-9/40)]   [a^0 part: -L_a**2/40 - 3*L_a/40 + 7/80 + pi**2/60]
+   row 6: a[(11/40) ln a + (-43/40)]   [a^0 part: -11*L_a**2/80 - 3*L_a/10 + 69/160 + 11*pi**2/120]
+   row 7: a[(-1/2) ln a + (101/48)]   [a^0 part: L_a**2/4 - 5*L_a/48 - pi**2/6 - 41/32]
+   row 8: a[(3/20) ln a + (-83/120)]   [a^0 part: -3*L_a**2/40 + 29*L_a/120 + 19/120 + pi**2/20]
+   Total : a[(-1/40) ln a + (9/80)]
+Table IX:
+   row 1: a[(0) ln a + (0)]   [a^0 part: -4*L_a**2/3 + 28*L_a/3 - 14 + 8*pi**2/9]
+   row 2: a[(0) ln a + (0)]   [a^0 part: 3*L_a**2 - 18*L_a - 2*pi**2 + 51/2]
+   row 3: a[(0) ln a + (0)]   [a^0 part: -25*L_a**2 + 128*L_a - 359/2 + 50*pi**2/3]
+   row 4: a[(0) ln a + (0)]   [a^0 part: 67*L_a**2 - 122*L_a - 44*pi**2/3 + 136]
+   row 5: a[(4/3) ln a + (-6)]   [a^0 part: -2*L_a**2/3 - 2*L_a + 7/3 + 4*pi**2/9]
+   row 6: a[(-14/3) ln a + (58/3)]   [a^0 part: 7*L_a**2/3 + 4*L_a - 14*pi**2/9 - 19/2]
+   row 7: a[(-2/3) ln a + (2/3)]   [a^0 part: L_a**2/3 + 2*L_a - 2*pi**2/9 + 3/2]
+   row 8: a[(4) ln a + (-17/2)]   [a^0 part: -2*L_a**2 - 7*L_a/2 - 3/4 + 4*pi**2/3]
+   Total : a[(0) ln a + (11/2)]
+Table X:
+   row 1: a[(0) ln a + (0)]   [a^0 part: 0]
+   row 2: a[(0) ln a + (0)]   [a^0 part: 9*L_a**2/2 - 27*L_a - 3*pi**2 + 153/4]
+   row 3: a[(0) ln a + (0)]   [a^0 part: 63*L_a**2/2 - 443*L_a/3 - 21*pi**2 + 823/4]
+   row 4: a[(0) ln a + (0)]   [a^0 part: -76*L_a**2/3 + 413*L_a/3 - 565/3 + 152*pi**2/9]
+   row 5: a[(-2/3) ln a + (3)]   [a^0 part: L_a**2/3 + L_a - 2*pi**2/9 - 7/6]
+   row 6: a[(28/3) ln a + (-113/3)]   [a^0 part: -14*L_a**2/3 - 9*L_a + 17 + 28*pi**2/9]
+   row 7: a[(-89/3) ln a + (649/6)]   [a^0 part: 89*L_a**2/6 + 21*L_a/2 - 89*pi**2/9 - 51]
+   row 8: a[(21) ln a + (-115/2)]   [a^0 part: -21*L_a**2/2 - 11*L_a/2 + 5/2 + 7*pi**2]
+   Total : a[(0) ln a + (16)]
+(E1) late-time value (Box^3/H^2): -4*L_a**2/3 + 28*L_a/3 - 14 + 8*pi**2/9
+(E2) late-time value          : 4*L_a*a/3 - 6*a
+=== sum VIII + IX + X of the kappa^2-normalized Totals, for the candidate cross weights ===
+   ktt^2/kappa^2 = 1/12:  X Total a[(0) ln a + (16)],  sum a[(-1/40) ln a + (1729/80)]
+   ktt^2/kappa^2 = 1/144:  X Total a[(0) ln a + (4/3)],  sum a[(-1/40) ln a + (1667/240)]
+=== raw entries (no coupling ratio; units of each table's own coupling) ===
+Table VIII: 5: a[(36/5) ln a + (-162/5)]; 6: a[(198/5) ln a + (-774/5)]; 7: a[(-72) ln a + (303)]; 8: a[(108/5) ln a + (-498/5)]; Total a[(-18/5) ln a + (81/5)]
+Table IX: 5: a[(4/3) ln a + (-6)]; 6: a[(-14/3) ln a + (58/3)]; 7: a[(-2/3) ln a + (2/3)]; 8: a[(4) ln a + (-17/2)]; Total a[(0) ln a + (11/2)]
+Table X: 5: a[(-8) ln a + (36)]; 6: a[(112) ln a + (-452)]; 7: a[(-356) ln a + (1298)]; 8: a[(252) ln a + (-690)]; Total a[(0) ln a + (192)]

@@ -1,0 +1,26 @@
+=== (A) bracket of (66) at D = 4, exact
+  coefficients from (60) at D=4: {'C1a': -12, 'C2a': -4, 'C3a': 8, 'Cb': 4, 'C1c': 9, 'C2c': 1, 'C3c': -3}
+  B4 with the (60) coefficients, simplified: 0
+  ln-y part alone (only A contributes):  numerically at 3 points: [-344.064000000000000000000000000, -408.543088660432653427979023225, 3305.88476709241172051089406461]
+  1/y parts alone (A -> F):               numerically at 3 points: [344.064000000000000000000000000, 408.543088660432653427979023225, -3305.88476709241172051089406461]
+  sum of the two (must be 0):             0
+  control, printed (67) C1c, C3c (= 4 , 3/2 ): numerically at 3 points: [8752.49664000000000000000000000, 2821.58224885675384164263859109, -186364.021317265910720827563939]
+  control, A only: numerically at 3 points: [1710.48960000000000000000000000, 1966.67894442999221393448296473, 2984.90593784150672768253534595]
+  control, B only: numerically at 3 points: [-7597.42464000000000000000000000, -1490.27213642290054457659198233, 187403.116336643749495501425014]
+  control, C only: numerically at 3 points: [5886.93504000000000000000000000, -476.406808007091669357890982407, -190388.022274485256223183960360]
+
+  RESULT (A): bracket of (66) vanishes identically at D = 4 for x != x': True
+
+=== (B) H^0 ("n = 0") parts of the local basis S1..S9 (fixed a), and the symmetric kernels without them
+  S1: H^0 part = k2**2*f(t)/a0**2 + 2*k2*Derivative(f(t), (t, 2))/a0**2 + Derivative(f(t), (t, 4))/a0**2
+  S2: H^0 part = 0
+  S3: H^0 part = 0
+  S4: H^0 part = 0
+  S5: H^0 part = 0
+  S6: H^0 part = 0
+  S7: H^0 part = k2**2*f(t)/a0**2 + k2*Derivative(f(t), (t, 2))/a0**2
+  S8: H^0 part = k2**2*f(t)/a0**2
+  S9: H^0 part = 0
+  x1 S1 + x7 S7 + x8 S8 has zero H^0 part only for: [{x1: 0, x7: 0, x8: 0}]
+  general symmetric kernel with x1 = x7 = x8 = 0: {'S2': y2, 'S3': y3, 'S4': y4, 'S6': y2*(D - 2)}
+  = y2 (S2 + (D-2) S6) + y3 S3 + y4 S4 = y2 V[P2] + y3 V[P3] + y4 V[P4]  (T10 counterterm vertices)

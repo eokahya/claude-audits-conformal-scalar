@@ -1,0 +1,48 @@
+== T18 (sequential pass, resumed): delta-function sources of the twelve terms of (B.104') ==
+kink convention of B (60); spatial derivatives are labels; outer spatial derivatives act after the fact
+
+term  1 (3K): outer d_i, inner d_i on iDcf, Z = didi on iDelta_A -> delta classes: none
+term  1 (K3): outer d_i, inner d_i on iDcf, Z = didi on iDelta_A -> delta classes: none
+term  2 (3K): outer d_i, inner d_i on iDcf, Z = d0d0 on iDelta_A -> delta classes: ['G']
+        G : 2*S_i(0)*Subs(Derivative(G_none(_xi_1, t, t), _xi_1), _xi_1, 0)   [scalar line at coincidence: True]
+term  2 (K3): outer d_i, inner d_i on iDcf, Z = d0d0 on iDelta_A -> delta classes: ['G']
+        G : 2*S_i(0)*Subs(Derivative(G_none(_xi_1, t, t), _xi_1), _xi_1, 0)   [scalar line at coincidence: True]
+term  3 (K3): outer d_0, inner d_0 on iDcf, Z = didi on iDelta_A,C -> delta classes: ['S']
+        S : 2*G_ii(0, t, t)*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, 0)
+term  4 (3K): outer d_0, inner d_0 on iDcf, Z = didi on iDelta_A,C -> delta classes: ['S']
+        S : 2*G_ii(0, t, t)*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, 0)
+term  5 (K3): outer d_0, inner d_0 on iDcf, Z = d0d0 on iDelta_A-C -> delta classes: ['S', 'G', 'SG', "d'"]
+        S : 2*(Subs(Derivative(G_none(0, t, _xi_3), (_xi_3, 2)), _xi_3, t) + Subs(Derivative(G_none(_xi_1, t, t), (_xi_1, 2)), _xi_1, 0))*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, 0)
+        G : 2*Subs(Derivative(G_none(_xi_1, t, t), _xi_1), _xi_1, 0)*Subs(Derivative(S_none(_xi_1), (_xi_1, 2)), _xi_1, 0)   [scalar line at coincidence: True]
+        SG: 4*dG*dS*Subs(Derivative(G_none(_xi_1, t, tp), _xi_1), _xi_1, AbsG(t - tp))*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, AbsS(t - tp))
+        d': 2*dG1*SgnS(t - tp)*Subs(Derivative(G_none(_xi_1, t, tp), _xi_1), _xi_1, AbsG(t - tp))*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, AbsS(t - tp))
+term  6 (3K): outer d_0, inner d_0 on iDcf, Z = d0d0 on iDelta_A-C -> delta classes: ['S', 'G', 'SG', "d'"]
+        S : 2*(Subs(Derivative(G_none(0, _xi_2, t), (_xi_2, 2)), _xi_2, t) + Subs(Derivative(G_none(_xi_1, t, t), (_xi_1, 2)), _xi_1, 0))*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, 0)
+        G : 2*Subs(Derivative(G_none(_xi_1, t, t), _xi_1), _xi_1, 0)*Subs(Derivative(S_none(_xi_1), (_xi_1, 2)), _xi_1, 0)   [scalar line at coincidence: True]
+        SG: 4*dG*dS*Subs(Derivative(G_none(_xi_1, t, tp), _xi_1), _xi_1, AbsG(t - tp))*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, AbsS(t - tp))
+        d': 2*dG1*SgnS(t - tp)*Subs(Derivative(G_none(_xi_1, t, tp), _xi_1), _xi_1, AbsG(t - tp))*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, AbsS(t - tp))
+term  7 (K3): outer d_0, inner d_i on iDcf, Z = did0 on iDelta_B -> delta classes: ['G']
+        G : -2*S_i(0)*Subs(Derivative(G_i(_xi_1, t, t), _xi_1), _xi_1, 0)   [scalar line at coincidence: True]
+term  8 (3K): outer d_0, inner d_i on iDcf, Z = did0 on iDelta_B -> delta classes: ['G']
+        G : -2*S_i(0)*Subs(Derivative(G_i(_xi_1, t, t), _xi_1), _xi_1, 0)   [scalar line at coincidence: True]
+term  9 (K3): outer d_i, inner d_0 on iDcf, Z = did0 on iDelta_B -> delta classes: none
+term 10 (3K): outer d_i, inner d_0 on iDcf, Z = did0 on iDelta_B -> delta classes: none
+term 11 (K3): outer d_i, inner d_j on iDcf, Z = didj on iDelta_A -> delta classes: none
+term 12 (3K): outer d_i, inner d_j on iDcf, Z = didj on iDelta_A -> delta classes: none
+
+class S  (scalar-line kink x graviton line at coincidence; survives): [3, 4, 5, 6]  expected [3, 4, 5, 6]
+class G  (graviton-line kink x scalar line at coincidence; 0 in dim reg): [2, 5, 6, 7, 8]  expected [2, 5, 6, 7, 8]
+classes SG, d' (delta(0), or outer derivative of the inner delta; 0 in dim reg): [5, 6]  expected [5, 6]
+terms without any delta: [1, 9, 10, 11, 12]  expected [1, 9, 10, 11, 12]
+
+term 4, class S coefficient: 2*G_ii(0, t, t)*Subs(Derivative(S_none(_xi_1), _xi_1), _xi_1, 0)  [= 2 S'(0) G_ii(0,t,t): True]
+  = 2 S'(0) x [graviton factor at coincidence]; with 2 S'(0) delta(t-t') = -i delta^D (flat kink, check_seq_hidden_delta (a)) this is -i [nabla^2 i Delta_I](x;x) delta^D, the hidden delta of the chapter.
+term 7, class G coefficient: -2*S_i(0)*Subs(Derivative(G_i(_xi_1, t, t), _xi_1), _xi_1, 0)  [= -2 S_i(0) G_i'(0): True]
+  multiplies S_i(0) = [d_i i Delta_cf] at coincidence (odd in Delta x, pure D-dependent power): 0 in dim reg.
+
+consequence: every graviton-line delta (inner, terms 2, 5, 6; outer-inner, terms 7, 8) multiplies the scalar
+line or its derivatives at coincidence and vanishes in dimensional regularization, so B (108) = 0 holds
+independently of the A-C cancellation of (106)-(107); the only surviving deltas are the class-S (hidden)
+deltas of terms 3-6, which belong to the normal and log parts.
+
+all checks passed: True

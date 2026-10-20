@@ -1,0 +1,33 @@
+== INPUTS ==
+  k45        [B (45), p. 6]  H**(D - 2)*gamma(D - 1)/((4*pi)**(D/2)*gamma(D/2))   (i Delta_A = A(y) + k ln(aa'); k -> H^2/(8 pi^2) at D = 4 (stated after (68)))
+  box55      [B (55), p. 7]  Box = -a^-2 d_0^2 - (D-2) H a^-1 d_0 + a^-2 Lap
+  rules56    [B (56), p. 8]  d'_i = -d_i, Lap' = Lap, d^2 = -d_0^2 + Lap
+  F58        [B (58) (= (32)), p. 8]  H**(D - 2)*(4/y)**(D/2 - 1)*gamma(D/2 - 1)/(4*pi)**(D/2)   (i Delta_cf = Gamma(D/2-1)/(4pi)^(D/2) (4/Dx^2)^(D/2-1) = (aa')^(D/2-1) F(y): a FLAT function of Delta x)
+  F_norm     [B (58)]  4**(D/2 - 1)*H**(D - 2)*gamma(D/2 - 1)/(4*pi)**(D/2)
+  F_power    [B (58)]  1 - D/2
+  delta60    [B (60), p. 8 (with (41) / flat propagator equation)]  1   (d_0 d'_0 i Delta_cf = i delta^D - Lap i Delta_cf exactly (flat d^2 i Delta_cf = i delta^D); coefficient of i delta^D)
+  s62        [B (62), p. 8]  (-1, C_A, -1, -1)   (signs/coefficients of terms 1-4)
+  CA63       [B (63), p. 8]  (D - 1)/(D - 3)
+  c73        [B (73), p. 11 (= KW07 (I.86))]  (1 - D, 1/2)
+  c74        [B (74), p. 11 (= KW07 (I.88))]  (1, D - 1, -1/2)
+  I84        [B (84), p. 12]  I[f](y) = int^y dy' f(y')  (integration variable y)
+== PRINTED TARGETS (not inputs) ==
+  68      [B (68), p. 10]
+      nonlocal: -B6*L
+      local: 0
+  69      [B (69), p. 10]
+      nonlocal: B1*(-15*L - 24) + B2*(9*L/2 + 6)
+      local: -6*LH2a2 + 6*LHad0 - 3*LLap + 3*LaBox
+  70      [B (70), p. 10 (Lap read as acting on the whole bracket, as (72) requires)]
+      nonlocal: (1 - 2*L)*(P3 + Q3)
+      local: LLap
+  71      [B (71), p. 10]
+      nonlocal: (1 - 2*L)*(P4 + Q4)
+      local: LLap
+  72      [B (72), p. 10]
+      nonlocal: B1*(-15*L - 24) + B2*(9*L/2 + 6) + B5*(L - 1/2) - B6*L - (6*B3 + 4*B3y)*(L - 1/2) - (2*B4 + 2*B4y)*(L - 1/2)
+      local: -6*LH2a2 + 6*LHad0 - LLap + 3*LaBox
+  75      [B (75), p. 11]
+      expr: H**2/(16*pi**2*x)
+  TableI  [B Table I, p. 11]
+      rows: {"(aa')^3 H^4": -30*L/x - 48/x, "(aa')^2 H^2 Lap": L*(9*log(x) + 20/x) + 12*log(x) - 10/x, "(aa')(a^2+a'^2) H^2 Lap": 12*L/x - 6/x, "(aa') Lap^2": L*(2*log(x) - 2/x) - log(x)}

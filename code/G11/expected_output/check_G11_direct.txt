@@ -1,0 +1,49 @@
+G11 part (a): definition (13) versus printed formal expressions; direct D = 4 kernel
+H = 3/2, x' = (1/7, -2/5, 3/11), a' = 6/5; kappa = 1, kappa~ = 1/12; kernels in units N^2 = H^4/(4pi)^4
+
+E0: T^A + T^B + T^C = flat de Donder tensor at D = 4: bad components = 0
+
+E1: off shell (A -> A + y, C -> 1.01 C); exact differences  definition - lambda x printed
+  P1  CC: def = -251.041381324  vs 4*A(26) -> diff 0 | KK: def = -354.805522396 vs B(22) -> diff 0 | cross: def = -1156.93361221 vs 12*B(28) -> diff 0
+      rational-part ratios: CC/A(26) = 4, KK/B(22) = 1, cross/B(28) = 12
+  P2  CC: def = -349.987785748  vs 4*A(26) -> diff 0 | KK: def = -25146.6250919 vs B(22) -> diff 0 | cross: def = -60193.5268545 vs 12*B(28) -> diff 0
+      rational-part ratios: CC/A(26) = 4, KK/B(22) = 1, cross/B(28) = 12
+  P3  CC: def = -0.240564400118  vs 4*A(26) -> diff 0 | KK: def = 5.38338155619 vs B(22) -> diff 0 | cross: def = 1.18594553710 vs 12*B(28) -> diff 0
+      rational-part ratios: CC/A(26) = 4, KK/B(22) = 1, cross/B(28) = 12
+  E1 verdict: lambda_CC = 4, lambda_KK = 1, lambda_X = 12 exactly at all points: True
+  (t = 1 s)
+
+E2: on shell (actual D = 4 propagators): exact comparison with the closed forms
+  P1: a = 2, a' = 6/5, y = 3821/1500
+     log/cA coefficients all zero: True
+     CC   = 0
+     KK   = -2476.81295974555   (closed form -2476.81295974555; residual 0)
+     X    = -1392.93249027435   (kappa kappa~ x closed form -1392.93249027435; residual 0); 3K - K3 = 0
+  P2: a = 1, a' = 6/5, y = 6521/12000
+     log/cA coefficients all zero: True
+     CC   = 0
+     KK   = -27353.7895535302   (closed form -27353.7895535302; residual 0)
+     X    = -58340.4123243759   (kappa kappa~ x closed form -58340.4123243759; residual 0); 3K - K3 = 0
+  P3: a = 1/3, a' = 6/5, y = 7421/1440
+     log/cA coefficients all zero: True
+     CC   = 0
+     KK   = -2.56514193917921   (closed form -2.56514193917921; residual 0)
+     X    = -0.538196773479796   (kappa kappa~ x closed form -0.538196773479796; residual 0); 3K - K3 = 0
+  P4(timelike): a = 3, a' = 6/5, y = -10179/16000
+     log/cA coefficients all zero: True
+     CC   = 0
+     KK   = -2139337.37845119   (closed form -2139337.37845119; residual 0)
+     X    = -620831.524593161   (kappa kappa~ x closed form -620831.524593161; residual 0); 3K - K3 = 0
+  E2 verdict: CC = 0, KK = T24 (1), cross = kappa kappa~ T26 (1), 3K = K3, logs cancel: True
+  (t = 1 s)
+
+E3: total nonlocal kernel K = CC + cross + KK, units kappa^2 N^2 (kappa~ = kappa/12)
+  P1: K = -824879572992000000/213161197201681 = -3869.7454500199014546
+  P2: K = -154955943641088000000/1808243034480481 = -85694.201877906177620
+  P3: K = -9411934700961792/3032841585280081 = -3.1033387126590081328
+
+SUMMARY
+  E0 de Donder sum: ok
+  E1 (formal prefactors, off shell): definition = 4 x A (26), 1 x B (22), (kappa/kappa~) x B (28): True
+  E2 (on shell): CC = 0, KK and cross equal the T24/T26 closed forms with weights kappa^2 and kappa kappa~: True
+  runtime 1 s

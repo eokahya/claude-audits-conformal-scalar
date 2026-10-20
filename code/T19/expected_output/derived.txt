@@ -1,0 +1,57 @@
+== general D (units kappa~^2 k H^2) ==
+   c2, c5, c6               : (-4, (4*D - 4)/(D - 3), (4*D - 4)/(D - 3))
+   nonlocal coef of (aa')^(D/2-1) a^2  Lap F : 8/(D - 3)
+   nonlocal coef of (aa')^(D/2-1) a'^2 Lap F : 8/(D - 3)
+   local coef of i a^2 delta^D              : 8*(1 - D)/(D - 3)  -> D=4: -24
+   k(D=4) = H**2/(8*pi**2)    F(D=4) = H**2/(4*pi**2) * y^ -1
+== D = 4, term by term (units kappa~^2 k; local in units i kappa~^2 k) ==
+   (109) derived nonlocal: -4*E2   local: 0
+         printed nonlocal: -4*E2   local: 0
+         mass dimensions of the terms: derived [6]  printed [6]
+         nonlocal equal (exact, explicit a, a', y): True
+   (110) derived nonlocal: 24*G1 + 24*T5bc + 12*T5cc   local: -12*LH2a2
+         printed nonlocal: 24*G1 + 24*T5b + 12*T5c   local: 0
+         mass dimensions of the terms: derived [6]  printed [4, 6]
+         nonlocal equal (exact, explicit a, a', y): False
+   (111) derived nonlocal: 24*G1 + 24*T6bc + 12*T6cc   local: -12*LH2a2
+         printed nonlocal: 24*G1 + 24*T6b + 12*T6c   local: 0
+         mass dimensions of the terms: derived [6]  printed [4, 6]
+         nonlocal equal (exact, explicit a, a', y): False
+   G form of the derived (110), (111): {'110': "12 * H^2 a'^2 Lap[(aa')F]  - 12 i H^2 a^2 delta", '111': "12 * H^2 a^2 Lap[(aa')F]  - 12 i H^2 a^2 delta"}
+== D = 4 total ==
+   derived (112'):  nonlocal 8*E2    local -24*LH2a2 [i kappa~^2 k]
+   printed (112) :  nonlocal -12*E1I - 4*E2 + 120*G1 + 48*G1y + 24*G2y    local 0
+   nonlocal equal: False
+   derived total = sum of derived (109)-(111): True
+   derived nonlocal, explicit (units kappa~^2 k): 4*H**6*a*ap*(a**2 + ap**2)*(4*a**2 + a*ap*y - 8*a*ap + 4*ap**2)/(pi**2*y**3)
+== how the printed (112) arises from the printed (109)-(111) ==
+   (109) + 12[4 G1 + 2 H^3 (aa')^2 (a d_0 + a' d'_0)F via (74)] = -12*E1I - 4*E2 + 120*G1 + 48*G1y + 24*G2y
+   identical (as expressions) to printed (112): True
+   and (74) itself holds for the a-placement printed in (110)-(111): True
+   printed (112) = printed (109)+(110)+(111) incl. third terms: False
+== Table II (coefficient of kappa~^2 H^4/(4pi)^4; functions of x = y/4) ==
+   derived (y-calculus): {"(aa')^3 H^4": 0, "(aa')^2(a^2+a'^2) H^4": 0, "(aa')^2 H^2 Lap": 0, "(aa')(a^2+a'^2) H^2 Lap": 16/x}
+   derived (x-calculus): {"(aa')^3 H^4": 0, "(aa')^2(a^2+a'^2) H^4": 0, "(aa')^2 H^2 Lap": 0, "(aa')(a^2+a'^2) H^2 Lap": 16/x}
+   printed             : {"(aa')^3 H^4": -144/x, "(aa')^2(a^2+a'^2) H^4": -192/x, "(aa')^2 H^2 Lap": -24*log(x), "(aa')(a^2+a'^2) H^2 Lap": -8/x}
+   printed (112) -> table, consistent y-calculus: {"(aa')^3 H^4": 144/x, "(aa')^2(a^2+a'^2) H^4": -48/x, "(aa')^2 H^2 Lap": -96*log(x), "(aa')(a^2+a'^2) H^2 Lap": -8/x}
+   printed (112) -> table, d/dx, int dx, y kept : {"(aa')^3 H^4": -144/x, "(aa')^2(a^2+a'^2) H^4": -192/x, "(aa')^2 H^2 Lap": -24*log(x), "(aa')(a^2+a'^2) H^2 Lap": -8/x}
+   printed Table II == printed (112) in x-calculus (row by row): True
+   printed Table II == printed (112) in y-calculus (row by row): False
+   explicit: derived Table II == derived total     : True
+   explicit: printed Table II == derived total     : False
+   explicit: printed Table II == printed (112)     : False
+   local term missing from (112)/Table II:  -24*LH2a2 [i kappa~^2 k] = -3/pi**2 * i kappa~^2 H^4 a^2 delta^4
+== SEQUENTIAL PASS: corrected inputs (ledger T18-1: pref104 = kappa kappa~) ==
+   prefactor: kappa*kappa_t
+   weight_rel_kappa2: (D - 2)/(8*(D - 1))
+   nonlocal_genD: kappa kappa~ k H^2 * (8/(D - 3)) (aa')^(D/2-1)(a^2+a'^2) Lap F
+   local_genD: i kappa kappa~ k H^2 * (-8*(D - 1)/(D - 3)) a^2 delta^D = i kappa^2 k H^2 * (-(D - 2)/(D - 3)) a^2 delta^D
+   d3_T10_units_k_over_H2: -(D - 2)/(D - 3)
+   d3_D4: -2
+   local_D4_units_ikappa2_over_16pi2: -4
+   TableII_unit_kappa_kappat: {"(aa')^3 H^4": 0, "(aa')^2(a^2+a'^2) H^4": 0, "(aa')^2 H^2 Lap": 0, "(aa')(a^2+a'^2) H^2 Lap": 16/x}
+   TableII_unit_kappa2_D4: {"(aa')^3 H^4": 0, "(aa')^2(a^2+a'^2) H^4": 0, "(aa')^2 H^2 Lap": 0, "(aa')(a^2+a'^2) H^2 Lap": 4/(3*x)}
+   TableII_unit_kappat2_D4_for_comparison_with_print: {"(aa')^3 H^4": 0, "(aa')^2(a^2+a'^2) H^4": 0, "(aa')^2 H^2 Lap": 0, "(aa')(a^2+a'^2) H^2 Lap": 192/x}
+   T18 hidden-delta prediction (terms 5+6, log): X/P = 8(D-1)/(D-3); ours -local_coef = 8*(D - 1)/(D - 3)  agree: True
+   T18 d3 prediction -(D-2)/(D-3); ours -(D - 2)/(D - 3)  agree: True
+   conversion printed->true prefactor kappa/kappa~ at D=4: 12

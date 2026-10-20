@@ -1,0 +1,45 @@
+== (22) and A (30) ==
+  derived [1/2, -1, -1/4, 1/2]  printed [1/2, -1, -1/4, 1/2]  agree: True
+  A (30): the four products <iS_c iS_c'>, <iS_c iS_d'>, <iS_d iS_c'>, <iS_d iS_d'> = (22) line 1: complete (all (I,J) pairs, checked in check_01 (c))
+== (62), (63) ==
+  nine coefficients agree with the printed (62): True
+     -d_i d'_i[iDA d_i d'_i iDcf]           derived -1                     printed -1
+     +C_A d_0 d'_0[iDA d_0 d'_0 iDcf]       derived (D - 1)/(D - 3)        printed (D - 1)/(D - 3)
+     -d_i d'_0[iDA d_i d'_0 iDcf]           derived -1                     printed -1
+     -d_0 d'_i[iDA d_0 d'_i iDcf]           derived -1                     printed -1
+     +d_0 d'_0[iDB d_i d'_i iDcf]           derived 1                      printed 1
+     +d_i d'_0[iDB d_0 d'_i iDcf]           derived 1                      printed 1
+     +d_0 d'_i[iDB d_i d'_0 iDcf]           derived 1                      printed 1
+     +d_i d'_i[iDB d_0 d'_0 iDcf]           derived 1                      printed 1
+     -C_C d_0 d'_0[iDC d_0 d'_0 iDcf]       derived -2*(D - 2)/(D - 3)     printed -2*(D - 2)/(D - 3)
+  crossed spatial pair (vanishes by homogeneity): (1, -1)
+  printed (62) == -(KW07 printed (I.47)-(I.49) pattern):  KW07 printed = -derived, so (62) has the definition sign (S1 not inherited)
+  (63): C_A True , C_C True
+== (64)-(67): Laurent comparison, units -i kappa^2 k' delta^D; printed - derived = (pole/eps, finite) ==
+  (64) [literal a^{D/2} ] derived (pole,fin): {'H2 Box': (6, -4), 'H3 d0': (12, -2), 'H4': (0, 0), 'H2 lap': (-6, 4)}
+  (64) [literal a^{D/2} ] printed - derived : {"('ln', 'H2 Box')": (0, 3), "('ln', 'H3 d0')": (0, 6), 'H4': (-12, -7), "('ln', 'H4')": (0, -6)}
+  (64) [a^{D/2}->a^2    ] derived (pole,fin): {'H2 Box': (6, -4), 'H3 d0': (12, -2), 'H4': (0, 0), 'H2 lap': (-6, 4)}
+  (64) [a^{D/2}->a^2    ] printed - derived : {'H4': (-12, -7)}
+  (65) [literal a^{D/2} ] derived (pole,fin): {'H2 Box': (0, 0), 'H3 d0': (0, 0), 'H4': (0, 0), 'H2 lap': (0, -1/2)}
+  (65) [literal a^{D/2} ] printed - derived : none
+  (65) [a^{D/2}->a^2    ] derived (pole,fin): {'H2 Box': (0, 0), 'H3 d0': (0, 0), 'H4': (0, 0), 'H2 lap': (0, -1/2)}
+  (65) [a^{D/2}->a^2    ] printed - derived : none
+  (66) [literal a^{D/2} ] derived (pole,fin): {'H2 Box': (0, 2), 'H3 d0': (0, 4), 'H4': (0, 0), 'H2 lap': (0, -2)}
+  (66) [literal a^{D/2} ] printed - derived : {'H4': (0, -4)}
+  (66) [a^{D/2}->a^2    ] derived (pole,fin): {'H2 Box': (0, 2), 'H3 d0': (0, 4), 'H4': (0, 0), 'H2 lap': (0, -2)}
+  (66) [a^{D/2}->a^2    ] printed - derived : {'H4': (0, -4)}
+  (67) [literal a^{D/2} ] derived (pole,fin): {'H2 Box': (6, -2), 'H3 d0': (12, 2), 'H4': (0, 0), 'H2 lap': (-6, 3/2)}
+  (67) [literal a^{D/2} ] printed - derived : {"('ln', 'H2 Box')": (0, 3), "('ln', 'H3 d0')": (0, 6), 'H4': (-12, -11), "('ln', 'H4')": (0, -6)}
+  (67) [a^{D/2}->a^2    ] derived (pole,fin): {'H2 Box': (6, -2), 'H3 d0': (12, 2), 'H4': (0, 0), 'H2 lap': (-6, 3/2)}
+  (67) [a^{D/2}->a^2    ] printed - derived : {'H4': (-12, -11)}
+== summary ==
+  (64) literal a^{D/2} : differ in ('ln', 'H2 Box'), ('ln', 'H3 d0'), H4, ('ln', 'H4')
+  (64) a^{D/2}->a^2    : differ in H4
+  (65) literal a^{D/2} : agree
+  (65) a^{D/2}->a^2    : agree
+  (66) literal a^{D/2} : differ in H4
+  (66) a^{D/2}->a^2    : differ in H4
+  (67) literal a^{D/2} : differ in ('ln', 'H2 Box'), ('ln', 'H3 d0'), H4, ('ln', 'H4')
+  (67) a^{D/2}->a^2    : differ in H4
+== literal a^{D/2} in (67): finite ln terms in the units of (152), i kappa^2/(4pi)^2 a^2 (...) ln(aa') ==
+  coefficients of ln(aa') H^2 Box, ln(aa') H^3 d0/a, ln(aa') H^4 : {'H2 Box': -3, 'H3 d0': -6, 'H4': 6}

@@ -1,0 +1,305 @@
+0. transcription spot checks (re-read by G04 from 130-200 dpi renders of pp. 37-44): headers as printed
+   alpha  (Table XXI   ) h(label) at D=4: 4A 12, 4C -12
+   beta1  (Table XXII  ) h(label) at D=4: 4A 12, 4C -12
+   beta2  (Table XXIII ) h(label) at D=4: 3A -8, 4A 12, 3C 4, 4C -12
+   gamma1 (Table XXIV  ) h(label) at D=4: 2A -4, 3A -8, 4A 12, B 4, 3C 4, 4C -12
+   gamma2 (Table XXV   ) h(label) at D=4: 2A -4, 3A -8, 4A 12, 3C 4, 4C -12
+   gamma3 (Table XXVI  ) h(label) at D=4: 3A -8, 4A 12, B 4, 3C 4, 4C -12
+   delta  (Table XXVII ) h(label) at D=4: 2A -4, 3A -8, 4A 12, B 4, 3C 4, 4C -12
+   eps1   (Table XXVIII) h(label) at D=4: 1A 4, 2A -8, 3A 8, 4A 12, 7A -4, B 4, 3C 4, 4C -12
+   eps2   (Table XXIX  ) h(label) at D=4: 2A -4, 3A -8, 4A 12, B 4, 3C 4, 4C -12
+   eps3   (Table XXX   ) h(label) at D=4: 2A -4, 3A -8, B 4, 3C 4, 4C -12
+   zeta   (Table XXXI  ) h(label) at D=4: 1A 4, 2A -4, 3A -8, 4A 12, 7A -4, B 4, 3C 4, 4C -12
+
+==============================================================================================================
+D = 4, S1 (qA = -3/11, qB = 8/11, qC = -14/11), generic pF=-5/7, kappa~/kappa = 1/12
+-- point 1: a = 4, a' = 9/4, y0 = 499743689/17640000 = 28.330141
+   brute force per label / y0^(qX+pF): 1A -1.98821e+01, 2A 1.51994e+02, 3A 1.01006e+02, 4A -2.86521e+03, 7A -7.86284e+01, B 6.74559e+02, 3C 1.78949e+02, 4C -4.68417e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 2.54e+01  3A 3.77e+02  4A 3.91e+02  7A 0.00e+00  B 5.06e+00  3C 6.86e+02  4C 7.07e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.01541712018 ; def/[-k~^2 sum (130)] = 0.1850054422 ; def(k~ coupling)/[-k~^2 sum] = 0.01541712018 ; rel. residual vs +kk~ sum 6.586e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 2.08e+01  3A 3.80e+02  4A 3.90e+02  7A 0.00e+00  B 5.06e+00  3C 6.86e+02  4C 7.14e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.01547555818 ; def/[-k~^2 sum (130)] = 0.1857066981 ; def(k~ coupling)/[-k~^2 sum] = 0.01547555818 ; rel. residual vs +kk~ sum 6.562e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 3.80e+02  4A 3.90e+02  7A 0.00e+00  B 0.00e+00  3C 6.86e+02  4C 7.14e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.01710187701 ; def/[-k~^2 sum (130)] = 0.2052225241 ; def(k~ coupling)/[-k~^2 sum] = 0.01710187701 ; rel. residual vs +kk~ sum 5.947e+01
+-- point 2: a = 1/4, a' = 9, y0 = 4633033/180000 = 25.739072
+   brute force per label / y0^(qX+pF): 1A 1.44706e+01, 2A 3.33005e+02, 3A -2.41934e+02, 4A -4.58444e+02, 7A -2.11267e+01, B -1.58185e+02, 3C 3.18192e+02, 4C -1.19561e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 5.91e-01  3A 2.27e+01  4A 5.10e+01  7A 0.00e+00  B 1.20e+00  3C 5.52e+01  4C 3.73e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.2653931991 ; def/[-k~^2 sum (130)] = 3.184718389 ; def(k~ coupling)/[-k~^2 sum] = 0.2653931991 ; rel. residual vs +kk~ sum 4.768e+00
+   PT  rel. residual per label: 1A 0.00e+00  2A 3.75e-01  3A 2.27e+01  4A 5.01e+01  7A 0.00e+00  B 1.20e+00  3C 5.52e+01  4C 2.16e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.2589467425 ; def/[-k~^2 sum (130)] = 3.10736091 ; def(k~ coupling)/[-k~^2 sum] = 0.2589467425 ; rel. residual vs +kk~ sum 4.862e+00
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.27e+01  4A 5.01e+01  7A 0.00e+00  B 0.00e+00  3C 5.52e+01  4C 2.16e+01
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.2009180539 ; def/[-k~^2 sum (130)] = 2.411016646 ; def(k~ coupling)/[-k~^2 sum] = 0.2009180539 ; rel. residual vs +kk~ sum 5.977e+00
+-- point 3: a = 9, a' = 16/9, y0 = 24135059/810000 = 29.796369
+   brute force per label / y0^(qX+pF): 1A -1.69987e+00, 2A 3.13085e+03, 3A 1.41076e+02, 4A -1.59785e+04, 7A -5.94253e+02, B 2.51442e+03, 3C 3.57412e+03, 4C -3.74447e+04
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 7.54e+00  3A 2.58e+03  4A 3.47e+02  7A 0.00e+00  B 8.45e+00  3C 3.26e+02  4C 4.50e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.0115231584 ; def/[-k~^2 sum (130)] = 0.1382779008 ; def(k~ coupling)/[-k~^2 sum] = 0.0115231584 ; rel. residual vs +kk~ sum 8.778e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 5.91e+00  3A 2.59e+03  4A 3.46e+02  7A 0.00e+00  B 8.45e+00  3C 3.26e+02  4C 4.60e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.01158211043 ; def/[-k~^2 sum (130)] = 0.1389853252 ; def(k~ coupling)/[-k~^2 sum] = 0.01158211043 ; rel. residual vs +kk~ sum 8.734e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.59e+03  4A 3.46e+02  7A 0.00e+00  B 0.00e+00  3C 3.26e+02  4C 4.60e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.01323266943 ; def/[-k~^2 sum (130)] = 0.1587920332 ; def(k~ coupling)/[-k~^2 sum] = 0.01323266943 ; rel. residual vs +kk~ sum 7.657e+01
+==============================================================================================================
+D = 4, S1 (qA = -3/11, qB = 8/11, qC = -14/11), true pF=1-D/2, kappa~/kappa = 1/12
+-- point 1: a = 4, a' = 9/4, y0 = 499743689/17640000 = 28.330141
+   brute force per label / y0^(qX+pF): 1A -3.33859e+01, 2A 3.58341e+02, 3A 1.70141e+01, 4A -8.36014e+02, 7A -1.30714e+02, B 8.27722e+02, 3C 1.61473e+02, 4C -1.50380e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 1.47e+01  3A 2.83e+03  4A 6.78e+02  7A 0.00e+00  B 6.19e+00  3C 1.00e+03  4C 1.11e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.03837041449 ; def/[-k~^2 sum (130)] = 0.4604449739 ; def(k~ coupling)/[-k~^2 sum] = 0.03837041449 ; rel. residual vs +kk~ sum 2.706e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 1.13e+01  3A 2.90e+03  4A 6.75e+02  7A 0.00e+00  B 6.19e+00  3C 1.00e+03  4C 1.14e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.03882552875 ; def/[-k~^2 sum (130)] = 0.4659063451 ; def(k~ coupling)/[-k~^2 sum] = 0.03882552875 ; rel. residual vs +kk~ sum 2.676e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.90e+03  4A 6.75e+02  7A 0.00e+00  B 0.00e+00  3C 1.00e+03  4C 1.14e+03
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.05206727429 ; def/[-k~^2 sum (130)] = 0.6248072915 ; def(k~ coupling)/[-k~^2 sum] = 0.05206727429 ; rel. residual vs +kk~ sum 2.021e+01
+-- point 2: a = 1/4, a' = 9, y0 = 4633033/180000 = 25.739072
+   brute force per label / y0^(qX+pF): 1A 2.19140e+01, 2A 5.64878e+02, 3A -2.59017e+01, 4A -1.66063e+03, 7A -3.23698e+01, B -2.61895e+02, 3C -8.55576e+01, 4C 2.24703e+02
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 4.55e-01  3A 2.70e+02  4A 3.79e+01  7A 0.00e+00  B 9.84e-01  3C 2.70e+02  4C 5.25e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.1584544816 ; def/[-k~^2 sum (130)] = 1.901453779 ; def(k~ coupling)/[-k~^2 sum] = 0.1584544816 ; rel. residual vs +kk~ sum 7.311e+00
+   PT  rel. residual per label: 1A 0.00e+00  2A 2.82e-01  3A 2.74e+02  4A 3.80e+01  7A 0.00e+00  B 9.84e-01  3C 2.70e+02  4C 4.30e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.1546006809 ; def/[-k~^2 sum (130)] = 1.85520817 ; def(k~ coupling)/[-k~^2 sum] = 0.1546006809 ; rel. residual vs +kk~ sum 7.468e+00
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.74e+02  4A 3.80e+01  7A 0.00e+00  B 0.00e+00  3C 2.70e+02  4C 4.30e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.1363974863 ; def/[-k~^2 sum (130)] = 1.636769836 ; def(k~ coupling)/[-k~^2 sum] = 0.1363974863 ; rel. residual vs +kk~ sum 8.332e+00
+-- point 3: a = 9, a' = 16/9, y0 = 24135059/810000 = 29.796369
+   brute force per label / y0^(qX+pF): 1A -1.52139e+01, 2A 6.43224e+03, 3A -9.06359e+01, 4A -1.66082e+04, 7A -9.64924e+02, B 2.16946e+03, 3C 4.39133e+02, 4C -7.92679e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 4.96e+00  3A 5.11e+03  4A 7.89e+01  7A 0.00e+00  B 1.44e+01  3C 3.50e+03  4C 7.04e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.03273594545 ; def/[-k~^2 sum (130)] = 0.3928313454 ; def(k~ coupling)/[-k~^2 sum] = 0.03273594545 ; rel. residual vs +kk~ sum 3.155e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 3.68e+00  3A 5.19e+03  4A 7.79e+01  7A 0.00e+00  B 1.44e+01  3C 3.50e+03  4C 7.66e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.03377603702 ; def/[-k~^2 sum (130)] = 0.4053124442 ; def(k~ coupling)/[-k~^2 sum] = 0.03377603702 ; rel. residual vs +kk~ sum 3.061e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 5.19e+03  4A 7.79e+01  7A 0.00e+00  B 0.00e+00  3C 3.50e+03  4C 7.66e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.08606514813 ; def/[-k~^2 sum (130)] = 1.032781778 ; def(k~ coupling)/[-k~^2 sum] = 0.08606514813 ; rel. residual vs +kk~ sum 1.262e+01
+==============================================================================================================
+D = 4, S2 (qA = 2/7, qB = 9/7, qC = -5/7), generic pF=-5/7, kappa~/kappa = 1/12
+-- point 1: a = 4, a' = 9/4, y0 = 499743689/17640000 = 28.330141
+   brute force per label / y0^(qX+pF): 1A 4.98501e+01, 2A 7.59391e+01, 3A -6.10153e+02, 4A 8.84451e+03, 7A 1.50530e+01, B 3.24463e+03, 3C 1.12282e+02, 4C 4.94407e+02
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 2.93e+01  3A 4.48e+01  4A 2.19e+02  7A 0.00e+00  B 7.01e+00  3C 5.30e+02  4C 5.81e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.03646492977 ; def/[-k~^2 sum (130)] = -0.4375791573 ; def(k~ coupling)/[-k~^2 sum] = -0.03646492977 ; rel. residual vs +kk~ sum 2.642e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 3.01e+01  3A 4.52e+01  4A 2.19e+02  7A 0.00e+00  B 7.01e+00  3C 5.30e+02  4C 5.81e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.03646150731 ; def/[-k~^2 sum (130)] = -0.4375380877 ; def(k~ coupling)/[-k~^2 sum] = -0.03646150731 ; rel. residual vs +kk~ sum 2.643e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 4.52e+01  4A 2.19e+02  7A 0.00e+00  B 0.00e+00  3C 5.30e+02  4C 5.81e+03
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.04765463083 ; def/[-k~^2 sum (130)] = -0.57185557 ; def(k~ coupling)/[-k~^2 sum] = -0.04765463083 ; rel. residual vs +kk~ sum 1.998e+01
+-- point 2: a = 1/4, a' = 9, y0 = 4633033/180000 = 25.739072
+   brute force per label / y0^(qX+pF): 1A -3.65480e+00, 2A -3.11110e+02, 3A 5.52156e+01, 4A 8.08829e+02, 7A 8.96446e+00, B -7.49189e+01, 3C 3.47859e+02, 4C 4.37647e+02
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 4.55e-01  3A 7.14e+01  4A 1.16e+02  7A 0.00e+00  B 6.52e+00  3C 2.45e+01  4C 5.70e+00
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.01328108463 ; def/[-k~^2 sum (130)] = 0.1593730156 ; def(k~ coupling)/[-k~^2 sum] = 0.01328108463 ; rel. residual vs +kk~ sum 7.630e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 2.90e-01  3A 7.22e+01  4A 1.16e+02  7A 0.00e+00  B 6.52e+00  3C 2.45e+01  4C 7.11e+00
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.01326618741 ; def/[-k~^2 sum (130)] = 0.159194249 ; def(k~ coupling)/[-k~^2 sum] = 0.01326618741 ; rel. residual vs +kk~ sum 7.638e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 7.22e+01  4A 1.16e+02  7A 0.00e+00  B 0.00e+00  3C 2.45e+01  4C 7.11e+00
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.01516730469 ; def/[-k~^2 sum (130)] = 0.1820076562 ; def(k~ coupling)/[-k~^2 sum] = 0.01516730469 ; rel. residual vs +kk~ sum 6.693e+01
+-- point 3: a = 9, a' = 16/9, y0 = 24135059/810000 = 29.796369
+   brute force per label / y0^(qX+pF): 1A 2.61023e+02, 2A -2.76894e+02, 3A -6.58751e+03, 4A 5.17405e+04, 7A 1.50058e+02, B 1.81475e+04, 3C 2.71667e+03, 4C -7.55227e+02
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 5.15e+01  3A 3.97e+01  4A 2.60e+02  7A 0.00e+00  B 6.82e+00  3C 2.09e+02  4C 2.09e+04
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.03261139918 ; def/[-k~^2 sum (130)] = -0.3913367902 ; def(k~ coupling)/[-k~^2 sum] = -0.03261139918 ; rel. residual vs +kk~ sum 2.966e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 4.83e+01  3A 4.00e+01  4A 2.60e+02  7A 0.00e+00  B 6.82e+00  3C 2.09e+02  4C 2.10e+04
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.03261165997 ; def/[-k~^2 sum (130)] = -0.3913399196 ; def(k~ coupling)/[-k~^2 sum] = -0.03261165997 ; rel. residual vs +kk~ sum 2.966e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 4.00e+01  4A 2.60e+02  7A 0.00e+00  B 0.00e+00  3C 2.09e+02  4C 2.10e+04
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.04106203052 ; def/[-k~^2 sum (130)] = -0.4927443662 ; def(k~ coupling)/[-k~^2 sum] = -0.04106203052 ; rel. residual vs +kk~ sum 2.335e+01
+==============================================================================================================
+D = 4, S2 (qA = 2/7, qB = 9/7, qC = -5/7), true pF=1-D/2, kappa~/kappa = 1/12
+-- point 1: a = 4, a' = 9/4, y0 = 499743689/17640000 = 28.330141
+   brute force per label / y0^(qX+pF): 1A 9.11088e+01, 2A -1.70703e+02, 3A -8.04736e+01, 4A 1.42241e+03, 7A 2.71879e+01, B 5.04759e+03, 3C 3.18971e+01, 4C 9.42894e+02
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 1.93e+01  3A 4.21e+02  4A 1.17e+03  7A 0.00e+00  B 4.07e+00  3C 2.43e+03  4C 1.88e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.05965156479 ; def/[-k~^2 sum (130)] = -0.7158187775 ; def(k~ coupling)/[-k~^2 sum] = -0.05965156479 ; rel. residual vs +kk~ sum 1.576e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 1.68e+01  3A 4.32e+02  4A 1.17e+03  7A 0.00e+00  B 4.07e+00  3C 2.43e+03  4C 1.88e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.05970686902 ; def/[-k~^2 sum (130)] = -0.7164824283 ; def(k~ coupling)/[-k~^2 sum] = -0.05970686902 ; rel. residual vs +kk~ sum 1.575e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 4.32e+02  4A 1.17e+03  7A 0.00e+00  B 0.00e+00  3C 2.43e+03  4C 1.88e+03
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.07878438705 ; def/[-k~^2 sum (130)] = -0.9454126446 ; def(k~ coupling)/[-k~^2 sum] = -0.07878438705 ; rel. residual vs +kk~ sum 1.169e+01
+-- point 2: a = 1/4, a' = 9, y0 = 4633033/180000 = 25.739072
+   brute force per label / y0^(qX+pF): 1A -5.30568e+00, 2A -6.05608e+02, 3A 1.15890e+01, 4A 1.93764e+03, 7A 1.39307e+01, B -2.76285e+02, 3C 1.62096e+01, 4C 3.01250e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 3.07e-01  3A 4.25e+02  4A 5.68e+01  7A 0.00e+00  B 1.61e+00  3C 6.85e+02  4C 1.97e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.05200362335 ; def/[-k~^2 sum (130)] = 0.6240434802 ; def(k~ coupling)/[-k~^2 sum] = 0.05200362335 ; rel. residual vs +kk~ sum 2.023e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 1.87e-01  3A 4.34e+02  4A 5.67e+01  7A 0.00e+00  B 1.61e+00  3C 6.85e+02  4C 1.76e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.05212843359 ; def/[-k~^2 sum (130)] = 0.625541203 ; def(k~ coupling)/[-k~^2 sum] = 0.05212843359 ; rel. residual vs +kk~ sum 2.018e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 4.34e+02  4A 5.67e+01  7A 0.00e+00  B 0.00e+00  3C 6.85e+02  4C 1.76e+01
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.05835767247 ; def/[-k~^2 sum (130)] = 0.7002920697 ; def(k~ coupling)/[-k~^2 sum] = 0.05835767247 ; rel. residual vs +kk~ sum 1.814e+01
+-- point 3: a = 9, a' = 16/9, y0 = 24135059/810000 = 29.796369
+   brute force per label / y0^(qX+pF): 1A 4.73511e+02, 2A -4.07571e+03, 3A -6.18719e+02, 4A 2.01462e+04, 7A 2.54750e+02, B 2.57599e+04, 3C 4.07648e+02, 4C 2.79669e+04
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -12.0 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 5.04e+00  3A 5.27e+02  4A 6.16e+02  7A 0.00e+00  B 4.35e+00  3C 1.81e+03  4C 2.88e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.0476578591 ; def/[-k~^2 sum (130)] = -0.5718943092 ; def(k~ coupling)/[-k~^2 sum] = -0.0476578591 ; rel. residual vs +kk~ sum 1.998e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 4.11e+00  3A 5.37e+02  4A 6.15e+02  7A 0.00e+00  B 4.35e+00  3C 1.81e+03  4C 2.90e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.04770579879 ; def/[-k~^2 sum (130)] = -0.5724695854 ; def(k~ coupling)/[-k~^2 sum] = -0.04770579879 ; rel. residual vs +kk~ sum 1.996e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 5.37e+02  4A 6.15e+02  7A 0.00e+00  B 0.00e+00  3C 1.81e+03  4C 2.90e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.05991548862 ; def/[-k~^2 sum (130)] = -0.7189858634 ; def(k~ coupling)/[-k~^2 sum] = -0.05991548862 ; rel. residual vs +kk~ sum 1.569e+01
+==============================================================================================================
+D = 5, S1 (qA = -3/11, qB = 8/11, qC = -14/11), generic pF=-5/7, kappa~/kappa = 3/32
+-- point 1: a = 4, a' = 9/4, y0 = 618990089/17640000 = 35.090141
+   brute force per label / y0^(qX+pF): 1A -9.03016e+01, 2A -5.55239e+01, 3A 2.39515e+03, 4A -2.11232e+04, 7A -1.02468e+02, B 8.08210e+02, 3C 6.41463e+02, 4C -3.58658e+04
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 1.38e+02  3A 2.02e+01  4A 2.83e+02  7A 0.00e+00  B 4.00e+00  3C 2.73e+02  4C 6.05e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.001542124091 ; def/[-k~^2 sum (130)] = 0.01644932364 ; def(k~ coupling)/[-k~^2 sum] = 0.001542124091 ; rel. residual vs +kk~ sum 6.495e+02
+   PT  rel. residual per label: 1A 0.00e+00  2A 1.38e+02  3A 2.04e+01  4A 2.83e+02  7A 0.00e+00  B 4.00e+00  3C 2.73e+02  4C 6.05e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.001542267113 ; def/[-k~^2 sum (130)] = 0.0164508492 ; def(k~ coupling)/[-k~^2 sum] = 0.001542267113 ; rel. residual vs +kk~ sum 6.494e+02
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.04e+01  4A 2.83e+02  7A 0.00e+00  B 0.00e+00  3C 2.73e+02  4C 6.05e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.00157739385 ; def/[-k~^2 sum (130)] = 0.0168255344 ; def(k~ coupling)/[-k~^2 sum] = 0.00157739385 ; rel. residual vs +kk~ sum 6.350e+02
+-- point 2: a = 1/4, a' = 9, y0 = 12346091/360000 = 34.294697
+   brute force per label / y0^(qX+pF): 1A 4.79186e+00, 2A 2.36761e+02, 3A -2.76314e+02, 4A 6.35371e+02, 7A -1.09230e+01, B -9.10088e+01, 3C 8.17409e+02, 4C -5.39114e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 5.96e-01  3A 1.27e+01  4A 5.21e+01  7A 0.00e+00  B 1.68e+00  3C 1.50e+01  4C 1.33e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.08793361873 ; def/[-k~^2 sum (130)] = 0.9379585998 ; def(k~ coupling)/[-k~^2 sum] = 0.08793361873 ; rel. residual vs +kk~ sum 1.237e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 5.09e-01  3A 1.26e+01  4A 5.17e+01  7A 0.00e+00  B 1.68e+00  3C 1.50e+01  4C 1.47e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.08802092551 ; def/[-k~^2 sum (130)] = 0.9388898721 ; def(k~ coupling)/[-k~^2 sum] = 0.08802092551 ; rel. residual vs +kk~ sum 1.236e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 1.26e+01  4A 5.17e+01  7A 0.00e+00  B 0.00e+00  3C 1.50e+01  4C 1.47e+01
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.07476795847 ; def/[-k~^2 sum (130)] = 0.7975248904 ; def(k~ coupling)/[-k~^2 sum] = 0.07476795847 ; rel. residual vs +kk~ sum 1.437e+01
+-- point 3: a = 9, a' = 16/9, y0 = 31587959/810000 = 38.997480
+   brute force per label / y0^(qX+pF): 1A -5.00670e+02, 2A 1.94873e+03, 3A 3.10441e+04, 4A -1.20351e+05, 7A -9.22615e+02, B 4.80542e+03, 3C 1.88864e+04, 4C -4.21330e+05
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 2.91e+01  3A 1.98e+01  4A 3.70e+02  7A 0.00e+00  B 6.21e+00  3C 1.16e+02  4C 4.08e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.002172053437 ; def/[-k~^2 sum (130)] = 0.02316856999 ; def(k~ coupling)/[-k~^2 sum] = 0.002172053437 ; rel. residual vs +kk~ sum 4.614e+02
+   PT  rel. residual per label: 1A 0.00e+00  2A 2.84e+01  3A 1.99e+01  4A 3.70e+02  7A 0.00e+00  B 6.21e+00  3C 1.16e+02  4C 4.09e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.002172411754 ; def/[-k~^2 sum (130)] = 0.02317239205 ; def(k~ coupling)/[-k~^2 sum] = 0.002172411754 ; rel. residual vs +kk~ sum 4.613e+02
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 1.99e+01  4A 3.70e+02  7A 0.00e+00  B 0.00e+00  3C 1.16e+02  4C 4.09e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.002239578786 ; def/[-k~^2 sum (130)] = 0.02388884039 ; def(k~ coupling)/[-k~^2 sum] = 0.002239578786 ; rel. residual vs +kk~ sum 4.475e+02
+==============================================================================================================
+D = 5, S1 (qA = -3/11, qB = 8/11, qC = -14/11), true pF=1-D/2, kappa~/kappa = 3/32
+-- point 1: a = 4, a' = 9/4, y0 = 618990089/17640000 = 35.090141
+   brute force per label / y0^(qX+pF): 1A -3.40295e+02, 2A 1.35846e+03, 3A 1.41279e+02, 4A -2.05428e+03, 7A -3.80625e+02, B 3.04079e+03, 3C 9.38170e+01, 4C -3.74365e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 1.03e+01  3A 6.23e+02  4A 1.24e+02  7A 0.00e+00  B 5.34e+00  3C 3.41e+03  4C 8.48e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -1.939614472 ; def/[-k~^2 sum (130)] = 20.68922104 ; def(k~ coupling)/[-k~^2 sum] = 1.939614472 ; rel. residual vs +kk~ sum 1.516e+00
+   PT  rel. residual per label: 1A 0.00e+00  2A 9.35e+00  3A 6.60e+02  4A 1.27e+02  7A 0.00e+00  B 5.34e+00  3C 3.41e+03  4C 8.69e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -2.670031274 ; def/[-k~^2 sum (130)] = 28.48033359 ; def(k~ coupling)/[-k~^2 sum] = 2.670031274 ; rel. residual vs +kk~ sum 1.375e+00
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 6.60e+02  4A 1.27e+02  7A 0.00e+00  B 0.00e+00  3C 3.41e+03  4C 8.69e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.1939965323 ; def/[-k~^2 sum (130)] = -2.069296345 ; def(k~ coupling)/[-k~^2 sum] = -0.1939965323 ; rel. residual vs +kk~ sum 4.155e+00
+-- point 2: a = 1/4, a' = 9, y0 = 12346091/360000 = 34.294697
+   brute force per label / y0^(qX+pF): 1A 1.18842e+01, 2A 8.88981e+02, 3A -1.15557e+01, 4A -1.72515e+03, 7A -2.98610e+01, B -3.13455e+02, 3C -4.88767e+01, 4C -8.39159e+02
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 2.74e-01  3A 5.57e+02  4A 1.69e+02  7A 0.00e+00  B 1.16e+00  3C 4.57e+02  4C 4.38e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.04438488099 ; def/[-k~^2 sum (130)] = 0.4734387305 ; def(k~ coupling)/[-k~^2 sum] = 0.04438488099 ; rel. residual vs +kk~ sum 2.353e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 2.25e-01  3A 5.72e+02  4A 1.70e+02  7A 0.00e+00  B 1.16e+00  3C 4.57e+02  4C 4.25e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.04412095962 ; def/[-k~^2 sum (130)] = 0.4706235693 ; def(k~ coupling)/[-k~^2 sum] = 0.04412095962 ; rel. residual vs +kk~ sum 2.366e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 5.72e+02  4A 1.70e+02  7A 0.00e+00  B 0.00e+00  3C 4.57e+02  4C 4.25e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.04210465455 ; def/[-k~^2 sum (130)] = 0.4491163152 ; def(k~ coupling)/[-k~^2 sum] = 0.04210465455 ; rel. residual vs +kk~ sum 2.475e+01
+-- point 3: a = 9, a' = 16/9, y0 = 31587959/810000 = 38.997480
+   brute force per label / y0^(qX+pF): 1A -1.90311e+03, 2A 2.94511e+04, 3A 6.11354e+02, 4A -4.97973e+04, 7A -3.14345e+03, B 1.18058e+04, 3C 5.33388e+02, 4C -4.55324e+04
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 3.48e+00  3A 1.85e+03  4A 4.70e+02  7A 0.00e+00  B 1.05e+01  3C 7.49e+03  4C 1.26e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.0219817809 ; def/[-k~^2 sum (130)] = -0.2344723296 ; def(k~ coupling)/[-k~^2 sum] = -0.0219817809 ; rel. residual vs +kk~ sum 4.449e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 3.12e+00  3A 1.92e+03  4A 4.71e+02  7A 0.00e+00  B 1.05e+01  3C 7.49e+03  4C 1.07e+02
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.02182531039 ; def/[-k~^2 sum (130)] = -0.2328033108 ; def(k~ coupling)/[-k~^2 sum] = -0.02182531039 ; rel. residual vs +kk~ sum 4.482e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 1.92e+03  4A 4.71e+02  7A 0.00e+00  B 0.00e+00  3C 7.49e+03  4C 1.07e+02
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.01748922528 ; def/[-k~^2 sum (130)] = -0.1865517363 ; def(k~ coupling)/[-k~^2 sum] = -0.01748922528 ; rel. residual vs +kk~ sum 5.618e+01
+==============================================================================================================
+D = 5, S2 (qA = 2/7, qB = 9/7, qC = -5/7), generic pF=-5/7, kappa~/kappa = 3/32
+-- point 1: a = 4, a' = 9/4, y0 = 618990089/17640000 = 35.090141
+   brute force per label / y0^(qX+pF): 1A 7.56893e+01, 2A 1.00937e+03, 3A -6.12082e+03, 4A 5.89035e+04, 7A 1.41803e+01, B 2.52639e+03, 3C -5.43812e+02, 4C 7.89626e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 4.53e+00  3A 2.16e+00  4A 1.64e+02  7A 0.00e+00  B 3.52e+01  3C 1.31e+02  4C 2.01e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.01063988263 ; def/[-k~^2 sum (130)] = -0.1134920814 ; def(k~ coupling)/[-k~^2 sum] = -0.01063988263 ; rel. residual vs +kk~ sum 9.299e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 5.47e+00  3A 2.15e+00  4A 1.65e+02  7A 0.00e+00  B 3.52e+01  3C 1.31e+02  4C 2.01e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.01063389043 ; def/[-k~^2 sum (130)] = -0.1134281646 ; def(k~ coupling)/[-k~^2 sum] = -0.01063389043 ; rel. residual vs +kk~ sum 9.304e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.15e+00  4A 1.65e+02  7A 0.00e+00  B 0.00e+00  3C 1.31e+02  4C 2.01e+03
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.01386364483 ; def/[-k~^2 sum (130)] = -0.1478788782 ; def(k~ coupling)/[-k~^2 sum] = -0.01386364483 ; rel. residual vs +kk~ sum 7.113e+01
+-- point 2: a = 1/4, a' = 9, y0 = 12346091/360000 = 34.294697
+   brute force per label / y0^(qX+pF): 1A 2.44620e-01, 2A -1.61882e+02, 3A -3.29991e+02, 4A 1.61634e+02, 7A 4.36975e+00, B 2.90844e+01, 3C 4.49121e+02, 4C -2.63582e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 6.14e-01  3A 2.36e+00  4A 1.42e+03  7A 0.00e+00  B 2.53e+01  3C 1.12e+01  4C 2.49e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.002349414163 ; def/[-k~^2 sum (130)] = -0.02506041773 ; def(k~ coupling)/[-k~^2 sum] = -0.002349414163 ; rel. residual vs +kk~ sum 4.246e+02
+   PT  rel. residual per label: 1A 0.00e+00  2A 5.38e-01  3A 2.32e+00  4A 1.43e+03  7A 0.00e+00  B 2.53e+01  3C 1.12e+01  4C 2.56e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.002348619764 ; def/[-k~^2 sum (130)] = -0.02505194415 ; def(k~ coupling)/[-k~^2 sum] = -0.002348619764 ; rel. residual vs +kk~ sum 4.248e+02
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 2.32e+00  4A 1.43e+03  7A 0.00e+00  B 0.00e+00  3C 1.12e+01  4C 2.56e+01
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.002603217085 ; def/[-k~^2 sum (130)] = -0.0277676489 ; def(k~ coupling)/[-k~^2 sum] = -0.002603217085 ; rel. residual vs +kk~ sum 3.831e+02
+-- point 3: a = 9, a' = 16/9, y0 = 31587959/810000 = 38.997480
+   brute force per label / y0^(qX+pF): 1A 5.70381e+02, 2A 1.25498e+04, 3A -8.96688e+04, 4A 4.21401e+05, 7A 1.91103e+02, B 2.33420e+04, 3C -2.92697e+03, 4C -5.02835e+04
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 2.77e+00  3A 1.76e+00  4A 2.18e+02  7A 0.00e+00  B 2.58e+01  3C 3.06e+02  4C 2.55e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.01043320663 ; def/[-k~^2 sum (130)] = -0.1112875374 ; def(k~ coupling)/[-k~^2 sum] = -0.01043320663 ; rel. residual vs +kk~ sum 9.485e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 3.18e+00  3A 1.75e+00  4A 2.18e+02  7A 0.00e+00  B 2.58e+01  3C 3.06e+02  4C 2.55e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.01042903453 ; def/[-k~^2 sum (130)] = -0.111243035 ; def(k~ coupling)/[-k~^2 sum] = -0.01042903453 ; rel. residual vs +kk~ sum 9.489e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 1.75e+00  4A 2.18e+02  7A 0.00e+00  B 0.00e+00  3C 3.06e+02  4C 2.55e+03
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.01296077943 ; def/[-k~^2 sum (130)] = -0.1382483139 ; def(k~ coupling)/[-k~^2 sum] = -0.01296077943 ; rel. residual vs +kk~ sum 7.616e+01
+==============================================================================================================
+D = 5, S2 (qA = 2/7, qB = 9/7, qC = -5/7), true pF=1-D/2, kappa~/kappa = 3/32
+-- point 1: a = 4, a' = 9/4, y0 = 618990089/17640000 = 35.090141
+   brute force per label / y0^(qX+pF): 1A 4.41266e+02, 2A -6.71394e+02, 3A -2.93591e+02, 4A 3.49712e+03, 7A 7.86157e+01, B 1.82331e+04, 3C -3.91007e+01, 4C 2.30785e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 1.38e+01  3A 6.65e+00  4A 2.16e+03  7A 0.00e+00  B 3.50e+00  3C 3.33e+03  4C 1.62e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.06094003266 ; def/[-k~^2 sum (130)] = -0.6500270151 ; def(k~ coupling)/[-k~^2 sum] = -0.06094003266 ; rel. residual vs +kk~ sum 1.541e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 1.31e+01  3A 3.58e+00  4A 2.16e+03  7A 0.00e+00  B 3.50e+00  3C 3.33e+03  4C 1.62e+03
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.06097070653 ; def/[-k~^2 sum (130)] = -0.650354203 ; def(k~ coupling)/[-k~^2 sum] = -0.06097070653 ; rel. residual vs +kk~ sum 1.540e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 3.58e+00  4A 2.16e+03  7A 0.00e+00  B 0.00e+00  3C 3.33e+03  4C 1.62e+03
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.07747883944 ; def/[-k~^2 sum (130)] = -0.826440954 ; def(k~ coupling)/[-k~^2 sum] = -0.07747883944 ; rel. residual vs +kk~ sum 1.191e+01
+-- point 2: a = 1/4, a' = 9, y0 = 12346091/360000 = 34.294697
+   brute force per label / y0^(qX+pF): 1A 2.56940e+00, 2A -1.02580e+03, 3A -7.23502e+00, 4A 2.18953e+03, 7A 1.24650e+01, B -3.77063e+02, 3C 4.02454e+00, 4C 2.83390e+03
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 1.69e-01  3A 1.48e+01  4A 1.70e+02  7A 0.00e+00  B 1.20e+00  3C 2.27e+03  4C 9.87e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.03179470242 ; def/[-k~^2 sum (130)] = 0.3391434925 ; def(k~ coupling)/[-k~^2 sum] = 0.03179470242 ; rel. residual vs +kk~ sum 3.245e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 1.35e-01  3A 3.70e+01  4A 1.70e+02  7A 0.00e+00  B 1.20e+00  3C 2.27e+03  4C 9.77e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = -0.0318572742 ; def/[-k~^2 sum (130)] = 0.3398109249 ; def(k~ coupling)/[-k~^2 sum] = 0.0318572742 ; rel. residual vs +kk~ sum 3.239e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 3.70e+01  4A 1.70e+02  7A 0.00e+00  B 0.00e+00  3C 2.27e+03  4C 9.77e+01
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = -0.03327508862 ; def/[-k~^2 sum (130)] = 0.3549342786 ; def(k~ coupling)/[-k~^2 sum] = 0.03327508862 ; rel. residual vs +kk~ sum 3.105e+01
+-- point 3: a = 9, a' = 16/9, y0 = 31587959/810000 = 38.997480
+   brute force per label / y0^(qX+pF): 1A 2.95968e+03, 2A -1.95484e+04, 3A -2.94513e+03, 4A 6.27365e+04, 7A 7.95076e+02, B 1.14912e+05, 3C 2.46471e+02, 4C 7.87429e+04
+   definition (13)+(19)+(21) - kappa kappa~ x (104) = 0
+   L   rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 0.00e+00  4A 0.00e+00  7A 0.00e+00  B 0.00e+00  3C 0.00e+00  4C 0.00e+00
+       exact labels: 1A,2A,3A,4A,7A,B,3C,4C;  total: def/[+kk~ sum] = 1.0 ; def/[-k~^2 sum (130)] = -10.66666667 ; def(k~ coupling)/[-k~^2 sum] = -1.0 ; rel. residual vs +kk~ sum 0.000e+00
+   P0  rel. residual per label: 1A 0.00e+00  2A 3.50e+00  3A 1.12e+00  4A 1.37e+03  7A 0.00e+00  B 3.71e+00  3C 6.61e+03  4C 9.63e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.04230221346 ; def/[-k~^2 sum (130)] = -0.4512236102 ; def(k~ coupling)/[-k~^2 sum] = -0.04230221346 ; rel. residual vs +kk~ sum 2.264e+01
+   PT  rel. residual per label: 1A 0.00e+00  2A 3.24e+00  3A 8.22e+00  4A 1.36e+03  7A 0.00e+00  B 3.71e+00  3C 6.61e+03  4C 9.71e+01
+       exact labels: 1A,7A;  total: def/[+kk~ sum] = 0.04232400707 ; def/[-k~^2 sum (130)] = -0.4514560754 ; def(k~ coupling)/[-k~^2 sum] = -0.04232400707 ; rel. residual vs +kk~ sum 2.263e+01
+   PM  rel. residual per label: 1A 0.00e+00  2A 0.00e+00  3A 8.22e+00  4A 1.36e+03  7A 0.00e+00  B 0.00e+00  3C 6.61e+03  4C 9.71e+01
+       exact labels: 1A,2A,7A,B;  total: def/[+kk~ sum] = 0.05014562608 ; def/[-k~^2 sum (130)] = -0.5348866781 ; def(k~ coupling)/[-k~^2 sum] = -0.05014562608 ; rel. residual vs +kk~ sum 1.894e+01
+
+==============================================================================================================
+SUMMARY over 24 cases (2 dimensions x 2 power sets x 2 F-powers x 3 points): min-max relative residual
+  L   1A [0.0e+00, 0.0e+00]  2A [0.0e+00, 0.0e+00]  3A [0.0e+00, 0.0e+00]  4A [0.0e+00, 0.0e+00]  7A [0.0e+00, 0.0e+00]  B [0.0e+00, 0.0e+00]  3C [0.0e+00, 0.0e+00]  4C [0.0e+00, 0.0e+00]
+       total vs +kk~ sum: [0.00e+00, 0.00e+00]; ratio def/[+kk~ sum] in [1, 1]; def/[-k~^2 sum] in [-12, -10.67]
+  P0  1A [0.0e+00, 0.0e+00]  2A [1.7e-01, 1.4e+02]  3A [1.1e+00, 5.1e+03]  4A [3.8e+01, 2.2e+03]  7A [0.0e+00, 0.0e+00]  B [9.8e-01, 3.5e+01]  3C [1.1e+01, 7.5e+03]  4C [5.7e+00, 2.1e+04]
+       total vs +kk~ sum: [1.52e+00, 6.49e+02]; ratio def/[+kk~ sum] in [-1.94, 0.06094]; def/[-k~^2 sum] in [-0.7158, 20.69]
+  PT  1A [0.0e+00, 0.0e+00]  2A [1.3e-01, 1.4e+02]  3A [1.7e+00, 5.2e+03]  4A [3.8e+01, 2.2e+03]  7A [0.0e+00, 0.0e+00]  B [9.8e-01, 3.5e+01]  3C [1.1e+01, 7.5e+03]  4C [7.1e+00, 2.1e+04]
+       total vs +kk~ sum: [1.37e+00, 6.49e+02]; ratio def/[+kk~ sum] in [-2.67, 0.06097]; def/[-k~^2 sum] in [-0.7165, 28.48]
+  PM  1A [0.0e+00, 0.0e+00]  2A [0.0e+00, 0.0e+00]  3A [1.7e+00, 5.2e+03]  4A [3.8e+01, 2.2e+03]  7A [0.0e+00, 0.0e+00]  B [0.0e+00, 0.0e+00]  3C [1.1e+01, 7.5e+03]  4C [7.1e+00, 2.1e+04]
+       total vs +kk~ sum: [4.15e+00, 6.35e+02]; ratio def/[+kk~ sum] in [-0.2009, 0.194]; def/[-k~^2 sum] in [-2.069, 2.411]
+runtime 979.3 s

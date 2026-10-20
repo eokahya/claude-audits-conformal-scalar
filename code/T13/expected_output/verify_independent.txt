@@ -1,0 +1,73 @@
+
+== (V0) input (14) at D = 5, random rational symmetric h ==
+  sqrt(-g) g^{mu nu} == (14) bracket to O(kappa^2): True
+
+== (V1) <Q^{mu nu}> by direct Wick contraction, D = 4..8 ==
+  D=4: <Q> == <Q>_A + <Q>_BC (closed forms, b=-k/(D-2), c=k/((D-2)(D-3))): True;  X4 symmetric: True
+    D=4 finite parts (units chi=H^2/16pi^2): X1 = 4*chi, X2 = -2*chi, X3^00 = 2*chi, X3^11 = 2*chi, i[_ar D^r s]: (0,0) = -2*chi, (1,1) = 0
+    D=4 <Q>_BC = [0, 0, 0, 0]  (diagonal; off-diagonal zero: True)
+  D=5: <Q> == <Q>_A + <Q>_BC (closed forms, b=-k/(D-2), c=k/((D-2)(D-3))): True;  X4 symmetric: True
+  D=6: <Q> == <Q>_A + <Q>_BC (closed forms, b=-k/(D-2), c=k/((D-2)(D-3))): True;  X4 symmetric: True
+  D=7: <Q> == <Q>_A + <Q>_BC (closed forms, b=-k/(D-2), c=k/((D-2)(D-3))): True;  X4 symmetric: True
+  D=8: <Q> == <Q>_A + <Q>_BC (closed forms, b=-k/(D-2), c=k/((D-2)(D-3))): True;  X4 symmetric: True
+
+== (V2) test functions, explicit a = -1/(H t) ==
+  (b) a^{-D} d_mu(a^{D-2} eta^{mu nu} d_nu f) == printed (55): True
+  (a) i k^2 d_mu[<Q> d_nu f] == derived (B.57') [d^2, lap basis], exact D: True
+      ... == derived (B.57') [Paper B layout a^2 Box, H a d_t, lap, H^2 a^2], exact D: True
+  (c) (B.54') == LHS: True
+      printed (54) - LHS == 2 ln a f_tt + H a f_t + H^2 a^2 f/2: True
+      printed (54) == LHS: False
+  (d) weight-w identity (symbolic w): True
+  (e) Laurent coefficients, units i kappa^2 k (A = a, L = ln a)
+    derived (B.57')
+       d_t^2 f: pole/eps -6           finite 6*L - 7/2
+       lap f  : pole/eps -2           finite 2*L + 3/2
+       d_t f  : pole/eps 0            finite 6*A*H
+       f      : pole/eps 0            finite 0
+    printed (57), literal a^{D/2}
+       d_t^2 f: pole/eps 2            finite 3*L/2 - 3/2
+       lap f  : pole/eps 0            finite -5*L/2
+       d_t f  : pole/eps 8*A*H        finite A*H*(4*L + 1)
+       f      : pole/eps 0            finite A**2*H**2/4
+    printed (53)
+       d_t^2 f: pole/eps 2            finite -2*L - 2
+       lap f  : pole/eps -2           finite 2*L + 3/2
+       d_t f  : pole/eps 0            finite -2*A*H
+       f      : pole/eps 0            finite 0
+    printed (53) + printed (54)
+       d_t^2 f: pole/eps 2            finite 2*L - 2
+       lap f  : pole/eps -2           finite 2*L + 3/2
+       d_t f  : pole/eps 0            finite 0
+       f      : pole/eps 0            finite A**2*H**2
+  (f) x<->x' symmetry (K^T - K), units i kappa^2 k
+    derived (B.57')               : symmetric True;  d_t: pole 0, fin 0;  f: pole 0, fin 0
+    printed (57), literal a^{D/2} : symmetric False;  d_t: pole -16*A*H, fin A*H*(1 - 8*L);  f: pole -8*A**2*H**2, fin A**2*H**2*(-8*L - 7)/2
+    printed (53)                  : symmetric True;  d_t: pole 0, fin 0;  f: pole 0, fin 0
+    printed (53) + printed (54)   : symmetric False;  d_t: pole 0, fin 4*A*H;  f: pole 0, fin 2*A**2*H**2
+
+== (V3) numerical coincidence limits of (45)-(48) at D = 1.4, H = 1, a = a' = 0.8 ==
+  reading of i Delta_cf: F(y)
+    y=0.001   A-(49)     -0.06107  B-(50)    -0.061208  C-(51)     -0.06142  (y/4)^0.3 = 0.08306
+    y=1.0e-6  A-(49)   -0.0076932  B-(50)   -0.0076933  C-(51)   -0.0076935  (y/4)^0.3 = 0.01046
+    y=1.0e-9  A-(49)  -0.00096852  B-(50)  -0.00096852  C-(51)  -0.00096852  (y/4)^0.3 = 0.001316
+    y=1.0e-12  A-(49)  -0.00012193  B-(50)  -0.00012193  C-(51)  -0.00012193  (y/4)^0.3 = 0.0001657
+  reading of i Delta_cf: (aa')^{D/2-1} F(y)
+    y=0.001   A-(49)     -0.06107  B-(50)    -0.069963  C-(51)    -0.070175  (y/4)^0.3 = 0.08306
+    y=1.0e-6  A-(49)   -0.0076932  B-(50)   -0.0087955  C-(51)   -0.0087957  (y/4)^0.3 = 0.01046
+    y=1.0e-9  A-(49)  -0.00096852  B-(50)   -0.0011073  C-(51)   -0.0011073  (y/4)^0.3 = 0.001316
+    y=1.0e-12  A-(49)  -0.00012193  B-(50)   -0.0001394  C-(51)   -0.0001394  (y/4)^0.3 = 0.0001657
+
+== (V4) diagnosis: readings of the D=4 finite parts of (52) that give the printed (1/4) d_0^2 term of (53) ==
+  <Q>_BC = 1/8 eta X1 - 1/4 eta X2 - c3 [al d0d0 + be etabar] + eta^{m a}(g d^0_a d^n_0), units chi;
+  derived: X1=4, X2=-2, al=2, be=2, g=-2, c3=1/2;  printed (52): be=1;  target <Q>_BC = -d0d0 (kernel -i k^2 chi d_0^2)
+    1 change(s) ['al']: X1=4, X2=-2, al=4, be=2, g=-2, c3=1/2
+    1 change(s) ['g']: X1=4, X2=-2, al=2, be=2, g=-1, c3=1/2
+    readings with the printed be = 1: minimal number of further changes = 2
+
+== (V5) diagnosis: 1/4 x [printed (53) ln term through printed (54)] at D = 4, units i kappa^2 k/H^2 ==
+    const H^3 a d_0  : reconstruction -1/2  printed (57) -1/2  agree
+    ln H^2 a^2 Box   : reconstruction -1/4  printed (57) -1/4  agree
+    ln H^3 a d_0     : reconstruction -1/2  printed (57) -1/2  agree
+    ln H^2 lap       : reconstruction 1/2   printed (57) -1/2  DIFFER
+    prefactor ratio H^2/(4 pi)^{D/2} : H^2/(4 pi^{D/2}) at D = 4 = 1/4

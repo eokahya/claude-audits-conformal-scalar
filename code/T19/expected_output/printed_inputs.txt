@@ -1,0 +1,31 @@
+== INPUTS ==
+  k45      [B (45), p. 6]  H**(D - 2)*gamma(D - 1)/((4*pi)**(D/2)*gamma(D/2))   (i Delta_A = A(y) + k ln(aa'); only the k ln(aa') part is used here)
+  F58      [B (58), p. 8]  H**(D - 2)*(4/y)**(D/2 - 1)*gamma(D/2 - 1)/(4*pi)**(D/2)   (i Delta_cf = Gamma(D/2-1)/(4 pi)^(D/2) (4/Dx^2)^(D/2-1) = (aa')^(D/2-1) F(y): a FLAT function of x - x')
+  F_norm   [B (58)]  4**(D/2 - 1)*H**(D - 2)*gamma(D/2 - 1)/(4*pi)**(D/2)
+  F_power  [B (58)]  1 - D/2
+  ABC59    [B (59), p. 8]  i Delta_{A,B,C} -> A(y), B(y), C(y): no ln(aa') in B, C
+  delta60  [B (60), p. 8, applied to i Delta_cf (a -> 1, flat operator; cf. (41) with a = 1)]  1   (coefficient sigma in d_0 d'_0 i Delta_cf = sigma i delta^D + (naive); equivalently d^2 i Delta_cf = sigma i delta^D, d_0^2 i Delta_cf = Lap i Delta_cf - sigma i delta^D)
+  c104     [B (104), p. 13]  (-C1, C4, C4)   (coefficients of terms 2, 5, 6; the other 9 terms carry Lap, Lap', d_i or d'_i on i Delta_A or only i Delta_B, so they have no ln(aa') part)
+  pref104  [B (104), p. 13]  kappa_t**2   (overall prefactor kappa~^2 (normalization not audited here))
+  C105     [B (105), p. 13]  {'C1': 4, 'C2': (4*D - 8)/(D - 3), 'C3': 4/(D - 3), 'C4': (4*D - 4)/(D - 3)}
+  c73      [B (73), p. 11 (= KW07 (I.86))]  (1 - D, 1/2)
+  c74      [B (74), p. 11 (= KW07 (I.88))]  (1, D - 1, -1/2)
+  c83      [B (83), p. 12]  {'h2_first_term': 0}   (d_0 d'_0[(aa')^n f] = (aa')^n{ (1/2)(a+a')^2[(D-1)y f' + y^2 f''] + (1/2)(a^2+a'^2)[Box f + H^2 y f'] + [n^2 - (D-1)(n - (D-2)/2)] H^2 aa' f + (1/2)[n - (D-2)/2] Lap I[f] - Lap f }; printed first term has no H^2 (h2_first_term = 0 means 'as printed'))
+  I84      [B (84), p. 12]  I[f](y) = int^y dy' f(y')  (integration variable y)
+== PRINTED TARGETS (not inputs) ==
+  109      [B (109), p. 14]
+      nonlocal: -4*E2
+      local: 0
+  110      [B (110), p. 14 (3H^2/(2pi^2) = 12 k)]
+      nonlocal: 24*G1 + 24*T5b + 12*T5c
+      local: 0
+  111      [B (111), p. 14]
+      nonlocal: 24*G1 + 24*T6b + 12*T6c
+      local: 0
+  112      [B (112), p. 14 ("only nonlocal pieces")]
+      nonlocal: -12*E1I - 4*E2 + 120*G1 + 48*G1y + 24*G2y
+      local: 0
+  TableII  [B Table II, p. 15]
+      rows: {"(aa')^3 H^4": -144/x, "(aa')^2(a^2+a'^2) H^4": -192/x, "(aa')^2 H^2 Lap": -24*log(x), "(aa')(a^2+a'^2) H^2 Lap": -8/x}
+  75       [B (75), p. 11]
+      expr: H**2/(16*pi**2*x)

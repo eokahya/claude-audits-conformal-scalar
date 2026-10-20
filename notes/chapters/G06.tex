@@ -1,0 +1,226 @@
+% G06 -- global test: short-distance (flat-space) limit of the one-loop self-mass (Papers A, B, C)
+% Paper A = arXiv:1409.7753v2: (24)-(26) pp. 4-5; Table IV p. 16; (123)-(124) p. 17.
+% Paper B = arXiv:1704.05880v3: (13), (19)-(21) pp. 3-4; (33)-(48) pp. 6-7; (55) p. 7; Table VI p. 23;
+%   (153) p. 24; (159), Table X p. 26; (160), (165) p. 27; (166) p. 28; (174)-(179) p. 29.
+% Paper C = arXiv:1708.01831v3: (34)-(35) p. 5; Tables II, III p. 11.  Erratum PRD 98 029903: (1), item 3.
+% Code: code/G06/ (check_G06a_flat.py, check_G06b_tables.py, check_G06c_ycalc.py; run one at a time)
+\providecommand{\GsKt}{\tilde\kappa}
+\providecommand{\GsG}{\mathcal G}
+\providecommand{\GsPsi}{\Psi}
+\providecommand{\GsL}{\lambda}
+\section{G06: Short-distance (flat-space) limit of the one-loop self-mass}
+\label{G06:sec}
+
+\subsection{Summary}
+\label{G06:summary}
+
+\begin{resultbox}[G06 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} The one-loop self-mass of the conformal scalar is computed independently in flat space, separately for each part. The ingredients are the de~Donder gauge (the $H\to0$ form of \eqB{33}--\eqB{48}, \ie \eqB{179}), the rescaled-frame vertices and dimensional regularization. At short distance the de~Sitter kernel is $(aa')^{1-D/2}$ times the flat one. This gives two independent checks of the papers:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item[(i)] the $a^2\square^2\delta^D$ divergence $d_1$: \eqA{124}, \eqB{153}, \eqB{160}, \eqB{166} and \eqC{35}~$=$~\eqE{1};
+  \item[(ii)] the $H^0$ part of the nonlocal tables: \PA{} Table~IV, \PB{} Table~VI ($=$ \PC{} Table~II) and \PB{} Table~X ($=$ \PC{} Table~III up to row~1), each printed and corrected.
+  \end{itemize}
+  The second check is done for every candidate cross weight.
+\item \textbf{Flat result} (\tD, \tC). In the rescaled frame:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item CC--CC $=8\GsKt^2\frac{D-1}{D-2}\,\GsG\, i\partial^2\delta^D$, which vanishes in dimensional regularization (DR).
+  \item Kinetic--kinetic (KK) $=-i\kappa^2\partial^2[\GsG\delta^D]$, which also vanishes in DR (scaleless).
+  \item The cross part is $-4\kappa\GsKt\,\partial^2(\partial\GsG\cdot\partial\GsG)=-2\kappa\GsKt\,\partial^4(\GsG^2)$, \ie $\kappa\GsKt\,p^4$ times a bubble, and it is the only nonzero part. Its pole is $-1/(3(D-4))$ in $d_1$, and for $x\neq x'$ it equals $-6144\,\kappa\GsKt/((4\pi)^4\Dx^8)$.
+  \end{itemize}
+\item \textbf{Ledger baseline: passed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The corrected tables (T12, T24 R and canonical, T26 canonical, R3 and R2) all have exactly the flat $H^0$ kernel, which is $0$, $0$ and $-6144\,\kappa\GsKt/((4\pi)^4aa'\Dx^8)$ respectively, with weight $+\kappa\GsKt$.
+  \item The corrected $d_1$ residues $(0,0,-\frac13)$ are the flat ones.
+  \item The corrected cross $d_1$ equals the flat value exactly in $D$ (with $\mu=aH/2$, \ie the papers' $x=y/4$).
+  \end{itemize}
+\item \textbf{Printed: fails where the ledger says it does.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \eqB{160} and \eqB{166} equal $(\GsKt/\kappa)\times$ the flat $d_1$ exactly in $D$.
+  \item In its own unit, the printed \PB{} Table~X has twice the flat $H^0$ kernel. With its $\GsKt^2$ header this is $1/6$ of the truth; as used in \eqB{165} and \eqB{174}, it is $24$ times the truth.
+  \item The printed \PB{} Table~VI violates flat-space Lorentz invariance if row~11 is read as $\nabla^2\square^2/H^2$; read literally, row~11 has the wrong mass dimension.
+  \item \PC{} v3 Table~III with the Erratum weight $\kappa\GsKt$ and \eqC{35} pass.
+  \item \PA{} passes trivially, because its flat content is zero.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Goal, inputs and conventions}
+\label{G06:goal}
+
+\paragraph{Inputs (\tP, ledger-confirmed).} The inputs are the following:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Rescaled frame, $\tilde g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}$; the kernel is $-i\tilde M^2$ of $\tilde\phi=a^{D/2-1}\phi$ (T01-2c).
+\item Definition \eqB{13}: $-i\tilde M^2_{\rm 3pt}(x;x')=\langle i\,\delta S/\delta\tilde\phi(x)\; i\,\delta S/\delta\tilde\phi(x')\rangle_0$.
+\item Conformal vertex \eqA{24}--\eqA{25} $=$ \eqB{19}: $\mathcal L_3=-\GsKt\tilde\phi^2R_1$, with $R_1=\Pi_{\mu\nu}(\partial)h^{\mu\nu}$, $\Pi_{\mu\nu}=\partial_\mu\partial_\nu-\eta_{\mu\nu}\partial^2$ and $\GsKt=\frac{D-2}{8(D-1)}\kappa$.
+\item Kinetic vertex \eqB{21} with coupling $\kappa$ (T18-1): $\mathcal L_{K3}=\frac\kappa2\bar h^{\mu\nu}\partial_\mu\tilde\phi\partial_\nu\tilde\phi$, with $\bar h=h-\frac12\eta h$.
+\item Graviton propagator \eqB{40}--\eqB{48}, with gauge \eqB{33}. As $H\to0$ the gauge becomes de~Donder, and \eqB{179} reads $i[_{\mu\nu}\Dl_{\rho\sigma}]=[2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\frac{2}{D-2}\eta_{\mu\nu}\eta_{\rho\sigma}]\GsG$.
+\item Flat propagator \eqB{175}: $\GsG=\Gamma(\frac D2-1)/(4\pi^{D/2}\Dx^{D-2})$, with $\partial^2\GsG=i\delta^D$.
+\end{itemize}
+
+\paragraph{De~Sitter $\to$ flat (\tD, \tC).} Three facts connect the two:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\sum_IT^I$ of \eqB{42}--\eqB{44} equals the de~Donder tensor of \eqB{179}. This was checked component by component at $D=4,\dots,7$.
+\item The printed $A$, $B$ and $C$ of \eqB{46}--\eqB{48} equal $F(y)[1+\order{y}]$. This was checked numerically at $D=4.3$ and $5.4$, with residuals $\approx4\times10^{-6}$, $3\times10^{-7}$ and $2\times10^{-7}$ at $y=10^{-6}$.
+\item $(aa')^{D/2-1}F(y)=\GsG$ exactly in $D$.
+\end{itemize}
+Since $i\Dl_{\rm cf}=(aa')^{D/2-1}F=\GsG$ is exactly flat (T02-2), and the rescaled-frame vertices are $a$-independent, the short-distance de~Sitter kernel is $(aa')^{1-D/2}$ times the flat kernel. Corrections are suppressed by $y$, \ie by $H^2$; the $k\ln(aa')$ part of $i\Dl_A$ is suppressed by $y^{D/2-1}$.
+
+\paragraph{Comparison quantities.} There are two:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item The coefficient of $a^2\square^2\delta^D$. With \eqB{55}, $a^2\square^2\delta^D=a^{-2}\partial^4\delta^D+\order{H}$, which matches $(aa')^{1-D/2}\mu^{D-4}\partial^4\delta^D$ for $\mu\propto aH$. The residue does not depend on the scale.
+\item The $H^0$ part of a table's kernel at $x\neq x'$, with a scale factor $a=a_0/(1-a_0H\tau)$ so that $a\to a_0$ as $H\to0$ at fixed coordinates.
+\end{enumerate}
+
+\subsection{Method}
+\label{G06:method}
+
+\paragraph{(a) Flat computation (\texttt{check\_G06a\_flat.py}).} The Wick contractions of \eqB{13} are written out literally, with $x$ and $x'$ as separate coordinates and with outer and inner derivatives at the vertices. The four products are CC--CC, KK, 3K (conformal vertex at $x$) and K3. They are contracted component by component at $D=4$ and $5$, with two \emph{generic} functions: $g_s(\Dx^2)$ on the scalar line and $g_h(\Dx^2)$ on the graviton line. The resulting closed forms are therefore identities that hold before $\partial^2\GsG=i\delta^D$ is used, \ie they hold distributionally. After that, DR is applied: every coincident power $\partial^n\GsG(0)$ vanishes. The localization is done exactly in $D$ using $\partial^2\Dx^{-2\alpha}=2\alpha(2\alpha+2-D)\Dx^{-2\alpha-2}$. The momentum-space numerators are computed with explicit vectors at $D=4,\dots,7$.
+
+\paragraph{(b) Table engine.} The code is in \texttt{g06lib.py} and \texttt{check\_G06b\_tables.py}. A table row is $c\,(aa')^\alpha(a^2{+}a'^2)^\beta H^h\nabla^{2n}\square^m[f(x)]$, with $x=y/4$ and the operators acting on $f$ only. Two identities are used, both checked in explicit coordinates with $\square$ from \eqB{55} (\texttt{check\_G06c\_ycalc.py}):
+\begin{gather*}
+\square f(y)=H^2\big[(4y-y^2)f''+4(2-y)f'\big],\\
+\nabla^2f(y)=aa'H^2\big[4(y-2)f''+6f'+4uf''\big],\qquad u=\frac{a^2+a'^2}{aa'} ,
+\end{gather*}
+together with $[\square,\nabla^2]=0$. With them every row reduces to $U'(aa')^3H^8\,\GsPsi_{\rm row}(y,u)$, where $U'$ is the coupling unit over $(4\pi)^4$ and $\alpha+\beta+n=3$ for every row. As $H\to0$, both $y=aa'H^2\Dx^2$ and $w\equiv u-2=aa'H^2\Delta\eta^2$ are $\order{H^2}$. The flat kernel is therefore the part of $\GsPsi$ that is homogeneous of degree $-4$ in $(y,w)$. The engine checks three things about it:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item that more singular orders cancel;
+\item that no $\ln H$ appears at $H^0$;
+\item that there is no $w$ dependence; a $w$ dependence would be a $\Delta\eta^2/\Dx^{10}$ term, which violates Lorentz invariance.
+\end{itemize}
+The flat cross kernel corresponds to $\GsPsi_{\rm lead}=-6144/y^4$.
+
+\paragraph{Validation of the engine.} The engine reproduces, to all orders in $H$ (not only at $H^0$), every ledger closed form:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item corrected A Table~IV: $\GsPsi\equiv0$ (T12 (4));
+\item corrected B Table~VI, R and canonical: $-384(5u+y-10)/y^4$, which is T24 (1);
+\item corrected B Table~X, canonical, R3 and R2: $-1536(y+4)/y^4$, which is T26 (1).
+\end{itemize}
+As a further check, one row, $(aa')^3\square^3/H^2[\ln x/x]$, was taken to $H\to0$ directly in explicit coordinates and agrees with the engine.
+
+\subsection{Results}
+\label{G06:results}
+
+\paragraph{1. Flat contractions (\tD, \tC).} With generic $g_s$ and $g_h$, at $D=4$ and $5$:
+\begin{align*}
+\text{CC--CC}&=-4\GsKt^2\,g_s\,\Big(-\frac{2(D-1)}{D-2}\Big)(\partial^2)^2g_h ,\qquad
+\text{KK}=-\kappa^2\,\partial^2\big[g_h\,\partial^2g_s\big] ,\\
+\text{3K}=\text{K3}&=-4\kappa\GsKt\,\partial_\mu\big[\partial_\nu g_s\,\partial^\mu\partial^\nu g_h-\partial^\mu g_s\,\partial^2g_h\big] .
+\end{align*}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The CC--CC result reproduces T11-6's $\langle R_1R_1'\rangle_{\rm flat}=-\frac{2(D-1)}{D-2}\partial^4\GsG$, with the factor $-4\GsKt^2$ of T04-1.
+\item The KK result is the position-space form of the scaleless numerator $T{\cdot}P{\cdot}T=4p^2\ell^2$, where $\ell$ is the momentum of the internal scalar line: $4p^2\ell^2/(k^2\ell^2)=4p^2/k^2$. The same structure appears in prior D19 (KW07 audit).
+\item In the cross part the graviton exchange collapses to $\langle h^{\mu\nu}\bar h^{\rho\sigma}\rangle=2\eta^{\mu(\rho}\eta^{\sigma)\nu}\GsG$, so $\Pi_{\mu\nu}$ acting on it gives $2\Pi^{\rho\sigma}\GsG$. The momentum numerator is $4[(p{\cdot}k)^2-p^2k^2]=p^4+(\text{terms}\propto k^2\text{ or }\ell^2)$.
+\end{itemize}
+Setting $g_s=g_h=\GsG$, the pointwise values at $x\neq x'$ (both dimensions) are CC--CC $=0$, KK $=0$ and 3K$+$K3 $=-4\kappa\GsKt\partial^2(\partial\GsG\cdot\partial\GsG)$. In DR the same results read:
+\begin{gather*}
+-i\tilde M^2_{\rm CC}=8\GsKt^2\tfrac{D-1}{D-2}\,\GsG\,i\partial^2\delta^D\to0 ,\qquad
+-i\tilde M^2_{\rm KK}=-i\kappa^2\partial^2[\GsG\delta^D]\to0 ,\\
+-i\tilde M^2_{\rm X}=-4\kappa\GsKt\,\partial^2(\partial\GsG\cdot\partial\GsG)=-2\kappa\GsKt\,\partial^4(\GsG^2) .
+\end{gather*}
+The 4-point diagrams are proportional to $i[\Dl](x;x)$ and vanish in flat DR. In the cross part the dropped contact term is $8\kappa\GsKt\,\partial_\mu(\partial^\mu\GsG\,i\delta^D)$, which also vanishes in DR.
+
+\paragraph{2. Localization of the cross part, exact in $D$ (\tD, \tC).} With $\partial\GsG\cdot\partial\GsG=c_D^2(D-2)^2\Dx^{2-2D}$ and $\Dx^{2-2D}=\partial^4\Dx^{6-2D}/[4(D-2)^2(D-3)(D-4)]$:
+\begin{equation*}
+-i\tilde M^2_{\rm X}\supset-\frac{i\kappa\GsKt\,\Gamma(\frac D2-1)\,\mu^{D-4}}{4\pi^{D/2}(D-3)(D-4)}\,\partial^4\delta^D ,\qquad
+-i\tilde M^2_{\rm X}\big|_{\rm fin}=\frac{\kappa\GsKt}{32\pi^4}\,\partial^6\Big[\frac{\ln(\mu^2\Dx^2)}{\Dx^2}\Big]
+\stackrel{x\neq x'}{=}-\frac{6144\,\kappa\GsKt}{(4\pi)^4\Dx^8} .
+\end{equation*}
+In the papers' form $+i\kappa^2a^2d_1\square^2\delta^D$, with $d_1=\frac{H^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(D/2)}{(D-4)(D-3)}\,b_1$, $\kappa\GsKt=\frac{D-2}{8(D-1)}\kappa^2$ and $\mu=aH/2$ (the papers' $x=y/4$):
+\begin{equation*}
+b_1^{\rm flat}=-\frac{1}{D-1},\qquad d_1^{\rm flat}=\frac{H^{D-4}}{(4\pi)^{D/2}}\Big[-\frac{1}{3(D-4)}+\frac{5}{18}+\frac{\gamma}{6}+\order{D-4}\Big] .
+\end{equation*}
+In table language the flat finite part is a single row, $(aa')^3\square^3/H^2\,[2\ln x/x]$, in units $\kappa\GsKt H^4/(4\pi)^4$. The $1/x$ entries of the $\square^3/H^2$ rows are local at $H^0$.
+
+\paragraph{3. The divergence $d_1$ (\tC).} The printed values compare with the flat ones as follows; for the cross part, the residue and the exact-$D$ relation are given.
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.14\linewidth}p{0.14\linewidth}p{0.28\linewidth}@{}}
+\toprule
+printed & part & flat & relation \\
+\midrule
+\eqA{124}: $d_1=0$ & CC--CC & $0$ & agree \\
+\eqB{153}: $d_1=0$ & KK & $0$ & agree \\
+\eqB{160}: $b_1=-\frac{D-2}{8(D-1)^2}$, Res $-\frac1{36}$ & cross & $-\frac1{D-1}$, Res $-\frac13$ & printed $=\frac{D-2}{8(D-1)}\times$ flat, exact in $D$ \\
+\eqB{166}: same as \eqB{160} & total & Res $-\frac13$ & same factor $\GsKt/\kappa$ \\
+\eqC{35} $=$ \eqE{1}: $-\frac{D-2}{2(D-4)(D-3)(D-1)}+\frac\gamma6$ & total & $[-\frac13;\frac5{18};\frac16]$ & equal through $\order{1}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The factor $\GsKt/\kappa=\frac{D-2}{8(D-1)}$, exact in $D$, is precisely the use of $\GsKt^2$ in place of $\kappa\GsKt$ (T18-1). The finite part $\frac5{18}$ coincides with the R3 bookkeeping of T28-1. The R2 value $\frac{65}{432}$ differs from it by a representation-dependent amount, which the R2 rows compensate.
+
+\paragraph{4. $H^0$ parts of the tables (\tC).} $A$ is the coefficient of $1/y^4$ in $\GsPsi_{\rm lead}$. The flat truth is $A=0$ (CC--CC, KK) and $A=-6144$ (cross, unit $\kappa\GsKt$). ``Naive'' is the plan's sum of row $(aa')^3\square^3/H^2$ and $2\times$ row $(aa')^2(a^2{+}a'^2)\square^3/H^2$, taken over the $\ln x/x$ coefficients.
+\begin{center}\small
+\begin{tabular}{@{}p{0.37\linewidth}p{0.09\linewidth}p{0.17\linewidth}p{0.29\linewidth}@{}}
+\toprule
+table (own unit) & $A/(-3072)$ & naive & flat limit \\
+\midrule
+A Table IV printed ($\GsKt^2$) & $0$ & $\frac95-2\cdot\frac9{10}=0$ & passes \\
+A Table IV corrected, T12 V5 & $0$ & $0$ & passes (kernel $\equiv0$) \\
+B Table VI printed, row 11 literal $H^2\nabla^2\square^2$ & $0$ & $\frac13-2\cdot\frac16=0$ & row 11 has mass dimension 8 \\
+B Table VI printed, row 11 $=\nabla^2\square^2/H^2$ (T24-5) & $\frac5{12}$ & $0$ & fails: $w$-dependent part $-2048w/Y^5$ \\
+B Table VI corrected, R and canonical & $0$ & $0$ & passes \\
+B Table X printed ($\GsKt^2$ header) & $4$ & $2+2\cdot1=4$ & twice the flat kernel \\
+C Table III v3 (row 1 $=0$) & $2$ & $0+2\cdot1=2$ & flat kernel \\
+V0 (B's printed inputs, T26-1) & $2$ & $2$ & flat kernel \\
+B Table X corrected: canonical, R3 & $2$ & $2$ & flat kernel \\
+B Table X corrected R2 & $2$ & $\frac{49}{12}$ & flat kernel \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Row 11 of B Table VI.} Read as $\nabla^2\square^2/H^2$, row~11 alone gives the non-covariant $H^0$ kernel $\frac43a^{-2}\nabla^2\partial^4[\ln\Dx^2/\Dx^2]\,\kappa^2/(4\pi)^4$. Flat-space Lorentz invariance requires a companion row $(aa')(a^2{+}a'^2)\nabla^2\square^2/H^2$ with exactly $-\frac12$ of row~11's coefficient, \ie $-\ln x/(6x)$. That is T24-4's missing row and value, now fixed by an argument independent of T24. The same applies to \PC{} Table~II.
+\item \emph{R2 representation.} The naive sum is not invariant. In R2 the $\square^4/H^4$ rows have $\order{H^{-2}}$ terms ($\pm20480/Y^5$) that cancel at $a=a'$, while their subleading parts contribute at $H^0$ together with the $\nabla^2\square^2/H^2$ rows. The invariant $A$ is exact: $-13824+1280-1280+7680=-6144$, and the $w$ terms $-10240-2048+12288$ cancel.
+\item \emph{Where the printed B Table~X goes wrong.} The paper's own inputs (V0) have the flat $H^0$ content, carried by row~5. The printed $2\ln x/x$ in row~1 doubles it (T26-3). The Erratum's row~1 $=0$ restores it.
+\end{itemize}
+
+\paragraph{5. Absolute normalization and sign of the cross part (\tC).} The ratio of the table's $H^0$ kernel, times the candidate weight, to the flat truth $(\kappa\GsKt/\kappa^2)(-6144)$ is given below at $D=4$. The weight $\kappa^2=(\frac{8(D-1)}{D-2})^2\GsKt^2$ is the literal reading of \eqB{165}, \eqB{174}; $144\kappa^2=(\frac{8(D-1)}{D-2})^2\kappa^2$ is the common-unit reading (T27-1).
+\begin{center}\small
+\begin{tabular}{@{}p{0.34\linewidth}cccc@{}}
+\toprule
+table & $\GsKt^2$ & $\kappa\GsKt$ & $\kappa^2$ & $144\kappa^2$ \\
+\midrule
+B Table X printed & $\frac16$ & $2$ & $24$ & $3456$ \\
+C Table III v3; V0; corrected (canonical, R3, R2) & $\frac1{12}$ & $\mathbf{1}$ & $12$ & $1728$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The flat computation fixes the cross part, independently of any table bookkeeping, as $+\kappa\GsKt$ times the table, with the entries of T26. The sign is that of \eqB{159} and \eqC{34}; its opposite would give ratio $-1$, and $-\GsKt^2$, the normalization printed in \eqB{130}, gives $-\frac1{12}$.
+\item Only the weight $\kappa\GsKt$ gives $1$.
+\item \PB{} as printed, Table~X with header $\GsKt^2$ in \eqB{159}, has $\frac16$ of the flat cross kernel. As combined in \eqB{165} and \eqB{174}, the factor $(8(D-1)/(D-2))^2$ gives $24$ times the flat kernel. The extra $2$ is row~1 (T26-3); the factor $12$ relative to the correct weight is T27-1 (literal reading).
+\item \PC{} v3, \ie the Erratum weight and row~1 $=0$, is exact. \PC{} 2017, with the $\GsKt^2$ header quoted by the Erratum, had $\frac1{12}$ of it.
+\end{itemize}
+
+\subsection{Verdict}
+\label{G06:verdict}
+
+\begin{discbox}[G06 verdict: passed (ledger); printed B fails, C v3 passes]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Ledger baseline.} Every corrected object has exactly the flat-space short-distance limit:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item $d_1=(0,0,-\frac13)$ residues; the cross $d_1$ is exact in $D$;
+  \item zero $H^0$ kernels for CC--CC and KK;
+  \item the cross $H^0$ kernel $-6144\kappa\GsKt/((4\pi)^4aa'\Dx^8)$, with weight $+\kappa\GsKt$, in every representation.
+  \end{itemize}
+\item \textbf{Printed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \PA: \eqA{124} and the leading rows of Table~IV agree with the zero flat content, so \PA{} passes trivially. Its errors (T04-1, T07-1, T08-1, T09-2) are all invisible here: they either multiply a zero flat part or are $\order{H^2}$.
+  \item \PB{} kinetic: \eqB{153} agrees. Table~VI fails either way: read as $\nabla^2\square^2/H^2$, row~11 gives a Lorentz-violating $H^0$ kernel because the T24-4 row is missing; read literally, it has the wrong dimension.
+  \item \PB{} cross: \eqB{160} and \eqB{166} are $\GsKt/\kappa$ times the flat value, exactly in $D$. Table~X has the following fractions of the flat kernel: $\frac16$ as printed, $24$ as used in \eqB{165} and \eqB{174}, and $2$ even with the correct weight $\kappa\GsKt$.
+  \item \PC{} v3 and the Erratum: \eqC{35}~$=$~\eqE{1} equals the flat $d_1$ through $\order1$. Table~III with $\kappa\GsKt$ has exactly the flat kernel. Erratum items 1 and 3 and the row-1 change are thus confirmed by a test independent of all bookkeeping. This does not cover the $\order{H^2}$ rows, which inherit T26-1 and T26-2.
+  \end{itemize}
+\item \textbf{Ledger revisions.} No entry is overturned and no new entry is needed. The confirmations and refinements are:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item T18-1 and T28-5: confirmed by flat-space DR. The cross weight is $\kappa\GsKt$, and \eqB{160}$/$flat $=\GsKt/\kappa$ exactly in $D$.
+  \item T20-1: the ``$+$'' of \eqB{159} and of the table convention is confirmed.
+  \item T26-3 refined: the paper's inputs have the correct $H^0$ content; the printed row~1 doubles it.
+  \item T27-1 confirmed: factors $12$ and $1728$, or $24$ and $3456$ with the printed row~1.
+  \item T28-1 refined: the Erratum $d_1$ equals the flat value through $\order1$; its finite part $\frac5{18}$ is the flat value at $\mu=aH/2$ and coincides with R3.
+  \item T24-4 and T24-5 refined: flat Lorentz invariance alone requires the missing row, with coefficient $-\frac12\times$ row~11 $=-\ln x/(6x)$.
+  \item T11-6 confirmed: the flat CC--CC is a contact term, as an exact identity.
+  \end{itemize}
+  G06 is blind to T04-1 (factor on zero), T16-6 (sign on zero), and to every $\order{H^2}$ row error (T07-1, T08-1, T09-2, T19, T24-1--3, T24-6, T26-1, T26-2).
+\item \textbf{Plan refinement.} The leading-row sum of the G06 plan is not representation invariant (R2 gives $\frac{49}{12}$ for a correct table). The invariant is the $H^0$ coefficient $A$, which the engine extracts with subleading terms included.
+\item \textbf{Limits.} The test covers the leading short-distance behaviour only: $d_1$ and the $H^0$ kernel. The vertices are taken from the ledger (T01, T18), not re-derived. The DR rule $\partial^n\GsG(0)=0$ is the standard one. The flat-limit argument assumes that the $\order{y}$ corrections of \eqB{46}--\eqB{48} do not reach $H^0$; their structure, positive powers of $y$ apart from $k\ln(aa')\sim y^{D/2-1}$, guarantees this.
+\end{enumerate}
+\end{discbox}

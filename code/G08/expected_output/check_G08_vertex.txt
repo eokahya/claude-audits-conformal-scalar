@@ -1,0 +1,24 @@
+(a1) sqrt(gamma), sqrt(gamma) gamma^{-1}: exact series vs trace form (B (14) on h_ij(eta))
+   n = 2: residual sqrt = 0, residual sqrt*ginv = True
+   n = 3: residual sqrt = 0, residual sqrt*ginv = True
+   n = 4: residual sqrt = 0, residual sqrt*ginv = True
+   n = 5: residual sqrt = 0, residual sqrt*ginv = True
+
+(a2) sqrt(-g) R for g = diag(-1, 1 + kappa h(t)): exact curvature vs trace form
+   n = 2 (D = 3): residual = 0
+   n = 3 (D = 4): residual = 0
+
+(a3) B (15) bracket, S1..S10 reduced to h_ij(eta) by explicit index sums (D = 4)
+   linear term  -d^2 h + h^{mu nu}_{,mu nu}  - t'' : 0
+   quadratic bracket of B (15)  - trace form      : 0
+   (S1, S3, S5, S6, S7, S10 vanish on h_ij(eta): [True, True, True, True, True, True] )
+
+(a4) contraction numbers <A_ij B_kl> = [T^A]_ijkl by explicit index sums
+   D = 4: residuals (trAtrB, trA pBp, pAp trB, pAp pBp, tr AB, pABp) = [0, 0, 0, 0, 0, 0]
+   D = 5: residuals (trAtrB, trA pBp, pAp trB, pAp pBp, tr AB, pABp) = [0, 0, 0, 0, 0, 0]
+   D = 6: residuals (trAtrB, trA pBp, pAp trB, pAp pBp, tr AB, pABp) = [0, 0, 0, 0, 0, 0]
+   D = 7: residuals (trAtrB, trA pBp, pAp trB, pAp pBp, tr AB, pABp) = [0, 0, 0, 0, 0, 0]
+   D = 8: residuals (trAtrB, trA pBp, pAp trB, pAp pBp, tr AB, pABp) = [0, 0, 0, 0, 0, 0]
+   D = 9: residuals (trAtrB, trA pBp, pAp trB, pAp pBp, tr AB, pABp) = [0, 0, 0, 0, 0, 0]
+   closed forms: {'tt': -4*(D - 1)/(D - 3), 'tp': -4/(D - 3), 'pp': 2*(D - 4)/(D - 3), 'tr': (D - 1)*(D**2 - 3*D - 2)/(D - 3), 'pq': (D**2 - 3*D - 2)/(D - 3)}
+   note: pAp pBp -> 2(D-4)/(D-3) p^4 vanishes at D = 4.

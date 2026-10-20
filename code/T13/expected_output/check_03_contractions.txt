@@ -1,0 +1,14 @@
+== (a), (b) explicit components vs exact-D closed forms ==
+  D=4: symmetries True; X1 True; X2 True; X3 True; X4 True; tr X4 = X2 True; eta.X3 = X1 True
+  D=5: symmetries True; X1 True; X2 True; X3 True; X4 True; tr X4 = X2 True; eta.X3 = X1 True
+  D=6: symmetries True; X1 True; X2 True; X3 True; X4 True; tr X4 = X2 True; eta.X3 = X1 True
+  D=7: symmetries True; X1 True; X2 True; X3 True; X4 True; tr X4 = X2 True; eta.X3 = X1 True
+== (c) D = 4 finite parts (b -> -h, c -> +h) versus the printed (52) ==
+  X1 = i[^a_a D^r_r]     A: derived -4*(D - 1)/(D - 3)  printed (4 - 4*D)/(D - 3)  [True] ; finite D=4: derived 4*h  printed 4*h  [True]
+  X2 = i[^ab D_ab]       A: derived (D - 1)*(D**2 - 3*D - 2)/(D - 3)  printed (D - 1)*(D**2 - 3*D - 2)/(D - 3)  [True] ; finite D=4: derived -2*h  printed -2*h  [True]
+  X3 etabar^{rs} part    A: derived -4/(D - 3)  printed -4/(D - 3) (no tensor printed)  [see note] ; finite D=4: derived 2*h  printed h  [False]
+  X3 d^r_0 d^s_0 part    A: derived 0  printed 0  [True] ; finite D=4: derived 2*h  printed 2*h  [True]
+  X4 deltabar^s_a part   A: derived (D**2 - 3*D - 2)/(D - 3)  printed (D**2 - 3*D - 2)/(D - 3)  [True] ; finite D=4: derived 0  printed 0  [True]
+  X4 d^0_a d^s_0 part    A: derived 0  printed 0  [True] ; finite D=4: derived -2*h  printed -2*h  [True]
+  note: the printed third line has no tensor on its A part; read as etabar^{rs} it agrees, read as a scalar
+        (or as eta^{rs}) it does not.  The printed fourth line has i[_{ab} D^{rs}] for i[_{ar} D^{rs}].

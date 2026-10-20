@@ -1,0 +1,39 @@
+== (a) constant-propagator kernel from the vertex (explicit index sums) == sum of the nine terms ==
+  D = 4: -V V' T^I (constant A_I, P = Q = ip, P' = Q' = -ip) == sum of the nine terms : True
+  D = 5: -V V' T^I (constant A_I, P = Q = ip, P' = Q' = -ip) == sum of the nine terms : True
+  D = 6: -V V' T^I (constant A_I, P = Q = ip, P' = Q' = -ip) == sum of the nine terms : True
+== (b) canonical split of each term by polynomial division in p0 (momentum space) ==
+  term 1: local = {'d0^2': 0, 'lap': 0}   hidden (local - inner) = {'d0^2': 0, 'lap': 0}   as expected: True
+  term 2: local = {'d0^2': I*A_c*(1 - D)/(D - 3), 'lap': I*A_c*(1 - D)/(D - 3)}   hidden (local - inner) = {'d0^2': 0, 'lap': I*A_c*(1 - D)/(D - 3)}   as expected: True
+  term 3: local = {'d0^2': 0, 'lap': I*A_c}   hidden (local - inner) = {'d0^2': 0, 'lap': I*A_c}   as expected: True
+  term 4: local = {'d0^2': 0, 'lap': I*A_c}   hidden (local - inner) = {'d0^2': 0, 'lap': I*A_c}   as expected: True
+  term 5: local = {'d0^2': 0, 'lap': -I*B_c}   hidden (local - inner) = {'d0^2': 0, 'lap': -I*B_c}   as expected: True
+  term 6: local = {'d0^2': 0, 'lap': -I*B_c}   hidden (local - inner) = {'d0^2': 0, 'lap': -I*B_c}   as expected: True
+  term 7: local = {'d0^2': 0, 'lap': -I*B_c}   hidden (local - inner) = {'d0^2': 0, 'lap': -I*B_c}   as expected: True
+  term 8: local = {'d0^2': 0, 'lap': -I*B_c}   hidden (local - inner) = {'d0^2': 0, 'lap': 0}   as expected: True
+  term 9: local = {'d0^2': 2*I*C_c*(D - 2)/(D - 3), 'lap': 2*I*C_c*(D - 2)/(D - 3)}   hidden (local - inner) = {'d0^2': 0, 'lap': 2*I*C_c*(D - 2)/(D - 3)}   as expected: True
+  all nine terms as expected (hidden content is pure lap delta): True
+== (c) the same, term by term, with a position-space delta engine ==
+  term 1: delta part {'d0^2': 0, 'lap': 0}   hidden lap coefficient 0   agrees with (b): True
+  term 2: delta part {'d0^2': I*A_c*(1 - D)/(D - 3), 'lap': I*A_c*(1 - D)/(D - 3)}   hidden lap coefficient I*A_c*(1 - D)/(D - 3)   agrees with (b): True
+  term 3: delta part {'d0^2': 0, 'lap': I*A_c}   hidden lap coefficient I*A_c   agrees with (b): True
+  term 4: delta part {'d0^2': 0, 'lap': I*A_c}   hidden lap coefficient I*A_c   agrees with (b): True
+  term 5: delta part {'d0^2': 0, 'lap': -I*B_c}   hidden lap coefficient -I*B_c   agrees with (b): True
+  term 6: delta part {'d0^2': 0, 'lap': -I*B_c}   hidden lap coefficient -I*B_c   agrees with (b): True
+  term 7: delta part {'d0^2': 0, 'lap': -I*B_c}   hidden lap coefficient -I*B_c   agrees with (b): True
+  term 8: delta part {'d0^2': 0, 'lap': -I*B_c}   hidden lap coefficient 0   agrees with (b): True
+  term 9: delta part {'d0^2': 2*I*C_c*(D - 2)/(D - 3), 'lap': 2*I*C_c*(D - 2)/(D - 3)}   hidden lap coefficient 2*I*C_c*(D - 2)/(D - 3)   agrees with (b): True
+  position-space engine agrees with the momentum-space split for all nine terms: True
+== (d) totals with the coincidence limits (49)-(51), Laurent parts, T10 classification ==
+  hidden total (coefficient of lap delta, per kappa^2) = -I*k*(D**3*Pc - 10*D**2*Pc - 3*D**2 + 31*D*Pc + 16*D - 30*Pc - 23)/((D - 3)**2*(D - 2))
+     == i k {(C_A - 2) Pc + 2/(D-3)^2 + 3/(D-2)} : True
+     of which terms 2, 8, 9 (the first T14 hand-off): I*k*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2 ; terms 3-7 (added here): -I*k*(2*D*Pc - 4*Pc - 3)/(D - 2)
+  hidden total / (i k), Laurent (1/eps residue, finite): (2, -1/2)
+  complete delta content of the constant parts: d0^2 coefficient == i k X : True ; lap coefficient == i k {X + 4/(D-2) - 2 Pc} : True
+  T10 classification: the hidden content is pure S4 = H^2 lap delta (c4 vertex), d4 share = -(D**3*Pc - 10*D**2*Pc - 3*D**2 + 31*D*Pc + 16*D - 30*Pc - 23)/((D - 3)**2*(D - 2)) ; Laurent: (2, -1/2)
+  d4 of the complete constant-part delta content (inner + hidden) = 4*(D**2*Pc + D**2 - 5*D*Pc - 5*D + 6*Pc + 7)/((D - 3)**2*(D - 2)) ; Laurent: (8, -2) ; d2 = -X, d6 = (D-2) d2 unchanged (row test holds)
+== (e) canonical remainder of the constant parts; sum with T13's corrected 4-point shares ==
+  remainder of the nine constant-part terms = kappa^2 R lap^2 i Delta_cf, R = -2*(A_c*D - 4*A_c - 2*B_c*D + 6*B_c + C_c*D - 2*C_c)/(D - 3) == (C_A - 3) A_c + 4 B_c - C_C C_c : True
+  with (49)-(51): R / k = 2*(D**3*Pc - 9*D**2*Pc - 2*D**2 + 26*D*Pc + 11*D - 24*Pc - 16)/((D - 3)**2*(D - 2))  == -[(C_A - 3) Pc + 4/(D-2) + 2/(D-3)^2] : True ; Laurent (residue, finite): (0, 0) -> the remainder is O(D-4) x lap^2 i Delta_cf
+  4-point (T13) + complete constant-part delta content of the 3-point part, Laurent: {'d2': (0, 11/2), 'd6': (0, 11), 'd4': (0, -4), 'd3': (0, -3)}
+  no pole survives in d2, d6, d4, d3 : True

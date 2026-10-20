@@ -1,0 +1,8 @@
+zeta  : printed = derived - I^2[w]                        : True
+eps2  : printed = derived + 4 w                           : True
+eps1  : printed = derived + 4(y-2)w + 2(D-1)I[w] + 32I^3[F'A''] : True
+gamma1: printed == -64(D-1) I^2[F'A'']                     : True
+gamma2: printed == 0                                      : True
+delta, eps3 identical                                     : True True
+lemma zeta I^2[w] = eps1[...] + 4 eps2[w]                 : True
+eps1[32I^3] + gamma1[-64(D-1)I^2] = gamma1[128(y-2)h] + gamma2[128h] : True

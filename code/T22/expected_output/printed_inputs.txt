@@ -1,0 +1,70 @@
+Table XXI alpha header: C4*f(4A) -C4*f(4C)
+   f(4A) has 2 terms
+   f(4C) has 2 terms
+Table XXII beta1 header: C4*f(4A) -C4*f(4C)
+   f(4A) has 7 terms
+   f(4C) has 7 terms
+Table XXIII beta2 header: -C2*f(3A) C4*f(4A) C3*f(3C) -C4*f(4C)
+   f(3A) has 2 terms
+   f(4A) has 10 terms
+   f(3C) has 2 terms
+   f(4C) has 10 terms
+Table XXIV gamma1 header: -C1*f(2A) -C2*f(3A) C4*f(4A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(2A) has 6 terms
+   f(3A) has 16 terms
+   f(4A) has 74 terms
+   f(3C) has 16 terms
+   f(4C) has 74 terms
+   f(B) has 17 terms
+Table XXV gamma2 header: -C1*f(2A) -C2*f(3A) C4*f(4A) C3*f(3C) -C4*f(4C)
+   f(2A) has 6 terms
+   f(3A) has 8 terms
+   f(4A) has 12 terms
+   f(3C) has 8 terms
+   f(4C) has 12 terms
+Table XXVI gamma3 header: -C2*f(3A) C4*f(4A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(3A) has 15 terms
+   f(4A) has 37 terms
+   f(3C) has 15 terms
+   f(4C) has 37 terms
+   f(B) has 2 terms
+Table XXVII delta header: -C1*f(2A) -C2*f(3A) C4*f(4A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(2A) has 2 terms
+   f(3A) has 2 terms
+   f(4A) has 2 terms
+   f(3C) has 2 terms
+   f(4C) has 2 terms
+   f(B) has 2 terms
+Table XXVIII eps1 header: C1*f(1A) -C2*f(2A) C2*f(3A) C4*f(4A) -C1*f(7A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(1A) has 4 terms
+   f(2A) has 14 terms
+   f(3A) has 21 terms
+   f(4A) has 56 terms
+   f(7A) has 3 terms
+   f(3C) has 21 terms
+   f(4C) has 56 terms
+   f(B) has 20 terms
+Table XXIX eps2 header: -C1*f(2A) -C2*f(3A) C4*f(4A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(2A) has 4 terms
+   f(3A) has 3 terms
+   f(4A) has 8 terms
+   f(3C) has 3 terms
+   f(4C) has 8 terms
+   f(B) has 2 terms
+Table XXX eps3 header: -C1*f(2A) -C2*f(3A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(2A) has 4 terms
+   f(3A) has 6 terms
+   f(4A) has 6 terms
+   f(3C) has 6 terms
+   f(4C) has 6 terms
+   f(B) has 6 terms
+Table XXXI zeta header: C1*f(1A) -C1*f(2A) -C2*f(3A) C4*f(4A) -C1*f(7A) C1*f(B) C3*f(3C) -C4*f(4C)
+   f(1A) has 2 terms
+   f(2A) has 8 terms
+   f(3A) has 8 terms
+   f(4A) has 7 terms
+   f(7A) has 2 terms
+   f(3C) has 8 terms
+   f(4C) has 7 terms
+   f(B) has 9 terms
+   f(delta4A) has 2 terms

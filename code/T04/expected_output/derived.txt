@@ -1,0 +1,75 @@
+T04 derived targets (general D), from the printed inputs A (22), (19), (44)-(46), (13), (63)
+invariant basis (u_mu = delta^0_mu, etabar = eta + u u), symmetric within the pairs (mu nu), (rho sigma):
+  E1  = etabar_{mu rho} etabar_{nu sigma} + etabar_{mu sigma} etabar_{nu rho}
+  E2  = etabar_{mu nu} etabar_{rho sigma}
+  E3  = u_mu etabar_{nu rho} u_sigma + u_mu etabar_{nu sigma} u_rho + u_nu etabar_{mu rho} u_sigma + u_nu etabar_{mu sigma} u_rho
+  E4a = u_mu u_nu etabar_{rho sigma}         E4b = etabar_{mu nu} u_rho u_sigma
+  E5  = u_mu u_nu u_rho u_sigma
+basis decomposition of A (44)-(46) equals the literal components (D=4..7): True
+
+(24): coefficient of phi d^2 h in dS3a/dphi:  derived = kappa*(D - 2)/(4*(D - 1))   printed = kappa*(D - 2)/(4*(D - 1))   equal: True
+(25): coefficient of phi d_mu d_nu h^{mu nu}:  derived = -kappa*(D - 2)/(4*(D - 1))   printed = -kappa*(D - 2)/(4*(D - 1))   equal: True
+(26): overall factor  derived = -kappa**2*(D - 2)**2/(16*(D - 1)**2)  = -4 kappa_t^2;  printed = -kappa**2*(D - 2)**2/(64*(D - 1)**2)  = -kappa_t^2;  printed/derived = 1/4
+      diagnostic variant: dropping the factor 2 of d(phi^2)/dphi at both vertices gives the prefactor -kappa**2*(D - 2)**2/(64*(D - 1)**2) (= printed: True )
+
+(60) bracket per I after A (61):  derived - printed
+   A : derived = -2*(D*s**2 - 2*D*s*t - 2*D*s*tp + 2*D*t*tp - 2*s**2 + 4*s*t + 4*s*tp - 2*t*tp)/(D - 3)
+       difference to printed (60) = 0
+   B : derived = 4*q*s
+       difference to printed (60) = 0
+   C : derived = 2*(-D*t + s + t)*(-D*tp + s + tp)/((D - 3)*(D - 2))
+       difference to printed (60) = 0
+
+(60) grouping (trace-trace; single traces alpha etabar + beta u u; per I):
+   A : {'trtr': -4*(D - 1)/(D - 3), 'R_alpha': -4/(D - 3), 'R_beta': 0, 'L_alpha': -4/(D - 3), 'L_beta': 0}
+   B : {'trtr': 0, 'R_alpha': 0, 'R_beta': 0, 'L_alpha': 0, 'L_beta': 0}
+   C : {'trtr': 8/((D - 3)*(D - 2)), 'R_alpha': 4/((D - 3)*(D - 2)), 'R_beta': 4/(D - 2), 'L_alpha': 4/((D - 3)*(D - 2)), 'L_beta': 4/(D - 2)}
+
+(67) seven coefficients (w.r.t. the derived prefactor -4 kappa_t^2):
+   C1a  derived = -4*(D - 1)/(D - 3)           printed = -4*(D - 1)/(D - 3)           equal: True   (D=4: -12 vs -12)
+   C2a  derived = -2*(D - 2)/(D - 3)           printed = -2*(D - 2)/(D - 3)           equal: True   (D=4: -4 vs -4)
+   C3a  derived = 4*(D - 2)/(D - 3)            printed = 4*(D - 2)/(D - 3)            equal: True   (D=4: 8 vs 8)
+   Cb   derived = 4                            printed = 4                            equal: True   (D=4: 4 vs 4)
+   C1c  derived = 2*(D - 1)**2/((D - 3)*(D - 2)) printed = 2*(D - 2)/(D - 3)            equal: False   (D=4: 9 vs 4)
+   C2c  derived = 2/((D - 3)*(D - 2))          printed = 2/((D - 3)*(D - 2))          equal: True   (D=4: 1 vs 1)
+   C3c  derived = -2*(D - 1)/((D - 3)*(D - 2)) printed = (D - 1)/((D - 3)*(D - 2))    equal: False   (D=4: -3 vs 3/2)
+   structures outside the seven of (66): none
+   coefficients to be used with the PRINTED prefactor -kappa_t^2 (= 4 x derived C):
+      {'C1a': -16*(D - 1)/(D - 3), 'C2a': -8*(D - 2)/(D - 3), 'C3a': 16*(D - 2)/(D - 3), 'Cb': 16, 'C1c': 8*(D - 1)**2/((D - 3)*(D - 2)), 'C2c': 8/((D - 3)*(D - 2)), 'C3c': -8*(D - 1)/((D - 3)*(D - 2))}
+
+(134): T^A+T^B+T^C minus flat tensor, basis coefficients: {'E1': 0, 'E2': 0, 'E3': 0, 'E4a': 0, 'E4b': 0, 'E5': 0}
+flat check: sum of brackets with A=B=C, d0p=-d0  = -2*(D - 1)*(s - t)**2/(D - 2)   residual vs -2(D-1)/(D-2) d^4: 0
+flat relations, derived (67): {'R1: C1a+C1c+2(D-1)/(D-2)': 0, 'R2: C2a+C2c+2(D-1)/(D-2)': 0, 'R3: 2(C3a+C3c)-Cb-4(D-1)/(D-2)': 0}
+flat relations, printed (67): {'R1': 2*(3 - 2*D)/(D**2 - 5*D + 6), 'R2': 0, 'R3': 6*(D - 1)/(D**2 - 5*D + 6)}
+
+SEQUENTIAL PASS
+   assemble(corrected inputs) == assemble(printed inputs): True
+   corrected prefactor: -kappa**2*(D - 2)**2/(16*(D - 1)**2)   = -xi^2 kappa^2: True
+   corrected C: {'C1a': -4*(D - 1)/(D - 3), 'C2a': -2*(D - 2)/(D - 3), 'C3a': 4*(D - 2)/(D - 3), 'Cb': 4, 'C1c': 2*(D - 1)**2/((D - 3)*(D - 2)), 'C2c': 2/((D - 3)*(D - 2)), 'C3c': -2*(D - 1)/((D - 3)*(D - 2))}
+   corrected C at D=4: {'C1a': -12, 'C2a': -4, 'C3a': 8, 'Cb': 4, 'C1c': 9, 'C2c': 1, 'C3c': -3}
+   Table I-III multiplier: corrected -I*H**(D - 4)*kappa**2*(D - 2)**2*gamma(D/2)/(16*4**(D/2)*pi**(D/2)*(D - 4)*(D - 3)*(D - 1)**2) ;  printed I*H**(D - 4)*kappa**2*(D - 2)**2*gamma(D/2)/(64*4**(D/2)*pi**(D/2)*(D - 4)*(D - 3)*(D - 1)**2)
+   Table IV multiplier   : corrected -H**4*kappa**2*(D - 2)**2/(4096*pi**4*(D - 1)**2) ;  printed (+Table IV in (123)) H**4*kappa**2*(D - 2)**2/(16384*pi**4*(D - 1)**2)
+   factors on the printed (123) terms (if the table entries are right): {'d_i (as -i kappa^2 a^2 d_i)': 4, '9 i kappa^2/40 H^3 a d0 delta^4 term': -4, 'Table IV': -4}
+   T10-4 residual of Paper A with the T04 normalization (D=4, units i kappa^2 S delta^4/(16 pi^2)): {'X2 (H^2 a^2 Box)': -7/20, 'X6 (H^3 a d0)': -9/10, 'X6 - 2 X2': -1/5, 'X6 - 2 X2 with the T10-5 gamma2 correction': 0}
+   Paper C: C Table I = A Table IV row by row (C p. 10; header kappa_t^2 = ((D-2)/(8(D-1)))^2 kappa^2, kept by Erratum E item 3) and enters C (11), (34), (43) as "+Table I": the corrected CC-CC nonlocal part is -4 x Table I (after the T12 corrections of the entries).  The 9/40 H^3 a d0 term of C (11)/(34)/(43) is A's (same correction as in A (123), subject to T10-4/T10-5/T11).  A's share of the d_i of C (35)-(39) scales by 4 (absorbed by the counterterms).
+
+VERDICTS (ledger labels of new errors: T04-1 factor, T04-2 C1c/C3c, T04-3 index placement)
+   A (23)                                           confirmed    four products of dS3a, dS3b at x and x'
+   A (24)-(25)                                      confirmed    explicit factors 2 from d(phi^2)/dphi
+   A (26) structure, signs, sign vs definition      confirmed    definition sign; all d act on the graviton
+   A (26) overall factor [T04-1]                    substantive  derived -4 kappa_t^2, printed -kappa_t^2 (1/4); carried to (60),(66),(91), Tables I-IV, d_i, (123) [V3, V4]
+   A (26) index placement [T04-3]                   convention   harmless: T^I pair-symmetric
+   A (27)                                           confirmed    flat propagator of the rescaled field = (aa')^(D/2-1) F(y); double meaning of iDcf = ledger T02-2 (inherited)
+   A (60) bracket, every coefficient                confirmed    term by term
+   A (60) prefactor [T04-1]                         substantive  same item as (26)
+   A (61)                                           confirmed    valid on functions of x-x'
+   A (64) drop of k ln(aa')                         confirmed    exact: annihilated by every term; label = ledger T02-4 (inherited)
+   A (64) contact terms                             confirmed    F x (delta terms) = 0 in dim. reg. (T02 delta rule; analytic argument)
+   A (65)                                           confirmed    four structure types
+   A (66) structures                                confirmed    
+   A (66) prefactor [T04-1]                         substantive  same item as (26)
+   A (67) C1a C2a C3a Cb C2c                        confirmed    
+   A (67) C1c [T04-2]                               typo         WRONG as printed; derived 2(D-1)^2/((D-3)(D-2)); Tables IX, X, XI, XV, XIX use the corrected value [V3]
+   A (67) C3c [T04-2]                               typo         WRONG as printed; derived -2(D-1)/((D-3)(D-2)); Tables XV, XIX use the corrected value [V3]
+   A (134)                                          confirmed    identity holds; implies flat relations R1-R3
+   B (20) [T04-1, T04-3]                            substantive  same as A (26) (quotation); not used further inside Paper B

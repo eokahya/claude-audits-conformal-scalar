@@ -1,0 +1,30 @@
+T14 printed targets (for comparison only)
+  (22) terms: [(1/2, 'X^{ab}^r_r', ('a', 'n'), ('b', 'n')), (-1, 'X^{ab rs}', ('a', 'r'), ('b', 's')), (-1/4, 'X^a_a^r_r', ('m', 'n'), ('m', 'n')), (1/2, 'X^a_a^{rs}', ('m', 'r'), ('m', 's'))]
+  (62) nine terms:
+      ("-d_i d'_i[iDA d_i d'_i iDcf]", -1, 'dA', 'b*c')
+      ("+C_A d_0 d'_0[iDA d_0 d'_0 iDcf]", (D - 1)/(D - 3), 'dA', 'p0*q0*pp0*qp0')
+      ("-d_i d'_0[iDA d_i d'_0 iDcf]", -1, 'dA', 'a*pp0*qp0')
+      ("-d_0 d'_i[iDA d_0 d'_i iDcf]", -1, 'dA', 'p0*q0*ap')
+      ("+d_0 d'_0[iDB d_i d'_i iDcf]", 1, 'dB', 'p0*pp0*c')
+      ("+d_i d'_0[iDB d_0 d'_i iDcf]", 1, 'dB', 'pp0*q0*d')
+      ("+d_0 d'_i[iDB d_i d'_0 iDcf]", 1, 'dB', 'p0*qp0*e')
+      ("+d_i d'_i[iDB d_0 d'_0 iDcf]", 1, 'dB', 'b*q0*qp0')
+      ("-C_C d_0 d'_0[iDC d_0 d'_0 iDcf]", -(2*D - 4)/(D - 3), 'dC', 'p0*q0*pp0*qp0')
+  (63) C_A = (D - 1)/(D - 3) , C_C = (2*D - 4)/(D - 3)
+  (64) in units of -i kappa^2 k':
+      H2 Box  a^(D/2) : Pc*(D - 1)/(D - 3)
+      H3 d0   a^(D/2 - 1) : Pc*(D - 2)*(D - 1)/(D - 3)
+      H4      a^(D/2) : -Pc*(D - 2)*(D - 1)*(3*D - 8)/(4*(D - 3))
+      H2 lap  a^(0) : -Pc*(D - 1)/(D - 3)
+  (65) in units of -i kappa^2 k':
+      H2 lap  a^(0) : -1/2
+  (66) in units of -i kappa^2 k':
+      H2 Box  a^(2) : 2
+      H3 d0   a^(1) : 4
+      H4      a^(2) : -4
+      H2 lap  a^(0) : -2
+  (67) in units of -i kappa^2 k':
+      H2 Box  a^(D/2) : Pc*(D - 1)/(D - 3) + 2
+      H3 d0   a^(D/2 - 1) : Pc*(D - 2)*(D - 1)/(D - 3) + 4
+      H4      a^(D/2) : -Pc*(D - 2)*(D - 1)*(3*D - 8)/(4*(D - 3)) - 4
+      H2 lap  a^(0) : -Pc*(D - 1)/(D - 3) - 5/2

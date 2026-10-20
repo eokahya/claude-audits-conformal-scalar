@@ -1,0 +1,19 @@
+alpha  Table I, true formula      - derived.py : 0
+alpha  Table I, H1                - printed    : 0
+       (119) 6th term under H1: 16(D-2) E(1-D/2) = -D**2*(D - 2)**2  printed -D**2*(D - 2)**2
+       (119) 5th term: printed 16(D-2)D, true 16(D-2) 4n(n-1) = 16*D*(D - 2)**2 ; Table II alpha col. 3 uses the true value
+gamma1 Table I, H1+H2+H3          - printed    : 0
+   gamma1 variant true E  printed - variant == 0 : False
+   gamma1 variant H1  printed - variant == 0 : False
+   gamma1 variant H1 +H2  printed - variant == 0 : False
+   gamma1 variant H1 +H3  printed - variant == 0 : False
+   gamma1 variant true E +H2 +H3  printed - variant == 0 : False
+   gamma2 variant true E  printed - variant == 0 : False
+   gamma2 variant H1  printed - variant == 0 : False
+   gamma2 variant H1 +H2 +H3  printed - variant == 0 : False
+   gamma2 variant true E +H2 +H3  printed - variant == 0 : False
+   gamma2 under H2+H3: Box^2 eigen-sum required by the printed entry: (D**4 + 8*D**3 - 60*D**2 + 16*D + 192)/16   true: (D**4 - 4*D**3 - 4*D**2 + 16*D + 32)/8
+gamma2 Table III col.2: printed - derived = 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+   H4 shifts the entry by 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))  equal: True
+   note: the shift is O(D-4): the printed and derived entries agree at D = 4; only the finite d0 term changes
+gamma2 Table I, systematic search (2592 + 384 = 2976 combinations): matches = none

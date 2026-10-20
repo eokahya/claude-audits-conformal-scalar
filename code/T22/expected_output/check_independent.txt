@@ -1,0 +1,26 @@
+Table XXI    alpha  generic-D slots agree | D=4: fin -0.125 (derived -1/8), ln y -6.25e-32 (derived 0) ok
+Table XXII   beta1  generic-D slots agree | D=4: fin -0.75 (derived -3/4), ln y 4.4743019271e-31 (derived 0) ok
+Table XXIII  beta2  generic-D slots agree | D=4: fin -0.41472077084 (derived 5/8 - 3*log(2)/2), ln y 0.75 (derived 3/4) ok
+Table XXIV   gamma1 generic-D slots agree | D=4: fin 7.6763961458 (derived 103/8 - 15*log(2)/2), ln y 3.75 (derived 15/4) ok
+Table XXV    gamma2 generic-D slots agree | D=4: fin 2.82944154168 (derived 3/4 + log(8)), ln y -1.5 (derived -3/2) ok
+Table XXVI   gamma3 generic-D slots agree | D=4: fin 0.68166231252 (derived -39/16 + 9*log(2)/2), ln y -2.25 (derived -9/4) ok
+Table XXVII  delta  generic-D slots agree | D=4: fin -0.0625 (derived -1/16), ln y -3.125e-32 (derived 0) ok
+Table XXVIII eps1   generic-D slots agree | D=4: fin -3.98305845832 (derived -97/16 + log(8)), ln y -1.5 (derived -3/2) ok
+Table XXIX   eps2   generic-D slots agree | D=4: fin 7.47415406039e-32 (derived 0), ln y -3.53923429688e-31 (derived 0) ok
+Table XXX    eps3   generic-D slots agree | D=4: fin -0.125 (derived -1/8), ln y -1.04166666667e-31 (derived 0) ok
+Table XXXI   zeta   generic-D slots agree | D=4: fin 0.25 (derived 1/4), ln y 1.875e-31 (derived 0) ok
+variant {'XXIV_B': 'flipped'}:
+Table XXIV   gamma1 generic-D slots agree | D=4: fin 7.6763961458 (derived 103/8 - 15*log(2)/2), ln y 3.75 (derived 15/4) ok
+variant {'XXVIII_4C': 'corrected'}:
+Table XXVIII eps1   generic-D slots agree | D=4: fin -3.85805845832 (derived -95/16 + log(8)), ln y -1.5 (derived -3/2) ok
+variant {'XXVIII_B': 'minus'}:
+Table XXVIII eps1   generic-D slots agree | D=4: fin -3.98305845832 (derived -97/16 + log(8)), ln y -1.5 (derived -3/2) ok
+variant {'XXVIII_hdr': 'regular'}:
+Table XXVIII eps1   generic-D slots agree | D=4: fin -2.98305845832 (derived -81/16 + log(8)), ln y -1.5 (derived -3/2) ok
+variant {'XXX_4A': 'added'}:
+Table XXX    eps3   generic-D slots agree | D=4: fin 0.125 (derived 1/8), ln y -1.04166666667e-32 (derived 0) ok
+variant {'XXXI_4A': 'corrected'}:
+Table XXXI   zeta   generic-D slots agree | D=4: fin -2.37131639405e-63 (derived 0), ln y -2.02717841412e-77 (derived 0) ok
+variant {'XXXI_hdr': 'delta4A'}:
+Table XXXI   zeta   generic-D slots agree | D=4: fin -0.59375 (derived -19/32), ln y -9.0625e-31 (derived 0) ok
+ALL AGREE: True

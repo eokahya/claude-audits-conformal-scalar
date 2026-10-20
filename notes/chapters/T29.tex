@@ -1,0 +1,692 @@
+% =====================================================================================================================
+% T29 (sequential pass): Paper C: Schwinger-Keldysh mode equation, late-time particular solutions and the local
+% correction (44)
+% Paper C = arXiv:1708.01831v3 (10 Jul 2018): (9)-(11) p. 2, (12)-(18) p. 3, (19)-(26) p. 4, (27)-(37) p. 5,
+%           (38)-(46) p. 6, (47)-(55) p. 7, (56)-(59) p. 8.  The Erratum (PRD 98, 029903) touches no target of this task.
+% Paper A = arXiv:1409.7753v2: (2) p. 1, (4) p. 2, (33) p. 5, (130)-(133) p. 18.
+% Paper B = arXiv:1704.05880v3: (1)-(2) p. 1, (32) p. 5, (174), (177)-(178) p. 29.
+% Ledger items used: T01-2a, T01-2c, T01 (1), (4)-(6); T02 (3); T03 (2), T03-5; T10-3, T10-4, T10 (1), (2), (5);
+%   T11-4, T11 (6); T12 (4); T13-7b; T15-3, T15 (5); T23-4; T25 (3), (5); T27-4, T27 (3); T28 (6).
+% Code: code/T29/ (scripts run one at a time).
+% =====================================================================================================================
+\providecommand{\Ttnu}{\tilde u}
+\providecommand{\TtnPhi}{\tilde\Phi}
+\providecommand{\Ttnphi}{\tilde\phi}
+\providecommand{\TtnM}{\mathcal{M}}
+\providecommand{\Ttnth}{\vartheta}
+\providecommand{\Ttneps}{\varepsilon}
+\providecommand{\TtnQ}{\mathcal{Q}}
+\providecommand{\Ttncode}[1]{\texttt{code/T29/#1}}
+\providecommand{\Ttnhat}{\widehat{\Delta c}_3}
+\providecommand{\TtnC}{C_3}
+
+\section{T29: Paper C: Schwinger--Keldysh mode equation, late-time particular solutions and the local correction (44)}
+\label{sec:T29}
+
+\begin{notebox}[Sequential pass]
+This is the sequential version of T29. The first draft derived every target from the \emph{printed} inputs. That
+derivation is kept here as the reference for errors made in the step audited by T29 (\emph{new} errors). Every target is
+then recomputed from our corrected inputs. Only one input of T29 changes: the local part of \eqC{43}$=$\eqC{11}, which T28
+corrects (T28 (6)). It is the $\Delta c$ family with the literal vertices; it has no $\frac9{40}$ term and no $\ln(aa')$
+terms, and its 4-point constant $2$ is confirmed. The Schwinger--Keldysh set-up, the mode equation and the particular
+solutions depend on no ledger item. The frame map of T01-2c is used for \eqA{130} and \eqB{177}.
+
+Results.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{SK set-up \eqC{14}--\eqC{26}, footnote 1: confirmed.} The polarities follow from the Wightman function, and
+  with the KW08 rule the retarded kernel is real and causal. Two typos are new: the $+-$ rule stated below \eqC{20}, above
+  \eqA{131} and below \eqB{177} omits the sign reversal and the deletion of local terms (T29-4), and \eqC{15}--\eqC{18}
+  print ``$(x;x)$'' (T29-5).
+\item \textbf{\eqC{27}: the operator is wrong (substantive, new, T29-1).} With $\partial_\eta=a\partial_t$ the operator
+  acting on $\Ttnu_1$ is $\partial_t^2+H\partial_t+k^2/a^2$, not $\partial_t^2+3H\partial_t+k^2/a^2$. The source prefactor
+  $-1/a^2$ is right. The printed operator is KW08's operator for the minimally coupled field in the physical frame.
+  \eqC{28}--\eqC{33} change with it, and \eqC{31} is also wrong for the printed operator (T29-2).
+\item \textbf{\eqC{44} (absorbable, new, T29-3).} With the corrected source, $\TtnQ=H^4(\Delta c_3+\frac{2}{(4\pi)^2})
+  +\frac{k^2H^2}{a^2}(8\Delta c_1-\Delta c_4)$, and
+  $\Ttnu_{\rm local}\sim\frac1{\sqrt{2k}}\{1+\frac{\kappa^2H^2}{2^4\pi^2}(16\pi^2\Delta c_3+2)\ln a\}$. This is a pure
+  $\ln a$ growth with an arbitrary coefficient, i.e.\ a de Sitter-invariant mass renormalization. The printed \eqC{44} has
+  this form, but it names the wrong counterterm ($\Delta c_4$, whose term falls like $k^2/a^2$) and has the opposite sign
+  in front of it. Its constant $-\frac34$ is what \PC's printed $\ln(aa')$ terms give; that part is inherited. The first
+  draft's fixed-coefficient $\ln^2a$ came from the printed $-6\ln(aa')H^4$, which does not exist (T13-7b, T15-3, T23-4).
+  It is withdrawn.
+\item \textbf{Physical frame.} \eqA{130}$=$\eqB{177} write the curvature term without $\sqrt{-g}=a^4$ (typo, T29-6; the same
+  omission as T01-2a); the frame of the kernel is inherited (T01-2c). \eqA{133} has the limits $t\leftrightarrow t_i$
+  interchanged (typo, T29-7). \eqA{131}, \eqA{132}, \eqB{2} and \eqB{178} are confirmed.
+\end{itemize}
+\end{notebox}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{sec:T29:goal}
+
+\paragraph{Targets \tP.} \PC\ (arXiv:1708.01831v3): \eqC{14}--\eqC{20}, including the rule for $M^2_{+-}$ (sign reversal,
+no local terms); \eqC{21}--\eqC{26}; footnote~1; the operator acting on $\Ttnu_1$ and the source prefactor in \eqC{27}; the
+particular solutions \eqC{28}--\eqC{33}; the local correction \eqC{44}. \PA\ (arXiv:1409.7753v2): \eqA{130}--\eqA{133}. \PB\
+(arXiv:1704.05880v3): \eqB{2}, \eqB{177}--\eqB{178}. The Erratum touches none of them, and v3 of \PC\ contains all Erratum
+items.
+
+\paragraph{Printed inputs \tP.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqC{2}$=$\eqA{4}: $a(\eta)=-1/(H\eta)$, $\eta<0$. \eqC{3}: $\kappa^2=16\pi G$. \eqC{8}:
+  $\tilde g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}$.
+\item \eqC{9} (same form as \eqA{2}, \eqB{1}):
+  $\partial_\mu(\sqrt{-\tilde g}\,\tilde g^{\mu\nu}\partial_\nu)\Ttnphi-\tfrac16\Ttnphi\tilde R-\int d^4x'\,M^2(x;x')\Ttnphi(x')=0$.
+  It fixes the sign of $M^2$; $-iM^2$ is the 1PI two-point function, so $M^2=i(-iM^2)$ (T01 (4)).
+\item \eqC{43}$=$\eqC{11}, the local part of the renormalized self-mass as printed:
+\begin{equation*}
+\begin{aligned}
+-iM^2_{\rm loc}={}&i\kappa^2a^2\Big(\Delta c_1\Box^2+\Delta c_2H^2\Box+\Delta c_3H^4+\Delta c_4\frac{H^2}{a^2}\nabla^2
++4\Delta c_1\frac Ha\partial_0\Box\Big)\delta^4(x-x')\\
+&+\frac{i\kappa^2}{(4\pi)^2}a^2\Big(\frac{11}4\ln(aa')H^2\Box+\Big[\frac9{40}+\frac{11}2\ln(aa')\Big]\frac{H^3}a\partial_0\\
+&\hphantom{{}+\frac{i\kappa^2}{(4\pi)^2}a^2\Big(}+\big[2-6\ln(aa')\big]H^4-\frac32\ln(aa')\frac{H^2}{a^2}\nabla^2\Big)\delta^4(x-x').
+\end{aligned}
+\tag{C.43, local}
+\end{equation*}
+\item \eqC{12}: $\Box=a^{-2}[-\partial_0^2-2aH\partial_0+\nabla^2]$. \eqC{13}$=$\eqA{33}:
+  $y=aa'H^2\{\|\vec x-\vec x'\|^2-(|\eta-\eta'|-i\delta)^2\}$. \eqB{32}$=$\eqA{63}: $i\Delta_{\rm cf}=(aa')^{D/2-1}F(y)$ (T02 (3)).
+\item Prior audit, Ch.~9 (reused, not re-derived): the KW08 SK rules (II.15)--(II.21) [D24]; the polarities built from the
+  $++$ result [E5]; the late-time rules (II.29)--(II.33) [D25]; the local part [E4].
+\end{itemize}
+
+\paragraph{Corrected inputs (sequential pass) \tD.} Transcribed in \Ttncode{corrected\_inputs.py} and confirmed against the
+stored outputs of the owners by \texttt{check\_09\_transcription.py}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Corrected \eqC{43}$=$\eqC{11}} (T28 (6)), local part, $D=4$:
+\begin{equation}
+\begin{aligned}
+-i\tilde M^2_{\rm loc}=i\kappa^2a^2\Big(&\Delta c_1\Big[\Box^2+2H^2\Box+4\frac Ha\partial_0\Box\Big]+\Delta c_2\Big[H^2\Box
++2\frac{H^3}a\partial_0\Big]\\
+&+\Delta c_3H^4+\Delta c_4\frac{H^2}{a^2}\nabla^2+\frac{2H^4}{(4\pi)^2}\Big)\delta^4(x-x').
+\end{aligned}
+\label{eq:T29:43c}
+\end{equation}
+  The brackets are the literal flat-measure vertices $V[P_1]$, $V[P_2]=H^2\partial^2$ (T10-3, T10-4, T10 (2)) with the
+  vertices added (T10 (1)). The printed \eqC{43} lacks $2\Delta c_1H^2\Box$ (relabelling, T27-4) and $2\Delta c_2(H^3/a)\partial_0$
+  (T10-4). There is no $\frac9{40}$ term (T11-4) and there are no $\ln(aa')$ terms (T13-7b, T15-3, T15 (5), T23-4, T27 (3)). The
+  4-point constant $2$ is correct in the definition sign (T03 (2), T03-5) and has the $\Delta c_3$ form.
+\item \textbf{Hidden local terms} (variants only). \PA's $L^A_{\rm hidden}$ lies in ${\rm span}\{V[P_2],S_3,S_4\}$ and its values
+  are open (T11 (6), T12 (4), G09). It is carried with symbolic coefficients $h_2$, $h_3$, $h_4$ (units $(4\pi)^{-2}$). The R2
+  bookkeeping of the cross part leaves the finite terms $d_7\nabla^2\Box+d_9Ha^{-1}\nabla^2\partial_0$ with $d_7=\frac{25}{216}$,
+  $d_9=\frac{25}{54}$ (units $(4\pi)^{-2}$), compensated by the R2 Table X (T25 (3), (5)). They are absent in the R3/canonical
+  bookkeeping used for \eqref{eq:T29:43c}.
+\item \textbf{Frame and sign} (T01 (1), (4)--(6)). \eqC{9} is the rescaled-frame equation for $\Ttnphi=a^{D/2-1}\phi$, written
+  in the definition sign. The physical kernel is $M^2=(aa')^{D/2-1}\tilde M^2$, i.e.\ $aa'\tilde M^2$ at $D=4$ (T01-2c).
+\item Nonlocal parts (Tables I$'$--III$'$) are not inputs of T29 (owners T30--T32).
+\end{itemize}
+\textbf{Not used as inputs:} any target. In particular \eqC{23} and \eqC{26}--\eqC{33} were re-derived, not quoted.
+
+\paragraph{Assumptions and conventions \tA.}
+(i) Bunch--Davies positive frequency $e^{-ik\eta}$ for the tree mode.
+(ii) $\kappa^2$ is counted once: $M^2_{\rm ret}=\kappa^2\TtnM^2_1+\dots$ and $\Ttnu=\Ttnu_0+\kappa^2\Ttnu_1$, so $\Ttnu_1$ carries no
+$\kappa^2$.
+(iii) Products $\ln(aa')\times(\text{operator})\,\delta^4(x-x')$ are read literally (reading L, the kernel convention of T13 and T15):
+the operator acts on $\delta^4(x-x')$ with respect to $x$, and $\ln(aa')$ and the scale factors stand to its left. With
+corrected inputs no such product occurs, so this matters only for the printed-input reference.
+Notation: $\Delta\eta=\eta-\eta'$, $t=-\ln(-H\eta)/H$ (so $a=e^{Ht}$, $dt=a\,d\eta$), $L\equiv\ln a$,
+$\Ttnth\equiv a\,d/da=H^{-1}\partial_t$, $\Ttneps\equiv1/(4\pi)^2$, $\Ttnhat\equiv16\pi^2\Delta c_3$. Primes on functions of $\eta$
+denote $\partial_\eta$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 1: the Schwinger--Keldysh set-up, \texorpdfstring{\eqC{14}--\eqC{20}}{(C.14)-(C.20)} (re-checked)}
+\label{sec:T29:sk}
+\paragraph{Polarities.} At tree order the rescaled field is a free massless field in flat space, in any $D$. With
+$\Ttnphi(x)=\int\!\frac{d^{D-1}k}{(2\pi)^{D-1}}[\Ttnu_0(\eta,k)e^{i\vec k\cdot\vec x}\alpha(\vec k)+{\rm h.c.}]$,
+$[\alpha(\vec k),\alpha^\dagger(\vec k')]=(2\pi)^{D-1}\delta^{D-1}(\vec k-\vec k')$ and $\Ttnu_0=e^{-ik\eta}/\sqrt{2k}$
+(Step~2), the Wightman function is \tD
+\begin{equation}
+W(x;x')\equiv\langle\Ttnphi(x)\Ttnphi(x')\rangle=\int\!\frac{d^{D-1}k}{(2\pi)^{D-1}}\,
+\frac{e^{i\vec k\cdot\Delta\vec x-ik(\Delta\eta-i\delta)}}{2k}
+=\frac{\Gamma(\frac D2-1)}{4\pi^{D/2}}\,\big[\|\Delta\vec x\|^2-(\Delta\eta-i\delta)^2\big]^{1-\frac D2}.
+\label{eq:T29:W}
+\end{equation}
+The $-i\delta$ is the convergence factor of the mode sum. By \eqB{32} this is $(aa')^{D/2-1}F(y_W)$ with
+$y_W=aa'H^2[\|\Delta\vec x\|^2-(\Delta\eta-i\delta)^2]$. The SK propagators are the four orderings, with fields of polarity $-$
+standing to the left:
+\begin{equation}
+\begin{aligned}
+i\Delta_{++}&=\theta(\Delta\eta)W(x;x')+\theta(-\Delta\eta)W(x';x)&&\Rightarrow\ (|\Delta\eta|-i\delta)^2,\\
+i\Delta_{+-}&=\langle\Ttnphi(x')\Ttnphi(x)\rangle=W(x';x)&&\Rightarrow\ (\Delta\eta+i\delta)^2,\\
+i\Delta_{-+}&=\langle\Ttnphi(x)\Ttnphi(x')\rangle=W(x;x')&&\Rightarrow\ (\Delta\eta-i\delta)^2,\\
+i\Delta_{--}&=\theta(\Delta\eta)W(x';x)+\theta(-\Delta\eta)W(x;x')&&\Rightarrow\ (|\Delta\eta|+i\delta)^2 .
+\end{aligned}
+\label{eq:T29:pol}
+\end{equation}
+These are exactly the substitutions \eqC{15}--\eqC{18}, \eqA{131}--\eqA{132} and \eqB{178} \tC. Only $y$ changes; the factor
+$(aa')^{D/2-1}$ is the same for all four. For the graviton propagator the same rule acts on the $y$ dependence of each part
+(prior Ch.~9, D24). The right-hand sides of \eqC{15}--\eqC{18} print ``$y_{\pm\pm}(x;x)$'' for $y_{\pm\pm}(x;x')$ (re-read at
+400\,dpi; \PA\ prints $(x;x')$): typo T29-5. Two relations follow at once \tD:
+\begin{equation}
+\eta'>\eta:\ y_{+-}=y_{++};\qquad \eta>\eta':\ y_{+-}=y_{++}^*;\qquad y_{--}=y_{++}^*,\quad y_{-+}=y_{+-}^*.
+\label{eq:T29:yrel}
+\end{equation}
+
+\paragraph{The $+-$ rule} (re-derived; it is the KW08 rule below (II.19), prior Ch.~9, E5). In the one-loop two-point function
+with external vertices of polarities $+$ at $x$ and $-$ at $x'$:
+(a) the $-$ vertex carries $(i\,\delta^nS)^*=-i\,\delta^nS$, since the vertex functionals are real, which gives an overall
+factor $-1$; (b) every line from $x$ to $x'$ becomes $i\Delta_{+-}$, so $y\to y_{+-}$; (c) there are no $\delta^4(x-x')$ terms.
+Local terms come from vertices with both external legs at one point (the 4-point vertex, the counterterms) and from the kinks
+of time-ordered lines ($\partial_0$ acting on $|\Delta\eta|$). Neither exists for mixed polarity. With
+$-iM^2_{++}=\mathcal L+\Tab(y_{++})$, where $\mathcal L$ is the local part and $\Tab(y)$ the nonlocal part (real coefficients and
+operators, the ``$+$Table'' convention of \eqC{43}), \tD
+\begin{equation}
+\boxed{-iM^2_{+-}(x;x')=-\,\Tab\big(y_{+-}\big)},\qquad
+M^2_{\rm ret}\equiv M^2_{++}+M^2_{+-}=i\mathcal L+i\big[\Tab(y_{++})-\Tab(y_{+-})\big].
+\label{eq:T29:Mret}
+\end{equation}
+\tC\ A two-line consistency check: for a cubic coupling $g$, $-iM^2_{++}=(ig)^2[i\Delta_{++}]^2$ and
+$-iM^2_{+-}=(ig)(-ig)[i\Delta_{+-}]^2$. For $\eta'>\eta$, $i\Delta_{++}=i\Delta_{+-}$ and the sum $M^2_{++}+M^2_{+-}$ vanishes;
+for $\eta>\eta'$, $i\Delta_{+-}=(i\Delta_{++})^*$ and the sum is real. Every local term of the corrected self-mass (the $\Delta c$
+family, the 4-point constant, and the hidden $\delta$'s of the time-ordered lines, T18, T19-3, T16-14) therefore sits in
+$M^2_{++}$ only.
+
+\paragraph{Causality and reality.} By \eqref{eq:T29:yrel}, the bracket of \eqref{eq:T29:Mret} vanishes for $\eta'>\eta$. For
+$\eta>\eta'$ it equals $2i\,{\rm Im}\,\Tab(y_{++})$, so $M^2_{\rm ret,nonlocal}=-2\,{\rm Im}\,\Tab(y_{++})$ is real. At spacelike
+separation $y$ is real and the bracket vanishes. The local part $i\mathcal L=-\kappa^2a^2(\dots)\delta^4$ is real. This confirms
+the statements below \eqC{20} \tD\tC. The rule \emph{as stated} there (``obtained by the substitution rule given in (16)''), or
+above \eqA{131} and below \eqB{177}, is the bare substitution: $M^2_{+-}=+[M^2_{++}]_{y\to y_{+-}}$ with the local terms kept.
+With it, $M^2_{++}+M^2_{+-}=2M^2_{++}\neq0$ for $\eta'>\eta$, so the kernel would be neither retarded nor real
+(\Ttncode{check\_sk\_rules.py}). The three sentences are incomplete (T29-4, typo). \PC's later equations (49), (50) and (55) use
+$f(y_{++})-f(y_{+-})$, i.e.\ the complete rule, so nothing downstream is affected.
+
+\paragraph{Effective equation, \eqC{19}--\eqC{20}.} The quadratic form in \eqC{19} only sees the symmetrized kernels, so
+$M^2_{++}(x;x')=M^2_{++}(x';x)$ and $M^2_{-+}(x';x)=M^2_{+-}(x;x')$ without loss of generality. Then
+\begin{equation*}
+\frac{\delta\Gamma}{\delta\Ttnphi_+(x)}=\frac{\delta S}{\delta\Ttnphi_+(x)}
+-\int d^4x'\Big[M^2_{++}(x;x')\Ttnphi_+(x')+M^2_{+-}(x;x')\Ttnphi_-(x')\Big],
+\end{equation*}
+and $\Ttnphi_\pm=\TtnPhi$ gives \eqC{20}, with $\delta S/\delta\Ttnphi=\partial_\mu(\sqrt{-\tilde g}\tilde g^{\mu\nu}\partial_\nu\Ttnphi)
+-\xi\tilde R\sqrt{-\tilde g}\,\Ttnphi$ ($\xi=\frac16$ at $D=4$) \tD\tC. The variation with respect to $\Ttnphi_-$ gives the complex
+conjugate equation, since $M^2_{--}=-(M^2_{++})^*$ and $M^2_{-+}=-(M^2_{+-})^*$ (E5), and the retarded kernel is real. \eqC{9} and
+\eqC{20} write $\frac16\Ttnphi\tilde R$ without $\sqrt{-\tilde g}$ (as \eqA{2}, \eqB{1}; T01-2a). This has no effect, because the
+equation is evaluated on the background $\tilde g=\eta$, where $\sqrt{-\tilde g}=1$ and $\tilde R_0=0$ (part of T29-6).
+
+\paragraph{\eqC{14}.} For the free field, $[\Ttnphi(x),\alpha^\dagger(\vec k)]=\Ttnu_0(\eta,k)e^{i\vec k\cdot\vec x}$, a $c$-number, so
+\eqC{14} reduces to \eqC{23} at tree order \tD. That the in-in expectation value of the commutator obeys \eqC{20} beyond tree order
+is the standard SK result quoted from KW08; it is not re-derived here.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 2: loop expansion, tree mode and the conformal-time equation, \texorpdfstring{\eqC{21}--\eqC{26}}{(C.21)-(C.26)}}
+\label{sec:T29:tree}
+\eqC{21}--\eqC{22} are definitions. The plane-wave form $\TtnPhi_\ell=\Ttnu_\ell e^{i\vec k\cdot\vec x}$ is consistent because
+$M^2_{\rm ret}$ depends on $\vec x-\vec x'$ only. Footnote~1: the rescaled background $\tilde g=\eta$ is flat, so $\tilde R_0=0$ \tD.
+At order $\kappa^0$, \eqC{20} reads $\partial^2\TtnPhi_0=0$, i.e.\ $\Ttnu_0''+k^2\Ttnu_0=0$. Positive frequency and the Wronskian
+$\Ttnu_0\Ttnu_0^{*\prime}-\Ttnu_0'\Ttnu_0^*=i$ (canonical momentum $\tilde\pi=\Ttnphi'$ in the flat frame) give \tD\tC
+\begin{equation*}
+\Ttnu_0(\eta,k)=\frac{e^{-ik\eta}}{\sqrt{2k}},\qquad \Ttnu_0\xrightarrow{\eta\to0^-}\frac1{\sqrt{2k}} .
+\tag{C.23}
+\end{equation*}
+This holds in any $D$, and for the conformal field the choice $\eta_i=-1/H$ does not matter at tree order. At order $\kappa^2$
+the classical operator is evaluated on the background and $M^2_{\rm ret}=\kappa^2\TtnM_1^2$, which is \eqC{24}. With
+$\TtnPhi_1=\Ttnu_1e^{i\vec k\cdot\vec x}$ and $\partial^2=-\partial_\eta^2+\nabla^2$, \tD\tC
+\begin{equation*}
+(-\partial_\eta^2-k^2)\,\Ttnu_1(\eta,k)=\int_{\eta_i}^0\!d\eta'\,\Ttnu_0(\eta',k)\!\int\!d^3x'\,\TtnM^2_1(x;x')\,
+e^{i\vec k\cdot(\vec x\,'-\vec x)}\ \equiv\ S(\eta).
+\tag{C.26}
+\end{equation*}
+With zero data at $\eta_i$, $\Ttnu_1(\eta)=-\int_{\eta_i}^\eta d\eta'\,\frac{\sin k(\eta-\eta')}{k}\,S(\eta')$; the code uses it.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 3: physical time and the operator of \texorpdfstring{\eqC{27}}{(C.27)} (re-checked)}
+\label{sec:T29:op}
+From $t=-\ln(-H\eta)/H$, $dt=a\,d\eta$, so $\partial_\eta=a\partial_t$ and, with $\dot a=Ha$,
+$\partial_\eta^2=a\partial_t(a\partial_t)=a^2(\partial_t^2+H\partial_t)$. Exactly, \tD
+\begin{equation}
+-\partial_\eta^2-k^2=-a^2\Big[\partial_t^2+H\partial_t+\frac{k^2}{a^2}\Big],
+\label{eq:T29:conv}
+\end{equation}
+and \eqC{26} is equivalent to
+\begin{equation*}
+\Big[\frac{\partial^2}{\partial t^2}+H\frac{\partial}{\partial t}+\frac{k^2}{a^2}\Big]\Ttnu_1(t,k)
+=-\frac1{a^2}\int_{\eta_i}^0\!d\eta'\,\Ttnu_0(\eta',k)\!\int\!d^3x'\,\TtnM^2_1(x;x')\,e^{i\vec k\cdot(\vec x\,'-\vec x)} .
+\tag{C.27$'$}
+\end{equation*}
+The prefactor $-1/a^2$ agrees with \eqC{27}. The friction term is $H\partial_t$, whereas \eqC{27} prints $3H\partial_t$ (re-read
+on the 200\,dpi render) \tC\ (\Ttncode{check\_mode\_equation.py}: six test functions; on $e^{\lambda t}$ one gets
+$\lambda^2+H\lambda+k^2/a^2$). This agrees with T01's hand-off (T01 (6); \texttt{check\_09}).
+
+\paragraph{Three independent ways to see that $3H$ is wrong for $\Ttnu_1$.}
+(1) The zeroth-order equation must have the same operator. The derived operator annihilates \eqC{23}, but
+$[\partial_t^2+3H\partial_t+k^2/a^2]\Ttnu_0=2H\partial_t\Ttnu_0=-2ikH\,\Ttnu_0/a\neq0$ \tD\tC.
+(2) The frames. With $\Ttnu=a^{(D-2)/2}u$, where $u$ is the physical-frame mode, one finds for any $u(t)$ \tD\tC
+\begin{equation}
+\Big[\partial_t^2+H\partial_t+\frac{k^2}{a^2}\Big]\big(a^{\frac{D-2}2}u\big)
+=a^{\frac{D-2}2}\Big[\partial_t^2+(D-1)H\partial_t+\frac{D(D-2)}4H^2+\frac{k^2}{a^2}\Big]u ,
+\label{eq:T29:frames}
+\end{equation}
+and $\frac{D(D-2)}4H^2=\xi R$ with $\xi=\frac{D-2}{4(D-1)}$, $R=D(D-1)H^2$. The right-hand bracket is the operator of the physical
+field, $\partial_t^2+3H\partial_t+2H^2+k^2/a^2$ at $D=4$. The printed operator is this physical-frame operator without the $\xi R$
+term, applied to the rescaled mode, so it matches neither frame.
+(3) An exact solution (Step~7): a constant $H^4$ local term is a mass term, and the exact mode grows like
+$a^{\mu+O(\mu^2)}$, $\mu=\kappa^2\TtnC H^2$, which requires the coefficient $1/c=1$ in $\Ttnu_1$, not $\frac13$.
+The printed operator is that of KW08 (II.29), where it is correct for the minimally coupled field in the physical frame
+($a^4\Box\to-a^4[\partial_t^2+3H\partial_t+k^2/a^2]$, prior Ch.~9). \PC\ changed the prefactor $1/a^4\to1/a^2$ but kept the operator.
+This is new in \PC's step: T29-1, substantive.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 4: the physical-frame equations \texorpdfstring{\eqA{130}--\eqA{133}, \eqB{2}, \eqB{177}--\eqB{178}}{A (130)-(133), B (2), (177)-(178)}}
+\label{sec:T29:phys}
+\paragraph{Kernels.} With $\phi=a^{-(D-2)/2}\Ttnphi$ the quadratic part of $\Gamma$ is the same functional, so
+$\int\!\!\int\phi M^2\phi'=\int\!\!\int\Ttnphi\tilde M^2\Ttnphi'$, i.e.\ $M^2=(aa')^{\frac{D-2}2}\tilde M^2$ ($aa'\tilde M^2$ at $D=4$;
+T01-2c, T01 (5)). Since $\partial_\mu(a^{D-2}\partial^\mu\phi)-\xi Ra^D\phi=a^{(D-2)/2}\partial^2\Ttnphi$ \tC, the physical-frame SK
+equation is \tD
+\begin{equation*}
+a^D\big(\Box-\xi R\big)\phi(x)-\int_{\eta_i}^0\!d\eta'\!\int\!d^{D-1}x'\,
+(aa')^{\frac{D-2}2}\big\{\tilde M^2_{++}+\tilde M^2_{+-}\big\}\phi(x')=0,
+\tag{A.130$'$, B.177$'$}
+\end{equation*}
+which is $a^{(D-2)/2}$ times \eqC{20}. At $D=4$, $\xi R=2H^2$. The printed \eqA{130}$=$\eqB{177} reads
+$a^4\Box\phi-\frac16R\phi-\int\{M^2_{++}+M^2_{+-}\}\phi'=0$: the $R$ term lacks $\sqrt{-g}=a^4$ (T29-6, typo; the same omission
+as T01-2a in \eqA{2}, \eqB{1}, carried into the SK form). With a local test kernel the printed form differs from the correct one by
+$2H^2(a^4-1)\Ttnphi/a$ \tC. The frame of the kernel is not stated; with the rescaled self-mass of \PA\ and \PB\ the factor $aa'$ is
+needed (inherited, T01-2c, convention). \PC\ solves the rescaled \eqC{20} directly, so neither slip reaches \PC.
+
+\paragraph{Tree mode in the physical frame.} $u_0=\Ttnu_0/a$. Since $\int_{t_i}^tdt'/a(t')=\eta-\eta_i$,
+\begin{equation*}
+u_0(t,k)=e^{ik\eta_i}\,\frac{1}{\sqrt{2k}}\,\frac{\exp\big[-ik\int_{t_i}^t\frac{dt'}{a(t')}\big]}{a(t)} ,
+\tag{B.2}
+\end{equation*}
+which is \eqB{2} up to the constant phase $e^{ik\eta_i}$ \tD\tC; its Wronskian is $a^2(u_0u_0^{*\prime}-u_0'u_0^*)=+i$. \eqA{133}
+writes $\int_t^{t_i}=\eta_i-\eta$. This gives $e^{+ik(\eta-\eta_i)}/(a\sqrt{2k})$, the negative-frequency mode with Wronskian $-i$
+\tC. The limits are interchanged (T29-7, typo; \PB\ has them right; \eqA{133} is used nowhere). Restoring $\hbar$ and $c$ changes
+nothing else.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 5: late-time particular solutions, \texorpdfstring{\eqC{28}--\eqC{33}}{(C.28)-(C.33)} (re-checked)}
+\label{sec:T29:part}
+For $\partial_t^2+cH\partial_t=H^2(\Ttnth^2+c\Ttnth)$ and a source $a^nP(L)$, $\Ttnth(a^nQ)=a^n(nQ+Q')$ with $Q'\equiv dQ/dL$ gives
+\begin{equation}
+(\Ttnth^2+c\,\Ttnth)\big[a^nQ(L)\big]=a^n\big[(n^2+cn)Q+(2n+c)Q'+Q''\big].
+\label{eq:T29:theta}
+\end{equation}
+The homogeneous solutions are $a^0$ and $a^{-c}$ (at $k=0$; for $c=1$ they are the late-time limits of $e^{\mp ik\eta}$), so $n=0$
+and $n=-c$ are resonant. For $c=1$ the source $1/a$ is resonant; for $c=3$ it is not. Solving \eqref{eq:T29:theta} with polynomial
+$Q$ \tD\ (each entry re-done by hand in this pass):
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+source & $c=1$ (derived operator) & $c=3$ (printed operator) & printed \PC\\
+\midrule
+$a$ \eqC{28} & $\frac{a}{2H^2}$ & $\frac{a}{4H^2}$ & $\frac{a}{4H^2}$\\
+$1$ \eqC{29} & $\frac{\ln a}{H^2}$ & $\frac{\ln a}{3H^2}$ & $\frac{\ln a}{3H^2}$\\
+$\frac1a$ \eqC{30} & $-\frac{\ln a}{H^2a}$ & $-\frac1{2H^2a}$ & $-\frac1{2H^2a}$\\
+$a\ln a$ \eqC{31} & $\frac{a\ln a}{2H^2}-\frac{3a}{4H^2}$ & $\frac{a\ln a}{4H^2}-\frac{5a}{16H^2}$ & $\frac{a\ln a}{4H^2}-\frac{a}{4H^2}$\\
+$\ln a$ \eqC{32} & $\frac{\ln^2a}{2H^2}-\frac{\ln a}{H^2}$ & $\frac{\ln^2a}{6H^2}-\frac{\ln a}{9H^2}$ & $\frac{\ln^2a}{6H^2}-\frac{\ln a}{9H^2}$\\
+$\frac{\ln a}{a}$ \eqC{33} & $-\frac{\ln^2a}{2H^2a}-\frac{\ln a}{H^2a}$ & $-\frac{\ln a}{2H^2a}-\frac1{4H^2a}$ & $-\frac{\ln a}{2H^2a}-\frac1{4H^2a}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry is ``Constant $+\dots$''. Worked example, $a\ln a$ with $c=3$: $n=1$ gives $4Q+5Q'+Q''=L$; with $Q=\alpha L+\beta$,
+$4\alpha=1$ and $4\beta+5\alpha=0$, so $\beta=-\frac5{16}$. The printed $-\frac14$ exceeds this by $\frac1{16}$, and
+$H^2(\Ttnth^2+3\Ttnth)[\frac{a}{16H^2}]=\frac a4$: the printed \eqC{31} solves the equation with the source $a\ln a+\frac a4$
+\tC\ (T29-2). With $c=1$: $2Q+3Q'+Q''=L$ gives $\alpha=\frac12$, $\beta=-\frac34$. The $k^2/a^2$ term changes each solution only by
+terms that fall \tC. With $c=3$, \eqC{28}--\eqC{30}, \eqC{32}, \eqC{33} are reproduced; \eqC{29}, \eqC{30}, \eqC{32}, \eqC{33} are KW08
+(II.30)--(II.33) (prior D25). For \PC\ (56) (owner T32) the growing sources enter as $A\,a\ln a+B\,a$, and \tD
+\begin{equation}
+\Ttnu_1\to
+\begin{cases}
+\dfrac{A\,a\ln a+(B-\frac32A)\,a}{2H^2} & (c=1,\ \text{derived}),\\[6pt]
+\dfrac{A\,a\ln a+(B-\frac54A)\,a}{4H^2} & (c=3),\\[6pt]
+\dfrac{A\,a\ln a+(B-A)\,a}{4H^2} & (\text{printed (28)+(31)}).
+\end{cases}
+\label{eq:T29:grow}
+\end{equation}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 6: the local source}
+\label{sec:T29:local}
+\paragraph{Sign.} From \eqC{9}, $M^2=i(-iM^2)$, so a local term $-iM^2_{\rm loc}=i\kappa^2a^2(\dots)\delta^4$ gives
+$M^2_{\rm loc}=-\kappa^2a^2(\dots)\delta^4$. It enters only through $M^2_{++}$ \eqref{eq:T29:Mret}. Hence
+$\TtnM^2_{1,\rm loc}=-a^2(\dots)\delta^4$, and the right-hand side of (C.27$'$) becomes \tD
+\begin{equation}
+R(\eta)=-\frac1{a^2}\int d^4x'\,\TtnM^2_{1,\rm loc}\,\TtnPhi_0(x')\,e^{-i\vec k\cdot\vec x}
+=e^{-i\vec k\cdot\vec x}\,(\dots)\big[\TtnPhi_0\big]\equiv\TtnQ(\eta)\,\Ttnu_0(\eta),
+\label{eq:T29:R}
+\end{equation}
+where $(\dots)$ is the bracket acting on $\TtnPhi_0=\Ttnu_0e^{i\vec k\cdot\vec x}$. With $\Ttnu_0'=-ik\Ttnu_0$ the flat part of $\Box$
+cancels:
+\begin{equation*}
+\begin{aligned}
+&\Box\TtnPhi_0=\frac{2ikH}{a}\TtnPhi_0,\qquad
+\Box^2\TtnPhi_0=\frac{4ikH^3}a\TtnPhi_0,\qquad
+\frac Ha\partial_0\Box\TtnPhi_0=\Big(-\frac{2ikH^3}{a}+\frac{2k^2H^2}{a^2}\Big)\TtnPhi_0,\\
+&\Box(\ln a\,\TtnPhi_0)=\Big[-3H^2+\frac{2ikH}a(1+\ln a)\Big]\TtnPhi_0 .
+\end{aligned}
+\end{equation*}
+
+\paragraph{6a. Printed inputs (reference for new errors; first draft, confirmed).} With reading L,
+$\int d^4x'\ln(aa')O_x\delta^4(x-x')F(x')=\ln a\,OF+O[\ln a\,F]$ (confirmed with a mollified $\delta$; readings S, R miss by $O(1)$
+\tC). Term by term, the contributions to $\TtnQ$ are \tD:
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+term of \eqC{43} & printed inputs & corrected inputs \eqref{eq:T29:43c}\\
+\midrule
+$\Delta c_1$ part & $\Delta c_1\big(-\frac{4ikH^3}a+\frac{8k^2H^2}{a^2}\big)$ & $\Delta c_1\frac{8k^2H^2}{a^2}$ (with $2H^2\Box$)\\
+$\Delta c_2$ part & $\frac{2ik\Delta c_2H^3}{a}$ & $0$ (with $2\frac{H^3}a\partial_0$)\\
+$\Delta c_3H^4$ & $\Delta c_3H^4$ & $\Delta c_3H^4$\\
+$\Delta c_4\frac{H^2}{a^2}\nabla^2$ & $-\frac{\Delta c_4k^2H^2}{a^2}$ & $-\frac{\Delta c_4k^2H^2}{a^2}$\\
+$\Ttneps\,2H^4$ (4-point) & $2\Ttneps H^4$ & $2\Ttneps H^4$\\
+$\Ttneps\frac{11}4\ln(aa')H^2\Box$ & $\Ttneps\frac{11}4H^2\big[-3H^2+\frac{2ikH}a(1+2\ln a)\big]$ & absent\\
+$\Ttneps\frac9{40}\frac{H^3}a\partial_0$ & $-\Ttneps\frac{9}{40}\frac{ikH^3}a$ & absent\\
+$\Ttneps\frac{11}2\ln(aa')\frac{H^3}a\partial_0$ & $\Ttneps\frac{11}2\big[H^4-\frac{2ikH^3\ln a}a\big]$ & absent\\
+$-6\Ttneps\ln(aa')H^4$ & $-12\Ttneps H^4\ln a$ & absent\\
+$-\Ttneps\frac32\ln(aa')\frac{H^2}{a^2}\nabla^2$ & $+\Ttneps\frac{3k^2H^2\ln a}{a^2}$ & absent\\
+\bottomrule
+\end{tabular}
+\end{center}
+Summing the printed column, \tD\tC
+\begin{equation}
+\begin{aligned}
+\TtnQ^{\rm (printed\ inputs)}={}&H^4\Big[\Delta c_3-\frac34\Ttneps-12\Ttneps\ln a\Big]
++\frac{ikH^3}a\Big[-4\Delta c_1+2\Delta c_2+\frac{211}{40}\Ttneps\Big]\\
+&+\frac{k^2H^2}{a^2}\Big[8\Delta c_1-\Delta c_4+3\Ttneps\ln a\Big],
+\end{aligned}
+\label{eq:T29:Q}
+\end{equation}
+with $-\frac34=2-\frac{33}4+\frac{11}2$. The $-\frac{33}4$ and $\frac{11}2$ arise only when the derivatives act on $\ln a'$; under reading S
+the constant would be $2$.
+
+\paragraph{6b. Corrected inputs.} \tD\ Summing the right column,
+\begin{equation}
+\boxed{\TtnQ=H^4\Big[\Delta c_3+\frac{2}{(4\pi)^2}\Big]+\frac{k^2H^2}{a^2}\big[8\Delta c_1-\Delta c_4\big]}
+\label{eq:T29:Qc}
+\end{equation}
+exactly, with no $1/a$ term and no $\ln a$. The $\Delta c_2$ vertex $V[P_2]=H^2\partial^2$ annihilates the on-shell tree mode,
+$\partial^2\TtnPhi_0=0$. The $1/a$ parts of the $\Delta c_1$ vertex cancel among $\Box^2$, $2H^2\Box$ and $4\frac Ha\partial_0\Box$, and
+it leaves only $\frac{8k^2H^2}{a^2}$.
+
+\tC\ \emph{Independent route} (\texttt{check\_08}, Part A). The counterterm part of the source was also computed without the
+structure decomposition: from the Lagrangian \eqC{10} itself (de Sitter $\Box$ of \eqC{12} on $\Ttnphi$, flat measure), by the
+Euler--Lagrange operator $E$ and the insertion rule of T10 (1),
+$\int d^4x'(-i\tilde M^2_{\rm ct})F'=iE[F]$, so that $\TtnQ_{\rm ct}=E[\TtnPhi_0]/(\kappa^2a^2\TtnPhi_0)$. The four vertices give
+$8\frac{k^2H^2}{a^2}$ ($c_1$), $0$ ($c_2$), $H^4$ ($c_3$) and $-\frac{k^2H^2}{a^2}$ ($c_4$). Adding the 4-point $2\Ttneps H^4$ reproduces
+\eqref{eq:T29:Qc} exactly.
+
+\paragraph{Variants} \tD\tC\ (\texttt{derived.py}, \texttt{check\_08}).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item R2 bookkeeping of the cross part: $d_7\,a^{-2}\nabla^2\Box+d_9\frac H{a^3}\nabla^2\partial_0$ inside the bracket adds
+  $\Ttneps\frac{25ik^3H}{108a^3}$ to $\TtnQ$. It falls like $a^{-3}$.
+\item \PA's hidden local terms: $h_2V[P_2]+h_3H^4+h_4\frac{H^2}{a^2}\nabla^2$ (units $\Ttneps$) add $\Ttneps h_3H^4-\Ttneps h_4\frac{k^2H^2}{a^2}$.
+  Only the unknown $S_3$ coefficient $h_3$ can matter at late times, and it shifts the constant of $\Delta c_3$.
+\item The printed $\Delta c$ structure (without T10-4, T27-4) adds $\frac{ikH^3}a(-4\Delta c_1+2\Delta c_2)$, which falls.
+\end{itemize}
+
+\paragraph{6c. Late-time effect of every local structure} (for G05, G09, G12) \tD\tC. For a unit coefficient inside
+$i\kappa^2a^2(\dots)\delta^4$, \texttt{late\_effect\_table()} gives the non-falling part of $\sqrt{2k}\,\Ttnu_1$ for $c=1$ (and $c=3$).
+Every plain structure, $\Box^2$, $H^2\Box$, $\frac{H^2}{a^2}\nabla^2$, $\frac Ha\partial_0\Box$, $\frac{H^3}a\partial_0$,
+$a^{-2}\nabla^2\Box$ and $\frac H{a^3}\nabla^2\partial_0$, gives only falling terms. The non-falling contributions are:
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+structure & non-falling $\TtnQ$ & $c=1$ & $c=3$\\
+\midrule
+$H^4$ $[S_3]$ & $H^4$ & $H^2\ln a$ & $\frac13H^2\ln a$\\
+$\ln(aa')H^4$ & $2H^4\ln a$ & $H^2(\ln^2a-2\ln a)$ & $H^2(\frac13\ln^2a-\frac29\ln a)$\\
+$\ln(aa')H^2\Box$ & $-3H^4$ & $-3H^2\ln a$ & $-H^2\ln a$\\
+$\ln(aa')\frac{H^3}a\partial_0$ & $H^4$ & $H^2\ln a$ & $\frac13H^2\ln a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A local term not of counterterm form found later therefore matters at late times only through these four entries.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 7: the late-time local correction, \texorpdfstring{\eqC{44}}{(C.44)}}
+\label{sec:T29:44}
+\paragraph{7a. Corrected inputs.} \tD\ At late times $\Ttnu_0=\frac1{\sqrt{2k}}[1+O(1/a)]$, and the only non-falling part of
+$R=\TtnQ\Ttnu_0$ is $\frac{H^4}{\sqrt{2k}}\TtnC$ with $\TtnC\equiv\Delta c_3+2\Ttneps$. With the derived operator ($c=1$) and the
+rule $1\to\ln a/H^2$,
+\begin{equation*}
+\boxed{\begin{aligned}\Ttnu_{\rm local}&=\Ttnu_0+\kappa^2\Ttnu_{1,\rm local}+O(\kappa^4)
+\sim\frac1{\sqrt{2k}}\Big\{1+\kappa^2H^2\Big(\Delta c_3+\frac{2}{(4\pi)^2}\Big)\ln a\Big\}\\
+&=\frac1{\sqrt{2k}}\Big\{1+\frac{\kappa^2H^2}{2^4\pi^2}\big(\Ttnhat+2\big)\ln a\Big\}\end{aligned}}
+\tag{C.44$'$}
+\end{equation*}
+up to a constant and falling terms. There is no $\ln^2a$ and no $k$ dependence. With the printed operator ($c=3$) the coefficient
+would be $\frac13$ of this. In \PC's form, $\frac1{\sqrt{2k}}\{1-\frac{\kappa^2H^2}{2^4\pi^2}[-(\Ttnhat+2)]\ln a\}$; with
+$\kappa^2=16\pi G$, $\frac{\kappa^2H^2}{2^4\pi^2}=\frac{GH^2}\pi$. \tC\ \texttt{check\_08} Part B solves the full equation exactly
+(Green-function quadrature, 45 digits) with \eqref{eq:T29:Qc} and $\Delta c_1=0.3$, $\Delta c_2=-0.2$, $\Delta c_3=0.01$,
+$\Delta c_4=0.7$, $k/H=0.5$. A fit $A\ln^2a+B\ln a+C$ at $\ln a=25,30,35$ gives $|A|\le2\times10^{-13}$ and $B$ equal to
+$\TtnC H^2$ to $10^{-11}$ ($c=1$), resp.\ $\frac13\TtnC H^2$ to $10^{-13}$ ($c=3$). The R2 variant gives the same $B$. With
+\PA's hidden terms $B$ shifts by $h_3\Ttneps H^2$ only.
+
+\paragraph{Exact solution and meaning.} All non-falling local content is the constant $S_3$ term, a mass term:
+\eqC{20} becomes $\partial^2\Ttnphi+\kappa^2\TtnC H^4a^2\Ttnphi=0$, i.e.\ $\Ttnu''+(k^2-\mu/\eta^2)\Ttnu=0$ with $\mu=\kappa^2\TtnC H^2$.
+Hence $\Ttnu\propto\sqrt{-\eta}\,H^{(1)}_\nu(-k\eta)$, $\nu=\sqrt{\frac14+\mu}$, and $\Ttnu\propto a^{\nu-1/2}=1+\mu\ln a+\dots$ at late
+times. This is the coefficient and sign of (C.44$'$) \tC\ (\texttt{check\_massive\_exact}). In the physical frame the term is a
+de Sitter-invariant mass shift $\delta m^2=-\kappa^2H^4(\Delta c_3+2\Ttneps\,[+h_3\Ttneps])$. Its coefficient contains the arbitrary
+$\Delta c_3$, so (C.44$'$) carries no prediction. Its value is fixed only by a renormalization condition; for example,
+requiring that the one-loop mass shift of the physical field vanish sets it to zero, and then the local correction vanishes
+identically. \PA\ itself notes that the $H^4a^2\delta^4$ term ``can be removed by the conformal counterterm $a^2\Delta c_3H^4\delta^4$''
+(p.~18). The sign of the fixed constant $+2$ is that of the 4-point term in the definition sign (T03). It is scheme dependent, and
+it excludes the unknown $h_3$ (G09). Caveat: the one-loop mode function in this non-de Sitter-invariant gauge is gauge dependent;
+this is not addressed here.
+
+\paragraph{7b. Printed inputs (first draft, reference for new errors).} \tD\ From \eqref{eq:T29:Q} with $c=1$:
+$\Ttnu_{\rm local}\sim\frac1{\sqrt{2k}}\{1-\frac{\kappa^2H^2}{2^4\pi^2}[6\ln^2a-(\Ttnhat+\frac{45}4)\ln a]\}$ ($c=3$:
+$2\ln^2a-(\frac13\Ttnhat+\frac{13}{12})\ln a$). The $\ln^2a$ comes from $-6\ln(aa')H^4$. That term does not exist (T13-7b, T15-3,
+T23-4), so the first draft's ``fixed-coefficient $\ln^2a$'' is an artifact of an inherited input error and is withdrawn.
+
+\paragraph{7c. Comparison with the printed \eqC{44}; new versus inherited.} \PC\ prints
+$\Ttnu_{\rm local}\sim\frac1{\sqrt{2k}}\{1-\frac{\kappa^2H^2}{2^4\pi^2}(\Delta c_4-\frac34)\ln a\}$. Propagating input variants through
+\texttt{step\_reference()} \tC: the printed bracket is reproduced exactly, as $(\Ttnhat-\frac34)\ln a$, only if all of the following hold:
+(i) the derived operator ($c=1$) is used, not the printed \eqC{27}/\eqC{29}, which would give a factor $\frac13$;
+(ii) the term $-6\ln(aa')H^4$ of \eqC{43} is dropped;
+(iii) the other $\ln(aa')$ terms are evaluated in reading L;
+(iv) the sign of the local self-mass is reversed;
+(v) $\Delta c_4$ stands for $\Ttnhat=16\pi^2\Delta c_3$.
+This is an observation about which inputs reproduce the print, not a claim about how it was obtained. Relative to (C.44$'$):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{New in \PC's step} (T29-3): the counterterm label $\Delta c_4$ for $\Delta c_3$ (the $\Delta c_4$ term falls like
+  $k^2/a^2$, as in KW08 (II.34)), used again after \eqC{56} and in \eqC{58}; the sign in front of the counterterm, which is
+  reversed relative to \eqC{9} and \eqC{43}; and, relative to the printed inputs, the omission of the $\ln a$ source of
+  $-6\ln(aa')H^4$. The last one is moot after correction, because that input term is itself an inherited error.
+\item \emph{Inherited, not counted again}: the constant. The printed $-\frac34=2-\frac{33}4+\frac{11}2$ contains the derivative terms
+  of the printed $\frac{11}4\ln(aa')H^2\Box$ and $\frac{11}2\ln(aa')\frac{H^3}a\partial_0$ (T13-7b, T15-3, T23-4, via T28). With corrected
+  inputs the constant is the 4-point $+2$ (T03). The $\frac9{40}$ term (T11-4) and the $\Delta c$ structure (T10-4, T27-4) affect only
+  falling terms.
+\item \emph{Agreement}: the functional form (a single $\ln a$, no $\ln^2a$, no $k$ dependence), and the coefficient $1$ rather than
+  $\frac13$, which follows the correct operator. So \eqC{44} does not inherit T29-1, although \eqC{56} does (``using (28) and (31)'').
+\end{itemize}
+Both the printed and the corrected \eqC{44} are the family $\frac1{\sqrt{2k}}\{1+C\kappa^2H^2\ln a\}$ with $C$ arbitrary. Every
+difference is a finite shift of the arbitrary $\Delta c_3$, so T29-3 is \emph{absorbable}. The sentence after \eqC{44} (``grows like
+$\ln(a)$'') holds for generic $\Delta c_3$. In the sentence after \eqC{56}, ``the arbitrariness $\Delta c_4$'' should read $\Delta c_3$;
+its conclusion, that the local $\ln a$ is negligible next to a nonlocal $a\ln a$, is unaffected, provided such a term survives
+(T32, G12).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{sec:T29:compare}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\caption{T29: printed versus derived (corrected inputs). ``Const'' denotes homogeneous terms.}\label{tab:T29:compare}\\
+\toprule
+target & printed & derived & agree\\
+\midrule
+\endfirsthead
+\toprule
+target & printed & derived & agree\\
+\midrule
+\endhead
+\eqC{15}--\eqC{18} & $y_{\pm\pm}$ with $(|\Delta\eta|\mp i\delta)^2$, $(\Delta\eta\pm i\delta)^2$; args.\ ``$(x;x)$'' & same, from $W$ \eqref{eq:T29:pol}; args.\ $(x;x')$ & yes (T29-5)\\
+text below \eqC{20} & $iM^2_{+-}$ ``by the substitution rule (16)'' & $-iM^2_{+-}=-\Tab(y_{+-})$, no local terms & no (T29-4)\\
+\eqC{19}, \eqC{20} & SK action and equation & same & yes\\
+\eqC{23} & $e^{-ik\eta}/\sqrt{2k}$ & same & yes\\
+\eqC{26} & $(-\partial_\eta^2-k^2)\Ttnu_1=+\int\Ttnu_0\int\TtnM^2_1e^{i\vec k\cdot(\vec x'-\vec x)}$ & same & yes\\
+\eqC{27} operator & $\partial_t^2+3H\partial_t+k^2/a^2$ & $\partial_t^2+H\partial_t+k^2/a^2$ & no (T29-1)\\
+\eqC{27} prefactor & $-1/a^2$ & $-1/a^2$ & yes\\
+\eqC{28} & $\frac{a}{4H^2}$ & $\frac{a}{2H^2}$ ($c=3$: $\frac a{4H^2}$) & no (T29-1)\\
+\eqC{29} & $\frac{\ln a}{3H^2}$ & $\frac{\ln a}{H^2}$ ($c=3$: printed) & no (T29-1)\\
+\eqC{30} & $-\frac1{2H^2a}$ & $-\frac{\ln a}{H^2a}$ ($c=3$: printed) & no (T29-1)\\
+\eqC{31} & $\frac{a\ln a}{4H^2}-\frac a{4H^2}$ & $\frac{a\ln a}{2H^2}-\frac{3a}{4H^2}$ ($c=3$: $\frac{a\ln a}{4H^2}-\frac{5a}{16H^2}$) & no (T29-1, T29-2)\\
+\eqC{32} & $\frac{\ln^2a}{6H^2}-\frac{\ln a}{9H^2}$ & $\frac{\ln^2a}{2H^2}-\frac{\ln a}{H^2}$ ($c=3$: printed) & no (T29-1)\\
+\eqC{33} & $-\frac{\ln a}{2H^2a}-\frac1{4H^2a}$ & $-\frac{\ln^2a}{2H^2a}-\frac{\ln a}{H^2a}$ ($c=3$: printed) & no (T29-1)\\
+\eqC{44} & $\frac1{\sqrt{2k}}\{1-\frac{\kappa^2H^2}{2^4\pi^2}(\Delta c_4-\frac34)\ln a\}$ & $\frac1{\sqrt{2k}}\{1+\frac{\kappa^2H^2}{2^4\pi^2}(\Ttnhat+2)\ln a\}$ (printed inputs: $6\ln^2a-(\Ttnhat+\frac{45}4)\ln a$ in the bracket) & form yes; label, sign, constant no (T29-3)\\
+\eqA{130}$=$\eqB{177} & $a^4\Box\phi-\frac16R\phi-\int\{M^2_{++}+M^2_{+-}\}\phi'$ & $a^4(\Box-\frac R6)\phi-\int aa'\{\tilde M^2_{++}+\tilde M^2_{+-}\}\phi'$ & no (T29-6; T01-2c)\\
+\eqA{131}, \eqA{132}, \eqB{178} & $y_{++}$, $y_{+-}$ & same & yes\\
+\eqA{133} & $\exp[-ick\int_t^{t_i}dt'/a]/a\cdot\sqrt{\hbar/2ck}$ & limits $\int_{t_i}^t$ (positive frequency) & no (T29-7)\\
+\eqB{2} & $\exp[-ik\int_{t_i}^tdt'/a]/(a\sqrt{2k})$ & same, up to the phase $e^{ik\eta_i}$ & yes\\
+\bottomrule
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T29:verdicts}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.53\textwidth}@{}}
+\caption{T29 verdicts (sequential pass).}\label{tab:T29:verdicts}\\
+\toprule
+target & verdict & note\\
+\midrule
+\endfirsthead
+\toprule
+target & verdict & note\\
+\midrule
+\endhead
+\eqC{14} & confirmed & tree level by hand; the SK statement is taken from KW08\\
+\eqC{15}--\eqC{18} & confirmed; typo (T29-5) & derived from $W$; ``$(x;x)$'' should be $(x;x')$\\
+\eqC{19} & confirmed & \\
+\eqC{20} and the text below it & confirmed; typo (T29-4, T29-6) & reality and causality confirmed; the $+-$ rule in the text omits the sign reversal and the deletion of local terms; $\frac16\TtnPhi\tilde R$ without $\sqrt{-\tilde g}$ (no effect)\\
+\eqC{21}, \eqC{22} & confirmed & definitions\\
+\eqC{23}, footnote 1 & confirmed & \\
+\eqC{24}--\eqC{26} & confirmed & \\
+\eqC{27}: operator & substantive (T29-1, new) & $\partial_t^2+H\partial_t+k^2/a^2$, not $3H$; changes all late-time rules and \eqC{56} (T32)\\
+\eqC{27}: prefactor & confirmed & $-1/a^2$\\
+\eqC{28}, \eqC{29}, \eqC{30}, \eqC{32}, \eqC{33} & substantive (counted in T29-1) & correct for the printed operator; corrected rules in Step~5\\
+\eqC{31} & substantive (T29-2, new) & wrong also for the printed operator ($-\frac{5a}{16H^2}$); enters the $a$ coefficient of \eqC{56}; superseded by T29-1\\
+\eqC{44} & absorbable (T29-3, new) & corrected (C.44$'$): $(\Ttnhat+2)\ln a$, arbitrary; printed: wrong counterterm ($\Delta c_4$) and sign; constant inherited (T13-7b, T15-3, T23-4); first-draft ``substantive'' withdrawn\\
+\eqA{130}$=$\eqB{177} & typo (T29-6, new); frame inherited (T01-2c) & missing $\sqrt{-g}=a^4$ on $\frac16R\phi$; kernel needs $aa'\tilde M^2$; no effect on \PC\\
+\eqA{131}, \eqA{132}, \eqB{178} & confirmed & accompanying text: pure substitution (T29-4)\\
+\eqA{133} & typo (T29-7, new) & limits $t\leftrightarrow t_i$ interchanged (negative-frequency mode)\\
+\eqB{2} & confirmed & up to a constant phase\\
+\bottomrule
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Inherited versus new errors}
+\label{sec:T29:inhnew}
+\begin{itemize}[itemsep=1pt]
+\item \emph{New in the steps audited here.} T29-1 (\eqC{27} operator, substantive); T29-2 (\eqC{31}, substantive, superseded by
+  T29-1); T29-3 (\eqC{44}: counterterm label and sign, absorbable); T29-4 (the $+-$ rule as stated in \PC, \PA, \PB, typo); T29-5
+  (\eqC{15}--\eqC{18} arguments, typo); T29-6 (\eqA{130}$=$\eqB{177} curvature term, with the same cosmetic omission in \eqC{9},
+  \eqC{20}; typo); T29-7 (\eqA{133} limits, typo).
+\item \emph{Inherited, not counted again.} The frame of the kernel in \eqA{130}$=$\eqB{177} (T01-2c). The constant $-\frac34$ of
+  \eqC{44} and the $\ln^2a$ of the printed-input result (the $\ln(aa')$ terms of \eqC{43}: T13-7b, T15-3, T23-4, via T28). The
+  $\frac9{40}$ term (T11-4) and the missing $2\Delta c_1H^2\Box$, $2\Delta c_2(H^3/a)\partial_0$ (T27-4, T10-4), which affect only
+  falling terms. The basis of \eqC{10} (T10-2, convention), which does not matter here because the $\Delta c_i$ are arbitrary.
+\item \emph{First draft superseded.} Its verdict ``\eqC{44} substantive (fixed $\ln^2a$)'' becomes ``absorbable'': the $\ln^2a$ came
+  from an input term that does not exist. Its open issues are settled: the finite local terms of \eqC{43} (T28 (6)); the overall
+  sign of the local part (definition sign, T01 (4), T03, T10 (1); the only fixed constant is the 4-point $2$, and the rest is
+  arbitrary); the reading of $\ln(aa')\times$operator (moot, no such term). Its suspected input errors are settled by their owners
+  (T01-2a, T01-2b, T13-7b, T15-3, T23-4, T28). Its verdicts on \eqA{130}$=$\eqB{177} and \eqA{133} stand (now T29-6, T29-7).
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Reader flags}
+\label{sec:T29:flags}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{C: (27) operator ``Not resolved''.} \textbf{Upheld} (T29-1, substantive). Exact conversion: $H\partial_t$; three independent
+  arguments (Step~3); consistent with T01 (6).
+\item \emph{C: (31), a residual $\propto a$ remains.} \textbf{Upheld} (T29-2). The residual is exactly $\frac a4$: the printed rule solves the
+  source $a\ln a+\frac a4$. For the printed operator the subleading term is $-\frac{5a}{16H^2}$.
+\item \emph{C: (44), no derivation; $\Delta c_4$ term falls; $\Delta c_3$ and the $\ln(aa')$ terms would enter.} \textbf{Upheld in
+  substance} (T29-3). The $\Delta c_4$ term gives $-\frac{k^2H^2}{a^2}$ and falls, and the $\ln a$ comes from $\Delta c_3$. With the
+  printed inputs, $-6\ln(aa')H^4$ would add $\ln^2a$; with the corrected inputs that term is absent, the $\Delta c_1$, $\Delta c_2$ terms
+  fall (the $\Delta c_2$ term vanishes identically), and (C.44$'$) follows. With the printed \eqC{29} the $\Delta c_3$ term would give
+  $\frac13\ln a$; the correct operator gives $\ln a$.
+\item \emph{C: (58) local term without $1/\pi$.} Owner T32. The arithmetic of the flag is right ($\frac{\kappa^2H^2}{2^4\pi^2}=\frac{GH^2}\pi$).
+  T29 supplies the corrected local term, $+\frac{GH^2}\pi(\Ttnhat+2)\frac{\ln a}a$.
+\item \emph{C: text after (20), the $+-$ substitution rule.} \textbf{Upheld} (T29-4, typo): sign reversal and deletion of local terms are
+  omitted; \PC's (49)--(55) use the full rule.
+\item \emph{C: (15)--(18) ``$y_{\pm\pm}(x;x)$''.} \textbf{Upheld} (T29-5).
+\item \emph{C: overall sign (S1-type) in (44), (56), (58).} For \eqC{44}: \textbf{resolved}. The local part is in the definition sign
+  (T01 (4), T10 (1)), its only fixed constant is the 4-point $+2$ (T03), and the rest is arbitrary. For \eqC{56}, \eqC{58}: T32, G11, G12.
+\item \emph{A13: (2) and (130), $\sqrt{-g}$ and the unstated kernel frame; ``this matters for the use of (129) in Paper C''.}
+  \textbf{Upheld} for \eqA{130} (T29-6; \eqA{2} is T01-2a; frame T01-2c). It does \emph{not} matter for \PC, which works in the rescaled
+  frame throughout (\eqC{9}, \eqC{20}, \eqC{26}--\eqC{27}). The physical-frame conversion \eqC{57}, $u=\Ttnu/a$, is consistent with T01 (5).
+\item \emph{A20: (133) limits fix the frequency sign; $\hbar$, $c$ appear only here.} \textbf{Upheld} (T29-7). $\hbar$ and $c$ are
+  notation only.
+\item \emph{A25: the 4-point term is redundant with $\Delta c_3$.} \textbf{Upheld} for \PC: it enters (C.44$'$) only through
+  $\Delta c_3+2\Ttneps$.
+\item \emph{B: frame of $M^2$; (177) missing $a^4$.} Frame: T01-2c (inherited). $a^4$: T29-6. (\eqB{1}'s index typo is T01-2b.)
+\item \emph{B: SK rule incomplete; ``with the de Sitter-breaking local $\ln(aa')$ terms of (174) this matters''.} \textbf{Upheld} (T29-4).
+  With corrected inputs there are no local $\ln(aa')$ terms. The deletion of local terms from $M^2_{+-}$ still matters for the
+  $\Delta c$ family and the 4-point constant (keeping them would double the local source), and the sign reversal matters for
+  causality and reality.
+\item Other Paper C flags ((56) sign, Table~X weight, Tables VIII--X, (54), (55), Table II rows, (E1), (59)) belong to T30--T33 and
+  G11/G12. The hand-offs below give what T29 contributes to them.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Hand-offs}
+\label{sec:T29:handoff}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{T32} (\eqC{56}--\eqC{58}): use the corrected operator. Growing sources $A\,a\ln a+B\,a$ give
+  $\Ttnu_1=[A\,a\ln a+(B-\frac32A)a]/(2H^2)$ \eqref{eq:T29:grow}, instead of the printed $[A\,a\ln a+(B-A)a]/(4H^2)$; with the printed
+  operator the rule would be $[A\,a\ln a+(B-\frac54A)a]/(4H^2)$. The local term of \eqC{58} is
+  $+\frac{GH^2}\pi(\Ttnhat+2)\frac{\ln a}a$ (arbitrary coefficient), and in the sentence after \eqC{56} $\Delta c_4$ should read $\Delta c_3$.
+  The conversion $u=\Ttnu/a$ of \eqC{57} is right (T01 (5)); in the physical frame the operator is
+  $\partial_t^2+3H\partial_t+2H^2+k^2/a^2$ with the source $-a^{-4}\int d\eta'u_0\int d^3x'M^2_1e^{i\vec k\cdot(\vec x'-\vec x)}$.
+\item \textbf{T30/T31}: the SK differences $f(y_{++})-f(y_{+-})$ of (49), (50), (55) implement the complete $+-$ rule. The result tables
+  are right-hand sides of \eqC{27}, so their conversion to $\Ttnu_1$ uses Step~5 with $c=1$.
+\item \textbf{T33}: the local part has no non-falling $k$ dependence; its $k^2/a^2$ terms ($8\Delta c_1-\Delta c_4$) fall.
+\item \textbf{G05/G09}: the late-time table of Step~6c. A local term not of counterterm form matters at late times only if it is
+  $\propto H^4$ or carries $\ln(aa')$ on $H^4$, $H^2\Box$ or $\frac{H^3}a\partial_0$. The R2 terms $d_7$, $d_9$ fall. An $S_3$ part
+  $h_3$ of \PA's $L^A_{\rm hidden}$ only shifts the arbitrary constant.
+\item \textbf{G11}: the local part of \eqC{43}$'$ is in the definition sign. \textbf{G12}: the local part of the late-time mode function
+  is $\kappa^2H^2(\Delta c_3+2\Ttneps)\ln a$, a free mass renormalization; it vanishes for the renormalization condition
+  $\delta m^2=0$.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:T29:code}
+All scripts are in \Ttncode{} (sympy and mpmath; \texttt{README.md} lists them), with outputs in \Ttncode{expected\_output/}. In this
+pass every script was run on its own, one after another; all exit with status 0. The first-draft scripts reproduce their stored
+outputs exactly (runtime lines excepted). Units $H=1$ in the numerical checks.
+\begingroup\sloppy
+\begin{description}[leftmargin=10pt,style=nextline,itemsep=1pt]
+\item[\texttt{corrected\_inputs.py} (new)] The corrected inputs in the format of \texttt{assemble}, with variants: printed operator, R2
+  bookkeeping, \PA's hidden terms (symbolic), 4-point absorbed, printed $\Delta c$ structure.
+\item[\texttt{check\_09\_transcription.py} (new)] The corrected inputs equal the stored outputs of T28 (renormalized $\Delta c$ structure,
+  finite local bracket), T10 (family with literal vertices at $D=4$), T03 (4-point $2$), T25 (R2 totals $\to d_7=\frac{25}{216}$,
+  $d_9=\frac{25}{54}$) and T01's mode-operator hand-off (files read only).
+\item[\texttt{derived.py} (extended)] \texttt{assemble(inputs)} for printed and corrected inputs; \texttt{late\_effect\_table()};
+  \texttt{step\_reference()}; \texttt{corrected\_outputs()}. Internal self-check: the general normal-ordered literal rule equals reading L
+  for all six structures (exact).
+\item[\texttt{check\_08\_sequential.py} (new)] (A) The Euler--Lagrange route from \eqC{10} plus the 4-point term reproduces
+  \eqref{eq:T29:Qc} exactly; the vertices separately give $8\frac{k^2H^2}{a^2}$, $0$, $H^4$, $-\frac{k^2H^2}{a^2}$. (B) Exact
+  Green-function solutions (45 digits) for the corrected source, $c=1$ and $c=3$, and for the variants; fitted $\ln a$
+  coefficients agree with the analytic ones to $\le10^{-11}$, and the $\ln^2a$ coefficients vanish to $\le2\times10^{-13}$. At 30 digits
+  the $c=3$ Green function, which cancels terms of order $e^{3\ln a}$, was off by $5\times10^{-9}$; hence 45 digits.
+\item[\texttt{compare.py} (updated)] Printed versus derived from the printed and the corrected inputs, with verdicts and the
+  new/inherited split; the step-reference variants.
+\item[First draft, re-run] \texttt{check\_sk\_rules} (mode sums $D=4,5,6$ to $\le5.3\times10^{-16}$; SK differences; variation
+  (19)$\to$(20)); \texttt{check\_mode\_equation} (conversion, tree mode, frame identities in general $D$, \eqA{130}$'$, \eqA{133},
+  \eqB{2}); \texttt{check\_particular\_symbolic} (substitution; printed \eqC{31} leaves $\frac a4$); \texttt{check\_ode\_numeric}
+  (quadrature versus RK4 to $\le2.1\times10^{-12}$; drift of the printed rules); \texttt{check\_local\_source} (mollified $\delta$:
+  reading L to $\le7\times10^{-9}$; printed-input exact solutions); \texttt{check\_massive\_exact} (Hankel slope $=\nu-\frac12$, not
+  $\mu/3$); \texttt{check\_input\_variants} (printed-input variants).
+\end{description}
+\endgroup
+\noindent What was checked how: the analytic steps were done by hand and then verified symbolically (sympy, exact). The late-time and
+distributional statements were verified numerically at sample points and parameter values, with the precisions stated.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T29:record}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{Renders} (pdftoppm, this pass): \PC\ pp.~2--8 at 200\,dpi, and p.~3 at 400\,dpi for the arguments of \eqC{15}--\eqC{18};
+  \PA\ p.~18 and \PB\ pp.~1, 29 at 200\,dpi. Re-read: \eqC{9}--\eqC{11}, \eqC{12}--\eqC{27}, \eqC{28}--\eqC{33}, \eqC{43}, \eqC{44} and the
+  sentences after it and after \eqC{56}, \eqC{47}--\eqC{55}, \eqC{57}--\eqC{58}, \eqA{130}--\eqA{133} and the text on p.~18, \eqB{1}, \eqB{2},
+  \eqB{174}, \eqB{177}, \eqB{178}.
+\item \textbf{By hand, then sympy}: the $+-$ rule and its toy consistency check; the conversion \eqref{eq:T29:conv}; the twelve particular
+  solutions; the corrected source \eqref{eq:T29:Qc} (the $1/a$ cancellations of the $\Delta c_1$ and $\Delta c_2$ vertices); (C.44$'$), the
+  exact exponent and the sign of $\delta m^2$; the reconstruction of the printed constant ($-\frac34=2-\frac{33}4+\frac{11}2$ needs
+  reading L; reading S gives $2$).
+\item \textbf{Assumptions}: Bunch--Davies positive frequency; vertices added (T10 (1)); the corrected upstream outputs as transcribed
+  (\texttt{check\_09}); the KW08 SK rule (prior E5), re-derived here at the level of vertex factors.
+\item \textbf{Not done here}: the nonlocal late-time terms (T30--T32); the corrections beyond \eqC{54} (T33); the values of \PA's
+  $L^A_{\rm hidden}$ (G09); gauge dependence of the one-loop mode function.
+\end{itemize}

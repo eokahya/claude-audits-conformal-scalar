@@ -1,0 +1,25 @@
+table    label  derived=0?   printed vs derived
+XXI      3A     True         no printed row
+XXI      4A     True         different
+XXII     3A     True         no printed row
+XXII     4A     False        different
+XXIII    3A     False        IDENTICAL
+XXIII    4A     False        different
+XXIV     3A     False        different
+XXIV     4A     False        different
+XXV      3A     False        different
+XXV      4A     False        different
+XXVI     3A     False        different
+XXVI     4A     False        different
+XXVII    3A     False        IDENTICAL
+XXVII    4A     False        different
+XXVIII   3A     False        different
+XXVIII   4A     False        different
+XXIX     3A     False        different
+XXIX     4A     False        different
+XXX      3A     False        different
+XXX      4A     False        different
+XXXI     3A     False        different
+XXXI     4A     False        different
+
+derived f_alpha(4A) = 0

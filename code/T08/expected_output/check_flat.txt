@@ -1,0 +1,11 @@
+L4 = lead coefficient of I^4[F X^(4)] (units H^{2D-4} pi^-D Gamma(D/2-1)^2): (D + 2)*(D + 4)/(256*(D - 1)*(D + 1))
+
+from (60): C1a+C1c = -2*(D - 1)/(D - 2);  C2a+C2c = -2*(D - 1)/(D - 2);  -(2(C3a+C3c)-Cb)/2 = -2*(D - 1)/(D - 2);  flat structure holds: True
+   lead f_alpha = -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1))
+   lead f_delta = 0
+   lead f_zeta  = 0
+
+printed (67): C1a+C1c = -2*D/(D - 3);  C2a+C2c = -2*(D - 1)/(D - 2);  -(2(C3a+C3c)-Cb)/2 = -(D - 1)*(2*D - 3)/((D - 3)*(D - 2));  flat structure holds: False
+   lead f_alpha = -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 1)*(D + 1))
+   lead f_delta = (D + 2)*(D + 4)/(256*(D - 2)*(D - 1)*(D + 1))
+   lead f_zeta  = D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))

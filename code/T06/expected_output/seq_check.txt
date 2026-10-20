@@ -1,0 +1,23 @@
+point (-1, -1/2, sqrt(5)/2)  y0 = 2  (operator ratios built)
+point (-1, -2, sqrt(5))  y0 = 2  (operator ratios built)
+point (-1, -1/3, 4/3)  y0 = 4  (operator ratios built)
+
+(p,q) = (3/7,5/11)
+  derived                             : 0 | 0 | 0
+  printed as printed                  : 140*(1956717*D**2 - 134640457*D - 355818621)/73783743 | 35*(1956717*D**2 - 134640457*D - 355818621)/295134972 | 35*(3551079*D**3 - 11836930*D**2 - 61317403*D - 108152333)/2
+  printed, primes only                : 1049580*(D - 2)*(3*D - 4)/848089 | 262395*(D - 2)*(3*D - 4)/3392356 | 1428595*D*(D - 2)*(3*D - 4)/77099
+  printed, beta swap only             : -140*(1058827*D + 2983773)/609783 | -35*(1058827*D + 2983773)/2439132 | -35*(70786947*D + 108152333)/2235871
+  printed, both corrections           : 0 | 0 | 0
+  both corr., eps1 alt reading        : 116620*D*(D - 4)*(D - 2)*(154*D - 199)/2544267 | 29155*D*(D - 4)*(D - 2)*(154*D - 199)/10177068 | 87465*D*(D - 4)*(D - 2)*(77*D - 101)/848089
+  kernel K[f]: sum_X X[K_X] (no LHS)  : 0 | 0 | 0
+  row-by-row: printed(corrected) - derived + K[f] == 0 : {'alpha': True, 'beta1': True, 'beta2': True, 'gamma1': True, 'gamma2': True, 'gamma3': True, 'delta': True, 'eps1': True, 'eps2': True, 'eps3': True, 'zeta': True}
+
+(p,q) = (-2/9,13/5)
+  derived                             : 0 | 0 | 0
+  printed as printed                  : -1404*(5104863*D**2 + 2716290*D + 148388468)/187493425 | -351*(5104863*D**2 + 2716290*D + 148388468)/749973700 | 1053*(3458133*D**3 - 11527110*D**2 - 50858712*D - 227467120)
+  printed, primes only                : -37908*(D - 2)*(3*D - 4)/2975 | -9477*(D - 2)*(3*D - 4)/11900 | 85293*D*(D - 2)*(3*D - 4)/5270
+  printed, beta swap only             : -28080*(39465*D + 269551)/7499737 | -1755*(39465*D + 269551)/7499737 | -8424*(751005*D + 2843339)/7499737
+  printed, both corrections           : 0 | 0 | 0
+  both corr., eps1 alt reading        : 12636*D*(D - 4)*(D - 2)*(9*D + 22)/18445 | 3159*D*(D - 4)*(D - 2)*(9*D + 22)/73780 | 9477*D*(D - 4)*(D - 2)*(135*D + 361)/184450
+  kernel K[f]: sum_X X[K_X] (no LHS)  : 0 | 0 | 0
+  row-by-row: printed(corrected) - derived + K[f] == 0 : {'alpha': True, 'beta1': True, 'beta2': True, 'gamma1': True, 'gamma2': True, 'gamma3': True, 'delta': True, 'eps1': True, 'eps2': True, 'eps3': True, 'zeta': True}

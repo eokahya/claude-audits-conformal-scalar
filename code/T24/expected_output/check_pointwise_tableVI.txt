@@ -1,0 +1,105 @@
+######## FIRST DRAFT: printed inputs ########
+== point 0: eta = -3/2, eta' = -19/4, r = 13/3, H = 3/2, y = 1183/1026 ==
+  (a) alpha  : minus derived contribution:                                            0   (exact 0)
+  (a) beta2  : minus derived contribution:                                            0   (exact 0)
+  (a) gamma1 : minus derived contribution:                                            0   (exact 0)
+  (a) gamma2 : minus derived contribution:                                            0   (exact 0)
+  (a) gamma3 : minus derived contribution:                                            0   (exact 0)
+  (a) delta  : minus derived contribution:                                            0   (exact 0)
+  (a) eps1   : minus derived contribution:                                            0   (exact 0)
+  (a) eps2   : minus derived contribution:                                            0   (exact 0)
+  (a) eps3   : minus derived contribution:                                            0   (exact 0)
+  (a) zeta   : minus derived contribution:                                            0   (exact 0)
+  (b) derived Table VI - [sum + Table I]               :                                            0   (exact 0)
+  (c) printed Table VI - [sum + Table I]               :                             26.5546065112646   (nonzero)
+      printed Table VI - [sum + Table I w/o 12 ln x]   :                             26.5144152737277   (nonzero)
+      same, with c2(beta2) -> -c2(beta2)               :                             26.7445691596897   (nonzero)
+      printed Table VI - [-sum + Table I] (s_N = -1)   :                             8.82289817585684   (nonzero)
+      row 11 literal (H^2) minus H^-2 reading          :                            -15.0102823737026   (nonzero)
+== point 1: eta = -1, eta' = -13/4, r = 13/3, H = 7/10, y = 1975/468 ==
+  (a) alpha  : minus derived contribution:                                            0   (exact 0)
+  (a) beta2  : minus derived contribution:                                            0   (exact 0)
+  (a) gamma1 : minus derived contribution:                                            0   (exact 0)
+  (a) gamma2 : minus derived contribution:                                            0   (exact 0)
+  (a) gamma3 : minus derived contribution:                                            0   (exact 0)
+  (a) delta  : minus derived contribution:                                            0   (exact 0)
+  (a) eps1   : minus derived contribution:                                            0   (exact 0)
+  (a) eps2   : minus derived contribution:                                            0   (exact 0)
+  (a) eps3   : minus derived contribution:                                            0   (exact 0)
+  (a) zeta   : minus derived contribution:                                            0   (exact 0)
+  (b) derived Table VI - [sum + Table I]               :                                            0   (exact 0)
+  (c) printed Table VI - [sum + Table I]               :                             2.75600602175048   (nonzero)
+      printed Table VI - [sum + Table I w/o 12 ln x]   :                             2.84451091345097   (nonzero)
+      same, with c2(beta2) -> -c2(beta2)               :                             3.21464134793687   (nonzero)
+      printed Table VI - [-sum + Table I] (s_N = -1)   :                            -2.96522761016490   (nonzero)
+      row 11 literal (H^2) minus H^-2 reading          :                            0.761994981225249   (nonzero)
+== point 2: eta = -2, eta' = -11/4, r = 10, H = 3/2, y = 1591/88 ==
+  (a) alpha  : minus derived contribution:                                            0   (exact 0)
+  (a) beta2  : minus derived contribution:                                            0   (exact 0)
+  (a) gamma1 : minus derived contribution:                                            0   (exact 0)
+  (a) gamma2 : minus derived contribution:                                            0   (exact 0)
+  (a) gamma3 : minus derived contribution:                                            0   (exact 0)
+  (a) delta  : minus derived contribution:                                            0   (exact 0)
+  (a) eps1   : minus derived contribution:                                            0   (exact 0)
+  (a) eps2   : minus derived contribution:                                            0   (exact 0)
+  (a) eps3   : minus derived contribution:                                            0   (exact 0)
+  (a) zeta   : minus derived contribution:                                            0   (exact 0)
+  (b) derived Table VI - [sum + Table I]               :                                            0   (exact 0)
+  (c) printed Table VI - [sum + Table I]               :                          -0.0135392740146733   (nonzero)
+      printed Table VI - [sum + Table I w/o 12 ln x]   :                          -0.0100332758000671   (nonzero)
+      same, with c2(beta2) -> -c2(beta2)               :                         -0.00969756442393889   (nonzero)
+      printed Table VI - [-sum + Table I] (s_N = -1)   :                          -0.0169039249701353   (nonzero)
+      row 11 literal (H^2) minus H^-2 reading          :                         -0.00149691076286622   (nonzero)
+
+######## SEQUENTIAL PASS: corrected inputs; kernel of (62) in explicit coordinates ########
+== point 0: eta = -7/4, eta' = -5/2, r = 20/3, H = 1, y = 6319/630 ==
+  (d) alpha  : minus corrected contribution:                                            0   (exact 0)
+  (d) beta2  : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma1 : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma2 : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma3 : minus corrected contribution:                                            0   (exact 0)
+  (d) delta  : minus corrected contribution:                                            0   (exact 0)
+  (d) eps1   : minus corrected contribution:                                            0   (exact 0)
+  (d) eps2   : minus corrected contribution:                                            0   (exact 0)
+  (d) eps3   : minus corrected contribution:                                            0   (exact 0)
+  (d) zeta   : minus corrected contribution:                                            0   (exact 0)
+  (e) corrected Table VI - [sum + Table I corr.]        :                                            0   (exact 0)
+  (f) kernel of (62), explicit coordinates             : -0.0048356291171059201060
+      corrected Table VI - kernel                      : 0   (relative 0)
+  (g) canonical representation - kernel                : 0
+  (h) printed Table VI - kernel                        : -0.266283018231
+      corrected without dropped y^0 logs - kernel      : -0.00935567205938
+== point 1: eta = -9/4, eta' = -11/4, r = 22/3, H = 1, y = 7708/891 ==
+  (d) alpha  : minus corrected contribution:                                            0   (exact 0)
+  (d) beta2  : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma1 : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma2 : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma3 : minus corrected contribution:                                            0   (exact 0)
+  (d) delta  : minus corrected contribution:                                            0   (exact 0)
+  (d) eps1   : minus corrected contribution:                                            0   (exact 0)
+  (d) eps2   : minus corrected contribution:                                            0   (exact 0)
+  (d) eps3   : minus corrected contribution:                                            0   (exact 0)
+  (d) zeta   : minus corrected contribution:                                            0   (exact 0)
+  (e) corrected Table VI - [sum + Table I corr.]        :                                            0   (exact 0)
+  (f) kernel of (62), explicit coordinates             : -0.0025622339340094861625
+      corrected Table VI - kernel                      : 0   (relative 0)
+  (g) canonical representation - kernel                : 0
+  (h) printed Table VI - kernel                        : -0.106398175173
+      corrected without dropped y^0 logs - kernel      : -0.00389097885173
+== point 2: eta = -3/2, eta' = -19/4, r = 22/3, H = 1, y = 6223/1026 ==
+  (d) alpha  : minus corrected contribution:                                            0   (exact 0)
+  (d) beta2  : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma1 : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma2 : minus corrected contribution:                                            0   (exact 0)
+  (d) gamma3 : minus corrected contribution:                                            0   (exact 0)
+  (d) delta  : minus corrected contribution:                                            0   (exact 0)
+  (d) eps1   : minus corrected contribution:                                            0   (exact 0)
+  (d) eps2   : minus corrected contribution:                                            0   (exact 0)
+  (d) eps3   : minus corrected contribution:                                            0   (exact 0)
+  (d) zeta   : minus corrected contribution:                                            0   (exact 0)
+  (e) corrected Table VI - [sum + Table I corr.]        :                                            0   (exact 0)
+  (f) kernel of (62), explicit coordinates             : -0.010572528574313248424
+      corrected Table VI - kernel                      : 0   (relative 0)
+  (g) canonical representation - kernel                : 0
+  (h) printed Table VI - kernel                        : -0.188087760414
+      corrected without dropped y^0 logs - kernel      : -0.0305892801282

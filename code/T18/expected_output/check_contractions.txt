@@ -1,0 +1,22 @@
+== T18: component contractions of the cross part (literal T^A, T^B, T^C of B (42)-(44)) ==
+D=4: T^I pair-symmetric True, within-pair symmetric True
+  3K: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (113)-(116): [True, True, True, True]; first forms (113),(114): True,True sum == printed (104): True; general-D closed forms (sum, per term): True, True
+  K3: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (117)-(120): [True, True, True, True]; sum == printed (104): True; general-D closed forms (sum, per term): True, True
+D=5: T^I pair-symmetric True, within-pair symmetric True
+  3K: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (113)-(116): [True, True, True, True]; first forms (113),(114): True,True sum == printed (104): True; general-D closed forms (sum, per term): True, True
+  K3: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (117)-(120): [True, True, True, True]; sum == printed (104): True; general-D closed forms (sum, per term): True, True
+D=6: T^I pair-symmetric True, within-pair symmetric True
+  3K: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (113)-(116): [True, True, True, True]; first forms (113),(114): True,True sum == printed (104): True; general-D closed forms (sum, per term): True, True
+  K3: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (117)-(120): [True, True, True, True]; sum == printed (104): True; general-D closed forms (sum, per term): True, True
+D=7: T^I pair-symmetric True, within-pair symmetric True
+  3K: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (113)-(116): [True, True, True, True]; first forms (113),(114): True,True sum == printed (104): True; general-D closed forms (sum, per term): True, True
+  K3: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (117)-(120): [True, True, True, True]; sum == printed (104): True; general-D closed forms (sum, per term): True, True
+D=8: T^I pair-symmetric True, within-pair symmetric True
+  3K: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (113)-(116): [True, True, True, True]; first forms (113),(114): True,True sum == printed (104): True; general-D closed forms (sum, per term): True, True
+  K3: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (117)-(120): [True, True, True, True]; sum == printed (104): True; general-D closed forms (sum, per term): True, True
+D=9: T^I pair-symmetric True, within-pair symmetric True
+  3K: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (113)-(116): [True, True, True, True]; first forms (113),(114): True,True sum == printed (104): True; general-D closed forms (sum, per term): True, True
+  K3: routeV = c*(28-bracket) with c = kappa*kappa_t [== kappa*kappa~: True]; printed vs derived slots equal: True; per-term == printed (117)-(120): [True, True, True, True]; sum == printed (104): True; general-D closed forms (sum, per term): True, True
+
+Prefactor: derived kappa*kappa~ = kappa**2*(D - 2)/(8*(D - 1)) ; printed (28)/(104)/(113)-(120): kappa~^2; ratio = 8*(D - 1)/(D - 2) (=12 at D=4: 12 )
+ALL structural checks passed: True

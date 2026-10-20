@@ -1,0 +1,4 @@
+written upstream_T20.py
+2A_derived {'delta': 2, 'zeta': 4, 'eps3': 2, 'eps1': 4, 'eps2': 6}
+B_canonical {'zeta': 7, 'eps1': 11, 'gamma1': 9}
+SIMPLE_CORR keys ['2A|eps1', '2A|gamma1', 'B|eps1', 'B|gamma1']

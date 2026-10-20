@@ -1,0 +1,7 @@
+== coincidence limits of two derivatives (dim reg: (y/4)^1 terms and k ln(aa') only) ==
+  D=4: SA True; XA True; printed(55) True; S+X(A) True; y^2 drops(A) True; SB True; XB True; printed(56) True; S+X(B) True; y^2 drops(B) True; SC True; XC True; printed(57) True; S+X(C) True; y^2 drops(C) True
+  D=5: SA True; XA True; printed(55) True; S+X(A) True; y^2 drops(A) True; SB True; XB True; printed(56) True; S+X(B) True; y^2 drops(B) True; SC True; XC True; printed(57) True; S+X(C) True; y^2 drops(C) True
+  D=6: SA True; XA True; printed(55) True; S+X(A) True; y^2 drops(A) True; SB True; XB True; printed(56) True; S+X(B) True; y^2 drops(B) True; SC True; XC True; printed(57) True; S+X(C) True; y^2 drops(C) True
+  D=7: SA True; XA True; printed(55) True; S+X(A) True; y^2 drops(A) True; SB True; XB True; printed(56) True; S+X(B) True; y^2 drops(B) True; SC True; XC True; printed(57) True; S+X(C) True; y^2 drops(C) True
+  (S^I: same leg, X^I: one derivative per leg; units P = H^D a^2 Gamma(D-1)/((4pi)^{D/2} Gamma(D/2)))
+  coefficients: s_A=(D-1)/D, s_B=-1/D, s_C=2/(D(D-2));  S^I = P[s_I eta + delta_IA u u],  X^I = -P s_I eta

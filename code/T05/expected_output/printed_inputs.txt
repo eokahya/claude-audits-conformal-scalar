@@ -1,0 +1,40 @@
+INPUTS
+  y          A (33), p. 5                       y = a a' H^2 [ |x - x'|^2 - (|eta - eta'| - i delta)^2 ],  a = -1/(H eta)
+  rules61    A (61), p. 8                       d'_i = -d_i,  nabla'^2 = nabla^2,  d^2 = -d_0^2 + nabla^2
+  box62      A (62), p. 8                       -H*d0*(D - 2)/a + Lap/a**2 - d0^2/a**2
+  F63        A (63), p. 8                       H**(D - 2)*(4/y)**(D/2 - 1)*gamma(D/2 - 1)/(4*pi)**(D/2)
+  prefactor_66 A (66), p. 9 (= A (26) times the scalar line) -kappa_t**2
+  C1a        A (67), p. 9                       (4 - 4*D)/(D - 3)
+  C2a        A (67), p. 9                       (4 - 2*D)/(D - 3)
+  C3a        A (67), p. 9                       (4*D - 8)/(D - 3)
+  Cb         A (67), p. 9                       4
+  C1c        A (67), p. 9                       2*(D - 2)/(D - 3)
+  C2c        A (67), p. 9                       2/((D - 3)*(D - 2))
+  C3c        A (67), p. 9                       (D - 1)/((D - 3)*(D - 2))
+  I68        A (68) = KW07 (I.68)               I[f](y) = int^y dy' f(y')
+  id69       A (69) = KW07 (I.70)               f{A'' y_rho y_sigma' + A' y_rho sigma'} = d_rho d'_sigma I^2[fA''] + y_rho sigma' I[f'A']
+  id70_73    A (70)-(73) = KW07 (I.75)-(I.78)   see check_reused_identities.py
+  k79_1      A (79) = KW07 (I.74)               1/2 - D/2
+  k79_2      A (79) = KW07 (I.74)               -1/4
+CORRECTIONS applied in the sequential pass (CORRECTED_INPUTS = INPUTS + these)
+  prefactor_66 ledger T04-1 (A (26) = B (20); repeated in A (60), (66), (91)) -4*kappa_t**2
+  C1c          ledger T04-2 (re-expansion of A (60))                          2*(D - 1)**2/((D - 3)*(D - 2))
+  C3c          ledger T04-2 (re-expansion of A (60))                          (2 - 2*D)/((D - 3)*(D - 2))
+PRINTED TARGETS (comparison only)
+  76               A (76), p. 10                            {'dy_dxi': 2, 'dy_dxpj': -2, 'd2y_dxidxj': 2, 'd2y_dxidxpj': -2, 'trace_unprimed': 2*D - 2, 'trace_primed': 2*D - 2, 'third_fourth': 0}
+  77_line1_T2      A (77) first line, p. 10                 8*D + (2*D - 2)**2 - 8
+  77_line2_T3      A (77) second line, p. 10                16*D + 16
+  77_last_T2       A (77) last line, p. 10                  8*D**2 - 8
+  77_last_T3       A (77) last line, p. 10                  16*D + 16
+  78               A (78), p. 10                            {'zeta': I4, 'gamma1': (4*D**2 - 4)*(J12 - J23), 'eps1': J33*(4*D + 4)}
+  TableV           A Table V, p. 20 (row labels as printed) {'gamma1': (4*D**2 - 4)*(J12 - J23), 'eps1': J33*(4*D + 4), 'delta': I4}
+  TableXII_2a_2c   A Table XII, p. 23                       {'2a': (4*D**2 - 4)*(J12 - J23), '2c': (4*D**2 - 4)*(J12c - J23c)}
+  TableXVI_2a_2c   A Table XVI, p. 25                       {'2a': J33*(4*D + 4), '2c': J33c*(4*D + 4)}
+  TableXIX_2a_2c   A Table XIX, p. 27                       {'2a': I4, '2c': I4c}
+  TableXV_entries  A Table XV, p. 25                        {'2a': None, '2c': None}
+  TableXIV_header  A Table XIV caption, p. 24               gamma3 = a a' (a + a)^2 H^4
+  TableXV_header   A Table XV caption, p. 25                delta = (a^2 + a'^2) H^2 nabla^2 Box
+  TableXV_formula  A Table XV first row, p. 25              f_delta = C1a f(1a) + C3a f(3a) + Cb f(b) + C1a f(1c) + C3c f(3c)
+  ops80_90         A (80)-(90), p. 10                       {'alpha': "(aa')^2 Box^2", 'beta1': "(aa')^2 H^2 Box", 'beta2': "aa'(a^2+a'^2) H^2 Box", 'gamma1': "(aa')^2 H^4", 'gamma2': "aa'(a^2+a'^2) H^4", 'gamma3': "aa'(a+a')^2 H^4 = 2gamma1+gamma2", 'delta': "(a^2+a'^2) nabla^2 Box", 'eps1': "aa' H^2 nabla^2", 'eps2': "(a^2+a'^2) H^2 nabla^2", 'eps3': "(a+a')^2 H^2 nabla^2 = 2eps1+eps2", 'zeta': 'nabla^4'}
+  91_prefactor     A (91), p. 10                            -kappa_t**2
+  footnote1        A footnote 1, p. 10                      y ~ (x-x')^2 at coincidence, so int d^4x' 1/y^2 diverges logarithmically

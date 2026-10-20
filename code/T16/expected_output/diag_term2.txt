@@ -1,0 +1,20 @@
+== printed term-2 rows (alpha coefficient 1, eps3 glyph read as I^2) minus (U_2 - R - Qm) ==
+  alpha  : 0
+  beta2  : equals the identified slip +(1/2) y K
+  gamma1 : equals the identified slip [g1_quarter] -(2-y)K - 2(D-1)K + (D-1)yK + n0(D-1)I[K]
+  gamma2 : equals the identified slip -(1/2) y Bop K - (D-2)/2 y K
+  gamma3 : equals the identified slip (D-1)/2 y K + y^2 K' - 2 y K'
+  delta  : 0
+  eps1   : equals the identified slip [e1_half] -I[K] - (D-2)/4 I^2[K]
+  eps2   : equals the identified slip (1/4)(I^2[AF'] - y I^2[A'F'])
+  eps3   : 0
+  zeta   : equals the identified slip (n0/4) I^3[AF'] + (n0/2) I^2[AF']
+== the same comparison without removing R and Qm (printed vs U_2) ==
+  alpha  : zero = True
+  delta  : zero = False
+  eps3   : zero = False
+  gamma1 : zero = False
+  eps2   : zero = False
+== R and Qm are not null combinations (canonical form nonzero) ==
+  R: canonical form zero = False
+  Qm: canonical form zero = False

@@ -1,0 +1,307 @@
+% T22: Paper B -- cross Totals of Tables XXI-XXXI (sequential pass)
+\providecommand{\TttU}{\mathcal U}
+\providecommand{\TttQ}{\mathcal Q}
+\providecommand{\TttK}{\mathcal K}
+\providecommand{\TttPhi}{\Phi}
+
+\section{T22: Paper B: cross Totals of Tables XXI--XXXI}
+\label{sec:T22}
+
+\begin{resultbox}[T22 in brief (sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Task.} Evaluate the Total of each cross coefficient function $f_{\rm op}$ (Tables XXI--XXXI of \PB) from its rows, first from the printed rows (first draft, re-checked) and then from our corrected rows (ledger T20-2 to T20-4, T21-1 to T21-3).
+\item \textbf{Representation.} The eleven operators \eqB{90}--\eqB{100} are linearly dependent as maps on functions of $y$. Only the kernel $\sum_{\rm op}{\rm op}[f_{\rm op}]$, i.e.\ its canonical form $(\TttPhi_{pp},\TttPhi_{ps},\TttPhi_{ss})$, is unique; a single Total is not. We use three corrected representations: R2 (T20/T21 derived rows; \emph{primary}), R1 (the paper's printed decomposition, completed minimally) and R3 (the unique $\{\gamma_1,\gamma_2,\epsilon_2\}$ form). All three give the same canonical form, exactly in $D$.
+\item \textbf{Which printed Totals stand.} Exact in $D$, the following are reproduced by a correct row set:
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item XXI ($\alpha$: Total $0$) and XXIII ($\beta_2$, including ``$+0\,\frac1y$''): reproduced in full once the printed $(4A)$, $(4C)$ rows are replaced by our derived rows. By hand, $f_{\beta_2}=8(D-1)I[F'A']$. The first draft's ``substantive'' verdicts on their $1/y$ terms are withdrawn: the discrepancy sits in the $(4A)$ rows (T21-2).
+\item XXVII ($\delta$): reproduced in full by the printed rows and by R1.
+\item The divergent coefficients of XXII ($\beta_1$) and XXXI ($\zeta$).
+\end{itemize}
+\item \textbf{Inherited.} The XXIV ($\gamma_1$) divergent coefficients are the Total of the printed rows with the sign of $2(D^2-1)\,yI[F'B'']$ in $f_{\gamma_1(B)}$ reversed. That sign reversal is part of T20-4, whose remaining term the Total also lacks. The XXVIII ($\epsilon_1$) divergent coefficient is the Total of the printed $(2A)$, $(B)$, $(3A)$ rows plus our derived $(4A)$, $(4C)$ rows, with headers $-C_1f_{(2A)}$, $-C_2f_{(3A)}$. This settles T20-2 and the XXVIII part of T21-3 as typos, and the Total inherits T20-3, T20-4 and T21-2.
+\item \textbf{New errors.}
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item \emph{T22-1:} the divergent coefficients of XXV ($\gamma_2$), XXVI ($\gamma_3$), XXIX ($\epsilon_2$) and XXX ($\epsilon_3$) are not the Total of any tested row set.
+\item \emph{T22-2:} the finite $D=4$ $1/y$ terms of XXII, XXIV, XXVIII, XXIX and XXX are reproduced by none.
+\item \emph{T22-3:} the printed Totals as a set are pointwise inconsistent at $D=4$. They imply a $y^{-5}$ term $(-96,96,-24)\,H^4/\pi^4$ in $(\TttPhi_{pp},\TttPhi_{ps},\TttPhi_{ss})$, which the true kernel does not have. With the printed divergent coefficients kept, the only repair is the Table XXXI $1/y$ term $\to0$.
+\end{itemize}
+\item \textbf{Corrected Totals} (R2): Table~\ref{tab:T22:R2}. They contain $(1/y)^{D+1}$ and $(1/y)^D$ terms in $\gamma_1,\gamma_2$, and half$\times$integer terms $y^{-D/2}$, which no printed Total has. They contain no pole at $D=4$, no $\pi\cot\frac{\pi D}2$ in any divergent slot, and no $\ln y/y$ term.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and conventions}
+\label{sec:T22:goal}
+
+\paragraph{Targets \tP.}
+Every ``Total'' of Tables XXI--XXXI of \PB\ (arXiv:1704.05880v3, pp.~37--44). Each Total gives the coefficients of $(1/y)^{D-1}$ and $(1/y)^{D-2}$ in the unit $\TttU\equiv H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$, and the $D=4$ coefficient of $1/y$ in $H^4/\pi^4$. No printed Total has a $(1/y)^D$ or a $\ln y/y$ term. The targets include the vanishing Total of Table XXI and the explicit ``$+\,0\,\frac1y$'' of Table XXIII.
+
+\paragraph{Inputs \tP.}
+The rows and headers of Tables XXI--XXXI; \eqB{32} ($F$); \eqB{46}--\eqB{48} ($A,B,C$, with the leading ``$i\Delta_{\rm cf}$'' read as $F(y)$, ledger T02-2); \eqB{105} ($C_1=4$, $C_2=\frac{4(D-2)}{D-3}$, $C_3=\frac4{D-3}$, $C_4=\frac{4(D-1)}{D-3}$); \eqB{84} ($I[f]=\int^ydy'\,f$). The printed Totals are used only for comparison.
+
+\paragraph{Corrected inputs from the ledger \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item T18-1, T20-1: $-i\tilde M^2_{\rm 3pt\,cross}|_{\rm normal}=+\kappa\tilde\kappa\sum_{\rm op}{\rm op}[f_{\rm op}]$, with $\kappa\tilde\kappa=\frac{(D-2)\kappa^2}{8(D-1)}$. The Totals are coefficient functions of this prefactor, so their values are \emph{not} changed by T18-1 or T20-1. The conversion acts at \eqB{130} and \eqB{158}.
+\item Headers in every Table (T20-2, T21-3): $+C_1f_{(1A)}-C_1f_{(2A)}-C_1f_{(7A)}+C_1f_{(B)}-C_2f_{(3A)}+C_3f_{(3C)}+C_4f_{(4A)}-C_4f_{(4C)}$.
+\item Rows $(1A)$, $(7A)$: as printed (confirmed, T20). Rows $(2A)$: T20 derived (T20-3). Rows $(B)$: printed $+$ T20's minimal correction (T20-4), or T20's canonical $\{\zeta,\epsilon_1,\gamma_1\}$ decomposition. Rows $(3X)$, $(4X)$: T21 derived (T21:R34, T21:R56), or the printed rows with the T21-3 typo corrections, completed exactly as in T21's \texttt{correction.py}.
+\item Readings (T21-3): $I^3[FX^{(3)}]$ in $f_{\zeta(4X)}$; $C''$ in $f_{\epsilon_1(4C)}$; the header label $f_{\delta(4A)}$ of Table XXXI read as $f_{\zeta(4A)}$.
+\end{itemize}
+
+\paragraph{Representations \tD.}
+For $g=g(y)$, with $p=aa'$, $s=a^2+a'^2$, ${\rm Bop}\,g=(4y-y^2)g''+D(2-y)g'$ and ${\rm Lop}\,g=(4y-8)g''+2(D-1)g'$ (T16, T20, T21),
+\begin{equation}
+\sum_{\rm op}{\rm op}[f_{\rm op}]=(aa')^{\frac D2-1}H^4\big[p^2\TttPhi_{pp}+ps\,\TttPhi_{ps}+s^2\TttPhi_{ss}\big],
+\label{eq:T22:canon}
+\end{equation}
+and $(\TttPhi_{pp},\TttPhi_{ps},\TttPhi_{ss})$ is unique. Eleven functions map onto three, so the Totals of individual Tables depend on the decomposition. We use:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{R2} (primary): $(2A)$ T20 derived, $(B)$ T20 canonical, $(3X)$, $(4X)$ T21 derived. T21 has checked that these rows carry T18's hidden $\delta$ exactly (reading R).
+\item \textbf{R1}: the paper's decomposition, completed minimally. $(2A)$, $(B)$: printed $+$ T20 \texttt{SIMPLE\_CORR} ($\epsilon_1,\gamma_1$ changed). $(3X)$, $(4X)$: typo-fixed printed rows plus the completion $f_{\epsilon_2}{+}{=}g$ with $4g''=-\Delta\TttPhi_{ss}$, $f_{\gamma_2}{+}{=}-(\Delta\TttPhi_{ps}+{\rm Lop}\,g)$, $f_{\gamma_1}{+}{=}-\Delta\TttPhi_{pp}$. Here $\Delta=$ printed $-$ exact per label, computed on the whole series. This equals T21's power-by-power completion.
+\item \textbf{R3}: $f_{\epsilon_2}=\frac14I^2[\TttPhi_{ss}]$, $f_{\gamma_2}=\TttPhi_{ps}-{\rm Lop}f_{\epsilon_2}$, $f_{\gamma_1}=\TttPhi_{pp}$, all other $f$'s zero. This is the unique representation by $\{\gamma_1,\gamma_2,\epsilon_2\}$.
+\end{itemize}
+The kernel is identical in all three (Sec.~\ref{sec:T22:code}). As \emph{distributions} the representations can differ by $\delta$ terms: $\Box$ acting on the propagator power $y^{1-D/2}$ produces $\delta^D$, and pointwise reductions drop it (T16-14). Only R2 has been checked against T18's hidden $\delta$ (by T21).
+
+% ===================================================================
+\subsection{Derivation}
+\label{sec:T22:der}
+
+\subsubsection{Slots and propagator coefficients (re-checked)}
+Each term of a row is bilinear in the single power $F=N\Gamma(\frac D2-1)4^{\frac D2-1}y^{h}$, $h=1-\frac D2$, $N=H^{D-2}/(4\pi)^{D/2}$, and one propagator function $X$. We split \tD
+\begin{gather*}
+X(y)=N\sum_{k\ge0}x_k\Big(\frac4y\Big)^{\frac D2-1-k}+N\sum_{n\ge0}x^{\rm int}_ny^n,\\
+\hat a_k=\frac{\Gamma(k+\frac D2)}{(\frac D2-1-k)k!\,\Gamma(\frac D2-1)},\qquad
+\hat b_k=\frac{\Gamma(k+\frac D2-1)}{k!\,\Gamma(\frac D2-1)},\qquad
+\hat c_k=\frac{(\frac D2-2-k)\Gamma(k+\frac D2-2)}{k!\,\Gamma(\frac D2-1)},
+\end{gather*}
+with $\hat x_k=x_k/\Gamma(\frac D2-1)$. The integer families are $a^{\rm int}_0=-\pi\cot(\frac{\pi D}2)\frac{\Gamma(D-1)}{\Gamma(D/2)}$, $a^{\rm int}_{n\ge1}=\frac{\Gamma(n+D-1)}{n\Gamma(n+D/2)4^n}$, $b^{\rm int}_n=-\frac{\Gamma(n+D-2)}{\Gamma(n+D/2)4^n}$ and $c^{\rm int}_n=\frac{(n+1)\Gamma(n+D-3)}{\Gamma(n+D/2)4^n}$. The product of $F$ with the $k$-th half-integer term is $\TttU\,\hat x_k4^{-2-k}y^{k+2-D}$, which is the printed unit. A row term with offset $\omega$ puts the half-integer term $k$ into $(1/y)^{D-j}$ with $j=k+2+\omega$, and the integer term $n$ into $y^{n+\omega+1-D/2}$.
+
+The $D=4$ $1/y$ term combines $a_3\,y^{3-D}$ (unit $\TttU$) with $b_1\,y^{1-D/2}$ (unit $\TttU G_1/g$, $G_1/g=\frac{\Gamma(D+1)}{\Gamma(\frac D2+1)\Gamma(\frac D2-1)4^{D/2}}\to\frac34$); $y^{1-D/2}$ is the propagator power. Poles of $a_3$ and $b_1$ cancel and leave $\ln y$ terms. The R2 Totals and the canonical form have \emph{no} pole and no $\pi\cot$ at all, so at $D=4$ they have no $\ln y$. The half$\times$integer family can also produce slots more singular than $1/y$ at $D=4$: $y^{-D/2}$ ($\to y^{-2}$) and $y^{-1-D/2}$ ($\to y^{-3}$). The canonical form has both (Sec.~\ref{sec:T22:canonres}). They are $y$-derivatives of the propagator power and are not covered by \eqB{145}--\eqB{147}.
+
+The symbols $\TttQ(X)\equiv I^3[FX^{(3)}]-I^2[FX^{(2)}]\to q(s)y^{s+h}$, $q(s)=\frac{-hs(s-1)}{(s+h-2)(s+h-1)(s+h)}$, and $I[F'X']\to j(s)y^{s+h-1}$, $j(s)=\frac{hs}{s+h-1}$, are as in the first draft. They were re-verified by direct integration (\texttt{check\_hand.py}, 45/45).
+
+\subsubsection{Totals of the printed rows (first draft, re-checked)}
+The hand derivations of the first draft stand: XXI $f_\alpha=2C_4[\TttQ(A)-\TttQ(C)]$ gives $0$ in the divergent slots and $-\frac{H^4}{8\pi^4}\frac1y$. XXII gives $-\frac{D-1}2\TttU(\frac1y)^{D-2}$ and $-\frac{3H^4}{4\pi^4}\frac1y$; the half-integer part alone gives $-\frac32$ and the integer part ($n=1$ of $I[F'(A-C)']$) gives $+\frac34$. The divergent part of XXIII is $8(D-1)I[F'A']$ at $k=0,1$. XXVII is $-\frac{H^4}{16\pi^4}\frac1y$, with no divergent term. In XXVI the term $f_{\gamma_3(B)}=4(D-1)yF'B''$ produces $-\frac{D(D-1)(D-2)^2}8\TttU(\frac1y)^D$. Re-checks in this pass:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \tC\ \texttt{check\_transcriptions.py}: the T22 transcription of every row agrees with the independent transcriptions of T20 (rows $1A,2A,7A,B$) and T21 (rows $3A,4A,3C,4C$, including the literal $A''$ of XXVIII $f_{(4C)}$), coefficient by coefficient on the propagator series. Result: 58/58.
+\item \tC\ \texttt{check\_independent.py} (second evaluator, mpmath) was re-run: \texttt{ALL AGREE: True}.
+\item The first draft's reading note on the XXIV $3A/4A$ boundaries: on the page the rows sit in separately framed boxes (p.~38), so the assignment is unambiguous.
+\end{itemize}
+Columns ``printed rows'' of Table~\ref{tab:T22:cmp} list these Totals.
+
+\subsubsection{Corrected Totals by hand: Tables XXI and XXIII}
+\tD\ In R2 no label has an $\alpha$ part. T21:R56 has $f_{\alpha(4X)}=0$, and the printed $f_{\alpha(4A)}=2\TttQ(A)$ is a $(4A)$-row discrepancy (T21-2). Hence $f_\alpha=0$ identically, which is the printed Total, including its $1/y$ term.
+
+For $\beta_2$, the rows are $f_{\beta_2(3X)}=-2(D-1)I[F'X']$ (printed $=$ T21 derived) and $f_{\beta_2(4X)}=-2I[F'X']$ (T21 derived). The printed $(4A)$ row has the extra terms $-(D-2)^2\TttQ(X)-\frac12(D-2)^2FX$. The header weights are $2(D-1)C_2-2C_4=8(D-1)$ on $I[F'A']$ and $-2(D-1)C_3+2C_4=0$ on $I[F'C']$, so
+\begin{equation*}
+f_{\beta_2}=8(D-1)\,I[F'A'] .\tag{XXIII$'$}
+\end{equation*}
+Its slots: $(1/y)^{D-1}$: $8(D-1)\hat a_0j_0/16=-\frac{(D-2)^2}8$. $(1/y)^{D-2}$: $8(D-1)\hat a_1j_1/64=-\frac{D(D-1)(D-2)}{64}$. $y^{3-D}$: $8(D-1)\hat a_2j_2/256=-\frac{D(D-1)(D+2)(D-2)^2}{1024(D-3)}\to-\frac9{32}$. Integer family, $n=1$: $8(D-1)\cdot4N\cdot N\cdot a^{\rm int}_1j(1)/y$ with $a^{\rm int}_1(4)=\frac34$ gives $+\frac9{32}\frac{H^4}{\pi^4}\frac1y$. The sum is $0\cdot\frac1y$, with no $\ln y$. This reproduces the printed Total of Table XXIII exactly, including ``$+0\,\frac1y$'' (\tC\ \texttt{check\_hand\_seq.py}, 11/11).
+
+\subsubsection{All corrected Totals}
+\tD\tC\ The engine (exact arithmetic in $\mathbb Q(D,\pi\cot\frac{\pi D}2)$, series to $n\le9$) evaluates the corrected rows on the full propagator series. Table~\ref{tab:T22:R2} gives R2. R1 and R3 are in \texttt{expected\_output/derived.txt}.
+
+\begin{table}[ht]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{4.0cm} p{3.0cm} p{3.6cm} l@{}}
+\toprule
+op & $(1/y)^{D+1}$; $(1/y)^D$ & $(1/y)^{D-1}$ & $(1/y)^{D-2}$ & $D{=}4$: $\frac1y$\\
+\midrule
+$\alpha$ & $0$; $0$ & $0$ & $0$ & $0$\\
+$\beta_1$ & $0$; $0$ & $0$ & $\frac{(D-6)(D-1)}4$ & $\frac32$\\
+$\beta_2$ & $0$; $0$ & $-\frac{(D-2)^2}8$ & $-\frac{D(D-1)(D-2)}{64}$ & $0$\\
+$\gamma_1$ & $D(D-2)^2(D+1)$; $\frac{(D-2)^2(D^3-14D^2+11D+8)}8$ & $\frac{(D-2)^2g_4}{128}$ & $\frac{g_7}{3072}$ & $-3$\\
+$\gamma_2$ & $-\frac{D(D-2)^2(D+1)}2$; $-\frac{(D-2)^3(D^2-10D-5)}{16}$ & $-\frac{(D-2)^2g'_4}{256}$ & $-\frac{(D-2)g_6}{6144}$ & $0$\\
+$\gamma_3$ & $0$; $0$ & $-\frac{(D-2)^2(D-1)}4$ & $-\frac{D(D-2)^2(D-1)}{32}$ & $0$\\
+$\delta$ & $0$; $0$ & $0$ & $\frac{D-2}{16(D-1)}$ & $0$\\
+$\epsilon_1$ & $0$; $0$ & $-\frac{(D-3)(D-2)^2}{8(D-1)}$ & $-\frac{(D-2)(D^3-14D^2+49D-62)}{64(D-1)}$ & $\frac58$\\
+$\epsilon_2$ & $0$; $0$ & $\frac{(D-2)^2}{8(D-1)}$ & $-\frac{4D^3-17D^2+8D+12}{32(D-1)}$ & $-\frac16$\\
+$\epsilon_3$ & $0$; $0$ & $0$ & $-\frac{(D-6)(D-2)^2}{64(D-1)}$ & $-\frac1{12}$\\
+$\zeta$ & $0$; $0$ & $0$ & $0$ & $-\frac1{16}$\\
+\bottomrule
+\end{tabular}
+\caption{Corrected Totals, representation R2 (primary). Polynomials: $g_4=D^4-27D^3+110D^2+188D-424$, $g'_4=D^4-23D^3+86D^2-72D-64$, $g_6=D^6-34D^5+207D^4+28D^3-4228D^2+11328D-6912$, $g_7=D^7-42D^6+371D^5-20D^4-13788D^3+70976D^2-132000D+75264$. Divergent slots in $\TttU$, exact in $D$; $D=4$ $1/y$ term in $H^4/\pi^4$, with no $\ln y$ term in any operator. Beyond these slots, $\gamma_1$ and $\gamma_2$ have the half$\times$integer term $y^{-D/2}$ (unit $\TttU G_1/g$), with coefficients $-\frac{(D-2)(D^3+2D^2-9D-6)}{D(D-1)(D+2)}$ and $+\frac12$ of that. At $D=4$ this term merges with the $(1/y)^{D-2}$ slot. The exact-$D$ $y^{3-D}$ and $y^{1-D/2}$ coefficients $a_3(D)$, $b_1(D)$ of every operator are in \texttt{derived.corrected\_outputs()} and \texttt{expected\_output/derived.txt}. For example, $\beta_2$: $a_3=-\frac{D(D-1)(D+2)(D-2)^2}{1024(D-3)}$, $b_1=\frac{D-1}{2D}$.}
+\label{tab:T22:R2}
+\end{table}
+
+R1 differs from R2 operator by operator. In R1, $f_{\gamma_1}$ and $f_{\gamma_2}$ carry $1/(D-4)$, $1/(D-6)$ poles in their $(1/y)^{D-1}$, $(1/y)^{D-2}$ coefficients, and $\pi\cot$-poles in $y^{-D/2}$, $y^{-1-D/2}$ terms. These cancel only in the kernel, against the $y^{3-D}$ slots of the $\epsilon$'s acted on by ${\rm Lop}$. R1 is therefore unsuitable for per-operator localization at $D\to4$ and serves only for the comparison with the paper's decomposition. In R3 only $\gamma_1$, $\gamma_2$ and $\epsilon_2$ are nonzero; they stay within $(1/y)^D$ and are pole-free in the printed slots.
+
+\subsubsection{The corrected canonical form}
+\label{sec:T22:canonres}
+\tD\tC\ From R2, exact in $D$. Here $(-2,j)$ denotes $y^{j-D}$ (unit $\TttU$) and $(-1,j)$ denotes $y^{j-D/2}$ (unit $\TttU G_1/g$):
+\begin{align*}
+\TttPhi_{pp}&:\ -\tfrac{D(D-2)^2(D-1)}2\,y^{-D}-\tfrac{(D-2)^2(D-1)(D^2-8D+24)}{16}\,y^{1-D}+\dots;\quad (D-2)\,y^{-D/2}+\dots\\
+\TttPhi_{ps}&:\ \tfrac{(D-4)(D-2)(11D^2-26D+16)}8\,y^{-D}+\dots;\quad 2D\,y^{-1-D/2}+\tfrac{3D^3-23D^2+48D-32}{2D(D-1)}\,y^{-D/2}+\dots\\
+\TttPhi_{ss}&:\ -\tfrac{(D-4)(D-2)(11D^2-26D+16)}{16}\,y^{-D}+\dots;\quad -D\,y^{-1-D/2}-\tfrac{(D-2)^3}{D(D-1)}\,y^{-D/2}+\dots
+\end{align*}
+Nothing is more singular than $y^{-D}$ and $y^{-1-D/2}$, and there is no pole and no $\pi\cot$ up to the orders computed ($j\le4$). At $D=4$ the most singular terms are $y^{-4}$ and $y^{-3}$.
+
+% ===================================================================
+\subsection{Which rows were the printed Totals computed from?}
+\label{sec:T22:groups}
+\tC\ \texttt{compare\_seq.py}, part 2. For each Table, each of the row groups $(2A)$, $(B)$, $(3A,3C)$, $(4A,4C)$ is taken from P (typo-fixed printed), L (literal printed), R1 or R2. The $(1A)$, $(7A)$ rows are printed. The open switches are also varied: the XXIV $f_{\gamma_1(B)}$ sign; XXVIII headers of $(2A)$ and $(3A)$, the $f_{(B)}$ line-2 sign and the $(4C)$ $A''$; the XXX $+C_4f_{(4A)}$; the XXXI $f_{(4A)}$ readings. We test whether the exact-$D$ coefficients ($c_D,c_{D-1},c_{D-2}$) and the $D=4$ $1/y$ term (constant, and no $\ln$) reproduce the printed Total.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l p{11.6cm}@{}}
+\toprule
+Table & result\\
+\midrule
+XXI $\alpha$ & divergent part: every combination. Full Total ($1/y=0$): exactly those with $(4)$ = R2.\\
+XXII $\beta_1$ & divergent part: every combination with $(4)\neq$ R2. $1/y=-\frac32$: none.\\
+XXIII $\beta_2$ & divergent part: every combination. Full Total (``$+0\,\frac1y$''): exactly those with $(4)$ = R2.\\
+XXIV $\gamma_1$ & divergent part: only the printed rows (P or L in every group) with the $f_{\gamma_1(B)}$ sign reversed (16 of 512). $1/y$: none.\\
+XXV $\gamma_2$ & divergent part: none. $1/y$ (none printed, i.e.\ $0$): 48 combinations, all with $(4)$ = R2.\\
+XXVI $\gamma_3$ & divergent part: none. $1/y=0$: $(3)$ = $(4)$ = R2.\\
+XXVII $\delta$ & full Total: the 144 combinations with $(B)$ and $(4)$ from P, L or R1; with $(4)$ = R2 only the divergent part, with $(B)$ = R2 only the $1/y$ term.\\
+XXVIII $\epsilon_1$ & divergent part: only headers $-C_1f_{(2A)}$, $-C_2f_{(3A)}$, with $(2A)$, $(B)$ printed (P or L), $(3)$ printed or R1, and $(4)$ = R2 (12 of 2048). $1/y$: none.\\
+XXIX $\epsilon_2$, XXX $\epsilon_3$ & divergent part and $1/y$: none (XXX with and without $+C_4f_{(4A)}$).\\
+XXXI $\zeta$ & divergent part: every combination. $1/y=-\frac1{16}$: only with $(B)$ = R2 (T20's canonical decomposition), $(3)$ = R2 and $(2A)\neq$ R2 (12 of 256).\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two exact rational functions of $D$ that match are strong evidence. A single matching $D=4$ number (XXV, XXVI, XXXI) is weak evidence, since it may be a coincidence among many combinations.
+
+% ===================================================================
+\subsection{Representation-independent test at \texorpdfstring{$D=4$}{D=4}}
+\label{sec:T22:canon}
+\tD\tC\ (\texttt{check\_canon.py}.) In general $D$ the unprinted $y^{3-D}$ coefficients enter $\TttPhi$ already at $y^{-D-1}$. Only $y^{-D-4},\dots,y^{-D-2}$ are fixed by printed data, and there printed and corrected both vanish. At $D=4$ the printed $1/y$ term is the $y^{3-D}$ slot. Every operator term has the form $y^k\partial_y^n$ with $n\le4$, $k\ge0$, so $\TttPhi$ at $y^{-7}$, $y^{-6}$, $y^{-5}$ and $y^{-5}\ln y$ depends only on the printed numbers; the unprinted $y^0\ln y,\ y^0,\dots$ enter first at $y^{-4}$. Units are $H^4/\pi^4$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+order & $\TttPhi_{pp}$ & $\TttPhi_{ps}$ & $\TttPhi_{ss}$\\
+\midrule
+$y^{-7}$, $y^{-6}$, $y^{-5}\ln y$: printed and corrected & 0 & 0 & 0\\
+$y^{-5}$, corrected & 0 & 0 & 0\\
+$y^{-5}$, printed & $-96$ & $96$ & $-24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only $c_\zeta$ and $l_\zeta$ of the $1/y$ terms reach $y^{-5}$: $(c_\zeta+l_\zeta\ln\frac y4)/y$ contributes $c_\zeta(1536,-1536,384)$ plus $\ln$ terms. All printed divergent coefficients that could contribute at $y^{-5}$ vanish: $\alpha$, $\epsilon_{1,2,3}$ at $(1/y)^{D-1}$, $\delta$ at $(1/y)^{D-2}$, $\beta$ at $(1/y)^D$, and the $\gamma$'s at $(1/y)^{D+1}$. Solving for all eleven $c_X,l_X$ gives the unique solution $c_\zeta=l_\zeta=0$.
+\begin{resultbox}[Result of the $D=4$ test]
+The printed Totals of Tables XXI--XXXI, taken together, are not the Totals of any correct row set: they add a finite nonlocal $y^{-5}$ term to the kernel. With all printed divergent coefficients kept, the Table XXXI $1/y$ term must be $0$, which is the R1 value. The printed $-\frac1{16}$ is the R2 value, but in R2 it is compensated by $(1/y)^{D+1}$ terms in $\gamma_{1,2}$, $(1/y)^{D-1}$ terms in $\epsilon_{1,2}$ and a $(1/y)^{D-2}$ term in $\delta$. No printed Total has any of these. Check by hand: $\TttPhi_{pp}$: $80+16-96=0$; $\TttPhi_{ps}$: $-40-8-16+96-32=0$; $\TttPhi_{ss}$: $8-24+16=0$.
+\end{resultbox}
+
+% ===================================================================
+\subsection{Comparison with the printed Totals}
+\label{sec:T22:cmp}
+
+\begin{table}[ht]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l p{3.6cm} p{3.4cm} p{3.4cm} l@{}}
+\toprule
+Tab. & slot & printed & printed rows (P) & corrected (R1 / R2) & verdict\\
+\midrule
+XXI & div.; $\frac1y$ & $0$; $0$ & $0$; $-\frac18$ & $0$; $-\frac18$ / $0$; $0$ & conf.\ (R2)\\
+XXII & $(\frac1y)^{D-2}$ & $-\frac{D-1}2$ & same & same / $\frac{(D-6)(D-1)}4$ & conf.\ (P, R1)\\
+ & $\frac1y$ & $-\frac32$ & $-\frac34$ & $-\frac34$ / $\frac32$ & new (T22-2)\\
+XXIII & div. & $-\frac{(D-2)^2}8$, $-\frac{D(D-1)(D-2)}{64}$ & same & same / same & conf.\\
+ & $\frac1y$ & $0$ & $\frac58+\frac34\ln\frac y4$ & same / $0$ & conf.\ (R2)\\
+XXIV & $(\frac1y)^{D-1}$ & $-\frac{(D-2)^2(D^2+3D+1)}8$ & $-\frac{(D-2)^2(3D+2)}8$ & R1 with $\frac1{D-4}$ pole / Tab.~\ref{tab:T22:R2} & inherited$^a$\\
+ & $(\frac1y)^{D-2}$ & $-\frac{(D-2)p_4}{64}$ & $-\frac{(D-2)p_3}{64}$ & idem & inherited$^a$\\
+ & $\frac1y$ & $\frac3{32}$ & $\frac{103}8+\frac{15}4\ln\frac y4$ & $\frac{81}8+6\ln\frac y4$ / $-3$ & new (T22-2)\\
+XXV & div. & $\frac{(D-2)^2(D^2+6D-2)}{32}$, $\frac{(D-2)q_4}{256}$ & $\frac{D(D-2)^2(D+6)}{32}$, $\frac{q_5}{256}$ & R1 with poles / Tab.~\ref{tab:T22:R2} & new (T22-1)\\
+XXVI & div. & no $(\frac1y)^D$; $\frac{(D-2)^2(D^2+4D-10)}{32}$, $\frac{(D-2)r_4}{256}$ & $-\frac{D(D-1)(D-2)^2}8$; $-\frac{(D-2)^2r_3}{64}$, \dots & $=$P / Tab.~\ref{tab:T22:R2} & new (T22-1)\\
+XXVII & all & $-\frac1{16}\frac1y$ & same & same / $\frac{D-2}{16(D-1)}(\frac1y)^{D-2}$ & conf.\ (P, R1)\\
+XXVIII & $(\frac1y)^{D-2}$ & $-\frac{(D-2)(D-6)}{16}$ & $-\frac{D(D-2)}{16}$ (typo-fixed hdr) & $-\frac{(D-2)(D^2-D+8)}{16(D-1)}$ / Tab.~\ref{tab:T22:R2} & inherited$^b$\\
+ & $\frac1y$ & none & $-\frac{79}{16}-\frac32\ln\frac y4$ & $-\frac{205}{48}-\frac32\ln\frac y4$ / $\frac58$ & new (T22-2)\\
+XXIX & $(\frac1y)^{D-2}$ & $-\frac{D(D-8)(D-2)}{64(D-1)}$ & $-\frac{D^3-46D^2+108D-56}{64(D-1)}$ & $-\frac{D^3-26D^2+48D-16}{64(D-1)}$ / Tab.~\ref{tab:T22:R2} & new (T22-1)\\
+ & $\frac1y$ & $\frac34$ & $0$ & $-\frac14$ / $-\frac16$ & new (T22-2)\\
+XXX & $(\frac1y)^{D-2}$ & $-\frac{(D-2)(D^3-3D^2+22D-16)}{64(D-3)(D-1)}$ & $-\frac{(D-2)(D^2-2D+8)}{64(D-1)}$ & $=$P / Tab.~\ref{tab:T22:R2} & new (T22-1)\\
+ & $\frac1y$ & $\frac98$ & $\frac18$ & $\frac18$ / $-\frac1{12}$ & new (T22-2)\\
+XXXI & div.; $\frac1y$ & $0$; $-\frac1{16}$ & $0$; $0$ ($\frac14$ literal) & $0$; $0$ / $0$; $-\frac1{16}$ & new (T22-3)\\
+\bottomrule
+\end{tabular}
+\caption{Printed Totals against the Totals of the typo-fixed printed rows (P) and the corrected rows (R1 / R2). Polynomials: $p_4=D^4+5D^3-57D^2-162D+348$, $p_3=12D^3-69D^2-166D+364$, $q_4=D^4-3D^3+4D^2-212D-304$, $q_5=D^5-5D^4+12D^3-226D^2+748D-624$, $r_4=D^4+25D^3-204D^2+372D-192$, $r_3=D^3-5D^2-14D+28$. Divergent slots in $\TttU$, $1/y$ in $H^4/\pi^4$ (at $D=4$, $\ln y$ terms written with $\ln\frac y4$). ${}^a$Equal to the Total of the printed rows with the sign of $2(D^2-1)\,yI[F'B'']$ in $f_{\gamma_1(B)}$ reversed (T20-4). ${}^b$Equal to the Total of the printed $(2A)$, $(B)$, $(3A)$ rows and our derived $(4A)$, $(4C)$ rows, with headers $-C_1f_{(2A)}$, $-C_2f_{(3A)}$ (T20-3, T20-4, T21-2). The literal header of the first draft gives a spurious $(1/y)^{D-1}$.}
+\label{tab:T22:cmp}
+\end{table}
+
+% ===================================================================
+\subsection{Code checks}
+\label{sec:T22:code}
+All in \texttt{code/T22/}; outputs in \texttt{expected\_output/}. Scripts are run one at a time.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \texttt{export\_upstream.py} \tC: writes the corrected T20 rows (\texttt{upstream\_T20.py}) from unmodified copies of the T20 code (\texttt{t20ref/}).
+\item \texttt{corrected\_rows.py} \tD: the corrected rows R1, R2, R3 on the full series, the canonical maps and the completion.
+\item \texttt{check\_port\_T21.py} \tC: the DSL port of T21:R34, T21:R56 equals T21's own code (\texttt{t21ref/}) on the same truncated series, 44/44 rows. \texttt{PORT OK: True}.
+\item \texttt{check\_transcriptions.py} \tC: three independent transcriptions of the printed rows agree, 58/58.
+\item \texttt{derived.py} \tD\tC: \texttt{assemble(inputs)} for the literal printed, typo-fixed, R1, R2 and R3 row sets; \texttt{corrected\_outputs()}.
+\item \texttt{check\_canon.py} \tC: R1 $=$ R2 $=$ R3 in canonical form, exactly in $D$, at all orders $j\le4$ of both families. For $(2A)$ and $(B)$ this tests T20's minimal correction against T20's canonical decomposition. The script also gives the leading canonical coefficients and the general-$D$ and $D=4$ tests of Sec.~\ref{sec:T22:canon}.
+\item \texttt{compare\_seq.py} \tC: Table~\ref{tab:T22:cmp} and the group diagnosis of Sec.~\ref{sec:T22:groups}.
+\item \texttt{check\_hand\_seq.py} \tC: the hand steps for XXI and XXIII, 11/11.
+\item First draft, unchanged: \texttt{check\_hand.py} (45/45) and \texttt{check\_independent.py} (\texttt{ALL AGREE: True}), both re-run in this pass; \texttt{check\_totals.py} and \texttt{check\_pairs.py} (single and double changes of printed terms; this is where the XXIV sign was found), not re-run.
+\end{itemize}
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T22:verdict}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{3.0cm} p{2.6cm} p{9.0cm}@{}}
+\toprule
+Target & verdict & evidence\\
+\midrule
+XXI Total ``0'' & confirmed & Equal to the Total of the corrected rows (R2; $(4)$ derived). The printed $f_{\alpha(4A)}=2\TttQ$ is the row discrepancy (T21-2).\\
+XXII $(1/y)^{D-2}$ & confirmed & Printed rows, R1; by hand.\\
+XXII $1/y$ & substantive (new, T22-2) & Reproduced by no row set; $-\frac32$ is the half-integer part alone.\\
+XXIII Total, ``$+0\frac1y$'' & confirmed & $f_{\beta_2}=8(D-1)I[F'A']$ (R2), by hand.\\
+XXIV divergent & inherited (T20-4, T21-1/2) & Total of the printed rows with one sign reversed.\\
+XXIV $1/y$ & substantive (new, T22-2) & None.\\
+XXV, XXVI divergent & substantive (new, T22-1) & None; XXVI also omits the $(1/y)^D$ term of its own rows.\\
+XXV, XXVI $1/y$ (absent) & consistent with R2 & Weak (single number).\\
+XXVII Total & confirmed & Printed rows, R1; by hand.\\
+XXVIII divergent & inherited (T20-3/4, T21-2) & Total of the printed $(2A),(B),(3A)$ rows plus derived $(4)$ rows, corrected headers.\\
+XXVIII $1/y$ & substantive (new, T22-2) & None.\\
+XXIX, XXX & substantive (new, T22-1, T22-2) & Divergent part and $1/y$: none.\\
+XXXI divergent & confirmed & All row sets.\\
+XXXI $1/y$ & substantive (new, T22-3) & The printed set is pointwise inconsistent at $D=4$ unless it is $0$.\\
+T20-2 (XXVIII $-C_2f_{(2A)}$) & typo (settled) & Total uses $-C_1$.\\
+T21-3, XXVIII $+C_2f_{(3A)}$ & typo (settled) & Total uses $-C_2$.\\
+T21-3, XXXI label $f_{\delta(4A)}$ & typo (settled) & With $f_{\delta(4A)}$: $c_{D-2}=-\frac{3D-2}{16(D-3)}\neq0$.\\
+T21-3, XXX $+C_4f_{(4A)}$; XXXI $I^3[FX^{(2)}]$; XXVIII $(4C)$ $A''$ & not decided by the Totals & XXX, XXXI $1/y$: neither reading reproduces the printed value. XXVIII: the Total was reproduced only with the derived $(4)$ rows.\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ===================================================================
+\subsection{Inherited versus new errors (sequential pass)}
+\label{sec:T22:inherited}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Withdrawn first-draft verdicts.} XXI ($1/y$) and XXIII ($1/y$) were ``substantive'' in the first draft, as $\neq$ the Total of the printed rows. They are the Totals of the corrected rows: the discrepancy is in the $(4A)$, $(4C)$ rows (T21-2), so nothing is new. XXIV was ``typo (row)''. The reversed sign is part of the T20-4 correction, and the Total also lacks T20-4's term $-8(D-1)(D-14)I^2[F'B'']$ and the T21 corrections, so the Total is inherited.
+\item \textbf{Inherited, not counted again.} XXIV divergent (T20-4, T21-1, T21-2). XXVIII divergent (T20-3 and T20-4 as far as they sit in $\epsilon_1$, T21-2). T20-5 ($\delta$ caption), T20-1 (sign), T18-1 (prefactor) do not affect the Totals.
+\item \textbf{New in T22.}
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item T22-1: XXV, XXVI, XXIX, XXX divergent coefficients.
+\item T22-2: the finite $1/y$ terms of XXII, XXIV, XXVIII, XXIX, XXX.
+\item T22-3: the pointwise inconsistency of the set, located in XXXI's $1/y$.
+\end{itemize}
+For T22-1 and T22-2 the evidence is the exact comparison with all tested row sets. Because single Totals depend on the representation, these are errors relative to the Totals of the rows: they matter for the paper's per-operator localization (Tables VII--X), but the printed data alone cannot prove them pointwise. Only T22-3 is proven independently of the representation.
+\end{itemize}
+
+% ===================================================================
+\subsection{Reader flags concerning T22: rulings}
+\label{sec:T22:flags}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{XXIV: the $3A$/$4A$ boundaries are ambiguous.} Not so: separately framed boxes on p.~38. The three transcriptions agree, and the XXIV diagnosis does not depend on the boundary, since P $=$ L for $\gamma_1$ in both groups.
+\item \emph{XXVII: $\delta$ with an extra $H^2$.} Caption typo (T20-5); the Totals use \eqB{96}.
+\item \emph{XXVIII: header $-C_2f(2A)+C_2f(3A)$ vs $-C_1f(2A)-C_2f(3A)$.} The Total is reproduced only with $-C_1$, $-C_2$, so both header coefficients are typos (T20-2, T21-3).
+\item \emph{XXVIII: $f(4C)$ contains $F'A''$.} Typo (T21-3). The Total cannot decide, since it is reproduced only with the derived $(4)$ rows.
+\item \emph{XXX: header omits $+C_4f(4A)$.} Not decided: no row set reproduces the XXX Total with or without it (T22-1).
+\item \emph{XXXI: $f_\delta(4A)$ for $f_\zeta(4A)$; $I^3[FA^{(2)}]$ for $I^3[FA^{(3)}]$.} The label is a typo (the $\delta$ reading gives a nonzero divergent term). The glyph is not decided by the divergent part. The $1/y$ term matches neither reading, and it is pointwise wrong anyway (T22-3).
+\item \emph{(147): no Table total contains $(1/y)^D$.} True of the printed cross Totals. But XXVI's own printed rows produce $(1/y)^D$, and the corrected Totals have $(1/y)^D$ and $(1/y)^{D+1}$ in $\gamma_{1,2}$ (R2) or $(1/y)^D$ in $\gamma_{1,2}$ (R3). So the corrected \eqB{147} (T09-2) is needed for the cross localization, and $(1/y)^{D+1}$ requires ${\rm Bop}\,y^{-D}=2D(D+2)y^{-D-1}-Dy^{-D}$ in addition (T25).
+\item \emph{Distributional content of external operators acting on $1/y$ terms.} Confirmed as relevant. The printed $D=4$ ``$1/y$'' merges $a_3y^{3-D}$ with $b_1y^{1-D/2}$. $\Box$ acting on the propagator power $b_1y^{1-D/2}$ contains $\delta^D$ (reading R), and the half$\times$integer slots $y^{-D/2}$, $y^{-1-D/2}$ (derivatives of the propagator power) occur in the corrected kernel. Hand-off: T25/T26 must use the exact-$D$ slots of \texttt{corrected\_outputs()}, in R2.
+\item \emph{Overall sign of the normal parts; $\kappa$ vs $\tilde\kappa$.} T20-1, T18-1. The Totals are unaffected (Sec.~\ref{sec:T22:goal}).
+\end{itemize}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T22:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item First draft (printed rows): hand derivations (XXI, XXII, XXVII, XXIII divergent, XXVI $(1/y)^D$, XXIV sign), engine, independent evaluator, single- and double-change search. In this pass \texttt{check\_hand.py} and \texttt{check\_independent.py} were re-run and reproduce their outputs; \texttt{check\_totals.py} and \texttt{check\_pairs.py} were not re-run (unchanged inputs).
+\item Sequential pass: read the ledger entries T18-1, T20-1 to T20-5 and T21-1 to T21-3. Re-rendered pp.~37--44 (150\,dpi) and checked the $3A/4A$ boxes of XXIV.
+\item Exported T20's corrected rows (\texttt{export\_upstream.py}). Ported T21:R34/R56 into the engine; the port check gives identical rows. Cross-checked the transcriptions (58/58).
+\item Built R1, R2 and R3 and checked R1 $=$ R2 $=$ R3 in canonical form. Computed the corrected Totals (\texttt{derived.py}, about 80\,s).
+\item Group diagnosis with \texttt{compare\_seq.py} (about 4.5\,min); representation-independent tests with \texttt{check\_canon.py}; the hand steps for XXI and XXIII checked with \texttt{check\_hand\_seq.py}.
+\item Only then read the reader flags and ruled on them.
+\end{enumerate}

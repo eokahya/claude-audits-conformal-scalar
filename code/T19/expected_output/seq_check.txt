@@ -1,0 +1,10 @@
+(a) nonlocal coef [kappa kappa~ k H^2 (aa')^(D/2-1)(a^2+a'^2) Lap F]: 8/(D - 3)
+    local coef [i kappa kappa~ k H^2 a^2 delta^D]: -8*(D - 1)/(D - 3)
+    local coef [i kappa^2 k H^2 a^2 delta^D] = d3 (T10 units k/H^2): -(D - 2)/(D - 3)  D=4: -2
+    agrees with T18 X/P = 8(D-1)/(D-3): True   with T18 d3 = -(D-2)/(D-3): True
+    D=4, units i kappa^2/(4pi)^2 (k = 2 H^2/(16 pi^2)): H^4 a^2 delta^4 coefficient -4
+    nonlocal near D=4: no pole; kappa kappa~ -> kappa^2/12, nonlocal coef 8 -> 2/3 kappa^2 k H^2 (aa')(a^2+a'^2) Lap F
+(b) G~(t) = e^{-iq|t|}/(2q): regular part d_t^2 G~ = -q^2 G~: True ;  delta coefficient (jump of d_t G~): -I
+    int d^3x e^{-iq.x}/(r^2+m^2) = 2*pi**2*exp(-m*q)/q ; times 1/(4 pi^2) with m -> i|t|: e^{-iq|t|}/(2q)
+(c) point 0: brute (kappa kappa~ prefactor) = 0.000120198210873946953192679765721   corrected Table II [kappa^2] = 0.000120198210873946953192679765721   rel diff = 0.0e+00
+(c) point 1: brute (kappa kappa~ prefactor) = 0.00000979422982360438980771611965816   corrected Table II [kappa^2] = 0.00000979422982360438980771611965816   rel diff = 0.0e+00

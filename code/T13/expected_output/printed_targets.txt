@@ -1,0 +1,10 @@
+eq17_coeffs  [B (17), p.4]: (I/8, -I/4, -I/4, I)
+eq49_over_k  [B (49), p.7]: -Pc + 2*log(a)
+eq50_over_k  [B (50), p.7]: -1/(D - 2)
+eq50_D4      []: -h
+eq51_over_k  [B (51), p.7]: 1/((D - 3)*(D - 2))
+eq51_D4      []: h
+eq52         [B (52), p.7]: {'X1': {'A': (4 - 4*D)/(D - 3), 'fin': 4*h}, 'X2': {'A': (D - 1)*(D**2 - 3*D - 2)/(D - 3), 'fin': -2*h}, 'X3': {'A': -4/(D - 3), 'A_tensor': 'none printed', 'fin_d0d0': 2*h, 'fin_etabar': h}, 'X4': {'A': (D**2 - 3*D - 2)/(D - 3), 'A_tensor': 'deltabar', 'fin_d0d0': -2*h, 'fin_deltabar': 0}}
+eq53         [B (53), p.7]: {'pole_bracket': D*(D - 1)/4 - D, 'fin_bracket_lnterm': D*(D - 1)/4 - D, 'fin_d0d0': 1/4, 'fin_prefactor_over_k_D4': -2}
+eq54b        [B (54), p.7]: {'Had0': -1, 'ln_a2Box': -1/2, 'ln_Had0': 1 - D/2, 'ln_lap': 1}
+eq57         [B (57), p.8]: {'Box': {'pole': D*(D - 5)/4, 'ln': -1/4, 'const': 0, 'a_power': D/2}, 'd0': {'pole': D - 2, 'ln': -1/2, 'const': -1/2, 'a_power': D/2 - 1}, 'lap': {'pole': -D*(D - 5)/4, 'ln': -1/2, 'const': 0, 'a_power': 0}, 'H4a2': {'pole': 0, 'ln': 0, 'const': 0}}

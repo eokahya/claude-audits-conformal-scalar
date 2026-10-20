@@ -1,0 +1,44 @@
+== (17) coefficients of the four structures (units kappa^2) ==
+  term 1: derived I/8      printed I/8      [agree]
+  term 2: derived -I/4     printed -I/4     [agree]
+  term 3: derived -I/2     printed -I/4     [DIFFER]
+  term 4: derived I        printed I        [agree]
+== (49)-(51) (units of k) ==
+  (49): derived -Pc + 2*lna  printed -Pc + 2 ln a  [agree]
+  (50): derived -1/(D - 2)  printed -1/(D - 2)  [agree]
+  (51): derived 1/((D - 3)*(D - 2))  printed 1/((D - 3)*(D - 2))  [agree]
+== (52): A coefficients (exact D) and D = 4 finite parts (units h = H^2/16pi^2) ==
+  X1              : A derived -4*(D - 1)/(D - 3)           printed -4*(D - 1)/(D - 3)           [agree] ; finite derived 4 printed 4 [agree]
+  X2              : A derived (D - 1)*(D**2 - 3*D - 2)/(D - 3) printed (D - 1)*(D**2 - 3*D - 2)/(D - 3) [agree] ; finite derived -2 printed -2 [agree]
+  X3 etabar^{rs}  : A derived -4/(D - 3)                   printed -4/(D - 3)                   [agree] ; finite derived 2 printed 1 [DIFFER]
+  X3 d^r_0 d^s_0  : A derived 0                            printed 0                            [agree] ; finite derived 2 printed 2 [agree]
+  X4 deltabar^s_a : A derived (D**2 - 3*D - 2)/(D - 3)     printed (D**2 - 3*D - 2)/(D - 3)     [agree] ; finite derived 0 printed 0 [agree]
+  X4 d^0_a d^s_0  : A derived 0                            printed 0                            [agree] ; finite derived -2 printed -2 [agree]
+  (X3: the printed A part carries no tensor; the derived one is -4/(D-3) etabar^{rs})
+== (53): brackets ==
+  derived: -i k^2 [D*(D - 1)/4] d^mu(Lambda d_mu delta) + i k^2 [D] Lambda lap delta
+           + B/C: [I*D*k*(D - 4)/(2*(D - 3)*(D - 2))] d_0^2 delta + [I*k*(D - 4)/(2*(D - 3))] lap delta (times kappa^2)
+  printed: [D*(D - 1)/4 - D] d^mu(Lambda d_mu delta)-type in both lines, no separate lap term; extra finite (1/4) d_0^2
+  bracket of d^mu(Lambda d_mu): derived D(D-1)/4 vs printed D(D-1)/4 - D  [DIFFER]; separate -D Lambda lap: derived present, printed absent [DIFFER]
+== (54) second line (coefficients of H a d_0, ln(aa') a^2 Box, ln(aa') H a d_0, ln(aa') lap, H^2 a^2) ==
+  derived: Had0 0, ln a2Box 1/2, ln Had0 (D - 2)/2, ln lap 0, H2a2 1/2
+  printed: Had0 -1, ln a2Box -1/2, ln Had0 1 - D/2, ln lap 1, H2a2 0  [DIFFER]
+== (57): bracket coefficients, prefactor i kappa^2 k/H^2 ==
+  H^2 a^2 Box (printed a^{D/2})   : Pc-coefficient at D=4 derived 3    printed -1   [DIFFER]; ln(aa') coeff derived -3   printed -1/4  [DIFFER]
+  H^3 a d_0 (printed a^{D/2-1})   : Pc-coefficient at D=4 derived 6    printed 2    [DIFFER]; ln(aa') coeff derived -6   printed -1/2  [DIFFER]
+  H^2 lap                         : Pc-coefficient at D=4 derived -4   printed 1    [DIFFER]; ln(aa') coeff derived 4    printed -1/2  [DIFFER]
+  H^4 a^2 (finite)               : derived -3  printed 0  [DIFFER]
+  non-Pc parts of the exact-D coefficients (all O(D-4), from the B/C propagators): {'a2Box': -D*(D - 4)/(2*(D - 3)*(D - 2)), 'Had0': -D*(D - 4)/(2*(D - 3)), 'lap': (D - 4)*(D - 1)/((D - 3)*(D - 2))}
+  H^3 a d_0 finite constant      : derived 0 (beyond Pc x exact-D coefficient)  printed -1/2  [DIFFER]
+  exact-D derived coefficients:
+     ln_a2Box : -D*(D - 1)/4
+     ln_Had0  : -D*(D - 2)*(D - 1)/4
+     ln_lap   : D
+     a2Box    : D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3)*(D - 2))
+     Had0     : D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3))
+     lap      : -(D**3*Pc - 5*D**2*Pc - D**2 + 6*D*Pc + 5*D - 4)/((D - 3)*(D - 2))
+     H4a2     : -D*(D - 1)/4
+== reading with the printed (17) third coefficient (-i/4) instead of the (14) value (-i/2) ==
+  (53) A-part brackets: {'coef_dmu_Lambda_dmu': -I*D*(D - 1)/4, 'coef_Lambda_lap': I*(D**2 - 3*D - 1)/(D - 3)}
+  (57) Pc-coefficients: {'a2Box': (D**5*Pc - 8*D**4*Pc + 23*D**3*Pc - 2*D**3 - 28*D**2*Pc + 12*D**2 + 12*D*Pc - 16*D - 4)/(4*(D - 3)*(D - 2)**2), 'Had0': (D**5*Pc - 8*D**4*Pc + 23*D**3*Pc - 2*D**3 - 28*D**2*Pc + 12*D**2 + 12*D*Pc - 16*D - 4)/(4*(D - 3)*(D - 2)), 'lap': -(D**4*Pc - 8*D**3*Pc - D**3 + 20*D**2*Pc + 8*D**2 - 13*D*Pc - 19*D - 6*Pc + 11)/((D - 3)**2*(D - 2))}
+  -> 1/(D-3) does not cancel; this is not the printed (53)

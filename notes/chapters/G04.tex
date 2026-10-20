@@ -1,0 +1,207 @@
+% G04 -- global test of Paper B's kinetic-conformal cross 3-point part: Tables XXI-XXXI, Table X, Table II
+% Paper B = arXiv:1704.05880v3: (13) p. 3; (19), (21), (24)-(27) p. 4; (40)-(48) pp. 6-7; (55), (58) p. 8;
+%   (90)-(100) p. 12; (104)-(105) p. 13; Table II p. 15; (130) p. 18; Table X, (159) p. 26; Tables XXI-XXXI pp. 37-44.
+% Code: code/G04/ (check_engine.py, check_G04a.py, check_G04b.py; run one at a time)
+\providecommand{\GfKt}{\tilde\kappa}
+\providecommand{\GfDcf}{i\Delta_{\rm cf}}
+\section{G04: Global test of the kinetic--conformal cross part of Paper B (Tables XXI--XXXI, Table X, Table II)}
+\label{G04:sec}
+
+\subsection{Summary}
+\label{G04:summary}
+
+\begin{resultbox}[G04 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item[(a)] \emph{Appendix test.} At $x\neq x'$, the brute-force normal part of each row group of the twelve terms of \eqB{104} is compared with $\sum_X X[f_X]$ built from the rows of Tables XXI--XXXI, group by group and in total. The comparison uses generic powers $A,B,C=y^{q}$, $F=y^{p}$ at $D=4,5$, with the printed rows and the ledger rows, and with the printed and the corrected header patterns.
+  \item[(b)] \emph{Table~X test at $D=4$.} The cross 3-point self-mass is computed directly from the definition \eqB{13}, with the vertices of the printed Lagrangians \eqB{19} and \eqB{21} and both vertex orderings, using the actual propagators. It is compared with Table~X, with row~1 taken as $2\ln x/x$ (\PB) and as $0$ (\PC{} after \PE{} item~3). Each version is tested with and without Table~II added, in the units $\GfKt^2$ and $\kappa\GfKt$.
+  \end{itemize}
+\item \textbf{The definition route.} \eqB{13}$+$\eqB{19}$+$\eqB{21} equals $\kappa\GfKt\times$\eqB{104} exactly, off shell, separately for the $T^A$, $T^B$ and $T^C$ parts, at $D=4,5$. This confirms T18's twelve-term form and T18-1 by an independent route.
+\item \textbf{(a) The ledger rows (R2) are exact in all eight groups and in total.} The total ratio definition$/[+\kappa\GfKt\sum_XX f_X]$ is exactly $1$ in all 24 cases. Against the printed normalization \eqB{130}, the ledger rows give definition$/[-\GfKt^2\sum]=-8(D-1)/(D-2)$, which is the combined effect of T18-1 and T20-1. The printed rows reproduce only (1A) and (7A). The typo readings of T20-2 and T21-3 do not help. The minimal fixes of T20-3 and T20-4 make (2A) and (B) exact. The label-3 and label-4 groups fail with every printed reading, with residuals of $1$ to $2\times10^4$. The printed totals fail with ratios whose sign changes from point to point.
+\item \textbf{(b) The direct $D=4$ kernel} is $K=-1536H^4(aa')^3(y+4)/y^4$ (unit $\kappa\GfKt H^4/(4\pi)^4$), exactly at three points. This is T26's closed form, now derived from the definition rather than from \eqB{104}. The log part equals the ledger Table~II, and the normal part equals $\sum_XX[f_X]$ built from T26's complete R2 functions. On shell, each vertex ordering gives exactly half.
+\item \textbf{(b) Table~X.} The ledger tables (canonical, R3, R2) equal the direct kernel exactly. Every printed version fails at every point, in every normalization, and whether or not Table~II is added, with point-dependent ratios. Every printed version also carries a nonzero $\ln(y/4)$ component, which the kernel lacks.
+\item \textbf{Ledger.} Nothing is overturned. Confirmed: T18 (104), T18-1, T19-2, T19-4, T20-1, T20-3, T20-4, T21-1, T21-2, T26 (1), (2)--(5), T26-1, T26-2 and T26-3. Refinements: T18-3 (on shell the missing mirror is exactly a factor $\frac12$), T26-3/\PE{} item~3 (the erratum's row-1 fix does not rescue C's Table~III), and T21-3 (the typo readings are confirmed as readings but do not repair any group).
+\end{enumerate}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{G04:goal}
+
+\paragraph{Goal.} The plan entry G04 asks for two tests of \PB's cross part. Test (a) is the appendix test with generic powers, using the printed and derived rows and their header patterns. Test (b) is the Table~X test at $D=4$: the cross 3-point self-mass from \eqB{13}, \eqB{19} and \eqB{21}, both orderings, with $\kappa\GfKt$ and with $\GfKt^2$ normalization, compared with Table~X plus Table~II, taking row~1 as $2\ln x/x$ and as $0$. Our corrected results (the ledger) are the baseline. The printed versions are reported alongside.
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqB{13}: $-iM^2(x;x')=\langle i\,\delta S/\delta\phi(x)\; i\,\delta S/\delta\phi(x')\rangle_0$, with $S=S_3+S_{K3}$, so the cross part contains both orderings.
+\item \eqB{19}: $\mathcal L_{3\rm pt}=-\GfKt\phi^2(-h_{,\mu}{}^{,\mu}+h^{\mu\nu}{}_{,\mu\nu})$, with $\GfKt=\frac{D-2}{8(D-1)}\kappa$.
+\item \eqB{21}: $\mathcal L_{K3\rm pt}=-\frac12\kappa\,\partial_\mu\phi\partial_\nu\phi(-h^{\mu\nu}+\frac12\eta^{\mu\nu}h)$.
+\item The propagators \eqB{40}, \eqB{42}--\eqB{48} and \eqB{58}. At $D=4$, in units $N=H^2/16\pi^2$: $i\Delta_A=4/y-2\ln y+c+2\ln(aa')$, $i\Delta_B=i\Delta_C=4/y$, $\GfDcf=aa'\,4/y$.
+\item The operators \eqB{90}--\eqB{100}, with $\square$ of \eqB{55} and $\delta$ without $H^2$ (T20-5); $I[f]$ of \eqB{84}.
+\item Targets, re-read by G04 from 130--200\,dpi renders: \eqB{104}--\eqB{105} (p.~13); Table~II (p.~15); Table~X and \eqB{159} (p.~26); the rows and headers of Tables XXI--XXXI (pp.~37--44).
+\end{itemize}
+
+\paragraph{Ledger baseline \tA.} The following ledger results are used as the baseline:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item T18-1: the prefactor is $\kappa\GfKt$.
+\item T20-1: the sign of \eqB{130} is $+$.
+\item The R2 rows of T22: the printed (1A) and (7A), T20's derived (2A) and canonical (B), and T21's derived (3A), (3C), (4A), (4C). The corrected headers, for every operator, are $+C_1$ (1A), $-C_1$ (2A), $-C_1$ (7A), $+C_1$ (B), $-C_2$ (3A), $+C_3$ (3C), $+C_4$ (4A) and $-C_4$ (4C).
+\item T19 (3): the corrected Table~II, $16/x$ in the $(aa')(a^2+a'^2)H^2\nabla^2$ row.
+\item T26 (2)--(5): the corrected Table~X in the canonical form, R3 and R2, and the complete D=4 R2 coefficient functions.
+\item T26-1: V0, the Table~X of the printed inputs.
+\end{itemize}
+
+\paragraph{Independence.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The vertices are derived by sympy's \texttt{euler\_equations} from the printed Lagrangians.
+\item The kernel is contracted component by component with true $x'$ derivatives. No pre-contracted form and no $\partial'_i=-\partial_i$ is used.
+\item The jet engine is copied from G03; it shares no code with T18--T26.
+\item The twelve terms of \eqB{104} are coded anew from the page.
+\item The printed rows are the T22 transcription, on which T20, T21 and T22 agree. G04 spot-checked it on fresh renders: the headers of all eleven tables, Tables XXI--XXIII, XXIV (2A), (3A), (B), XXVI (B) and (4A, line~1), and XXVIII (2A) and its header.
+\item The ledger rows are copies of the T20 export and of T21's rows as ported by T22.
+\end{itemize}
+
+\paragraph{Normalizations.} In part (b), $K$ is the kernel divided by $\kappa\GfKt\,H^4/(4\pi)^4$. A table $T$ printed with header $\GfKt^2H^4/(4\pi)^4$ claims $-i\tilde M^2=\GfKt^2T$. Two ratios follow:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $12K/T$ compares the true kernel $\kappa\GfKt K$ with $\GfKt^2T$, since $\kappa/\GfKt=12$ at $D=4$.
+\item $K/T$ compares the kernel obtained with the printed kinetic coupling $\GfKt$ of \eqB{26}--\eqB{27}, namely $\GfKt^2K$, with $\GfKt^2T$.
+\end{itemize}
+For the ledger tables, and for \PC's Table~III, which \PE{} item~3 weights by $\kappa\GfKt$, the test is $K/T=1$.
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{G04:method}
+
+\paragraph{Definition route \tD\tC.} Euler--Lagrange gives
+\[
+\frac{\delta S_3}{\delta\phi}=-2\GfKt\,\phi\,(-\partial^2h+\partial_\mu\partial_\nu h^{\mu\nu})\qquad(\text{the printed \eqB{24}+\eqB{25}; E1, }D=4,5),
+\]
+\[
+\frac{\delta S_{K3}}{\delta\phi}=\kappa\,\partial_\mu\big[(-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h)\partial_\nu\phi\big]\qquad(\text{coupling }\kappa,\text{ not the printed }\GfKt;\text{ E2}).
+\]
+The cross part is then
+\[
+-iM^2_{\rm cross}=\sum_{(3K),(K3)}i\cdot i\;c_1c_2\,\langle\partial^{\alpha}h_{ab}\,\partial'^{\alpha'}h_{cd}\rangle\,\langle\partial^{\beta}\phi\,\partial'^{\beta'}\phi\rangle ,
+\]
+contracted with $\langle h_{ab}(x)h_{cd}(x')\rangle=\sum_IT^I_{abcd}\,i\Delta_I$. Derivatives are taken from exact truncated Taylor jets in conformal coordinates around rational points.
+
+\paragraph{Twelve terms and row groups.} The bracket of \eqB{104} is evaluated by the Leibniz rule, as printed, and grouped by the row labels of the headers:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item (1A) and (2A): terms 1 and 2;
+\item (3A) and (3C): the $A$ and $C$ parts of terms 3 and 4;
+\item (4A) and (4C): the $A$ and $C$ parts of terms 5 and 6;
+\item (B): terms 7--10;
+\item (7A): terms 11 and 12.
+\end{itemize}
+Each group includes its $C_k$. For row set $\mathcal R$ the right-hand side of a group is $\sum_{\rm op}h_{\rm op}(\ell)\,{\rm op}[f_{\rm op}(\ell)]$, with \emph{per-operator} header coefficients $h$. An anomalous printed header, such as XXVIII's $-C_2f(2A)$, is therefore tested in the group where it acts.
+
+\paragraph{Generic powers (a).} The powers are $q_B=q_A+1$ and $q_C=q_A-1$, with $q_A\in\{-\frac3{11},\frac27\}$ and $p\in\{-\frac57,\,1-\frac D2\}$, at $D=4,5$ and three spacelike points with $a,a'$ perfect squares. Since all powers lie in one class modulo $\mathbb Z$, every group, every total and the literal $A$ inside the printed XXVIII $f(4C)$ row are exact rationals times $y_0^{q_A+p}$. The functions remain distinct.
+
+\paragraph{Row versions (a).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item L: ledger R2 rows with the corrected headers.
+\item P0: printed rows and printed headers, read literally.
+\item PT: P0 with the ledger's typo readings. These are XXVIII $-C_1f(2A)$ and $-C_2f(3A)$; $C''$ in $f_{\epsilon_1(4C)}$; XXX $+C_4f_{\epsilon_3(4A)}$; XXXI $I^3[FX^{(3)}]$ (T20-2, T21-3).
+\item PM: PT plus T20's minimal fixes of (2A) and (B), which change $\epsilon_1$ and $\gamma_1$ only.
+\end{itemize}
+
+\paragraph{Table evaluation (b).} A row key is (prefactor, $n_\square$, $n_\nabla$), applied to functions of $x=y/4$. Each table value is computed exactly as $v_1+v_\ell\ln(y_0/4)$. The direct kernel is rational, so a correct table must have $v_\ell=0$.
+
+% -------------------------------------------------------------------------------------
+\subsection{Results}
+\label{G04:results}
+
+\paragraph{Engine (check\_engine.py) \tC.} The checks are:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item E0: jets agree with sympy, and $\square$ agrees with KW07 (I.93).
+\item E1, E2: the vertex identities above hold with residual $0$ at $D=4,5$.
+\item E3: off shell, with generic powers, at $D=4,5$, for both $p$ and two points, the $T^A$, $T^B$ and $T^C$ parts of the definition route equal $\kappa\GfKt\times$\eqB{104} exactly (ratio 1).
+\item With the printed kinetic coupling $\GfKt$, the definition route equals $\GfKt^2\times$\eqB{104} (ratio 1). The printed prefactor is therefore what \eqB{26}--\eqB{27} give, and \eqB{21} gives $\kappa\GfKt$ (T18-1).
+\item Off shell, the two orderings differ: $3K/K3$ ranges from $-3.2$ to $9.8$.
+\end{itemize}
+
+\paragraph{Part (a) (check\_G04a.py) \tC.} The minimum and maximum relative residuals over the 24 cases are:
+\begin{center}\small
+\begin{tabular}{lccccccccc}
+\toprule
+rows & 1A & 2A & 3A & 4A & 7A & B & 3C & 4C & total\\
+\midrule
+L & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+P0 & $0$ & $0.17$--$140$ & $1.1$--$5.1\!\times\!10^3$ & $38$--$2.2\!\times\!10^3$ & $0$ & $0.98$--$35$ & $11$--$7.5\!\times\!10^3$ & $5.7$--$2.1\!\times\!10^4$ & $1.5$--$650$\\
+PT & $0$ & $0.13$--$140$ & $1.7$--$5.2\!\times\!10^3$ & $38$--$2.2\!\times\!10^3$ & $0$ & $0.98$--$35$ & $11$--$7.5\!\times\!10^3$ & $7.1$--$2.1\!\times\!10^4$ & $1.4$--$650$\\
+PM & $0$ & $0$ & $1.7$--$5.2\!\times\!10^3$ & $38$--$2.2\!\times\!10^3$ & $0$ & $0$ & $11$--$7.5\!\times\!10^3$ & $7.1$--$2.1\!\times\!10^4$ & $4.2$--$640$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The totals give the following ratios:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item L: definition$/[+\kappa\GfKt\sum]=1$ exactly in all cases, and definition$/[-\GfKt^2\sum]=-12$ ($D=4$), $-\frac{32}{3}$ ($D=5$).
+\item P0: definition$/[-\GfKt^2\sum]\in[-0.72,\,20.7]$, with a sign that changes between points.
+\item PT: the same ratio lies in $[-0.72,\,28.5]$.
+\item PM: the same ratio lies in $[-2.07,\,2.41]$.
+\end{itemize}
+No constant factor reconciles any printed set.
+
+\paragraph{Part (b): the direct kernel (check\_G04b.py) \tC.} The points are $P_1$, $P_2$, $P_3$, with $H=\frac32$, $a'=\frac65$ and $a=2,1,\frac13$. At all three:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The definition route, \eqB{104}, and the closed form $K=-1536H^4(aa')^3(y+4)/y^4$ agree exactly. The values are $K=-1.6715\times10^4$, $-7.0008\times10^5$ and $-6.4584$.
+\item The constant of $i\Delta_A$ contributes exactly $0$.
+\item $3K=K3=\frac12K$ exactly.
+\item The $k\ln(aa')$ part equals the ledger Table~II exactly. The printed Table~II gives $12K_{\log}/T=-0.80$, $-2.89$, $-0.77$.
+\item The normal part equals $\sum_XX[f_X]$ with T26's complete R2 functions, including $f_\zeta\supset-\frac{32}3\ln y$, exactly.
+\end{itemize}
+
+\paragraph{Part (b): Table~X \tC.} The ratio $K/T$ at $P_1$, $P_2$, $P_3$, for the tables with the $\GfKt^2$ header, is:
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+version & $K/T$ & $12K/T$ & $\ln(y_0/4)$ comp.\\
+\midrule
+B Table~X (row 1 $=2\ln x/x$) & $-4.37,\ 0.634,\ 0.0475$ & $-52.5,\ 7.61,\ 0.570$ & $\neq0$\\
+B Table~X $+$ Table~II & $0.265,\ 0.612,\ 0.0176$ & $3.18,\ 7.35,\ 0.211$ & $\neq0$\\
+row 1 $=0$ (C Table~III) & $-0.644,\ 1.68,\ 0.0533$ & $-7.73,\ 20.2,\ 0.640$ & $\neq0$\\
+row 1 $=0$ $+$ Table~II & $0.408,\ 1.53,\ 0.0183$ & $4.90,\ 18.4,\ 0.220$ & $\neq0$\\
+V0 (printed inputs, T26-1) & $0.123,\ 0.504,\ 0.0231$ & $1.47,\ 6.04,\ 0.277$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the tables in the $\kappa\GfKt$ unit:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The ledger canonical table, R3 and R2 give $K/T=1$ exactly at all points.
+\item C's Table~III weighted by $\kappa\GfKt$ (\PE) gives $K/T=-0.644$, $1.68$, $0.053$.
+\end{itemize}
+The ablations of the ledger tables give the following ratios at $P_1$, $P_2$, $P_3$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item R2 without the T26-2 logarithm: $0.997$, $1.0008$, $0.709$.
+\item R2 with the ledger Table~II added once more: $1.36$, $1.014$, $-0.767$.
+\item R2 with the printed Table~II in place of the ledger one: $0.625$, $0.982$, $0.159$.
+\item The canonical table without row~1: $-3.09$, $54.1$, $-0.761$, with a nonzero $\ln$ component.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdict}
+\label{G04:verdict}
+
+\begin{discbox}[G04 verdict: passed (ledger); printed fails]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Ledger baseline.} Our corrected results hold exactly, both group by group with generic powers at $D=4,5$ and on shell at $D=4$:
+  \[
+  -i\tilde M^2_{\rm 3pt\,cross}\big|_{x\neq x'}=+\kappa\GfKt\sum_XX[f_X]+\text{Table II}=-1536\,\kappa\GfKt\,\frac{H^8}{(4\pi)^4}\,(aa')^3\,\frac{y+4}{y^4}\qquad(D=4).
+  \]
+  Here the rows are R2 and the Table~II is the ledger one. This value is also the ledger Table~X in the canonical form, R3 and R2, and it is derived independently from \eqB{13}, \eqB{19} and \eqB{21}.
+\item \textbf{Printed.} The printed appendix fails in six of its eight row groups. The two that pass are (1A) and (7A). The four label-3 and label-4 groups cannot be rescued by any reading. The printed Table~X fails pointwise in every normalization ($\GfKt^2$, $\kappa\GfKt$, the true kernel), with row~1 equal to $2\ln x/x$ or $0$, and with or without Table~II. Its ratio to the kernel changes sign between points, and its $\ln(y/4)$ component is nonzero. \PE{} item~3 (row~1 $\to0$, weight $\kappa\GfKt$) does not repair \PC's Table~III.
+\item \textbf{Table~II inside Table~X.} Table~X already contains the Table~II terms. In the ledger, adding Table~II again breaks the identity. In print, neither reading fits.
+\item \textbf{Ledger revisions.} No entry is overturned.
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \emph{T18-3, refinement.} On shell at $D=4$ and $x\neq x'$, the conformal-at-$x$ ordering alone, which is all that \eqA{29} keeps, equals exactly half of the full cross kernel ($3K=K3$, exact at three points). Off shell the orderings differ, so the omission is an error of structure that reduces to a missing factor~2 for the physical kernel. Paper~A never evaluates it, so the classification (typo) stands.
+  \item \emph{T26-3 / \PE{} item~3, refinement.} Setting row~1 to $0$ removes only the flat-space excess. C's Table~III still fails pointwise (with weight $\kappa\GfKt$: $K/T=-0.64,1.68,0.053$) and keeps a $\ln y$ component. ``Fixed-by-erratum'' applies to row~1 only, as T26-3 says.
+  \item \emph{T21-3, refinement.} The typo readings change the printed groups only marginally (PT vs P0). They are readings, not repairs. Their downstream effect is subsumed in T21-1 and T21-2, as the entry anticipated.
+  \item \emph{Confirmed by an independent route:} T18 (104) (and C1--C4), T18-1, T19-2, T19-4, T20-1, T20-3, T20-4, T21-1, T21-2, T26 (1)--(5), T26-1 and T26-2.
+  \end{itemize}
+\item \textbf{Limits.} The test is pointwise at $x\neq x'$ only. It does not test contact terms, Tables VII--IX, the cross $d_i$, or the individual Totals, which are representation dependent. Part (a) uses generic powers, which test the decomposition identities for arbitrary functions, not the propagator series. Part (b) tests only sums of rows, so operator redundancy is invisible. Points: (a) has three per dimension and power set; (b) has three.
+\end{enumerate}
+\end{discbox}
+
+\subsection{Code}
+\label{G04:code}
+\texttt{code/G04/}: \texttt{check\_engine.py} (E0--E3, about 15\,s); \texttt{check\_G04a.py} (part (a), about 16\,min, exact); \texttt{check\_G04b.py} (part (b), about 4\,s). The libraries are \texttt{g04lib.py}, \texttt{g04rows.py}, \texttt{g04sym.py}, \texttt{g04\_printed\_rows.py} and \texttt{g04\_upstream\_T20.py}. Outputs are in \texttt{expected\_output/}. Run the scripts one at a time.

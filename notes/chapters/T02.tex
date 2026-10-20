@@ -1,0 +1,552 @@
+% =====================================================================================
+\section{T02: Propagators, the rescaled conformal propagator and \texorpdfstring{$\delta$}{delta}-function rules}
+\label{sec:T02}
+% =====================================================================================
+\providecommand{\tztN}{\mathcal N}
+\providecommand{\tztL}{\mathcal L_0}
+\providecommand{\tztcf}{i\Delta_{\rm cf}}
+\providecommand{\tztok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+
+\begin{resultbox}[Summary of findings (T02)]
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{Sequential pass.} The ledger of earlier tasks (T01 only) changes no T02 input, so the derivation below runs on the same inputs as the first draft;
+there are \emph{no inherited errors} in T02. T01's corrected frame statement ($\langle\tilde\phi\tilde\phi'\rangle_0=(aa')^{\frac D2-1}F(y)$, $\phi=a^{1-D/2}\tilde\phi$) is
+what T02 derives, and it is consistent (Sec.~\ref{sec:T02-seq}). New errors in this step: one typo (\eqB{29}) and three notational conventions ($\tztcf$ clash,
+\eqB{18}, \eqA{64}/\eqB{59}); none has a numerical consequence.
+\item \textbf{Graviton sector.} \eqA{31}--\eqA{50} are term by term identical to \KW{} (I.9)--(I.13), (I.15)--(I.28), with one exception: the first
+coefficient of \eqA{48} is printed correctly as $\Gamma(\tfrac D2-1)$, whereas \KW{} (I.14) has the typo $\Gamma(\tfrac D2-1)/(\tfrac D2-1)$ (prior finding C4).
+\PB{} \eqB{30}--\eqB{48} repeat \eqA{32}--\eqA{50} verbatim, except that \eqB{32} is the flat form \eqA{63}, not \eqA{34}. New checks made here: the tensor factors \eqA{44}--\eqA{46} invert the operator \eqA{37}
+(derived for general $D$ by hand; checked in code for symbolic $D$ and in components for $D=4,5,6,7$). The series \eqA{48}--\eqA{50} solve \eqA{43} with \eqA{38}--\eqA{40} for general $D$
+and all orders of both towers; the coefficients are checked symbolically in $n$, and the series agree with the hypergeometric Bunch--Davies forms.
+\item \textbf{Rescaled frame.} \eqA{62} (= \eqB{55}, and \eqC{12} at $D=4$) and \eqA{63} (= \eqB{32} = \eqB{58} = \eqB{175}) are correct. The propagator of
+$\tilde\phi$ is the flat massless Feynman propagator $\Gamma(\tfrac D2-1)/(4\pi^{D/2}\Delta x^{D-2})$. It equals $(aa')^{\frac D2-1}F(y)$, where $F(y)$ is the de~Sitter
+conformal propagator \eqA{34}; $F$ solves $[D_A-\xi\hat R\sqrt{-\hat g}]F=i\delta^D$.
+\item \textbf{Notation, no numerical consequence found.} (i) ``$\tztcf$'' means $F(y)$ in \eqA{34}, \eqA{49}, \eqA{50}, \eqB{47}, \eqB{48}, but $(aa')^{\frac D2-1}F(y)$ in
+\eqA{27}, \eqA{63}, \eqB{32}, \eqB{58}. Read literally with the flat meaning, \eqB{47}--\eqB{48} would not be de~Sitter invariant and would violate \eqB{41}.
+(ii) \eqB{29} prints $\hat g_{\mu\nu}=\eta_{\mu\nu}$, $\hat R=0$; it must be $a^2\eta_{\mu\nu}$ and $D(D-1)H^2$ (typo). (iii) \eqB{18} repeats the index $\nu$. As printed it is
+the $\nu$-trace of the definition, which is a true identity (verbatim \eqA{20}); the full definition has free indices (convention, not an error).
+\item \textbf{$\delta$-function rules.} $\partial_\mu\partial'_\nu$ acting on $i\Delta_A$, $i\Delta_B$, $i\Delta_C$ or $F(y)$ contains
+$\delta^0_\mu\delta^0_\nu\,i\,a^{2-D}\delta^D(x-x')$; acting on the rescaled $\tztcf=(aa')^{\frac D2-1}F$, it contains $\delta^0_\mu\delta^0_\nu\,i\,\delta^D(x-x')$, with no power of $a$.
+The coefficient was obtained along three routes, checked numerically with nascent $\delta$-functions, and rederived from the mode Wronskian. \eqB{60} is correct. \PB{} applies it to $F$ inside
+$(aa')^{\frac D2-1}F$ by the product rule, which gives the correct net coefficient $i$; the evidence is \eqB{65} and the third line of \eqB{69}.
+The final localized lines of \eqB{64}, \eqB{66} and \eqB{69} contain further terms that this rule does not produce: an extra $H^2a^2$-type term in each, and in \eqB{69} a missing
+$-6Ha\partial_0$. They plausibly come from the outer derivatives; they are T14 and T15 targets, not T02 targets.
+\end{itemize}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and scope}
+
+\paragraph{Targets.} \eqA{31}--\eqA{50}: term-by-term identity with \KW{}, and the first coefficient of \eqA{48}. \eqA{62}, \eqA{63}, including the clash with \eqA{34}.
+\eqB{18}; \eqB{29} as printed; \eqB{30}--\eqB{48}, including the meaning of $\tztcf$ in \eqB{47}--\eqB{48}; \eqB{55}--\eqB{56}; \eqB{58}--\eqB{60}, i.e.\ the
+mixed-derivative $\delta$ rule as \PB{} applies it to $i\Delta_A$ and to $\tztcf$; \eqB{175}--\eqB{176}; \eqC{12}--\eqC{13}.
+Versions: A = arXiv:1409.7753v2, B = arXiv:1704.05880v3, C = arXiv:1708.01831v3. \PE{} does not touch any of these equations.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=30pt,labelsep=5pt]
+\item[(I1)] \tP{} \eqA{4}, \eqA{6}: $ds^2=a^2(-d\eta^2+d\vec x^2)$, $a=-1/(H\eta)$, so $\partial_0a=Ha^2$; $g_{\mu\nu}=a^2(\eta_{\mu\nu}+\kappa h_{\mu\nu})$, indices of $h$ moved with $\eta$.
+\item[(I2)] \tP{} \KW{} (I.9)--(I.28) as used by the prior audit: gauge (I.15), operator (I.16)--(I.19), decomposition (I.20)--(I.21), tensor factors (I.22)--(I.24),
+equation (I.25), the $A$, $B$, $C$ series (I.13), (I.14), (I.26)--(I.28). The prior audit took these as paper input. It verified the first coefficient of (I.14)
+(finding C4: the correct value is $\Gamma(\tfrac D2-1)$), the coincidence limits (D4) and (I.52) (D8). It did not derive (I.16) from the gauge-fixed
+Einstein--Hilbert action, and neither does this task: \textbf{the operator (I.16) = \eqA{37} is used as given}.
+\item[(I3)] \tP{} Literature: the flat massless Feynman propagator normalization (the content of \eqB{175}); the conformal coupling $\xi=\tfrac{D-2}{4(D-1)}$ of \eqA{3}.
+\item[(I4)] \tA{} The in-vacuum of $\tilde\phi$ is the conformal (Bunch--Davies) vacuum, so $\langle T\tilde\phi\tilde\phi'\rangle$ is the flat Feynman function.
+The $i\delta$ prescription is that of \eqA{33}.
+\end{itemize}
+The printed targets were not used as inputs. Abbreviations: $\tztN\equiv H^{D-2}/(4\pi)^{D/2}$, $z\equiv y/4$, $\Delta\eta\equiv\eta-\eta'$, $r\equiv\|\vec x-\vec x'\|$,
+$X\equiv r^2-(|\Delta\eta|-i\delta)^2=\Delta x^2$, $u\equiv\delta^0$ (as a covector $u_\mu=\delta^0_\mu$).
+\PA{} drops the tilde after \eqA{16} ($\tilde\phi\equiv\phi$), so $\phi$ in \eqA{27} and in Sec.~III of \PA{} is the rescaled field; we keep the tilde.
+
+% -------------------------------------------------------------------------------------
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T02-seq}
+
+\paragraph{Ledger entries checked against the T02 inputs \tD.} The ledger handed to T02 contains only T01 entries:
+\begin{center}\small
+\begin{tabular}{@{}p{3.2cm}p{11.2cm}@{}}
+\toprule
+Ledger item & Effect on T02 \\ \midrule
+T01-1 (label of \eqA{12}) & none: T02 uses no vertex. \\
+T01-2a, 2b (\eqA{2}, \eqB{1}) & none: T02 does not use the effective field equation; the free scalar equation used here is derived from \eqA{3}, \eqA{4}, \eqA{6} (Eq.~\eqref{eq:T02-conf}). \\
+T01-2c (frame of $M^2$) & none on the inputs. Its content, $\langle\tilde\phi\tilde\phi'\rangle_0=(aa')^{\frac D2-1}F(y)$, is a T02 \emph{result}, and it agrees: \eqref{eq:T02-conf} and \eqA{63} below.
+With $\phi=a^{1-D/2}\tilde\phi$ (T01 output (5)), $\langle\phi\phi'\rangle_0=(aa')^{1-\frac D2}(aa')^{\frac D2-1}F=F$, the de~Sitter form \eqA{34}. \\ \bottomrule
+\end{tabular}
+\end{center}
+Hence the corrected inputs equal the printed inputs (\texttt{CORRECTED\_INPUTS} in \texttt{printed\_inputs.py}; \texttt{derived.py} gives identical results), and every T02 result below is
+both the printed-input and the corrected-input result. \textbf{Inherited errors: none.}
+The T01 frame map also fixes how the two meanings of $\tztcf$ (Sec.~\ref{sec:T02-clash}) correspond to the two frames: $F$ is the physical-frame propagator, and
+$(aa')^{\frac D2-1}F$ is the rescaled-frame propagator that enters $\tilde M^2$ (\texttt{check\_seq.py}~(c) checks the operator identity behind this).
+
+\paragraph{New errors found in this step.}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{4.3cm}p{4.5cm}p{2.3cm}@{}}
+\toprule
+Item & Printed & Corrected & Class \\ \midrule
+\eqB{29} & $\hat g_{\mu\nu}=\eta_{\mu\nu}$, $\hat R=0$ & $\hat g_{\mu\nu}=a^2\eta_{\mu\nu}$, $\hat R=D(D-1)H^2$ (= \eqA{31}) & typo \\
+$\tztcf$ in \eqA{49}, \eqA{50}, \eqB{47}, \eqB{48} & $\tztcf$, defined in \eqB{32} (and \eqA{63}) as $(aa')^{\frac D2-1}F$ & $F(y)$ of \eqA{34} & convention \\
+\eqB{18} & $i[{}^{\mu\nu}\Delta_{\lambda\nu}]=\langle h^{\mu\nu}h_{\lambda\nu}\rangle_0$ & a true trace; full definition $i[{}^{\mu\nu}\Delta_{\rho\sigma}]=\langle h^{\mu\nu}h_{\rho\sigma}\rangle_0$ & convention \\
+\eqA{64}, \eqB{59} & $i\Delta_A\equiv A(y)$ & $i\Delta_A=A(y)+k\ln(aa')$; the log is kept in \eqB{61} and is annihilated by every mixed $\partial_\mu\partial'_\nu$ & convention \\ \bottomrule
+\end{tabular}
+\end{center}
+No printed value of \eqA{31}--\eqA{50}, \eqA{62}, \eqA{63}, \eqB{30}--\eqB{48}, \eqB{55}, \eqB{56}, \eqB{58}, \eqB{60}, \eqB{175}, \eqB{176}, \eqC{12}, \eqC{13} is wrong.
+The one coefficient where \PA{} and \PB{} differ from their source, the first coefficient of \eqA{48}, differs because the papers \emph{correct} \KW's typo C4.
+
+% -------------------------------------------------------------------------------------
+\subsection{Background, gauge and graviton propagator: A (31)--(50) versus \KW}
+\label{sec:T02-kw}
+
+\paragraph{Why the graviton sector is unchanged \tD.} The rescaling $g=a^2\tilde g$, $\phi=a^{1-D/2}\tilde\phi$ of \eqA{7} is used only to rewrite the matter action \eqA{8};
+$\tilde g=\eta+\kappa h$ \eqA{9} contains the same $h$ as $g=a^2(\eta+\kappa h)$ \eqA{6}.
+The gravitational action $(R-(D-2)\Lambda)\sqrt{-g}/16\pi G$ and the gauge fixing \eqA{35} are written in terms of $g=a^2(\eta+\kappa h)$, exactly as in \KW{}.
+The quadratic graviton action, and hence the graviton propagator, are therefore those of \KW{}. Only the scalar propagator changes, from $i\Delta_A$ to the flat $\tztcf$.
+
+\paragraph{Term-by-term comparison \tC.} All items were compared on the rendered pages (\PA{} p.~5--6; \KW{} p.~124005-2,~-3).
+\begin{center}\small
+\begin{tabular}{@{}p{4.6cm}p{2.3cm}p{7.6cm}@{}}
+\toprule
+\PA & \KW & difference \\ \midrule
+(31) $\hat g=a^2\eta$, $\hat R=D(D-1)H^2$ & (I.9) & (I.9) also lists $\hat g^{\mu\nu}$, $\sqrt{-\hat g}=a^D$ (implied) \\
+(32) $\bar\eta$, $\bar\delta$ & (I.10) & none \\
+(33) $y$ with $i\delta$ & (I.11) & none \\
+(34) $\tztcf$ (de Sitter form) & (I.26) & none (but see Sec.~\ref{sec:T02-clash}) \\
+(35) $\mathcal L_{GF}$, $F_\mu$ & (I.15) & none \\
+(36), (37) $D_{\mu\nu}{}^{\rho\sigma}$ & (I.16) & none \\
+(38)--(40) $D_A$, $D_B$, $D_C$ & (I.17)--(I.19) & none \\
+(41) propagator equation & (I.25) & none \\
+(42), (43) & (I.20), (I.21) & none \\
+(44)--(46) $T^A$, $T^B$, $T^C$ & (I.22)--(I.24) & order of $(D-3)(D-2)$ only \\
+(47) $i\Delta_A=A+k\ln(aa')$ & (I.13) & none \\
+(48) $A(y)$ & (I.14) & first coefficient: \PA{} $\Gamma(\tfrac D2-1)$, \KW{} $\Gamma(\tfrac D2-1)/(\tfrac D2-1)$ \\
+(49), (50) $i\Delta_B$, $i\Delta_C$ & (I.27), (I.28) & none \\
+--- & (I.29), (I.30) & hypergeometric forms not reproduced in \PA \\ \bottomrule
+\end{tabular}
+\end{center}
+\PB{} \eqB{30}, \eqB{31} and \eqB{33}--\eqB{48} are, item by item, identical to \eqA{32}, \eqA{33} and \eqA{35}--\eqA{50} (\PB{} p.~5--7).
+The exception is \eqB{32}: it is not \eqA{34} (the de~Sitter form) but the flat form \eqA{63}, $\tztcf=(aa')^{\frac D2-1}F(y)$.
+\eqB{29} differs from \eqA{31}; see Sec.~\ref{sec:T02-clash}.
+
+\paragraph{The tensor factors invert the kinetic operator \tD.}
+Write \eqA{37} as $D_{\mu\nu}{}^{\rho\sigma}=\sum_I[P_I]_{\mu\nu}{}^{\rho\sigma}D_I$, with
+$P_A=\tfrac12\bar\delta_\mu^{(\rho}\bar\delta_\nu^{\sigma)}-\tfrac14\eta_{\mu\nu}\eta^{\rho\sigma}-\tfrac{1}{2(D-3)}\delta^0_\mu\delta^0_\nu\delta^\rho_0\delta^\sigma_0$,
+$P_B=\delta^0_{(\mu}\bar\delta_{\nu)}^{(\rho}\delta^{\sigma)}_0$ and $P_C=\tfrac{D-2}{2(D-3)}\delta^0_\mu\delta^0_\nu\delta^\rho_0\delta^\sigma_0$. With \eqA{42}--\eqA{43},
+\begin{equation}
+D_{\mu\nu}{}^{\rho\sigma}\,i[{}_{\rho\sigma}\Delta^{\alpha\beta}]=\sum_{I,J}(P_I\!\cdot T^J)_{\mu\nu}{}^{\alpha\beta}\,D_I\,i\Delta_J .
+\label{eq:T02-PT}
+\end{equation}
+For $I\neq J$, $D_Ii\Delta_J$ is not a $\delta$-function; for example $D_Ai\Delta_B=i\delta^D+(D-2)H^2a^Di\Delta_B$. Hence \eqA{41} holds if
+$P_I\!\cdot T^J=0$ for $I\neq J$ and $\sum_IP_I\!\cdot T^I=\delta_\mu^{(\alpha}\delta_\nu^{\beta)}$ (a sufficient condition; it is what holds).
+Act on an arbitrary symmetric $X_{\alpha\beta}$, split into $X_{00}$, $X_{0i}$, $X_{ij}$; write $\bar X\equiv X_{kk}$, and let $\bar X_{\mu\nu}$ denote the spatial block. With $T$'s second pair raised by $\eta$:
+\begin{equation}
+\begin{gathered}
+(T^AX)_{\rho\sigma}=2\bar X_{\rho\sigma}-\tfrac{2}{D-3}\bar\eta_{\rho\sigma}\bar X,\qquad
+(T^BX)_{\rho\sigma}=2(u_\rho X_{\bar\sigma0}+u_\sigma X_{\bar\rho0}),\\
+(T^CX)_{\rho\sigma}=\tfrac{2[(D-3)X_{00}+\bar X]}{(D-2)(D-3)}\,f_{\rho\sigma},
+\end{gathered}
+\label{eq:T02-TX}
+\end{equation}
+with $f_{\rho\sigma}=(D-3)u_\rho u_\sigma+\bar\eta_{\rho\sigma}$. (In $T^B$, raising $\delta^0_\sigma$ gives $\eta^{0\beta}=-\delta^\beta_0$, which compensates the $-4$.)
+Then:
+\begin{itemize}[leftmargin=14pt]
+\item $P_AT^AX$: $\tfrac12$(spatial part) $=\bar X_{\mu\nu}-\bar\eta_{\mu\nu}\bar X/(D-3)$; the trace of $T^AX$ is $2\bar X-\tfrac{2(D-1)}{D-3}\bar X=-\tfrac{4\bar X}{D-3}$, giving
+$+\eta_{\mu\nu}\bar X/(D-3)$; the $00$ component vanishes. Sum: $\bar X_{\mu\nu}-u_\mu u_\nu\bar X/(D-3)$.
+\item $P_CT^CX=\tfrac{D-2}{2(D-3)}u_\mu u_\nu\,\tfrac{2(D-3)}{(D-2)(D-3)}[(D-3)X_{00}+\bar X]=u_\mu u_\nu\big[X_{00}+\bar X/(D-3)\big]$.
+\item $P_BY=\tfrac12(u_\mu Y_{\bar\nu0}+u_\nu Y_{\bar\mu0})$, so $P_BT^BX=u_\mu X_{\bar\nu0}+u_\nu X_{\bar\mu0}$ (the $0i$ block of $X$).
+\item Off-diagonal: $P_Af=\tfrac12\bar\eta-\tfrac14\eta\cdot2-\tfrac12uu=\tfrac12(\bar\eta-\eta-uu)=0$, so $P_AT^C=0$. $T^AX$ has no $00$ or $0i$ part, so $P_BT^A=P_CT^A=0$.
+$T^BX$ is purely $0i$ and traceless, so $P_AT^B=P_CT^B=0$. $f$ has no $0i$ part, so $P_BT^C=0$.
+\end{itemize}
+Summing the diagonal terms gives $\bar X_{\mu\nu}+(u_\mu X_{\bar\nu0}+u_\nu X_{\bar\mu0})+u_\mu u_\nu X_{00}=X_{\mu\nu}$. Hence \eqA{41} follows from \eqA{37}, \eqA{42}--\eqA{46}
+and \eqA{43} for all $D$ \tztok. The coefficient $\tfrac{2}{D-3}$ of $T^A$ cancels against the $-\tfrac1{2(D-3)}$ of $P_A$ and against $P_C$; the negative control in
+\texttt{check\_tensor.py} shows this.
+\emph{Cross-check:} $T^A+T^B+T^C=2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\tfrac2{D-2}\eta_{\mu\nu}\eta_{\rho\sigma}$, the flat de~Donder tensor of \eqB{179} (code, $D=4$--$7$, and symbolic $D$).
+\emph{Verification \tC.} \texttt{check\_verifier.py}~(a) repeats the whole algebra for symbolic $D$ by a different method. Every operator is rotation invariant, so it acts on
+$(X_{00},\bar X)$ as a $2\times2$ matrix and on $X_{0i}$ and the traceless part of $X_{ij}$ as numbers. The results are
+$P_AT^A:(X_{00},\bar X)\mapsto(-\bar X/(D-3),\bar X)$, $P_CT^C:(X_{00},\bar X)\mapsto(X_{00}+\bar X/(D-3),0)$, $P_BT^B=1$ on $X_{0i}$ and $P_AT^A=1$ on the traceless part.
+All off-diagonal products vanish, and the negative control fails.
+
+% -------------------------------------------------------------------------------------
+\subsection{The \texorpdfstring{$A$, $B$, $C$}{A, B, C} series solve (A.43) for general \texorpdfstring{$D$}{D}}
+\label{sec:T02-series}
+
+\paragraph{Reduction to ordinary differential equations \tD.} For any $f(y)$, $\square f=H^2\tztL f$ with
+$\tztL=(z-z^2)\partial_z^2+D(\tfrac12-z)\partial_z$ (the $y$-form $H^2[(4y-y^2)f''+D(2-y)f']$ was verified by the prior audit, check~(g) of \texttt{check\_52.py}).
+From \eqA{38}--\eqA{40} with $\hat R=D(D-1)H^2$: $D_I=a^D(\square-m_I^2)$ with $m_A^2=0$, $m_B^2=(D-2)H^2$, $m_C^2=2(D-3)H^2$. Away from coincidence, and since
+$\square\ln a=a^{-D}\partial_0(-a^{D-2}Ha)=-(D-1)H^2$ while $\square\ln a'=0$,
+\begin{equation}
+\tztL[A/\tztN]=(D-1)\frac{\Gamma(D-1)}{\Gamma(\frac D2)},\qquad \big(\tztL-(D-2)\big)[i\Delta_B/\tztN]=0,\qquad \big(\tztL-2(D-3)\big)[i\Delta_C/\tztN]=0 .
+\label{eq:T02-odes}
+\end{equation}
+On powers, $\tztL z^s=s(s-1+\tfrac D2)z^{s-1}-s(s-1+D)z^s\equiv\alpha_sz^{s-1}+\beta_sz^s$. For non-integer $D$ the analytic tower $\sum a_nz^n$ and the non-analytic tower
+$\sum e_mz^{m+1-D/2}$ do not mix. With $\mu=m^2/H^2$, each equation becomes two two-term recursions:
+\begin{equation}
+\begin{gathered}
+e_{m+1}\,(m+1)\big(m+2-\tfrac D2\big)=e_m\big[(m+1-\tfrac D2)(m+\tfrac D2)+\mu\big],\\
+a_{n+1}(n+1)(n+\tfrac D2)=a_n\big[n(n-1+D)+\mu\big]+\text{src}\,\delta_{n0}.
+\end{gathered}
+\label{eq:T02-rec}
+\end{equation}
+The indicial coefficient $\alpha_{1-D/2}=0$ allows the leading $z^{1-D/2}$.
+
+\paragraph{The three propagators \tD.}
+\begin{itemize}[leftmargin=14pt]
+\item \textbf{$A$.} The non-analytic coefficients of \eqA{48} are $e_0=c_0$, $e_1=\Gamma(\tfrac D2+1)/(\tfrac D2-2)$ (the $n=0$ member of the $(y/4)^{n-D/2+2}$ family),
+$e_{m}=-\Gamma(m+\tfrac D2)/[(m+1-\tfrac D2)\Gamma(m+1)]$. Their ratio $e_{m+1}/e_m=(m+\tfrac D2)(m+1-\tfrac D2)/[(m+1)(m+2-\tfrac D2)]$ is exactly
+\eqref{eq:T02-rec} with $\mu=0$, for every $m\ge1$. The analytic coefficients $a_n=\Gamma(n+D-1)/[n\Gamma(n+\frac D2)]$ have
+$a_{n+1}/a_n=n(n-1+D)/[(n+1)(n+\frac D2)]$, as required. The source term: $a_1\alpha_1=\tfrac{\Gamma(D)}{\Gamma(D/2+1)}\tfrac D2=(D-1)\tfrac{\Gamma(D-1)}{\Gamma(D/2)}$,
+i.e.\ exactly the $\square\,k\ln(aa')$ of \eqref{eq:T02-odes}. So the analytic tower of $A$ is fixed by $k$, and the constant $-\pi\cot(\pi D/2)\Gamma(D-1)/\Gamma(\frac D2)$ is
+a free homogeneous solution. The propagator equation does not fix it; it is fixed by the infrared-regulated mode sum that also fixes the
+normalization of $k\ln(aa')$ (Onemli--Woodard). It is identical to \KW{} (I.14), whose coincidence limit the prior audit verified (D4); it is \emph{not} re-derived here. For $m=0$, \eqref{eq:T02-rec} links $c_0$ to the printed second coefficient:
+\begin{equation*}
+e_1\,\big(2-\tfrac D2\big)=c_0\,\big(1-\tfrac D2\big)\tfrac D2\;\Longrightarrow\; c_0=\frac{(\frac D2-2)}{(\frac D2-1)\frac D2}\,\frac{\Gamma(\frac D2+1)}{\frac D2-2}=\Gamma\big(\tfrac D2-1\big).
+\tag{A.48, first coeff.}
+\end{equation*}
+This is the printed value of \eqA{48} and \eqB{46} \tztok. \KW's $\Gamma(\tfrac D2-1)/(\tfrac D2-1)$ fails this relation. The same $c_0$ is also forced by the $\delta$-normalization,
+Sec.~\ref{sec:T02-delta}.
+\item \textbf{$B$} ($\mu=D-2$). In \eqA{49} with $\tztcf\to F$, the non-analytic coefficients are $e_m=\Gamma(m-1+\tfrac D2)/\Gamma(m+1)$ for all $m\ge0$; the $m=0$ member is the
+$F$-coefficient $\Gamma(\frac D2-1)$. Then $e_{m+1}/e_m=(m-1+\frac D2)/(m+1)$, and \eqref{eq:T02-rec} requires $(m+1-\frac D2)(m+\frac D2)+D-2=(m-1+\frac D2)(m+2-\frac D2)$; both sides
+equal $m^2+m-2+\frac{3D}2-\frac{D^2}4$ \tztok. For the analytic coefficients $a_n=-\Gamma(n+D-2)/\Gamma(n+\frac D2)$,
+$n(n-1+D)+D-2=(n+1)(n+D-2)$ \tztok.
+\item \textbf{$C$} ($\mu=2(D-3)$). $e_m=-(m+2-\tfrac D2)\Gamma(m+\tfrac D2-2)/\Gamma(m+1)$; its $m=0$ member is $(\tfrac D2-2)\Gamma(\tfrac D2-2)=\Gamma(\tfrac D2-1)$, again the $F$-term.
+$a_n=(n+1)\Gamma(n+D-3)/\Gamma(n+\frac D2)$, and $n(n-1+D)+2(D-3)=(n+2)(n+D-3)$ \tztok. The non-analytic recursion reduces similarly (checked symbolically in $n$).
+\end{itemize}
+\emph{Remark.} $F$ alone does not solve the $B$ or $C$ equation: $\beta_{1-D/2}-\mu=\tfrac{(D-2)(D-4)}4$ for $B$ and $\tfrac{(D-4)(D-6)}4$ for $C$. These residues are cancelled
+by the $n=0$ terms of the series, which therefore must accompany $F$. At $D=4$ both residues vanish, consistent with ``the sums vanish in $D=4$''.
+
+\paragraph{The $\delta$-function source.} The $y^{n-D/2+2}$ terms ($n\ge0$) and the analytic terms contribute no $\delta$-function: the nascent weight of
+$\delta\,(r^2+\delta^2)^{1-D/2}$ is $O(\delta)$ (prior audit, Task~8; numerically in \texttt{check\_delta.py}). The leading term $\tztN\Gamma(\frac D2-1)(4/y)^{\frac D2-1}$,
+common to $A$, $B$ and $C$, gives $D_Ii\Delta_I\supset i\delta^D$ (Sec.~\ref{sec:T02-delta}). Hence \eqA{48}--\eqA{50} solve \eqA{43} \tztok.
+
+\paragraph{Verification by closed forms \tC.} \texttt{check\_verifier.py}~(b) does not use the recursions. It compares \eqA{49}--\eqA{50} (with $\tztcf\to F$)
+with the Bunch--Davies propagators (i.e.\ \KW{} (I.29), (I.30))
+\begin{equation*}
+\tztN\,\frac{\Gamma(h_+)\Gamma(h_-)}{\Gamma(\frac D2)}\,{}_2F_1\Big(h_+,h_-;\frac D2;1-\frac y4\Big),\qquad h_\pm=\frac{D-1}2\pm\nu,\quad \nu^2=\frac{(D-1)^2}4-\frac{m^2}{H^2}.
+\end{equation*}
+The maximum relative difference is $7\times10^{-40}$ at $D=4.37,3.21,5.6,2.7$ and $z=0.05,0.31,0.77$.
+For $A$, the massive propagator minus its pole $(D-1)\Gamma(D-1)/(\mu\Gamma(\frac D2))$ tends to $A/\tztN$ plus a $y$-independent constant as $\mu\to0$ (spread
+$\lesssim10^{-13}$ over the three $z$ at $\mu=10^{-14}$). With \KW's printed first coefficient the difference varies by $O(1)$ with $y$. This fixes $c_0=\Gamma(\frac D2-1)$
+a further way, and the pole argument, $(\tztL-\mu)f_\mu=0$, gives the source $(D-1)\Gamma(D-1)/\Gamma(\frac D2)$ of \eqref{eq:T02-odes} independently.
+
+% -------------------------------------------------------------------------------------
+\subsection{The rescaled frame: (A.62), (A.63), (B.175)--(B.176)}
+\label{sec:T02-resc}
+
+\paragraph{Eq.~(A.62) \tD.} With $\sqrt{-\hat g}=a^D$ and $\hat g^{\mu\nu}=a^{-2}\eta^{\mu\nu}$:
+$a^{-D}\partial_0(-a^{D-2}\partial_0f)=-a^{-2}\partial_0^2f-(D-2)a^{-D}Ha^{D-1}\partial_0f$. Hence
+\begin{equation*}
+\square=-\frac1{a^2}\partial_0^2-\frac{(D-2)H}{a}\partial_0+\frac1{a^2}\nabla^2 .
+\tag{A.62}
+\end{equation*}
+This is the printed \eqA{62} and \eqB{55} \tztok; \eqC{12} is its $D=4$ value \tztok. Note that \eqB{55} needs the de~Sitter $\hat g$, not the $\hat g=\eta$ of the printed \eqB{29}.
+
+\paragraph{Conformal rescaling of the free scalar \tD.} Let $p=1-\frac D2$, $q=\frac D2-1$ (so $p+q=0$, $D-2+p=q$, $p(q+1)=-\frac{D(D-2)}4$), and $\xi\hat R=\frac{D(D-2)}4H^2$. Then
+\begin{equation}
+\partial_0\big(a^{D-2}\partial_0(a^p\tilde\phi)\big)=a^{q}\big[\tilde\phi''+(p+q)Ha\tilde\phi'+p(q+1)H^2a^2\tilde\phi\big]
+\ \Longrightarrow\
+a^D(\square-\xi\hat R)(a^{1-\frac D2}\tilde\phi)=a^{\frac D2-1}\,\partial^2\tilde\phi ,
+\label{eq:T02-conf}
+\end{equation}
+with $\partial^2=-\partial_0^2+\nabla^2$. (The $\pm\frac{D(D-2)}4H^2a^2$ terms cancel.) Correspondingly the free Lagrangian
+$-\frac12a^{D-2}(\partial\phi)^2-\frac12\xi\hat Ra^D\phi^2$ equals $-\frac12(\partial\tilde\phi)^2$ up to a total time derivative.
+
+\paragraph{The propagator of $\tilde\phi$ \tD.} The free $\tilde\phi$ is a flat massless field, so $\partial^2\,i\Delta(x;x')=i\delta^D(x-x')$ with the Feynman prescription (I4).
+Write $G=c\,X^{1-D/2}$. For $\delta>0$, $G$ is harmonic away from $\Delta\eta=0$ and has a kink in $|\Delta\eta|$ there. By the kink lemma (Sec.~\ref{sec:T02-delta}),
+$[-\partial_0^2G]_{\rm sing}=-2\,\partial_uG|_{u=0}\delta(\Delta\eta)=4i\delta\,c\,(\tfrac D2-1)(r^2+\delta^2)^{-D/2}\delta(\Delta\eta)$. The nascent-$\delta$ lemma
+$\delta(r^2+\delta^2)^{-D/2}\to\pi^{D/2}\delta^{D-1}/\Gamma(\frac D2)$ then gives
+\begin{equation}
+\partial^2G=4ic\,\big(\tfrac D2-1\big)\frac{\pi^{D/2}}{\Gamma(\frac D2)}\,\delta^D\stackrel{!}{=}i\delta^D\quad\Longrightarrow\quad c=\frac{\Gamma(\frac D2-1)}{4\pi^{D/2}} .
+\label{eq:T02-flatnorm}
+\end{equation}
+This is \eqB{175} with \eqB{176} \tztok. Since $\Gamma(\tfrac D2-1)/(4\pi^{D/2})=\Gamma(\tfrac D2-1)4^{\frac D2-1}/(4\pi)^{D/2}$, and $X=y/(aa'H^2)$ with $aa'H^2>0$ (so the
+principal-branch powers factorize),
+\begin{equation*}
+\tztcf=\frac{\Gamma(\frac D2-1)}{(4\pi)^{D/2}}\Big(\frac4{\Delta x^2}\Big)^{\frac D2-1}=(aa')^{\frac D2-1}\frac{H^{D-2}}{(4\pi)^{D/2}}\Gamma\big(\tfrac D2-1\big)\Big(\frac4y\Big)^{\frac D2-1}\equiv(aa')^{\frac D2-1}F(y),
+\tag{A.63}
+\end{equation*}
+as printed in \eqA{63}, \eqB{32} and \eqB{58} \tztok. The prescription $\Delta x^2=r^2-(|\Delta\eta|-i\delta)^2$, with $\mathrm{Im}\,\Delta x^2=2\delta|\Delta\eta|\ge0$, is the
+Feynman (time-ordered) one for signature $(-,+,\dots,+)$.
+Conversely, from \eqref{eq:T02-conf}: $[D_A-\xi\hat R\sqrt{-\hat g}]\big((aa')^{1-\frac D2}\tztcf\big)=a'^{1-\frac D2}a^{\frac D2-1}i\delta^D=i\delta^D$. Hence $F(y)$ is the
+de~Sitter conformal propagator of the physical field $\phi=a^{1-D/2}\tilde\phi$, i.e.\ \eqA{34} = \KW{} (I.26). Independently, $\square y^{1-D/2}=H^2\beta_{1-D/2}y^{1-D/2}
+=\frac{D(D-2)}4H^2y^{1-D/2}=\xi\hat R\,y^{1-D/2}$ \tztok.
+
+\paragraph{Eq.~(A.33) and (C.13).} $y=4\sin^2(\frac12H\ell)$: in the flat-slicing embedding $H^2X\!\cdot\!X'=1-\frac y2$, which is $\cos(H\ell)$ for spacelike pairs (checked
+numerically). \eqC{13} is \eqA{33} without the $\sin^2$ form \tztok.
+
+% -------------------------------------------------------------------------------------
+\subsection{Notation clashes: \texorpdfstring{$i\Delta_{\rm cf}$}{iDelta_cf}, (B.29), (B.18), (B.59)}
+\label{sec:T02-clash}
+
+\paragraph{Two meanings of $\tztcf$ \tD.} \eqA{34} (= \KW{} (I.26)) defines $\tztcf=F(y)$, the propagator of the \emph{physical} field. \eqA{27}, \eqA{63}, \eqB{32} and
+\eqB{58} define $\tztcf=\langle\tilde\phi\tilde\phi'\rangle=(aa')^{\frac D2-1}F(y)$. In \eqA{49}--\eqA{50} and \eqB{47}--\eqB{48}, $\tztcf$ must be $F(y)$:
+\begin{itemize}[leftmargin=14pt]
+\item with $F$, the recursions of Sec.~\ref{sec:T02-series} close (the $m=0$ term of the non-analytic tower is $F$), and $i\Delta_B$, $i\Delta_C$ are functions of $y$ only
+(``de~Sitter invariant'', as the text states);
+\item with $(aa')^{\frac D2-1}F$, the right-hand side is not a function of $y$. Since $F-\tztN S_B$ solves the $B$ equation, the literal reading gives
+$D_B[((aa')^{\frac D2-1}-1)F]\neq0$ away from coincidence. Using $D_Af=a^{D-2}\partial^2f-(D-2)Ha^{D-1}\partial_0f$ and $\partial^2\tztcf=0$ for $x\neq x'$,
+$D_B\tztcf=-(D-2)Ha^{D-1}\partial_0\tztcf-(D-2)H^2a^D\tztcf\ne0$. At a rational sample point the residual is $-1.017$ ($D=4$) and $-0.512$ ($D=5$) (code).
+\end{itemize}
+This is a notational clash, not an error in computation. Coincidence limits are unaffected ($a^{D-2}F\to0$ in dimensional regularization, like $F$), and \PB{}
+writes $B(y)$, $C(y)$ and $(aa')^{\frac D2-1}F(y)$ explicitly wherever they are used (\eqB{59}, \eqB{64}--\eqB{71}).
+The bookkeeping of powers of $a$ is unaffected
+\emph{provided} $(aa')^{\frac D2-1}$ is attached only to the scalar line. Classification: \textbf{convention}.
+
+\paragraph{(B.29) as printed \tD.} $\hat g_{\mu\nu}=\eta_{\mu\nu}$ and $\hat R=0$ would give $D_A=D_B=D_C=\partial^2$ in \eqB{36}--\eqB{38}. The $T^I$ are unchanged, so by
+\eqref{eq:T02-PT} the propagator would be $\sum_IT^I\,i\Delta^{\rm flat}=\big[2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\frac2{D-2}\eta_{\mu\nu}\eta_{\rho\sigma}\big]i\Delta^{\rm flat}$,
+i.e.\ the flat \eqB{179}. That is consistent only with $a\to1$ in the gauge fixing \eqB{33}. It contradicts \eqB{33} itself ($a^{D-2}$, $(D-2)Ha$), \eqB{45}--\eqB{51} ($k\ln(aa')$,
+$H$-dependent series and coincidence limits) and \eqB{55}. The corrected reading, $\hat g_{\mu\nu}=a^2\eta_{\mu\nu}$, $\hat R=D(D-1)H^2$ (= \eqA{31}), reproduces everything
+\PB{} uses. The slip probably mixes the rescaled scalar background $\tilde g=\eta$ with the graviton background. Classification: \textbf{typo}, with no propagation.
+
+\paragraph{(B.18).} $i[{}^{\mu\nu}\Delta_{\lambda\nu}]=\langle h^{\mu\nu}(x)h_{\lambda\nu}(x')\rangle_0$ repeats $\nu$, so as printed it is one particular trace. It is copied
+verbatim from \eqA{20}, where exactly this trace is what \eqA{19} uses. As a trace it is a true identity, since it follows by linearity from the general definition
+$i[{}^{\mu\nu}\Delta_{\rho\sigma}](x;x')=\langle h^{\mu\nu}(x)h_{\rho\sigma}(x')\rangle_0$, the object of \eqB{39}--\eqB{40}. In \PB{} it is introduced as ``the graviton
+propagator'', for which the indices should be free. ($\langle\cdot\rangle_0$ is the free functional-integral expectation value, i.e.\ already time-ordered.) No printed value is
+wrong and nothing propagates. Classification: \textbf{convention} (notation). Calling it a typo would also be defensible if the line is read as an attempt at the full
+definition. T13, which uses \eqB{17}--\eqB{18}, should adopt the same classification.
+
+\paragraph{(B.59) and (A.64).} ``$i\Delta_{A,B,C}\equiv A(y),B(y),C(y)$'' is a label. For $i\Delta_A$ it omits $k\ln(aa')$, which \PB{} keeps separately as the logarithm
+contributions (ii) (\eqB{61}). Classification: \textbf{convention}. (Whether the omission in the 3-point part of \PA{} is harmless is a T04 target; a pure $k\ln(aa')$
+is annihilated by every mixed $\partial_\mu\partial'_\nu$, see below.)
+
+% -------------------------------------------------------------------------------------
+\subsection{\texorpdfstring{$\delta$}{delta}-function content of mixed derivatives}
+\label{sec:T02-delta}
+
+\paragraph{Kink lemma \tD.} For fixed $\delta>0$ every propagator considered here has the form $G=f(\eta,\eta')\,g(y)$ plus terms depending on $\eta$, $\eta'$ only
+($k\ln(aa')$). Here $y=aa'H^2[r^2-(u-i\delta)^2]$ with $u=|\Delta\eta|$; $g$ is analytic on the range of $y$, which never meets $(-\infty,0]$ for $\delta>0$. Treat
+$(\eta,\eta',u,\vec x-\vec x')$ as independent, so that $\partial_0=\partial_\eta+\mathrm{sgn}(\Delta\eta)\partial_u$ and $\partial'_0=\partial_{\eta'}-\mathrm{sgn}(\Delta\eta)\partial_u$, with
+$\partial_0\,\mathrm{sgn}(\Delta\eta)=2\delta(\Delta\eta)$. The only distributional terms are
+\begin{equation}
+[\partial_0\partial'_0G]_{\rm sing}=-2\,\partial_uG\big|_{u=0}\,\delta(\Delta\eta)=-[\partial_0^2G]_{\rm sing},\qquad
+[\partial_0\partial'_jG]_{\rm sing}=[\partial_i\partial'_0G]_{\rm sing}=[\partial_i\partial'_jG]_{\rm sing}=0 ,
+\label{eq:T02-kink}
+\end{equation}
+because a spatial derivative does not touch $u$, and products of signs give $\mathrm{sgn}^2=1$. Terms depending only on $\eta$ or only on $\eta'$ (e.g.\ $k\ln(aa')$) are
+annihilated by $\partial_\mu\partial'_\nu$.
+With $\partial_uy|_{u=0}=2i\delta\,aa'H^2$ and $a'=a$ on the support:
+\begin{equation}
+[\partial_0\partial'_0G]_{\rm sing}=\mathcal S_\delta\equiv-4i\delta\,a^2H^2f(\eta,\eta)\,g'\big(a^2H^2(r^2+\delta^2)\big)\,\delta(\Delta\eta).
+\label{eq:T02-Sdelta}
+\end{equation}
+
+\paragraph{The coefficient \tD.} If $g=\tztN c_0(4/y)^{\frac D2-1}+(\text{terms at most as singular as }y^{2-D/2})$, only the leading term survives $\delta\to0$, and
+\begin{equation}
+\mathcal S_\delta\to i\,\frac{c_0(\frac D2-1)}{\Gamma(\frac D2)}\,a^{2-D}f(\eta,\eta)\,\delta^D(x-x') ,
+\label{eq:T02-coef}
+\end{equation}
+using $4\,\tztN\,4^{\frac D2-1}\pi^{D/2}H^{2-D}=1$. For $c_0=\Gamma(\frac D2-1)$ the prefactor is $i\,a^{2-D}f(\eta,\eta)$. Hence, for $\delta\to0$ and general $D$:
+\begin{equation}
+\boxed{\begin{aligned}
+\partial_\mu\partial'_\nu\,\mathcal G(x;x')&=\delta^0_\mu\delta^0_\nu\,\frac{i}{a^{D-2}}\,\delta^D(x-x')+\mathcal G''\partial_\mu y\,\partial'_\nu y+\mathcal G'\partial_\mu\partial'_\nu y,\\
+\partial_\mu\partial'_\nu\big[(aa')^{\frac D2-1}F(y)\big]&=\delta^0_\mu\delta^0_\nu\,i\,\delta^D(x-x')+\big[\text{regular: product rule on }(aa')^{\frac D2-1}F\big].
+\end{aligned}}
+\label{eq:T02-rule}
+\end{equation}
+Here $\mathcal G\in\{i\Delta_A,\ i\Delta_B,\ i\Delta_C,\ F\}$; for $i\Delta_A$ the primes act on $A(y)$ and $k\ln(aa')$ drops out. The first line with $\mathcal G=i\Delta_A$ is
+\begin{equation*}
+\partial_\mu\partial'_\nu i\Delta_A=\delta^0_\mu\delta^0_\nu\frac{i}{a^{D-2}}\delta^D(x-x')+A''\partial_\mu y\partial'_\nu y+A'\partial_\mu\partial'_\nu y ,
+\tag{B.60}
+\end{equation*}
+which is the printed \eqB{60} (= \KW{} (I.52), prior finding D8) \tztok.
+
+\paragraph{Two further routes \tD.} (i) \emph{Field equations.} By \eqref{eq:T02-kink}, $[\partial_0\partial'_0G]_{\rm sing}=-[\partial_0^2G]_{\rm sing}$. In $\partial^2\tztcf=i\delta^D$ only
+$-\partial_0^2$ is singular, so $[\partial_0\partial'_0\tztcf]_{\rm sing}=+i\delta^D$. In $[D_A-\xi\hat R a^D]F=i\delta^D$ the singular part is $-a^{D-2}[\partial_0^2F]_{\rm sing}$,
+so $[\partial_0\partial'_0F]_{\rm sing}=i\,a^{2-D}\delta^D$; the same holds for $i\Delta_{A,B,C}$ from \eqA{43}, because the mass terms are not singular. These routes do not
+use $c_0$, so comparing them with \eqref{eq:T02-coef} fixes $c_0=\Gamma(\frac D2-1)$ again.
+(ii) \emph{Consistency of the two lines of \eqref{eq:T02-rule}.} A smooth function times $\delta^D(x-x')$ is a distribution that depends only on its value at coincidence:
+$h(\eta,\eta')\delta^D(x-x')=h(\eta,\eta)\delta^D(x-x')$ exactly, including under further derivatives. Therefore
+$(aa')^{\frac D2-1}\cdot i\,a^{2-D}\delta^D=i\delta^D$. In the product-rule expansion of $\partial_0\partial'_0[(aa')^{\frac D2-1}F]$, only $(aa')^{\frac D2-1}\partial_0\partial'_0F$
+carries a $\delta$; terms with one derivative on $F$ carry none. The two lines agree. (iii) \emph{Canonical route} (prior audit, route C): for $\tilde\phi$,
+$\pi=\dot{\tilde\phi}$ and $[\tilde\phi,\dot{\tilde\phi}']=i\delta^{D-1}$ give $+i\delta^D$, the flat-frame line.
+(iv) \emph{Mode Wronskian} (verification, \texttt{check\_verifier.py}~(c) \tC). For $G_k=\theta(\Delta\eta)u(\eta)u^*(\eta')+\theta(-\Delta\eta)u(\eta')u^*(\eta)$ one has
+$\partial_0\partial'_0G_k\supset\delta(\Delta\eta)\,(uu^{*\prime}-u'u^*)$. The conformal mode $u=a^{1-D/2}e^{-ik\eta}/\sqrt{2k}$ has Wronskian $i\,a^{2-D}$, and the rescaled
+mode $e^{-ik\eta}/\sqrt{2k}$ has Wronskian $i$. Numerically, the $B$-type Bunch--Davies Hankel mode has Wronskian $i\,a^{2-D}$ at $D=4.3$ and $3.6$, and it solves the $D_B$ mode equation.
+After the Fourier transform this reproduces both lines of \eqref{eq:T02-rule} without the kink lemma.
+\emph{A further identity.} Because $\tztcf$ depends only on $x-x'$, $\partial'_0=-\partial_0$ on it. Hence $\partial_0\partial'_0\tztcf=-\partial_0^2\tztcf=i\delta^D-\nabla^2\tztcf$
+holds exactly. The remainder $-\nabla^2\tztcf$ has no $\delta$ itself, but further outer time derivatives acting on it generate $\delta$-terms; for example
+$\partial_0\partial'_0(-\nabla^2\tztcf)\supset-i\nabla^2\delta^D$. A localization that keeps only the inner $\delta$ is therefore an organizational choice (that of \KW{}),
+and the other terms must then appear in the normal parts.
+
+\paragraph{How \PB{} applies the rule.} \PB{} writes $\partial_0\partial'_0[\,\cdot\,(aa')^{\frac D2-1}F]$ by the product rule (\eqB{64}, \eqB{65}, \eqB{66}, \eqB{69}) and uses
+\eqB{60} for $\partial_0\partial'_0F$. This yields the correct net coefficient. Evidence:
+\begin{itemize}[leftmargin=14pt]
+\item \eqB{65}: $-\kappa^2\nabla^2[i\Delta_B(x;x)\,i\delta^D]$ with $i\Delta_B(x;x)\to-H^2/(4\pi)^2$ gives $+i\kappa^2\tfrac{H^2}{(4\pi)^2}\nabla^2\delta^4$, as printed. This needs the
+coefficient $i$, not $i\,a^{2-D}$.
+\item \eqB{69} (third line): the localized piece is printed as $\partial_0\partial'_0[\ln(aa')\,i\delta^4(x-x')]$, i.e.\ with coefficient $i$.
+\end{itemize}
+Applying \eqB{60} directly to the full $\tztcf$ (coefficient $i\,a^{2-D}$) would be wrong by $a^{D-2}$. \PB{} does not do this in the places checked.
+What is confirmed here is only the coefficient $i$ of the localized inner $\delta$. The \emph{final} localized lines of \eqB{64}, \eqB{66} and \eqB{69} are not reproduced
+by that $\delta$ alone (\texttt{check\_verifier.py}~(d), at $D=4$, basis $[a^2\square,Ha\partial_0,\nabla^2,H^2a^2]\delta^4$):
+\begin{itemize}[leftmargin=14pt]
+\item \eqB{66}: inner $\delta$ only gives $[-4,-8,4,0]$; printed $[-4,-8,4,+8]$, with the first entry printed as $-4H^2a^2\square$, which is dimensionally inconsistent;
+\item \eqB{64}, $\pi\cot$ part, in units of $-i\kappa^2C_Ak\pi\cot\frac{\pi D}2$: inner $\delta$ only gives $[1,2,-1,0]$, with powers $a^2$ and $a$; printed at $D=4$ $[1,2,-1,-2]$,
+and in general $D$ the extra term is $-\frac{(D-2)(3D-8)}4H^2a^{D/2}$, with powers $a^{D/2}$ and $a^{D/2-1}$;
+\item \eqB{69}, $\delta$ term of its third line, in units of $i\kappa^2H^2/(8\pi^2)$ with $L=\ln(aa')|_{x'=x}=2\ln a$: inner $\delta$ only gives $[3L,6L-6,-3L,0]$ (the $-6$ comes from
+$\partial_0$ acting on $\ln(aa')$); printed $[3L,6L,-3L,-6L]$.
+\end{itemize}
+These differences arise from what the outer derivatives do. They are T14 targets (\eqB{64}--\eqB{66}) and T15 targets (\eqB{69}), not T02 targets.
+
+\begin{notebox}[For T14 and T15 (not T02 targets): the inner-$\delta$ localized part of the 2nd term of (B.62)]
+Localizing only the inner $\delta$ of $\partial_0\partial'_0\tztcf$ in $\kappa^2C_A\partial_0\partial'_0[i\Delta_A\,\partial_0\partial'_0\tztcf]$ gives
+$\kappa^2C_A\,\partial_0\partial'_0[i\Delta_A(x;x)\,i\delta^D]$ with $i\Delta_A(x;x)=k[-\pi\cot\frac{\pi D}2+2\ln a]\equiv\varphi(\eta)$. The identity
+$\partial_0\partial'_0[\phi(\eta,\eta')\delta(\Delta\eta)]=-\phi_d\,\partial_0^2\delta-\phi_d'\,\partial_0\delta$, with $\phi_d(\eta)=\phi(\eta,\eta)$, holds also when $\phi$
+depends on both times, e.g.\ $\ln(aa')$ (checked with test functions $u(\eta)v(\eta')$ in \texttt{check\_verifier.py}~(d)). With
+$-\partial_0^2=a^2\square+(D-2)Ha\partial_0-\nabla^2$ it gives
+\begin{equation*}
+i\kappa^2C_A\big\{\varphi(\eta)\,[a^2\square+(D-2)Ha\partial_0-\nabla^2]-2kHa\,\partial_0\big\}\delta^D(x-x').
+\end{equation*}
+Its $\pi\cot$ part has no $H^4a^2\delta^D$ term and carries $a^2\square$, $Ha\partial_0$, whereas \eqB{64} prints $a^{\frac D2}\square$, $a^{\frac D2-1}\partial_0$ and
+$-\tfrac{(D-2)(3D-8)}4H^4a^{\frac D2}$. The $2k\ln a$ part, together with the $-2kHa\partial_0$ term, is what \PB{} assigns to \eqB{69}. \eqB{66} and \eqB{69} show the same pattern
+(list above). A plausible source of the extra terms is the $\delta$ content generated when the \emph{outer} derivatives act on the other product-rule groups (see ``A further
+identity'' above). Whether they are genuine, double counted with the normal parts \eqB{77}, \eqB{82}, or absorbable is handed to T14 (\eqB{64}--\eqB{66}) and T15 (\eqB{69}).
+\end{notebox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Homogeneity rules (B.55)--(B.56) and Paper C (C.12)--(C.13)}
+
+\eqB{55} is \eqA{62} (derived above) \tztok. \eqB{56}: every bilocal object in \PB{} ($i\Delta_I$, $F$, $y$, $\delta^D(x-x')$ and their products) depends on $\vec x,\vec x'$ only
+through $\vec x-\vec x'$. Hence $\partial'_i=-\partial_i$ and $\nabla'^2=\nabla^2$ on them. $\partial^2=-\partial_0^2+\nabla^2$ is the flat $\eta^{\mu\nu}\partial_\mu\partial_\nu$ of the rescaled frame.
+The corresponding time rule fails on functions of $y$ and on factors $a$, $a'$ ($\partial'_0\neq-\partial_0$ there), and \PB{} does not state one \tztok. It does hold on
+functions of $x-x'$ alone, such as $\tztcf$ and $\delta^D(x-x')$; this is what the localizations above use. \eqA{61} is identical to \eqB{56}.
+\eqC{12} $=\eqA{62}|_{D=4}$ and \eqC{13} $=\eqA{33}$ \tztok.
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed equations}
+\label{sec:T02-compare}
+\begin{center}\small
+\begin{tabular}{@{}p{3.2cm}p{5.2cm}p{5.6cm}c@{}}
+\toprule
+Target & Printed & Derived here & \\ \midrule
+\eqA{31}--\eqA{47}, \eqA{49}, \eqA{50} & as \KW{} (I.9)--(I.28) & identical; (41) follows from (37), (42)--(46), (43) & \tztok\\
+\eqA{48}, first coeff. & $\Gamma(\frac D2-1)$ & $\Gamma(\frac D2-1)$ (recursion and $\delta$-normalization) & \tztok\\
+\eqA{48}--\eqA{50} & series & solve (43), both towers, all $n$, general $D$ & \tztok\\
+\eqA{62} = \eqB{55} & $-a^{-2}\partial_0^2-\frac{(D-2)H}a\partial_0+a^{-2}\nabla^2$ & same & \tztok\\
+\eqA{63} = \eqB{32} = \eqB{58} & $\frac{\Gamma(D/2-1)}{(4\pi)^{D/2}}(\frac4{\Delta x^2})^{\frac D2-1}=(aa')^{\frac D2-1}F$ & same & \tztok\\
+\eqA{34} vs \eqA{63} & both called $\tztcf$ & differ by $(aa')^{\frac D2-1}$ & conv.\\
+\eqB{18} & $\langle h^{\mu\nu}h_{\lambda\nu}\rangle$ (trace) & true trace of $\langle h^{\mu\nu}h_{\rho\sigma}\rangle$ & conv.\\
+\eqB{29} & $\hat g=\eta$, $\hat R=0$ & $\hat g=a^2\eta$, $\hat R=D(D-1)H^2$ & typo\\
+\eqB{30}--\eqB{46} & = \eqA{32}--\eqA{48} & identical, except \eqB{32} $=$ \eqA{63} (not \eqA{34}) & \tztok\\
+\eqB{47}--\eqB{48} & $\tztcf$ & must be $F(y)$ & conv.\\
+\eqB{56} & $\partial'_i=-\partial_i$, \dots & valid on functions of $\vec x-\vec x'$ & \tztok\\
+\eqB{59} & $i\Delta_A\equiv A(y)$ & label ($k\ln(aa')$ kept separately) & conv.\\
+\eqB{60} & $\delta^0\delta^0\,i a^{2-D}\delta^D+\dots$ & same; for $(aa')^{\frac D2-1}F$: $i\delta^D$ & \tztok\\
+\eqB{64}, \eqB{66}, \eqB{69} (final lines) & local terms & extra terms beyond the inner $\delta$ (T14, T15) & ---\\
+\eqB{175}--\eqB{176} & $\frac{\Gamma(D/2-1)}{4\pi^{D/2}\Delta x^{D-2}}$ & same & \tztok\\
+\eqC{12}, \eqC{13} & $D=4$ box; $y$ & same & \tztok\\ \bottomrule
+\end{tabular}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks \tC}
+\label{sec:T02-code}
+All scripts are in \texttt{code/T02/}; outputs are in \texttt{expected\_output/}. They were written separately from the analytic work above.
+\begin{itemize}[leftmargin=14pt]
+\item \texttt{check\_series.py}: the recursions \eqref{eq:T02-rec} for $A$, $B$, $C$, verified for \emph{symbolic} $n$ and $D$ (gammasimp of coefficient ratios) and explicitly for
+orders $0$--$6$. Also: the indicial equation; the source $(D-1)\Gamma(D-1)/\Gamma(\frac D2)$; $c_0=\Gamma(\frac D2-1)$ required (\KW's printed value fails); a negative
+control (wrong mass: fails). Independent numerics: the series are summed to $n=400$ at $D=4.6$, $3.3$ and $z=0.07$, $0.21$, and the ODE residuals are taken with
+\texttt{mp.diff}. Residuals $\lesssim10^{-28}$.
+\item \texttt{check\_tensor.py}: $P_I\!\cdot T^J=0$ ($I\ne J$) and $\sum_IP_I\!\cdot T^I=\delta_\mu^{(\alpha}\delta_\nu^{\beta)}$ in explicit components for $D=4,5,6,7$;
+$\sum_IT^I$ equals the flat \eqB{179} tensor. Negative control ($2/(D-2)$ in $T^A$): fails.
+\item \texttt{check\_rescaled.py}: \eqA{62} and \eqC{12} (general $D$, plane wave); the identity \eqref{eq:T02-conf} (general $D$); the free Lagrangian is conformal up to a total
+derivative (Euler--Lagrange operator of the difference $=0$); $\square F=\xi\hat RF$ (general $D$ via the $y$-form, and in explicit coordinates at $D=4,5$);
+\eqA{63} = \eqB{175} at random complex points with $i\delta$ ($D=4.3,5,3.7$; relative differences $\sim10^{-31}$); $y=4\sin^2(H\ell/2)$ via the embedding ($\sim10^{-29}$);
+the literal flat reading of \eqB{47} fails $D_B$ (residuals $-1.017$, $-0.512$ at $D=4,5$).
+\item \texttt{check\_delta.py}: the kink lemma (SymPy with $|u-v|$; no $\delta$ in mixed space-time or space-space derivatives of $y$). Nascent-$\delta$ numerics: the integral of
+$\mathcal S_\delta$ against $e^{-r^2}$, divided by the predicted coefficient, for $F$, $A$ (leading and subleading terms), $B$, $C$ (truncated series) and
+$(aa')^{\frac D2-1}F$, at $D=4.2,5,3.6$, $a=1.7,0.6$, and $\delta=10^{-2},10^{-3},10^{-4}$. The ratios approach $1$ with deviation $O(\delta)$ (e.g.\ $0.99977$ at
+$\delta=10^{-4}$, $D=4.2$). This confirms $i a^{2-D}$ and $i$, including the $a$-dependence. Also: the three routes in symbolic form; with \KW's printed $c_0$ the coefficient
+would be $2i a^{2-D}/(D-2)$.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} recomputes all of the above targets from \texttt{printed\_inputs.py} and reproduces them. A propagation example for a
+changed leading coefficient is included.
+\item \texttt{check\_verifier.py} (verification pass, by other routes): (a) the tensor algebra and $\sum_IT^I=$ \eqB{179} tensor for \emph{symbolic} $D$ by rotation blocks, with
+a negative control; (b) the $B$, $C$ series (with $\tztcf\to F$) against the ${}_2F_1$ Bunch--Davies forms (relative difference $7\times10^{-40}$), and $A(y)$ against the massless
+limit of the massive propagator (constant difference; \KW's first coefficient fails); (c) the $\delta$ coefficients $i\,a^{2-D}$ and $i$ from the mode Wronskian, including a
+numerical $B$-type Hankel mode; (d) the test-function identity for $\partial_0\partial'_0[\phi(\eta,\eta')\delta]$ and the inner-$\delta$ parts of the 2nd and 9th terms of \eqB{62}
+and of the $\delta$ term of \eqB{69}, compared with the printed \eqB{64}, \eqB{66}, \eqB{69} (hand-off to T14, T15).
+\item \texttt{check\_seq.py} (sequential pass; does not use the recursions): (a) the truncated printed series \eqA{48}--\eqA{50} ($\tztcf\to F$, five terms per tower)
+inserted into $\tztL-\mu$ by explicit differentiation of $z^{1-D/2}P(z)+Q(z)$, symbolic $D$: both towers close, and $A$ gives the source $(D-1)\Gamma(D-1)/\Gamma(\frac D2)$;
+(b) negative controls (\KW's first coefficient; $B$ without $F$; $B$ with $\mu=0$) fail; (c) T01's physical operator on $a^{1-D/2}g$ equals $a^{\frac D2-1}\partial^2g$
+(symbolic $D$); (d) \eqA{63} $=$ \eqB{175} at timelike complex points with $i\delta$ ($D=4.3,3.7$, 30 digits), and the kink-formula coefficients $i\,a^{2-D}f$ and $i$ (symbolic $D$).
+\end{itemize}
+\emph{Limits of the checks:} the general-$D$ tensor algebra is checked by hand and in code by the block method; the explicit-component check covers $D=4$--$7$. The nascent-$\delta$
+checks and the closed-form comparisons are numerical at sample points. The operator \eqA{37} itself was not derived, and the constant $-\pi\cot(\frac{\pi D}2)\Gamma(D-1)/\Gamma(\frac D2)$
+of \eqA{48} is inherited from \KW{} (prior finding D4), not re-derived.
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags concerning T02: rulings}
+\label{sec:T02-flags}
+The reader flags were read only after the checks above. Rulings:
+\begin{itemize}[leftmargin=14pt]
+\item \textbf{\PA{} flag 24, first item} ($\tztcf$ denotes both \eqA{34} and \eqA{27}/\eqA{63}). \emph{Confirmed as a notation clash; not an error} (convention).
+\PA{} uses $F$ in \eqA{49}--\eqA{50} and $(aa')^{\frac D2-1}F$ in \eqA{63}--\eqA{65}; by T01's frame map these are the physical- and rescaled-frame propagators.
+No numerical consequence within T02. (The second item, $x$ for both a point and $y/4$, is notation only; T02 uses $z=y/4$.)
+\item \textbf{\PA{} flag 14} ($k\ln(aa')$ dropped in \eqA{64}; contact terms of $\partial_0\partial'_0$, $\partial_0^2\partial_0'^2$ on $A$, $B$, $C$). The $\ln$ part: \emph{not an error}.
+Every $i\Delta_A$ term of \eqA{60} contains $\nabla^2$ or $\partial^2\partial'^2$, and these annihilate $f(\eta)+g(\eta')$. Contact terms: T02 fixes their form,
+$[\partial_0\partial'_0\,i\Delta_I]_{\rm sing}=i\,a^{2-D}\delta^D=-[\partial_0^2\,i\Delta_I]_{\rm sing}$, with none in mixed time-space or space-space pairs. Whether they
+vanish when multiplied by $F$ at coincidence (zero in dimensional regularization) is a T04 target. Within T02: not an error.
+\item \textbf{\PB{} notation clashes, \eqB{29}.} \emph{Confirmed error (typo)}, with no propagation: as printed, $D_A=D_B=D_C=\partial^2$ and the graviton propagator would be the
+flat \eqB{179}, which contradicts \eqB{33}, \eqB{45}--\eqB{51}, \eqB{55}.
+\item \textbf{\PB{} notation clashes, $\tztcf$ in \eqB{47}--\eqB{48}.} \emph{Confirmed as a notation clash} (convention): it must read $F(y)$. With \eqB{32}'s meaning,
+$D_B$ fails away from coincidence. No downstream value changes: coincidence limits are unchanged, and \PB{} writes $B(y)$, $C(y)$ explicitly where they are used.
+\item \textbf{\PB{} notation clashes, \eqB{18}.} \emph{Not an error in substance} (convention). The repeated $\nu$ gives the $\nu$-trace of the definition, a true identity
+copied verbatim from \eqA{20}; as a definition of the full propagator the indices should be free.
+\item \textbf{\PB{} extra local terms in \eqB{64} and \eqB{66}}, and \textbf{equation-level typos ``(66): $-4H^2a^2\square$'', ``(69): intermediate shows only the $\delta$ part''.}
+What T02 can rule on is \emph{confirmed}: the rule itself is correct (coefficient $i$ for $(aa')^{\frac D2-1}F$, $i\,a^{2-D}$ for $F$, $A$, $B$, $C$), and \PB{} uses the coefficient
+$i$ (\eqB{65}, third line of \eqB{69}). Localizing only the inner $\delta$ gives no $H^2a^2\delta$ term in \eqB{64}, \eqB{66} and no $-6\ln(aa')H^2a^2$ in \eqB{69}, but it gives a
+$-6Ha\partial_0$ in \eqB{69} that is not printed (list in Sec.~\ref{sec:T02-delta}). The first term of \eqB{66}, $-4H^2a^2\square$, has the wrong dimension relative to the other
+terms. The final local lines are T14 (\eqB{64}--\eqB{66}) and T15 (\eqB{69}) targets; T02 marks them \emph{undetermined}.
+\item \textbf{\PB{} organization difference from \KW{}} (the $\partial_0^2 i\Delta_A$ of the 2nd term; dimensional-regularization vanishing of $\partial\,\tztcf$ at coincidence).
+T02 supplies the premises: $\tztcf=(aa')^{\frac D2-1}F$ and all its derivatives are pure powers $\Delta x^{-(D-2)-j}$ at coincidence, so they vanish in dimensional
+regularization, except for the $\delta$ content fixed by \eqref{eq:T02-rule}. The bookkeeping in \eqB{62}--\eqB{71} is T14/T15's.
+\item \textbf{\PB{} ``nontrivial checks are weak'', check through \eqB{179}.} Not a T02 target. T02 supplies the premise: $T^A+T^B+T^C$ equals the flat de~Donder tensor of
+\eqB{179} for symbolic $D$. The check itself belongs to the global checks.
+\end{itemize}
+Flags on \PA{} \eqA{51}, \eqA{58}, \eqA{60} (flag 20) and \PB{} \eqB{53} concern coincidence limits and 4-point terms (T03, T13), not T02 targets.
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\begin{center}\small
+\begin{tabular}{@{}p{4.4cm}p{2.2cm}p{7.6cm}@{}}
+\toprule
+Target & Verdict & Remark \\ \midrule
+\eqA{31}--\eqA{50} vs \KW & confirmed & identical except the corrected first coefficient of (48); (37) used as given \\
+\eqA{48} first coefficient & confirmed & corrects \KW{} typo C4 \\
+\eqA{41}--\eqA{46} & confirmed & tensor algebra, general $D$ by hand and in code (blocks); $D=4$--$7$ components \\
+\eqA{48}--\eqA{50} solve \eqA{43} & confirmed & both towers, symbolic $n$ and $D$; ${}_2F_1$ closed forms \\
+\eqA{62}, \eqB{55}, \eqC{12} & confirmed & \\
+\eqA{63}, \eqB{32}, \eqB{58} & confirmed & flat Feynman propagator of $\tilde\phi$ \\
+\eqA{34} vs \eqA{63} ($\tztcf$) & convention & two meanings; no numerical consequence found \\
+\eqB{18} & convention & repeated $\nu$: a true trace of the definition (verbatim \eqA{20}); full definition has free indices \\
+\eqB{29} & typo & must be $a^2\eta$, $D(D-1)H^2$; printed form gives flat propagators \\
+\eqB{30}--\eqB{46} & confirmed & verbatim \eqA{32}, \eqA{33}, \eqA{35}--\eqA{48}; \eqB{32} is \eqA{63}, not \eqA{34} \\
+\eqB{47}--\eqB{48} ($\tztcf$) & convention & must read $F(y)$; literal reading violates \eqB{41} \\
+\eqB{56} & confirmed & on functions of $\vec x-\vec x'$ \\
+\eqB{59} & convention & label; $k\ln(aa')$ kept in (ii) \\
+\eqB{60} (on $i\Delta_A$) & confirmed & \KW{} (I.52); three routes, numerics, mode Wronskian \\
+\eqB{60} applied to $\tztcf$ & confirmed & coefficient only: product rule on $F$, net $i\delta^D$; evidence \eqB{65}, third line of \eqB{69} \\
+\eqB{64}, \eqB{66}, \eqB{69}: final local lines & not assessed here & extra terms not produced by the inner $\delta$; T14, T15 targets \\
+\eqB{175}--\eqB{176} & confirmed & \\
+\eqC{13} & confirmed & = \eqA{33} \\
+Sequential pass & no inherited errors & no T01 ledger entry enters a T02 input; T01's frame statement agrees with \eqA{63}, \eqA{34} \\ \bottomrule
+\end{tabular}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\begin{itemize}[leftmargin=14pt]
+\item Read: the T02 entry of the plan; the structural maps; the prior Task~8 (Ch.~3) text and \texttt{check\_52.py}, \texttt{check\_coincidence.py}. Rendered pages:
+\PA{} p.~5, 6, 8; \PB{} p.~4--10, 29, 30; \PC{} p.~3; \KW{} p.~124005-2, -3. The plan's risk list and the reader flags were consulted only after the derivation
+(the item on extra local terms in \eqB{64} led to the T14 note above).
+\item By hand: the comparison table; the tensor algebra \eqref{eq:T02-TX}; the recursions \eqref{eq:T02-rec} and their closed-form ratios; \eqA{62}; the conformal identity;
+\eqref{eq:T02-flatnorm}; the kink lemma and \eqref{eq:T02-coef}; routes (i)--(iii); the evidence from \eqB{65}, \eqB{69}; the T14 note.
+\item Code (Python 3, SymPy 1.14, mpmath 1.3): \texttt{check\_series.py} (3\,s), \texttt{check\_tensor.py} (13\,s), \texttt{check\_rescaled.py} (1\,s), \texttt{check\_delta.py}
+(14\,s), \texttt{derived.py} (2\,s). All outputs agree with the analytic results.
+\item Verification pass (adversarial, separate from the derivation). The pages were re-rendered (\PA{} p.~2--9, \PB{} p.~4--11, 29--30, \PC{} p.~3, \KW{} p.~124005-2, -3), and
+\eqB{64}, \eqB{66}, \eqB{69} were read at 400\,dpi. All scripts were re-run, and every output reproduced exactly. New: \texttt{check\_verifier.py} (3\,s) and the block form of the tensor algebra.
+Corrections made in this pass: \eqB{32} $=$ \eqA{63} (not \eqA{34}); \eqB{18} reclassified from typo to convention; ``iff'' weakened to ``if'' before \eqref{eq:T02-TX}; the
+verdict on \eqB{60} as applied to $\tztcf$ restricted to the coefficient, since the final lines of \eqB{64}, \eqB{66}, \eqB{69} contain extra terms (T14, T15); the time rule
+of \eqB{56} qualified.
+\item Sequential pass (with the ledger of T01). Checked the four T01 entries against the T02 inputs (none enters). Re-rendered \PA{} p.~5, 6, 8, \PB{} p.~4--9, 29 and
+\PC{} p.~3 and re-read \eqA{27}, \eqA{31}--\eqA{50}, \eqA{62}--\eqA{64}, \eqB{18}, \eqB{29}--\eqB{48}, \eqB{55}--\eqB{60}, \eqB{175}--\eqB{176}, \eqC{12}--\eqC{13}: all as quoted.
+By hand, re-derived the recursions (including $\tztL z^s$), the indicial relation fixing $c_0$, the source $k(D-1)H^2$ of $\square k\ln(aa')$, \eqA{62}, the kink lemma and the
+nascent-$\delta$ integral $\pi^{D/2}/\Gamma(\frac D2)$, and the flat normalization \eqref{eq:T02-flatnorm}. Wrote \texttt{check\_seq.py} (2\,s) by routes that avoid the
+recursions, added \texttt{CORRECTED\_INPUTS} to \texttt{printed\_inputs.py} and the corrected-input re-run to \texttt{derived.py}, and re-ran all scripts one at a time
+(every expected output reproduced exactly). Ruled on the reader flags (Sec.~\ref{sec:T02-flags}). Rephrased forward references to later tasks as hand-offs.
+\end{itemize}

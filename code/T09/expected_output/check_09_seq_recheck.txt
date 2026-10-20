@@ -1,0 +1,10 @@
+(a) local part of (114) from (106)+(113) equals 4/((D-2)(D-1)D) B^2 - 4/((D-1)D) B: True
+(b) 1/24 B (113)_nonlocal equals derived (114'): True
+    derived minus printed (114), times 4^D: 2*B**2*Ls/3 - B**2*Zs/6 - B*Ls/3 + B*Zs/6 - Ls/3 + Zs/6
+(c) nonlocal (112)           gives y^-2 at x!=x': True
+(c) nonlocal (113)           gives y^-3 at x!=x': True
+(c) nonlocal (114') derived  gives y^-4 at x!=x': True
+(c) printed (114) gives y^-4: False ; residual = (-10*y**2*log(y) + 20*y**2*log(2) + 15*y**2 + 56*y + 128)/(384*y**3)
+(d) (115): True
+(d) (150): True
+(d) (116): True

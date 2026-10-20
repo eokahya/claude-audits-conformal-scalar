@@ -1,0 +1,11 @@
+(77) first line (coefficient 4(D^2-1))               residual coefficients = 0
+(77) last line as printed, 8(D^2-1)                  residual coefficients = {-2: -4*c**2*p*q*(D - 1)*(D + 1)*(q - 1)*(p + 2*q - 5)/((p + q - 3)*(p + q - 2))}
+   printed residual + 4(D^2-1)c^2(J12+J23)           residual coefficients = 0
+(78)                                                 residual coefficients = 0
+(78) rebuilt from printed 8(D^2-1) [should fail]     residual coefficients = {-2: -4*c**2*p*q*(D - 1)*(D + 1)*(q - 1)*(p + 2*q - 5)/((p + q - 3)*(p + q - 2))}
+(79) for f = y^s                                     residual coefficients = 0
+Table V rows (zeta: I4, gamma1, eps1)                residual coefficients = 0
+radial-Laplacian formula vs Cartesian, D=4: difference = 0
+radial-Laplacian formula vs Cartesian, D=5: difference = 0
+radial-Laplacian formula vs Cartesian, D=6: difference = 0
+PASS: (77) line 1, (78), (79), Table V hold for symbolic D,p,q; printed 8(D^2-1) in (77) does not.

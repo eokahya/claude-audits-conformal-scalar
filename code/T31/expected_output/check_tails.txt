@@ -1,0 +1,12 @@
+printed Table I                    tails direct (T_lam, T_om) = (18/5, -27/5);  closed formula = (18/5, -27/5);  agree: True
+printed Table II                   tails direct (T_lam, T_om) = (0, -11/2);  closed formula = (0, -11/2);  agree: True
+printed Table III                  tails direct (T_lam, T_om) = (0, -192);  closed formula = (0, -192);  agree: True
+corrected Table I' [V5]            tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+corrected Table I' [V5b]           tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+corrected Table II' [R]            tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+corrected Table II' [canonical]    tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+corrected Table III' [canonical]   tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+corrected Table III' [R3]          tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+corrected Table III' [R2]          tails direct (T_lam, T_om) = (0, 0);  closed formula = (0, 0);  agree: True
+printed Table I minus V5 (rows 7, 8: -(9/5) h at N = 1, +(9/5) h at N = 0): tails (18/5, -27/5) -> raw a-terms a[-18/5 ln a + 81/5];  x 1/144: a[-1/40 ln a + 9/80]  (= printed Table VIII Total)
+ALL TAILS AGREE

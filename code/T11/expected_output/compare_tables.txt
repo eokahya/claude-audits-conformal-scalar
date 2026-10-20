@@ -1,0 +1,132 @@
+== (1) printed-vs-printed bookkeeping ==
+  row sum = printed Total, I: H^4a^2       : True
+  row sum = printed Total, II: a^2Box^2    : True
+  row sum = printed Total, II: H^2a^2Box   : True
+  row sum = printed Total, II: H^2nabla^2  : True
+  row sum = printed Total, III: Ha d0 Box  : True
+  row sum = printed Total, III: H^3a d0    : True
+  printed d3 closed form = kt^2/k^2 * printed Table I Total * Gamma/((D-4)(D-3)): True
+  printed d4 closed form = kt^2/k^2 * printed Table II col.3 Total * ...: True
+  d2 from printed Table II col.2 Total, D->4: {-1: 0, 0: 7/80}  printed 7/80
+  Laurent of printed d3 closed form: {-1: 3/40, 0: 1021/3600 - 3*EulerGamma/80}  printed: {-1: 3/40, 0: 1021/3600 - 3*EulerGamma/80}  equal: True
+  Laurent of printed d4 closed form: {-1: 2/9, 0: -59/540 - EulerGamma/9}  printed: {-1: 2/9, 0: -59/540 - EulerGamma/9}  equal: True
+  printed Table III col.2 Total, header sign (+i kappa-tilde^2), D->4: {-1: 0, 0: 9/40}  -> printed (123) +9/40 uses the header sign
+
+== (2) derived vs printed: Tables I-III ==
+  alpha   I: H^4a^2        printed D**2*(D + 2)*(D + 4)/(32*(D - 2)*(D + 1))
+                                    derived -D**2*(D + 2)*(D + 4)/(32*(D + 1))
+                                    printed - derived = D**2*(D - 1)*(D + 2)*(D + 4)/(32*(D - 2)*(D + 1))
+  gamma1  I: H^4a^2        printed D*(D**5 - 35*D**4 + 67*D**3 - 2*D**2 - 264*D - 64)/(32*(D - 2)*(D + 1))
+                                    derived (D**7 - 49*D**6 + 164*D**5 + 908*D**4 - 5632*D**3 + 7424*D**2 + 3904*D - 7680)/(64*(D - 2)*(D + 1))
+                                    printed - derived = -(D**7 - 51*D**6 + 234*D**5 + 774*D**4 - 5628*D**3 + 7952*D**2 + 4032*D - 7680)/(64*(D - 2)*(D + 1))
+  gamma2  I: H^4a^2        printed (2*D**6 + 35*D**5 - 108*D**4 - 144*D**3 + 384*D + 704)/(8*(D - 2)**2*(D + 1))
+                                    derived -(D**7 - 57*D**6 + 506*D**5 - 2146*D**4 + 4576*D**3 - 1864*D**2 - 5712*D + 4480)/(8*(D - 2)**2*(D + 1))
+                                    printed - derived = (D**7 - 55*D**6 + 541*D**5 - 2254*D**4 + 4432*D**3 - 1864*D**2 - 5328*D + 5184)/(8*(D - 2)**2*(D + 1))
+  gamma2  III: H^3a d0     printed (D**4 + 12*D**3 - 5*D**2 - 64*D - 232)/((D - 2)*(D + 1))
+                                    derived (D**4 + 12*D**3 - 17*D**2 - 40*D - 136)/((D - 2)*(D + 1))
+                                    printed - derived = 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+  entries compared: 39, mismatches: 4
+  Total I: H^4a^2        DIFFERS:
+                               printed (D**7 - 29*D**6 + 282*D**5 - 540*D**4 - 856*D**3 + 224*D**2 + 1664*D + 3328)/(32*(D - 2)**2*(D + 1))
+                               derived (D - 4)*(D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)/(64*(D - 2)**2*(D + 1))
+  Total II: a^2Box^2     agrees
+  Total II: H^2a^2Box    agrees
+  Total II: H^2nabla^2   agrees
+  Total III: Ha d0 Box   agrees
+  Total III: H^3a d0     DIFFERS:
+                               printed (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 356*D + 400)/(8*(D - 2)*(D + 1))
+                               derived (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)*(D + 1))
+  derived Table I Total at D = 4: 0   (printed: 54/5 )
+
+== (119) ==
+  prefactor printed = derived: True
+  H4a2      printed -D**2*(D - 2)**2       derived D**2*(D - 2)**3        DIFFERS (ratio -1/(D - 2))
+  a2Box2    printed 16*D - 32              derived 16*(D - 2)             ok
+  H2a2Box   printed -8*(D - 4)*(D - 2)**2  derived -8*(D - 4)*(D - 2)**2  ok
+  H2Lap     printed D*(16*D - 32)          derived 16*D*(D - 2)**2        DIFFERS (ratio 1/(D - 2))
+  Ha_d0Box  printed 32*(D - 2)**2          derived 32*(D - 2)**2          ok
+  H3a_d0    printed -8*(D - 2)**4          derived -8*(D - 2)**4          ok
+
+== (124)-(127) ==
+  d1 derived closed form: 0
+     Laurent (pole, finite): 0 , 0
+  d2 derived closed form: (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1))
+     Laurent (pole, finite): 0 , 7/80
+  d3 derived closed form: (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(4096*(D - 3)*(D - 1)**2*(D + 1))
+     Laurent (pole, finite): 0 , 47/80
+  d4 derived closed form: (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)*gamma(D/2)/(64*(D - 4)*(D - 3)*(D - 1)**3*(D + 1))
+     Laurent (pole, finite): 2/9 , -59/540 - EulerGamma/9
+  printed: d1 = 0, d2 = 7/80 + O(D-4), d3 = 3/(40(D-4)) + 1021/3600 - 3gamma/80, d4 = 2/(9(D-4)) - 59/540 - gamma/9
+  derived d3 closed form vs printed: DIFFERENT ;  derived d3 - printed d3 Laurent: {-1: -3/40, 0: 3*EulerGamma/80 + 547/1800}
+  derived d4 closed form vs printed: equal
+  d2 exact closed form (paper gives only the D=4 value): (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1))
+
+== (123) ==
+  finite d0 term, (91) sign, D->4: coefficient of i kappa^2 (H^3a/16pi^2) d0 delta^4 = -7/40    printed: +9/40
+  with the printed Table III Total and the (91) sign it would be -9/40
+  exact D: d0 term = s91 (D-2) d2  ->  -i kappa^2 d2 H^2 [a^2 Box + (D-2) H a d0] delta^D = -i kappa^2 d2 H^2 d^2 delta^D;  residual: 0
+  signs given (91): d-terms -1 (printed -1);  Table IV -1 (printed +1);  d0 term sign -1 (printed +1)
+  four-point term: as (59), coefficient 2 (printed 2)
+  (59) bracket sum = 6 ; first line (i kappa-tilde^2/3) x 6 = 2 i kappa-tilde^2 = i kappa^2/72 at D=4, last line 2 i kappa^2: the lines differ by 144 (owner T03; (21) prefactor 32(D-1)/(D-2) kappa-tilde^2 = kappa^2/3 at D=4 supports the last line)
+
+== (3) sequential pass: corrected inputs (T04-1 norm91 = 4; T07-1/T08 Table XVI Total) ==
+  NEW        alpha   I: H^4a^2        printed D**2*(D + 2)*(D + 4)/(32*(D - 2)*(D + 1)) | derived (corrected inputs) -D**2*(D + 2)*(D + 4)/(32*(D + 1))
+  NEW        gamma1  I: H^4a^2        printed D*(D**5 - 35*D**4 + 67*D**3 - 2*D**2 - 264*D - 64)/(32*(D - 2)*(D + 1)) | derived (corrected inputs) (D**7 - 49*D**6 + 164*D**5 + 908*D**4 - 5632*D**3 + 7424*D**2 + 3904*D - 7680)/(64*(D - 2)*(D + 1))
+  NEW        gamma2  I: H^4a^2        printed (2*D**6 + 35*D**5 - 108*D**4 - 144*D**3 + 384*D + 704)/(8*(D - 2)**2*(D + 1)) | derived (corrected inputs) -(D**7 - 57*D**6 + 506*D**5 - 2146*D**4 + 4576*D**3 - 1864*D**2 - 5712*D + 4480)/(8*(D - 2)**2*(D + 1))
+  NEW        gamma2  III: H^3a d0     printed (D**4 + 12*D**3 - 5*D**2 - 64*D - 232)/((D - 2)*(D + 1)) | derived (corrected inputs) (D**4 + 12*D**3 - 17*D**2 - 40*D - 136)/((D - 2)*(D + 1))
+  INHERITED  eps1    II: H^2nabla^2   printed (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/((D - 2)*(D - 1)*(D + 1)) | derived (corrected inputs) (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/((D - 2)*(D - 1)*(D + 1))  [T07-1]
+  Total I: H^4a^2        NEW                corrected: (D - 4)*(D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)/(64*(D - 2)**2*(D + 1))
+  Total II: a^2Box^2     confirmed          corrected: 0
+  Total II: H^2a^2Box    confirmed          corrected: (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)**2*(D + 1))
+  Total II: H^2nabla^2   INHERITED [T07-1]  corrected: 3*(D - 4)*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)/((D - 2)**2*(D - 1)*(D + 1))
+  Total III: Ha d0 Box   confirmed          corrected: 0
+  Total III: H^3a d0     NEW                corrected: (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)*(D + 1))
+  entries: new 4, inherited 1
+  d_i (A convention, units H^(D-4)/(4pi)^(D/2)), corrected inputs:
+    d1 = 0   Laurent {-1: 0, 0: 0}
+    d2 = (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1))   Laurent {-1: 0, 0: 7/20}
+    d3 = (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(1024*(D - 3)*(D - 1)**2*(D + 1))   Laurent {-1: 0, 0: 47/20}
+    d4 = 3*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)*gamma(D/2)/(16*(D - 3)*(D - 1)**3*(D + 1))   Laurent {-1: 0, 0: -17/90}
+    d5 = 0   Laurent {-1: 0, 0: 0}
+    d6 = (D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1))   Laurent {-1: 0, 0: 7/10}
+  printed: d2 = 7/80, d3 = 3/(40(D-4)) + 1021/3600 - 3 gamma/80, d4 = 2/(9(D-4)) - 59/540 - gamma/9
+  d2: printed value reproduced with the printed normalization; x4 from T04-1 (inherited)
+  d3: pole removed already with the printed inputs (NEW: Table I entries); x4 from T04-1
+  d4: printed value reproduced with the printed inputs; pole removed by the T07-1 correction (INHERITED)
+  H^2 sector: d6 - (D-2) d2 = 0 ; remainder after the corrected counterterm vertices: {'a2Box2': 0, 'H2a2Box': 0, 'H4a2': 0, 'H2Lap': 0, 'Ha_d0Box': 0, 'H3a_d0': 0}
+  with the printed vertex (95) the S6 remainder would be -7/10 i kappa^2 (H^3 a/16pi^2) d0 delta^4 (printed (123): +9/40)
+  Table IV enters -iM^2 as -4 kappa~^2 H^4/(4 pi)^4 x [Table IV entries] (entries = bracket coefficients); moot: the correct Table IV is zero pointwise (T08-1) (printed: + Table IV)
+  resumed pass (T08-1): zero (T08-1; bracket of (66) = 0 identically for x != x' at D = 4, exact: check_bracket_D4.py).  The corrected Table IV vanishes pointwise; as a distribution it is a local term L_hidden
+  classification: the complete D = 4 kernel of the CC-CC 3-point part (L_T11 + L_hidden) lies in span{V[P2] = H^2 d^2 delta, V[P3] = H^4 a^2 delta, V[P4] = H^2 Lap delta}: x<->x' symmetry + no H^0 (flat) local part + dilatation/E(3) covariance (check_bracket_D4.py (B), seq_check.py (2), check_flat_limit.py).  All are absorbed by finite shifts of c2, c3, c4: no divergence, no nonlocal term and no counterterm-independent finite term (no H^3 a d0 delta^4 term) survives
+  Paper A after renormalization: only the arbitrary Delta c family (the 4-point term (59) is of c3 form)
+
+== verdicts (also in expected_output/verdicts.json) ==
+  (117)                                                        confirmed
+  (118)                                                        confirmed
+  (119) terms 1-4 and prefactor                                confirmed
+  (119) term 5 [16(D-2)D -> 16D(D-2)^2]                        typo (new, T11-1)
+  (119) term 6 [-(D-2)^2 D^2 -> +D^2(D-2)^3]                   absorbable (new, T11-2)
+  Table I alpha                                                absorbable (new, T11-2)
+  Table I beta1, beta2                                         confirmed
+  Table I gamma1, gamma2                                       absorbable (new, T11-3)
+  Table I Total                                                absorbable (new, T11-3): factor (D-4), no pole
+  Table II col.1 and col.2 (16 entries, 2 Totals)              confirmed
+  Table II col.3 alpha, gamma1, gamma2, eps2, eps3             confirmed
+  Table II col.3 eps1 entry and col.3 Total                    consistent with the printed Table XVI Total; inherited from T07-1 (absorbable)
+  Table III col.1 (5 entries, Total 0)                         confirmed
+  Table III col.2 alpha, beta1, beta2, gamma1                  confirmed
+  Table III col.2 gamma2 and Total                             substantive (new, T11-4)
+  argument after (119): (94) contribution vanishes             typo (new, T11-6): conclusion confirmed exactly in D; stated reason wrong (a^2 Box^2 -> d^4 is Poincare invariant); correct reason: no H-independent local term, since the flat (n = 0) part of the CC-CC integrand is the flat propagator times a contact term
+  p. 12: Table III col.1 sums to 0, col.2 finite               confirmed (forced by x<->x' symmetry, d1 = 0, finite d2); "non-permitted": inherited from T10-5
+  (123) local part: structure and sign of the d_i terms        confirmed (sign of (91)); values see (124)-(127)
+  (123) finite term (9 i kappa^2/40)(H^3a/16pi^2) d0 delta^4   substantive (new, T11-4: the value comes from the faulty Table III gamma2 entry); its + sign is T11-5 (typo); factor T04-1 and vertex T10-4 inherited.  No counterterm-independent H^3 a d0 delta^4 term exists in any representation (classification of the local terms)
+  (123) + Table IV                                             typo (new, T11-5): sign opposite to (91) (factor 4 inherited from T04-1); moot, since the correct Table IV is zero pointwise (T08-1)
+  Tables I-III captions "All terms are multiplied by +i kappa~^2 ..." typo (new, part of T11-5): each entry enters -iM~^2 with -4 kappa~^2 x (i H^(D-4) Gamma(D/2)/((4pi)^(D/2)(D-4)(D-3))) (sign new; factor 4 from T04-1)
+  (123) four-point term                                        confirmed (as (59))
+  (124) d1 = 0                                                 confirmed
+  (125) d2 = 7/80                                              confirmed in the printed normalization; 7/20 with T04-1 (inherited)
+  (126) d3 closed form and Laurent expansion                   absorbable (new, T11-3): 47/80 (printed normalization), 47/20 with T04-1; no pole
+  (127) d4 closed form and Laurent expansion                   confirmed for the printed inputs; inherited from T07-1 and T04-1: -17/90, no pole
+  (128) c_i = -d_i + Delta c_i                                 convention (inherited from T10-6); with the corrected inputs all d_i of the CC-CC part are finite, so no divergent counterterm is needed for it
+  (129)                                                        inherits T11-4 (d0 term), T11-5 (signs), T10-3, T10-4 (Delta c1, Delta c2 families), T04-1 and T08-1 (Table IV); with the corrected inputs only the arbitrary Delta c family remains
+  local terms of the CC-CC 3-point part (T08-1 consequence, resumed pass) derived: no pole in any structure (explicit, exact in D); the complete D = 4 kernel lies in span{H^2 d^2, H^4 a^2, H^2 Lap} delta^4 (x<->x' symmetry, no H^0 part, dilatation), i.e. it is absorbed by finite shifts of c2, c3, c4

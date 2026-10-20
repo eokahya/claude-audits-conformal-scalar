@@ -1,0 +1,156 @@
+T33 sequential pass: corrected tables, full k dependence through k^8; coefficients a^-m (ln a)^j k^n, m <= 3; units kappa^2 u0(0,k) H^4/(4pi)^2, nu included, H = 1
+[assembled in 41 s]
+=== (P1)-(P3): totals of every representation versus the flat representation ===
+Table I' [V5]: violations 0; growing terms 0; non-falling part: k^0 ln^0a: 161/60  (T31 (54) constant 161/60) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=0: 161/60; n=1: 161*I/60; n=2: -67/72; n=3: -13*I/360
+Table I' [V5b]: violations 0; growing terms 0; non-falling part: k^0 ln^0a: -277/180  (T31 (54) constant -277/180) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=0: -277/180; n=1: -277*I/180; n=2: 37/72; n=3: I/1080
+Table II' [R]: violations 0; growing terms 0; non-falling part: k^0 ln^0a: -265/6  (T31 (54) constant -265/6) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=0: -265/6; n=1: -319*I/6; n=2: 269/12 -10 ln a; n=3: 259*I/36 -10*I ln a
+Table II' [canonical]: violations 0; growing terms 0; non-falling part: k^0 ln^0a: 5/2  (T31 (54) constant 5/2) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=0: 5/2; n=1: -13*I/2; n=2: 97/4 -10 ln a; n=3: 295*I/12 -10*I ln a
+Table III' [canonical]: violations 0; growing terms 0; non-falling part: 0  (T31 (54) constant 0) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=1: 8*I/3; n=2: -4; n=3: -8*I/9
+Table III' [R3]: violations 0; growing terms 0; non-falling part: 0  (T31 (54) constant 0) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=1: 8*I/3; n=2: -4; n=3: -8*I/9
+Table III' [R2]: violations 0; growing terms 0; non-falling part: k^0 ln^0a: 797/72  (T31 (54) constant 797/72) -> OK
+      diagonal (contact) coefficients a^-n k^n: n=0: 797/72; n=1: 989*I/72; n=2: -457/48; n=3: -425*I/144
+=== off-diagonal coefficients (representation independent) a^-2 k^n and a^-3 k^n, n != m ===
+   kinetic: a^-2: k^0: -9; k^1: -18*I; k^3: -4*I; k^4: 2; k^5: 46*I/45; k^6: -13/30; k^7: -16*I/105; k^8: 43/945
+            a^-3: k^0: -18; k^1: -27*I; k^2: 28; k^4: 0; k^5: -16*I/15; k^6: 32/45; k^7: 23*I/70; k^8: -38/315
+   cross: a^-2: k^0: 2; k^1: 4*I; k^3: -4*I/3; k^4: 2/3; k^5: 4*I/15; k^6: -4/45; k^7: -8*I/315; k^8: 2/315
+            a^-3: k^0: 4/3; k^1: 2*I; k^2: -4/3; k^4: 0; k^5: -2*I/45; k^6: 4/135; k^7: 4*I/315; k^8: -4/945
+=== (P4) single rows: non-falling (a^0) and growing terms, k^0..k^3 ===
+--- Table II' [R]
+   (aa')^3 Box^3/H^2                  growing: -
+                                      a^0    : k^0 ln^0a: -14 + 8*pi**2/9, k^0 ln^1a: 28/3, k^0 ln^2a: -4/3, k^1 ln^0a: 12*I, k^1 ln^1a: -8*I/3, k^2 ln^0a: -100/27, k^2 ln^1a: 8/9, k^3 ln^0a: -100*I/81, k^3 ln^1a: 8*I/27
+   (aa')^3 Box^2                      growing: -
+                                      a^0    : k^0 ln^0a: 196/3 - 112*pi**2/9, k^0 ln^1a: -196/3, k^0 ln^2a: 56/3, k^1 ln^0a: -308*I/3, k^1 ln^1a: 112*I/3, k^2 ln^0a: 812/27, k^2 ln^1a: -112/9, k^3 ln^0a: 812*I/81, k^3 ln^1a: -112*I/27
+   (aa')^3 H^2 Box                    growing: -
+                                      a^0    : k^0 ln^0a: -1511/6 + 209*pi**2/9, k^0 ln^1a: 359/2, k^0 ln^2a: -209/6, k^1 ln^0a: 1495*I/6, k^1 ln^1a: -209*I/3, k^2 ln^0a: -4067/54, k^2 ln^1a: 209/9, k^3 ln^0a: -4067*I/162, k^3 ln^1a: 209*I/27
+   (aa')^3 H^4                        growing: -
+                                      a^0    : k^0 ln^0a: 317/2 - 35*pi**2/3, k^0 ln^1a: -247/2, k^0 ln^2a: 35/2, k^1 ln^0a: -317*I/2, k^1 ln^1a: 35*I, k^2 ln^0a: 881/18, k^2 ln^1a: -35/3, k^3 ln^0a: 881*I/54, k^3 ln^1a: -35*I/9
+   (aa')^2(a^2+a'^2) Box^3/H^2        growing: k^0 a^1 ln^0a: -6, k^0 a^1 ln^1a: 4/3, k^1 a^1 ln^0a: -8*I/3, k^1 a^1 ln^1a: 2*I/3, k^2 a^1 ln^0a: 32/27, k^2 a^1 ln^1a: -8/27, k^3 a^1 ln^0a: 49*I/108, k^3 a^1 ln^1a: -I/9
+                                      a^0    : k^0 ln^0a: 7/3 + 4*pi**2/9, k^0 ln^1a: -2, k^0 ln^2a: -2/3, k^1 ln^0a: -2*I/3, k^1 ln^1a: -4*I/3, k^2 ln^1a: 2/3, k^3 ln^0a: -8*I/81, k^3 ln^1a: 8*I/27
+   (aa')^2(a^2+a'^2) Box^2            growing: k^0 a^1 ln^0a: 70/3, k^0 a^1 ln^1a: -17/3, k^1 a^1 ln^0a: 41*I/4, k^1 a^1 ln^1a: -17*I/6, k^2 a^1 ln^0a: -41/9, k^2 a^1 ln^1a: 34/27, k^3 a^1 ln^0a: -755*I/432, k^3 a^1 ln^1a: 17*I/36
+                                      a^0    : k^0 ln^0a: -17*pi**2/9 - 45/4, k^0 ln^1a: 5, k^0 ln^2a: 17/6, k^1 ln^0a: -2*I/3, k^1 ln^1a: 17*I/3, k^2 ln^0a: 7/4, k^2 ln^1a: -17/6, k^3 ln^0a: 97*I/81, k^3 ln^1a: -34*I/27
+   (aa')^2(a^2+a'^2) H^2 Box          growing: k^0 a^1 ln^0a: -131/6, k^0 a^1 ln^1a: 22/3, k^1 a^1 ln^0a: -109*I/12, k^1 a^1 ln^1a: 11*I/3, k^2 a^1 ln^0a: 109/27, k^2 a^1 ln^1a: -44/27, k^3 a^1 ln^0a: 169*I/108, k^3 a^1 ln^1a: -11*I/18
+                                      a^0    : k^0 ln^0a: 21/4 + 22*pi**2/9, k^0 ln^1a: -15/2, k^0 ln^2a: -11/3, k^1 ln^0a: -I/6, k^1 ln^1a: -22*I/3, k^2 ln^0a: -7/4, k^2 ln^1a: 11/3, k^3 ln^0a: -107*I/81, k^3 ln^1a: 44*I/27
+   (aa')^2(a^2+a'^2) H^4              growing: k^0 a^1 ln^0a: 9/2, k^0 a^1 ln^1a: -3, k^1 a^1 ln^0a: 3*I/2, k^1 a^1 ln^1a: -3*I/2, k^2 a^1 ln^0a: -2/3, k^2 a^1 ln^1a: 2/3, k^3 a^1 ln^0a: -13*I/48, k^3 a^1 ln^1a: I/4
+                                      a^0    : k^0 ln^0a: 3/2 - pi**2, k^0 ln^1a: 9/2, k^0 ln^2a: 3/2, k^1 ln^0a: 3*I/2, k^1 ln^1a: 3*I, k^2 ln^1a: -3/2, k^3 ln^0a: 2*I/9, k^3 ln^1a: -2*I/3
+   (aa')^2 H^2 Lap                    growing: -
+                                      a^0    : 0
+   (aa')^2 Lap Box                    growing: -
+                                      a^0    : 0
+   (aa')^2 Lap Box^2/H^2              growing: -
+                                      a^0    : 0
+   (aa')(a^2+a'^2) H^2 Lap            growing: -
+                                      a^0    : k^2 ln^0a: 5/3, k^2 ln^1a: -13/3, k^3 ln^0a: 17*I/27, k^3 ln^1a: -26*I/9
+   (aa')(a^2+a'^2) Lap Box            growing: -
+                                      a^0    : k^2 ln^0a: -17/6, k^2 ln^1a: 14/3, k^3 ln^0a: -37*I/27, k^3 ln^1a: 28*I/9
+   (aa')(a^2+a'^2) Lap Box^2/H^2      growing: -
+                                      a^0    : k^2 ln^0a: 7/6, k^2 ln^1a: -1/3, k^3 ln^0a: 20*I/27, k^3 ln^1a: -2*I/9
+   (aa') Lap^2                        growing: -
+                                      a^0    : 0
+--- Table II' [canonical]
+   (aa')^3 Box^3/H^2                  growing: -
+                                      a^0    : k^0 ln^0a: 105/2 - 10*pi**2/3, k^0 ln^1a: -35, k^0 ln^2a: 5, k^1 ln^0a: -45*I, k^1 ln^1a: 10*I, k^2 ln^0a: 125/9, k^2 ln^1a: -10/3, k^3 ln^0a: 125*I/27, k^3 ln^1a: -10*I/9
+   (aa')^3 Box^2                      growing: -
+                                      a^0    : k^0 ln^0a: -146 + 32*pi**2/3, k^0 ln^1a: 101, k^0 ln^2a: -16, k^1 ln^0a: 133*I, k^1 ln^1a: -32*I, k^2 ln^0a: -367/9, k^2 ln^1a: 32/3, k^3 ln^0a: -367*I/27, k^3 ln^1a: 32*I/9
+   (aa')^3 H^2 Box                    growing: -
+                                      a^0    : k^0 ln^0a: 271/2 - 34*pi**2/3, k^0 ln^1a: -96, k^0 ln^2a: 17, k^1 ln^0a: -130*I, k^1 ln^1a: 34*I, k^2 ln^0a: 356/9, k^2 ln^1a: -34/3, k^3 ln^0a: 356*I/27, k^3 ln^1a: -34*I/9
+   (aa')^3 H^4                        growing: -
+                                      a^0    : k^0 ln^0a: -42 + 4*pi**2, k^0 ln^1a: 30, k^0 ln^2a: -6, k^1 ln^0a: 42*I, k^1 ln^1a: -12*I, k^2 ln^0a: -38/3, k^2 ln^1a: 4, k^3 ln^0a: -38*I/9, k^3 ln^1a: 4*I/3
+   (aa')^2(a^2+a'^2) Box^3/H^2        growing: k^0 a^1 ln^0a: 45/2, k^0 a^1 ln^1a: -5, k^1 a^1 ln^0a: 10*I, k^1 a^1 ln^1a: -5*I/2, k^2 a^1 ln^0a: -40/9, k^2 a^1 ln^1a: 10/9, k^3 a^1 ln^0a: -245*I/144, k^3 a^1 ln^1a: 5*I/12
+                                      a^0    : k^0 ln^0a: -5*pi**2/3 - 35/4, k^0 ln^1a: 15/2, k^0 ln^2a: 5/2, k^1 ln^0a: 5*I/2, k^1 ln^1a: 5*I, k^2 ln^1a: -5/2, k^3 ln^0a: 10*I/27, k^3 ln^1a: -10*I/9
+   (aa')^2(a^2+a'^2) Box^2            growing: k^0 a^1 ln^0a: -85/2, k^0 a^1 ln^1a: 10, k^1 a^1 ln^0a: -75*I/4, k^1 a^1 ln^1a: 5*I, k^2 a^1 ln^0a: 25/3, k^2 a^1 ln^1a: -20/9, k^3 a^1 ln^0a: 115*I/36, k^3 a^1 ln^1a: -5*I/6
+                                      a^0    : k^0 ln^0a: 45/2 + 10*pi**2/3, k^0 ln^1a: -15/2, k^0 ln^2a: -5, k^1 ln^0a: 5*I/2, k^1 ln^1a: -10*I, k^2 ln^0a: -15/4, k^2 ln^1a: 5, k^3 ln^0a: -65*I/27, k^3 ln^1a: 20*I/9
+   (aa')^2(a^2+a'^2) H^2 Box          growing: k^0 a^1 ln^0a: 20, k^0 a^1 ln^1a: -5, k^1 a^1 ln^0a: 35*I/4, k^1 a^1 ln^1a: -5*I/2, k^2 a^1 ln^0a: -35/9, k^2 a^1 ln^1a: 10/9, k^3 a^1 ln^0a: -215*I/144, k^3 a^1 ln^1a: 5*I/12
+                                      a^0    : k^0 ln^0a: -5*pi**2/3 - 45/4, k^0 ln^2a: 5/2, k^1 ln^0a: -5*I, k^1 ln^1a: 5*I, k^2 ln^0a: 15/4, k^2 ln^1a: -5/2, k^3 ln^0a: 55*I/27, k^3 ln^1a: -10*I/9
+--- Table III' [canonical]
+   (aa')^3 Box^3/H^2                  growing: -
+                                      a^0    : k^0 ln^0a: -7 + 4*pi**2/9, k^0 ln^1a: 14/3, k^0 ln^2a: -2/3, k^1 ln^0a: 6*I, k^1 ln^1a: -4*I/3, k^2 ln^0a: -50/27, k^2 ln^1a: 4/9, k^3 ln^0a: -50*I/81, k^3 ln^1a: 4*I/27
+   (aa')^3 Box^2                      growing: -
+                                      a^0    : k^0 ln^0a: -13/3 + 4*pi**2/9, k^0 ln^1a: 10/3, k^0 ln^2a: -2/3, k^1 ln^0a: 14*I/3, k^1 ln^1a: -4*I/3, k^2 ln^0a: -38/27, k^2 ln^1a: 4/9, k^3 ln^0a: -38*I/81, k^3 ln^1a: 4*I/27
+   (aa')^3 H^2 Box                    growing: -
+                                      a^0    : k^0 ln^0a: 76/3 - 20*pi**2/9, k^0 ln^1a: -18, k^0 ln^2a: 10/3, k^1 ln^0a: -74*I/3, k^1 ln^1a: 20*I/3, k^2 ln^0a: 202/27, k^2 ln^1a: -20/9, k^3 ln^0a: 202*I/81, k^3 ln^1a: -20*I/27
+   (aa')^3 H^4                        growing: -
+                                      a^0    : k^0 ln^0a: -14 + 4*pi**2/3, k^0 ln^1a: 10, k^0 ln^2a: -2, k^1 ln^0a: 14*I, k^1 ln^1a: -4*I, k^2 ln^0a: -38/9, k^2 ln^1a: 4/3, k^3 ln^0a: -38*I/27, k^3 ln^1a: 4*I/9
+--- Table III' [R2]
+   (aa')^3 Box^4/H^4                  growing: -
+                                      a^0    : k^0 ln^0a: 65/54 - 5*pi**2/81, k^0 ln^1a: -20/27, k^0 ln^2a: 5/54, k^1 ln^0a: -25*I/27, k^1 ln^1a: 5*I/27, k^2 ln^0a: 70/243, k^2 ln^1a: -5/81, k^3 ln^0a: 70*I/729, k^3 ln^1a: -5*I/243
+   (aa')^3 Box^3/H^2                  growing: -
+                                      a^0    : k^0 ln^0a: -863/54 + pi**2, k^0 ln^1a: 286/27, k^0 ln^2a: -3/2, k^1 ln^0a: 367*I/27, k^1 ln^1a: -3*I, k^2 ln^0a: -340/81, k^2 ln^1a: 1, k^3 ln^0a: -340*I/243, k^3 ln^1a: I/3
+   (aa')^3 Box^2                      growing: -
+                                      a^0    : k^0 ln^0a: 6371/216 - 113*pi**2/54, k^0 ln^1a: -1093/54, k^0 ln^2a: 113/36, k^1 ln^0a: -716*I/27, k^1 ln^1a: 113*I/18, k^2 ln^0a: 1319/162, k^2 ln^1a: -113/54, k^3 ln^0a: 1319*I/486, k^3 ln^1a: -113*I/162
+   (aa')^3 H^2 Box                    growing: -
+                                      a^0    : k^0 ln^0a: 2131/216 + 89*pi**2/81, k^0 ln^1a: -217/36, k^0 ln^2a: -89/54, k^1 ln^0a: -295*I/108, k^1 ln^1a: -89*I/27, k^2 ln^0a: 1241/972, k^2 ln^1a: 89/81, k^3 ln^0a: 1241*I/2916, k^3 ln^1a: 89*I/243
+   (aa')^3 H^4                        growing: -
+                                      a^0    : k^0 ln^0a: -199/12 + pi**2/18, k^0 ln^1a: 197/12, k^0 ln^2a: -1/12, k^1 ln^0a: 199*I/12, k^1 ln^1a: -I/6, k^2 ln^0a: -595/108, k^2 ln^1a: 1/18, k^3 ln^0a: -595*I/324, k^3 ln^1a: I/54
+   (aa')^2(a^2+a'^2) Box^4/H^4        growing: k^0 a^1 ln^0a: 25/54, k^0 a^1 ln^1a: -5/54, k^1 a^1 ln^0a: 5*I/24, k^1 a^1 ln^1a: -5*I/108, k^2 a^1 ln^0a: -5/54, k^2 a^1 ln^1a: 5/243, k^3 a^1 ln^0a: -275*I/7776, k^3 a^1 ln^1a: 5*I/648
+                                      a^0    : k^0 ln^0a: -5*pi**2/162 - 5/36, k^0 ln^1a: 5/27, k^0 ln^2a: 5/108, k^1 ln^0a: 5*I/54, k^1 ln^1a: 5*I/54, k^2 ln^0a: -5/216, k^2 ln^1a: -5/108, k^3 ln^0a: -5*I/1458, k^3 ln^1a: -5*I/243
+   (aa')^2(a^2+a'^2) Box^3/H^2        growing: k^0 a^1 ln^0a: -145/216, k^0 a^1 ln^1a: 5/36, k^1 a^1 ln^0a: -65*I/216, k^1 a^1 ln^1a: 5*I/72, k^2 a^1 ln^0a: 65/486, k^2 a^1 ln^1a: -5/162, k^3 a^1 ln^0a: 265*I/5184, k^3 a^1 ln^1a: -5*I/432
+                                      a^0    : k^0 ln^0a: 155/432 + 5*pi**2/108, k^0 ln^1a: -35/216, k^0 ln^2a: -5/72, k^1 ln^0a: -5*I/216, k^1 ln^1a: -5*I/36, k^2 ln^0a: -5/216, k^2 ln^1a: 5/72, k^3 ln^0a: -5*I/243, k^3 ln^1a: 5*I/162
+   (aa')^2(a^2+a'^2) Box^2            growing: k^0 a^1 ln^0a: 1733/216, k^0 a^1 ln^1a: -2, k^1 a^1 ln^0a: 1517*I/432, k^1 a^1 ln^1a: -I, k^2 a^1 ln^0a: -1517/972, k^2 a^1 ln^1a: 4/9, k^3 a^1 ln^0a: -1553*I/2592, k^3 a^1 ln^1a: I/6
+                                      a^0    : k^0 ln^0a: -2*pi**2/3 - 383/108, k^0 ln^1a: 427/216, k^0 ln^2a: 1, k^1 ln^0a: -5*I/216, k^1 ln^1a: 2*I, k^2 ln^0a: 221/432, k^2 ln^1a: -1, k^3 ln^0a: 365*I/972, k^3 ln^1a: -4*I/9
+   (aa')^2(a^2+a'^2) H^2 Box          growing: k^0 a^1 ln^0a: -1033/108, k^0 a^1 ln^1a: 265/108, k^1 a^1 ln^0a: -1801*I/432, k^1 a^1 ln^1a: 265*I/216, k^2 a^1 ln^0a: 1801/972, k^2 a^1 ln^1a: -265/486, k^3 a^1 ln^0a: 11071*I/15552, k^3 a^1 ln^1a: -265*I/1296
+                                      a^0    : k^0 ln^0a: 247/48 + 265*pi**2/324, k^0 ln^1a: -1/4, k^0 ln^2a: -265/216, k^1 ln^0a: 119*I/54, k^1 ln^1a: -265*I/108, k^2 ln^0a: -247/144, k^2 ln^1a: 265/216, k^3 ln^0a: -2753*I/2916, k^3 ln^1a: 265*I/486
+   (aa')^2(a^2+a'^2) H^4              growing: k^0 a^1 ln^0a: 7/4, k^0 a^1 ln^1a: -1/2, k^1 a^1 ln^0a: 3*I/4, k^1 a^1 ln^1a: -I/4, k^2 a^1 ln^0a: -1/3, k^2 a^1 ln^1a: 1/9, k^3 a^1 ln^0a: -37*I/288, k^3 a^1 ln^1a: I/24
+                                      a^0    : k^0 ln^0a: 5/4 - pi**2/6, k^0 ln^1a: -7/4, k^0 ln^2a: 1/4, k^1 ln^0a: -9*I/4, k^1 ln^1a: I/2, k^2 ln^0a: 5/4, k^2 ln^1a: -1/4, k^3 ln^0a: 16*I/27, k^3 ln^1a: -I/9
+   (aa')^2 H^2 Lap                    growing: -
+                                      a^0    : 0
+   (aa')^2 Lap Box                    growing: -
+                                      a^0    : 0
+   (aa')^2 Lap Box^2/H^2              growing: -
+                                      a^0    : 0
+   (aa')(a^2+a'^2) H^2 Lap            growing: -
+                                      a^0    : k^2 ln^0a: 7/6, k^2 ln^1a: -7/18, k^3 ln^0a: 119*I/162, k^3 ln^1a: -7*I/27
+   (aa')(a^2+a'^2) Lap Box            growing: -
+                                      a^0    : k^2 ln^0a: -7/4, k^2 ln^1a: 5/9, k^3 ln^0a: -179*I/162, k^3 ln^1a: 10*I/27
+   (aa')(a^2+a'^2) Lap Box^2/H^2      growing: -
+                                      a^0    : k^2 ln^0a: 7/12, k^2 ln^1a: -1/6, k^3 ln^0a: 10*I/27, k^3 ln^1a: -I/9
+   (aa') Lap^2                        growing: -
+                                      a^0    : 0
+--- Table I' [V5]
+   (aa')^3 Box^3/H^2                  growing: -
+                                      a^0    : k^0 ln^0a: 21/10 - 2*pi**2/15, k^0 ln^1a: -7/5, k^0 ln^2a: 1/5, k^1 ln^0a: -9*I/5, k^1 ln^1a: 2*I/5, k^2 ln^0a: 5/9, k^2 ln^1a: -2/15, k^3 ln^0a: 5*I/27, k^3 ln^1a: -2*I/45
+   (aa')^3 Box^2                      growing: -
+                                      a^0    : k^0 ln^0a: 311/60 - pi**2/3, k^0 ln^1a: -52/15, k^0 ln^2a: 1/2, k^1 ln^0a: -67*I/15, k^1 ln^1a: I, k^2 ln^0a: 62/45, k^2 ln^1a: -1/3, k^3 ln^0a: 62*I/135, k^3 ln^1a: -I/9
+   (aa')^3 H^2 Box                    growing: -
+                                      a^0    : k^0 ln^0a: -27/2 + 9*pi**2/10, k^0 ln^1a: 189/20, k^0 ln^2a: -27/20, k^1 ln^0a: 243*I/20, k^1 ln^1a: -27*I/10, k^2 ln^0a: -15/4, k^2 ln^1a: 9/10, k^3 ln^0a: -5*I/4, k^3 ln^1a: 3*I/10
+   (aa')^3 H^4                        growing: -
+                                      a^0    : k^0 ln^0a: 413/60 - 13*pi**2/30, k^0 ln^1a: -67/12, k^0 ln^2a: 13/20, k^1 ln^0a: -413*I/60, k^1 ln^1a: 13*I/10, k^2 ln^0a: 43/20, k^2 ln^1a: -13/30, k^3 ln^0a: 43*I/60, k^3 ln^1a: -13*I/90
+   (aa')^2(a^2+a'^2) Box^3/H^2        growing: k^0 a^1 ln^0a: 9/10, k^0 a^1 ln^1a: -1/5, k^1 a^1 ln^0a: 2*I/5, k^1 a^1 ln^1a: -I/10, k^2 a^1 ln^0a: -8/45, k^2 a^1 ln^1a: 2/45, k^3 a^1 ln^0a: -49*I/720, k^3 a^1 ln^1a: I/60
+                                      a^0    : k^0 ln^0a: -pi**2/15 - 7/20, k^0 ln^1a: 3/10, k^0 ln^2a: 1/10, k^1 ln^0a: I/10, k^1 ln^1a: I/5, k^2 ln^1a: -1/10, k^3 ln^0a: 2*I/135, k^3 ln^1a: -2*I/45
+   (aa')^2(a^2+a'^2) Box^2            growing: k^0 a^1 ln^0a: 43/10, k^0 a^1 ln^1a: -11/10, k^1 a^1 ln^0a: 15*I/8, k^1 a^1 ln^1a: -11*I/20, k^2 a^1 ln^0a: -5/6, k^2 a^1 ln^1a: 11/45, k^3 a^1 ln^0a: -461*I/1440, k^3 a^1 ln^1a: 11*I/120
+                                      a^0    : k^0 ln^0a: -11*pi**2/30 - 69/40, k^0 ln^1a: 6/5, k^0 ln^2a: 11/20, k^1 ln^0a: I/10, k^1 ln^1a: 11*I/10, k^2 ln^0a: 9/40, k^2 ln^1a: -11/20, k^3 ln^0a: 49*I/270, k^3 ln^1a: -11*I/45
+   (aa')^2(a^2+a'^2) H^2 Box          growing: k^0 a^1 ln^0a: -457/60, k^0 a^1 ln^1a: 9/5, k^1 a^1 ln^0a: -403*I/120, k^1 a^1 ln^1a: 9*I/10, k^2 a^1 ln^0a: 403/270, k^2 a^1 ln^1a: -2/5, k^3 a^1 ln^0a: 103*I/180, k^3 a^1 ln^1a: -3*I/20
+                                      a^0    : k^0 ln^0a: 187/40 + 3*pi**2/5, k^0 ln^1a: 5/12, k^0 ln^2a: -9/10, k^1 ln^0a: 133*I/60, k^1 ln^1a: -9*I/5, k^2 ln^0a: -187/120, k^2 ln^1a: 9/10, k^3 ln^0a: -223*I/270, k^3 ln^1a: 2*I/5
+   (aa')^2(a^2+a'^2) H^4              growing: k^0 a^1 ln^0a: 29/12, k^0 a^1 ln^1a: -1/2, k^1 a^1 ln^0a: 13*I/12, k^1 a^1 ln^1a: -I/4, k^2 a^1 ln^0a: -13/27, k^2 a^1 ln^1a: 1/9, k^3 a^1 ln^0a: -53*I/288, k^3 a^1 ln^1a: I/24
+                                      a^0    : k^0 ln^0a: -pi**2/6 - 7/12, k^0 ln^1a: -11/12, k^0 ln^2a: 1/4, k^1 ln^0a: -17*I/12, k^1 ln^1a: I/2, k^2 ln^0a: 5/6, k^2 ln^1a: -1/4, k^3 ln^0a: 11*I/27, k^3 ln^1a: -I/9
+   (aa')^2 H^2 Lap                    growing: -
+                                      a^0    : k^2 ln^0a: 1/6, k^3 ln^0a: I/9
+   (aa')^2 Lap Box                    growing: -
+                                      a^0    : 0
+   (aa')(a^2+a'^2) H^2 Lap            growing: -
+                                      a^0    : k^2 ln^0a: -1/9, k^2 ln^1a: 1/18, k^3 ln^0a: -11*I/162, k^3 ln^1a: I/27
+   (aa')(a^2+a'^2) Lap Box            growing: -
+                                      a^0    : k^2 ln^0a: 1/9, k^2 ln^1a: -1/18, k^3 ln^0a: 11*I/162, k^3 ln^1a: -I/27
+   (aa') Lap^2                        growing: -
+                                      a^0    : 0
+=== (P4) nabla^2 rows as a group versus the other rows (non-falling part, all n <= N) ===
+   Table II' [R]  nabla^2 rows: 0
+                          other rows  : k^0 ln^0a: -265/6
+                          sum         : k^0 ln^0a: -265/6
+   Table III' [R2]  nabla^2 rows: 0
+                          other rows  : k^0 ln^0a: 797/72
+                          sum         : k^0 ln^0a: 797/72
+   Table I' [V5]  nabla^2 rows: k^2 ln^0a: 1/6, k^3 ln^0a: I/9, k^4 ln^0a: -1/20, k^5 ln^0a: -4*I/225, k^6 ln^0a: 1/189, k^7 ln^0a: I/735, k^8 ln^0a: -1/3240
+                          other rows  : k^0 ln^0a: 161/60, k^2 ln^0a: -1/6, k^3 ln^0a: -I/9, k^4 ln^0a: 1/20, k^5 ln^0a: 4*I/225, k^6 ln^0a: -1/189, k^7 ln^0a: -I/735, k^8 ln^0a: 1/3240
+                          sum         : k^0 ln^0a: 161/60
+   Table I' [V5b]  nabla^2 rows: k^2 ln^0a: 1/6, k^3 ln^0a: I/9, k^4 ln^0a: -1/20, k^5 ln^0a: -4*I/225, k^6 ln^0a: 1/189, k^7 ln^0a: I/735, k^8 ln^0a: -1/3240
+                          other rows  : k^0 ln^0a: -277/180, k^2 ln^0a: -1/6, k^3 ln^0a: -I/9, k^4 ln^0a: 1/20, k^5 ln^0a: 4*I/225, k^6 ln^0a: -1/189, k^7 ln^0a: -I/735, k^8 ln^0a: 1/3240
+                          sum         : k^0 ln^0a: -277/180
+=== engine ORDER = 4 versus ORDER = 3 (Table II' canonical, k^0..k^4, a^-m with m <= 3): differences NONE
+ALL PREDICTIONS (P1)-(P3) CONFIRMED
+[runtime 45 s]

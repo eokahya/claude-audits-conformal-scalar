@@ -1,0 +1,34 @@
+== (A) explicit-coordinate Box versus the y-ODE form (pointwise part of (138)) ==
+  D = 4: y^-1      : explicit - ODE = 0
+  D = 4: y^-2      : explicit - ODE = 0
+  D = 4: y^-3      : explicit - ODE = 0
+  D = 4: ln(y/4)/y : explicit - ODE = 0
+  D = 4: ln(y/4)   : explicit - ODE = 0
+  D = 4: y^-(D-2)  : explicit - ODE = 0
+  D = 43/10: y^-1      : explicit - ODE = 0
+  D = 43/10: y^-2      : explicit - ODE = 0
+  D = 43/10: y^-3      : explicit - ODE = 0
+  D = 43/10: ln(y/4)/y : explicit - ODE = 0
+  D = 43/10: ln(y/4)   : explicit - ODE = 0
+  D = 43/10: y^-(D-2)  : explicit - ODE = 0
+== (B) (139)-(141) pointwise at non-integer D (explicit coordinates) ==
+  D = 43/10: (139): lhs - rhs = 0
+  D = 43/10: (140): lhs - rhs = 0
+  D = 43/10: (141): lhs - rhs = 0
+  D = 37/10: (139): lhs - rhs = 0
+  D = 37/10: (140): lhs - rhs = 0
+  D = 37/10: (141): lhs - rhs = 0
+== (C) D = 4 nonlocal parts reproduce the powers pointwise ==
+  point 0: (145) N2 vs 1/y^2         : difference = 0 (exact)
+  point 0: (146) N1 vs 1/y^3         : difference = 0 (exact)
+  point 0: (139)o(146) N0 vs 1/y^4   : difference = 0 (exact)
+  point 0: printed (147) vs 1/y^4    : difference = 0.0188585658230333
+  point 1: (145) N2 vs 1/y^2         : difference = 0 (exact)
+  point 1: (146) N1 vs 1/y^3         : difference = 0 (exact)
+  point 1: (139)o(146) N0 vs 1/y^4   : difference = 0 (exact)
+  point 1: printed (147) vs 1/y^4    : difference = 0.00505099573038376
+== (D) the add-zero construction (143) at D = 4 + eps, away from coincidence ==
+  D=4 nonlocal value of (144) at the point: 0.7901234567901234567901235;  (4/y)^2 = 0.7901234567901234567901235
+  eps = 1/1000: (143) combination - (4/y)^(D-2) = 0;  combination - D=4 nonlocal value = -0.0000930576588697
+  eps = 1/1000000: (143) combination - (4/y)^(D-2) = 0;  combination - D=4 nonlocal value = -9.30631338034E-8
+  eps = 1/1000000000: (143) combination - (4/y)^(D-2) = 0;  combination - D=4 nonlocal value = -9.30631392786E-11

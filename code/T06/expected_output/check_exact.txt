@@ -1,0 +1,7 @@
+computing R_X(s) for the eleven operators ...
+done.
+derived table               : residual numerator = 0
+printed, primes=False swap=False: residual numerator != 0 (482 terms)
+printed, primes=True  swap=False: residual numerator != 0 (300 terms)
+printed, primes=False swap=True : residual numerator != 0 (110 terms)
+printed, primes=True  swap=True : residual numerator == 0

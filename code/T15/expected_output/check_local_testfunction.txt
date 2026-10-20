@@ -1,0 +1,9 @@
+== (a) local part of W (per unit C_A k kappa^2 i), test function, Lap -> -q^2 ==
+   eps        exact            |exact-derived(kernel)|  |exact-derived(CL)|  |exact-printed(kernel)|  |exact-printed(CL)|
+    1e-02     -1.0125640779      0.00010979          0.00055989             0.23015              1.0227
+    1e-03    -1.01311837204        1.098e-6           5.6002e-6             0.22994              1.0232
+    1e-04    -1.01312391626        1.098e-8           5.6002e-8             0.22993              1.0233
+   (V3, V4 local: -i L Lap delta each; acting gives 2 ln(a) q^2 h, identical in both conventions)
+   V3 local acting, eps=1e-4: -0.0284370548828  vs 2 ln(a) q^2 h: -0.0284370594018
+== (b) (B.55):  -d0^2 = a^2 Box + (D-2) H a d0 - Lap  (symbolic D) ==
+   True

@@ -1,0 +1,556 @@
+% T07 -- Paper A, identity Tables VII and VIII
+\section{\texorpdfstring{T07: Paper A: identity Tables VII ($F\nabla^2(\partial_0^2+\partial_0'^2)A$) and VIII ($F\nabla^2\partial_0\partial_0'B$)}{T07: Paper A: identity Tables VII (F∇²(∂0²+∂′0²)A) and VIII (F∇²∂0∂′0B)}}
+\label{T07:sec}
+\providecommand{\TsvI}{\mathcal{I}}
+\providecommand{\TsvG}{\mathcal{G}}
+\providecommand{\TsvJ}{\mathcal{J}}
+\providecommand{\TsvK}{\mathcal{K}}
+\providecommand{\TsvL}{\mathcal{L}}
+
+\subsection{Goal, scope and inputs}
+\label{T07:goal}
+\PA\ (arXiv:1409.7753v2) states Tables VII and VIII without a derivation (the text after
+\eqA{79} only says that the work is ``much more tedious'').  Each table gives an identity of the form
+\begin{equation}
+  \text{(structure)}\;=\;\sum_{X}X\big[f_X(y)\big],\qquad
+  X\in\{\gamma_1,\gamma_2,\delta,\epsilon_1,\epsilon_2,\epsilon_3,\zeta\},
+  \label{T07:form}
+\end{equation}
+where the structure is $F(y)\nabla^2(\partial_0^2+\partial_0'^2)A(y)$ for Table VII and
+$F(y)\nabla^2\partial_0\partial_0'B(y)$ for Table VIII, and the external operators are \eqA{83}--\eqA{90}.
+The targets are every row of both tables and the Table VIII title.
+
+\paragraph{Sequential pass.}
+This chapter is the sequential-pass version of T07: it uses our corrected results of the earlier tasks
+wherever they differ from the printed values.  No ledger entry changes an input of T07
+(Sec.~\ref{T07:seq}), so the derivation below is the corrected-input derivation.  The corrected
+coefficients $C_{1c}$, $C_{3c}$ of ledger item T04-2 enter only the downstream check of
+Sec.~\ref{T07:seq}.
+
+\paragraph{Inputs used.}
+\tP\ \eqA{33} (definition of $y$), \eqA{61}, \eqA{62} (the de Sitter $\Box$), \eqA{68} ($I[f]$),
+\eqA{74} (four-derivative identity), \eqA{76} (spatial derivatives of $y$), \eqA{79}, \eqA{80}--\eqA{90}.
+Equations \eqA{70}--\eqA{73} were allowed but turned out to be unnecessary: \eqA{74} with mixed indices
+does the job directly.  Tables VII, VIII, and the rows of Tables XII--XIX that copy them, were \emph{not} used.
+\eqA{74} and \eqA{79} were re-checked independently (Sec.~\ref{T07:code}); they are correct.
+
+\paragraph{Conventions and assumptions.}
+\begin{itemize}[leftmargin=1.5em]
+\item \tA\ The identities are pointwise identities for $x\neq x'$ with naive derivatives,
+  as in KW07 and \PA\ (contact terms are not part of these tables).
+\item \tA\ $I^n$ is used with integration constants fixed such that the integration-by-parts relations
+  behind \eqA{74} hold exactly, e.g.\ $FA'''=I[F'A''']+I[FA'''']$.  For non-integer powers
+  (dimensional regularization) this is the pure-power convention $I[y^s]=y^{s+1}/(s+1)$, used in all checks.
+  \eqA{79} needs only $I^2[f]=I[I[f]]$.
+\item \tA\ Notation: $H$ is explicit, $p\equiv aa'$, $\sigma\equiv a^2+a'^2$,
+  $u\equiv H^2aa'\|\Delta\vec x\|^2$, $G\equiv I^4[FA^{(4)}]$, and
+  \begin{equation}
+  \TsvJ\equiv I[F'A']+I^2[F'A'']+I^3[F'A'''],\qquad
+  \TsvK_2\equiv I[F'A'']+I^2[F'A'''],\qquad
+  \TsvK_3\equiv I[F'A'''] ,
+  \label{T07:atoms}
+  \end{equation}
+  which are the three brackets of \eqA{74}.  For Table VIII, read $A\to B$.
+  Subscripts on $y$ denote derivatives: $y_0=\partial_0y$, $y_{0'}=\partial_0'y$, $y_{j'}=\partial'_jy$, \dots
+\end{itemize}
+
+\subsection{Kinematic identities}
+\label{T07:kin}
+From $a=-1/(H\eta)$ we get $\partial_0a=Ha^2$ and
+\begin{equation}
+  aa'H\,\Delta\eta=a-a' ,\qquad \Delta\eta\equiv\eta-\eta' . \tag{T07.1}\label{T07:deta}
+\end{equation}
+With \eqA{33} at spacelike separation, $y=u-aa'H^2\Delta\eta^2=u-(a-a')^2/(aa')$.  Hence \tD
+\begin{equation}
+  (a-a')^2=p\,(u-y),\qquad \sigma=p\,(u-y+2). \tag{T07.2}\label{T07:sig}
+\end{equation}
+Differentiating \eqA{33} and using \eqref{T07:deta} gives \tD
+\begin{align}
+  y_0&=H\big[a(y-2)+2a'\big],\qquad y_{0'}=H\big[a'(y-2)+2a\big],\qquad (\partial_0+\partial_0')y=H(a+a')\,y,\tag{T07.3}\label{T07:y0}\\
+  y_{00}&=2H^2a\big[a(y-2)+a'\big],\qquad y_{0'0'}=2H^2a'\big[a'(y-2)+a\big],\qquad
+  y_{00'}=H^2\big[p(y-2)+2\sigma\big].\tag{T07.4}\label{T07:y00}
+\end{align}
+From \eqA{76}: \tP\ $y_i=2H^2p\,\Delta x_i=-y_{i'}$, $y_{ij}=2H^2p\,\delta_{ij}=-y_{ij'}$, $\nabla^2y=2(D-1)H^2p$, so
+$y_iy_i=4H^2p\,u$.  Since $y_i\propto a a'$ and $\Delta\vec x$ does not depend on time, every time derivative
+of a spatial derivative only differentiates $a$ or $a'$; for example $y_{0i}=Ha\,y_i$, $y_{0'i}=Ha'\,y_i$,
+$y_{0jj'}=-2H^3a^2a'$ for each $j$, and $\partial_0^2\nabla'^2y=4(D-1)H^4a^3a'$.
+
+On a function $f(y)$, \eqA{62}, \eqref{T07:y0}, \eqref{T07:y00} and \eqA{76} give \tD
+\begin{align}
+  \nabla^2 f&=H^2\Big\{p\big[4(y-2)f''+2(D-1)f'\big]+4\sigma f''\Big\},\tag{T07.5}\label{T07:lap}\\
+  \Box f&=H^2\big[(4y-y^2)f''+D(2-y)f'\big]=\Box' f.\tag{T07.6}\label{T07:box}
+\end{align}
+The operators $\nabla^2$, $\Box$ and the multiplications by $p$, $\sigma$ commute with each other
+($\nabla^2$ does not act on $a,a'$, and $\Box$ contains only $\partial_0$, $\nabla$ and functions of $\eta$).
+
+\paragraph{Three conversion rules.}
+Write $\epsilon_1g=H^2p\nabla^2g$ and $\epsilon_2g=H^2\sigma\nabla^2 g$.
+Using \eqA{79} in the form $u\,f=-\tfrac12(D-1)I[f]+\nabla^2I^2[f]/(4H^2p)$ we get \tD
+\begin{align}
+  H^4p^2\,u\,f&=-\tfrac12(D-1)\,\gamma_1 I[f]+\tfrac14\,\epsilon_1 I^2[f],\qquad
+  H^4p\sigma\,u\,f=-\tfrac12(D-1)\,\gamma_2 I[f]+\tfrac14\,\epsilon_2 I^2[f],\tag{T07.7}\label{T07:urule}\\
+  \gamma_2 f&=\gamma_1\big[(2-y)f\big]+H^4p^2u\,f
+   =\gamma_1\big[(2-y)f-\tfrac12(D-1)I[f]\big]+\tfrac14\epsilon_1 I^2[f],\tag{T07.8}\label{T07:psrule}\\
+  \epsilon_2 g&=-\tfrac12(D-1)\,\epsilon_1 I[g]+\tfrac14\,\zeta I^2[g]-\epsilon_1\big[(y-2)g\big].\tag{T07.9}\label{T07:e2rule}
+\end{align}
+\eqref{T07:psrule} uses $p\sigma=p^2(u-y+2)$ from \eqref{T07:sig}.  For \eqref{T07:e2rule} we write
+$\sigma g=p(u-y+2)g$, which is legitimate because $\sigma$ is constant under $\nabla^2$; then
+$H^2\sigma\nabla^2g=H^2p\nabla^2(ug)-H^2p\nabla^2[(y-2)g]$, and \eqA{79} is applied to $ug$.
+
+\paragraph{Non-uniqueness.}
+Every term is a symmetric polynomial of degree four in $(a,a')$ times a function of $y$.  On $f(y)$ the
+operators give (with \eqref{T07:lap}, $\TsvL_1f\equiv4(y-2)f''+2(D-1)f'$, $\TsvL_2f\equiv4f''$)
+\begin{equation}
+ \textstyle\sum_X X[f_X]=H^4\Big\{p^2\big[f_{\gamma_1}+\TsvL_1f_{\epsilon_1}+\TsvL_1^2f_\zeta\big]
+ +p\sigma\big[f_{\gamma_2}+\TsvL_2f_{\epsilon_1}+\TsvL_1f_{\epsilon_2}+\dots\big]
+ +\sigma^2\big[\TsvL_2f_{\epsilon_2}+\dots\big]\Big\}
+ \label{T07:nonuniq}
+\end{equation}
+(with $\epsilon_3=2\epsilon_1+\epsilon_2$ and $\delta=\epsilon_2\Box/H^2$).  These are three conditions for seven
+functions, so the decomposition is far from unique: \eqref{T07:psrule} and \eqref{T07:e2rule} move terms between
+rows without changing the sum.  Correctness can therefore only be judged on the sum over operators.  For the row
+comparison we fix the remaining freedom by the choices stated below.  Where a choice exists, we made the one that
+reproduces the arrangement of the printed rows.  This choice does not affect any check of the sum.
+
+\subsection{Derivation of Table VII}
+\label{T07:VII}
+\paragraph{Step 1: apply \eqA{74}.}
+On functions of $\Delta\vec x$, $\nabla^2=\nabla'^2$ \eqA{61}.  So
+$F\nabla^2\partial_0^2A=F\partial_0\partial_0\partial'_j\partial'_jA$ is \eqA{74} with
+$(\rho\sigma\alpha\beta)=(0,0,j',j')$, summed over $j$; the second half $F\partial_j\partial_j\partial_0'^2A$ is
+its mirror image $x\leftrightarrow x'$, i.e.\ $a\leftrightarrow a'$ ($y$ is symmetric).  The $y$-structures of
+\eqA{74} are, from Sec.~\ref{T07:kin} \tD:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+structure in \eqA{74} & index assignment & value\\
+\midrule
+$\partial^4y$ & $y_{00j'j'}$ & $4(D-1)H^4a^3a'$\\
+$2\partial_{(\rho}y\,\partial_{\sigma)}\partial'_\alpha\partial'_\beta y$ & $2y_0y_{0j'j'}$ & $4(D-1)H^4a^2a'[a(y-2)+2a']$\\
+$2\partial'_{(\alpha}y\,\partial'_{\beta)}\partial_\rho\partial_\sigma y$ & $2y_{j'}y_{j'00}$ & $16H^4a^3a'u$\\
+$\partial_\rho\partial_\sigma y\,\partial'_\alpha\partial'_\beta y$ & $y_{00}y_{j'j'}$ & $4(D-1)H^4a^2a'[a(y-2)+a']$\\
+$2\partial_\rho\partial'_{(\alpha}y\,\partial'_{\beta)}\partial_\sigma y$ & $2y_{0j'}y_{0j'}$ & $8H^4a^3a'u$\\
+$4\partial_{(\rho}y\,\partial_{\sigma)}\partial'_{(\alpha}y\,\partial'_{\beta)}y$ & $4y_0y_{0j'}y_{j'}$ & $16H^4a^2a'u[a(y-2)+2a']$\\
+$\partial_\rho y\partial_\sigma y\,\partial'_\alpha\partial'_\beta y$ & $y_0^2y_{j'j'}$ & $2(D-1)H^4aa'[a(y-2)+2a']^2$\\
+$\partial'_\alpha y\partial'_\beta y\,\partial_\rho\partial_\sigma y$ & $y_{j'}y_{j'}y_{00}$ & $8H^4a^2a'u[a(y-2)+a']$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $y_{j'00}=\partial_0^2(-2H^2aa'\Delta x_j)=-4H^4a^3a'\Delta x_j$ and $y_{j'}=-2H^2aa'\Delta x_j$, so
+$2y_{j'}y_{j'00}=16H^6a^4a'^2\|\Delta\vec x\|^2=16H^4a^3a'u$.  Summing the first half and its mirror image:
+\begin{equation}
+F\nabla^2(\partial_0^2+\partial_0'^2)A=\nabla^2(\partial_0^2+\partial_0'^2)G
+ +H^4\Big\{\TsvJ\,P_{\TsvJ}+\TsvK_2P_{2}+\TsvK_3P_{3}\Big\},\tag{T07.10}\label{T07:VIIrem}
+\end{equation}
+with \tD
+\begin{align*}
+P_{\TsvJ}&=4(D-1)\,p\sigma,\qquad
+P_2=24(D-1)p^2+8(D-1)(y-2)\,p\sigma+24\,p\sigma\,u,\\
+P_3&=16(D-1)(y-2)p^2+2(D-1)(y^2-4y+8)\,p\sigma+80\,p^2u+24(y-2)\,p\sigma\,u .
+\end{align*}
+No $\sigma^2$ structure occurs in the remainder.
+
+\paragraph{Step 2: the leading term.}
+\eqA{62} gives $\partial_0^2=-a^2\Box-(D-2)Ha\partial_0+\nabla^2$, and on $f(y)$ the primed version is
+$\partial_0'^2=-a'^2\Box-(D-2)Ha'\partial'_0+\nabla^2$, by \eqref{T07:box}.  With \eqref{T07:y0},
+$(a\partial_0+a'\partial'_0)G=HG'\,[\sigma(y-2)+4p]$, so
+\begin{align*}
+\nabla^2(\partial_0^2+\partial_0'^2)G
+&=-\delta G+2\zeta G-(D-2)\big\{\epsilon_2[(y-2)G']+4\epsilon_1G'\big\}\\
+&=-\delta G+2\zeta G-(D-2)\epsilon_3[yG']+2(D-2)\epsilon_1[yG']+2(D-2)\epsilon_2G'-4(D-2)\epsilon_1 G' .
+\end{align*}
+Here $\epsilon_2=\epsilon_3-2\epsilon_1$ was used on the $yG'$ term.  We apply \eqref{T07:e2rule} to
+$2(D-2)\epsilon_2G'$, with $I[G']=G$ and $I^2[G']=I^5[FA^{(4)}]$.  The $\epsilon_1[yG']$ and $\epsilon_1G'$
+terms then cancel, and \tD
+\begin{equation}
+\nabla^2(\partial_0^2+\partial_0'^2)G=-\delta\,G+\zeta\big[2G+\tfrac12(D-2)I[G]\big]-(D-1)(D-2)\,\epsilon_1G-(D-2)\,\epsilon_3[yG'] .
+\tag{T07.11}\label{T07:VIIlead}
+\end{equation}
+
+\paragraph{Step 3: the remainder.}
+The $u$-terms are converted with \eqref{T07:urule}:
+\begin{itemize}[leftmargin=1.5em]
+\item $24p\sigma u\TsvK_2\to-12(D-1)\gamma_2I[\TsvK_2]+6\epsilon_2I^2[\TsvK_2]$;
+\item $80p^2u\TsvK_3\to-40(D-1)\gamma_1I[\TsvK_3]+20\epsilon_1I^2[\TsvK_3]$;
+\item $24(y-2)p\sigma u\TsvK_3\to-12(D-1)\gamma_2I[(y-2)\TsvK_3]+6\epsilon_2I^2[(y-2)\TsvK_3]$.
+\end{itemize}
+The $u$-free $p\sigma$ terms are $4(D-1)\TsvJ+8(D-1)(y-2)\TsvK_2+2(D-1)(y^2-4y+8)\TsvK_3$.  \tA\ We keep in
+$\gamma_2$ the part of highest degree in $y$ of each coefficient, i.e.\ $4(D-1)\TsvJ$, $8(D-1)y\TsvK_2$ and
+$2(D-1)y^2\TsvK_3$.  The rest, $-16(D-1)\TsvK_2-8(D-1)(y-2)\TsvK_3$, is converted with \eqref{T07:psrule}:
+\begin{align*}
+-16(D-1)\gamma_2\TsvK_2&\to\gamma_1\big[16(D-1)(y-2)\TsvK_2+8(D-1)^2I[\TsvK_2]\big]-4(D-1)\,\epsilon_1I^2[\TsvK_2],\\
+-8(D-1)\gamma_2[(y-2)\TsvK_3]&\to\gamma_1\big[8(D-1)(y-2)^2\TsvK_3+4(D-1)^2I[(y-2)\TsvK_3]\big]\\
+&\qquad-2(D-1)\,\epsilon_1I^2[(y-2)\TsvK_3].
+\end{align*}
+We collect, using $I^n[\TsvK_2]=I^{n+1}[F'A'']+I^{n+2}[F'A''']$, $I^n[\TsvK_3]=I^{n+1}[F'A''']$ and
+$I[(y-2)\TsvK_3]=I[yI[F'A''']]-2I^2[F'A''']$.  Examples:
+\begin{itemize}[leftmargin=1.5em]
+\item the $\gamma_1$ coefficient of $\TsvK_2$ is $24(D-1)+16(D-1)(y-2)=16(D-1)y-8(D-1)$;
+\item the $\gamma_1$ coefficient of $\TsvK_3$ is $16(D-1)(y-2)+8(D-1)(y-2)^2=8(D-1)y^2-16(D-1)y$;
+\item the $\gamma_1$ coefficient of $I^2[F'A''']$ is $-40(D-1)-8(D-1)^2=-8(D-1)(D+4)$;
+\item the $\epsilon_1$ coefficient of $I^3[F'A''']$ is $20+4(D-1)=4(D+4)$.
+\end{itemize}
+Together with \eqref{T07:VIIlead}:
+
+\begin{resultbox}[{Derived Table VII: $F\nabla^2(\partial_0^2+\partial_0'^2)A=\sum_XX[f_X]$}]
+\small
+\begin{align*}
+\gamma_1:\;&8(D-1)^2\big(I^2[F'A'']+I^3[F'A''']\big)-8(D-1)\big(I[F'A'']+I^2[F'A''']\big)\\
+&+16(D-1)y\big(I[F'A'']+I^2[F'A''']\big)+\big(8(D-1)y^2-16(D-1)y\big)I[F'A''']\\
+&-8(D-1)(D+4)I^2[F'A''']+4(D-1)^2I[yI[F'A''']]\\
+\gamma_2:\;&4(D-1)\big(I[F'A']+I^2[F'A'']+I^3[F'A''']\big)-12(D-1)\big(I^2[F'A'']+I^3[F'A''']\big)\\
+&+8(D-1)y\big(I[F'A'']+I^2[F'A''']\big)+2(D-1)y^2I[F'A''']\\
+&+24(D-1)I^2[F'A''']-12(D-1)I[yI[F'A''']]\\
+\delta:\;&-I^4[FA^{(4)}]\\
+\epsilon_1:\;&-(D-2)(D-1)I^4[FA^{(4)}]\;\boxed{-\,4(D-1)\big(I^3[F'A'']+I^4[F'A''']\big)}\\
+&+4(D+4)I^3[F'A''']-2(D-1)I^2[yI[F'A''']]\\
+\epsilon_2:\;&6\big(I^3[F'A'']+I^4[F'A''']\big)+6I^2[yI[F'A''']]-12I^3[F'A''']\\
+\epsilon_3:\;&-(D-2)\,yI^3[FA^{(4)}]\\
+\zeta:\;&2I^4[FA^{(4)}]+\tfrac12(D-2)I^5[FA^{(4)}]
+\end{align*}
+\end{resultbox}
+
+\subsection{Derivation of Table VIII}
+\label{T07:VIII}
+\paragraph{Step 1: apply \eqA{74}.}
+On functions of $\Delta\vec x$, $\nabla^2=-\partial_j\partial'_j$ \eqA{61}.  So
+$F\nabla^2\partial_0\partial_0'B=-F\partial_0\partial_j\partial'_0\partial'_jB$, which is $(-1)\times$\eqA{74}
+with $(\rho\sigma\alpha\beta)=(0,j,0',j')$, summed over $j$.  The structures are \tD
+($y_{0'}$ and $y_{00'}$ from \eqref{T07:y0}, \eqref{T07:y00}):
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+structure (summed over $j$) & value\\
+\midrule
+$y_{0j0'j'}$ & $-2(D-1)H^4p^2$\\
+$y_0y_{j0'j'}+y_jy_{00'j'}$ & $-2(D-1)H^4aa'^2[a(y-2)+2a']-4H^4p^2u$\\
+$y_{0'}y_{j'0j}+y_{j'}y_{0'0j}$ & $-2(D-1)H^4a^2a'[a'(y-2)+2a]-4H^4p^2u$\\
+$y_{0j}y_{0'j'}$ & $-4H^4p^2u$\\
+$y_{00'}y_{jj'}+y_{0j'}y_{0'j}$ & $-2(D-1)H^4p[p(y-2)+2\sigma]-4H^4p^2u$\\
+$4\partial_{(\rho}y\partial_{\sigma)}\partial'_{(\alpha}y\partial'_{\beta)}y$ & $-4H^3pu(a'y_0+ay_{0'})-2(D-1)H^2p\,y_0y_{0'}-4H^2pu\,y_{00'}$\\
+$y_0y_jy_{0'j'}+y_{0'}y_{j'}y_{0j}$ & $-4H^3pu\,(a'y_0+ay_{0'})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $a'y_0+ay_{0'}=2H[p(y-2)+\sigma]$ and $y_0y_{0'}=H^2[p(y-2)^2+2\sigma(y-2)+4p]$, and the overall $-1$:
+\begin{equation}
+F\nabla^2\partial_0\partial'_0B=\nabla^2\partial_0\partial'_0G_B+H^4\big\{\TsvJ\,Q_{\TsvJ}+\TsvK_2Q_2+\TsvK_3Q_3\big\},
+\tag{T07.12}\label{T07:VIIIrem}
+\end{equation}
+with ($G_B=I^4[FB^{(4)}]$, atoms \eqref{T07:atoms} with $A\to B$) \tD
+\begin{align*}
+Q_{\TsvJ}&=2(D-1)p^2,\qquad Q_2=6(D-1)(y-2)p^2+8(D-1)p\sigma+16p^2u,\\
+Q_3&=2(D-1)(y^2-4y+8)p^2+4(D-1)(y-2)p\sigma+20(y-2)p^2u+24p\sigma u.
+\end{align*}
+
+\paragraph{Step 2: the leading term.}
+We write $\partial_0\partial_0'=\tfrac12[(\partial_0+\partial_0')^2-\partial_0^2-\partial_0'^2]$.  By \eqref{T07:y0}
+and $\partial_0a=Ha^2$,
+$(\partial_0+\partial_0')^2g=H^2[(a+a')^2y^2g''+((a+a')^2+\sigma)yg']$.  The $-\partial_0^2-\partial_0'^2$ part is
+$-\tfrac12\times$ Step~2 of Table VII.  Hence \tD
+\begin{multline}
+\nabla^2\partial_0\partial_0'G_B=\tfrac12\delta G_B-\zeta\big[G_B+\tfrac14(D-2)I[G_B]\big]+\tfrac12(D-2)(D-1)\epsilon_1G_B\\
++\tfrac12\epsilon_2[yG_B']+\epsilon_3\big[\tfrac12y^2G_B''+\tfrac12(D-1)yG_B'\big].
+\tag{T07.13}\label{T07:VIIIlead}
+\end{multline}
+Here the $\epsilon_3$ entry collects $\tfrac12(y^2G''+yG')$ from $(\partial_0+\partial_0')^2$ and $\tfrac12(D-2)yG'$ from the
+$\partial_0^2,\partial_0'^2$ part.
+
+\paragraph{Step 3: the remainder.}
+\tA\ Here all $u$-free $p\sigma$ terms are converted with \eqref{T07:psrule}, and the $u$-terms with \eqref{T07:urule}:
+\begin{itemize}[leftmargin=1.5em]
+\item $8(D-1)p\sigma\TsvK_2\to p^2[8(D-1)(2-y)\TsvK_2]+8(D-1)p^2u\TsvK_2$;
+\item $(16+8(D-1))p^2u\TsvK_2\to-4(D^2-1)\gamma_1I[\TsvK_2]+2(D+1)\epsilon_1I^2[\TsvK_2]$;
+\item $4(D-1)(y-2)p\sigma\TsvK_3\to-4(D-1)(y-2)^2p^2\TsvK_3+4(D-1)(y-2)p^2u\TsvK_3$;
+\item $4(D+4)(y-2)p^2u\TsvK_3\to-2(D-1)(D+4)\gamma_1I[(y-2)\TsvK_3]+(D+4)\epsilon_1I^2[(y-2)\TsvK_3]$;
+\item $24p\sigma u\TsvK_3\to-12(D-1)\gamma_2I^2[F'B''']+6\epsilon_2I^3[F'B''']$.
+\end{itemize}
+The multiplicative $\gamma_1$ coefficients become $(D-1)[6(y-2)+8(2-y)]=(4-2y)(D-1)$ for $\TsvK_2$ and
+$2(D-1)[(y-2)^2+4]-4(D-1)(y-2)^2=8(D-1)y-2(D-1)y^2$ for $\TsvK_3$.
+
+\begin{resultbox}[{Derived Table VIII: $F\nabla^2\partial_0\partial_0'B=\sum_XX[f_X]$}]
+\small
+\begin{align*}
+\gamma_1:\;&2(D-1)\big(I[F'B']+I^2[F'B'']+I^3[F'B''']\big)-4(D^2-1)\big(I^2[F'B'']+I^3[F'B''']\big)\\
+&+(4-2y)(D-1)\big(I[F'B'']+I^2[F'B''']\big)+\big(8(D-1)y-2(D-1)y^2\big)I[F'B''']\\
+&+4(D-1)(D+4)I^2[F'B''']-2(D-1)(D+4)I[yI[F'B''']]\\
+\gamma_2:\;&-12(D-1)I^2[F'B''']\\
+\delta:\;&\tfrac12I^4[FB^{(4)}]\\
+\epsilon_1:\;&\tfrac12(D-2)(D-1)I^4[FB^{(4)}]+2(D+1)\big(I^3[F'B'']+I^4[F'B''']\big)\\
+&+(D+4)I^2[yI[F'B''']]-2(D+4)I^3[F'B''']\\
+\epsilon_2:\;&\tfrac12yI^3[FB^{(4)}]+6I^3[F'B''']\\
+\epsilon_3:\;&\tfrac12y^2I^2[FB^{(4)}]+\tfrac12(D-1)yI^3[FB^{(4)}]\\
+\zeta:\;&-I^4[FB^{(4)}]-\tfrac14(D-2)I^5[FB^{(4)}]
+\end{align*}
+\end{resultbox}
+
+\subsection{Comparison with the printed tables}
+\label{T07:cmp}
+Printed values were read from the 400-dpi rendering of p.~21 of arXiv:1409.7753v2, after the derivation above.
+\begin{center}
+\small
+\begin{tabular}{p{0.24\textwidth}p{0.27\textwidth}p{0.27\textwidth}p{0.12\textwidth}}
+\toprule
+row & printed & derived & status\\
+\midrule
+VII $\gamma_1$, $\gamma_2$, $\delta$, $\epsilon_2$, $\epsilon_3$, $\zeta$ & as in box & identical & agree (exact)\\
+VII $\epsilon_1$, second term & $+4(D-1)\big(I^3[F'A'']$ $+I^4[F'A''']\big)$ & $-4(D-1)\big(I^3[F'A'']$ $+I^4[F'A''']\big)$ & sign error\\
+VII $\epsilon_1$, other three terms & as in box & identical & agree\\
+VIII all seven rows & as in box & identical & agree (exact)\\
+VIII title & $F\nabla^2(\partial_0\partial_0'^2)B$ & $F\nabla^2\partial_0\partial_0'B$ & title typo\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{discbox}[Table VII, row $\epsilon_1$]
+With the printed sign, the sum over operators differs from the left-hand side by exactly
+$\epsilon_1\big[8(D-1)I^2[\TsvK_2]\big]=8(D-1)\,aa'H^2\nabla^2\big(I^3[F'A'']+I^4[F'A''']\big)$.
+This was verified symbolically for generic powers and all $D$, and numerically in coordinates at $D=4,5$
+(Sec.~\ref{T07:code}).  Flipping this single sign restores the identity exactly.  This is the minimal change:
+any repair in other rows would need correlated changes of $\gamma_1$ and $\gamma_2$ by
+$\TsvL_1,\TsvL_2$ of $8(D-1)I^2[\TsvK_2]$.
+
+The term and the $\gamma_1$ entry $8(D-1)^2(I^2[F'A'']+I^3[F'A'''])$ come from the same conversion
+\eqref{T07:psrule} of $-16(D-1)\gamma_2\TsvK_2$, and the printed $\gamma_1$ entry has the sign that this
+conversion produces.  The printed table is therefore internally inconsistent at exactly this point, which points
+to a sign slip in the $\epsilon_1$ entry.
+
+Downstream: Table XVI copies the printed $\epsilon_1$ row into $f_{\epsilon_1}^{(3a)}$ and
+$f_{\epsilon_1}^{(3c)}$ (rendered p.~25).  The correction $-8(D-1)I^2[\TsvK_2]$ has net $y$-degree zero, so only the
+leading terms $F=A=C=\frac{H^{D-2}\Gamma(D/2-1)}{(4\pi)^{D/2}}(4/y)^{D/2-1}$ of \eqA{48}, \eqA{50}, \eqA{63} reach
+its leading power, and each component changes by
+\begin{equation*}
+\Delta f_{\epsilon_1}^{(3a)}=\Delta f_{\epsilon_1}^{(3c)}=-\frac{(D-2)(3D+4)}{32(D+1)}\,U\Big(\frac1y\Big)^{D-2}+\dots,
+\qquad U\equiv H^{2D-4}\pi^{-D}\Gamma(\tfrac D2-1)^2
+\end{equation*}
+($-1/5$ at $D=4$).  The dots stand for softer powers.  With the corrected $C_{3a}+C_{3c}=2(2D-3)/(D-2)$
+(ledger T04-2) the Table XVI Total changes by $-(2D-3)(3D+4)/(16(D+1))\,U(1/y)^{D-2}$ ($-1$ at $D=4$).
+Sec.~\ref{T07:seq} shows that the printed Total contains the misprint, so the error is substantive downstream.
+\end{discbox}
+
+\begin{notebox}[Table VIII title]
+\eqA{66} contains $C_bF\nabla^2\partial_0\partial_0'B$.  The table content satisfies \eqref{T07:form} exactly for
+$\nabla^2\partial_0\partial_0'$, and a structure with $\partial_0'^2$ would have five derivatives, so the square on
+$\partial_0'$ in the title is a typo.
+\end{notebox}
+
+\subsection{Code checks}
+\label{T07:code}
+All scripts are in \texttt{code/T07/}.  Each is standalone and has a docstring; the outputs are in \texttt{expected\_output/}.
+\begin{enumerate}[leftmargin=1.5em]
+\item \tC\ \texttt{check\_symbolic.py}: \emph{exact} test with $F=y^p$, $A=y^q$, where $p$, $q$, $D$ are symbols, in a fast
+  exact generic-power representation.  The left-hand sides are computed by brute-force chain rule in the variables
+  $(a,a',y)$, from \eqA{33}, \eqA{62}, \eqA{76}, \emph{without} \eqA{74} or \eqA{79}.  Results:
+  \begin{itemize}[leftmargin=1.2em]
+  \item derived VII, derived VIII and printed VIII: residual identically zero;
+  \item printed VII: nonzero, with the coefficients of $y^{p+q-2}$ and $y^{p+q-1}$ printed in the output;
+    the residual equals $\epsilon_1[8(D-1)I^2[\TsvK_2]]$ identically;
+  \item printed VII with the $\epsilon_1$ sign flipped: zero;
+  \item row by row: all 14 rows equal except VII $\epsilon_1$, which differs by exactly $8(D-1)I^2[\TsvK_2]$;
+  \item the alternative conventions (``keep none'' and ``keep all'' of the $u$-free $p\sigma$ terms in $\gamma_2$)
+    also give zero residual, which confirms that the convention only moves terms between rows.
+  \end{itemize}
+\item \tC\ \texttt{check\_coords.py}: an independent numerical test in explicit conformal coordinates, with
+  $x'=(\eta',\vec0)$, $H=13/10$, $p=-0.37$, $q=-1.13$, naive Cartesian derivatives, and the operators taken
+  literally from \eqA{62}, \eqA{83}--\eqA{90}.  It uses $D=4$ and $D=5$, three random spacelike pairs and 40 digits.
+  Relative residuals are $\lesssim10^{-38}$ for derived VII, derived VIII, printed VIII and corrected VII, and
+  between $0.12$ and $1.6$ for printed VII.  This check is numerical at sample points only.
+\item \tC\ \texttt{check\_inputs.py}: validates the inputs in explicit coordinates at $D=4$, three points, 40 digits:
+  \eqA{74} for the index sets $(0,0,j',j')$, $(j,j,0',0')$ and $(0,j,0',j')$ (summed) and two unsummed sets;
+  \eqA{79}; and \eqref{T07:box}.  All relative residuals are $<10^{-37}$.
+\item \tC\ \texttt{derived.py}: \texttt{assemble(inputs)} recomputes both tables from the coefficients of \eqA{62},
+  \eqA{74} and \eqA{79} held in the dictionary \texttt{printed\_inputs.PRINTED\_INPUTS}, following Steps~1--3.  It prints
+  the remainder coefficients $P$, $Q$ above (the calculation record).
+\item \tC\ \texttt{propagation\_leading.py}: computes the leading-power coefficient quoted in the discrepancy box
+  (exact power counting).
+\item \tC\ \texttt{propagation\_tableII.py} (sequential pass): calibration of the map from the Table XVI Total to the
+  Table II $\epsilon_1$ entry via \eqA{112}, the printed column sum, and the corrected Total with its exact factor $(D-4)$
+  (arithmetic on printed values, exact in $D$).
+\item \tC\ \texttt{propagation\_xvi.py} (sequential pass): the $(1/y)^{D-1}$ and $(1/y)^{D-2}$ coefficients of the
+  Table XVI Total, exact in $D$, from the printed component rows of Table XVI and the corrected $C$'s;
+  see Sec.~\ref{T07:seq}.
+\end{enumerate}
+
+\subsection{Verdicts}
+\label{T07:verdicts}
+\begin{center}
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.3\textwidth}p{0.33\textwidth}}
+\toprule
+target & verdict & evidence\\
+\midrule
+VII $\gamma_1$ & confirmed & derived, exact symbolic + numerical sum test\\
+VII $\gamma_2$ & confirmed & idem\\
+VII $\delta$ & confirmed & idem\\
+VII $\epsilon_1$ & \emph{substantive}: sign error in term $4(D-1)(I^3[F'A'']+I^4[F'A'''])$, used in the Table XVI Total and hence in Tables II and IV & sum test fails; single sign flip fixes it; printed XVI Total and Table II $\epsilon_1$ entry reproduced only with the misprint; corrected Table II $H^2\nabla^2$ Total $\propto(D-4)$\\
+VII $\epsilon_2$, $\epsilon_3$, $\zeta$ & confirmed & idem\\
+VIII, all seven rows & confirmed & derived, exact symbolic + numerical\\
+VIII title & typo ($\partial_0'^2\to\partial_0'$) & content, \eqA{66}, derivative count\\
+placement under ``Appendix B'' & typo (layout, T07-3) & p.~20--21 headings\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the level of Table VII the $\epsilon_1$ error is a single sign, and the table's own $\gamma_1$ entry has the
+consistent sign.  The draft (printed-input pass) therefore called it a typo and left its effect open.  The
+sequential pass (Sec.~\ref{T07:seq}) shows that the printed Table XVI Total was computed with the wrong sign, so the
+entry is classified \emph{substantive}.
+
+\subsection{Sequential pass: corrected inputs, inherited and new errors, reader flags}
+\label{T07:seq}
+\paragraph{Ledger items and the inputs of T07.}
+\begin{center}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+ledger item & effect on T07\\
+\midrule
+T02 (rescaled $\Box$) & \eqA{62} confirmed as printed; it is the $\Box$ used here.\\
+T05 (identities) & \eqA{68}--\eqA{74}, \eqA{76}, \eqA{79} confirmed; integration constants follow the
+  pure-power rule $I[y^s]=y^{s+1}/(s+1)$, which is our convention.  T05-1 (\eqA{77}) is not an input.
+  T05-3 and T05-4 are caption typos; the operators \eqA{85}, \eqA{86} are used as printed.\\
+T04-1 (factor 4) & multiplies the whole bracket of \eqA{91}; it does not enter the identity tables.\\
+T04-2 ($C_{1c}$, $C_{3c}$) & not an input of the tables; used only in the Table XVI check below.\\
+T06-1--T06-3 (Table VI) & Table VI is not an input; its printed $\epsilon_1$ row enters only the Table XVI check
+  (the T06 corrections concern $\beta_{1,2}$, $\gamma_{1,2}$ and stray brackets, not $\epsilon_1$; T06's corrected
+  table keeps the printed $\epsilon_1$ row up to a kernel element, so the $(1a)$, $(1c)$ rows of Table XVI are valid).\\
+T09-1, T09-2 ((A.114)) & not inputs; \eqA{112} (confirmed by T09) is used only for the Table II estimate below.\\
+T01--T03, T10, T13--T15 & concern the vertices, the 4-point part, the counterterms and Paper B; no effect on
+  the identity tables.\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the corrected inputs equal the printed inputs (\texttt{printed\_inputs.CORRECTED\_INPUTS}), and
+\texttt{derived.py} confirms $\texttt{assemble(CORRECTED\_INPUTS)}=\texttt{assemble(PRINTED\_INPUTS)}$ row by row.
+\textbf{Inherited errors: none.}
+
+\paragraph{Adversarial re-check.}
+\begin{itemize}[leftmargin=1.5em]
+\item Printed Tables VII and VIII were re-read from a new 400-dpi rendering of p.~21.  Every term of
+  \texttt{printed\_inputs.PRINTED\_TABLES} agrees with the page, including the $+$ sign of the disputed
+  $\epsilon_1$ term.
+\item The independence of the two tests was re-examined.  \texttt{check\_symbolic.py} computes the left-hand sides by
+  the chain rule from \eqA{33}, \eqA{62}, \eqA{76} only, and \texttt{check\_coords.py} works in explicit conformal
+  coordinates with the operators of \eqA{62}, \eqA{83}--\eqA{90} taken literally.  Neither uses \eqA{74} or \eqA{79}.
+\item All scripts were re-run one at a time, and their outputs are identical to the stored ones.
+\item Alternative repairs: the residual can also be booked in the $\gamma$ rows with the exact identity
+  $\epsilon_1[g]=\gamma_1[4(y-2)g''+2(D-1)g']+\gamma_2[4g'']$.  That needs changes in two rows instead of one sign,
+  so the single sign flip in $\epsilon_1$ remains the minimal change.  The downstream effect does not depend on the
+  booking: either way, the printed component rows make the bracket of \eqA{91} wrong by
+  $C_{3a}\,\epsilon_1[8(D-1)I^2[\TsvK_2]]+C_{3c}\,\epsilon_1[8(D-1)I^2[\TsvK_2]]_{A\to C}$.
+\end{itemize}
+
+\paragraph{Does the printed Table XVI Total contain the misprint?}
+\texttt{propagation\_xvi.py} evaluates the Table XVI Total from its printed component rows (rendered p.~25), with the
+corrected $C$'s of ledger T04-2.  The rows contain parts of net $y$-degree $-1$, e.g.\ $I^3[F'X''']$.  So besides the
+leading terms, the first subleading half-integer terms of \eqA{48}--\eqA{50} are needed (rendered p.~6; units
+$N\Gamma(\frac D2-1)4^{D/2}$, $h=D/2$):
+$A\ni\frac{h(h-1)}{16(h-2)}y^{2-h}$, $B\ni\frac{h-1}{16}y^{2-h}$, $C\ni-\frac{3-h}{16}y^{2-h}$.
+Integer-power terms times $F$ never reach $y^{j-D}$.  The result is exact in $D$, in units $U$:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+coefficient in the Total & with printed VII $\epsilon_1$ & with corrected VII $\epsilon_1$\\
+\midrule
+$(1/y)^{D-1}$ & $0$ & $0$\\
+$(1/y)^{D-2}$ & $\frac{D^4+12D^3-24D^2-20D+16}{64(D^2-1)}$ $=$ printed & $\frac{D^4-12D^3+4D^2+24D-32}{64(D^2-1)}$\\
+value at $D=4$ & $3/5$ & $-2/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference is $-(2D-3)(3D+4)/(16(D+1))=(C_{3a}+C_{3c})\,c(D)$, as predicted in the discrepancy box.  So the
+printed Total was computed with the misprinted row.  This agrees with T08's first draft, which reached the same
+corrected $(1/y)^{D-2}$ coefficient by a different engine; T08 also reports $1/y$: $27/32\to-21/32$ (in $H^4/\pi^4$)
+at $D=4$, which is \emph{not} checked here.
+
+\paragraph{Effect on the local Table II.}
+\tD\ By \eqA{112} (confirmed by T09) the local part of $(1/y)^{D-2}$ is $K\,16(D-2)\,\delta^D/a^D$ with
+$K=iH^{-D}\pi^{D/2}/((D-4)(D-3)\Gamma(\frac D2)4^{D/2})$.  With $\Gamma(\frac D2-1)=2\Gamma(\frac D2)/(D-2)$,
+$U K\,16(D-2)=\frac{64}{D-2}\times\frac{iH^{D-4}\Gamma(D/2)}{(4\pi)^{D/2}(D-4)(D-3)}$, which is $64/(D-2)$ in the header unit of
+Tables I--III (without $\tilde\kappa^2$).  Since $\epsilon_1\to a^2H^2\nabla^2$ at coincidence, the Table II entry
+$(\epsilon_1, H^2\nabla^2\delta^D)$ is $64/(D-2)$ times the $(1/y)^{D-2}$ coefficient of the Table XVI Total.  This map
+reproduces the printed entry $\frac{D^4+12D^3-24D^2-20D+16}{(D-2)(D^2-1)}$ exactly, and the printed column sums to the printed
+Total (\texttt{propagation\_tableII.py}).  With the corrected row:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Table II, column $H^2\nabla^2\delta^D$ & printed & with T07-1 corrected\\
+\midrule
+$\epsilon_1$ entry & $\frac{D^4+12D^3-24D^2-20D+16}{(D-2)(D^2-1)}$ ($96/5$) & $\frac{D^4-12D^3+4D^2+24D-32}{(D-2)(D^2-1)}$ ($-64/5$)\\[3pt]
+Total & $\frac{3D^5-3D^4-34D^3+96D^2+112D-192}{(D-2)^2(D^2-1)}$ ($32$) & $\frac{3(D-4)(D^4-5D^3-6D^2+4D+8)}{(D-2)^2(D^2-1)}$ ($0$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+(values at $D=4$ in parentheses).  The corrected Total has an exact factor $(D-4)$, so the $1/(D-4)$ of the header
+is cancelled: the $H^2\nabla^2\delta^D$ divergence of A's CC--CC part (the pole of $d_4$) disappears, leaving the finite
+value $-34/5$ in header units at $D=4$.  This assumes the other entries of the column are right (owner T11).  It parallels
+reader flag 5, where the re-assembled Table I Total also acquires a factor $(D-4)$, and it fits the flat-space argument
+that the CC--CC divergence vanishes (T04 (6)).  The structural cancellation is independent evidence that the corrected
+sign is the right one.
+
+Consequence: the Total of $f_{\epsilon_1}$ multiplies $\epsilon_1=aa'H^2\nabla^2$.  Under \eqA{112} its
+$(1/y)^{D-2}$ term gives a divergent local $H^2\nabla^2\delta^D$ term (the $c_4$ form, absorbable) and finite nonlocal
+terms that enter the $\epsilon_1$ entries of Table IV.  The local change is absorbable; the nonlocal part makes the
+error \emph{substantive}.  Owners: T08 (Table XVI Total, including the $1/y$ term), T11 (Table II $\epsilon_1$ entry and
+Total, $d_4$), T12 (Table IV), and through Table IV = C Table I, T28/T31/T32 for Paper C.
+
+\paragraph{New errors found in this task.}
+\begin{itemize}[leftmargin=1.5em]
+\item T07-1 (substantive): the Table VII $\epsilon_1$ term $+4(D-1)(I^3[F'A'']+I^4[F'A'''])$ must be
+  $-4(D-1)(\dots)$; it is used in the Table XVI Total.
+\item T07-2 (typo): the Table VIII title must read $F\nabla^2\partial_0\partial_0'B$.
+\item T07-3 (typo, layout): Tables VI--VIII float onto p.~21, below the heading ``Appendix B: Tables for the coefficient
+  functions of external operators'' (bottom of p.~20).  They are identity tables and belong to Appendix A (whose heading
+  also misspells ``Indentities'').
+\end{itemize}
+
+\paragraph{Reader flags.}
+\begin{center}
+\small
+\begin{tabular}{p{0.30\textwidth}p{0.62\textwidth}}
+\toprule
+flag (Paper A list) & ruling\\
+\midrule
+19: Table VIII title $\nabla^2(\partial_0\partial_0'^2)B$ & confirmed, typo (T07-2).\\
+23: Tables VI--VIII stated without derivation & resolved for VII and VIII: both derived here.  VIII is correct in
+  every row.  VII is correct except the $\epsilon_1$ sign (T07-1), which propagates into the Table XVI Total.\\
+15: integration constants dropped & for Tables VII and VIII: the identities hold exactly with the pure-power
+  convention (T05), and no constant is needed.  How integer and logarithmic powers at $D=4$ and the dropped
+  $\ln y$ terms are handled belongs to the Totals (T08, T12).\\
+14: contact terms of $\partial_0\partial_0'$, $\partial_0^2\partial_0'^2$ on $A,B,C$ & Tables VII and VIII are pointwise
+  ($x\neq x'$) identities.  The $\delta$ terms in their left-hand sides come from $\partial_0\partial_0'$ and from $\partial_0^2$,
+  $\partial_0'^2$ (T02 (5): $[\partial_0^2G]_{\rm sing}=-[\partial_0\partial_0'G]_{\rm sing}$); they are $\propto\nabla^2\delta^D$
+  times $F$, which vanishes under the dim-reg rule $F\partial^{\le2}\delta^D=0$ (T04 (5), T05 (2)).  Not computed term by term here.\\
+19 (other items), 24 (Appendix B heading) & Table XIV/XV captions, Table XV slot and Table VI primes: owned by T05, T06,
+  T08.  Appendix heading: confirmed (T07-3, layout typo).\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Paper B flags on ``Table VII'' and ``Table VIII'' (rows sums, the localization of (158), and Tables XVI--XVII) refer
+to Paper B's own tables and do not concern T07.
+
+\subsection{Calculation record}
+\label{T07:record}
+\begin{itemize}[leftmargin=1.5em]
+\item By hand: kinematic identities \eqref{T07:deta}--\eqref{T07:box}; the conversion rules
+  \eqref{T07:urule}--\eqref{T07:e2rule}; the contraction tables of Steps~1; the leading terms \eqref{T07:VIIlead},
+  \eqref{T07:VIIIlead}; the remainder reduction.  The table rows were derived before the printed tables were read.
+\item The hand values of $P_{\TsvJ},P_2,P_3$ and $Q_{\TsvJ},Q_2,Q_3$ were reproduced by \texttt{derived.py}
+  (output in \texttt{expected\_output/derived.txt}).
+\item Exact symbolic identity tests (all $D$, generic powers): \texttt{check\_symbolic.py}, about 4\,s.  Numerical
+  coordinate tests: \texttt{check\_coords.py} (about 13\,s) and \texttt{check\_inputs.py} (about 4\,s).
+\item Sequential pass: the printed tables were re-read at 400 dpi.  All scripts were re-run one at a time with
+  identical outputs: \texttt{check\_symbolic.py} about 4\,s, \texttt{check\_coords.py} about 12\,s.  The new
+  \texttt{propagation\_xvi.py} runs in about 1\,s and gives the Table XVI leading coefficients exactly in $D$.
+\item Sequential pass, resumed run: printed Tables VII, VIII, XVI and the Table II column re-read from new 200--220 dpi
+  renderings of pp.~15, 21, 25 (and p.~6 for the subleading propagator terms of \eqA{48}--\eqA{50}).  All earlier scripts
+  re-run one at a time with identical outputs (\texttt{derived.py} 0.3\,s, \texttt{check\_symbolic.py} 4\,s,
+  \texttt{check\_coords.py} 13\,s, \texttt{check\_inputs.py} 3\,s, \texttt{propagation\_leading.py} 0.6\,s,
+  \texttt{propagation\_xvi.py} 1.4\,s).  New: \texttt{propagation\_tableII.py} (< 1\,s), the Table II consequence.
+\item Not checked here: contact ($\delta$-function) terms at $x=x'$ (T05 argues that the identities add none); the
+  choice of integration constants for non-generic powers at $D=4$; the $1/y$ term of the Table XVI Total; the other
+  Totals of Tables XII--XIX (T08).
+\end{itemize}

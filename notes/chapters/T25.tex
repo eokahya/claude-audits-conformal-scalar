@@ -1,0 +1,472 @@
+% =====================================================================================
+% T25 (sequential pass): Paper B: cross local terms, Tables VII-IX and the cross d1-d5
+% Paper B = arXiv:1704.05880v3 (margin stamp 6 Aug 2017; title page dated 24 Sep 2018).
+%   (19) p. 4; (90)-(100) p. 12; (106)-(112) p. 14; (130) p. 18; (131)-(136) pp. 18-19;
+%   (138)-(150) pp. 19-21; (158) p. 24; Tables VII-IX p. 25; (159) p. 26; (160)-(164) p. 27; (179) p. 30;
+%   Tables XXI-XXXI pp. 37-44.
+% Ledger items used: T09 (2), T10-4, T10-5, T18-1, T18 (5), T19-3, T20-1, T20-3, T20-4, T21-1, T21-2, T22-1..T22-3,
+%   T22 corrected outputs (1)-(4), T23 (2) (bookkeeping (L)).
+% Code: code/T25/ (README.md lists the scripts; run them one at a time)
+% =====================================================================================
+\providecommand{\TxxvU}{\mathcal U_T}
+\providecommand{\TxxvN}{\mathcal N}
+\providecommand{\TxxvD}{\delta^D(x-x')}
+\providecommand{\TxxvgE}{\gamma_{\rm E}}
+\providecommand{\Txxvok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+\providecommand{\Txxvcode}[1]{\texttt{code/T25/}\allowbreak\texttt{#1}}
+\providecommand{\TxxvB}{\mathsf B}
+\providecommand{\Txxvw}{w}
+
+\section{T25: Paper B: cross local terms, Tables VII--IX and the cross \texorpdfstring{$d_1$--$d_5$}{d1-d5}}
+\label{T25:sec}
+
+\begin{notebox}[Sequential pass]
+This is the sequential version of T25. The first draft localized the \emph{printed} Totals of Tables XXI--XXXI.
+Here that step is re-checked (step check), and then repeated with our corrected inputs: the corrected cross Totals
+(T22, representation R2, with R3 as an independent cross-check), the cross weight $\kappa\tilde\kappa$ (T18-1), the sign
+$+$ (T20-1), the explicit local term of the cross logarithm part (T19-3) and the symmetric $c_2$ vertex (T10-4/5).
+Each discrepancy is marked \emph{new} (made in this step) or \emph{inherited} (caused by a ledger item; not counted again).
+
+Results.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{Poles (representation independent).} In units $\frac{H^{D-4}}{(4\pi)^{D/2}}\frac1{D-4}$ the corrected cross residues are
+  \[
+  d_1:-\tfrac13,\quad d_2:-\tfrac43,\quad d_3:\ 0,\quad d_4:-\tfrac83,\quad d_5:-\tfrac43,\quad d_6\ (H^3a\partial_0):-\tfrac43 ,
+  \]
+  identical in the representations R2 and R3; $d_5=2(D-2)d_1$ and $d_6=(D-2)[d_2-(D-2)d_1]$ hold exactly in $D$.
+  The cross part needs no divergent $c_3$. Printed (with the $\tilde\kappa^2$ weight): $-\frac1{36},-\frac1{12},\frac{17}{18},-\frac{55}{18},-\frac19$ and no $d_6$.
+\item \emph{Flat-space check} (proposed after \eqB{179}, not done in \PB). The flat cross kernel is $-4\kappa\tilde\kappa\,\partial^2(\partial G\cdot\partial G)$;
+  its local part gives the $d_1$ bracket $-\frac1{D-1}$ exactly in $D$. R3 reproduces it exactly, R2 at the pole, and the printed
+  \eqB{160} times $\frac{8(D-1)}{D-2}$ exactly. So \eqB{160} is wrong only through the weight (T18-1).
+\item \emph{Finite local parts depend on the representation.} In the paper's bookkeeping (L) the R2 local part also contains finite
+  non-counterterm terms $\nabla^2\square\,\delta$ and $Ha^{-1}\nabla^2\partial_0\delta$ ($\frac{25}{216}$, $\frac{25}{54}$), compensated by the
+  R2 Table~X; in R3 the local part is pure counterterm form. Table~X must be built in the same representation.
+\item \emph{Hidden $\delta$ (T18).} The normal-part hidden $\delta$ of T18, $\frac{D^2-D+2}D$ (units $k/H^2$, $H^4a^2$), is carried exactly by the
+  $\beta_1,\beta_2$ propagator-power slots of R2; in (L) it sits in Table~X and must not be added again. The log-part $\delta$ (T19-3) is explicit.
+\item \emph{New errors of this step} (localization of the printed Totals and the printed $d_i$): \eqB{158} typos (T25-1); Table~VII
+  $\beta_2$, $\gamma_3$ typos (T25-2); the Table~VII $\gamma_2$ entry, Table~VII Total and \eqB{162} use $+304$ where Table~XXV prints
+  $-304$ (T25-3); four slips in the Table~VIII $H^2a^2\square$ column, hence \eqB{161} (T25-4); the Table~IX $H^2\nabla^2$ Total (T25-5);
+  the missing $1/((D-3)(D-1))$ in \eqB{163} (T25-6); the $\TxxvgE$ coefficient of \eqB{162} (T25-7). All are typos or absorbable.
+\end{itemize}
+\end{notebox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, scope and inputs}
+\label{T25:goal}
+
+\paragraph{Goal and targets.}
+\PB\ localizes the divergent powers of the eleven cross coefficient functions $f_X(y)$ of \eqB{130} (Totals of Tables XXI--XXXI),
+lists the local parts in Tables~VII--IX, shows the worked example \eqB{158} for $\beta_1$, and writes the regulated cross result
+\eqB{159} with $d_1$--$d_5$ of \eqB{160}--\eqB{164}. The targets are:
+the local part of \eqB{158}, including ``$H^4a$'' versus $H^4a^2$; every entry and Total of Tables~VII--IX; the $H^3a\partial_0\TxxvD$
+coefficients; \eqB{159}; \eqB{160}--\eqB{164} with the factor $\big(\frac{D-2}{8(D-1)}\big)^2$, the factor $1/((D-3)(D-1))$ of \eqB{163},
+and the $\TxxvgE$ coefficients.
+
+\paragraph{Printed inputs \tP\ (arXiv v3, re-read from 200--500\,dpi renders).}
+\begin{itemize}[itemsep=1pt]
+\item The local parts of \eqB{145}--\eqB{147} (p.~20; the local part of \eqB{147} is the one confirmed by T09 (2)), with
+  $\TxxvN=\frac{iH^{-D}\pi^{D/2}}{(D-4)(D-3)\Gamma(\frac D2)4^{D/2}}$ and $\TxxvB\equiv\square/H^2$:
+  \begin{equation}
+  \begin{aligned}
+  \Big(\frac1y\Big)^{D-2}&\to16(D-2)\,\TxxvN\frac{\TxxvD}{a^D},\qquad
+  \Big(\frac1y\Big)^{D-1}\to\TxxvN\Big[\frac{8\TxxvB}{D-2}-8\Big]\frac{\TxxvD}{a^D},\\
+  \Big(\frac1y\Big)^{D}&\to\TxxvN\Big[\frac{4\TxxvB^2}{(D-2)(D-1)D}-\frac{4\TxxvB}{(D-1)D}\Big]\frac{\TxxvD}{a^D}.
+  \end{aligned}
+  \label{T25:loc}
+  \end{equation}
+\item \eqB{148}--\eqB{150} (p.~21), the operators \eqB{90}--\eqB{100} (p.~12), $\square$ of \eqB{55}, $\tilde\kappa$ of \eqB{19}, \eqB{108}, \eqB{112},
+  \eqB{131}--\eqB{136} (as structures), and for the step check the printed Totals of Tables XXI--XXXI (two independent transcriptions agree,
+  \Txxvcode{check\_inputs.py}; the constant $-304$ of Table~XXV re-read at 500\,dpi).
+\end{itemize}
+
+\paragraph{Corrected inputs \tD\ (ledger and corrected outputs).}
+\begin{itemize}[itemsep=1pt]
+\item \emph{Totals}: T22 corrected output (2), representation R2 (T20/T21 derived rows; T22's primary representation). They are
+  machine-transcribed from T22's output into \texttt{corrected\_inputs.py} and verified entry by entry by \texttt{check\_inputs.py}. With
+  $U\equiv H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$,
+  \begin{equation}
+  \begin{aligned}
+  f_X\supset{}&U\Big[c^X_{-1}\Big(\frac1y\Big)^{D+1}+c^X_0\Big(\frac1y\Big)^{D}+c^X_1\Big(\frac1y\Big)^{D-1}+c^X_2\Big(\frac1y\Big)^{D-2}+a^X_3\Big(\frac1y\Big)^{D-3}\Big]\\
+  &+U\frac{G_1}{g}\Big[h^X_0\,y^{-\frac D2}+b^X_1\,y^{1-\frac D2}\Big]+\dots
+  \end{aligned}
+  \label{T25:tot}
+  \end{equation}
+  The nonzero divergent coefficients are in Table~\ref{T25:tab:R2}. Differences from the printed Totals: T20-3, T20-4, T21-1, T21-2, T22-1, T22-3.
+  R3 (T22 corrected output (1), the unique $\{\gamma_1,\gamma_2,\epsilon_2\}$ form of the same kernel) is used as a cross-check.
+\item \emph{Weight and sign}: $-i\tilde M^2_{\rm 3pt\,cross}|_{\rm normal}=+\kappa\tilde\kappa\sum_XX[f_X]$, $\kappa\tilde\kappa=\Txxvw\,\kappa^2$,
+  $\Txxvw=\frac{D-2}{8(D-1)}$ (T18-1, T20-1). Printed: $\tilde\kappa^2$, i.e.\ weight $\Txxvw^2$.
+\item \emph{Other local terms}: \eqB{108}$=0$ (T18-6); the cross log part has the explicit local term
+  $-i\kappa^2k\frac{D-2}{D-3}H^2a^2\TxxvD$ (T19-3), $k=\frac{H^{D-2}\Gamma(D-1)}{(4\pi)^{D/2}\Gamma(D/2)}$; the normal-part hidden $\delta$ of
+  T18 (5) is used as a check (Sec.~\ref{T25:hidden}).
+\item \emph{Counterterms}: the symmetric vertices of T10, $V[P_1]=S_1+(D-2)S_2+2(D-2)S_5$, $V[P_2]=S_2+(D-2)S_6=H^2\partial^\mu\partial_\mu$,
+  $S_3$, $S_4$; the row test $c_{S_5}=2(D-2)c_{S_1}$, $c_{S_6}=(D-2)[c_{S_2}-(D-2)c_{S_1}]$, $c_{S_9}=Dc_{S_7}$ (T10-5).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l>{$}l<{$}@{}}
+\toprule
+$X$ & \text{divergent coefficients of }f_X\text{ (R2, unit }U\text{)}\\
+\midrule
+$\beta_1$ & c_2=\frac{(D-6)(D-1)}4\\
+$\beta_2$ & c_1=-\frac{(D-2)^2}8,\ c_2=-\frac{D(D-2)(D-1)}{64}\\
+$\gamma_1$ & c_{-1}=D(D-2)^2(D+1),\ c_0=\frac{(D-2)^2(D^3-14D^2+11D+8)}8,\ c_1=\frac{(D-2)^2(D^4-27D^3+110D^2+188D-424)}{128},\\
+ & c_2=\frac{D^7-42D^6+371D^5-20D^4-13788D^3+70976D^2-132000D+75264}{3072}\\
+$\gamma_2$ & c_{-1}=-\frac{D(D-2)^2(D+1)}2,\ c_0=-\frac{(D-2)^3(D^2-10D-5)}{16},\ c_1=-\frac{(D-2)^2(D^4-23D^3+86D^2-72D-64)}{256},\\
+ & c_2=-\frac{(D-2)(D^6-34D^5+207D^4+28D^3-4228D^2+11328D-6912)}{6144}\\
+$\gamma_3$ & c_1=-\frac{(D-2)^2(D-1)}4,\ c_2=-\frac{D(D-2)^2(D-1)}{32}\\
+$\delta$ & c_2=\frac{D-2}{16(D-1)}\\
+$\epsilon_1$ & c_1=-\frac{(D-3)(D-2)^2}{8(D-1)},\ c_2=-\frac{(D-2)(D^3-14D^2+49D-62)}{64(D-1)}\\
+$\epsilon_2$ & c_1=\frac{(D-2)^2}{8(D-1)},\ c_2=-\frac{4D^3-17D^2+8D+12}{32(D-1)}\\
+$\epsilon_3$ & c_2=-\frac{(D-6)(D-2)^2}{64(D-1)}\\
+$\alpha,\zeta$ & \text{none}\\
+\midrule
+R3 & \gamma_1:\ c_0=-\frac{D(D-2)^2(D-1)}2,\ c_1=-\frac{(D-2)^2(D-1)(D^2-8D+24)}{16},\ c_2=-\frac{(D-2)(D-1)(D^4-16D^3+140D^2-544D+768)}{256};\\
+ & \gamma_2:\ c_1=\frac{D(D-4)(D-2)^2}{32},\ c_2=\frac{(D-6)(D-2)(D-1)(D^2-20D+48)}{256};\quad \epsilon_2:\ c_2=-\frac{(D-4)(11D^2-26D+16)}{64(D-1)}\\
+\bottomrule
+\end{tabular}
+\caption{T25: corrected divergent coefficients of \eqref{T25:tot} (T22). Also present: $h_0^{\gamma_1}=-2h_0^{\gamma_2}$ (R2 and R3) and the slots
+$a_3$, $b_1$, which give no explicit local term in bookkeeping (L).}
+\label{T25:tab:R2}
+\end{table}
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{T25:method}
+\tD\ The paper's procedure (Sec.~V.B--V.C), with two extensions forced by the corrected Totals.
+\begin{enumerate}[itemsep=1pt,label=(\roman*)]
+\item \emph{Localization.} Insert \eqref{T25:loc}. The corrected Totals also contain $(1/y)^{D+1}$ (R2, $\gamma_1$, $\gamma_2$). The exact identity
+  $\mathrm{Bop}\,y^{-n}=2n(2n+2-D)y^{-n-1}+n(D-n-1)y^{-n}$, $\mathrm{Bop}f=(4y-y^2)f''+D(2-y)f'$, which is behind \eqB{139}--\eqB{141} and involves no
+  propagator power (so it holds for the dimensionally regulated distributions), gives
+  \begin{equation}
+  \begin{aligned}
+  \Big(\frac1y\Big)^{D+1}&=\frac{\TxxvB+D}{2D(D+2)}\Big(\frac1y\Big)^{D}\\
+  &\to\frac{\TxxvN}{2D(D+2)}\Big[\frac{4\TxxvB^3}{D(D-1)(D-2)}+\frac{8\TxxvB^2}{D(D-1)(D-2)}-\frac{4\TxxvB}{D-1}\Big]\frac{\TxxvD}{a^D}.
+  \end{aligned}
+  \label{T25:Dp1}
+  \end{equation}
+  With $U\TxxvN=\rho\,\TxxvU$, $\rho=\frac{4}{(D-2)^2}$ and the table unit $\TxxvU\equiv\frac{iH^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(\frac D2)}{(D-4)(D-3)}$,
+  $f_X|_{\rm loc}=\TxxvU\sum_mP^X_m\TxxvB^m(\TxxvD/a^D)$ (\Txxvcode{check\_identities.py}, part E).
+\item \emph{External operator.} $X=\sum c\,a^pa'^r\mathcal D_x$; $a'^r$ is constant for the $x$-derivatives and goes inside them (the paper's \eqB{151};
+  prior audit Ch.~8). The kernel acts on a test function as $\phi\mapsto c\,a^p\mathcal D\big[\sum_mP_m\TxxvB^m(a^{r-D}\phi)\big]$.
+\item \emph{Basis.} The result is decomposed exactly on $S_1$--$S_9$ (T10 notation: $S_1=a^2\square^2$, $S_2=H^2a^2\square$, $S_3=H^4a^2$,
+  $S_4=H^2\nabla^2$, $S_5=Ha\partial_0\square$, $S_6=H^3a\partial_0$, $S_7=\nabla^2\square$, $S_8=a^{-2}\nabla^4$, $S_9=Ha^{-1}\nabla^2\partial_0$)
+  and seven auxiliary structures with $5$ or $6$ derivatives ($Q_1=a\partial_0\square^2/H$, \dots, $R_1=a^2\square^3/H^2$, \dots), which occur only in
+  single rows. \eqB{148}--\eqB{150} are special cases of this decomposition.
+\item \emph{Bookkeeping (L)} (the paper's, p.~24; T23 (2)). The exact-$D$ $1/y$ slot $a_3y^{3-D}+b_1\frac{G_1}gy^{1-D/2}$ and the slot $h_0y^{-D/2}$
+  (only in the combination $\gamma_1-\frac12\gamma_2\propto(a-a')^2$, which is locally integrable) give no explicit local term; with the nonlocal
+  parts of \eqref{T25:loc}, \eqref{T25:Dp1} they form Table~X (T26), to be used as a distribution.
+\item \emph{Coefficients.} $-i\tilde M^2_{\rm reg\,cross}\supset i\kappa^2\sum_jd_jS_j\TxxvD$ with
+  \begin{equation}
+  d_j=\frac{H^{D-4}}{(4\pi)^{D/2}}\Big\{\Txxvw\frac{\Gamma(\frac D2)}{(D-4)(D-3)}T_j+\frac{\Gamma(D-1)}{\Gamma(\frac D2)}s_j\Big\},
+  \label{T25:dform}
+  \end{equation}
+  $T_j=\sum_Xt^X_j$ the Totals (unit $\TxxvU$, sign $+$), $s_j$ the explicit shares in units $k/H^2$ ($s_3=-\frac{D-2}{D-3}$ from T19-3).
+\end{enumerate}
+Everything is exact in general $D$. Two independent implementations agree on every row: the normal-ordered operator algebra of
+\Txxvcode{t25lib.py} and plain differentiation on $\phi=g(a)e^{ik\cdot x}$ with a linear solve (\Txxvcode{check\_operator\_on\_delta.py}).
+
+% -------------------------------------------------------------------------------------
+\subsection{Step check: the printed Totals localized (re-checked)}
+\label{T25:step}
+\tD\ With the printed Totals ($c_1=p_X$, $c_2=q_X$; no $(1/y)^D$ term) and the printed weight $\Txxvw^2$, the rows are those of the
+first draft (reproduced by both implementations). Totals in units $\TxxvU$ ($D=4$ values in brackets):
+\begin{equation*}
+\begin{gathered}
+T_{S_1}=-\tfrac8{D-2}\,[-4],\quad T_{S_5}=-16,\quad T_{S_2}=-\tfrac{2(D^3-6D^2+18D-24)}{D-2}\,[-16],\\ T_{S_6}=-2(D^3-6D^2+14D-16)\,[-16],\quad
+T_{S_4}=-\tfrac{2(9D^4-71D^3+256D^2-400D+184)}{(D-3)(D-2)(D-1)}\,[-\tfrac{440}3],\\
+T_{S_3}=\tfrac{20D^4-187D^3+696D^2-1484D+1312}{D-2}\,[-168]\\
+\big(\text{with }+304\text{ in Table XXV}: T_{S_3}=\tfrac{20D^4-187D^3+696D^2-1180D+704}{D-2}\,[136]\big).
+\end{gathered}
+\end{equation*}
+Every row passes the row test once its $S_6$ entry is kept. The comparison with the printed targets (\Txxvcode{check\_tables\_vs\_printed.py}):
+\begin{itemize}[itemsep=1pt]
+\item \eqB{158}: the three coefficients and the prefactor agree; ``$H^4a$'' must read $H^4a^2$. In the second line the $1/y$ term,
+  $(aa')^{\frac D2+1}\square\frac{3H^4}{2\pi^4}\frac1y$, lacks the $H^2$ of $\beta_1$; the last line has it (T25-1).
+\item Table~VII: $\beta_1$, $\gamma_1$ \Txxvok. $\beta_2$ exceeds the localized value by $D^2(D-1)$ and $\gamma_3$ prints $-253D^3$ for $-256D^3$; the
+  printed Total contains the correct values (printed Total $-$ printed row sum $=-\frac{D^2(D^2+2)}{D-2}$, exactly these two slips; T25-2).
+  The printed $\gamma_2$ entry and the printed Total are exactly the localization of the Table~XXV Total with $+304$; with the printed $-304$ both
+  are $304$ lower (T25-3).
+\item Table~VIII, $a^2\square^2$: \Txxvok. $H^2a^2\square$: $\gamma_1$, $\gamma_3$ \Txxvok; $\beta_1$ prints $-\frac{32}{D-2}$ for $-\frac{32(D-1)}{D-2}$
+  (the value in \eqB{158}); $\beta_2$ is reproduced exactly if the $n=2-\frac D2$ term of \eqB{149} enters with the wrong sign (difference
+  $\frac{4(D-4)(D-10)}{D-2}$); $\gamma_2$ corresponds to $D^2+4D+2$ in place of $D^2+6D-2$ (difference $4$), a change the Table~VII $\gamma_2$
+  entry does not make; the printed Total is exactly \emph{minus} the sum of the printed entries ($-12$ at $D=4$, localized $-16$) (T25-4).
+\item Table~IX: all four $H^2\nabla^2$ entries and the $Ha\partial_0\square$ column \Txxvok; the $H^2\nabla^2$ Total is the sum of its entries times
+  $\frac{(D-2)^2}4$ (T25-5).
+\item \eqB{160}, \eqB{164}: \Txxvok\ (both forms and $\TxxvgE$ coefficients, given the weight $\Txxvw^2$). \eqB{161}: equals $\Txxvw^2\times$ the printed
+  Table~VIII Total, so it inherits T25-4: residue $-\frac1{12}$ and $\frac{\TxxvgE}{24}$ for the localized $-\frac19$ and $\frac{\TxxvgE}{18}$.
+  \eqB{162}: bracket $=\Txxvw^2\times$ printed Table~VII Total ($+304$, T25-3); its $\TxxvgE$ coefficient $-\frac{17}9$ disagrees with its own bracket
+  ($-\frac{17}{36}$; T25-7). \eqB{163}: both printed forms lack $\frac1{(D-3)(D-1)}$ relative to $\Txxvw^2\times$ the printed Table~IX Total (residue
+  $-\frac{55}{18}$ for $-\frac{55}{54}$), while the printed $\frac{55}{108}\TxxvgE$ belongs to the correct expression (T25-6) (\Txxvcode{check\_laurent.py}).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Corrected rows and Totals (R2)}
+\label{T25:R2}
+\tD\ With the corrected Totals of Table~\ref{T25:tab:R2} ($P^X_m$ in \Txxvcode{expected\_output/derived.txt}):
+\begin{resultbox}[T25 result 1: corrected Tables VII--IX, extended (R2; unit $\TxxvU$, sign $+$; $D=4$ values)]
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{$}l<{$}@{}}
+$\beta_1$ & S_2\ \frac{16(D-6)(D-1)}{D-2}\,[-48],\ S_6\ 16(D-6)(D-1)\,[-96],\ S_3\ 4D(D-6)(D-1)\,[-96]\\
+$\beta_2$ & \text{as in the step check}: S_1\,[-4],\ S_5\,[-16],\ S_2\,[8],\ S_4\,[-48],\ S_6\,[32],\ S_3\,[-24]\\
+$\gamma_1$ & R_1\,[\tfrac5{18}],\ Q_1\,[\tfrac53],\ S_1\,[-\tfrac{91}9],\ S_7\,[\tfrac{20}3],\ S_5\,[-\tfrac{118}3],\ S_9\,[\tfrac{40}3],\ S_2\,[\tfrac{865}9],\ S_4\,[-72],\ S_6\,[226],\ S_3\,[204]\\
+$\gamma_2$ & R_1\,[-\tfrac5{18}],\ Q_1\,[-\tfrac53],\ S_1\,[\tfrac{91}9],\ S_7\,[-10],\ S_5\,[\tfrac{118}3],\ S_9\,[-\tfrac{80}3],\ S_2\,[-\tfrac{217}9],\ S_4\,[\tfrac{274}3],\ S_6\,[-82],\ S_3\,[84]\\
+$\gamma_3$ & S_2\ -\frac{32(D-1)}{D-2}\,[-48],\ S_6\ -32(D-1)\,[-96],\ S_3\ -\frac{8(D-3)(D-1)(D^2-2)}{D-2}\,[-168]\\
+$\delta$ & S_7\ \frac8{D-1},\ S_9\ \frac{8D}{D-1},\ S_4\ \frac{2(D^2-2D-4)}{D-1}\quad[\tfrac83,\tfrac{32}3,\tfrac83]\\
+$\epsilon_1$ & S_7\ -\frac{4(D-3)}{(D-2)(D-1)},\ S_9\ -\frac{4D(D-3)}{(D-2)(D-1)},\ S_4\ -\frac{D^3-13D^2+42D-50}{D-1}\quad[-\tfrac23,-\tfrac83,\tfrac{26}3]\\
+$\epsilon_2$ & S_7\ \frac8{(D-2)(D-1)},\ S_9\ \frac{8D}{(D-2)(D-1)},\ S_4\ -\frac{2(8D^3-35D^2+22D+20)}{(D-2)(D-1)}\quad[\tfrac43,\tfrac{16}3,-20]\\
+$\epsilon_3$ & S_4\ -\frac{4(D-6)(D-2)}{D-1}\,[\tfrac{16}3];\qquad \alpha,\ \zeta:\ \text{no local term}
+\end{tabular}
+
+\smallskip
+(The exact $\gamma_1$, $\gamma_2$ entries are in \Txxvcode{expected\_output/derived.txt}; their $R_1$, $Q_1$ entries cancel, as they must: the
+$(1/y)^{D+1}$ terms enter as $\gamma_1-\frac12\gamma_2\propto(a-a')^2$.) \textbf{Totals:}
+\begin{align*}
+T_{S_1}&=-\tfrac{4(3D^3+6D^2-29D-28)}{D(D-2)(D-1)(D+2)}\,[-4],\qquad T_{S_5}=2(D-2)T_{S_1}\,[-16],\\
+T_{S_7}&=\tfrac{4(D-4)(D+1)(D+6)}{D(D-2)(D-1)(D+2)}=\tfrac{T_{S_9}}{D}\,[0],\\
+T_{S_2}&=-\tfrac{3D^6-31D^5+49D^4+279D^3-512D^2-180D+272}{D(D-2)(D-1)(D+2)}\,[-16],\qquad T_{S_6}=(D-2)\big[T_{S_2}-(D-2)T_{S_1}\big]\,[-16],\\
+T_{S_4}&=-\tfrac{D^6+17D^5-20D^4-234D^3+128D^2+296D-32}{D(D-2)(D-1)(D+2)}\,[-32],\\
+T_{S_3}&=-\tfrac{(D-4)(D^6-7D^5-87D^4+1307D^3-4586D^2+5604D-2312)}{8(D-2)(D-1)}\,[0];
+\end{align*}
+$T_{S_8}=0$, and every $Q$, $R$ Total vanishes.
+\end{resultbox}
+\tC\ Every row and every Total is a flat-measure self-adjoint (i.e.\ $x\leftrightarrow x'$ symmetric) kernel (\Txxvcode{check\_symmetry.py}).
+The $\gamma_1$, $\gamma_2$ rows contain $R_1$, $Q_1$; for them the $n\le4$ relations of T10-5 do not apply row by row, but the direct self-adjointness
+test passes. The Totals obey the T10-5 relations exactly in $D$.
+
+\paragraph{R3 (independent representation).}
+\tD\ R3 has rows only for $\gamma_1$, $\gamma_2$, $\epsilon_2$, all in the counterterm span:
+$T_{S_1}=-\frac8{D-2}$, $T_{S_5}=-16$, $T_{S_2}=-\frac{2(D^3-12D^2+44D-32)}{D-2}$, $T_{S_6}=-2(D-6)(D^2-6D+4)$,
+$T_{S_4}=-\frac{2(15D^3-82D^2+128D-64)}{(D-2)(D-1)}$, $T_{S_3}=-\frac{(D-4)(D^5-15D^4+158D^3-668D^2+1104D-576)}{4(D-2)}$, $T_{S_{7,8,9}}=0$.
+At $D=4$ every Total equals the R2 value. Hence the poles of the $d_j$ agree; the finite parts differ (Sec.~\ref{T25:repr}).
+
+% -------------------------------------------------------------------------------------
+\subsection{Flat-space limit: an exact check of \texorpdfstring{$d_1$}{d1}}
+\label{T25:flat}
+\tD\ As $H\to0$ at fixed conformal coordinates only $S_1\to\partial^4$ survives among the counterterm structures, and the graviton propagator
+becomes the flat de Donder one, \eqB{179}. With $T_{\alpha\beta\rho\sigma}=2\eta_{\alpha(\rho}\eta_{\sigma)\beta}-\frac2{D-2}\eta_{\alpha\beta}\eta_{\rho\sigma}$,
+$R_1=\partial^\alpha\partial^\beta h_{\alpha\beta}-\partial^2h$ and $P=h-\frac12\eta h$,
+\begin{equation}
+\langle R_1(x)P_{\rho\sigma}(x')\rangle_0=2(\partial_\rho\partial_\sigma-\eta_{\rho\sigma}\partial^2)\,i\Delta(x-x').
+\end{equation}
+In the cross part of T18 (B.28$'$), $(3K)=-2\kappa\tilde\kappa\partial'_\mu\{\partial'_\nu G\,\langle R_1(x)P^{\mu\nu}(x')\rangle\}$ with $G=i\Delta$, the
+$\eta^{\mu\nu}\partial^2i\Delta$ part is a contact term multiplying $\partial G$ at coincidence ($0$ in dimensional regularization), and
+$\partial_\mu\{\partial_\nu G\,\partial^\mu\partial^\nu G\}=\frac12\partial^2(\partial G\cdot\partial G)$. Both orderings together give
+\begin{equation}
+-i\tilde M^2_{\rm cross,flat}=-4\kappa\tilde\kappa\,\partial^2(\partial G\cdot\partial G)
+=-\kappa\tilde\kappa\,\frac{D(D-1)(D-2)^2\Gamma(\frac D2-1)^2}{2\pi^D}\,\frac1{(\Delta x^2)^D}\qquad(x\neq x').
+\label{T25:flatK}
+\end{equation}
+\tC\ The flat limits of R3 ($\gamma_1$ with $c_0$ only) and of R2 ($\beta_2$, $\gamma_{1,2}$ with $c_0$ and $c_{-1}$, $\delta$, $\epsilon_{1,2}$) equal
+\eqref{T25:flatK} pointwise, exactly in $D$ (\Txxvcode{check\_flat\_limit.py}). Localizing \eqref{T25:flatK} with
+$(\Delta x^2)^{1-D}=\partial^2(\Delta x^2)^{2-D}/(2(D-2)^2)$ and the flat limit of \eqB{145}, which is flat dimensional regularization with
+$\mu=H/2$, gives $-i\tilde M^2_{\rm flat,loc}=i\kappa^2d_1\partial^4\TxxvD$ with
+\begin{equation}
+d_1=\frac{H^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(\frac D2)}{(D-4)(D-3)}\Big(-\frac1{D-1}\Big)\qquad\Longleftrightarrow\qquad T_{S_1}=-\frac8{D-2}\ \text{exactly in }D.
+\label{T25:d1flat}
+\end{equation}
+R3 satisfies \eqref{T25:d1flat} exactly; R2 differs by $-\frac{4(D-4)(D+1)(D+7)}{D(D-2)(D-1)(D+2)}$, i.e.\ only in the finite part. The printed \eqB{160}
+bracket times $\frac{8(D-1)}{D-2}$ equals $-\frac1{D-1}$ exactly: \eqB{160} is wrong only by the weight (T18-1). This is the accuracy check proposed after
+\eqB{179}; it tests the leading coefficients of the corrected Totals and the whole localization chain independently of T22.
+
+% -------------------------------------------------------------------------------------
+\subsection{Representation dependence of the finite local parts}
+\label{T25:repr}
+\tD\ R2 and R3 agree pointwise, exactly in $D$ (T22; the leading order is re-checked in \Txxvcode{check\_inputs.py}). Near coincidence every term
+of the integer family is, order by order in $\Delta\eta$, homogeneous of non-integer degree $n+2k-2D$, so for non-integer $D$ two pointwise-equal
+representations can differ only by contact terms coming from the propagator-power family, of degree $-D$. Those are $\delta$ terms of $c_3$ form:
+$\square$ acting on $y^{1-D/2}$ (Sec.~\ref{T25:hidden}). Therefore
+\begin{itemize}[itemsep=1pt]
+\item the residues of all $d_j$ are representation independent (R2 $=$ R3, Table~\ref{T25:tab:d});
+\item the finite local parts in bookkeeping (L) are not: the nonlocal parts of \eqref{T25:loc}--\eqref{T25:Dp1} at $D=4$ (Table~X) carry contact
+  content that differs between representations. In R2 the local part contains the finite non-counterterm terms
+  $d_7S_7+d_9S_9$ with $d_7=\frac{25}{216}$, $d_9=\frac{25}{54}$ (units $\frac{H^{D-4}}{(4\pi)^{D/2}}$), which the R2 Table~X compensates; in R3 the local part is
+  pure counterterm form.
+\end{itemize}
+The flat limit makes this concrete: the flat image of R2 is a sum of non-Lorentz-covariant pieces ($\nabla^2$, $\Delta\eta^2$) whose sum is the covariant
+\eqref{T25:flatK}; per-term localization yields the finite $\nabla^2\partial^2\delta$, compensated by the non-covariant nonlocal remainders.
+
+% -------------------------------------------------------------------------------------
+\subsection{The hidden \texorpdfstring{$\delta$}{delta} of T18}
+\label{T25:hidden}
+\tD\ With $F=c_Fy^{1-D/2}$ and \eqB{142}, $\square y^{1-D/2}=mH^2y^{1-D/2}+\frac i{c_F}\frac{\TxxvD}{a^D}$, and $U\frac{G_1}g/c_F=8(D-1)k$. In ``reading R''
+(T16-14, T21: $f_X$ pointwise, $\delta$ only from $\square$ on $y^{1-D/2}$) only $\beta_1$, $\beta_2$ contribute in R2 ($\alpha=0$; $b_1^\delta=0$;
+$\nabla^2$ gives none in the kink convention), and
+\begin{equation}
+s_3^{\rm normal}=8(D-1)\Txxvw\,\big[b_1^{\beta_1}+2b_1^{\beta_2}\big]=(D-2)\Big[\frac2{D-2}+\frac{D-1}{2D}\Big]=\frac{D^2-D+2}{D}\qquad(\tfrac72\text{ at }D=4),
+\end{equation}
+which is T18's normal-part hidden $\delta$ exactly in $D$ (\Txxvcode{check\_hidden\_delta.py}). R3 has no $\square$ operator, so R2 $=$ R3 $+$ this $\delta$.
+In bookkeeping (L) the slot is part of Table~X; used as a distribution at $D=4$, the $\square$-slots of $\beta_1$, $\beta_2$ carry
+$[c_4^{\beta_1}+2c_4^{\beta_2}]\cdot\frac83=4$ (units $k/H^2$), of which $\frac72$ is the $b_1$ part and $\frac12$ comes from $a_3y^{3-D}$ through
+$(D-4)(1/y)^{D-2}\to$ finite $\delta$. Consequences: with R2 Table~X the normal-part hidden $\delta$ must \emph{not} be added again; in the R3 bookkeeping it must be
+added explicitly. The T19-3 local term of the log part is explicit in both.
+
+% -------------------------------------------------------------------------------------
+\subsection{The corrected \texorpdfstring{$d_j$}{d\_j} and the corrected \texorpdfstring{\eqB{159}}{(B.159)}}
+\label{T25:d}
+\tD\ From \eqref{T25:dform} (\Txxvcode{derived.py}; Laurent forms checked numerically at $D=4+10^{-k}$ in \Txxvcode{check\_laurent.py}):
+\begin{table}[htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l>{$}l<{$}>{$}c<{$}>{$}l<{$}>{$}l<{$}@{}}
+\toprule
+ & \Txxvw\,T_j\ \text{(R2)} & \text{residue} & \text{finite, R2 (L)} & \text{finite, R3 complete}\\
+\midrule
+$d_1$ & -\frac{3D^3+6D^2-29D-28}{2D(D-1)^2(D+2)} & -\frac13 & \frac{\TxxvgE}6+\frac{65}{432} & \frac{\TxxvgE}6+\frac5{18}\\
+$d_2$ & -\frac{3D^6-31D^5+49D^4+279D^3-512D^2-180D+272}{8D(D-1)^2(D+2)} & -\frac43 & \frac{2\TxxvgE}3+\frac{809}{432} & \frac{2\TxxvgE}3+\frac{13}9\\
+$d_3$ & -\frac{(D-4)(D^6-7D^5-87D^4+1307D^3-4586D^2+5604D-2312)}{64(D-1)^2} & 0 & -\frac{917}{72} & -\frac53\\
+$d_4$ & -\frac{D^6+17D^5-20D^4-234D^3+128D^2+296D-32}{8D(D-1)^2(D+2)} & -\frac83 & \frac{4\TxxvgE}3-\frac{697}{216} & \frac{4\TxxvgE}3-\frac{20}9\\
+$d_5$ & 2(D-2)\,\Txxvw T_1 & -\frac43 & \frac{2\TxxvgE}3-\frac7{108} & \frac{2\TxxvgE}3+\frac49\\
+$d_6$ & (D-2)\Txxvw[T_2-(D-2)T_1] & -\frac43 & \frac{2\TxxvgE}3+\frac{679}{216} & \frac{2\TxxvgE}3+\frac{16}9\\
+$d_7$, $d_9$ & \Txxvw T_7=\frac{(D-4)(D+1)(D+6)}{2D(D-1)^2(D+2)},\ d_9=Dd_7 & 0 & \frac{25}{216},\ \frac{25}{54} & 0\\
+\bottomrule
+\end{tabular}
+\caption{T25: corrected cross $d_j=\frac{H^{D-4}}{(4\pi)^{D/2}}\{\text{residue}/(D-4)+\text{finite}+\order{D-4}\}$, with $\frac{H^{D-4}}{(4\pi)^{D/2}}$ kept
+unexpanded. R2 (L): shares $s_3=-\frac{D-2}{D-3}$ (T19-3). R3 complete: R3 Totals ($\Txxvw T_1=-\frac1{D-1}$, $\Txxvw T_2=-\frac{D^3-12D^2+44D-32}{4(D-1)}$,
+$\Txxvw T_4=-\frac{15D^3-82D^2+128D-64}{4(D-1)^2}$, $\Txxvw T_3=-\frac{(D-4)(D^5-15D^4+158D^3-668D^2+1104D-576)}{32(D-1)}$) and
+$s_3=-\frac{D-2}{D-3}+\frac{D^2-D+2}D$ (T19-3 plus T18). The $\TxxvgE$ coefficient is $-\frac12$ the residue.}
+\label{T25:tab:d}
+\end{table}
+
+\begin{resultbox}[T25 result 2: corrected \eqB{159}]
+\begin{multline*}
+-i\tilde M^2_{\rm reg\,cross}=i\kappa^2\Big[d_1V[P_1]+\big(d_2-(D-2)d_1\big)H^2\partial^\mu\partial_\mu+d_3H^4a^2+d_4H^2\nabla^2\Big]\TxxvD\\
++\big[i\kappa^2(d_7\nabla^2\square+d_9Ha^{-1}\nabla^2\partial_0)\TxxvD\ \text{(R2 only)}\big]+\text{Table X}+\order{D-4},
+\tag{B.159$'$}
+\end{multline*}
+$V[P_1]=a^2\square^2+(D-2)H^2a^2\square+2(D-2)Ha\partial_0\square$, with the $d_j$ of Table~\ref{T25:tab:d} (weight $\kappa\tilde\kappa$; the log-part local term of
+T19-3 is included in $d_3$). With the vertices added (T10), $c_1=-d_1+\Delta c_1$, $c_2=-d_2+(D-2)d_1+\Delta c_2$, $c_3=-d_3+\Delta c_3$ (finite),
+$c_4=-d_4+\Delta c_4$ remove every counterterm-form local term exactly in $D$. Table~X must be built in the representation of the local part used
+(R2: keep $d_7$, $d_9$; R3: add T18's $\delta$, already in $d_3$ above).
+\end{resultbox}
+The corrected worked example \eqB{158} (R2, input $c_2^{\beta_1}=\frac{(D-6)(D-1)}4$ instead of the printed $-\frac{D-1}2$) has braces
+$\{-8(D-6)(D-1)H^2a^2\square-2D(D-2)(D-6)(D-1)H^4a^2-8(D-2)(D-6)(D-1)H^3a\partial_0\}$, i.e.\ the printed braces times $\frac{6-D}2$; in R1 the printed
+input stands (T22 (5)), and in R3 $\beta_1$ has no row. Single rows are representation dependent; only Totals carry meaning.
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison, verdicts, inherited versus new}
+\label{T25:verdicts}
+\begin{table}[htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+residue at $D=4$ & printed & printed$\times\frac{8(D-1)}{D-2}$ & step$\times\frac{8(D-1)}{D-2}$ & corrected R2 & corrected R3\\
+\midrule
+$d_1$ & $-\frac1{36}$ & $-\frac13$ & $-\frac13$ & $-\frac13$ & $-\frac13$\\
+$d_2$ & $-\frac1{12}$ & $-1$ & $-\frac43$ & $-\frac43$ & $-\frac43$\\
+$d_3$ & $\frac{17}{18}$ & $\frac{34}3$ & $-14$\ ($+304$: $\frac{34}3$) & $0$ & $0$\\
+$d_4$ & $-\frac{55}{18}$ & $-\frac{110}3$ & $-\frac{110}9$ & $-\frac83$ & $-\frac83$\\
+$d_5$ & $-\frac19$ & $-\frac43$ & $-\frac43$ & $-\frac43$ & $-\frac43$\\
+$d_6$ & absent & absent & $-\frac43$ & $-\frac43$ & $-\frac43$\\
+\bottomrule
+\end{tabular}
+\caption{T25: residues in units $\frac{H^{D-4}}{(4\pi)^{D/2}}\frac1{D-4}$ (\Txxvcode{check\_tables\_vs\_printed.py}, part F). Column 3 isolates T18-1;
+column 4 is the step check; the corrected columns contain all inherited corrections. Table Totals at $D=4$ (unit $\TxxvU$): printed
+$S_3$: $136$, $S_2$: $-12$, $S_4$: $-\frac{440}3$; step $-168$, $-16$, $-\frac{440}3$; corrected $0$, $-16$, $-32$.}
+\label{T25:tab:cmp}
+\end{table}
+
+{\footnotesize\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.52\textwidth}p{0.19\textwidth}@{}}
+\toprule
+Target & Finding & Verdict\\
+\midrule\endhead
+\eqB{158} local part & coefficients and prefactor reproduced from the printed Table XXII Total; ``$H^4a$'' for $H^4a^2$; second line's $1/y$ term lacks $H^2$ & new: typo (T25-1)\\
+Table VII $\beta_1$, $\gamma_1$ & reproduced & confirmed (step)\\
+Table VII $\beta_2$, $\gamma_3$ & $+D^2(D-1)$; $-253D^3$ for $-256D^3$; the Total uses the correct values & new: typo (T25-2)\\
+Table VII $\gamma_2$, Total; \eqB{162} bracket & use $+304$ where Table XXV prints $-304$ & new: typo (T25-3)\\
+Table VIII $a^2\square^2$ & reproduced (step); corrected Total $-\frac8{D-2}$ (R3 exact, R2 $+\order{D-4}$) & confirmed\\
+Table VIII $H^2a^2\square$; \eqB{161} & $\beta_1$ lacks $(D-1)$; $\beta_2$ sign slip in the $n=2-\frac D2$ term; $\gamma_2$ off by $4$; Total $=-$(row sum) & new: absorbable (T25-4)\\
+Table IX $H^2\nabla^2$ entries, $Ha\partial_0\square$ & reproduced (step) & confirmed\\
+Table IX $H^2\nabla^2$ Total & $\times\frac{(D-2)^2}4$ & new: absorbable (T25-5)\\
+$H^3a\partial_0$ column, $d_6$ & omitted; corrected $d_6=(D-2)[d_2-(D-2)d_1]$ exactly, residue $-\frac43$ & inherited (T10-4/5)\\
+Tables VII--IX: values with corrected inputs & all Totals change; new columns $S_6$, and in R2 single rows $S_7$, $S_9$, $Q_1$, $R_1$ & inherited (T20-3/4, T21-1/2, T22-1/3)\\
+\eqB{159} sign & tables, \eqB{158}, \eqB{159} use $+$; consistent with T20-1 & confirmed\\
+\eqB{159} weight & $\big(\frac{D-2}{8(D-1)}\big)^2$ for $\frac{D-2}{8(D-1)}$ & inherited (T18-1)\\
+\eqB{159} local terms from \eqB{108}, \eqB{112} & \eqB{108}$=0$ confirmed; \eqB{112}'s local term omitted & inherited (T19-3)\\
+\eqB{159} structure & no $d_6H^3\partial_0/a$ & inherited (T10-4/5)\\
+\eqB{160}, \eqB{164} & step confirmed; flat check: bracket $\times\frac{8(D-1)}{D-2}=-\frac1{D-1}$ exactly & inherited (T18-1)\\
+\eqB{161} & follows the printed Table VIII Total & new (T25-4)\\
+\eqB{162} $\TxxvgE$ & $-\frac{17}9$ for $-\frac{17}{36}$; \eqB{168} uses $-\frac{17}{36}$ & new: typo (T25-7)\\
+\eqB{163} & both forms lack $\frac1{(D-3)(D-1)}$; $\frac{55}{108}$ computed with it & new: absorbable (T25-6)\\
+\eqB{162}, \eqB{163} residues with corrected inputs & $0$ and $-\frac83$ & inherited (Totals)\\
+\bottomrule
+\end{longtable}}
+
+\begin{discbox}[New errors found in this step]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[T25-1] \eqB{158}: ``$H^4a$'' for $H^4a^2$; the second line's $1/y$ term lacks the $H^2$ of $\beta_1$. Typo.
+\item[T25-2] Table VII: $\beta_2$ ($+D^2(D-1)$) and $\gamma_3$ ($-253D^3$); the Total uses the correct values. Typo.
+\item[T25-3] Table VII $\gamma_2$, Table VII Total and \eqB{162}: computed with $+304$ in the Table XXV Total, which prints $-304$. Typo (the XXV
+  Total is wrong anyway, T22-1).
+\item[T25-4] Table VIII $H^2a^2\square$: $\beta_1$, $\beta_2$, $\gamma_2$ entries and Total ($=-$row sum); hence \eqB{161} (residue $-\frac1{12}$, $\frac{\TxxvgE}{24}$
+  for $-\frac19$, $\frac{\TxxvgE}{18}$ in the printed weight). Absorbable.
+\item[T25-5] Table IX $H^2\nabla^2$ Total $\times\frac{(D-2)^2}4$ (finite part of $d_4$). Absorbable.
+\item[T25-6] \eqB{163}: $\frac1{(D-3)(D-1)}$ missing in both printed forms (residue $\times3$); its $\TxxvgE$ coefficient is the correct one. Absorbable.
+\item[T25-7] \eqB{162}: $\TxxvgE$ coefficient $-\frac{17}9$ for $-\frac{17}{36}$. Typo.
+\end{enumerate}
+\end{discbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags}
+\label{T25:flags}
+\begin{itemize}[itemsep=1pt]
+\item \emph{Overall sign of the normal parts.} For the cross part: Tables VII--IX and \eqB{158} equal $+Xf_X|_{\rm loc}$ (step check), i.e.\ $+\kappa\tilde\kappa$;
+  consistent with T20-1, which classifies \eqB{130} as the typo. Upheld (T20-1).
+\item \emph{$\kappa$ vs $\tilde\kappa$.} Upheld (T18-1): \eqB{159}--\eqB{164} must carry $\frac{D-2}{8(D-1)}$; the flat check confirms the corrected weight independently.
+\item \emph{Divergent $H^3a\partial_0$ terms not collected.} Upheld for the cross part: \eqB{158} has $16(D-2)(D-1)$, Tables VII--IX drop the column, and the
+  corrected $d_6$ has residue $-\frac43$. With the symmetric $c_2$ vertex it is a counterterm structure (T10-4/5, inherited).
+\item \emph{\eqB{158} vs Table VIII.} Upheld (T25-1, T25-4).
+\item \emph{Table row sums vs printed Totals.} Upheld and explained: VII by T25-2, VIII by T25-4, IX by T25-5.
+\item \emph{Bookkeeping of the $d_i$} ((163) factor, (162) $\TxxvgE$). Upheld (T25-6, T25-7).
+\item \emph{Distributional content of external operators.} Clarified: in bookkeeping (L) Table~X must be used as a distribution; its contact content is
+  part of the result and depends on the representation (Secs.~\ref{T25:repr}, \ref{T25:hidden}); no double counting arises if the local part and Table~X come from
+  the same representation and T18's $\delta$ is not added to R2.
+\item \emph{(147) inconsistent and apparently unused.} With corrected inputs $(1/y)^D$ and $(1/y)^{D+1}$ occur ($\gamma_1$, $\gamma_2$), so the local part of \eqB{147}
+  (correct as printed in \PB) is needed; its nonlocal part is T09-2's (T26).
+\item \emph{The paper's ``nontrivial checks'' are weak.} Upheld: $d_5=2(D-2)d_1$ is forced by $x\leftrightarrow x'$ symmetry (T10-5). The flat-propagator check
+  proposed after \eqB{179} is done here (Sec.~\ref{T25:flat}) and passes for $d_1$ once the weight is corrected.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Hand-offs}
+\label{T25:handoff}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{T26 (Table X):} build it in the representation of the local part (R2 with $d_7$, $d_9$; or R3 with T18's $\delta$ in $d_3$). Nonlocal parts:
+  \eqref{T25:Dp1} times the T09-2 nonlocal part of \eqB{147}; keep $\gamma_1$, $\gamma_2$ slots $h_0$ together ($\propto(a-a')^2y^{-D/2}$); use the table as a distribution.
+\item \textbf{T27:} cross residues (weight $\kappa\tilde\kappa$): $-\frac13,-\frac43,0,-\frac83,-\frac43$ and $d_6=-\frac43$; finite parts as in Table~\ref{T25:tab:d}, stating the
+  representation. \eqB{167} and \eqB{169} may inherit T25-4 and T25-6; \eqB{168} uses $-\frac{17}{36}$.
+\item \textbf{T28:} Paper C's cross shares of $d_i$; no divergent cross $c_3$.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{T25:code}
+\tC\ Scripts in \Txxvcode{} (run one at a time; outputs in \texttt{expected\_output/}):
+\begin{enumerate}[itemsep=1pt,label=(\alph*)]
+\item \texttt{t25lib.py}: exact normal-ordered operator algebra and triangular decomposition on 16 structures; self-test against \eqB{149} for symbolic $n$.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} for the variants printed, printed with $+304$, printed with weight $\kappa\tilde\kappa$, corrected (R2), R3, R3 complete;
+  \texttt{corrected\_outputs()}.
+\item \texttt{check\_operator\_on\_delta.py}: every row of all three input sets by plain differentiation and a linear solve; all agree.
+\item \texttt{check\_symmetry.py}: self-adjointness of every row and Total; single structures and vertices.
+\item \texttt{check\_flat\_limit.py}: flat contraction (components, $D=4,5,6$), flat kernel, flat limits of R2 and R3, flat $d_1$.
+\item \texttt{check\_hidden\_delta.py}: $U\frac{G_1}g/c_F=8(D-1)k$; R2 slot $\delta$ = T18; R3 none; $D=4$ split $4=\frac72+\frac12$.
+\item \texttt{check\_identities.py}: \eqB{138}--\eqB{150}, the local part of \eqB{147} and the $(1/y)^{D+1}$ rule.
+\item \texttt{check\_inputs.py}: two transcriptions of the printed Totals; corrected inputs against T22's output; R2 $=$ R3 at the most singular canonical order.
+\item \texttt{check\_tables\_vs\_printed.py}: every comparison of Sec.~\ref{T25:step} and Table~\ref{T25:tab:cmp}, with the diagnoses of the slips.
+\item \texttt{check\_laurent.py}: internal consistency of the printed forms; corrected Laurent forms against the closed forms with mpmath.
+\end{enumerate}
+Everything is exact symbolic algebra in general $D$ except the mpmath evaluations of (j), which are numerical at sample points.
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{T25:record}
+\begin{itemize}[itemsep=1pt]
+\item \emph{Re-read in this pass} (200--500\,dpi): \eqB{145}--\eqB{151}, \eqB{158}, Tables VII--IX, \eqB{159}--\eqB{164}, the Table XXV Total, \eqB{179} and the text after it.
+\item \emph{By hand}: the step-check slips (each reproduced by a specific slip in code), the flat kernel and its local part, the hidden-$\delta$ formula, the
+  leading canonical order of R2 (all three structures vanish), the homogeneity argument of Sec.~\ref{T25:repr}.
+\item \emph{By code}: everything listed in Sec.~\ref{T25:code}.
+\item \emph{Not checked here}: the Totals beyond their leading orders (T22 owns them; R2 and R3 agree and the flat limit tests the leading coefficients);
+  Table~X (T26); \eqB{165}--\eqB{174} (T27). The claim that the R2 Table~X compensates $d_7$, $d_9$ rests on the exact-$D$ equality R2 $=$ R3 $+$ T18 $\delta$ and the
+  homogeneity argument; the compensation was not computed term by term.
+\item \emph{Runtime}: every script runs in under 1\,min.
+\end{itemize}

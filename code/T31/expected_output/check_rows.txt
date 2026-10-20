@@ -1,0 +1,65 @@
+Entries: (coefficient of a ln a, coefficient of a) in units u0(0,k) H^4/(4 pi)^2
+
+===== Table VIII  (printed normalization: kappa2; weight w = 1/144) =====
+ row 1: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 2: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 3: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 4: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 5: derived a[1/20 ln a + -9/40]         printed a[1/20 ln a + -9/40]         -> agree   [P=E=F: True]
+        ratio printed/raw = [1/144, 1/144]   (raw = a[36/5 ln a + -162/5], kappa^2 = a[1/20 ln a + -9/40])
+ row 6: derived a[11/40 ln a + -43/40]       printed a[11/40 ln a + -43/40]       -> agree   [P=E=F: True]
+        ratio printed/raw = [1/144, 1/144]   (raw = a[198/5 ln a + -774/5], kappa^2 = a[11/40 ln a + -43/40])
+ row 7: derived a[-1/2 ln a + 101/48]        printed a[-101/24 ln a + 101/48]     -> DIFFER  (printed - derived = (-89/24, 0))   [P=E=F: True]
+        ratio printed/raw = [101/1728, 1/144]   (raw = a[-72 ln a + 303], kappa^2 = a[-1/2 ln a + 101/48])
+ row 8: derived a[3/20 ln a + -83/120]       printed a[3/20 ln a + -83/120]       -> agree   [P=E=F: True]
+        ratio printed/raw = [1/144, 1/144]   (raw = a[108/5 ln a + -498/5], kappa^2 = a[3/20 ln a + -83/120])
+ Total: derived a[-1/40 ln a + 9/80]       printed a[-1/40 ln a + 9/80]       -> agree
+ internal check: sum of PRINTED rows = a[-56/15 ln a + 9/80]  vs printed Total a[-1/40 ln a + 9/80]  -> INCONSISTENT
+ derived Total in kappa^2 units: a[-1/40 ln a + 9/80];  raw: a[-18/5 ln a + 81/5]
+
+===== Table IX  (printed normalization: kappa2; weight w = 1) =====
+ row 1: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 2: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 3: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 4: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 5: derived a[4/3 ln a + -6]             printed a[4/3 ln a + -6]             -> agree   [P=E=F: True]
+        ratio printed/raw = [1, 1]   (raw = a[4/3 ln a + -6], kappa^2 = a[4/3 ln a + -6])
+ row 6: derived a[-14/3 ln a + 58/3]         printed a[-14/3 ln a + 58/3]         -> agree   [P=E=F: True]
+        ratio printed/raw = [1, 1]   (raw = a[-14/3 ln a + 58/3], kappa^2 = a[-14/3 ln a + 58/3])
+ row 7: derived a[-2/3 ln a + 2/3]           printed a[-4/3 ln a + 26/3]          -> DIFFER  (printed - derived = (-2/3, 8))   [P=E=F: True]
+        ratio printed/raw = [2, 13]   (raw = a[-2/3 ln a + 2/3], kappa^2 = a[-2/3 ln a + 2/3])
+ row 8: derived a[4 ln a + -17/2]            printed a[4 ln a + -17/2]            -> agree   [P=E=F: True]
+        ratio printed/raw = [1, 1]   (raw = a[4 ln a + -17/2], kappa^2 = a[4 ln a + -17/2])
+ Total: derived a[0 ln a + 11/2]           printed a[-2/3 ln a + 51/2]        -> DIFFER  (printed - derived = (-2/3, 20))
+ internal check: sum of PRINTED rows = a[-2/3 ln a + 27/2]  vs printed Total a[-2/3 ln a + 51/2]  -> INCONSISTENT
+ derived Total in kappa^2 units: a[0 ln a + 11/2];  raw: a[0 ln a + 11/2]
+
+===== Table X  (printed normalization: raw; weight w = 1/12) =====
+ row 1: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 2: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 3: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 4: derived 0 (no a ln a, a term)        printed 0 (no a ln a, a term)        -> agree   [P=E=F: True]
+ row 5: derived a[-8 ln a + 36]              printed a[-8 ln a + 36]              -> agree   [P=E=F: True]
+        ratio printed/raw = [1, 1]   (raw = a[-8 ln a + 36], kappa^2 = a[-2/3 ln a + 3])
+ row 6: derived a[112 ln a + -452]           printed a[112 ln a + -452]           -> agree   [P=E=F: True]
+        ratio printed/raw = [1, 1]   (raw = a[112 ln a + -452], kappa^2 = a[28/3 ln a + -113/3])
+ row 7: derived a[-356 ln a + 1298]          printed a[-712 ln a + 2952]          -> DIFFER  (printed - derived = (-356, 1654))   [P=E=F: True]
+        ratio printed/raw = [2, 1476/649]   (raw = a[-356 ln a + 1298], kappa^2 = a[-89/3 ln a + 649/6])
+ row 8: derived a[252 ln a + -690]           printed a[128 ln a + -702]           -> DIFFER  (printed - derived = (-124, -12))   [P=E=F: True]
+        ratio printed/raw = [32/63, 117/115]   (raw = a[252 ln a + -690], kappa^2 = a[21 ln a + -115/2])
+ Total: derived a[0 ln a + 192]            printed a[-352 ln a + 1834]        -> DIFFER  (printed - derived = (-352, 1642))
+ internal check: sum of PRINTED rows = a[-480 ln a + 1834]  vs printed Total a[-352 ln a + 1834]  -> INCONSISTENT
+ derived Total in kappa^2 units: a[0 ln a + 16];  raw: a[0 ln a + 192]
+
+[P] (printed key integrals) = [E] (exact engine) = [F] (closed formula) for all rows: True
+
+Summary of differences with the print:
+   Table VIII row 7: printed a[-101/24 ln a + 101/48], derived a[-1/2 ln a + 101/48]
+   Table IX row 7: printed a[-4/3 ln a + 26/3], derived a[-2/3 ln a + 2/3]
+   Table IX Total: printed a[-2/3 ln a + 51/2], derived a[0 ln a + 11/2]
+   Table X row 7: printed a[-712 ln a + 2952], derived a[-356 ln a + 1298]
+   Table X row 8: printed a[128 ln a + -702], derived a[252 ln a + -690]
+   Table X Total: printed a[-352 ln a + 1834], derived a[0 ln a + 192]
+
+Sum of the derived Totals in kappa^2 units (VIII + IX + X/12): a[-1/40 ln a + 1729/80]
+Sum of the printed Totals with the same weights (VIII + IX + X/12): a[-1201/40 ln a + 42827/240]

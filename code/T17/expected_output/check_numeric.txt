@@ -1,0 +1,23 @@
+s_C=+1 alpha   c=-3/8  l=-3/16  (sample y: max dev so far 1.38e-12)
+s_C=+1 beta2   c=15/128  l=3/32  (sample y: max dev so far 1.38e-12)
+s_C=+1 gamma1  c=87/64  l=3/4  (sample y: max dev so far 1.71e-12)
+s_C=+1 gamma2  c=3/64  l=-3/32  (sample y: max dev so far 1.71e-12)
+s_C=+1 gamma3  c=-15/128  l=-3/32  (sample y: max dev so far 1.71e-12)
+s_C=+1 delta   c=5/96  l=1/16  (sample y: max dev so far 1.71e-12)
+s_C=+1 eps1    c=-31/96  l=0  (sample y: max dev so far 1.71e-12)
+s_C=+1 eps2    c=1/32  l=1/16  (sample y: max dev so far 1.71e-12)
+s_C=+1 eps3    c=-49/768  l=-1/32  (sample y: max dev so far 1.71e-12)
+s_C=+1 zeta    c=5/96  l=0  (sample y: max dev so far 1.71e-12)
+s_C=-1 alpha   c=-3/8  l=-3/16  (sample y: max dev so far 2.31e-12)
+s_C=-1 beta2   c=15/128  l=3/32  (sample y: max dev so far 2.31e-12)
+s_C=-1 gamma1  c=87/64  l=3/4  (sample y: max dev so far 2.31e-12)
+s_C=-1 gamma2  c=3/64  l=-3/32  (sample y: max dev so far 2.31e-12)
+s_C=-1 gamma3  c=-15/128  l=-3/32  (sample y: max dev so far 2.31e-12)
+s_C=-1 delta   c=13/96  l=1/16  (sample y: max dev so far 2.31e-12)
+s_C=-1 eps1    c=-11/96  l=0  (sample y: max dev so far 2.31e-12)
+s_C=-1 eps2    c=1/32  l=1/16  (sample y: max dev so far 2.31e-12)
+s_C=-1 eps3    c=7/768  l=-1/32  (sample y: max dev so far 2.31e-12)
+s_C=-1 zeta    c=1/96  l=0  (sample y: max dev so far 2.31e-12)
+limit check: max deviation 2.31e-12
+antiderivative check: 26 distinct I^n[...] nodes, max relative deviation 2.2e-31
+ALL OK: True

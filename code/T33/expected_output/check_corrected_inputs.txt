@@ -1,0 +1,23 @@
+(i)  Box/H^2 f(y) formula in explicit coordinates: residual 0
+(ii) Lap f(y) formula in explicit coordinates:     residual 0
+(A) complete corrected tables -> canonical form vs closed form
+   Table I' [V5       ]: Phi_pp = 0, Phi_ps = 0, Phi_ss = 0  -> closed form: True
+        rows without nabla^2 only: Phi_pp = -144*(5*y**3 + 5*y**2 + 72*y + 192)/(5*y**4), Phi_ps = 288*(5*y**2 + 30*y + 48)/(5*y**4), Phi_ss = 0
+   Table I' [V5b      ]: Phi_pp = 0, Phi_ps = 0, Phi_ss = 0  -> closed form: True
+        rows without nabla^2 only: Phi_pp = -48*(15*y**3 + 95*y**2 - 104*y - 704)/(5*y**4), Phi_ps = 96*(15*y**2 - 70*y - 176)/(5*y**4), Phi_ss = 0
+   Table II' [R        ]: Phi_pp = -384*(y - 10)/y**4, Phi_ps = -1920/y**4, Phi_ss = 0  -> closed form: True
+        rows without nabla^2 only: Phi_pp = -8*(3*y**2 - 128*y + 128)/y**4, Phi_ps = -32*(3*y - 16)/y**4, Phi_ss = 0
+   Table II' [canonical]: Phi_pp = -384*(y - 10)/y**4, Phi_ps = -1920/y**4, Phi_ss = 0  -> closed form: True
+   Table III' [canonical]: Phi_pp = -1536*(y + 4)/y**4, Phi_ps = 0, Phi_ss = 0  -> closed form: True
+   Table III' [R3       ]: Phi_pp = -1536*(y + 4)/y**4, Phi_ps = 0, Phi_ss = 0  -> closed form: True
+   Table III' [R2       ]: Phi_pp = -1536*(y + 4)/y**4, Phi_ps = 0, Phi_ss = 0  -> closed form: True
+        rows without nabla^2 only: Phi_pp = -64*(3*y**3 - 5*y**2 + 216*y - 320)/y**5, Phi_ps = -128*(6*y**2 - 5*y + 80)/y**5, Phi_ss = 0
+(B) conformal-coordinate polynomial form of the kernel (residuals at 3 exact points):
+   kinetic: [0, 0, 0]   c = {'c3': 384, 'c4p': 0, 'c4d': 1920}
+   cross: [0, 0, 0]   c = {'c3': 128, 'c4p': 512, 'c4d': 0}
+   total: {'c3': 512, 'c4p': 512, 'c4d': 1920}
+(C) polynomial criterion: (n, polynomial in eta, eta'?) for monomial/y^n
+   p^3/y^n: [(1, False), (2, False), (3, True), (4, True), (5, True), (6, True)]
+   p^2 s/y^n: [(1, False), (2, False), (3, False), (4, True), (5, True), (6, True)]
+   p s^2/y^n: [(1, False), (2, False), (3, False), (4, False), (5, True), (6, True)]
+ALL CORRECTED INPUTS VERIFIED

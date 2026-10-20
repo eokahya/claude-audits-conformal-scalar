@@ -1,0 +1,38 @@
+(17') coefficients [eta h^2, h.h, h h^mn, h^mr h_r^n]: (I/8, -I/4, -I/2, I)
+(49'-51') : {'Lambda_over_k': -Pc + 2*lna, 'b_over_k': -1/(D - 2), 'c_over_k': 1/((D - 3)*(D - 2))}
+(52') contractions (exact D): coefficient of Lambda = i Delta_A(x;x); B/C part / k; D=4 B/C part / h
+    X1 : A -4*(D - 1)/(D - 3) ; BC/k 8/((D - 3)**2*(D - 2)**2) ; BC(D=4)/h 4
+    X2 : A (D - 1)*(D**2 - 3*D - 2)/(D - 3) ; BC/k -2*(D**4 - 9*D**3 + 28*D**2 - 34*D + 10)/((D - 3)**2*(D - 2)**2) ; BC(D=4)/h -2
+    X3 [etabar^{rs}] : A -4/(D - 3) ; BC/k 4/((D - 3)**2*(D - 2)**2) ; BC(D=4)/h 2
+    X3 [d^r_0 d^s_0] : A 0 ; BC/k 4/((D - 3)*(D - 2)**2) ; BC(D=4)/h 2
+    X4 [deltabar^s_a] : A (D**2 - 3*D - 2)/(D - 3) ; BC/k -(D - 4)*(D**2 - 4*D + 5)/((D - 3)**2*(D - 2)**2) ; BC(D=4)/h 0
+    X4 [d^0_a d^s_0] : A 0 ; BC/k -D*(D - 3)/(D - 2)**2 ; BC(D=4)/h -2
+(53'): {'coef_dmu_Lambda_dmu': -I*D*(D - 1)/4, 'coef_Lambda_lap': I*D, 'BC_d0d0': I*D*k*(D - 4)/(2*(D - 3)*(D - 2)), 'BC_lap': I*k*(D - 4)/(2*(D - 3))}
+(54'): d^mu(ln a d_mu delta) = 1/2 ln(aa') d^2 delta + 1/2 H^2 a^2 delta
+       paper basis: {'ln_a2Box': 1/2, 'ln_Had0': (D - 2)/2, 'ln_lap': 0, 'a2Box': 0, 'Had0': 0, 'lap': 0, 'H4a2': 1/2}
+(57') bracket coefficients (prefactor i kappa^2 k/H^2), exact D:
+   ln_a2Box  -D*(D - 1)/4
+   ln_Had0   -D*(D - 2)*(D - 1)/4
+   ln_lap    D
+   a2Box     D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3)*(D - 2))
+   Had0      D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3))
+   lap       -(D**3*Pc - 5*D**2*Pc - D**2 + 6*D*Pc + 5*D - 4)/((D - 3)*(D - 2))
+   H4a2      -D*(D - 1)/4
+(57') Laurent (pole coefficient of 1/eps, finite part):
+   ln_a2Box  (0, -3)
+   ln_Had0   (0, -6)
+   ln_lap    (0, 4)
+   a2Box     (6, 7/2)
+   Had0      (12, 13)
+   lap       (-8, -2)
+   H4a2      (0, -3)
+
+sequential pass: assemble(CORRECTED_INPUTS) == assemble(INPUTS): True
+corrected outputs (units i kappa^2 k/H^2 unless stated):
+   d_shares                           {'d1': 0, 'd2': D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3)*(D - 2)), 'd3': -D*(D - 1)/4, 'd4': -(D**3*Pc - 5*D**2*Pc - D**2 + 6*D*Pc + 5*D - 4)/((D - 3)*(D - 2)), 'd5': 0, 'd6': D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3))}
+   row_test_T10                       (0, 0)
+   ln_coefficients                    {'ln S2': -D*(D - 1)/4, 'ln S6': -D*(D - 2)*(D - 1)/4, 'ln S4': D}
+   counterterm_shares_BC_convention   {'c2': -D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3)*(D - 2)), 'c3': D*(D - 1)/4, 'c4': (D**3*Pc - 5*D**2*Pc - D**2 + 6*D*Pc + 5*D - 4)/((D - 3)*(D - 2))}
+   physical_finite_H3ad0              0
+   B152_basis_D4_units_ikappa2_over_16pi2 {'ln': (-6, -12, 0, 8), 'const_H4a2': -6}
+   kernel: -iM~^2_K4pt = i kappa^2 k{D(D-1)/4 [Pc - ln(aa')] d^2 - D [Pc - ln(aa')] Lap - D(D-1)/4 H^2 a^2} delta^D + i kappa^2 k (D-4)/(2(D-2)(D-3)) {D d0^2 + (D-2) Lap} delta^D, d^2 = a^2 Box + (D-2) H a d0

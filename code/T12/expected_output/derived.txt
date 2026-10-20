@@ -1,0 +1,183 @@
+== T12 Table IV (units kappa_tilde^2 H^4/(4pi)^4; nonlocal part of kt^2 (aa') sum_X X f_X) ==
+-- printed inputs (first draft, re-run) --
+   NL[(1/y)^D] version 'recomposed': rows differing from printed Table IV: [3, 4, 7, 8]
+   NL[(1/y)^D] version 'printed': rows differing from printed Table IV: [2, 4, 6, 8]
+   NL[(1/y)^D] version 'flipped': rows differing from printed Table IV: []
+-- corrected inputs (ledger) --
+   V5 (corrected)                  : rows differing from printed Table IV: [3, 4, 7, 8, 9, 10, 13]
+   V5, flipped (114) [diagnostic]  : rows differing from printed Table IV: [9, 10, 13]
+   V5b (cross-check booking)       : rows differing from printed Table IV: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13]
+
+== Corrected Table IV (V5) vs printed; also the first-draft (printed-input, recomposed) rows ==
+  row  1 (aa')^3 Box^3/H^2              corrected:      9/5 ln x/x +       0/x
+                                        printed  :      9/5 ln x/x +       0/x
+                                        draft    :      9/5 ln x/x +       0/x   printed-corrected: 0
+  row  2 (aa')^3 Box^2                  corrected:        9 ln x/x -    21/5/x
+                                        printed  :        9 ln x/x -    21/5/x
+                                        draft    :        9 ln x/x -    21/5/x   printed-corrected: 0
+  row  3 (aa')^3 H^2 Box                corrected:   -243/5 ln x/x +   243/5/x
+                                        printed  :   -267/5 ln x/x +      51/x
+                                        draft    :   -243/5 ln x/x +   243/5/x   printed-corrected: 12*(1 - 2*log(x))/(5*x)
+  row  4 (aa')^3 H^4                    corrected:    234/5 ln x/x -   537/5/x
+                                        printed  :    258/5 ln x/x -   549/5/x
+                                        draft    :    234/5 ln x/x -   537/5/x   printed-corrected: 12*(2*log(x) - 1)/(5*x)
+  row  5 (aa')^2(a^2+a'^2) Box^3/H^2    corrected:    -9/10 ln x/x +       0/x
+                                        printed  :    -9/10 ln x/x +       0/x
+                                        draft    :    -9/10 ln x/x +       0/x   printed-corrected: 0
+  row  6 (aa')^2(a^2+a'^2) Box^2        corrected:   -99/10 ln x/x -    9/10/x
+                                        printed  :   -99/10 ln x/x -    9/10/x
+                                        draft    :   -99/10 ln x/x -    9/10/x   printed-corrected: 0
+  row  7 (aa')^2(a^2+a'^2) H^2 Box      corrected:    162/5 ln x/x -  237/10/x
+                                        printed  :       36 ln x/x -    51/2/x
+                                        draft    :    162/5 ln x/x -  237/10/x   printed-corrected: 9*(2*log(x) - 1)/(5*x)
+  row  8 (aa')^2(a^2+a'^2) H^4          corrected:      -18 ln x/x +      33/x
+                                        printed  :   -108/5 ln x/x +   174/5/x
+                                        draft    :      -18 ln x/x +      33/x   printed-corrected: 9*(1 - 2*log(x))/(5*x)
+  row  9 (aa')^2 H^2 Lap                corrected:    -32/5 ln x/x -   234/5/x + 72 ln x
+                                        printed  :    128/5 ln x/x +   166/5/x
+                                        draft    :    128/5 ln x/x +   166/5/x   printed-corrected: 8*(-9*x*log(x) + 4*log(x) + 10)/x
+  row 10 (aa')^2 Lap Box                corrected:     16/5 ln x/x +       0/x
+                                        printed  :    -64/5 ln x/x +       0/x
+                                        draft    :    -64/5 ln x/x +       0/x   printed-corrected: -16*log(x)/x
+  row 11 (aa')(a^2+a'^2) H^2 Lap        corrected:       -4 ln x/x -       2/x
+                                        printed  :       -4 ln x/x -       2/x
+                                        draft    :       -4 ln x/x -       2/x   printed-corrected: 0
+  row 12 (aa')(a^2+a'^2) Lap Box        corrected:        2 ln x/x +       2/x
+                                        printed  :        2 ln x/x +       2/x
+                                        draft    :        2 ln x/x +       2/x   printed-corrected: 0
+  row 13 (aa') Lap^2                    corrected:        0 ln x/x +       0/x - 8 ln x
+                                        printed  :        0 ln x/x +       0/x
+                                        draft    :        0 ln x/x +       0/x   printed-corrected: 8*log(x)
+
+== Decomposition of each corrected row by contributing operator (V5) ==
+  row  1 (aa')^3 Box^3/H^2              alpha: 3/5 ln x/x +       0/x; gamma1: 6/5 ln x/x +       0/x
+  row  2 (aa')^3 Box^2                  alpha: -6/5 ln x/x -    27/5/x; beta1: -18/5 ln x/x +       0/x; gamma1: 69/5 ln x/x +     6/5/x
+  row  3 (aa')^3 H^2 Box                beta1: 36/5 ln x/x +   162/5/x; gamma1: -279/5 ln x/x +    81/5/x
+  row  4 (aa')^3 H^4                    gamma1: 234/5 ln x/x -   657/5/x; gamma3: 0 ln x/x +      24/x
+  row  5 (aa')^2(a^2+a'^2) Box^3/H^2    gamma2: -9/10 ln x/x +       0/x
+  row  6 (aa')^2(a^2+a'^2) Box^2        beta2: 6/5 ln x/x +       0/x; gamma2: -111/10 ln x/x -    9/10/x
+  row  7 (aa')^2(a^2+a'^2) H^2 Box      beta2: -12/5 ln x/x -    54/5/x; gamma2: 174/5 ln x/x -  129/10/x
+  row  8 (aa')^2(a^2+a'^2) H^4          gamma2: -18 ln x/x +      21/x; gamma3: 0 ln x/x +      12/x
+  row  9 (aa')^2 H^2 Lap                eps1: -64/5 ln x/x -   178/5/x + 72 ln x; eps3: 32/5 ln x/x -    56/5/x
+  row 10 (aa')^2 Lap Box                eps1: 32/5 ln x/x +       0/x; eps3: -16/5 ln x/x +       0/x
+  row 11 (aa')(a^2+a'^2) H^2 Lap        eps2: -36/5 ln x/x +    18/5/x; eps3: 16/5 ln x/x -    28/5/x
+  row 12 (aa')(a^2+a'^2) Lap Box        delta: 0 ln x/x +       2/x; eps2: 18/5 ln x/x +       0/x; eps3: -8/5 ln x/x +       0/x
+  row 13 (aa') Lap^2                    zeta: 0 ln x/x +       0/x - 8 ln x
+
+== Fine decomposition of the gamma1, gamma2 pieces by source power (printed inputs: recomposed / flipped) ==
+  [recomposed] gamma1 p0: (aa')^3 Box^3/H^2: 6/5 ln x/x +       0/x; (aa')^3 Box^2: -24/5 ln x/x +     6/5/x; (aa')^3 H^2 Box: 24/5 ln x/x -    12/5/x
+  [recomposed] gamma1 p1: (aa')^3 Box^2: 93/5 ln x/x +       0/x; (aa')^3 H^2 Box: -372/5 ln x/x +    93/5/x; (aa')^3 H^4: 372/5 ln x/x -   186/5/x
+  [recomposed] gamma1 p2: (aa')^3 H^2 Box: 69/5 ln x/x +       0/x; (aa')^3 H^4: -138/5 ln x/x +    69/5/x
+  [recomposed] gamma1 inv: (aa')^3 H^4: 0 ln x/x -     108/x
+  [recomposed] gamma2 p0: (aa')^2(a^2+a'^2) Box^3/H^2: -9/10 ln x/x +       0/x; (aa')^2(a^2+a'^2) Box^2: 18/5 ln x/x -    9/10/x; (aa')^2(a^2+a'^2) H^2 Box: -18/5 ln x/x +     9/5/x
+  [recomposed] gamma2 p1: (aa')^2(a^2+a'^2) Box^2: -147/10 ln x/x +       0/x; (aa')^2(a^2+a'^2) H^2 Box: 294/5 ln x/x -  147/10/x; (aa')^2(a^2+a'^2) H^4: -294/5 ln x/x +   147/5/x
+  [recomposed] gamma2 p2: (aa')^2(a^2+a'^2) H^2 Box: -102/5 ln x/x +       0/x; (aa')^2(a^2+a'^2) H^4: 204/5 ln x/x -   102/5/x
+  [recomposed] gamma2 inv: (aa')^2(a^2+a'^2) H^4: 0 ln x/x +      12/x
+  [flipped] gamma1 p0: (aa')^3 Box^3/H^2: 6/5 ln x/x +       0/x; (aa')^3 Box^2: -24/5 ln x/x +     6/5/x; (aa')^3 H^4: 24/5 ln x/x -    12/5/x
+  [flipped] gamma1 p1: (aa')^3 Box^2: 93/5 ln x/x +       0/x; (aa')^3 H^2 Box: -372/5 ln x/x +    93/5/x; (aa')^3 H^4: 372/5 ln x/x -   186/5/x
+  [flipped] gamma1 p2: (aa')^3 H^2 Box: 69/5 ln x/x +       0/x; (aa')^3 H^4: -138/5 ln x/x +    69/5/x
+  [flipped] gamma1 inv: (aa')^3 H^4: 0 ln x/x -     108/x
+  [flipped] gamma2 p0: (aa')^2(a^2+a'^2) Box^3/H^2: -9/10 ln x/x +       0/x; (aa')^2(a^2+a'^2) Box^2: 18/5 ln x/x -    9/10/x; (aa')^2(a^2+a'^2) H^4: -18/5 ln x/x +     9/5/x
+  [flipped] gamma2 p1: (aa')^2(a^2+a'^2) Box^2: -147/10 ln x/x +       0/x; (aa')^2(a^2+a'^2) H^2 Box: 294/5 ln x/x -  147/10/x; (aa')^2(a^2+a'^2) H^4: -294/5 ln x/x +   147/5/x
+  [flipped] gamma2 p2: (aa')^2(a^2+a'^2) H^2 Box: -102/5 ln x/x +       0/x; (aa')^2(a^2+a'^2) H^4: 204/5 ln x/x -   102/5/x
+  [flipped] gamma2 inv: (aa')^2(a^2+a'^2) H^4: 0 ln x/x +      12/x
+
+== eps1 pieces with corrected inputs (V5) by source ==
+  eps1 p2: (aa')^2 Lap Box: 32/5 ln x/x +       0/x; (aa')^2 H^2 Lap: -64/5 ln x/x +    32/5/x
+  eps1 inv: (aa')^2 H^2 Lap: 0 ln x/x -      42/x
+  eps1 lny: (aa')^2 H^2 Lap: 0 ln x/x +       0/x + 72 ln x
+
+== Attribution of (printed - corrected) to ledger items ==
+  row  1 (aa')^3 Box^3/H^2              printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: 0
+  row  2 (aa')^3 Box^2                  printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: 0
+  row  3 (aa')^3 H^2 Box                printed == assembly with flipped (114): True;  T09-2: 24*log(x)/(5*x) - 12/(5*x);  T07-1: 0;  T08-1: 0
+  row  4 (aa')^3 H^4                    printed == assembly with flipped (114): True;  T09-2: -24*log(x)/(5*x) + 12/(5*x);  T07-1: 0;  T08-1: 0
+  row  5 (aa')^2(a^2+a'^2) Box^3/H^2    printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: 0
+  row  6 (aa')^2(a^2+a'^2) Box^2        printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: 0
+  row  7 (aa')^2(a^2+a'^2) H^2 Box      printed == assembly with flipped (114): True;  T09-2: -18*log(x)/(5*x) + 9/(5*x);  T07-1: 0;  T08-1: 0
+  row  8 (aa')^2(a^2+a'^2) H^4          printed == assembly with flipped (114): True;  T09-2: 18*log(x)/(5*x) - 9/(5*x);  T07-1: 0;  T08-1: 0
+  row  9 (aa')^2 H^2 Lap                printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: -32*log(x)/x - 80/x;  T08-1: 72*log(x)
+  row 10 (aa')^2 Lap Box                printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 16*log(x)/x;  T08-1: 0
+  row 11 (aa')(a^2+a'^2) H^2 Lap        printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: 0
+  row 12 (aa')(a^2+a'^2) Lap Box        printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: 0
+  row 13 (aa') Lap^2                    printed == assembly with flipped (114): True;  T09-2: 0;  T07-1: 0;  T08-1: -8*log(x)
+
+== V5b booking minus V5 booking, per row (cross-check; the sums agree pointwise, see check_02) ==
+  row  1 (aa')^3 Box^3/H^2              V5b - V5 =       -4 ln x/x +       0/x
+  row  2 (aa')^3 Box^2                  V5b - V5 =       -8 ln x/x -       4/x
+  row  3 (aa')^3 H^2 Box                V5b - V5 =      128 ln x/x -      16/x
+  row  4 (aa')^3 H^4                    V5b - V5 =     -192 ln x/x +      96/x
+  row  5 (aa')^2(a^2+a'^2) Box^3/H^2    V5b - V5 =        2 ln x/x +       0/x
+  row  6 (aa')^2(a^2+a'^2) Box^2        V5b - V5 =       16 ln x/x +       2/x
+  row  7 (aa')^2(a^2+a'^2) H^2 Box      V5b - V5 =      -88 ln x/x +      20/x
+  row  8 (aa')^2(a^2+a'^2) H^4          V5b - V5 =       96 ln x/x -      48/x
+  row  9 (aa')^2 H^2 Lap                V5b - V5 =       32 ln x/x +      80/x
+  row 10 (aa')^2 Lap Box                V5b - V5 =      -16 ln x/x +       0/x
+
+== (114) recomposed from (106) and (113) ==
+  local part: P_LOC x { 4/(D*(D - 2)*(D - 1)) (Box/H^2)^2, -4/(D*(D - 1)) (Box/H^2)^1 } delta^D/a^D   [printed: 4/((D-2)(D-1)D) Box^2/H^2 (sic) - 4/((D-1)D) Box/H^2]
+  nonlocal part (x = y/4): {3: -log(x)/(3072*x), 2: log(x)/(768*x) - 1/(3072*x), 1: -log(x)/(768*x) + 1/(1536*x)}
+  printed nonlocal part   : {3: -log(x)/(3072*x), 2: -log(x)/(768*x) + 1/(3072*x), 0: log(x)/(768*x) - 1/(1536*x)}
+
+== alpha example (120)-(122), units H^4/pi^4 (unchanged by the ledger) ==
+  [printed inputs] (aa')^3 Box^3/H^2              derived: 3*log(x)/(1280*x)   printed (122): 3*log(x)/(1280*x)   diff: 0
+  [printed inputs] (aa')^3 Box^2                  derived: -3*log(x)/(640*x) - 27/(1280*x)   printed (122): -3*log(x)/(640*x) - 27/(1280*x)   diff: 0
+  [corrected inputs] (aa')^3 Box^3/H^2              derived: 3*log(x)/(1280*x)   printed (122): 3*log(x)/(1280*x)   diff: 0
+  [corrected inputs] (aa')^3 Box^2                  derived: -3*log(x)/(640*x) - 27/(1280*x)   printed (122): -3*log(x)/(640*x) - 27/(1280*x)   diff: 0
+
+== short-distance check (rows 1 and 5 at a = a'): 9/5 - 2*9/10 = 0  (corrected inputs)
+
+== corrected_outputs() ==
+  conventions: rows: coefficient functions of x = y/4 multiplying kappa~^2 H^4/(4 pi)^4 and the row operator astruct Box^nbox Lap^nlap H^(4-2nbox-2nlap) (bracket coefficients = nonlocal part of kappa~^2 (aa')^(D/2-1) sum_X X f_X at D=4). Operators act distributionally on the locally integrable functions ln x/x, 1/x, ln x. Rescaled frame (M~^2); physical frame M^2 = aa' M~^2 at D=4.
+  table_IV_corrected_V5:
+      (aa')^3 Box^3/H^2              9*log(x)/(5*x)
+      (aa')^3 Box^2                  9*log(x)/x - 21/(5*x)
+      (aa')^3 H^2 Box                -243*log(x)/(5*x) + 243/(5*x)
+      (aa')^3 H^4                    234*log(x)/(5*x) - 537/(5*x)
+      (aa')^2(a^2+a'^2) Box^3/H^2    -9*log(x)/(10*x)
+      (aa')^2(a^2+a'^2) Box^2        -99*log(x)/(10*x) - 9/(10*x)
+      (aa')^2(a^2+a'^2) H^2 Box      162*log(x)/(5*x) - 237/(10*x)
+      (aa')^2(a^2+a'^2) H^4          -18*log(x)/x + 33/x
+      (aa')^2 H^2 Lap                72*log(x) - 32*log(x)/(5*x) - 234/(5*x)
+      (aa')^2 Lap Box                16*log(x)/(5*x)
+      (aa')(a^2+a'^2) H^2 Lap        -4*log(x)/x - 2/x
+      (aa')(a^2+a'^2) Lap Box        2*log(x)/x + 2/x
+      (aa') Lap^2                    -8*log(x)
+  table_IV_corrected_V5b_crosscheck:
+      (aa')^3 Box^3/H^2              -11*log(x)/(5*x)
+      (aa')^3 Box^2                  log(x)/x - 41/(5*x)
+      (aa')^3 H^2 Box                397*log(x)/(5*x) + 163/(5*x)
+      (aa')^3 H^4                    -726*log(x)/(5*x) - 57/(5*x)
+      (aa')^2(a^2+a'^2) Box^3/H^2    11*log(x)/(10*x)
+      (aa')^2(a^2+a'^2) Box^2        61*log(x)/(10*x) + 11/(10*x)
+      (aa')^2(a^2+a'^2) H^2 Box      -278*log(x)/(5*x) - 37/(10*x)
+      (aa')^2(a^2+a'^2) H^4          78*log(x)/x - 15/x
+      (aa')^2 H^2 Lap                72*log(x) + 128*log(x)/(5*x) + 166/(5*x)
+      (aa')^2 Lap Box                -64*log(x)/(5*x)
+      (aa')(a^2+a'^2) H^2 Lap        -4*log(x)/x - 2/x
+      (aa')(a^2+a'^2) Lap Box        2*log(x)/x + 2/x
+      (aa') Lap^2                    -8*log(x)
+  table_IV_first_draft_printed_inputs:
+      (aa')^3 Box^3/H^2              9*log(x)/(5*x)
+      (aa')^3 Box^2                  9*log(x)/x - 21/(5*x)
+      (aa')^3 H^2 Box                -243*log(x)/(5*x) + 243/(5*x)
+      (aa')^3 H^4                    234*log(x)/(5*x) - 537/(5*x)
+      (aa')^2(a^2+a'^2) Box^3/H^2    -9*log(x)/(10*x)
+      (aa')^2(a^2+a'^2) Box^2        -99*log(x)/(10*x) - 9/(10*x)
+      (aa')^2(a^2+a'^2) H^2 Box      162*log(x)/(5*x) - 237/(10*x)
+      (aa')^2(a^2+a'^2) H^4          -18*log(x)/x + 33/x
+      (aa')^2 H^2 Lap                128*log(x)/(5*x) + 166/(5*x)
+      (aa')^2 Lap Box                -64*log(x)/(5*x)
+      (aa')(a^2+a'^2) H^2 Lap        -4*log(x)/x - 2/x
+      (aa')(a^2+a'^2) Lap Box        2*log(x)/x + 2/x
+      (aa') Lap^2                    0
+  pointwise_sum: sum_r O_r[g_r] = 0 identically for x != x' at D = 4 (V5 and V5b): exact (y,u) test check_02, exact coordinate jets check_08 (independent), 30-digit coordinates check_03; direct bracket <R1 R1'> = 0 at D = 4: check_07, check_09 (independent). Confirms T08-1.
+  distributional_content: finite local distribution L_hid supported at x = x'; by T11 (classification) it lies in span{V[P2] = H^2 d^2 delta^4, S3 = H^4 a^2 delta^4, S4 = H^2 Lap delta^4}; values not computed (G09). Absorbed by finite shifts of c2, c3, c4.
+  factor_in_minus_iM2: -4 kappa~^2 H^4/(4 pi)^4 x [Table IV]  (T04-1 factor 4, T11-5 sign); kappa~^2 = kappa^2/144 at D=4, i.e. -kappa^2 H^4/(9216 pi^4) x [Table IV]
+  eq129_corrected_vertices_added: -iM~^2_ren = i kappa^2 [Dc1 (a^2 Box^2 + 2 H^2 a^2 Box + 4 H a d0 Box) + Dc2 (H^2 a^2 Box + 2 H^3 a d0) + Dc3 H^4 a^2 + Dc4 H^2 Lap] delta^4, with the 4-point term, the finite local parts of T11 and L_hid absorbed in Dc2, Dc3, Dc4 (= T11 (A.129')); no nonlocal term, no H^3 a d0 delta^4 term
+  eq129_corrected_A_subtraction_unabsorbed: -iM~^2_ren = -i kappa^2 [Dc1 V[P1] + Dc2 V[P2] + Dc3 S3 + Dc4 S4] delta^4 + 2 i kappa^2 (H^4 a^2/16 pi^2) delta^4 - 4 kappa~^2 H^4/(4 pi)^4 sum_r O_r[g_r] (= L_hid, local)
+  fourpt_removal: Dc3 = +1/(8 pi^2) (subtraction, A (128)) or -1/(8 pi^2) (vertices added, T10-6)
+  nabla4_row: -8 ln x in the paper's booking (T08-1). Not a check (T12-1): the corrected table is itself a pointwise-null representation with a nonzero nabla^4 row, and zeta[f] = gamma1[P^2 f] + gamma2[QP f] + eps2[Q f] pointwise (P = 4(y-2)d^2 + 2(D-1)d, Q = 4 d^2).
+  attribution: rows 3,4,7,8: T09-2 (only the missing Box/H^2 on the last group of (114) propagated; the two sign slips of the printed (114) are print-only); rows 9,10: T07-1; +72 ln x in row 9 and -8 ln x in row 13: T08-1; no new numerical error in the assembly (printed table = printed Totals + used form)
+  paper_C: C Table I (= A Table IV): correct nonlocal content zero; the 13 corrected rows must not be used individually or with rows dropped (their sum vanishes pointwise); A contributes to C only Dc shifts (T11).
+  G06_leading_rows: 9/5 + 2*(-9/10) = 0 (rows 1 and 5 unchanged by the corrections)

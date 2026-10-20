@@ -1,0 +1,122 @@
+G11 part (c): sign and normalization ledger (exact in D; D = 4 values in brackets)
+
+(c1) couplings
+   kappa~ - xi kappa/2              = 0
+   -4 kappa~^2 + xi^2 kappa^2       = 0
+   kappa kappa~ - xi kappa^2/2      = 0
+   kappa/kappa~ - 8(D-1)/(D-2)      = 0
+   kappa~/kappa = (D - 2)/(8*(D - 1)) [1/12];  kappa kappa~/kappa^2 = (D - 2)/(8*(D - 1)) [1/12];  4 kappa~^2/kappa^2 = (D - 2)**2/(16*(D - 1)**2) [1/36]
+
+id    object                                           carries                            printed/definition       [D=4]                    sources | confirmed by
+A1    A (13), (14)                                     definition of -iM~^2 (3-pt, 4-pt)  1                        1                        T01 (4) | G07 (absolute sign)
+A2    A (59) final value                               conformal 4-pt, local              1                        1                        T03 | G07 E4 (Weyl couplings), G08 (ln share)
+A3    A (26) = B (20)                                  CC-CC 3-pt formal                  1/4                      1/4                      T04-1 | G02 (x4 off shell), G07 (lambda_CC = 4), G11 E1
+A4    A (60)                                           CC-CC 3-pt, propagator inserted    1/4                      1/4                      T04-1 | G01, G11 E1
+A5    A (66)                                           CC-CC 3-pt, seven structures       1/4                      1/4                      T04-1 | G01
+A6    A (91)                                           CC-CC 3-pt, eleven operators       1/4                      1/4                      T04-1, T05 | G01
+A7    A Tables I-III (caption)                         CC-CC local, unit U                -1/4                     -1/4                     T04-1, T11-5 | G05
+A8    A Tables I-III (as used in (123))                CC-CC local via d_i                1/4                      1/4                      T04-1, T11-5 | G05
+A9    A Table IV (+Table IV in (123), (129))           CC-CC nonlocal                     -1/4                     -1/4                     T04-1, T11-5, T08-1, T12 | G02, G11 (b)
+A10   A (123): d_i terms                               CC-CC local                        1/4                      1/4                      T04-1, T11-5 | G05
+A11   A (123): 4-pt term                               conformal 4-pt                     1                        1                        T03, T11-5 | G07, G08
+A12   A (123): +Table IV                               CC-CC nonlocal                     -1/4                     -1/4                     T11-5, T12 | G02, G11 (b)
+A13   A (123): +9i kappa^2/40 H^3 a d0 term            CC-CC local finite                 -1/4                     -1/4                     T11-4, T11-5 | G05
+A14   A (129): Delta c family                          counterterms                       -1                       -1                       T10-6, T10-3 | -
+B1    B (13)                                           definition                         1                        1                        T01 (4) | G07
+B2    B (17)                                           kinetic 4-pt formal                1                        1                        T13 | G07 E4 (Weyl mode)
+B3    B (22)                                           KK 3-pt formal                     1                        1                        T14 | G03, G07 (lambda_KK = 1), G11 E1
+B4    B (28)                                           cross 3-pt formal (both orderings) (D - 2)/(8*(D - 1))      1/12                     T18-1 | G04, G06, G07 (lambda_X = 8(D-1)/(D-2)), G11 E1
+B5    B (57)                                           kinetic 4-pt local result          1                        1                        T13 | G05, G08
+B6    B (62)                                           KK 3-pt, nine terms                1                        1                        T14 | G03, G11 E2
+B7    B (67)                                           KK 3-pt inner-delta local part     1                        1                        T14 | G05
+B8    B (72)                                           KK 3-pt log part                   1                        1                        T15 | G03, G08
+B9    B (103)                                          KK normal part, eleven operators   -1                       -1                       T16-6 | G03 (ratio +1 with +kappa^2)
+B10   B (104)                                          cross, twelve terms                (D - 2)/(8*(D - 1))      1/12                     T18-1 | G04 (definition = kappa kappa~ x (104))
+B11   B (130)                                          cross normal part, eleven operator -(D - 2)/(8*(D - 1))     -1/12                    T20-1, T18-1 | G04 (def/[-kappa~^2 Sum] = -8(D-1)/(D-2))
+B12   B Table I                                        KK log part, nonlocal              1                        1                        T15-4 | G03, G08
+B13   B Table II                                       cross log part, nonlocal           (D - 2)/(8*(D - 1))      1/12                     T19, T18-1 | G04, G08
+B14   B Tables III-V                                   KK local, unit U                   1                        1                        T23 | G05
+B15   B Table VI                                       KK nonlocal                        1                        1                        T24 | G03, G11 (b)
+B16   B Tables VII-IX                                  cross local, unit U                (D - 2)/(8*(D - 1))      1/12                     T25, T18-1 | G05
+B17   B Table X                                        cross nonlocal                     (D - 2)/(8*(D - 1))      1/12                     T26, T18-1 | G04, G06, G11 (b)
+B18   B (152): d_i, Table VI                           KK regulated                       1                        1                        T23 | G05
+B19   B (152): ln(aa') line                            KK local finite                    1/2                      1/2                      T23-4 | G08
+B20   B (159): cross d_i                               cross local                        (D - 2)/(8*(D - 1))      1/12                     T25, T18-1 | G05, G06 (d1)
+B21   B (159): Table X                                 cross nonlocal                     (D - 2)/(8*(D - 1))      1/12                     T26, T18-1 | G04, G11 (b)
+B22   B (165), (174): cross d_i                        cross local                        (D - 2)/(8*(D - 1))      1/12                     T27, T18-1 | G05
+B23   B (165), (174): (8(D-1)/(D-2))^2 Table X, litera cross nonlocal                     8*(D - 1)/(D - 2)        12                       T27-1 | G06, G11 (b)
+B24   B (165), (174): same, common-unit reading        cross nonlocal                     512*(D - 1)**3/(D - 2)** 1728                     T27-1 | G06, G11 (b)
+B25   B (165), (174): Table VI                         KK nonlocal                        1                        1                        T27, T24 | G11 (b)
+B26   B (165), (174): ln(aa') line                     KK local finite                    1/2                      1/2                      T23-4, T27 | G08
+B27   B (174): Delta c family                          counterterms                       1                        1                        T27-4, T10-4 | -
+C1    C (9)                                            effective equation                 1                        1                        T01, T29 | -
+C2    C (34): A share of d_i                           CC-CC local                        1/4                      1/4                      T28 (1), T04-1 | G05
+C3    C (34): kinetic share of d_i                     KK local                           1                        1                        T28 | G05
+C4    C (34): cross share of d_i                       cross local                        1                        1                        T28-1, T18-1 | G05, G06
+C5    C (11) = (43), (34): Table I                     CC-CC nonlocal                     -1/4                     -1/4                     T04-1, T11-5, T28-5 | G02, G11 (b)
+C6    C (11) = (43), (34): Table II                    KK nonlocal                        1                        1                        T28 | G03, G11 (b)
+C7    C (11) = (43), (34): Table III, v3/Erratum       cross nonlocal                     1                        1                        T28-5 | G04, G06, G11 (b)
+C8    C Table III, 2017 header (quoted by Erratum)     cross nonlocal                     (D - 2)/(8*(D - 1))      1/12                     T28-5 | G04, G11 (b)
+C9    C (11) = (43), (34): local 2 H^4                 conformal 4-pt                     1                        1                        T28, T03 | G07
+C10   C (11) = (43), (34): local 9/40                  CC-CC local finite                 -1/4                     -1/4                     T11-4, T28 | G05
+C11   C (11) = (43), (34): ln(aa') line                KK local finite                    1/2                      1/2                      T23-4, T28 | G08
+C12   C Table VIII (implicit weight)                   CC-CC late time                    -1/4                     -1/4                     T30-5, T31-8 | (c5)
+C13   C Table IX (implicit weight)                     KK late time                       1                        1                        T31-8 | (c5)
+C14   C Table X (entries, raw)                         cross late time                    8*(D - 1)/(D - 2)        12                       T31-8 | (c5), (c6)
+C15   C (55)                                           generic source term                1                        1                        T30-5, T29-4, T32 (1) | -
+C16   C (44)                                           late-time local response           -1                       -1                       T29-3 (refined here) | (c7)
+C17   C (56)                                           late-time nonlocal response        -1                       -1                       T32-1 | (c6)
+C18   C (58)                                           physical mode, (44)/a + (56)/a     -1                       -1                       T32-1, T32-2, T29-3 | (c6), (c7)
+
+(c2) Weyl-mode prefactor relation  p_CC : p_X : p_KK = -4 kappa~^2 : kappa kappa~ : kappa^2  (T18 (6), G07)
+   CC  printed -kappa**2*(D - 2)**2/(8*D - 8)**2 required -kappa**2*(D - 2)**2/(16*(D - 1)**2) printed/required = 1/4 [1/4]
+   X   printed kappa**2*(D - 2)**2/(8*D - 8)**2 required kappa**2*(D - 2)/(8*(D - 1)) printed/required = (D - 2)/(8*(D - 1)) [1/12]
+   KK  printed kappa**2                     required kappa**2                     printed/required = 1 [1]
+   all printed signs equal the required ones (ratios positive for D > 2): True
+
+(c3) C (34): d^C = s_A d^A + s_K d^K + s_X d^X with the PRINTED d^A (A (124)-(127)), d^K, d^X (B (166)-(170) parts)
+   printed  (s_A, s_K, s_X) = (-1, 1, 8*(D - 1)/(D - 2))
+   required (s_A, s_K, s_X) = (-4, 1, 8*(D - 1)/(D - 2))
+   ratios printed/required  = (1/4, 1, 1)
+   -> relative signs A : K : X correct; magnitude of the A share 1/4 (T04-1; absorbed by c_i = -d_i + Delta c_i)
+
+(c4) B (165), (174): F = (8(D-1)/(D-2))^2 in front of Table X (entries per kappa~^2 H^4/(4pi)^4 by its header)
+   B (159) own reading (factor 1)     weight/kappa^2 = (D - 2)**2/(64*(D - 1)**2) [1/144]   printed/definition = (D - 2)/(8*(D - 1)) [1/12]
+   literal: F x kappa~^2              weight/kappa^2 = 1                        [1]   printed/definition = 8*(D - 1)/(D - 2) [12]
+   common unit: F x kappa^2           weight/kappa^2 = 64*(D - 1)**2/(D - 2)**2 [144]   printed/definition = 512*(D - 1)**3/(D - 2)**3 [1728]
+
+(c5) implicit weights of C Tables VIII-X from row 5 ((aa')^2(a^2+a'^2) Box^3/H^2, N = 3) with T31's rule
+     entry = nu 2^N a[-alpha ln a + (3 + N/2) alpha - beta]  (alpha: ln x/x coefficient, beta: 1/x coefficient)
+   VIII (C Table I row 5)   raw = a[36*lna/5 - 162/5]  printed = a[1/20 ln a + -9/40]  -> nu = 1/144 (ln a), 1/144 (constant)
+   IX (C Table II row 5)    raw = a[4*lna/3 - 6]  printed = a[4/3 ln a + -6]  -> nu = 1 (ln a), 1 (constant)
+   X (C Table III row 5)    raw = a[36 - 8*lna]  printed = a[-8 ln a + 36]  -> nu = 1 (ln a), 1 (constant)
+   definition weights in kappa^2 units: VIII -1/36 (moot, Table I' = 0), IX 1, X 1/12; (56) applies X/12
+
+(c6) C (56): sign chain from the printed Totals
+   RHS(27) = +(u~0 H^4/(4pi)^2)[A a ln a + B a],  A = -1201/40, B = 42827/240  (VIII + IX + X/12; entries = +RHS(27), T32-1)
+   with (28), (31): u~ = u~0 {1 + (kappa^2 H^2/pi^2)[-1201/2560 a ln a + 50033/15360 a]}
+   printed (56):    u~ = u~0 {1 - (kappa^2 H^2/pi^2)[-1201/2560 a ln a + 50033/15360 a]}
+   bracket reproduced exactly: True;  outer sign printed/derived = -1
+   (reference) printed inputs with the corrected operator (T29-1): [-1201/1280 a ln a + 13409/1920 a]; corrected inputs: A = B = 0 (T31)
+
+(c7) C (44): sign chain from the local terms of C (43)
+   (d_t^2 + H d_t) u~1 = S (constant source, late times): Eq(u(t), C1 + C2*exp(-H*t) + S*t/H)
+   particular solution S t/H = S ln a/H^2 (a = e^{Ht}); with the printed operator (d_t^2 + 3H d_t): S ln a/(3H^2)
+   source per u~0 H^4: Dc3 + (-3/4)/(4pi)^2  (printed (43): 2 - 33/4 + 11/2 = -3/4; corrected inputs: 2)
+   => u~ = u~0 {1 + (kappa^2 H^2/(2^4 pi^2)) (16 pi^2 Dc3 -3/4) ln a}   [operator of (44): coefficient 1]
+   printed (44): u~ = u~0 {1 - (kappa^2 H^2/(2^4 pi^2)) (Dc4 - 3/4) ln a}
+   -> overall factor printed/derived = -1 for the whole response (counterterm and constant alike);
+      Dc4 in place of 16 pi^2 Dc3 (T29-3).  Same factor -1 as (56) in (c6): C's late-time step reverses the
+      sign of the entire first-order solution relative to (27) with M~^2 = i(-iM~^2).
+
+(c8) relative sign of 4-point and 3-point parts: local ln(aa') sector, exact in D (units i kappa^2 k delta^D)
+   kinetic 4-pt + 3-pt                = -(D - 4)*(D + 1)*(D*H2a2 + D*L*d2 - H2a2 - 4*L*Lap - L*d2)/(4*(D - 3))
+   conformal 4-pt + cross 3-pt        = H2a2*(D - 4)*(D - 2)*(D + 1)/(4*(D - 3))
+   total - G08 result                 = 0
+   total at D = 4                     = 0
+   with the 4-point parts reversed, D = 4 remainder = 2*H2a2 - 8*L*Lap + 6*L*d2
+   -> only the relative sign +1 (both parts in the definition sign) removes the non-de-Sitter-invariant
+      ln(aa') terms, as the constant-metric Ward identity (G05) and the ln-sector computation (G08) require.
+
+wrote expected_output/g11_factor_table.json
+SUMMARY: 59 objects tabulated; chains (c1)-(c8) as printed above.

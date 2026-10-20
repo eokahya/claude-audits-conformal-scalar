@@ -1,0 +1,147 @@
+Coefficients of (66): printed (67) vs from printed (60)
+  C1a   (67): -4*(D - 1)/(D - 3)                  (60): -4*(D - 1)/(D - 3)                  equal: True
+  C2a   (67): -2*(D - 2)/(D - 3)                  (60): -2*(D - 2)/(D - 3)                  equal: True
+  C3a   (67): 4*(D - 2)/(D - 3)                   (60): 4*(D - 2)/(D - 3)                   equal: True
+  Cb    (67): 4                                   (60): 4                                   equal: True
+  C1c   (67): 2*(D - 2)/(D - 3)                   (60): 2*(D - 1)**2/((D - 3)*(D - 2))      equal: False
+  C2c   (67): 2/((D - 3)*(D - 2))                 (60): 2/((D - 3)*(D - 2))                 equal: True
+  C3c   (67): (D - 1)/((D - 3)*(D - 2))           (60): -2*(D - 1)/((D - 3)*(D - 2))        equal: False
+
+=== V1: 21/44 printed numbers reproduced
+  alpha   [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -D*(D - 2)**2*(D + 2)*(D + 4)/(256*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  beta2   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): D*(D - 2)*(D + 2)*(D + 4)/(128*(D - 3)*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  gamma1  [nnnn]  (1/y)^D: (D - 2)*(D**5 - 19*D**4 + 2*D**3 + 67*D**2 - 30*D + 36)/(32*(D - 3)*(D + 1));  (1/y)^(D-1): (D - 2)*(D**7 - 36*D**6 + 131*D**5 + 251*D**4 - 1441*D**3 + 1096*D**2 + 796*D - 528)/(256*(D - 3)*(D - 1)*(D + 1));  (1/y)^(D-2): (D**9 - 52*D**8 + 315*D**7 + 1607*D**6 - 23813*D**5 + 101084*D**4 - 178504*D**3 + 58512*D**2 + 182192*D - 157632)/(4096*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: 273/16  (full 1239/64, half -147/64)
+  gamma2  [nnnn]  (1/y)^D: 3*(D - 2)*(D + 2)*(4*D**3 - 9*D**2 + 4*D - 3)/(32*(D - 3)*(D + 1));  (1/y)^(D-1): (D - 2)*(4*D**5 + 75*D**4 - 584*D**3 + 943*D**2 + 410*D - 1176)/(256*(D - 3)*(D + 1));  (1/y)^(D-2): -(4*D**9 - 245*D**8 + 3525*D**7 - 23785*D**6 + 91095*D**5 - 188030*D**4 + 161052*D**3 + 68456*D**2 - 246496*D + 156672)/(4096*(D - 3)*(D - 2)*(D - 1)*(D + 1));  1/y at D=4: -61/16  (full -641/128, half 153/128)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)*(2*D - 3)/(256*(D - 2)*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps1    [Ynnn]  (1/y)^D: 0;  (1/y)^(D-1): -3*(D - 2)*(D + 2)*(D**2 - D + 2)/(64*(D - 3)*(D - 1)*(D + 1));  (1/y)^(D-2): (5*D**5 + 132*D**4 - 551*D**3 + 210*D**2 + 632*D - 192)/(512*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: 1  (full 1, half 0)
+  eps2    [YnnY]  (1/y)^D: 0;  (1/y)^(D-1): -3*(D - 2)*(D + 2)/(64*(D - 1)*(D + 1));  (1/y)^(D-2): -(55*D**3 - 119*D**2 - 58*D + 248)/(512*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)*(D + 2)*(D + 4)*(2*D - 5)/(256*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D + 2)*(D + 4)*(D**2 - 3*D + 3)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1));  1/y at D=4: 3/80  (full 3/80, half 0)
+
+=== V2: 31/44 printed numbers reproduced
+  alpha   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  beta2   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 1)*(D + 2)*(D + 4)/(128*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  gamma1  [YYnn]  (1/y)^D: D*(D - 20)*(D - 2)*(D - 1)*(D + 2)/(32*(D + 1));  (1/y)^(D-1): (D - 2)*(D**5 - 35*D**4 + 72*D**3 - 100*D**2 - 320*D + 256)/(256*(D + 1));  (1/y)^(D-2): (D**7 - 51*D**6 + 240*D**5 + 532*D**4 - 4368*D**3 + 7072*D**2 - 448*D - 4352)/(4096*(D + 1));  1/y at D=4: 123/16  (full 309/32, half -63/32)
+  gamma2  [Ynnn]  (1/y)^D: 3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1));  (1/y)^(D-1): (D - 2)*(D**4 + 18*D**3 - 33*D**2 - 8*D + 40)/(64*(D + 1));  (1/y)^(D-2): -(D**7 - 55*D**6 + 568*D**5 - 2328*D**4 + 4596*D**3 - 432*D**2 - 6832*D + 1472)/(1024*(D - 2)*(D + 1));  1/y at D=4: -61/16  (full -307/64, half 63/64)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps1    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/(64*(D - 1)*(D + 1));  1/y at D=4: 27/32  (full 27/32, half 0)
+  eps2    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(13*D**2 + 6*D - 16)/(128*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)**2*(D + 2)*(D + 4)/(128*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: 1/32  (full 1/32, half 0)
+
+=== V3: 40/44 printed numbers reproduced
+  alpha   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  beta2   [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 1)*(D + 2)*(D + 4)/(128*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  gamma1  [YYYY]  (1/y)^D: D*(D - 20)*(D - 2)*(D - 1)*(D + 2)/(32*(D + 1));  (1/y)^(D-1): (D - 2)*(D**5 - 35*D**4 + 72*D**3 - 100*D**2 - 320*D + 256)/(256*(D + 1));  (1/y)^(D-2): (D**7 - 51*D**6 + 240*D**5 + 532*D**4 - 5008*D**3 + 7072*D**2 + 1472*D - 5632)/(4096*(D + 1));  1/y at D=4: -27/16  (full 9/32, half -63/32)
+  gamma2  [YYYY]  (1/y)^D: 3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1));  (1/y)^(D-1): (D - 2)*(D**4 + 18*D**3 - 17*D**2 + 8*D + 8)/(64*(D + 1));  (1/y)^(D-2): -(D**7 - 55*D**6 + 536*D**5 - 2424*D**4 + 4916*D**3 - 1840*D**2 - 5552*D + 4544)/(1024*(D - 2)*(D + 1));  1/y at D=4: 3/16  (full -51/64, half 63/64)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 1/32  (full 1/32, half 0)
+  eps1    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/(64*(D - 1)*(D + 1));  1/y at D=4: 27/32  (full 27/32, half 0)
+  eps2    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(13*D**2 + 6*D - 16)/(128*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)**2*(D + 2)*(D + 4)/(128*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 0  (full 0, half 0)
+
+=== V4: 44/44 printed numbers reproduced
+  alpha   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 1)*(D + 2)*(D + 4)/(128*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  beta2   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  gamma1  [YYYY]  (1/y)^D: D*(D - 20)*(D - 2)*(D - 1)*(D + 2)/(32*(D + 1));  (1/y)^(D-1): (D - 2)*(D**5 - 35*D**4 + 72*D**3 - 100*D**2 - 320*D + 256)/(256*(D + 1));  (1/y)^(D-2): (D**7 - 51*D**6 + 240*D**5 + 532*D**4 - 5008*D**3 + 7072*D**2 + 1472*D - 5632)/(4096*(D + 1));  1/y at D=4: -27/16  (full 9/32, half -63/32)
+  gamma2  [YYYY]  (1/y)^D: 3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1));  (1/y)^(D-1): (D - 2)*(D**4 + 18*D**3 - 17*D**2 + 8*D + 8)/(64*(D + 1));  (1/y)^(D-2): -(D**7 - 55*D**6 + 536*D**5 - 2424*D**4 + 4916*D**3 - 1840*D**2 - 5552*D + 4544)/(1024*(D - 2)*(D + 1));  1/y at D=4: 3/16  (full -51/64, half 63/64)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 1/32  (full 1/32, half 0)
+  eps1    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/(64*(D - 1)*(D + 1));  1/y at D=4: 27/32  (full 27/32, half 0)
+  eps2    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(13*D**2 + 6*D - 16)/(128*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)**2*(D + 2)*(D + 4)/(128*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 0  (full 0, half 0)
+
+=== V5: 42/44 printed numbers reproduced
+  alpha   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 1)*(D + 2)*(D + 4)/(128*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  beta2   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  gamma1  [YYYY]  (1/y)^D: D*(D - 20)*(D - 2)*(D - 1)*(D + 2)/(32*(D + 1));  (1/y)^(D-1): (D - 2)*(D**5 - 35*D**4 + 72*D**3 - 100*D**2 - 320*D + 256)/(256*(D + 1));  (1/y)^(D-2): (D**7 - 51*D**6 + 240*D**5 + 532*D**4 - 5008*D**3 + 7072*D**2 + 1472*D - 5632)/(4096*(D + 1));  1/y at D=4: -27/16  (full 9/32, half -63/32)
+  gamma2  [YYYY]  (1/y)^D: 3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1));  (1/y)^(D-1): (D - 2)*(D**4 + 18*D**3 - 17*D**2 + 8*D + 8)/(64*(D + 1));  (1/y)^(D-2): -(D**7 - 55*D**6 + 536*D**5 - 2424*D**4 + 4916*D**3 - 1840*D**2 - 5552*D + 4544)/(1024*(D - 2)*(D + 1));  1/y at D=4: 3/16  (full -51/64, half 63/64)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 1/32  (full 1/32, half 0)
+  eps1    [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/(64*(D - 1)*(D + 1));  1/y at D=4: -21/32  (full -21/32, half 0)
+  eps2    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(13*D**2 + 6*D - 16)/(128*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)**2*(D + 2)*(D + 4)/(128*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 0  (full 0, half 0)
+
+=== V5b: 38/44 printed numbers reproduced
+  alpha   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 1)*(D + 2)*(D + 4)/(128*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  beta2   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  gamma1  [nnnY]  (1/y)^D: (D - 2)*(D - 1)*(D**3 + 78*D**2 - 56*D - 192)/(32*(D + 1));  (1/y)^(D-1): (D - 2)*(D**5 + 61*D**4 - 360*D**3 + 460*D**2 + 320*D - 512)/(256*(D + 1));  (1/y)^(D-2): (D**7 + 45*D**6 - 512*D**5 + 2916*D**4 - 11568*D**3 + 13536*D**2 + 9024*D - 14336)/(4096*(D + 1));  1/y at D=4: -27/16  (full -147/32, half 93/32)
+  gamma2  [nnnY]  (1/y)^D: -(D - 2)*(D - 1)*(9*D**2 - 8*D - 24)/(8*(D + 1));  (1/y)^(D-1): -(D - 2)*(11*D**4 - 48*D**3 + 59*D**2 + 28*D - 56)/(64*(D + 1));  (1/y)^(D-2): -(13*D**7 - 125*D**6 + 662*D**5 - 2784*D**4 + 5948*D**3 - 2416*D**2 - 6704*D + 5568)/(1024*(D - 2)*(D + 1));  1/y at D=4: 3/16  (full 105/64, half -93/64)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 1/32  (full 1/32, half 0)
+  eps1    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/(64*(D - 1)*(D + 1));  1/y at D=4: 27/32  (full 27/32, half 0)
+  eps2    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(13*D**2 + 6*D - 16)/(128*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)**2*(D + 2)*(D + 4)/(128*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 0  (full 0, half 0)
+
+=== V6: 26/44 printed numbers reproduced
+  alpha   [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: -3/32  (full -3/32, half 0)
+  beta1   [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): D*(D - 2)*(D + 2)*(D + 4)/(128*(D - 3)*(D + 1));  1/y at D=4: 9/16  (full 9/16, half 0)
+  beta2   [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -D*(D - 2)**2*(D + 2)*(D + 4)/(256*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: -3/16  (full -3/16, half 0)
+  gamma1  [nnnY]  (1/y)^D: (D - 2)*(D**5 - 19*D**4 + 2*D**3 + 67*D**2 - 30*D + 36)/(32*(D - 3)*(D + 1));  (1/y)^(D-1): (D - 2)*(D**7 - 36*D**6 + 131*D**5 + 251*D**4 - 1441*D**3 + 1096*D**2 + 796*D - 528)/(256*(D - 3)*(D - 1)*(D + 1));  (1/y)^(D-2): (D**9 - 52*D**8 + 315*D**7 + 1607*D**6 - 24453*D**5 + 102364*D**4 - 176584*D**3 + 53392*D**2 + 184752*D - 157632)/(4096*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: -27/16  (full 39/64, half -147/64)
+  gamma2  [nnnY]  (1/y)^D: 3*(D - 2)*(D + 2)*(4*D**3 - 9*D**2 + 4*D - 3)/(32*(D - 3)*(D + 1));  (1/y)^(D-1): (D - 2)*(4*D**5 + 75*D**4 - 520*D**3 + 943*D**2 + 154*D - 1176)/(256*(D - 3)*(D + 1));  (1/y)^(D-2): -(4*D**9 - 245*D**8 + 3397*D**7 - 23913*D**6 + 97239*D**5 - 222846*D**4 + 232732*D**3 + 50024*D**2 - 328416*D + 205824)/(4096*(D - 3)*(D - 2)*(D - 1)*(D + 1));  1/y at D=4: 3/16  (full -129/128, half 153/128)
+  gamma3  [YYYY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y at D=4: 3/16  (full 3/16, half 0)
+  delta   [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D + 2)*(D + 4)/(256*(D - 2)*(D - 1)*(D + 1));  1/y at D=4: 1/32  (full 1/32, half 0)
+  eps1    [Ynnn]  (1/y)^D: 0;  (1/y)^(D-1): -3*(D - 2)*(D + 2)*(D**2 - D + 2)/(64*(D - 3)*(D - 1)*(D + 1));  (1/y)^(D-2): (5*D**5 + 132*D**4 - 551*D**3 + 210*D**2 + 632*D - 192)/(512*(D - 3)*(D - 1)*(D + 1));  1/y at D=4: 1  (full 1, half 0)
+  eps2    [YnnY]  (1/y)^D: 0;  (1/y)^(D-1): -3*(D - 2)*(D + 2)/(64*(D - 1)*(D + 1));  (1/y)^(D-2): -(55*D**3 - 119*D**2 - 58*D + 248)/(512*(D - 1)*(D + 1));  1/y at D=4: 0  (full 0, half 0)
+  eps3    [YYnY]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)*(D + 2)*(D + 4)*(2*D - 5)/(256*(D - 1)*(D + 1));  1/y at D=4: -1/16  (full -1/16, half 0)
+  zeta    [YYnn]  (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1));  1/y at D=4: 1/160  (full 1/160, half 0)
+
+=== slot tests (coefficients from (60), V4 tables)
+  Table XV with C1a in the (1c) slot: {'D': '0', 'D-1': '0', 'D-2': '(D + 2)*(D + 4)*(3*D - 5)/(128*(D - 3)*(D - 2)*(D + 1))'} 1/y: 1/32
+  Table XIII with F B^(4) in the (1c) row: {'D': '3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1))', 'D-1': '(D - 2)*(D**4 + 18*D**3 - 17*D**2 + 8*D + 8)/(64*(D + 1))', 'D-2': '-(D**7 - 55*D**6 + 536*D**5 - 2424*D**4 + 4916*D**3 - 1840*D**2 - 5552*D + 4544)/(1024*(D - 2)*(D + 1))'} 1/y: 3/16  match printed: [True, True, True, True]
+
+=== relations between Totals (V5)
+  f_beta1 = (-(D - 2)*(D - 1)) f_alpha : leading True, 1/y True, exact as functions: True
+  f_beta2 = ((D - 2)**2/2) f_alpha : leading True, 1/y True, exact as functions: True
+  f_gamma3 divergent part zero: True
+  f_zeta: Total zero: True ; lowest nonzero terms (m,j)->coeff: {(-2, 4): 'D*(D - 2)/(256*(D - 4)*(D - 3))'}
+
+=== D->4 structure of the first dropped orders (units H^4/pi^4): (pole, constant, ln y)
+  [V4]
+   alpha   y^0: pole 0, const -9/512, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   beta1   y^0: pole 0, const 27/256, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   beta2   y^0: pole 0, const -9/256, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   gamma1  y^0: pole -117/128, const -921/512 + 117*EulerGamma/128 + 117*log(pi)/128 + 117*log(2)/64, ln y 0 | y^1: pole -153/64, ln y 0 | y^2: pole -27/512, ln y 0
+   gamma2  y^0: pole -9/32, const -399/512 + 9*EulerGamma/32 + 9*log(pi)/32 + 9*log(2)/16, ln y 0 | y^1: pole -27/64, ln y 0 | y^2: pole 1269/1024, ln y 0
+   gamma3  y^0: pole 0, const 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   delta   y^0: pole 0, const 1/384, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   eps1    y^0: pole -9/32, const 9*EulerGamma/32 + 9*log(pi)/32 + 333/512, ln y 9/32 | y^1: pole -117/256, ln y 0 | y^2: pole 27/256, ln y 0
+   eps2    y^0: pole 0, const -3/128, ln y 0 | y^1: pole 3/64, ln y 0 | y^2: pole -9/512, ln y 0
+   eps3    y^0: pole 0, const 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   zeta    y^0: pole 1/32, const -log(pi)/32 - EulerGamma/32 - 1/128, ln y -1/32 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+  [V5]
+   alpha   y^0: pole 0, const -9/512, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   beta1   y^0: pole 0, const 27/256, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   beta2   y^0: pole 0, const -9/256, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   gamma1  y^0: pole -117/128, const -921/512 + 117*EulerGamma/128 + 117*log(pi)/128 + 117*log(2)/64, ln y 0 | y^1: pole -153/64, ln y 0 | y^2: pole -27/512, ln y 0
+   gamma2  y^0: pole -9/32, const -399/512 + 9*EulerGamma/32 + 9*log(pi)/32 + 9*log(2)/16, ln y 0 | y^1: pole -27/64, ln y 0 | y^2: pole 1269/1024, ln y 0
+   gamma3  y^0: pole 0, const 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   delta   y^0: pole 0, const 1/384, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   eps1    y^0: pole -9/32, const -3/512 + 9*EulerGamma/32 + 9*log(pi)/32, ln y 9/32 | y^1: pole 39/256, ln y 0 | y^2: pole 27/256, ln y 0
+   eps2    y^0: pole 0, const -3/128, ln y 0 | y^1: pole 3/64, ln y 0 | y^2: pole -9/512, ln y 0
+   eps3    y^0: pole 0, const 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   zeta    y^0: pole 1/32, const -log(pi)/32 - EulerGamma/32 - 1/128, ln y -1/32 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+  [V5b]
+   alpha   y^0: pole 0, const -9/512, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   beta1   y^0: pole 0, const 27/256, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   beta2   y^0: pole 0, const -9/256, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   gamma1  y^0: pole 351/128, const -351*log(2)/64 - 351*log(pi)/128 - 351*EulerGamma/128 + 2955/512, ln y 0 | y^1: pole 9/64, ln y 0 | y^2: pole -1161/512, ln y 0
+   gamma2  y^0: pole -9/32, const -27/512 + 9*EulerGamma/32 + 9*log(pi)/32 + 9*log(2)/16, ln y 0 | y^1: pole -27/16, ln y 0 | y^2: pole 1269/1024, ln y 0
+   gamma3  y^0: pole 0, const 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   delta   y^0: pole 0, const 1/384, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   eps1    y^0: pole -9/32, const 9*EulerGamma/32 + 9*log(pi)/32 + 333/512, ln y 9/32 | y^1: pole -117/256, ln y 0 | y^2: pole 27/256, ln y 0
+   eps2    y^0: pole 0, const -3/128, ln y 0 | y^1: pole 3/64, ln y 0 | y^2: pole -9/512, ln y 0
+   eps3    y^0: pole 0, const 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+   zeta    y^0: pole 1/32, const -log(pi)/32 - EulerGamma/32 - 1/128, ln y -1/32 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0

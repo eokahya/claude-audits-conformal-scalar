@@ -1,0 +1,26 @@
+box          = {'c_tt': -1, 'c_t': 2 - D, 'c_lap': 1}   [Paper A (62), p. 9; Paper B (55)]
+sqrtg_pow    = D                                        [Paper A (4), (31): g^ = a^2 eta]
+ginv_pow     = -2                                       [Paper A (4), (31)]
+rescale_pow  = D/2 - 1                                  [Paper A (7) with Omega = a, (16); Paper C (7)]
+xi           = (D - 2)/(4*D - 4)                        [Paper A (3)]
+Rhat         = D*H**2*(D - 1)                           [Paper A (31)]
+Ric_coeff    = H**2*(D - 1)                             [Paper A, text before (93)]
+vertex_rule  = I                                        [Paper A (14); Paper B (13)]
+eq2_sign     = -1                                       [Paper A (2); Paper B (1); Paper C (9)]
+
+P1  printed Lagrangian: Paper A (93); Paper B (131); Paper C (10)
+P2  printed Lagrangian: Paper A (93); Paper B (131); Paper C (10)
+P3  printed Lagrangian: Paper A (93); Paper B (131); Paper C (10)
+P4  printed Lagrangian: Paper A (102) and Paper B (135) (printed without c4); Paper C (10) (with c4)
+KW07 basis B1..B5: prior audit Ch. 7 Task 15 (check_136_145.py)
+
+sequential pass -- ledger status of each input (CORRECTED_INPUTS == INPUTS: True):
+  box          confirmed by T02 corrected output (3): Box = -a^-2 d0^2 - (D-2)H a^-1 d0 + a^-2 Lap; no ledger entry
+  sqrtg_pow    no ledger entry (T02-1 concerns B (29), which T10 does not use; A (31) is correct)
+  ginv_pow     no ledger entry
+  rescale_pow  no ledger entry; T01 (5), T02 (3) use the exact a^(D/2-1) (the D = 4 form "a" before A (93) is notation)
+  xi           no ledger entry; T02 (3): a^D (Box - xi R)(a^(1-D/2) phi~) = a^(D/2-1) d^2 phi~
+  Rhat         no ledger entry
+  Ric_coeff    no ledger entry
+  vertex_rule  T01-2c (frame): the definition A (13)-(14) is for phi~ and M~^2 (rescaled frame); value i unchanged
+  eq2_sign     T01-2a (A (2) lacks sqrt(-g) on R phi) and T01-2c (frame): use C (9) / T01 (4) in the rescaled frame; value -1 unchanged

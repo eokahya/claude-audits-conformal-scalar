@@ -1,0 +1,61 @@
+== (a) counterterm sign needed for (128) -> (129) ==
+  s = +1: local coefficient of -i kappa^2 a^2 O_i delta = -Dc + 2*d;  matches (129) [= Dc]: False
+  s = -1: local coefficient of -i kappa^2 a^2 O_i delta = Dc;  matches (129) [= Dc]: True
+  vertices added (T10-6) with c_i = d_i + Dc_i: local part = +i kappa^2 x (Dc) O_i delta  -> same family with Dc_i -> -Dc_i relative to (129)
+== (b) convention of the printed Table IV ==
+  printed inputs, flipped    (114): nonzero printed rows equal to +derived: 12;  to -derived: 0
+  printed inputs, recomposed (114): nonzero printed rows equal to +derived: 8;  to -derived: 0
+  => Table IV entries are coefficients of +kt^2 H^4/(4pi)^4 for the nonlocal part of (aa') sum_X X f_X (bracket).
+== (c) the factor of Table IV in -iM~^2 ==
+  printed (91): -1 kt^2;  corrected (T04-1): -4 kt^2;  printed (123)/(129): +1 x [Table IV];  corrected: -4 kappa~^2 H^4/(4 pi)^4
+  kt^2/k^2 at D = 4: 1/144  => -4 kt^2 H^4/(4pi)^4 = -kappa^2 H^4/(9216 pi^4)
+== (d) reference: convention of the local terms inside (123) (printed vs printed; T11 targets) ==
+  d3 - (kt/k)^2 Gamma(D/2)/((D-4)(D-3)) x TableI_Total      = 0
+  d4 - (kt/k)^2 Gamma(D/2)/((D-4)(D-3)) x TableII_col3_Total = 0
+  d2(D=4) from TableII col2 Total: 7/80  printed d2 = 7/80
+  d_0-term coefficient from TableIII col2 Total at D=4: 9/40  printed in (123): + 9/40
+  => printed (123): -i k^2 a^2 d_i O_i = -(Tables I, II quantities) [sign of (91)]; "+9/40" and "+Table IV" carry +.
+== (d2) convention of Tables I-III: leading a^2 Box^2 delta^D column of Table II (printed-vs-printed reference) ==
+  alpha  : + local part of kt^2 (aa')^(D/2-1) X f_X -> -(D + 2)*(D + 4)/(2*(D - 2)**2*(D + 1));  printed Table II entry: -(D + 2)*(D + 4)/(2*(D - 2)**2*(D + 1));  difference: 0
+  gamma1 : + local part of kt^2 (aa')^(D/2-1) X f_X -> (D - 20)*(D + 2)/(2*(D - 2)**2*(D + 1));  printed Table II entry: (D - 20)*(D + 2)/(2*(D - 2)**2*(D + 1));  difference: 0
+  gamma2 : + local part of kt^2 (aa')^(D/2-1) X f_X -> 12*(D + 2)/((D - 2)**2*(D + 1));  printed Table II entry: 12*(D + 2)/((D - 2)**2*(D + 1));  difference: 0
+== (e) the 4-point term (59) and its removal by Dc3 ==
+  bracket = 6; correct prefactor i kappa^2/3 = 48 i kt^2 (T03-5) -> 2 i kappa^2 (H^4 a^2/16 pi^2) delta^4 (printed final, T03)
+  subtracted vertices (A (129)): -i k^2 a^2 Dc3 H^4 + 2 i k^2 H^4 a^2/(16 pi^2) = 0 for Dc3 = 1/(8*pi**2)
+  added vertices (T10-6)       : +i k^2 a^2 Dc3 H^4 + 2 i k^2 H^4 a^2/(16 pi^2) = 0 for Dc3 = -1/(8*pi**2)
+== (f) the (aa') Lap^2 row and the pointwise null property of the corrected Table IV ==
+  printed Lap^2 row: 0 ;  corrected (V5): -8*log(x) ;  corrected (V5b): -8*log(x)
+  (aa') sum_X X[f_X] at x != x' / ((aa')^3 H^4 U), exact in (y, u):
+     printed inputs  : {'u^2': -768/y**4, 'u^1': 32*(9*y**2 + 88*y + 288)/y**4, 'u^0': -16*(9*y**3 - 14*y**2 + 160*y + 960)/y**4}
+     corrected (V5)  : 0
+     corrected (V5b) : 0
+  => with the ledger corrections the 13 rows form a pointwise null combination: Table IV has no nonlocal content;
+     the corrected rows encode only a local distribution at x = x' (G09).  The Lap^2-row "check" tests nothing:
+     the corrected table is itself a pointwise-null representation whose Lap^2 row is nonzero (-8 ln x), and
+     zeta is redundant pointwise with gamma1, gamma2, eps2 (check_06 (C)) (T12-1, statement-level).
+== (g) corrected (129') ==
+  A convention (vertices subtracted, (128) as printed), D = 4, rescaled frame (M~^2; M^2_phys = aa' M~^2):
+   -iM~^2_ren = -i kappa^2 [Dc1 (a^2 Box^2 + 2 H^2 a^2 Box + 4 H a d0 Box) + Dc2 (H^2 a^2 Box + 2 H^3 a d0)
+                + Dc3 H^4 a^2 + Dc4 H^2 Lap] delta^4                                          [T10-3, T10-4]
+                + 2 i kappa^2 (H^4 a^2/16 pi^2) delta^4                                         [(59), T03]
+                - 4 kt^2 H^4/(4pi)^4 sum_r O_r[g_r^corr]   (= 0 for x != x'; local, G09)      [T04-1, T11-5, T12]
+                (no H^3 a d0 delta^4 term: T11-4)
+  B/C convention (vertices added, T10-6): the same with Dc_i -> -Dc_i.
+  By T11 (classification of the local terms) the last term is a finite local distribution in
+  span{V[P2] = H^2 d^2 delta^4, S3, S4}; with the 4-point term (S3) and T11's finite local parts it is absorbed
+  into Dc2, Dc3, Dc4, which gives T11's (A.129'):
+   -iM~^2_ren = i kappa^2 [Dc1 V[P1] + Dc2 H^2 d^2 + Dc3 H^4 a^2 + Dc4 H^2 Lap] delta^4   (vertices added)
+  i.e. the conformal-conformal part of Paper A has no physical (counterterm-independent) content at one loop.
+     g_1  (aa')^3 Box^3/H^2              = 9*log(x)/(5*x)
+     g_2  (aa')^3 Box^2                  = 9*log(x)/x - 21/(5*x)
+     g_3  (aa')^3 H^2 Box                = -243*log(x)/(5*x) + 243/(5*x)
+     g_4  (aa')^3 H^4                    = 234*log(x)/(5*x) - 537/(5*x)
+     g_5  (aa')^2(a^2+a'^2) Box^3/H^2    = -9*log(x)/(10*x)
+     g_6  (aa')^2(a^2+a'^2) Box^2        = -99*log(x)/(10*x) - 9/(10*x)
+     g_7  (aa')^2(a^2+a'^2) H^2 Box      = 162*log(x)/(5*x) - 237/(10*x)
+     g_8  (aa')^2(a^2+a'^2) H^4          = -18*log(x)/x + 33/x
+     g_9  (aa')^2 H^2 Lap                = 72*log(x) - 32*log(x)/(5*x) - 234/(5*x)
+     g_10 (aa')^2 Lap Box                = 16*log(x)/(5*x)
+     g_11 (aa')(a^2+a'^2) H^2 Lap        = -4*log(x)/x - 2/x
+     g_12 (aa')(a^2+a'^2) Lap Box        = 2*log(x)/x + 2/x
+     g_13 (aa') Lap^2                    = -8*log(x)

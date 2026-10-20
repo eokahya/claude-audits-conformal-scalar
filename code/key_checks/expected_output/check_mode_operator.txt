@@ -1,0 +1,17 @@
+PASS  [S39] -d_eta^2 - k^2 = -a^2 [d_t^2 + H d_t + k^2/a^2] for every F(eta): the friction is H d_t
+PASS  the printed d_t^2 + 3H d_t differs from it by the extra friction 2H d_t (times -a^2)
+   tree mode u~0 = exp(-ik eta)/sqrt(2k):  derived operator -> 0;  printed operator -> (-2*I*H*k/a) u~0
+PASS  the derived operator annihilates the tree mode; the printed one leaves -2ikH u~0/a
+PASS  [d_t^2 + H d_t + k^2/a^2](a u) = a [d_t^2 + 3H d_t + 2H^2 + k^2/a^2] u: 3H d_t only with xi R = 2H^2
+   particular solutions u~1 (homogeneous pieces dropped):
+   source   derived d_t^2 + H d_t              printed d_t^2 + 3H d_t             printed rule in C
+   a ln a   a*log(a)/(2*H**2) - 3*a/(4*H**2)   a*log(a)/(4*H**2) - 5*a/(16*H**2)  a*log(a)/(4*H**2) - a/(4*H**2)
+   a        a/(2*H**2)                         a/(4*H**2)                         a/(4*H**2)
+   1        log(a)/H**2                        log(a)/(3*H**2)                    log(a)/(3*H**2)
+PASS  derived operator: a ln a -> a ln a/(2H^2) - 3a/(4H^2), a -> a/(2H^2), 1 -> ln a/H^2;  printed operator: a ln a -> a ln a/(4H^2) - 5a/(16H^2), a -> a/(4H^2), 1 -> ln a/(3H^2)
+   printed rules inserted into their own operator (c = 3), residual: {'a ln a': a/4, 'a': 0, '1': 0}
+PASS  [S40] C (28), (29) solve the printed operator, but C (31) does not even do that: it solves a ln a + a/4 (the a term should be -5a/(16H^2))
+PASS  none of the printed rules solves the derived operator; a constant source gives ln a/H^2, three times C (29)
+   (with the correct operator a constant source s0 gives u~1 = s0 ln a/H^2, which resums to a^{nu - 1/2},
+    a mass shift; the a ln a and a sources come only from the printed tables, see check_late_time.py)
+ALL CHECKS PASS

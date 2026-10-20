@@ -1,0 +1,493 @@
+% T16: Paper B -- kinetic normal parts, reduction to external operators (rows of Tables XI--XX)
+\providecommand{\TsxI}[1]{I\!\left[#1\right]}
+\providecommand{\TsxII}[1]{I^2\!\left[#1\right]}
+\providecommand{\TsxIII}[1]{I^3\!\left[#1\right]}
+\providecommand{\TsxBo}{\mathfrak{B}}
+\providecommand{\TsxU}[1]{\mathcal U_{#1}}
+\providecommand{\Tsxn}{n_0}
+
+\section{T16: Paper B: kinetic normal parts --- reduction to external operators (rows of Tables XI--XX)}
+\label{sec:T16}
+
+\begin{resultbox}[Summary of findings (T16)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Derived result.} Every term of \eqB{62} has been reduced (normal part, general $D$) to the external operators \eqB{90}--\eqB{100}. The derived coefficient functions reproduce brute-force differentiation of \eqB{62} \emph{exactly}: symbolically at general $D$ and pointwise in explicit coordinates at $D=4,5$. The result is
+\[
+-iM^2_{\rm 3ptK}\big|_{\rm normal}=+\kappa^2\sum_X X\big[f_X(y)\big],\qquad
+f_X=C_A\,f_{X(A)}+f_{X(A)}\big|_{C_A^{-1}}+f_{X(B)}-C_C\,f_{X(C)} ,
+\]
+with the rows given in Sec.~\ref{sec:T16:rows}. $\beta_1$ never needs to appear, since $\beta_1[g]=\gamma_1[\square g/H^2]$.
+\item \textbf{Confirmed:} \eqB{76}--\eqB{79}, \eqB{81}; \eqB{84}--\eqB{86}, \eqB{88}, \eqB{89}; \eqB{101}; the definitions \eqB{90}--\eqB{100}, which agree with \eqA{80}--\eqA{90} times $(aa')^{D/2-1}$.
+\item \textbf{Typos:} \eqB{83} is correct for \emph{every} $n$ once $H^2$ is restored in its first term. \eqB{87} needs $f'$ for $F'$. The third term of \eqB{80} has $\partial'_iF$ for $\partial_iF$. The left side of \eqB{82} has $+C_C$ for $-C_C$. \eqB{102} is correct except for the prime in $\gamma_2\,y[B'F']'$. The $\alpha$ rows of Table~XI have $2I^2[\,\cdot\,F'']$ where the derivation and the printed Total both give $I^2[\,\cdot\,F'']$. Further entries are misprinted: $f_{\epsilon_2(B)}$, $f_{\epsilon_3(C)}$, the $f_{\beta_2(A)}$ label.
+\item \textbf{\eqB{103}:} the overall sign is $-\kappa^2$, whereas \eqB{62}, \eqB{101}, \eqB{102} and the table rows all correspond to $+\kappa^2$. The table headers have $+C_C$, whereas \eqB{62} requires $-C_C$. The printed Total of Table~XI is consistent with $-C_C$.
+\item \textbf{Rows of Tables XI--XX: substantive.} All three groups of printed rows fail the pointwise test: the $C_A$ part of $f(A)$ together with $f(C)$ (terms 2 and 9), the $C_A^{-1}$ part (terms 1, 3, 4), and $f(B)$ (terms 5--8). All three groups share one root: terms produced by derivatives of the conformal factor $(aa')^{D/2-1}$ are missing.
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item The $C_A^{-1}$ part and $f(B)$ equal the correct rows plus explicit terms with coefficient $n_0=D/2-1$. For the $C_A^{-1}$ part these are exactly the terms that drop out when the time derivatives of $(aa')^{D/2-1}$ are treated as if KW07's cancellation for $(aa')^{D-2}$ still held. The $B$-row terms are of the same kind.
+ \item \emph{New in the sequential pass}: the term-2 rows were identified too (Sec.~\ref{sec:T16:term2}). They lack the commutation terms (R) and the conformal mass terms $m=\frac{D(D-2)}4$ of the rescaled-frame identity (CF), i.e.\ $m^2\gamma_1G-2m\beta_1G+m\,\epsilon_2G$. With these removed, the $\alpha$ (coefficient 1), $\delta$ and $\epsilon_3$ rows agree exactly in general $D$, and $\beta_2$ and $\epsilon_2$ differ by one slip each. Every remaining entry ($\gamma_{1,2,3}$, $\epsilon_1$, $\zeta$) differs by one explicitly identified slip, exact in $D$ (\texttt{diag\_term2.py}).
+ \item Factor slips also occur: $f_{\gamma_1(B)}$ has $\tfrac14$ where \eqB{102} has $\tfrac12$; $f_{\gamma_1(A)},f_{\gamma_1(C)}$ have two entries too large by 4; $f_{\epsilon_1(A)},f_{\epsilon_1(C)}$ have one entry too small by 2.
+ \end{itemize}
+\end{itemize}
+\end{resultbox}
+\begin{resultbox}[Summary of findings (T16), continued]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{$\delta$-function content (new; hand-off from T14).} The pointwise tests cannot see $\delta^D(x-x')$ terms, so these were fixed separately for the constant parts $A_c,B_c,C_c$ of the propagators, the only source of such terms (Sec.~\ref{sec:T16:delta}). Read with $f_X$ as functions of $y$ and the operators $X$ acting as distributions, the derived rows give the following:
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item for terms 1, 3--8, exactly the $\delta$ content of the normal parts;
+ \item for terms 2 and 9, the normal part \emph{plus} the inner-$\delta$ local term of \eqB{64}, plus $2mH^2a^2\,i\delta^D$ per unit constant.
+ \end{itemize}
+ Hence the non-log local term that must be added to $\kappa^2\sum_XX[f_X]$ is $i\kappa^2k\{2mX\,H^2a^2+\nabla^2/(D-2)\}\delta^D$, with $X=C_A\pi\cot(\pi D/2)+2/(D-3)^2$. It is \emph{not} T14's $i\kappa^2k\{X\partial_0^2+\nabla^2/(D-2)\}\delta^D$, whose $X\partial_0^2$ part the rows already contain. All of these terms have counterterm form; T17 and T23 must use them for the bookkeeping.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and scope}
+\label{sec:T16:goal}
+
+\paragraph{Targets \tP.}
+\eqB{76}--\eqB{82} (normal parts of the nine terms); \eqB{83}, including the missing $H^2$; \eqB{84}--\eqB{85} (citation); \eqB{86}--\eqB{89}; \eqB{90}--\eqB{100} and their consistency with \eqA{80}--\eqA{90}; \eqB{101}; \eqB{102}; the form and overall sign of \eqB{103}; every row $f_{X(A)}$, $f_{X(B)}$, $f_{X(C)}$ of Tables~XI--XX; the header coefficients $C_A$, $\pm C_C$ and $C_A^{-1}$. Source: arXiv:1704.05880v3, pp.~8, 11--13 and 32--36, read from page images rendered at 200--400\,dpi. The Totals of Tables XI--XX belong to T17.
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(I1)] \eqB{62} with the coefficients $c_1=-1$, $c_2=C_A$, $c_3=c_4=-1$, $c_5=\dots=c_8=+1$, $c_9=-C_C$, and \eqB{63}: $C_A=\frac{D-1}{D-3}$, $C_C=\frac{2(D-2)}{D-3}$. As in KW07 \textup{(I.47$'$)}, the spatial indices of the outer and of the inner pair are summed independently.
+\item[(I2)] \eqB{58}, \eqB{59}: $i\Delta_{\rm cf}=(aa')^{D/2-1}F(y)$ with $F\propto y^{1-D/2}$, a flat function of $\Delta x$. In the normal part $i\Delta_{A,B,C}\to A(y),B(y),C(y)$. \eqB{31}: $y=aa'H^2[\Delta\vec x^{\,2}-\Delta\eta^2]$.
+\item[(I3)] \eqB{55}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$. \eqB{56}: $\partial'_i=-\partial_i$ and $\nabla'^2=\nabla^2$ on functions of $\Delta\vec x$.
+\item[(I4)] Prior-verified KW07 identities (prior audit, ch.~05): \textup{(I.68)} $=$ \eqB{84}; \textup{(I.70)} $=$ \eqB{85}; \textup{(I.75)} $=$ \eqA{70}; \textup{(I.86)}, \textup{(I.88)} $=$ \eqB{73}, \eqB{74}; \textup{(I.93)}: $\square f(y)=H^2[(4y-y^2)f''+D(2-y)f']\equiv H^2\TsxBo f$, which equals $\square'f(y)$. The convention $I[fA'']=fA'-I[f'A']$ (integration by parts, no constants for pure powers).
+\item[(I5)] \eqB{90}--\eqB{100} (definitions) and \eqA{80}--\eqA{90}.
+\end{itemize}
+Not used as inputs: the rows of Tables~XI--XX, \eqB{101}--\eqB{103}, and \eqB{76}--\eqB{83}, \eqB{86}--\eqB{89}, which are derived below.
+
+\paragraph{Sequential pass: corrected inputs \tA.} None of the ledger entries changes the value of an input of this task.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item T14 re-derived \eqB{62}--\eqB{63} and confirmed them (T14 outputs (1)--(2)), so (I1) stands.
+\item T02-2 says that $(aa')^{D/2-1}$ goes on the scalar line only and that $A,B,C$ are functions of $y$. This is exactly (I2).
+\item T02-4 and T15 keep $k\ln(aa')$ out of $i\Delta_A$. It is not part of the normal parts (T15 treats it), as in the definition below.
+\item T01-2c fixes the frame: rescaled kernel $\tilde M^2$, as used here.
+\item T14-1 and T14 output (7) state that the normal parts \eqB{77}, \eqB{82} contain $\delta$ terms from the constant coincident propagators. This does not change the rows (they are defined away from coincidence), but it is a hand-off that this pass takes up in Sec.~\ref{sec:T16:delta}. The completed T14 output (7) (all nine terms) agrees with Sec.~\ref{sec:T16:delta} term by term.
+\item The other entries (T01-1, T01-2b, T02-1, T02-3, T03-*, T04-*, T09-*, T10-*, T13-*, T14-2 to T14-6, T15-*) concern the graviton sector, the 4-point part, the conformal 3-point part, the localization identities, the counterterms, the local parts \eqB{64}--\eqB{67} and the logarithm parts \eqB{68}--\eqB{72}. None of them enters the normal parts or the rows. T14-5 fixes the reading of term 1 as $-\nabla\cdot\nabla'[i\Delta_A\nabla\cdot\nabla'i\Delta_{\rm cf}]$, which is the reading used here (Step 3).
+\end{itemize}
+Every result of the first draft that depends only on the inputs therefore stands. The sequential pass rechecks it adversarially (rendered pages re-read, scripts rerun one at a time) and adds Secs.~\ref{sec:T16:term2}--\ref{sec:T16:flags}.
+
+\paragraph{Notation \tA.}
+$p\equiv aa'$, $s\equiv a^2+a'^2$, $(a+a')^2=s+2p$, $n_0\equiv\frac D2-1$, $m\equiv\frac{D(D-2)}{4}$ (the CC mass in units of $H^2$). Also $\partial_0a=Ha^2$ and $\Phi\equiv i\Delta_{\rm cf}=p^{n_0}F$. For a propagator function $X\in\{A,B,C\}$:
+\[
+G_X\equiv \TsxII{XF''},\quad K_X\equiv\TsxI{X'F'},\quad W_X\equiv n_0\TsxI{XF'}+\TsxII{X'F'},\quad g_X\equiv(2-y)K_X-(D-1)\TsxI{K_X}.
+\]
+Primes on functions of $y$ mean $d/dy$. The \emph{unit brackets} $\TsxU k$ are the brackets of \eqB{62} without coefficients: $\TsxU1=\partial_i\partial'_i[A\,\partial_j\partial'_j\Phi]$, $\TsxU2=\partial_0\partial'_0[A\,\partial_0\partial'_0\Phi]$, and so on. Term $k$ of \eqB{62} is $\kappa^2c_k\TsxU k$, and $\TsxU9=\TsxU2|_{A\to C}$. ``Normal part'' means: $i\Delta_A\to A(y)$ (no $k\ln aa'$), and all derivatives are taken naively, away from coincidence (no $\delta^D$ from \eqB{60}).
+
+% ===================================================================
+\subsection{Derivation \texorpdfstring{\tD}{}}
+\label{sec:T16:der}
+
+\subsubsection{Step 1: the normal parts \texorpdfstring{\eqB{76}--\eqB{82}}{(B.76)-(B.82)}}
+Spatial derivatives do not act on $a,a'$. With $\partial'_0(p^{n_0}F)=p^{n_0}[n_0Ha'F+\partial'_0F]$:
+\begin{align}
+\partial_0\partial'_0\Phi&=p^{n_0}\big[n_0^2H^2pF+n_0H(a'\partial_0+a\partial'_0)F+\partial_0\partial'_0F\big],\label{eq:T16:d0d0Phi}\\
+\partial_i\partial'_0\Phi&=p^{n_0}\big[n_0Ha'\partial_iF+\partial_i\partial'_0F\big],\qquad
+\partial_0\partial'_i\Phi=p^{n_0}\big[n_0Ha\partial'_iF+\partial_0\partial'_iF\big].\label{eq:T16:dmixPhi}
+\end{align}
+Inserted into \eqB{62}, these give \eqB{76}, \eqB{77}, \eqB{78} (where $a^{n_0}$ may be pulled out of $\partial'_0$), \eqB{79}, \eqB{81} and \eqB{82} as printed on their right-hand sides. Two misprints:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item In \eqB{80}, term 7 is $\partial_0\partial'_i[B\,\partial_i\partial'_0\Phi]=\partial'_i\partial_0[p^{n_0}n_0Ha'B\,\partial_iF]+\dots$, by \eqref{eq:T16:dmixPhi}. The printed $\partial'_iF$ is $-\partial_iF$, so the printed third term has the wrong sign. The printed $f_{\epsilon_1(B)}$ and $f_{\zeta(B)}$ contain the corresponding $n_0I[BF']$ pieces with the coefficient of the correct expression. The misprint is therefore not propagated: \emph{typo}.
+\item The left side of \eqB{82} is printed $+\kappa^2C_C\partial_0\partial'_0[\dots]$. \eqB{62} has $-C_C$, and so does the printed right side ($-\kappa^2C_C\{\dots\}$): \emph{typo}.
+\end{itemize}
+
+\subsubsection{Step 2: the identities}
+\paragraph{(83) for general $n$.} Write $j,k$ for the powers in $a^ja'^k f(y)$. Using $\partial_0y=H(ay-2a+2a')$ and $\partial'_0y=H(a'y-2a'+2a)$,
+\begin{equation}
+\partial_0\partial'_0[a^ja'^kf]=a^ja'^k\Big\{jkH^2pf+H^2f'\big[(j+k)p(y-2)+2ja^2+2ka'^2\big]+f''\partial_0y\,\partial'_0y+f'\partial_0\partial'_0y\Big\},
+\label{eq:T16:jk}
+\end{equation}
+with
+\begin{equation}
+\partial_0y\,\partial'_0y=H^2\big[s(2y-4)+p(y^2-4y+8)\big],\qquad \partial_0\partial'_0y=H^2\big[p(y-2)+2s\big].
+\end{equation}
+For $j=k=n$ the right side of \eqref{eq:T16:jk} is $p^nH^2\{s[(2y-4)f''+(2n+2)f']+p[(y^2-4y+8)f''+(2ny-4n+y-2)f']+n^2pf\}$. The same expression follows from the combination
+\[
+\begin{aligned}
+&\tfrac12(a+a')^2H^2[(D-1)yf'+y^2f'']+\tfrac12 s\,[\square f+H^2yf']+c_nH^2pf+\tfrac12(n-\tfrac{D-2}2)\nabla^2I[f]-\nabla^2f,\\
+&c_n=n^2-(D-1)(n-\tfrac{D-2}2),
+\end{aligned}
+\]
+once one uses (I4) for $\square f$ together with
+\begin{equation}
+\nabla^2g(y)=H^2\big[4s\,g''+p\,\mathcal L g\big],\qquad \mathcal Lg\equiv(4y-8)g''+2(D-1)g',
+\label{eq:T16:lap}
+\end{equation}
+which follows from $(\partial_iy)^2=4p^2H^4\Delta\vec x^{\,2}=H^2[4py+4(s-2p)]$ and $\nabla^2y=2(D-1)pH^2$. The coefficients of $f$, $f'$ and $f''$ agree separately for \emph{every} $n$: for the $sf'$ terms, $D+2(n-\frac{D-2}{2})=2n+2$. Hence
+\begin{equation*}
+\begin{aligned}
+\partial_0\partial'_0[(aa')^nf]=(aa')^n\Big\{&\tfrac12(a+a')^2\,\boxed{H^2}\,[(D-1)yf'+y^2f'']+\tfrac12(a^2+a'^2)[\square f+H^2yf']\\
+&+c_nH^2aa'f+\tfrac12[n-\tfrac{D-2}2]\nabla^2I[f]-\nabla^2f\Big\}.
+\end{aligned}
+\tag{B.83$'$}
+\end{equation*}
+The printed \eqB{83} lacks the boxed $H^2$, which is required by dimensions. \eqB{102} uses $\epsilon_3$, which contains it, so the misprint is a \emph{typo}. Two cases are used below:
+\begin{align}
+\mathcal H[g]&\equiv H^2\partial_0\partial'_0[p^{D/2}g]=\tfrac12\gamma_3[(D-1)yg'+y^2g'']+\tfrac12\beta_2[g]+\tfrac12\gamma_2[yg']+\tfrac{(D-2)^2}{4}\gamma_1[g]+\epsilon_1[\tfrac12I[g]-g],\label{eq:T16:H}\\
+\mathcal L_\nabla[g]&\equiv\nabla^2\partial_0\partial'_0[p^{n_0}g]=\tfrac12\epsilon_3[(D-1)yg'+y^2g'']+\tfrac12\delta[g]+\tfrac12\epsilon_2[yg']+n_0^2\epsilon_1[g]-\zeta[g].\label{eq:T16:L}
+\end{align}
+In \eqref{eq:T16:H}, $n=D/2$, so $c_n=(D-2)^2/4$ and $n-\frac{D-2}2=1$. In \eqref{eq:T16:L}, $n=n_0$, so $c_n=n_0^2$ and $n-\frac{D-2}{2}=0$.
+
+\paragraph{(86)--(89).} \eqB{85}, with $\rho\sigma$ contracted or specialised, gives these by means of $\partial_i\partial'_iy=-\nabla^2y=-2(D-1)pH^2$, $\partial'_0\partial'_0y$, $\partial'_i\partial'_0y=Ha'\partial'_iy$ and $\partial'_i\partial'_jy=2pH^2\delta_{ij}$. In each case the right side reproduces the left side through $I[fA'']'=fA'-I[f'A']$. Example, \eqB{88}: $\partial'_i\partial'_0I^2[fA'']+Ha'\partial'_iI^2[f'A']=fA''\partial'_iy\partial'_0y+Ha'\partial'_iy(fA'-I[f'A'])+Ha'\partial'_iy\,I[f'A']$, which equals the left side. All four are confirmed. \eqB{87} holds with $f'$; the printed $I[F'A']$ is a \emph{typo}. \eqB{86} is the same-point version of KW07 \textup{(I.79)}.
+
+\paragraph{Rescaled-frame identity (CF).} From \eqB{55} and $\partial_0a^{n_0}=n_0Ha^{n_0+1}$, for any $g(\eta,\vec x)$:
+\begin{equation}
+\partial^2\big[a^{D/2-1}g\big]=a^{D/2+1}\big(\square-mH^2\big)g,\qquad m=\tfrac{D(D-2)}4=n_0(n_0+1).
+\label{eq:T16:CF}
+\end{equation}
+The $\dot g$ terms match because $2n_0=D-2$.
+
+\paragraph{(Q) Fourfold time derivative.} $\partial_0^2=\nabla^2-\partial^2$, $\partial_0'^2=\nabla'^2-\partial'^2$, \eqref{eq:T16:CF} at $x$ and at $x'$, and $\square'G(y)=\square G(y)$ give
+\begin{equation}
+(\partial_0\partial'_0)^2[p^{n_0}G]=\alpha[G]-2m\beta_1[G]+m^2\gamma_1[G]-\delta[G]+m\,\epsilon_2[G]+\zeta[G] .
+\label{eq:T16:Q}
+\end{equation}
+Since $\beta_1[G]=\gamma_1[\TsxBo G]$, the $\beta_1$ term is converted into $-2m\gamma_1[\TsxBo G]$.
+
+\paragraph{(R) Commuting $p^{n_0}$ through $\partial_0\partial'_0$.} From \eqref{eq:T16:d0d0Phi}, with $F\to G$, and \eqB{73}:
+\begin{equation}
+p^{n_0}\partial_0\partial'_0G=\partial_0\partial'_0[p^{n_0}G]+\tfrac{n_0D}{2}H^2p^{D/2}G-\tfrac{n_0}2\nabla^2[p^{n_0}I[G]] ,
+\label{eq:T16:R}
+\end{equation}
+where $-n_0^2+n_0(D-1)=+n_0D/2$.
+
+\paragraph{(S) An extra identity, used only in a cross-check.} \eqref{eq:T16:jk} with $(j,k)=(n+2,n)+(n,n+2)$ gives
+\[
+\partial_0\partial'_0[p^nsf]=p^nH^2\big\{ps[n(n+2)f+(2n+3)(y-2)f'+(y^2-4y+8)f'']+s^2[(2n+6)f'+(2y-4)f'']-8p^2f'\big\}.
+\]
+It leads to a second, equivalent route for term 2 (\texttt{U2\_alt}).
+
+\paragraph{Canonical form (uniqueness test).} By homogeneity (scaling $\eta,\vec x\to\lambda\eta,\lambda\vec x$ at fixed $y$), the normal part of every symmetric pair of terms has the form $p^{n_0}H^4[p^2\Phi_{pp}(y)+ps\,\Phi_{ps}(y)+s^2\Phi_{ss}(y)]$. At fixed $y$, the monomials $p^2$, $ps$ and $s^2$ are independent functions of $(\eta,\eta')$, so $\Phi_{pp},\Phi_{ps},\Phi_{ss}$ are unique. By \eqref{eq:T16:lap} and (I4), every operator maps $f$ to known $(\Phi_{pp},\Phi_{ps},\Phi_{ss})$. For example, $\epsilon_2[g]\mapsto(0,\mathcal Lg,4g'')$, $\delta[g]\mapsto(0,\mathcal L\TsxBo g,4(\TsxBo g)'')$ and $\zeta[g]\mapsto(\mathcal L^2g,4[\mathcal L(g'')+(\mathcal Lg)''],16g'''')$. The representation $\sum_XX[f_X]$ is \emph{not} unique (e.g.\ $\beta_1\leftrightarrow\gamma_1$, $\alpha\leftrightarrow\gamma_1$), but the canonical form is. Two sets of rows are therefore equivalent away from coincidence if and only if their canonical forms agree. This criterion is applied below to compare the derived rows with the printed ones.
+
+\subsubsection{Step 3: term 1 and \texorpdfstring{\eqB{101}}{(B.101)}}
+$\TsxU1=p^{n_0}\nabla^2[A\nabla^2F]$, the two minus signs from $\partial'_i=-\partial_i$ cancelling. By \eqB{86} with $f=A$:
+\begin{equation*}
+-\partial_i\partial'_i[i\Delta_A\partial_i\partial'_ii\Delta_{\rm cf}]=-\big(\zeta[G_A]+2(D-1)\epsilon_1[K_A]\big)
+\tag{B.101}
+\end{equation*}
+This confirms \eqB{101}.
+
+\subsubsection{Step 4: term 5 and \texorpdfstring{\eqB{102}}{(B.102)}}
+$\TsxU5=-\partial_0\partial'_0[p^{n_0}B\nabla^2F]$. Using \eqB{86}, $\TsxU5=-\mathcal L_\nabla[G_B]-2(D-1)\mathcal H[K_B]$:
+\begin{equation*}
+\begin{aligned}
+\TsxU5=-\Big\{&\tfrac12\epsilon_3[(D-1)yI[BF'']+y^2BF'']+\tfrac12\delta[G_B]+\tfrac12\epsilon_2[yI[BF'']]+n_0^2\epsilon_1[G_B]-\zeta[G_B]\\
+&+(D-1)\gamma_3[(D-1)yB'F'+y^2(B'F')']+(D-1)\beta_2[K_B]+(D-1)\gamma_2[y\,B'F']\\
+&+\tfrac12(D-1)(D-2)^2\gamma_1[K_B]+(D-1)\epsilon_1[I^2[B'F']]-2(D-1)\epsilon_1[K_B]\Big\} .
+\end{aligned}
+\tag{B.102$'$}
+\end{equation*}
+This is \eqB{102} term by term, except that the printed $\gamma_2\,y[B'F']'$ carries a superfluous prime (\emph{typo}).
+
+\subsubsection{Step 5: term 8}
+$\TsxU8=-\nabla^2[B\,\partial_0\partial'_0\Phi]$. Apply \eqB{83$'$} with $n=n_0$ to $\partial_0\partial'_0[p^{n_0}F]$, multiply by $B$, convert $B\nabla^2F$ by \eqB{86} and keep $s\,B\,\square F$ as a function of $y$:
+\begin{equation}
+\TsxU8=-\tfrac12\epsilon_3\big[B((D-1)yF'+y^2F'')\big]-\tfrac12\epsilon_2\big[B(yF'+\TsxBo F)\big]-n_0^2\epsilon_1[BF]+2(D-1)\epsilon_1[K_B]+\zeta[G_B].
+\label{eq:T16:U8}
+\end{equation}
+
+\subsubsection{Step 6: terms 3 and 4}
+From \eqref{eq:T16:dmixPhi}: $A\partial_iF=\partial_iI[AF']$, and by \eqB{85} with $(\rho,\sigma)=(i,0)$, $A\partial_i\partial'_0F=\partial_i\partial'_0G_A+Ha'\partial_iI[K_A]$. Hence $A\partial_i\partial'_0\Phi=p^{n_0}[Ha'\partial_iW_A+\partial_i\partial'_0G_A]$. Term 4 is the mirror image. The outer $\partial_i$ contracts to $\nabla^2$:
+\[
+\TsxU3+\TsxU4=H\nabla^2\Big\{\partial'_0[a^{n_0}a'^{D/2}W]+\partial_0[a^{D/2}a'^{n_0}W]\Big\}+\nabla^2\Big\{\partial'_0[p^{n_0}\partial'_0G]+\partial_0[p^{n_0}\partial_0G]\Big\}.
+\]
+By \eqB{74}, the first brace equals $p^{n_0}\{\frac D2HsW+H(a+a')^2yW'+(D-1)HpW-\nabla^2I[W]/(2H)\}$. For the second brace, \eqB{55} gives $\partial_0^2G+\partial_0'^2G=-s\square G-(D-2)H(a\partial_0+a'\partial'_0)G+2\nabla^2G$, so that
+\begin{equation}
+\partial'_0[p^{n_0}\partial'_0G]+\partial_0[p^{n_0}\partial_0G]=p^{n_0}\Big\{\underbrace{(n_0-(D-2))}_{=-n_0}H(a\partial_0+a'\partial'_0)G-s\square G+2\nabla^2G\Big\}.
+\label{eq:T16:n0}
+\end{equation}
+For KW07's factor $(aa')^{D-2}$ the underbraced coefficient is $(D-2)-(D-2)=0$. For $(aa')^{D/2-1}$ it is $-n_0\ne0$. With \eqB{74} once more:
+\begin{equation}
+\TsxU3+\TsxU4=\tfrac D2\epsilon_2[W]+\epsilon_3[yW'-n_0yG']+\epsilon_1[(D-1)W-n_0(D-1)G]+\zeta[-\tfrac12I[W]+\tfrac{n_0}2I[G]+2G]-\delta[G],
+\label{eq:T16:U34}
+\end{equation}
+with $W=W_A$ and $G=G_A$. After integrating by parts, the combinations simplify: $yW'-n_0yG'=\frac D2yK_A$, $(D-1)(W-n_0G)=(D-1)\frac D2I^2[A'F']$, and $-\frac12I[W]+\frac{n_0}2I[G]=-\frac D4I^3[A'F']$.
+
+\subsubsection{Step 7: terms 6 and 7}
+In the same way, $B\partial_0\partial'_i\Phi=p^{n_0}[Ha\partial'_iW_B+\partial_0\partial'_iG_B]$ and $B\partial_i\partial'_0\Phi=p^{n_0}[Ha'\partial_iW_B+\partial_i\partial'_0G_B]$. Now $\partial_i\partial'_i=-\nabla^2$. The first brace is $p^{n_0}\{2n_0HpW+(a\partial'_0+a'\partial_0)W\}=p^{n_0}\{-HpW+\nabla^2I[W]/(2H)\}$ by \eqB{73}. The second is $p^{n_0}\{n_0H(a'\partial_0+a\partial'_0)G+2\partial_0\partial'_0G\}=2\partial_0\partial'_0[p^{n_0}G]+n_0H^2p^{D/2}G-\frac{n_0}2\nabla^2[p^{n_0}I[G]]$ by \eqB{73} and \eqref{eq:T16:R}. Hence
+\begin{equation}
+\TsxU6+\TsxU7=\epsilon_1[W-n_0(D-1)G]+\zeta[-\tfrac12I[W]+2G+\tfrac{n_0}2I[G]]-\epsilon_3[(D-1)yG'+y^2G'']-\delta[G]-\epsilon_2[yG'],
+\label{eq:T16:U67}
+\end{equation}
+with $W=W_B$ and $G=G_B$.
+
+\subsubsection{Step 8: terms 2 and 9}
+From \eqref{eq:T16:d0d0Phi}, $\TsxU2=n_0^2H^2\partial_0\partial'_0[p^{D/2}AF]+n_0H\partial_0\partial'_0[p^{n_0}A(a'\partial_0+a\partial'_0)F]+\partial_0\partial'_0[p^{n_0}A\partial_0\partial'_0F]$, which is \eqB{77}.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(2a,b)] By \eqB{73}, $A(a'\partial_0+a\partial'_0)F=-(D-1)HpAF+\frac1{2H}A\nabla^2I[F]$. Then \eqB{86} gives $A\nabla^2I[F]=\nabla^2I^2[AF']+2(D-1)H^2pI[A'F]$. The first two pieces become $-\frac{n_0D}2\mathcal H[AF]+\frac{n_0}2\mathcal L_\nabla[I^2[AF']]+n_0(D-1)\mathcal H[I[A'F]]$, using $n_0^2-n_0(D-1)=-n_0D/2$.
+\item[(2c)] By KW07 \textup{(I.75)} $=$ \eqA{70}, $A\partial_0\partial'_0F=\partial_0\partial'_0G_A+\frac12\nabla^2I^2[K_A]+H^2p\,g_A$. Then \eqref{eq:T16:R}, \eqref{eq:T16:Q}, \eqref{eq:T16:H} and \eqref{eq:T16:L} give
+\[
+\partial_0\partial'_0[p^{n_0}A\partial_0\partial'_0F]=(\partial_0\partial'_0)^2[p^{n_0}G_A]+\tfrac{n_0D}2\mathcal H[G_A]-\tfrac{n_0}2\mathcal L_\nabla[I[G_A]]+\tfrac12\mathcal L_\nabla[I^2[K_A]]+\mathcal H[g_A].
+\]
+\end{itemize}
+The alternative route through \eqB{85}$_{00}$ and (S) gives the same canonical form (Sec.~\ref{sec:T16:code}).
+
+\subsubsection{Step 9: assembly, headers and overall sign}
+$-iM^2_{\rm 3ptK}|_{\rm normal}=\kappa^2\sum_kc_k\TsxU k=+\kappa^2\sum_XX[f_X]$. Factoring $C_A$ out of term 2 and $C_C$ out of term 9 as the tables do, the header must read
+\begin{equation}
+f_X=C_A f_{X(A)}^{\rm (term\,2)}+\big[-\TsxU1-\TsxU3-\TsxU4\big]_X+f_{X(B)}-C_C\,f_{X(C)},\qquad f_{X(C)}=f_{X(A)}^{\rm (term\,2)}\big|_{A\to C} .
+\label{eq:T16:header}
+\end{equation}
+The unit-coefficient $A$ terms appear in the tables as $C_A\cdot C_A^{-1}(\dots)$. \eqB{101} and \eqB{102} are written as $-\kappa^2\{\dots\}$ for terms whose coefficient in \eqB{62} is $-1$ and $+1$ respectively, so their row entries are the coefficients of $+\kappa^2$. The derived overall sign of \eqB{103} is therefore $+\kappa^2$, and the derived $C$ header is $-C_C$.
+
+\subsubsection{Step 10: the derived rows}
+\label{sec:T16:rows}
+Term 2 (rows $f_{X(A)}$ without $C_A^{-1}$; the same rows with $A\to C$ give $f_{X(C)}$, which enters with $-C_C$), with $G=G_A$, $K=K_A$, $g=g_A$:
+\begin{align*}
+f_{\alpha}&=G,\\
+f_{\beta_2}&=-\tfrac{n_0D}4[AF]+\tfrac{n_0(D-1)}2I[A'F]+\tfrac12g+\tfrac{n_0D}4G,\\
+f_{\gamma_1}&=-\tfrac{n_0D(D-2)^2}{8}[AF]+\tfrac{n_0(D-1)(D-2)^2}4I[A'F]+\tfrac{(D-2)^2}4g+\Big(m^2+\tfrac{n_0D(D-2)^2}8\Big)G-2m\,\TsxBo G,\\
+f_{\gamma_2}&=-\tfrac{n_0D}4y[AF]'+\tfrac{n_0(D-1)}2y[A'F]+\tfrac12y\big[(2-y)K'-DK\big]+\tfrac{n_0D}4yG',\\
+f_{\gamma_3}&=-\tfrac{n_0D}4\big[(D-1)y[AF]'+y^2[AF]''\big]+\tfrac{n_0(D-1)}2\big[(D-1)y[A'F]+y^2[A'F]'\big]\\
+&\quad+\tfrac12\big[(D-1)y((2-y)K'-DK)+y^2((2-y)K''-(D+2)K')\big]+\tfrac{n_0D}4\big[(D-1)yG'+y^2G''\big],\\
+f_{\delta}&=\tfrac{n_0}4I^2[AF']+\tfrac14I^3[A'F']-G-\tfrac{n_0}4I[G],\\
+f_{\epsilon_1}&=-\tfrac{n_0D}2\big(\tfrac12I[AF]-[AF]\big)+\tfrac{n_0^3}2I^2[AF']+n_0(D-1)\big(\tfrac12I^2[A'F]-I[A'F]\big)+\tfrac{n_0^2}2I^3[A'F']\\
+&\quad+\tfrac12I[g]-g+\tfrac{n_0D}2\big(\tfrac12I[G]-G\big)-\tfrac{n_0^3}2I[G],\\
+f_{\epsilon_2}&=\tfrac{n_0}4yI[AF']+\tfrac14yI^2[A'F']+mG-\tfrac{n_0}4yG,\\
+f_{\epsilon_3}&=\tfrac{n_0}4\big[(D-1)yI[AF']+y^2[AF']\big]+\tfrac14\big[(D-1)yI^2[A'F']+y^2I[A'F']\big]-\tfrac{n_0}4\big[(D-1)yG+y^2G'\big],\\
+f_{\zeta}&=-\tfrac{n_0}2I^2[AF']-\tfrac12I^3[A'F']+G+\tfrac{n_0}2I[G].
+\end{align*}
+Here $\TsxBo G=(4y-y^2)AF''+D(2-y)I[AF'']$, $g'=(2-y)K'-DK$, $g''=(2-y)K''-(D+2)K'$ and $I[g]=(2-y)I[K]-(D-2)I^2[K]$.
+
+Terms 1, 3, 4 (the $C_A^{-1}$ entries, $-\TsxU1-\TsxU3-\TsxU4$, with $G=G_A$, $K=K_A$, $W=W_A$):
+\[
+\begin{aligned}
+&\delta:\ G;\quad \epsilon_1:\ -2(D-1)K-(D-1)W+n_0(D-1)G;\quad \epsilon_2:\ -\tfrac D2W;\\
+&\epsilon_3:\ -yW'+n_0yG';\quad \zeta:\ -3G+\tfrac12I[W]-\tfrac{n_0}2I[G].
+\end{aligned}
+\]
+Terms 5--8 ($f_{X(B)}$, with $G=G_B$, $K=K_B$, $W=W_B$):
+\[
+\begin{aligned}
+&\beta_2:\ -(D-1)K;\quad \gamma_1:\ -\tfrac12(D-1)(D-2)^2K;\quad \gamma_2:\ -(D-1)y[B'F'];\quad \delta:\ -\tfrac32G;\\
+&\gamma_3:\ -(D-1)[(D-1)y[B'F']+y^2[B'F']'];\\
+&\epsilon_1:\ -n_0^2G-(D-1)I^2[B'F']+2(D-1)K+\big[W-n_0(D-1)G\big]-n_0^2[BF]+2(D-1)K;\\
+&\epsilon_2:\ -\tfrac12yI[BF'']-yI[BF'']-\tfrac12y[BF']-\tfrac12\big[(4y-y^2)BF''+D(2-y)BF'\big];\\
+&\epsilon_3:\ -\tfrac12[(D-1)yI[BF'']+y^2BF'']-[(D-1)yI[BF'']+y^2BF'']\\
+&\qquad-\tfrac12[(D-1)yBF'+y^2BF''];\\
+&\zeta:\ G+\big[-\tfrac12I[W]+2G+\tfrac{n_0}2I[G]\big]+G .
+\end{aligned}
+\]
+
+\subsubsection{Step 11 (sequential pass): what the printed term-2 rows are}
+\label{sec:T16:term2}
+The first draft could not identify the error in the printed term-2 rows ($C_A$ part of $f(A)$, and $f(C)$). The other two groups lack terms that come from derivatives of $(aa')^{D/2-1}$. Following that lead, the printed term-2 rows were compared, operator by operator and exactly in $D$ ($A=y^q$ with $q$ symbolic; \texttt{diag\_term2.py}), with the derived $\TsxU2$ from which two pieces are removed:
+\begin{align*}
+R&=\tfrac{n_0D}2\mathcal H[G]-\tfrac{n_0}2\mathcal L_\nabla[I[G]]&&\text{(commutation identity \eqref{eq:T16:R})},\\
+Q_m&=m^2\gamma_1[G]-2m\beta_1[G]+m\,\epsilon_2[G]&&\text{(the $m$ terms of \eqref{eq:T16:Q})}.
+\end{align*}
+Here $G=G_A$, and $\beta_1[G]=\gamma_1[\TsxBo G]$ as in Step 8. In \eqref{eq:T16:Q}, $m=n_0(n_0+1)$ comes entirely from the derivatives of $a^{n_0}$ in the rescaled-frame identity \eqref{eq:T16:CF}. Results:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $\alpha$ (read with coefficient 1, see Table XI), $\delta$, and $\epsilon_3$: printed $=\TsxU2-R-Q_m$ \emph{exactly}. For $\epsilon_3$ this needs the broken glyph in $\tfrac12(\tfrac12(D-1)y\,I^{\lfloor}A'F'])$ of Table~XIX to be read as $I^2[A'F']$; the $C$ row prints $I$, but that row also has the wrong letters. Without removing $R$ and $Q_m$, $\delta$ and $\epsilon_3$ fail.
+\item $\beta_2$: printed $=(\TsxU2-R-Q_m)_{\beta_2}+\tfrac12yK_A$. Equivalently, the printed row has $K_A$ where $\tfrac12g_A$ requires $\tfrac12(2-y)K_A$.
+\item $\epsilon_2$: printed $=(\TsxU2-R-Q_m)_{\epsilon_2}+\tfrac14\big(I^2[AF']-y\,I^2[A'F']\big)$. This is a single slip ($\tfrac14I^2[AF']$ printed for $\tfrac14yI^2[A'F']$).
+\item $\gamma_3$: printed $-(\TsxU2-R-Q_m)_{\gamma_3}=\tfrac12(D-1)yK_A+y^2K_A'-2yK_A'$, exactly. The printed row applies the Euler operator $E[f]=(D-1)yf'+y^2f''$ to $(2-y)K_A$ factor by factor and appends $-2y[A'F']$. The product rule gives $E[(2-y)K]=(2-y)E[K]-(D-1)yK-2y^2K'$, so the correct addition is $-\tfrac12(D-1)yK_A-y^2K_A'$.
+\item $\gamma_2$: printed $-(\TsxU2-R-Q_m)_{\gamma_2}=-\tfrac12\TsxBo(yK_A)+\tfrac12\big(\TsxBo(yK_A)-y\TsxBo K_A\big)-\tfrac{D-2}2yK_A$, exactly. The $\beta_2\to\gamma_2$ transfer of $\tfrac12yK_A$ uses $\beta_2[f]=\gamma_2[\TsxBo f]$, but the row has $y\TsxBo K_A$ where $\TsxBo(yK_A)$ is needed, plus a stray $-\tfrac{D-2}2yK_A$.
+\item $\zeta$: the residual is exactly $\tfrac{n_0}4I^3[AF']+\tfrac{n_0}2I^2[AF']$. The printed $\tfrac{n_0}2(\tfrac12I^3[AF']-I^2[AF'])+\tfrac{n_0}2I^2[AF']$ stands where $-\tfrac{n_0}2I^2[AF']$ is needed.
+\item $\gamma_1$: first undo the factor-4 slip of the $[AF]$ and $I[A'F]$ entries (first draft). The residual is then exactly $-(2-y)K_A-2(D-1)K_A+(D-1)yK_A+n_0(D-1)I[K_A]$, i.e.\ the $K$ part of the printed row is not $n_0^2g_A$.
+\item $\epsilon_1$: first undo the factor-2 slip of the $[AF]$ entry. The residual is then exactly $-I[K_A]-\tfrac{D-2}4I^2[K_A]$, i.e.\ the printed $g$ part is not $\tfrac12I[g_A]-g_A$.
+\end{itemize}
+$R$ and $Q_m$ are not null combinations: their canonical forms are nonzero. So the printed term-2 rows are wrong in substance, and the main mechanism is the same as in the other two groups. The terms generated by the conformal factor $(aa')^{D/2-1}$ are dropped: here the commutation terms and the conformal mass terms of $\partial^2[a^{n_0}g]=a^{D/2+1}(\square-mH^2)g$. On top of this, every row except $\alpha$ (factor 2 only), $\delta$ and $\epsilon_3$ carries one explicitly identified slip, mostly in the $g_A$ part (from the $H^2aa'g$ term of KW07 \textup{(I.75)}) or in a product rule. Remark on the first draft: its statement that the differences ``vanish only at $D=2$'' is weak evidence, because $F'\propto(D-2)$ makes almost every entry vanish at $D=2$. The exact identification of the explicit $n_0$-terms is the real evidence.
+
+\subsubsection{Step 12 (sequential pass): $\delta$-function content}
+\label{sec:T16:delta}
+\paragraph{Why only the constants matter.} The pointwise and canonical tests fix $\sum_XX[f_X]$ only away from $x=x'$. In dimensional regularization, local terms can arise only from the constant (coincident) parts $A_c=-k\,\pi\cot(\pi D/2)$, $B_c=-k/(D-2)$, $C_c=k/((D-2)(D-3))$ (T03 output (5)). The reason is that $y^s\delta^D=0$ for non-integer $s$, and $y^n\delta^D=0$ for $n\ge1$. The basis used throughout is the convention of \eqB{60} (T02 (5)):
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $\partial^2\Phi=i\delta^D$, so $\partial_0\partial'_0\Phi=i\delta^D-\nabla^2\Phi$;
+\item $\nabla^{2k}\Phi$ are the distributional derivatives of $\Phi$ and carry no further $\delta$;
+\item for the physical-frame $F$, $\square F=mH^2F+i\delta^D/a^D$.
+\end{itemize}
+
+\paragraph{Exact $\delta$ content of the normal parts \tD.} Set $A=A_c$, and so on. Replacing the inner $\partial_0\partial'_0\Phi$ by its regular part $-\nabla^2\Phi$:
+\[
+\begin{aligned}
+&\TsxU2^{\rm norm}=A_c\big(\nabla^4\Phi-i\nabla^2\delta^D\big),\qquad
+\text{inner }\delta\text{ of \eqB{64}: }iA_c\,\partial_0\partial'_0\delta^D\ \ (\to-\partial_0^2 \text{ acting on } g(x')),\\
+&-\TsxU1-\TsxU3-\TsxU4=-3A_c\nabla^4\Phi+2iA_c\nabla^2\delta^D,\qquad
+\TsxU5^{\rm norm}+\TsxU6+\TsxU7+\TsxU8^{\rm norm}=4B_c\nabla^4\Phi-3iB_c\nabla^2\delta^D .
+\end{aligned}
+\]
+The inner $\delta$ of term 8 is $-iB_c\nabla^2\delta^D$. The total $\delta$ content of the normal parts of all nine terms is
+\[
+i\kappa^2\big[(2-C_A)A_c-3B_c+C_CC_c\big]\nabla^2\delta^D=i\kappa^2k\Big[\tfrac{5-D}{D-3}\pi\cot\tfrac{\pi D}2+\tfrac3{D-2}+\tfrac2{(D-3)^2}\Big]\nabla^2\delta^D,
+\]
+which is $i\kappa^2k(2/\epsilon-\tfrac12)\nabla^2\delta^4$ at $D=4+\epsilon$. This agrees term by term with the completed T14 output (7), which was derived independently: term 1: $0$; term 2: $-iC_AA_c$; terms 3, 4: $+iA_c$ each; terms 5, 6, 7: $-iB_c$ each; term 8: $0$; term 9: $+iC_CC_c$ (all times $\kappa^2\nabla^2\delta^D$). With the inner $\delta$ of terms 2, 8, 9 added, the total is $i\kappa^2k\{X(\partial_0^2+\nabla^2)+[4/(D-2)-2\pi\cot(\pi D/2)]\nabla^2\}\delta^D$, again as in T14 (7) (\texttt{check\_delta\_content.py}~(d2)).
+
+\paragraph{$\delta$ content of the row representation \tD.} The tables give $f_X$ as functions of $y$, computed pointwise (so $\TsxBo F=mF$ inside an $f_X$). The external operators then act as distributions; call this reading R. For constant propagators the derived rows collapse (\texttt{check\_delta\_content.py}, exact):
+\[
+\text{term 2: }A_c\{\alpha F+\gamma_1[m^2F-2m\TsxBo F]-\delta F+m\epsilon_2F+\zeta F\};\quad
+\text{terms 1,3,4: }A_c\{\delta F-m\epsilon_2F-3\zeta F\};
+\]
+and for terms 5--8: $B_c\{-2\epsilon_3[E[F]]-\tfrac32\delta F-2\epsilon_2[yF']-\tfrac12\epsilon_2[\TsxBo F]-4n_0^2\epsilon_1F+4\zeta F\}$. Acting on a test function $g(x')$, the $\delta$ terms come only from $\square F$:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $\alpha$: $a^{D/2+1}(\square+mH^2)(a^{1-D/2}g)=\partial^2g+2mH^2a^2g$, by \eqref{eq:T16:CF} (checked symbolically);
+\item $\beta_2$: $2H^2a^2g$;
+\item $\delta$: $2\nabla^2g$;
+\item $\epsilon$'s, $\gamma$'s and $\zeta$: none.
+\end{itemize}
+The resulting local content (units $i\times$constant) is:
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+group & rows (reading R) & exact normal & exact normal + inner\\
+\midrule
+term-2 unit & $-\partial_0^2-\nabla^2+2mH^2a^2$ & $-\nabla^2$ & $-\partial_0^2-\nabla^2$\\
+terms 1,3,4 & $2\nabla^2$ & $2\nabla^2$ & $2\nabla^2$\\
+terms 5--8 & $-3\nabla^2$ & $-3\nabla^2$ & $-4\nabla^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Origin of the extra $2mH^2a^2$ \tD.} Identity \eqref{eq:T16:Q} is exact as a distribution if $\beta_1[G]$ is kept. Its $\delta$ kernel is $H^2a^2$ (from $\square F=mH^2F+i\delta^D/a^D$). The derived rows replace $-2m\beta_1[G]$ by $-2m\gamma_1[\TsxBo G]$ and evaluate $\TsxBo F=mF$ pointwise. This drops $-2mH^2a^2$ per unit constant. With $\beta_1$ kept, the term-2 rows give exactly normal $+$ inner (\texttt{check\_delta\_content.py}~(d1)). So the extra term is an artefact of the pointwise conversion $\beta_1\to\gamma_1$, and the row representation itself is consistent.
+\begin{resultbox}[$\delta$ content: hand-off to T17, T23]
+With reading R and the derived rows, the full non-log kinetic 3-point part (normal $+$ inner $\delta$ of \eqB{60}, constant coincident parts) is
+\[
+-i\tilde M^2_{\rm 3ptK}\big|_{\rm non\text{-}log}=\kappa^2\sum_XX[f_X]+i\kappa^2k\Big\{2mX\,H^2a^2+\frac{\nabla^2}{D-2}\Big\}\delta^D,\qquad X=C_A\pi\cot\tfrac{\pi D}2+\tfrac2{(D-3)^2}.
+\]
+In T10 units ($k/H^2$) this is a $d_3$ share $2mX=24/\epsilon+10$ and a $d_4$ share $1/(D-2)$. Adding T14's inner local part $i\kappa^2k\{X\partial_0^2+\nabla^2/(D-2)\}\delta^D$ instead double counts $i\kappa^2kX\partial_0^2\delta^D$ (the $d_2,d_6,d_4$ shares $-X,-(D-2)X,+X$) and misses $2mXH^2a^2$. All of these are of counterterm form, so the effect is absorbable. But the statement depends on the representation: pointwise-equivalent rows (e.g.\ $\beta_1G$ kept instead of $\gamma_1[\TsxBo G]$) shift the local content. Whoever localizes the Totals must use the representation in which the rows are written. This rules on the reader flags ``extra local terms in (64)'' and ``distributional content of external operators'' (Sec.~\ref{sec:T16:flags}).
+\end{resultbox}
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T16:comp}
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Item & Printed & Derived / remark\\
+\midrule
+\endhead
+\eqB{76}--\eqB{79}, \eqB{81} & as printed & identical\\
+\eqB{80}, 3rd term & $\partial'_i\partial_0[p^{n_0}n_0Ha'B\partial'_iF]$ & $\partial'_i\partial_0[p^{n_0}n_0Ha'B\partial_iF]$ (sign)\\
+\eqB{82}, left side & $+\kappa^2C_C\partial_0\partial'_0[\dots]$ & $-\kappa^2C_C\partial_0\partial'_0[\dots]$; right side agrees\\
+\eqB{83} & first term without $H^2$ & with $H^2$; valid for every $n$\\
+\eqB{86}, \eqB{88}, \eqB{89} & as printed & identical\\
+\eqB{87} & $(\partial_0'^2y)I[F'A']$ & $(\partial_0'^2y)I[f'A']$\\
+\eqB{90}--\eqB{100} & $(aa')^{D/2\pm1,D/2}\times\dots$ & $=(aa')^{D/2-1}\times$\eqA{80}--\eqA{90}\\
+\eqB{101} & as printed & identical\\
+\eqB{102} & $(D-1)\gamma_2y[B'F']'$ & $(D-1)\gamma_2y[B'F']$; all other entries identical\\
+\eqB{103} & $-\kappa^2\{\dots\}$, no $\beta_1$ & $+\kappa^2\{\dots\}$; $\beta_1$ convertible to $\gamma_1$\\
+headers & $+C_C f(C)$ & $-C_C f(C)$; Table XII prints ``$f_{\beta_2(A)}$'' for the $B$ term\\
+Tab.\ XI $\alpha$ & $2I^2[AF'']$, $2I^2[CF'']$ & $I^2[AF'']$ (derived representation). The printed Total equals $(C_A-C_C)I^2[FF'']$, i.e.\ coefficient $1$ and $-C_C$\\
+$C_A^{-1}$ part (terms 1, 3, 4) & $\delta$: $G$; $\epsilon_1$: $-2(D-1)K-(D-1)W$; $\epsilon_2$: $-\frac D2W$; $\epsilon_3$: $-yW'$; $\zeta$: $-3G+\frac12I^3[A'F']$ & lacks $+n_0(D-1)\epsilon_1G$, $+n_0\epsilon_3yG'$ and $-\frac{n_0}2\zeta I[G]+\frac{n_0}2\zeta I^2[AF']$ (exact; \texttt{check\_canonical.py}~4a). These are the terms of \eqref{eq:T16:n0} with coefficient $-n_0$ that KW07 did not have\\
+$f(B)$, terms 5 and 8 & $\beta_2,\gamma_2,\gamma_3,\delta$ and the $(102)$/(8) parts of $\epsilon_{1,2,3},\zeta$ & identical, except $f_{\gamma_1(B)}$: $-\frac14(D-1)(D-2)^2K$ vs $-\frac12(D-1)(D-2)^2K$ (the printed \eqB{102} has $\frac12$), and $-\frac12y[BF]$ vs $-\frac12y[BF']$ (dimensionally impossible)\\
+$f(B)$, terms 6 + 7 & $\epsilon_1$: $n_0I[BF']+\frac D2I^2[B'F']$; $\epsilon_2$: $-(I[BF']+I[yBF''])+\frac D2I^2[B'F']$; $\epsilon_3$: $-n_0(I[BF']+I[yBF''])-y[BF']-y^2[BF'']+yI[B'F']$; $\zeta$: $-\frac{n_0}2I^2[BF']+2G-\frac12I^3[B'F']$; $\delta$: $-G$ & printed $=$ derived $+\,n_0\{\epsilon_1[I^2[B'F']+(D-1)G]+\epsilon_2[I^2[B'F']]+\epsilon_3[yG'-I^2[B'F']]-\frac12\zeta[I[G]]\}$ (exact; \texttt{check\_canonical.py}~4b). Not a null combination\\
+$f(A)$ term 2, steps (2a,b) & structure as derived & $f_{\gamma_1}$: $-\frac{n_0D}{2}(D^2-4D+4)[AF]+n_0(D-1)(D^2-4D+4)I[A'F]$ vs $\frac14$ of these; $f_{\epsilon_1}$: $-\frac{n_0D}4(\frac12I[AF]-[AF])$ vs $-\frac{n_0D}2(\dots)$; all other (2a,b) entries identical\\
+$f(A)$ term 2, step (2c) & (I.75) pieces partly visible: $\frac14I^3[A'F']$ ($\delta$), $-\frac12I^3[A'F']$ ($\zeta$), $\frac{n_0^2}2I^3[A'F']$ ($\epsilon_1$), $-\frac{(D-1)(D-2)^2}4I^2[A'F']$ ($\gamma_1$) & these agree; but $\epsilon_3$ prints $\frac14(D-1)yI[A'F']$ for $\frac14(D-1)yI^2[A'F']$, $\epsilon_2$ prints $\frac14I^2[AF']$ for $\frac14yI^2[A'F']$, $\beta_2$ lacks $-\frac12yK$, and the remaining entries could not be matched in the first draft. Sequential pass (Sec.~\ref{sec:T16:term2}): printed $=\TsxU2-R-Q_m+{}$slips. $\alpha,\delta,\epsilon_3$ are exact (the $\epsilon_3$ glyph read as $I^2$); every other entry differs by one identified slip, exact in $D$ (\texttt{diag\_term2.py})\\
+$f(C)$ & identical to term-2 $f(A)$ with $A\to C$ (Table XIX prints $A$) & fails like term 2; $f_{\epsilon_3(C)}$ letters are a typo\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ===================================================================
+\subsection{Code checks \texorpdfstring{\tC}{}}
+\label{sec:T16:code}
+All scripts are in \texttt{code/T16/} (README there). They were run, and their outputs are stored in \texttt{expected\_output/}.
+\begin{enumerate}[leftmargin=16pt,itemsep=2pt,label=(\alph*)]
+\item \texttt{check\_identities.py}: explicit coordinates, $D=4,5$, $H=13/10$, $f=y^{3/7}$, $A=y^{-5/3}$, two points, 30 digits. Verified: \eqB{83$'$} for $n=n_0,\,D/2,\,0,\,3/7$ (True), and the printed \eqB{83} without $H^2$ (False); \eqB{86}--\eqB{89} (with $f'$ in \eqB{87}); KW07 \textup{(I.75)}; (Q), (R), (S). (CF) holds symbolically at general $D$.
+\item \texttt{bruteforce.py} and \texttt{opmaps.py}: exact chain rule in the variables $(a,a',y)$. This gives the normal part of each term of \eqB{62} for arbitrary functions $A,B,C,F$ and general $D$, reduced to the canonical form. The operator maps are self-tested against the engine.
+\item \texttt{check\_canonical.py}: exact, general $D$, $A,B,C=y^{q},y^{q_B},y^{q_C}$ with symbolic exponents (power by power, so every power-law term is covered).
+ \begin{itemize}[leftmargin=12pt,itemsep=0pt]
+ \item The derived $\TsxU1,\TsxU2,\TsxU3+\TsxU4,\TsxU5,\TsxU6+\TsxU7,\TsxU8$ and the route \texttt{U2\_alt} agree with brute force for $F=y^{1-D/2}$ \emph{and} for a generic $F=y^{p_F}$: True. The assembled total with \eqB{62}, \eqB{63} agrees: True.
+ \item The printed row groups fail, also with the misprint readings: False in all six tests.
+ \item Diagnosis: the exact identifications in the rows ``$C_A^{-1}$ part'' and ``terms 6 + 7'' of the comparison table: True. Both difference terms vanish at $D=2$; since $F'\propto(D-2)$ this is weak evidence, and the explicit $n_0$ identification is what counts.
+ \item Leading-power evaluation of the Table~XI Total: only coefficient $1$ with $-C_C$ reproduces $-\frac{D}{64(D-1)}$.
+ \end{itemize}
+\item \texttt{check\_pointwise.py}: the planned test, independent of (b). Brute force of \eqB{62} in explicit coordinates is compared with $\sum_XX[f_X]$, with $\square$ and $\nabla^2$ applied in coordinates. Parameters: $D=4,5$, $A=y^{-3/7}$, $B=y^{-5/11}$, $C=y^{2/9}$, $H=13/10$, three spacelike points, exact rationals evaluated to 30 digits. Derived rows: residual exactly $0$ for term 2, terms 1+3+4, terms 5--8 and the full \eqB{62}. Printed rows: relative residuals $10^{-3}$--$10^{0}$; full sum with $+C_C$ headers: $0.76$--$27$; with $-C_C$: $10^{-3}$--$1$.
+\item \texttt{diag\_term2.py} (sequential pass): exact in $D$, $A=y^q$. Printed term-2 rows minus $(\TsxU2-R-Q_m)$, operator by operator: $\alpha$ (coefficient 1), $\delta$, $\epsilon_3$ ($I^2$ reading) give 0; each other operator gives exactly the slip named in Sec.~\ref{sec:T16:term2} ($\gamma_1$ and $\epsilon_1$ after the factor readings \texttt{g1\_quarter}, \texttt{e1\_half}). Without removing $R,Q_m$: $\delta,\epsilon_3$ fail. $R$ and $Q_m$ have nonzero canonical forms.
+\item \texttt{check\_delta\_content.py} (sequential pass): (a) the $\alpha$ kernel identity, symbolically; (b) the constant-propagator collapse of the derived rows for the three groups (exact, general $D$); (c) their local content under reading R compared with the exact normal-part content (table of Sec.~\ref{sec:T16:delta}); (d1) with $\beta_1F$ kept distributional the term-2 content equals normal $+$ inner (True); (d2) the totals over the nine terms equal the completed T14 output (7) (True, both the hidden $\nabla^2\delta$ content and the normal $+$ inner total). The exact normal-part content in (c) is entered from the hand derivation; (d2) compares it with T14's independent derivation.
+\end{enumerate}
+Note: with $A=B=C$ the full kinetic normal part vanishes identically at $D=4$ for $F\propto1/y$, so distinct powers are used in the full test. The pointwise criterion holds away from coincidence. Equivalent representations could still differ by $\delta$-function terms at $y=0$ when the coefficient functions are not integrable, the methodological point already noted for KW07. In the sequential pass this question was settled for the only source of such terms, the constant parts of the propagators (Sec.~\ref{sec:T16:delta}).
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T16:verdicts}
+\begin{center}
+\small
+\begin{longtable}{p{3.6cm}p{2.3cm}p{8.4cm}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+\endhead
+\eqB{76}--\eqB{79}, \eqB{81} & confirmed & Step 1; brute force (exact)\\
+\eqB{80} (3rd term) & typo & $\partial'_iF\to\partial_iF$; rows use the correct form\\
+\eqB{82} (left side) & typo & $+C_C\to-C_C$; right side consistent with \eqB{62}\\
+\eqB{83} & typo & missing $H^2$ (dimensions); otherwise valid for all $n$ (code (a))\\
+\eqB{84}, \eqB{85} & confirmed & citations of KW07 \textup{(I.68)}, \textup{(I.70)} (prior audit)\\
+\eqB{86}, \eqB{88}, \eqB{89} & confirmed & derived; code (a)\\
+\eqB{87} & typo & $F'\to f'$\\
+\eqB{90}--\eqB{100} & confirmed & definitions; $=(aa')^{D/2-1}\times$\eqA{80}--\eqA{90}\\
+\eqB{101} & confirmed & Step 3; exact\\
+\eqB{102} & typo & $\gamma_2y[B'F']'\to\gamma_2y[B'F']$; rest exact\\
+\eqB{103} overall sign & typo & $-\kappa^2$ vs $+\kappa^2$ of \eqB{62}, \eqB{101}, \eqB{102} and the rows (whether later sections use $-$ is for T23/T24)\\
+\eqB{103} form (no $\beta_1$) & convention & $\beta_1[g]=\gamma_1[\square g/H^2]$\\
+Headers $+C_C$ & typo & \eqB{62} has $-C_C$; the Table XI Total uses $-C_C$ (code (c)); the printed full sum is much closer to brute force with $-C_C$ (code (d)) but still fails because of the row errors\\
+Header $C_A$, $C_A^{-1}$ & confirmed & bookkeeping of \eqref{eq:T16:header}\\
+Table XI $f_{\alpha(A)},f_{\alpha(C)}$ & typo & $2I^2[\cdot F'']\to I^2[\cdot F'']$; consistent with Total\\
+Tab.\ XI--XX $f_{X(A)}$, $C_A$ part (term 2) & substantive & group fails pointwise and exactly. Mechanism (sequential pass): the commutation terms $R$ and the conformal mass terms $Q_m$ are missing; one identified slip each in $\beta_2,\gamma_{1,2,3},\epsilon_{1,2},\zeta$ (exact); $\alpha$ factor 2; $\delta,\epsilon_3$ otherwise exact\\
+Table XIX $f_{\epsilon_3(A)}$ glyph & reading & broken $I^{\lfloor}$ must be $I^2$ for agreement; low-confidence reading, no effect on the group verdict\\
+$\delta$ content of rows vs \eqB{64}--\eqB{65} & hand-off & reading R: rows already contain the inner $\delta$ of terms 2, 9 and an extra $2mXH^2a^2$; to add: $i\kappa^2k\{2mXH^2a^2+\nabla^2/(D-2)\}\delta^D$ (Sec.~\ref{sec:T16:delta}); counterterm form\\
+Tab.\ XVI--XX $f_{X(A)}$, $C_A^{-1}$ part & substantive & missing $n_0$ terms in $\epsilon_1,\epsilon_3,\zeta$; $\delta$, $\epsilon_2$ and term-1 entries confirmed\\
+Tab.\ XII, XIV, XV, XVI $f_{X(B)}$ & confirmed & $\beta_2,\gamma_2,\gamma_3,\delta$ rows exact\\
+Tab.\ XIII $f_{\gamma_1(B)}$ & undetermined & $\frac14\to\frac12$ (cf.\ \eqB{102}); typo or substantive depending on the Total (T17)\\
+Tab.\ XVII--XX $f_{X(B)}$ ($\epsilon_{1,2,3},\zeta$) & substantive & $\Delta_{67}\propto n_0$ (exact); plus $y[BF]\to y[BF']$ typo in $\epsilon_2$\\
+Tab.\ XI--XX $f_{X(C)}$ & substantive & same as term-2 $f(A)$; Table XIX $C$-row letters typo\\
+\bottomrule
+\end{longtable}
+\end{center}
+Printed inputs: none of the inputs (I1)--(I5) was found to be wrong. The coefficients of \eqB{62} were used as printed and are confirmed by T14.
+
+% ===================================================================
+\subsection{Inherited versus new errors (sequential pass)}
+\label{sec:T16:inh}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{Inherited:} none. No ledger entry changes an input of this task (Sec.~\ref{sec:T16:goal}). T14-1 and T14 output (7) are about the local part \eqB{64}; their consequence for the rows is handled here as the hand-off of Sec.~\ref{sec:T16:delta}, not as an inherited error.
+\item \textbf{New (made in the steps checked here):}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item typos: \eqB{80}, \eqB{82}, \eqB{83}, \eqB{87}, \eqB{102}, the overall sign of \eqB{103}, the $+C_C$ headers, the Table~XI factor 2, and the table labels (XII ``$f_{\beta_2(A)}$'' for $B$, XIV $(aa')^{D2}$, XIX $C$ row with $A$, XVIII $y[BF]$);
+ \item substantive: the rows of all three groups (term 2 / $f(C)$; $C_A^{-1}$ part; $f(B)$ $\epsilon_{1,2,3},\zeta$);
+ \item undetermined: $f_{\gamma_1(B)}$ ($\frac14$ vs $\frac12$; T17 decides from the Total).
+ \end{itemize}
+\item \textbf{Method finding:} the $\delta$ content of the row representation (Sec.~\ref{sec:T16:delta}). It is not a printed number, but it is a hand-off for T17 and T23.
+\end{itemize}
+
+% ===================================================================
+\subsection{Reader flags concerning T16: rulings}
+\label{sec:T16:flags}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{Overall sign of the normal parts} [(103) vs the tables]: \textbf{confirmed}. The derivation gives $-iM^2_{\rm 3ptK}=+\kappa^2\sum_XX[f_X]$ with the rows' signs, including the \eqB{101} and \eqB{102} entries. The prefactor of \eqB{103} is a typo; the tables are not reversed. (The cross part \eqB{130} belongs to T18--T20.)
+\item \emph{Headers $+C_C$}: \textbf{confirmed} typo ($-C_C$). The Table XI Total requires $-C_C$ with coefficient 1.
+\item \emph{XI: $2I^2[AF'']$ gives twice the Total}: \textbf{confirmed} (code (c)).
+\item \emph{XII $f(A)$ printed twice; XIV header $(aa')^{D2}$; XIX $f(C)$ row with $A$}: \textbf{confirmed} label typos.
+\item \emph{XIII: $B$ row $\frac14$ vs $\frac12$ of \eqB{102}}: \textbf{confirmed} that the row has $\frac14$ and the derivation $\frac12$. No other $B$ term contributes to $\gamma_1$. Whether the Total used $\frac14$ is left to T17.
+\item \emph{Equation typos (80), (82), (83), (87), (102)}: \textbf{confirmed}, all five.
+\item \emph{Extra local terms in (64)/(66); constant $\pi\cot$ pieces in (77)/(82) would double count}: \textbf{confirmed and made precise}. Under reading R the rows of terms 2 and 9 contain the inner $\delta$ term $i\kappa^2kX\partial_0^2\delta^D$ of \eqB{64}, and also $-2mi\kappa^2kXH^2a^2\delta^D$. Adding \eqB{64} (even T14's corrected version) double counts the former. The correct local addition is given in Sec.~\ref{sec:T16:delta}. Counterterm form, so absorbable.
+\item \emph{Distributional content of external operators}: \textbf{confirmed} as a real issue. The $\delta$ content depends on how the rows are represented. For the constant propagator parts it is fixed in Sec.~\ref{sec:T16:delta}. For the localization of the Totals (power-law parts), the owners are T17 and T23.
+\item \emph{Low-confidence localization of Tables XVI, XVII}: not a T16 item (Totals, T17).
+\item \emph{`Nontrivial checks' weak; kinetic $d_1=0$ depends on the relative normalization of $\alpha$ and $\beta_2$ (Table~XI factor 2)}: the T16 part is \textbf{settled}. The derived $\alpha$ row has coefficient 1 ($f_\alpha=G$), the printed Table~XI Total uses 1, and only the printed rows carry the factor 2 (typo). Whether $d_1=0$ holds with the corrected rows is for T17 and T23.
+\item \emph{Organization difference from KW07 in the local parts (second-term $\partial_0^2i\Delta_A$)}: \textbf{confirmed as relevant}. Under reading R the term-2 and term-9 rows already contain the inner $\delta$ of \eqB{60} for the constant parts; the organization is fixed in Sec.~\ref{sec:T16:delta}.
+\end{itemize}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T16:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item Read \PB\ pp.~8, 11--13 (Eqs.~\eqB{56}--\eqB{63}, \eqB{73}--\eqB{105}) and pp.~32--36 (Tables XI--XX) from page images at 200\,dpi, and the ambiguous glyphs at 400\,dpi. One glyph in $f_{\epsilon_2(A)}$ and one in $f_{\epsilon_3(A)}$ is a broken bracket, read as $I[\cdot]$. In the sequential pass, the $\epsilon_3$ glyph was found to require $I^2$ (variant \texttt{e3\_I2}).
+\item Derived by hand: Step 1 (normal parts); \eqB{83$'$} for general $n$; \eqB{86}--\eqB{89}; (CF), (Q), (R), (S); the unit brackets $\TsxU1$--$\TsxU9$; the header and sign bookkeeping; the canonical-form lemma.
+\item First code comparison: an error in the $\epsilon_3$ map (factor 2) and a sign slip in (R) ($-\frac{n_0D}2$ instead of $+\frac{n_0D}2$) were found and corrected. The corrected (R) is \eqref{eq:T16:R}; it changes $\TsxU2$ and $\TsxU6+\TsxU7$. After the corrections, all units agree with brute force exactly.
+\item Compared with the printed rows only after the derivation. Diagnosed the $C_A^{-1}$ part and the $B$ rows exactly. Isolated the steps (2a,b) of term 2, and the KW07 \textup{(I.75)} pieces of step (2c), in the printed rows.
+\item Code: wrote \texttt{powcalc.py}, \texttt{bruteforce.py}, \texttt{opmaps.py}, \texttt{printed\_inputs.py}, \texttt{derived.py} (with \texttt{assemble(inputs)}), \texttt{check\_identities.py}, \texttt{check\_canonical.py}, \texttt{check\_pointwise.py} and \texttt{run\_all.py}. All were run and the outputs stored. A parser fault in \texttt{powcalc.from\_poly} (nested powers) was found and fixed before the final run.
+\item Reused: the prior audit, ch.~05 (KW07 \textup{(I.68)}--\textup{(I.93)}, the coordinate set-up of \texttt{check\_68\_80.py} and \texttt{check\_81\_93.py}).
+\item Resumed session (after the usage limit): restarted from the rendered pages already in the scratch folder; no earlier T16 outputs existed.
+\item Not done: the Totals of Tables XI--XX (T17), apart from the leading-power cross-check of Table~XI; the propagation into Tables III--VI.
+\item \textbf{Sequential pass.}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item Checked the ledger for inputs of this task: none affected (Sec.~\ref{sec:T16:goal}).
+ \item Re-read Tables XI--XX (pp.~32--36) from the 200\,dpi renders and checked every term-2 entry of \texttt{printed\_inputs.py} against them; all agree. Re-inspected the $f_{\epsilon_3(A)}$ glyph at 300\,dpi: it reads $I^{\lfloor}$, ambiguous, and was added as variant \texttt{e3\_I2}.
+ \item Hypothesis test for term 2: printed versus derived without $R$ and $Q_m$ (two exploratory scripts in the scratch folder, then \texttt{diag\_term2.py}). All operator-by-operator identifications are encoded in \texttt{diag\_term2.py}.
+ \item Derived by hand the $\delta$ content of the normal parts and of the rows for constant propagators, then checked it with \texttt{check\_delta\_content.py}.
+ \item Noted that the first draft's ``vanish at $D=2$'' argument is weak.
+ \item All scripts were run one at a time (none in parallel).
+ \item Resumed after the usage limit: reran \texttt{run\_all.py} (all ten scripts, one after another, about 3 minutes; every output identical to \texttt{expected\_output/}). Re-checked the ledger, including the entries added since the first sequential run (T13-*, T14-*, T15-*): none changes an input. Compared Sec.~\ref{sec:T16:delta} with the completed T14 output (7): it agrees term by term. Added the cross-checks (d1), (d2) to \texttt{check\_delta\_content.py}, the origin of the extra $2mH^2a^2$, and two more reader-flag rulings.
+ \end{itemize}
+\end{enumerate}

@@ -1,0 +1,21 @@
+Table II' [R]: constant -265/6;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['0.000918', '9.0e-8', '9.0e-12', '9.0e-20', '9.0e-40']
+      x a/ln^2 a: ['0.00433', '1.06e-5', '4.72e-8', '1.7e-12', '4.24e-23']  -> OK
+Table II' [canonical]: constant 5/2;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['0.000918', '9.0e-8', '9.0e-12', '9.0e-20', '9.0e-40']
+      x a/ln^2 a: ['0.00433', '1.06e-5', '4.72e-8', '1.7e-12', '4.24e-23']  -> OK
+Table III' [canonical]: constant 0;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['0.000201', '2.0e-8', '2.0e-12', '2.0e-20', '2.0e-40']
+      x a/ln^2 a: ['0.000949', '2.36e-6', '1.05e-8', '3.77e-13', '9.43e-24']  -> OK
+Table III' [R3]: constant 0;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['0.000201', '2.0e-8', '2.0e-12', '2.0e-20', '2.0e-40']
+      x a/ln^2 a: ['0.000949', '2.36e-6', '1.05e-8', '3.77e-13', '9.43e-24']  -> OK
+Table III' [R2]: constant 797/72;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['0.000201', '2.0e-8', '2.0e-12', '2.0e-20', '2.0e-40']
+      x a/ln^2 a: ['0.000949', '2.36e-6', '1.05e-8', '3.77e-13', '9.43e-24']  -> OK
+Table I' [V5]: constant 161/60;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['4.77e-79', '3.96e-79', '4.64e-80', '2.95e-80', '2.11e-79']
+      x a/ln^2 a: ['2.25e-78', '4.67e-77', '2.43e-76', '5.57e-73', '9.94e-63']  -> OK
+Table I' [V5b]: constant -277/180;  |Total - c| at a = 1e2,1e4,1e6,1e10,1e20: ['2.83e-78', '3.27e-79', '2.88e-78', '1.01e-78', '1.11e-78']
+      x a/ln^2 a: ['1.33e-77', '3.85e-77', '1.51e-74', '1.9e-71', '5.23e-62']  -> OK
+exact difference Table II' R - canonical = -140/3 at a = 2, 5, 1e2, 1e6: deviations ['2.4e-113', '5.2e-117', '8.0e-117', '3.5e-117']  -> constant for all a
+exact difference Table III' R3 - canonical = 0 at a = 2, 5, 1e2, 1e6: deviations ['0.0', '7.9e-122', '6.4e-124', '6.4e-121']  -> constant for all a
+exact difference Table III' R2 - canonical = 797/72 at a = 2, 5, 1e2, 1e6: deviations ['2.9e-99', '1.6e-111', '1.0e-115', '5.7e-116']  -> constant for all a
+exact difference Table I' V5 - V5b = 38/9 at a = 2, 5, 1e2, 1e6: deviations ['1.8e-114', '3.9e-120', '3.8e-118', '3.1e-118']  -> constant for all a
+row (aa')^2(a^2+a'^2) H^2 Box of Table II' [R] alone: values at a = 1e6, 1e10, 1e20: ['7.94796e+7', '1.47023e+12', '3.15879e+22']  (grows like (22/3) a ln a - (131/6) a)
+      ratio to (22/3) a ln a - (131/6) a: ['0.999990260603', '0.99999999858', '1.0']
+OK: every corrected Total tends to its constant; no growing term

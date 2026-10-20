@@ -1,0 +1,63 @@
+Printed inputs used by T24 (Paper B, arXiv:1704.05880v3)
+
+Totals of Tables XI-XX: f_X = Nfac*[c1 y^(1-D) + c2 y^(2-D)] + e H^4/pi^4 /y
+  alpha   c1 = 0;  c2 = -D/(64*(D - 1));  e = 0   [Table XI total, p. 32]
+          at D=4: c1 = 0, c2 = -1/48
+  beta2   c1 = D*(D - 2)**2/(64*(D - 1));  c2 = -(D - 2)*(D**2 - 4*D - 4)/512;  e = 0   [Table XII total, p. 32]
+          at D=4: c1 = 1/12, c2 = 1/64
+  gamma1  c1 = (D - 4)/(8*(D - 1));  c2 = (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1));  e = -3/128   [Table XIII total, p. 33 (second line printed without a leading sign: read as +)]
+          at D=4: c1 = 0, c2 = 3/8
+  gamma2  c1 = -D*(D - 2)**2/32;  c2 = -(D - 2)**2*(D**2 - 17*D + 12)/256;  e = 3/256   [Table XIV total, p. 33]
+          at D=4: c1 = -1/2, c2 = 5/8
+  gamma3  c1 = (D - 2)**2*(D + 2)/64;  c2 = -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256;  e = 3/256   [Table XV total, p. 34]
+          at D=4: c1 = 3/8, c2 = -25/32
+  delta   c1 = 0;  c2 = D/(128*(D - 1));  e = 1/96   [Table XVI total, p. 34]
+          at D=4: c1 = 0, c2 = 1/96
+  eps1    c1 = -D*(D - 2)**2/(32*(D - 1));  c2 = -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1));  e = -1/192   [Table XVII total, p. 35]
+          at D=4: c1 = -1/6, c2 = -1/24
+  eps2    c1 = 0;  c2 = -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1));  e = -1/96   [Table XVIII total, p. 35]
+          at D=4: c1 = 0, c2 = -1/24
+  eps3    c1 = -(D - 2)**2/64;  c2 = 0;  e = -5/384   [Table XIX total, p. 36]
+          at D=4: c1 = -1/16, c2 = 0
+  zeta    c1 = 0;  c2 = 0;  e = -1/48   [Table XX total, p. 36 (no divergent powers)]
+          at D=4: c1 = 0, c2 = 0
+
+(139)-(141): (4/y)^(p+1) = A (Box/H^2)(4/y)^p + B (4/y)^p
+  (139): power D: A = 2/(D*(D - 1)), B = 0
+  (140): power D - 1: A = 2/(D - 2)**2, B = -2/(D - 2)
+  (141): power D - 2: A = 2/((D - 4)*(D - 3)), B = -4/(D - 4)
+
+printed nonlocal part of (145) (key = power of Box/H^2):
+  [1] -16*log(x)/(4**D*x)   at D=4: -log(x)/(16*x)
+  [0] 32*log(x)/(4**D*x) - 16/(4**D*x)   at D=4: (2*log(x) - 1)/(16*x)
+
+printed nonlocal part of (146) (key = power of Box/H^2):
+  [2] -2*log(x)/(4**D*x)   at D=4: -log(x)/(128*x)
+  [1] 8*log(x)/(4**D*x) - 2/(4**D*x)   at D=4: (4*log(x) - 1)/(128*x)
+  [0] -8*log(x)/(4**D*x) + 4/(4**D*x)   at D=4: (1 - 2*log(x))/(64*x)
+
+printed nonlocal part of (147) (key = power of Box/H^2):
+  [3] -log(x)/(12*4**D*x)   at D=4: -log(x)/(3072*x)
+  [2] -(log(x)/(3*x) - 1/(12*x))/4**D   at D=4: (1 - 4*log(x))/(3072*x)
+  [0] -(-log(x)/(3*x) + 1/(6*x))/4**D   at D=4: (2*log(x) - 1)/(1536*x)
+
+Operators (90)-(100) at D=4 (weight, prefactor, nBox, nLap):
+  alpha  : [(1, 'aa3', 2, 0)]
+  beta1  : [(1, 'aa3', 1, 0)]
+  beta2  : [(1, 'aa2s', 1, 0)]
+  gamma1 : [(1, 'aa3', 0, 0)]
+  gamma2 : [(1, 'aa2s', 0, 0)]
+  gamma3 : [(2, 'aa3', 0, 0), (1, 'aa2s', 0, 0)]
+  delta  : [(1, 'aa1s', 1, 1)]
+  eps1   : [(1, 'aa2', 0, 1)]
+  eps2   : [(1, 'aa1s', 0, 1)]
+  eps3   : [(2, 'aa2', 0, 1), (1, 'aa1s', 0, 1)]
+  zeta   : [(1, 'aa1', 0, 2)]
+
+Table I (coefficient of kappa^2 H^4/(4 pi)^4):
+  (aa')^3 H^4                     : -30*lnaa/x - 48/x
+  (aa')^2 H^2 Lap                 : lnaa*(9*log(x) + 20/x) + 12*log(x) - 10/x
+  (aa')(a^2+a'^2) H^2 Lap         : 12*lnaa/x - 6/x
+  (aa') Lap^2                     : lnaa*(2*log(x) - 2/x) - log(x)
+
+Sign printed in (103): -1

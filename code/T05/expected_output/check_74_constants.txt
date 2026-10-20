@@ -1,0 +1,3 @@
+compensated cubic shift:   max rel. residual = 3.1313e-38
+uncompensated cubic shift: min rel. residual = 0.16369
+PASS: constants in (74) cancel only with the integration-by-parts consistent choice.

@@ -1,0 +1,12 @@
+(1) r.h.s. / [u0 H^4/(4 pi)^2] = S*c*w/a**2   (times a^p Dop^N; i.e. w c a^(p-2) Dop^N S_K)
+(2) caption (4 pi)^4, dimensionless (Ext. opr) = c a^p a'^K (Box/H^2)^N: entry factor = S*c/a**2   [derived entry: w c S/a^2 * a^p]
+(2) caption (4 pi)^2, dimensionless (Ext. opr) = c a^p a'^K (Box/H^2)^N: entry factor = 16*pi**2*S*c/a**2   [derived entry: w c S/a^2 * a^p]
+(2) caption (4 pi)^4, listed (Ext. opr) = c a^p a'^K H^4 (Box/H^2)^N: entry factor = H**4*S*c/a**2   [derived entry: w c S/a^2 * a^p]
+(2) caption (4 pi)^2, listed (Ext. opr) = c a^p a'^K H^4 (Box/H^2)^N: entry factor = 16*pi**2*H**4*S*c/a**2   [derived entry: w c S/a^2 * a^p]
+    ratio caption(4pi)^2 / caption(4pi)^4 = 16*pi**2  -> Erratum item 4 ((4 pi)^4) is required by the column unit
+(3) [M1^2] = 8 (from (9)); Tables I-III give H^4 x listed operator: 8
+    [r.h.s. of (27)] = 7/2;  [column unit u0 H^4/(4pi)^2] = 7/2
+    [caption], dimensionless (Ext. opr): 7/2;  listed (Ext. opr): 15/2
+    -> the caption matches the r.h.s. and the column unit only with the dimensionless reading of (Ext. opr)
+(4) the caption contains no coupling ratio w: Table VIII entries include w = 1/144 (check_rows ratios),
+    Table X entries do not include w = 1/12; the (56)-form uses VIII + IX + X/12 (check_variants (8)).

@@ -1,0 +1,368 @@
+% T19: Paper B -- cross logarithm terms (B.109)-(B.112) and Table II
+\providecommand{\TninL}{L}
+\providecommand{\TninG}{G}
+\providecommand{\TninI}[1]{I\!\left[#1\right]}
+\providecommand{\TninP}{\mathcal P}
+
+\section{T19: Paper B: cross logarithm terms and Table II}
+\label{sec:T19}
+
+\begin{resultbox}[Summary of findings (T19, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Corrected input.} The only ledger entry that changes a T19 input is T18-1: the overall factor of \eqB{104} is $\kappa\tilde\kappa=\frac{(D-2)\kappa^2}{8(D-1)}$, not the printed $\tilde\kappa^2$. This changes every number of this section by the overall factor $\kappa/\tilde\kappa=\frac{8(D-1)}{D-2}$ ($=12$ at $D=4$; no pole is involved). This is \emph{inherited} from T18-1 and is not counted again.
+\item \textbf{Derived result (corrected inputs).} The $k\ln(aa')$ part of $i\Delta_A$ in the cross part \eqB{104} was evaluated exactly, as a distribution, at general $D$:
+\[
+-i\tilde M^2_{\rm 3ptcross,log}=\kappa\tilde\kappa\,kH^2\Big\{\frac{8}{D-3}\,(aa')^{\frac D2-1}(a^2+a'^2)\nabla^2F(y)\;-\;8i\,\frac{D-1}{D-3}\,a^2\delta^D(x-x')\Big\}.
+\]
+At $D=4$ ($k\to H^2/8\pi^2$, $\kappa\tilde\kappa\to\kappa^2/12$):
+$-i\tilde M^2_{\rm 3ptcross,log}=\kappa\tilde\kappa\frac{H^2}{8\pi^2}\big\{8H^2(aa')(a^2+a'^2)\nabla^2F-24iH^2a^2\delta^4\big\}$.
+The key step is the flat propagator equation $\partial_0^2 i\Delta_{\rm cf}=\nabla^2 i\Delta_{\rm cf}-i\delta^D$. The local term is $-i\kappa^2kH^2\frac{D-2}{D-3}a^2\delta^D$, i.e.\ a $d_3$ share $-\frac{D-2}{D-3}$ ($-2$ at $D=4$) in T10 units $k/H^2$; this is exactly the log share that T18 predicted from the hidden $\delta$ of terms 5 and 6.
+\item \textbf{Confirmed:} only the 2nd, 5th and 6th terms of \eqB{104} have a logarithm part; \eqB{109}; the intermediate lines of \eqB{110}; that $D=4$ may be set from the start (no pole multiplies the logarithm terms); and the input identities \eqB{73} and \eqB{74}.
+\item \textbf{\eqB{110}, \eqB{111}: substantive.} The last line of \eqB{110} should read $\tilde\kappa^2\frac{3H^2}{2\pi^2}\big[2H^4(aa')^3+2(aa')^2H^3a'\partial_0+(aa')H^2a'^2\partial_0^2\big]F$. As printed, the second term has $a$ in place of $a'$. The third term lacks $\partial_0^2$: it has mass dimension 4 instead of 6, and it has $a^2$ in place of $a'^2$. The same holds for \eqB{111} with $a\leftrightarrow a'$. Each term also has a local part $-12i\tilde\kappa^2kH^2a^2\delta^4$, which is not given.
+\item \textbf{\eqB{112}: substantive (nonlocal) and absorbable (local).} The printed \eqB{112} equals \eqB{109} plus \eqB{110}+\eqB{111} with their third terms \emph{dropped}, the rest reduced with \eqB{74}. It disagrees pointwise with brute-force differentiation of \eqB{104}. The correct nonlocal part is the single structure $8\,p\,kH^2(aa')(a^2+a'^2)\nabla^2F$, with $p=\kappa\tilde\kappa$ (T18-1; printed $p=\tilde\kappa^2$). The printed \eqB{112} also omits the finite local term $-24i\,p\,kH^2a^2\delta^4$ ($=-4\frac{i\kappa^2}{16\pi^2}H^4a^2\delta^4$ with $p=\kappa\tilde\kappa$), which has the $d_3$ ($c_3$) counterterm form.
+\item \textbf{Table II: substantive.} It inherits the errors of \eqB{112}. It also evaluates \eqB{112} with $d/dx$ and $\int dx$ ($x=y/4$) while keeping the explicit factors of $y$, which contradicts \eqB{84}; this is the same mixed calculus as in Table~I (ledger T15-5), here found independently for Table~II. The correct entries (unit $\kappa\tilde\kappa H^4/(4\pi)^4$; the printed unit $\tilde\kappa^2$ is inherited from T18-1) are: $(aa')^3H^4\colon0$; $(aa')^2(a^2+a'^2)H^4\colon0$; $(aa')^2H^2\nabla^2\colon0$; $(aa')(a^2+a'^2)H^2\nabla^2\colon16/x$. In units $\kappa^2H^4/(4\pi)^4$ the last entry is $4/(3x)$.
+\item \textbf{Already in the ledger (not counted again):} the first term of \eqB{83} lacks a factor $H^2$ (T16-3). Only the paper-route cross-check uses \eqB{83}.
+\item \textbf{New errors of this step:} \eqB{110}--\eqB{111} last lines; \eqB{112} nonlocal; the omitted local term of \eqB{112}; Table~II (entries and calculus). See Section~\ref{sec:T19:seq}.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and scope}
+\label{sec:T19:goal}
+
+\paragraph{Targets \tP.}
+The targets are \eqB{109}--\eqB{112}: the logarithm parts of the 2nd, 5th and 6th terms of \eqB{104} and their sum, together with the claim that $D=4$ may be set from the start because the logarithm terms are finite. Also Table~II, both its entries and its derivative convention. Source: arXiv:1704.05880v3, pp.~13--15, read from page images rendered at 200\,dpi.
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(I1)] \eqB{104}, all twelve terms with their printed coefficients, and \eqB{105}: $C_1=4$, $C_2=\frac{4(D-2)}{D-3}$, $C_3=\frac4{D-3}$, $C_4=\frac{4(D-1)}{D-3}$. The printed overall factor is $\tilde\kappa^2$; by ledger T18-1 the correct factor is $\kappa\tilde\kappa=\frac{(D-2)\kappa^2}{8(D-1)}$. Steps 1--6 keep the symbol $\tilde\kappa^2$ of the print so that they can be compared with the printed lines directly; Section~\ref{sec:T19:seq} restores $\kappa\tilde\kappa$ in the final results. Since this factor multiplies everything, the derivation itself is unaffected.
+\item[(I2)] \eqB{45}: $i\Delta_A=A(y)+k\ln(aa')$, with $k=\frac{H^{D-2}}{(4\pi)^{D/2}}\frac{\Gamma(D-1)}{\Gamma(D/2)}\to\frac{H^2}{8\pi^2}$. \eqB{59}: $i\Delta_{B}$ and $i\Delta_C$ are de~Sitter invariant functions $B(y)$ and $C(y)$ and contain no $\ln(aa')$.
+\item[(I3)] \eqB{58}:
+\[
+G\equiv i\Delta_{\rm cf}=\frac{\Gamma(D/2-1)}{(4\pi)^{D/2}}\Big(\frac4{\Delta x^2}\Big)^{\frac D2-1}=(aa')^{\frac D2-1}F(y),
+\]
+\[
+F=\frac{H^{D-2}}{(4\pi)^{D/2}}\Gamma\big(\tfrac D2-1\big)\Big(\frac4y\Big)^{\frac D2-1}\to\frac{H^2}{4\pi^2y}.
+\] $G$ is a \emph{flat} function of $x-x'$: the massless Feynman propagator of the rescaled field. It obeys $\partial^2G=i\delta^D(x-x')$, which is the $\delta$ term of \eqB{60} applied to $i\Delta_{\rm cf}$: $\partial_0\partial'_0G\supset+i\delta^D$, with $a^{2-D}\to1$ for the flat operator.
+\item[(I4)] \eqB{56}: $\partial'_i=-\partial_i$ and $\nabla'^2=\nabla^2$ on functions of $\vec x-\vec x'$; $\partial^2=-\partial_0^2+\nabla^2$. Also $a=-1/(H\eta)$, so $\partial_0a=Ha^2$.
+\item[(I5)] \eqB{73}, \eqB{74} (= KW07 \textup{(I.86)}, \textup{(I.88)}, verified in the prior audit and re-checked here), \eqB{83}, and \eqB{84}: $I[f](y)=\int^ydy'f(y')$. They are needed only for the paper-route cross-check (Step~5) and for the comparison. \eqB{83} contains $\square f$, which we take from \eqB{55}.
+\item[(I6)] Prior audit, ch.~04, Task~10 (KW07 \textup{(I.60)}--\textup{(I.67)}). There the same identity, the propagator equation written as $\partial_0(a^{D-2}\partial_0 i\Delta_A)=-i\delta^D+a^{D-2}\nabla^2A$, removes the time derivatives from the logarithm terms. The script \texttt{check\_60\_67.py}, part (d), and T15's scripts were adapted.
+\end{itemize}
+Not used as inputs: \eqB{106}--\eqB{112} and Table~II.
+
+\paragraph{Conventions \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(C1)] $L\equiv\ln(aa')=\ln a(\eta)+\ln a(\eta')$. Then $\partial_0L=Ha$, $\partial'_0L=Ha'$, $\partial_0^2L=H^2a^2$, $\partial_0'^2L=H^2a'^2$, $\partial_0\partial'_0L=0$, and $\partial_iL=\partial'_iL=0$.
+\item[(C2)] Derivatives in \eqB{104} act on everything to their right inside the square bracket, as the vertex rules of \PB\ prescribe. The local terms found below contain no derivative of $\delta^D$, so the kernel and coincident-left conventions of T15 agree: $a'^2\delta^D(x-x')=a^2\delta^D(x-x')$.
+\item[(C3)] Nonlocal terms are written as powers of $a,a'$ times \emph{spatial} external operators ($\nabla^2$, $\nabla^4$), acting on locally integrable functions of $y$. Such a form fixes the split into local and nonlocal parts. On functions of $y$, primes mean $d/dy$ and $I$ integrates in $y$ \eqB{84}.
+\end{itemize}
+
+% ===================================================================
+\subsection{Derivation \texorpdfstring{\tD}{}}
+\label{sec:T19:der}
+
+\subsubsection{Step 1: which terms of \texorpdfstring{\eqB{104}}{(B.104)} have a logarithm part}
+Replace $i\Delta_A\to kL$ and set $i\Delta_B$ and $i\Delta_C$ to zero (I2). By (C1), every spatial derivative of $L$ vanishes. Term by term:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item term 1: $(\nabla^2+\nabla'^2)L=0$; terms 3 and 4: $\nabla'^2L=\nabla^2L=0$;
+\item terms 7--10 contain only $i\Delta_B$; terms 11 and 12 contain $\partial'_i\partial'_jL=\partial_i\partial_jL=0$;
+\item term 2: $(\partial_0^2+\partial_0'^2)kL=kH^2(a^2+a'^2)$;
+\item terms 5 and 6: $\partial_0'^2(kL-0)=kH^2a'^2$ and $\partial_0^2(kL-0)=kH^2a^2$.
+\end{itemize}
+This confirms the statement before \eqB{109}: only the 2nd, 5th and 6th terms contribute.
+
+\subsubsection{Step 2: the three logarithm terms (general \texorpdfstring{$D$}{D})}
+The factors produced in Step~1 depend only on $\eta,\eta'$. Therefore $\partial_i$ passes through them, and $\partial_0$ in term~5 passes through $a'^2$ (and $\partial'_0$ in term~6 through $a^2$):
+\begin{align}
+\mathcal L_2&\equiv-\tilde\kappa^2C_1\,\partial_i\big[\partial_iG\,(\partial_0^2+\partial_0'^2)kL\big]=-\tilde\kappa^2C_1kH^2(a^2+a'^2)\,\nabla^2G,\label{eq:T19:L2}\\
+\mathcal L_5&\equiv\tilde\kappa^2C_4\,\partial_0\big[\partial_0G\,\partial_0'^2kL\big]=\tilde\kappa^2C_4kH^2\,a'^2\,\partial_0^2G,\label{eq:T19:L5}\\
+\mathcal L_6&\equiv\tilde\kappa^2C_4\,\partial'_0\big[\partial'_0G\,\partial_0^2kL\big]=\tilde\kappa^2C_4kH^2\,a^2\,\partial_0'^2G.\label{eq:T19:L6}
+\end{align}
+These are exact distributional identities: they use only the Leibniz rule and (C1). For an arbitrary smooth $G(\eta-\eta',\vec x-\vec x')$ they were checked symbolically, together with the vanishing of the other nine terms (code check (a)).
+
+\subsubsection{Step 3: the propagator equation and the assembly}
+For any $G$ that depends on $x-x'$, write $S\equiv\partial^2G=(-\partial_0^2+\nabla^2)G$. Since $\partial'_0=-\partial_0$ and $\nabla'^2=\nabla^2$ on such functions, also $S=(-\partial_0'^2+\nabla'^2)G$. Hence, exactly,
+\begin{equation}
+\partial_0^2G=\nabla^2G-S,\qquad\partial_0'^2G=\nabla^2G-S .
+\label{eq:T19:d00}
+\end{equation}
+For the propagator, (I3) gives $S=i\delta^D(x-x')$. The same result follows from the time ordering: $\partial_0^2$ acting on $\theta(\Delta\eta)$ produces $\delta(\Delta\eta)\langle[\dot\phi(x),\phi(x')]\rangle=-i\delta^D$. Inserting \eqref{eq:T19:d00} into \eqref{eq:T19:L5}--\eqref{eq:T19:L6} and adding \eqref{eq:T19:L2} gives
+\begin{align}
+\mathcal L_2+\mathcal L_5+\mathcal L_6
+&=\tilde\kappa^2kH^2\Big\{(C_4-C_1)(a^2+a'^2)\nabla^2G-iC_4(a^2+a'^2)\delta^D(x-x')\Big\}\notag\\
+&=\tilde\kappa^2kH^2\Big\{\frac{8}{D-3}(aa')^{\frac D2-1}(a^2+a'^2)\nabla^2F-8i\frac{D-1}{D-3}a^2\delta^D(x-x')\Big\}.
+\label{eq:T19:genD}
+\end{align}
+Here $C_4-C_1=\frac{4(D-1)}{D-3}-4=\frac8{D-3}$, $(aa')^{D/2-1}$ commutes with $\nabla^2$, and $(a^2+a'^2)\delta^D=2a^2\delta^D$ (C2). By (C3) the split in \eqref{eq:T19:genD} is unambiguous: $\nabla^2$ acts on the locally integrable $G\propto\Delta x^{2-D}$, so the first term is a well-defined distribution with no hidden $\delta$. The local term is a pure $a^2\delta^D$. Three things are worth noting:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item the time derivatives in terms 5 and 6 disappear completely, and no $(aa')^3H^4$, $\partial_0$ or $\nabla^2I[F]$ structure survives;
+\item term~2 is already of the final form, so \eqB{109} needs no reduction;
+\item a local term \emph{does} survive. It comes from the $\delta$ in $\partial_0^2i\Delta_{\rm cf}$ (scalar side), not from the graviton side; the graviton-side $\delta$ terms of \eqB{106}--\eqB{108} are a separate matter. The test-function check (d) confirms this local term.
+\end{itemize}
+
+\subsubsection{Step 4: is \texorpdfstring{$D=4$}{D=4} from the start legitimate?}
+Yes. In \eqref{eq:T19:genD} no factor $1/(D-4)$ appears, and both structures are continuous at $D=4$. $C_4\to12$, $k\to H^2/8\pi^2$, $(aa')^{D/2-1}F\to\frac{1}{4\pi^2\Delta x^2}$, and $\nabla^2$ of it is a well-defined distribution in $D=4$. Setting $D=4$ first and then computing therefore gives the same result, provided the $\delta$ of $\partial_0^2G$ is kept. That is what Paper~B states before \eqB{109}; the statement is correct, but the $\delta$ was then dropped (Step~7). At $D=4$:
+\begin{equation*}
+-iM^2_{\rm 3ptcross,log}=\tilde\kappa^2\frac{H^2}{8\pi^2}\Big\{8H^2(aa')(a^2+a'^2)\nabla^2F(y)\Big\}-24i\,\tilde\kappa^2\frac{H^2}{8\pi^2}H^2a^2\delta^4(x-x')+\order{D-4}.\tag{B.112$'$}
+\end{equation*}
+The local term equals $-\frac{3i}{\pi^2}\tilde\kappa^2H^4a^2\delta^4$ with the printed prefactor. With the corrected prefactor $\kappa\tilde\kappa\to\kappa^2/12$ (T18-1) it is $-\frac{i}{4\pi^2}\kappa^2H^4a^2\delta^4=-4\,\frac{i\kappa^2}{16\pi^2}H^4a^2\delta^4$ (Section~\ref{sec:T19:seq}).
+
+\subsubsection{Step 5: term by term at \texorpdfstring{$D=4$}{D=4}, and the paper's route}
+\emph{Term 2.} \eqref{eq:T19:L2} at $D=4$ is
+\begin{equation*}
+\mathcal L_2=-\tilde\kappa^2\frac{H^2}{8\pi^2}\,4H^2(a^2+a'^2)(aa')\nabla^2F.\tag{B.109}
+\end{equation*}
+
+\emph{Term 5, Leibniz form.} At $D=4$, $G=(aa')F$. With $\partial_0^2a=2H^2a^3$, $\partial_0^2[(aa')F]=a'\big[2H^2a^3F+2Ha^2\partial_0F+a\partial_0^2F\big]$, so \eqref{eq:T19:L5} gives
+\begin{equation*}
+\mathcal L_5=\tilde\kappa^2\frac{3H^2}{2\pi^2}\Big[2H^4(aa')^3+2(aa')^2H^3\,a'\partial_0+(aa')H^2\,a'^2\partial_0^2\Big]F\;-\;12i\tilde\kappa^2\frac{H^2}{8\pi^2}H^2a^2\delta^4,\tag{B.110$'$}
+\end{equation*}
+with $C_4k=\frac{3H^2}{2\pi^2}$. Here $\partial_0F$ and $\partial_0^2F$ are naive derivatives, and the $\delta$ of $\partial_0^2[(aa')F]$ is written separately. All three bracket terms have mass dimension 6 ($F\sim H^2$, $\partial_0\sim H$). Term~6 is the mirror image:
+\begin{equation*}
+\mathcal L_6=\tilde\kappa^2\frac{3H^2}{2\pi^2}\Big[2H^4(aa')^3+2(aa')^2H^3\,a\partial'_0+(aa')H^2\,a^2\partial_0'^2\Big]F\;-\;12i\tilde\kappa^2\frac{H^2}{8\pi^2}H^2a^2\delta^4.\tag{B.111$'$}
+\end{equation*}
+
+\emph{Paper route (cross-check of Step~3).} We sum \eqB{110$'$}+\eqB{111$'$} and reduce with the printed identities. Write $\TninP\equiv a'\partial_0+a\partial'_0$. The bracket sum is $4H^4(aa')^3F+2H^3(aa')^2\TninP F+H^2(aa')(a'^2\partial_0^2+a^2\partial_0'^2)F$. We use:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \eqB{73} at $D=4$: $\TninP F=-3Haa'F+\nabla^2I[F]/(2H)$, and $\TninP(aa')=2H(aa')^2$;
+\item the operator identity $a'^2\partial_0^2+a^2\partial_0'^2=\TninP^2-2aa'\partial_0\partial'_0-Haa'\TninP$ (code check (b));
+\item \eqB{83} with $n=0$ and $H^2$ inserted in its first term, for $F=c/y$ ($c=H^2/4\pi^2$): $yF'=-F$, $y^2F''=2F$, $\square F=2H^2F$, hence $\partial_0\partial'_0F=2H^2aa'F-\frac12\nabla^2I[F]-\nabla^2F$.
+\end{itemize}
+These give
+\begin{equation}
+(a'^2\partial_0^2+a^2\partial_0'^2)F=2H^2(aa')^2F-\tfrac52aa'\nabla^2I[F]+\tfrac1{4H^2}\nabla^4I^2[F]+2aa'\nabla^2F ,
+\label{eq:T19:inter}
+\end{equation}
+and the bracket sum becomes
+\begin{equation}
+-\tfrac32H^2(aa')^2\nabla^2I[F]+\tfrac14(aa')\nabla^4I^2[F]+2H^2(aa')^2\nabla^2F .
+\label{eq:T19:route2}
+\end{equation}
+The $(aa')^3H^4F$ terms cancel ($4-6+2=0$). To compare with Step~3 we need $\nabla^2$ on functions of $y$. From $\partial_iy=2aa'H^2\Delta x_i$ and $aa'H^2|\Delta\vec x|^2=y+(a-a')^2/(aa')$,
+\begin{equation}
+\nabla^2f(y)=H^2\big[4(a-a')^2f''+4aa'yf''+2(D-1)aa'f'\big].
+\label{eq:T19:lap}
+\end{equation}
+With this, $I[F]=c\ln y$ and $I^2[F]=c(y\ln y-y)$, a short computation turns \eqref{eq:T19:route2} into
+$H^4c\,(aa')(a^2+a'^2)\big[8(a-a')^2/y^3+2aa'/y^2\big]=H^2(aa')(a^2+a'^2)\nabla^2F$.
+This is exactly the $C_4$ part of \eqref{eq:T19:genD}. So the paper's own tools, applied correctly, reproduce Step~3.
+
+The example also shows that the decomposition into the external operators is \emph{not unique}. With $a$, $a'$ and $y$ as independent variables, the four Table~II structures expand into three symmetric monomials, $a^3a'^3$, $a^2a'^2(a^2+a'^2)$ and $aa'(a^4+a'^4)$, times functions of $y$. One function can therefore be traded between the $(aa')^2(a^2+a'^2)H^4$ and $(aa')^2H^2\nabla^2$ rows. Comparisons must thus be made on the full expression, pointwise or in explicit $(a,a',y)$ form, not row by row. \texttt{derived.py} does this exactly, and the brute-force check (c) does it numerically. In explicit form,
+\begin{equation}
+-iM^2_{\rm 3ptcross,log}\Big|_{\rm nonlocal}=\tilde\kappa^2\,\frac{H^8}{2\pi^4}\,\frac{aa'(a^2+a'^2)\big[4(a-a')^2+aa'y\big]}{y^3}\qquad(x\neq x',\ D=4).
+\label{eq:T19:explicit}
+\end{equation}
+
+\subsubsection{Step 6: Table II}
+Table~II lists coefficients of $\tilde\kappa^2H^4/(4\pi)^4$ multiplying the external operators, as functions of $x=y/4$, with $F\to\frac{H^2}{(4\pi)^2x}$. From \eqB{112$'$}:
+\[
+8\,\frac{H^2}{8\pi^2}\,F=8\cdot\frac{H^2}{8\pi^2}\cdot\frac{H^2}{16\pi^2x}=\frac{H^4}{(4\pi)^4}\cdot\frac{16}{x}.
+\]
+This gives the derived Table~II in Table~\ref{tab:T19:tab2}. The single nonzero entry contains neither an explicit $y$ nor a derivative or integral of $F$. It is therefore the same in the $y$-calculus of \eqB{84} and in any $x$-calculus.
+
+\begin{table}[h]
+\centering\small
+\caption{Table~II of \PB: printed, derived, and the printed \eqB{112} converted in two ways (functions of $x=y/4$; additive constants under $\nabla^2$ dropped). Unit: $p\,H^4/(4\pi)^4$, where $p$ is the overall prefactor of \eqB{104}: $p=\tilde\kappa^2$ for the printed columns, $p=\kappa\tilde\kappa$ (T18-1) for the derived column. In the printed unit $\tilde\kappa^2$ the derived entry is $192/x$; in units $\kappa^2$ it is $4/(3x)$.}
+\label{tab:T19:tab2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+External operator & printed & derived & \eqB{112}, $y$-calculus & \eqB{112}, $d/dx$, $y$ kept\\
+\midrule
+$(aa')^3H^4$ & $-144/x$ & $0$ & $+144/x$ & $-144/x$\\
+$(aa')^2(a^2+a'^2)H^4$ & $-192/x$ & $0$ & $-48/x$ & $-192/x$\\
+$(aa')^2H^2\nabla^2$ & $-24\ln x$ & $0$ & $-96\ln x$ & $-24\ln x$\\
+$(aa')(a^2+a'^2)H^2\nabla^2$ & $-8/x$ & $16/x$ & $-8/x$ & $-8/x$\\
+\midrule
+local (not in the table) & --- & \multicolumn{3}{l}{$-24i\kappa\tilde\kappa\frac{H^2}{8\pi^2}H^2a^2\delta^4$ (derived only)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T19:comp}
+In this table both columns carry the printed prefactor $\tilde\kappa^2$, so that they can be compared line by line; the correct prefactor $\kappa\tilde\kappa$ (T18-1) multiplies every derived entry by $\kappa/\tilde\kappa=12$ at $D=4$.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Target & Printed & Derived\\
+\midrule
+statement & log parts come from terms 2, 5, 6 only & same (Step 1)\\
+\eqB{109} & $-\tilde\kappa^2\frac{H^2}{8\pi^2}4H^2(a^2+a'^2)(aa')\nabla^2F$ & same\\
+\eqB{110} & $\tilde\kappa^2\frac{3H^2}{2\pi^2}[2H^4(aa')^3+2(aa')^2H^3a\partial_0+(aa')H^2a^2]F$ & $\tilde\kappa^2\frac{3H^2}{2\pi^2}[2H^4(aa')^3+2(aa')^2H^3a'\partial_0+(aa')H^2a'^2\partial_0^2]F$ $-12i\tilde\kappa^2kH^2a^2\delta^4$\\
+\eqB{111} & mirror of printed \eqB{110} & mirror of \eqB{110$'$}\\
+\eqB{112} & $\tilde\kappa^2\frac{H^2}{8\pi^2}\{24H^4(aa')^3[5F+2yF']+24H^4(aa')^2(a^2+a'^2)yF'-12H^2(aa')^2\nabla^2I[F]-4H^2(aa')(a^2+a'^2)\nabla^2F\}$; ``only nonlocal'' & $\tilde\kappa^2\frac{H^2}{8\pi^2}8H^2(aa')(a^2+a'^2)\nabla^2F$; local $-24i\tilde\kappa^2\frac{H^2}{8\pi^2}H^2a^2\delta^4$\\
+$D=4$ early & legitimate (``all finite'') & legitimate, if the $\delta$ of $\partial_0^2G$ is kept\\
+Table II & $-144/x$, $-192/x$, $-24\ln x$, $-8/x$ & $0$, $0$, $0$, $16/x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Diagnosis.}
+\begin{enumerate}[leftmargin=16pt,itemsep=2pt]
+\item \emph{\eqB{110}, \eqB{111}.} The second line of \eqB{110},
+\[
+\partial_0\Big[\big[(\tfrac D2-1)Ha(aa')^{\frac D2-1}F+(aa')^{\frac D2-1}\partial_0F\big]\,\partial_0'^2\big(k\ln(aa')\big)\Big],
+\]
+is correct. The last line contains two slips:
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item $a\partial_0$ for $a'\partial_0$ in the second term;
+\item $(aa')H^2a^2$ for $(aa')H^2a'^2\partial_0^2$ in the third term. As printed, this term has mass dimension $4$ while the others have $6$.
+\end{itemize}
+The pointwise check (e) shows that each slip alone already spoils agreement with brute force, and that correcting both reproduces it.
+\item \emph{\eqB{112}.} The printed \eqB{112} is obtained, identically, as
+\[
+\eqB{109}+12k\big[4H^4(aa')^3F+2H^3(aa')^2(a\partial_0+a'\partial'_0)F\big],
+\]
+with the last bracket reduced by \eqB{74}:
+\[
+2H^3(aa')^2(a\partial_0+a'\partial'_0)F=2H^4(aa')^2(a+a')^2yF'+6H^4(aa')^3F-H^2(aa')^2\nabla^2I[F].
+\]
+Thus the third terms of \eqB{110}--\eqB{111} were dropped altogether, the misplaced $a$, $a'$ led to \eqB{74} instead of \eqB{73}, and the $\delta$ terms were not considered. With the correct placement and the third terms kept, the result collapses to $C_4kH^2(aa')(a^2+a'^2)\nabla^2F$ (Step~5). Printed and derived disagree pointwise at every tested point; at the four test points of check (c) the ratio printed/derived is $-0.65$, $-0.46$, $-0.90$, $-2.31$ (computed with a throw-away script from the same functions).
+\item \emph{Table II.} All four printed entries follow from the printed \eqB{112} if $F$ is written as a function of $x$, primes are read as $d/dx$, $I$ as $\int dx$, but the explicit $y$ is kept, i.e.\ $y\to4x$. For example, $5F+2yF'\to5F+8x\,dF/dx=-3F$, which gives $24\cdot(-3)\cdot2/x=-144/x$, where the consistent value is $+144/x$. This contradicts \eqB{84}, and it is the same mixed calculus as found in Table~I (T15). The fourth row is the only one not affected by the convention. The correct table follows from \eqB{112$'$} (Table~\ref{tab:T19:tab2}).
+\item \emph{Local term.} \PB\ states that \eqB{112} ``includes only nonlocal pieces'' and does not give the $\delta$ terms elsewhere. The omitted $-24i\tilde\kappa^2kH^2a^2\delta^4$ is finite and has the structure $i\kappa^2a^2H^4\delta^D$ of the $d_3$ term in \eqB{159}. It is therefore absorbed by a finite shift of $c_3$, but the finite part of $d_3$ quoted by \PB\ misses it.
+\end{enumerate}
+
+% ===================================================================
+\subsection{Code checks \texorpdfstring{\tC}{}}
+\label{sec:T19:code}
+Scripts are in \texttt{code/T19/} (sympy 1.14, mpmath 1.3), with their outputs in \texttt{expected\_output/}. The runner \texttt{run\_all.py} reproduces all eight outputs.
+\begin{enumerate}[leftmargin=16pt,itemsep=2pt,label=(\alph*)]
+\item \texttt{check\_generic\_identity.py}: exact, for an arbitrary smooth $G(\eta-\eta',\vec x-\vec x')$ with $D=3$ and $4$, and with $C_1,\dots,C_4$ kept symbolic. The log parts of the twelve terms of \eqB{104} are: zero for terms 1, 3, 4, 7--12, and \eqref{eq:T19:L2}--\eqref{eq:T19:L6} for terms 2, 5, 6. Their sum is $H^2\{(C_4-C_1)(a^2+a'^2)\nabla^2G-C_4(a'^2S+a^2S')\}$, with $S'=S$. Both negative controls fail as they should.
+\item \texttt{check\_identities.py}: explicit coordinates, $D=3,4,5,6$, three test functions $f(y)$, 30 digits. \eqB{73} and \eqB{74} hold. \eqB{83} \emph{as printed} fails (relative differences 0.2--1). With $H^2$ in its first term it holds exactly for $n=0,1,\frac D2-1$. The formula $\square f=H^2[(4y-y^2)f''+D(2-y)f']$ from \eqB{55} holds. The operator identity for $a'^2\partial_0^2+a^2\partial_0'^2$ holds symbolically. At $D=4$, the Leibniz form, the paper-route form \eqref{eq:T19:route2} and the Step-3 form agree, and so does \eqref{eq:T19:inter}.
+\item \texttt{check\_pointwise.py}: brute-force differentiation of terms 2, 5, 6 of \eqB{104} with $i\Delta_A\to kL$, in explicit coordinates at $D=4$, 30 digits, three spacelike points and one timelike point. The basis structures are evaluated by brute force as well, independently of \eqref{eq:T19:lap}. Results:
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item agreeing (relative difference $0$ or $\lesssim10^{-31}$): derived term by term (both the $G$ form and the basis form); derived total $8E_2$; derived Table~II; printed \eqB{109};
+\item disagreeing at $\mathcal O(1)$: printed \eqB{110}, \eqB{111}, \eqB{112}; printed Table~II; the $y$-calculus table of the printed \eqB{112}.
+\end{itemize}
+The general-$D$ nonlocal formula \eqref{eq:T19:genD} was also checked against brute force at $D=5$ and $D=6$ (exact agreement).
+\item \texttt{check\_local\_testfunction.py}: the local part, tested in a spatial Fourier mode. With $h(\eta')e^{i\vec q\cdot\vec x'}$ as test function, $G\to e^{-iq|\eta-\eta'|}/(2q)$ and $\nabla^2\to-q^2$. Part (c) of the script checks the Fourier transform at finite $i\epsilon$ to $10^{-31}$. The kink was regularized in two ways, $\sqrt{\Delta\eta^2+\epsilon^2}$ and $\Delta\eta\tanh(\Delta\eta/\epsilon)$, and the kernel acts on a smooth bump by quadrature. Results:
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item the full logarithm kernel minus the nonlocal part $(C_4-C_1)(a^2+a'^2)\nabla^2G$ converges to $-2iC_4a^2h(\eta_0)$, with differences $5.5\times10^{-3}$, $7.8\times10^{-5}$, $1.0\times10^{-6}$ at $\epsilon=10^{-2},10^{-3},10^{-4}$ (first regularization), and $8\times10^{-8}$ at $10^{-4}$ (second);
+\item it does \emph{not} converge to zero, which the printed ``only nonlocal'' result would require; the difference stays $|{-2iC_4a^2h}|=6.93$;
+\item term 5 alone gives $-iC_4a^2h$; term 2 has no local part.
+\end{itemize}
+\item \texttt{check\_diagnosis.py}: variants of the last line of \eqB{110} against brute force. The printed version, the version with only $a\to a'$ corrected and the version with only the third term corrected all fail; correcting both agrees exactly. The reconstruction ``\eqB{109} + \eqB{110}+\eqB{111} without third terms'' coincides with the printed \eqB{112} pointwise, but not with brute force.
+\item \texttt{seq\_check.py} (sequential pass): (a) the prefactor algebra with $\kappa\tilde\kappa$ and the agreement of the local term with T18's hidden-$\delta$ prediction, exact in $D$; (b) the analytic $\delta$ normalization from the Fourier mode $e^{-iq|\Delta\eta|}/(2q)$; (c) brute force at $D=4$ with prefactor $\kappa\tilde\kappa$ against the corrected Table~II in $\kappa^2$ units, two points, exact agreement to 30 digits.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} recomputes the general-$D$ coefficients, the $D=4$ terms and Table~II from the printed inputs (coefficients of terms 2, 5, 6, $C_i$, $k$, $F$, the $\delta$ normalization). \texttt{compare()} reduces every expression to explicit functions of $(a,a',y)$ and compares exactly. It also confirms the mass-dimension defect, the reconstruction of \eqB{112} from \eqB{74}, and that the printed Table~II equals the printed \eqB{112} in the mixed $x$-calculus. \texttt{printed\_inputs.py} lists every printed input and target with its source.
+\end{enumerate}
+\noindent Limits of the checks:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item the pointwise checks test the nonlocal parts at separated points only;
+\item the local part is covered by (a), which is exact for every smooth $G$, and by the numerical test-function check (d) in the Fourier representation;
+\item the propagator equation $\partial^2G=i\delta^D$, i.e.\ the normalization of the $\delta$ in \eqB{60} applied to $i\Delta_{\rm cf}$, is now also derived analytically from the Fourier mode (\texttt{seq\_check.py} (b)), besides the numerical check (d);
+\item the coefficients of \eqB{104} are taken as printed (T18 confirmed them); the overall factor is $\kappa\tilde\kappa$ by T18-1.
+\end{itemize}
+
+% ===================================================================
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T19:seq}
+
+\paragraph{Which ledger entries touch the inputs \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item T18-1 (prefactor of \eqB{28}, \eqB{104}): $\tilde\kappa^2\to\kappa\tilde\kappa=\frac{(D-2)\kappa^2}{8(D-1)}$. This is the only change of an input value. It multiplies the whole log part.
+\item T02-4 (iΔ$_A$ contains $k\ln(aa')$, carried separately in \PB): this is exactly the piece evaluated here; no value changes.
+\item T02-2 (reading of iΔ$_{\rm cf}$ inside $B$, $C$): irrelevant, since $i\Delta_B$, $i\Delta_C$ carry no logarithm.
+\item T01-2c (frame): the result is the rescaled-frame kernel $\tilde M^2$; the physical kernel is $(aa')^{D/2-1}\tilde M^2$.
+\item T16-3 (missing $H^2$ in the first term of \eqB{83}): \eqB{83} enters only the paper-route cross-check of Step~5, which already used the corrected form.
+\item T18-6 noted that the kink convention of \eqB{60} leaves a hidden finite $\delta$ term in the log part of terms 5 and 6, which T19 must reproduce. It is reproduced below.
+\end{itemize}
+
+\paragraph{Corrected result \tD.}
+With $\kappa\tilde\kappa$ restored, Steps 2--4 give, exactly in $D$,
+\begin{align*}
+-i\tilde M^2_{\rm 3ptcross,log}
+&=\kappa\tilde\kappa\,kH^2\Big\{\frac{8}{D-3}(aa')^{\frac D2-1}(a^2+a'^2)\nabla^2F-8i\frac{D-1}{D-3}a^2\delta^D\Big\}\\
+&=\kappa^2kH^2\Big\{\frac{D-2}{(D-1)(D-3)}(aa')^{\frac D2-1}(a^2+a'^2)\nabla^2F-i\frac{D-2}{D-3}a^2\delta^D\Big\},
+\end{align*}
+and at $D=4$
+\begin{equation*}
+-i\tilde M^2_{\rm 3ptcross,log}=\frac{\kappa^2}{12}\,\frac{H^2}{8\pi^2}\Big\{8H^2(aa')(a^2+a'^2)\nabla^2F\Big\}-4\,\frac{i\kappa^2}{16\pi^2}H^4a^2\delta^4+\order{D-4}.\tag{B.112$''$}
+\end{equation*}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{Local part.} In the T10 convention $-i\tilde M^2\supset i\kappa^2\frac{k}{H^2}d_3H^4a^2\delta^D$ the share is $d_3=-\frac{D-2}{D-3}$ ($-2$ at $D=4$); in the basis and units $i\kappa^2/(4\pi)^2$ of \eqB{152} it is $-4$ on $H^4a^2$. It is finite, of $V[P_3]$ form, symmetric, and passes the T10 row test trivially; it is absorbable by $c_3$.
+\item \emph{Agreement with T18.} T18 predicted, from the hidden $\delta$ of terms 5+6 (log part), $-i\tilde M^2\supset-i\kappa\tilde\kappa X\delta^D$ with $X/(kH^2a^2)=8(D-1)/(D-3)$, i.e.\ $d_3=-\frac{D-2}{D-3}$. Our local term is exactly this, for all $D$ (\texttt{seq\_check.py} (a), \texttt{derived.py} \texttt{seq\_compare()}). The two computations are independent: T18 used the coincident values of the propagators, here the propagator equation of the flat $i\Delta_{\rm cf}$.
+\item \emph{$\delta$ normalization (new analytic check).} In a spatial Fourier mode, $\int d^3x\,e^{-i\vec q\cdot\vec x}\,\frac{1}{4\pi^2(r^2+m^2)}=\frac{e^{-qm}}{2q}$ with $m=\sqrt{-\Delta\eta^2+i\epsilon}\to i|\Delta\eta|$, so $\tilde G=e^{-iq|\Delta\eta|}/(2q)$. The jump of $\partial_0\tilde G$ at $\Delta\eta=0$ is $-i$, hence $\partial_0^2\tilde G=-q^2\tilde G-i\delta(\Delta\eta)$, i.e.\ $\partial_0^2G=\nabla^2G-i\delta^4$. This confirms the normalization of the $\delta$ in \eqB{60} applied to $i\Delta_{\rm cf}$ independently of the paper (\texttt{seq\_check.py} (b)), which the first draft had listed as an unchecked input.
+\item \emph{Nonlocal part.} The single structure $\frac{8}{D-3}\kappa\tilde\kappa kH^2(aa')^{D/2-1}(a^2+a'^2)\nabla^2F$ carries the propagator power $y^{1-D/2}$ with a finite coefficient, under a purely spatial external operator. It needs no localization: $\nabla^2G$ is the distributional derivative of a locally integrable function and contains no $\delta^D/(D-4)$. It must \emph{not} be treated as $(1/y)^{D-2}$ with \eqA{112}, which would create a spurious pole (hand-off to T26).
+\item \emph{Check.} Brute force at $D=4$ with prefactor $\kappa\tilde\kappa$ ($\kappa=1$, $\tilde\kappa=1/12$) agrees with the corrected Table~II in units $\kappa^2H^4/(4\pi)^4$, i.e.\ the single entry $4/(3x)$, at two points to all 30 digits (\texttt{seq\_check.py} (c)).
+\end{itemize}
+
+\paragraph{Inherited versus new.}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{8.4cm}@{}}
+\toprule
+Item & Status & Note\\
+\midrule
+prefactor $\tilde\kappa^2$ in \eqB{109}--\eqB{112}, Table~II unit & inherited (T18-1) & multiply by $\kappa/\tilde\kappa=12$ at $D=4$ (no pole)\\
+\eqB{83} first term & inherited (T16-3) & not used by the main derivation\\
+\eqB{110}, \eqB{111} last lines & NEW (T19-1) & $a\partial_0\to a'\partial_0$; third term $(aa')H^2a'^2\partial_0^2F$; effect counted in T19-2\\
+\eqB{112} nonlocal & NEW (T19-2) & correct: single structure $8\kappa\tilde\kappa kH^2(aa')(a^2+a'^2)\nabla^2F$\\
+\eqB{112} local (omitted) & NEW (T19-3) & $-24i\kappa\tilde\kappa kH^2a^2\delta^4$; absorbable\\
+Table~II entries, calculus & NEW (T19-4) & entries inherited from T19-2 (same task, counted once); the mixed $x$-calculus is a separate slip, the same pattern as T15-5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===================================================================
+\subsection{Reader flags}
+\label{sec:T19:flags}
+\begin{enumerate}[leftmargin=16pt,itemsep=2pt]
+\item \emph{``x vs y derivatives in Tables I and II.''} \textbf{Confirmed} for Table~II: all four printed entries follow from the printed \eqB{112} with $d/dx$, $\int dx$ and explicit $y=4x$; consistent $y$-calculus \eqB{84} gives $+144/x$, $-48/x$, $-96\ln x$, $-8/x$ (\texttt{derived.py}). The point is moot after correction, because the corrected table has one entry, $16/x$, which contains no $y$, derivative or integral. Recorded in T19-4.
+\item \emph{``(110)--(111): missing $\partial_0^2$ and $a$ vs $a'$.''} \textbf{Confirmed}, and more specifically: in \eqB{110} the second term needs $a'$ and the third term needs $a'^2\partial_0^2$ (printed $a^2$ without derivatives); mirror in \eqB{111}. These slips are not harmless: they propagate into \eqB{112} (T19-1, T19-2).
+\item \emph{``$\kappa$ vs $\tilde\kappa$ in the kinetic vertex.''} \textbf{Confirmed} by T18 (T18-1); inherited here as an overall factor 12 at $D=4$.
+\item \emph{``Local parts: the 2nd-term $\partial_0^2i\Delta_A$ \dots\ not discussed.''} For the log part: the second term's $(\partial_0^2+\partial_0'^2)k\ln(aa')=kH^2(a^2+a'^2)$ is smooth, so term~2 has no local log part. The local log term comes instead from the outer derivative acting on $\partial_0i\Delta_{\rm cf}$ in terms 5 and 6, which \PB\ does not discuss (T19-3). The inner-$\delta$ part is T18's.
+\item \emph{``Distributional content of external operators (1/x kept as nonlocal; $\square(1/x)\ni\delta^4$).''} \textbf{Not applicable} to the corrected Table~II: its only entry stands under the spatial $\nabla^2$, and in $D$ dimensions it is exactly $(aa')^{D/2-1}(a^2+a'^2)\nabla^2F$ with a finite coefficient, so no $\delta$ term is hidden or double counted. The printed rows $(aa')^3H^4$ and $(aa')^2(a^2+a'^2)H^4$ with $1/x$ would have been harmless too (no derivatives), but they are wrong.
+\item \emph{``Cross analog: Table II's $-24\ln x$ does appear in Table X.''} \textbf{Ruling for T26}: the corrected Table~II has no $\ln x$ entry, so Table~X must receive from Table~II only $16/x$ (unit $\kappa\tilde\kappa H^4/(4\pi)^4$) in the $(aa')(a^2+a'^2)H^2\nabla^2$ row, and the printed $-144/x$, $-192/x$, $-24\ln x$, $-8/x$ contributions must be removed.
+\item \emph{``ln(aa') terms do not cancel.''} For the cross log part no explicit $\ln(aa')$ survives: only derivatives of $\ln(aa')$ enter, and the result has no $\ln(aa')$ factor (printed and corrected Table~II agree on this).
+\item \emph{``Overall sign of the normal parts, (130).''} Not relevant to the log part: \eqB{109}--\eqB{112} are written explicitly, and the brute-force checks fix the sign relative to \eqB{104} (definition sign, with $+\kappa\tilde\kappa$ per T18 (8)).
+\end{enumerate}
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T19:verdicts}
+\begin{center}
+\small
+\begin{tabular}{p{3.6cm}p{2.3cm}p{8.2cm}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+terms 2, 5, 6 only & confirmed & Step 1; exact check (a)\\
+overall factor $\tilde\kappa^2$ & inherited (T18-1) & $\kappa\tilde\kappa$; factor 12 at $D=4$\\
+\eqB{109} & confirmed (up to T18-1) & derived; pointwise exact (c)\\
+\eqB{110} intermediate lines & confirmed & Leibniz rule\\
+\eqB{110} last line & substantive (new, T19-1) & $a\partial_0\to a'\partial_0$; third term should be $(aa')H^2a'^2\partial_0^2F$ (printed lacks $\partial_0^2$: dimension 4 vs 6); local $-12i\tilde\kappa^2kH^2a^2\delta^4$ missing; checks (c), (e)\\
+\eqB{111} & substantive (new, T19-1) & mirror of \eqB{110}; effect counted in T19-2\\
+\eqB{112} nonlocal & substantive (new, T19-2) & derived $8\kappa\tilde\kappa kH^2(aa')(a^2+a'^2)\nabla^2F$; printed = \eqB{109} + \eqB{110}+\eqB{111} without third terms via \eqB{74}; pointwise (c)\\
+\eqB{112} local (omitted) & absorbable (new, T19-3) & $-24i\kappa\tilde\kappa\frac{H^2}{8\pi^2}H^2a^2\delta^4$, finite, $d_3$/$c_3$ form ($d_3=-\frac{D-2}{D-3}$, units $k/H^2$, $=$ T18 prediction); test function (d), \texttt{seq\_check.py}\\
+$D=4$ from the start & confirmed & general-$D$ result \eqref{eq:T19:genD}, no pole; $D=5,6$ check\\
+Table II entries & substantive (new, T19-4) & from \eqB{112} (T19-2, counted once); correct $0,0,0,16/x$ (unit $\kappa\tilde\kappa H^4/(4\pi)^4$)\\
+Table II derivative convention & substantive (new, T19-4; pattern of T15-5) & $d/dx$, $\int dx$ with explicit $y$ kept (contradicts \eqB{84}); a consistent conversion of the printed \eqB{112} gives $144/x,-48/x,-96\ln x,-8/x$\\
+\eqB{73}, \eqB{74} (inputs) & confirmed & prior audit; explicit coordinates $D=3$--$6$\\
+\eqB{83} (input) & typo (already T16-3) & first term needs $H^2$ (dimensions; check (b)); not used by the main derivation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T19:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item Read \PB\ from page images at 200\,dpi: p.~6 \eqB{45}, p.~8 \eqB{56}--\eqB{62}, pp.~11--12 \eqB{73}--\eqB{89}, pp.~13--15 \eqB{102}--\eqB{114} and Table~II.
+\item Derived by hand:
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item the log parts of the twelve terms (Step 1);
+\item \eqref{eq:T19:L2}--\eqref{eq:T19:L6};
+\item the identity \eqref{eq:T19:d00} and the general-$D$ result \eqref{eq:T19:genD};
+\item the $D=4$ forms \eqB{109}, \eqB{110$'$}, \eqB{111$'$}, \eqB{112$'$};
+\item the paper-route reduction \eqref{eq:T19:inter}--\eqref{eq:T19:route2} and its equality with Step~3, via \eqref{eq:T19:lap};
+\item Table~II.
+\end{itemize}
+\item Compared with the printed targets only afterwards. Found how the printed \eqB{112} arises from the printed \eqB{109}--\eqB{111} (third terms dropped, \eqB{74}), and that the printed Table~II is the printed \eqB{112} in the mixed $x$-calculus.
+\item Code: wrote and ran six check scripts plus \texttt{printed\_inputs.py} and \texttt{run\_all.py}; all outputs are as described in Section~\ref{sec:T19:code}.
+\item Reused: the prior audit, ch.~04, Task~10 (propagator-equation trick, check strategy); the prior verification of KW07 \textup{(I.86)}, \textup{(I.88)}; the structure of T15's scripts.
+\item KW07 inheritance: the cross terms have no KW07 counterpart. KW07 used the propagator-equation step correctly in \textup{(I.60)}--\textup{(I.61)}, and \PB\ did not apply it here. None of the listed KW07 errors (sign, Table X $\zeta$ row, $72\gamma_2$, \textup{(I.40)}, \textup{(I.59)}, Table II $U_2$, \textup{(I.14)}) enters this part.
+\item Sequential pass: re-read \eqB{104}, \eqB{109}--\eqB{112} and Table~II from 150\,dpi renders; re-checked Steps 1--6 by hand (Leibniz rule, propagator equation, $\nabla^2f(y)$ formula, the mixed-calculus reproduction of every printed Table~II row); restored the prefactor $\kappa\tilde\kappa$ (T18-1); compared the local term with T18's hidden-$\delta$ prediction (exact agreement in $D$); added the analytic $\delta$-normalization check and \texttt{seq\_check.py}; added \texttt{CORRECTED\_INPUTS}, \texttt{corrected\_outputs()} and \texttt{seq\_compare()} to \texttt{derived.py}. Scripts were run one at a time.
+\item Not done: the propagation of the corrected Table~II and of the local term into Table~X, \eqB{159}, \eqB{165} and \eqB{174} (owners T25--T27); the graviton-side local terms \eqB{106}--\eqB{108} (T18).
+\end{enumerate}

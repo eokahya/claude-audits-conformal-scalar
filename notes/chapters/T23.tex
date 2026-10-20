@@ -1,0 +1,515 @@
+% T23: Paper B -- kinetic local terms, Tables III-V, (151)-(157) (sequential pass)
+\providecommand{\TxxiiiU}{\mathcal U}
+\providecommand{\TxxiiiN}{\mathcal N}
+\providecommand{\TxxiiiK}{\mathcal K}
+\providecommand{\TxxiiiD}{\delta^D(x-x')}
+\providecommand{\TxxiiiPc}{\pi\cot\!\big(\tfrac{\pi D}{2}\big)}
+\providecommand{\Txxiiicode}[1]{\texttt{code/T23/#1}}
+
+\section{T23: Paper B: kinetic local terms, Tables III--V and the kinetic \texorpdfstring{$d_1$--$d_5$}{d1-d5}}
+\label{sec:T23}
+
+\begin{resultbox}[T23 in brief (sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Task.} Localize the divergent parts of the kinetic coefficient functions $f_X$ (Totals of Tables XI--XX) with \eqB{145}--\eqB{150}, add the 4-point, local and logarithm parts, and obtain the kinetic $d_1,\dots,d_5$ of \eqB{152}--\eqB{157}. This is done twice: from the printed inputs (step check) and from our corrected inputs (T17 Totals, T13 4-point part, T16-14 local addition, T15 logarithm part).
+\item \textbf{Step check.} The method of \eqB{151} is right, and an independent test-function evaluation confirms every row. But only 11 of the 21 printed entries of Tables III--V follow from the printed Totals. New errors of this step (T23-1 to T23-6):
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item three coefficients of \eqB{151} ($H^2\nabla^2$, $H^3a\partial_0$, $H^4a^2$) and a dimension typo;
+\item entries and Totals of Tables III--V; the $\nabla^2\square$ signs; the missing $\epsilon_3$ row;
+\item the prefactor of the $\ln(aa')$ line of \eqB{152}, which is half the value the printed \eqB{57} and \eqB{72} give;
+\item the bracket of \eqB{154}, the constant $-\frac92$ of \eqB{155}, the second forms and the $\gamma$ coefficients of \eqB{154}--\eqB{156}.
+\end{itemize}
+All of these except the $\ln(aa')$ prefactor are absorbable or typos.
+\item \textbf{Corrected result} (units $H^{D-4}/(4\pi)^{D/2}$, $\epsilon=D-4$):
+\begin{equation*}
+d_1=d_5=0,\quad d_2=\tfrac9\epsilon+\tfrac{143}6-\tfrac92\gamma,\quad d_3=\tfrac{265}6\ (\text{no pole}),\quad d_4=-\tfrac{10}\epsilon-\tfrac{71}3+5\gamma,\quad d_6=(D-2)d_2 .
+\end{equation*}
+Here $d_6$ is the $H^3a\partial_0$ coefficient that \eqB{152} omits (T10-4). The divergence is $i\kappa^2[d_2V[P_2]+d_3V[P_3]+d_4V[P_4]]\TxxiiiD$, with $V[P_2]=H^2\partial^\mu\partial_\mu$, and the corrected counterterms remove it completely. No $\nabla^2\square$ or $Ha^{-1}\nabla^2\partial_0$ term occurs. There is no $\ln(aa')$ term at $D=4$, and no counterterm-independent local term remains.
+\item \textbf{New check: shift symmetry.} The kinetic sector is built from vertices with $\partial\tilde\phi$ on both scalar legs, so the pole of $d_3$ ($H^4a^2$, a mass-type term) must vanish. With the corrected inputs it does: Tables $-48$, local addition $+48$. The 4-point kernel (T13) and the logarithm kernel (T15) annihilate constants exactly in $D$. The printed result violates the test (pole $-\frac{76}3$), and so do the printed \eqB{57}, \eqB{67} and \eqB{72}.
+\item \textbf{The $1/y$ slot.} The exact-$D$ $1/y$ slot of each corrected Total (T17) gives no pole, whatever the bookkeeping. The $\delta/(D-4)$ terms of $\square$ acting on the propagator power cancel against those of the $y^{3-D}$ part. In the paper's bookkeeping (p.~22), where the $D=4$ $1/y$ terms stay nonlocal, the slot gives no local term at all. Keeping only the propagator-power $\delta$ terms would add spurious poles (e.g.\ $-48$ in $d_3$).
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and conventions}
+\label{sec:T23:goal}
+
+\paragraph{Targets \tP.} Source: arXiv:1704.05880v3, pp.~21--24, re-read in this pass from page images at 200 and 400\,dpi.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item The local part of \eqB{151} ($\alpha$ acting on the Total of Table XI), including the term printed as $H^2a^2\square^2$.
+\item All entries and Totals of Tables III, IV and V. Their common unit is $i\kappa^2\frac{H^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(D/2)}{(D-4)(D-3)}$.
+\item The coefficients of $Ha\partial_0\square\delta^D$, $H^3a\partial_0\delta^D$, $\nabla^2\square\delta^D$ and $Ha^{-1}\nabla^2\partial_0\delta^D$, including the $H^3a\partial_0$ structure that the tables omit.
+\item \eqB{152}: its local part, and the finite $\ln(aa')$ coefficients $\frac{11}4,\frac{11}2,-6,-\frac32$ with their prefactor $i\kappa^2/(4\pi)^2$.
+\item \eqB{153}--\eqB{157}: both printed forms of $d_1,\dots,d_5$, their Laurent expansions and the coefficients of Euler's constant $\gamma$.
+\end{itemize}
+The targets share pages 20--24 with the inputs \eqB{145}--\eqB{150}, so they were seen when the inputs were read. They were used only in the comparisons.
+
+\paragraph{Printed inputs \tP\ (step check).}
+\begin{itemize}[leftmargin=22pt,itemsep=1pt]
+\item[(I1)] The printed Totals of Tables XI--XX (pp.~32--36), in the form
+\begin{equation}
+f_X\big|_{\rm div}=\TxxiiiN\Big[t_1^X\Big(\frac1y\Big)^{D-1}+t_2^X\Big(\frac1y\Big)^{D-2}\Big],\qquad \TxxiiiN\equiv H^{2D-4}\pi^{-D}\Gamma\big(\tfrac D2-1\big)^2 .
+\label{T23:tot}
+\end{equation}
+The coefficients are in Table~\ref{T23:tab:t}. The transcription agrees with T17's independent one, and Tables XIII and XIV were re-read at 200\,dpi in this pass.
+\item[(I2)] The local parts of \eqB{145} and \eqB{146} (p.~20). T09 confirmed them:
+\begin{equation}
+\Big(\frac1y\Big)^{D-2}\Big|_{\rm loc}=16(D-2)\,\TxxiiiK\,\frac{\TxxiiiD}{a^D},\qquad
+\Big(\frac1y\Big)^{D-1}\Big|_{\rm loc}=\TxxiiiK\Big[\frac{8}{D-2}\frac{\square}{H^2}-8\Big]\frac{\TxxiiiD}{a^D},
+\label{T23:loc}
+\end{equation}
+with $\TxxiiiK\equiv\frac{iH^{-D}\pi^{D/2}}{(D-4)(D-3)\Gamma(D/2)4^{D/2}}$. The $\square$ acts on $a^{-D}\delta^D$ (text after \eqB{147}). \eqB{147} is not needed: no Total, printed or corrected, contains $(1/y)^D$.
+\item[(I3)] \eqB{148}--\eqB{150} (p.~21), confirmed by T09.
+\item[(I4)] The operators \eqB{90}--\eqB{100} (p.~12): $\alpha=(aa')^{\frac D2+1}\square^2$, $\beta_2=(aa')^{\frac D2}(a^2+a'^2)H^2\square$, $\gamma_1=(aa')^{\frac D2+1}H^4$, $\gamma_2=(aa')^{\frac D2}(a^2+a'^2)H^4$, $\gamma_3=(aa')^{\frac D2}(a+a')^2H^4$, $\delta=(aa')^{\frac D2-1}(a^2+a'^2)\nabla^2\square$, $\epsilon_1=(aa')^{\frac D2}H^2\nabla^2$, $\epsilon_2=(aa')^{\frac D2-1}(a^2+a'^2)H^2\nabla^2$, $\epsilon_3=(aa')^{\frac D2-1}(a+a')^2H^2\nabla^2$, $\zeta=(aa')^{\frac D2-1}\nabla^4$. The scale factors stand to the left of the derivatives, which act on $x$.
+\item[(I5)] \eqB{57} (p.~8), \eqB{67} (p.~9) and the local part of \eqB{72} (p.~10), re-read in this pass. They are quoted in Sec.~\ref{sec:T23:other}.
+\item[(I6)] \eqB{131}--\eqB{136} (pp.~18--19).
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$X$ (Table) & printed $t_1^X$, $t_2^X$ & corrected $t_1^X$, $t_2^X$ (T17)\\
+\midrule
+$\alpha$ (XI) & $0$;\ $-\frac{D}{64(D-1)}$ & same\\
+$\beta_2$ (XII) & $\frac{(D-2)^2D}{64(D-1)}$;\ $-\frac{(D-2)(D^2-4D-4)}{512}$ & same $t_1$;\ $\frac{(D-2)(D^3-6D^2-4D+12)}{512(D-1)}$\\
+$\gamma_1$ (XIII) & $\frac{D-4}{8(D-1)}$;\ $\frac{(D-2)(D^5-9D^4+16D^3+84D^2-136D+32)}{1024(D-1)}$ & $\frac{D(D-2)^3(3D-2)}{128(D-1)}$;\ $\frac{(D-2)^2(3D^4-43D^3+48D^2+20D-24)}{1024(D-1)}$\\
+$\gamma_2$ (XIV) & $-\frac{(D-2)^2D}{32}$;\ $-\frac{(D-2)^2(D^2-17D+12)}{256}$ & $-\frac{D(D-2)^2}{64}$;\ $-\frac{(D-2)^2(D^3-6D^2-4D+12)}{512(D-1)}$\\
+$\gamma_3$ (XV) & $\frac{(D-2)^2(D+2)}{64}$;\ $-\frac{(D-2)^2(2D^3-8D^2+9D+14)}{256}$ & $\frac{D(D-2)^2}{64}$;\ $0$\\
+$\delta$ (XVI) & $0$;\ $\frac{D}{128(D-1)}$ & same\\
+$\epsilon_1$ (XVII) & $-\frac{(D-2)^2D}{32(D-1)}$;\ $-\frac{(D-2)(D^3-16D+16)}{256(D-1)}$ & same $t_1$;\ $-\frac{(D-2)(D^3-D^2-14D+16)}{256(D-1)}$\\
+$\epsilon_2$ (XVIII) & $0$;\ $-\frac{(D-2)(2D^2-7D+4)}{128(D-1)}$ & $0$;\ $-\frac{(D-2)^2(5D-2)}{256(D-1)}$\\
+$\epsilon_3$ (XIX) & $-\frac{(D-2)^2}{64}$;\ $0$ & $0$;\ $\frac{(D-2)^2(2D-1)}{128(D-1)}$\\
+$\zeta$ (XX) & $0$;\ $0$ & $0$;\ $0$\\
+\bottomrule
+\end{tabular}
+\caption{The divergent coefficients of the Totals of Tables XI--XX, printed (input I1) and corrected (T17, ledger T16-10 to T17-5).}
+\label{T23:tab:t}
+\end{table}
+
+\paragraph{Corrected inputs from the ledger \tA\ (sequential pass).}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{Totals:} T17 corrected output (1)--(2) (ledger T16-10 to T16-13, T17-1 to T17-5); Table~\ref{T23:tab:t}. Every corrected Total also has the exact-$D$ $1/y$ slot $\TxxiiiN[a_X(D)\,y^{3-D}+b_X(D)\frac{G_1}{g}y^{1-D/2}]$. Here $a_X\sim\frac1{D-4}$ comes from the $y^{2-D/2}$ term of $A(y)$ and $b_X\sim\TxxiiiPc$ from its constant part $A_c$; the two poles cancel at $D=4$. There is no other slot.
+\item \emph{Sign} (T16-6): $-i\tilde M^2_{\rm 3ptK}|_{\rm normal}=+\kappa^2\sum_X X[f_X]$.
+\item \emph{Local addition} (T16-14, T17 (3)): the rows lose $\delta$ terms where $\beta_1[G]$ was converted pointwise to $\gamma_1[{\rm Bop}\,G]$, and term 8 has its own inner $\delta$. The exact non-log 3-point part is therefore $\kappa^2\sum_XX[f_X]+i\kappa^2k\{2mXH^2a^2+\nabla^2/(D-2)\}\TxxiiiD$, with $X=C_A\TxxiiiPc+\frac2{(D-3)^2}$, $m=\frac{D(D-2)}4$, $C_A=\frac{D-1}{D-3}$. The inner-$\delta$ result \eqB{64}--\eqB{67} is \emph{not} added. I re-derived the $H^2a^2$ part: $\beta_1[A_cF]-\gamma_1[{\rm Bop}(A_cF)]=iA_cH^2a^2\TxxiiiD$ by $\square F=mH^2F+i\delta^D/a^D$, and likewise for $C_c$.
+\item \emph{4-point part} (T13 (4)--(5), ledger T13-7a--c), exact in $D$:\\
+$i\kappa^2k\{\frac{D(D-1)}4[\TxxiiiPc-\ln(aa')]\partial^2-D[\TxxiiiPc-\ln(aa')]\nabla^2-\frac{D(D-1)}4H^2a^2\}\TxxiiiD+i\kappa^2k\frac{D-4}{2(D-2)(D-3)}\{D\partial_0^2+(D-2)\nabla^2\}\TxxiiiD$.
+\item \emph{Logarithm part, local} (T15 (1), ledger T15-1 to T15-3), exact in $D$: $i\kappa^2k\{\ln(aa')[\frac{D-1}{D-3}\partial^2-\frac4{D-3}\nabla^2]+\frac{D-1}{D-3}H^2a^2\}\TxxiiiD$.
+\item \emph{Counterterm vertices} (T10-3, T10-4, T10-6): $V[P_1]=S_1+(D-2)S_2+2(D-2)S_5$, $V[P_2]=S_2+(D-2)S_6=H^2\partial^\mu\partial_\mu$, $V[P_3]=S_3$, $V[P_4]=S_4$; the vertices are added.
+\end{itemize}
+
+\paragraph{Conventions \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Structures (acting on $\TxxiiiD$): $S_1=a^2\square^2$, $S_2=H^2a^2\square$, $S_3=H^4a^2$, $S_4=H^2\nabla^2$, $S_5=Ha\partial_0\square$, $S_6=H^3a\partial_0$, and the non-counterterm $S_7=\nabla^2\square$, $S_9=Ha^{-1}\nabla^2\partial_0$. In \eqB{152}, $d_1,\dots,d_5$ multiply $S_1,\dots,S_5$. I write $d_6$ for the coefficient of $S_6$: $-iM^2_{\rm regK}\ni i\kappa^2\sum_jd_jS_j\TxxiiiD$.
+\item $\TxxiiiU\equiv\frac{iH^{D-4}\Gamma(\frac D2)}{(4\pi)^{D/2}(D-4)(D-3)}$ (unit of Tables III--V without $\kappa^2$); $k'\equiv\frac{H^{D-4}\Gamma(D-1)}{(4\pi)^{D/2}\Gamma(D/2)}\to\frac1{8\pi^2}$; $k=H^2k'$; $\partial^2=a^2\square+(D-2)Ha\partial_0=-\partial_0^2+\nabla^2$.
+\item $\ln(aa')\,S\,\delta^D$ acts on $g(x')$ as $L\,Sg+S(Lg)$ with $L=\ln a$ (T13, T15).
+\item $\epsilon=D-4$; $\gamma$ is Euler's constant.
+\end{itemize}
+
+% ===================================================================
+\subsection{Derivation}
+\label{sec:T23:der}
+
+\subsubsection{Local part of a Total}
+Insert \eqref{T23:loc} into \eqref{T23:tot}. The constants combine as
+\begin{equation}
+\TxxiiiN\TxxiiiK=\frac{iH^{D-4}\,\Gamma(\frac D2-1)^2}{(4\pi)^{D/2}(D-4)(D-3)\Gamma(\frac D2)}
+=\frac{4\,\TxxiiiU}{(D-2)^2},
+\label{T23:NK}
+\end{equation}
+using $H^{2D-4}H^{-D}=H^{D-4}$, $\pi^{-D}\pi^{D/2}4^{-D/2}=(4\pi)^{-D/2}$ and $\Gamma(\frac D2)=(\frac D2-1)\Gamma(\frac D2-1)$. Hence \tD
+\begin{equation}
+f_X\big|_{\rm loc}=\TxxiiiU\Big[P_X+Q_X\frac{\square}{H^2}\Big]\big(a^{-D}\TxxiiiD\big),\qquad
+P_X=\frac{64\,t_2^X}{D-2}-\frac{32\,t_1^X}{(D-2)^2},\qquad Q_X=\frac{32\,t_1^X}{(D-2)^3}.
+\label{T23:PQ}
+\end{equation}
+In both input sets $t_1^\alpha=t_1^\delta=0$, so $Q_\alpha=Q_\delta=0$, and neither $\square^3$ nor $\nabla^2\square^2$ is generated.
+
+\subsubsection{Moving \texorpdfstring{$a'$}{a'} onto the delta function; reduction rules}
+Every operator of (I4) is a sum of pieces $c\,a^p\,\mathcal O\,a'^m$ with $\mathcal O\in\{\square^2,H^2\square,H^4,\nabla^2\square,H^2\nabla^2,\nabla^4\}$. Since $\mathcal O$ acts on $x$, the factor $a'^m$ can be moved next to $\delta^D(x-x')$, where $a'^m\delta^D=a^m\delta^D$ as a distribution in $x$:
+\begin{equation}
+c\,a^p\,\mathcal O\,a'^m\,f_X\big|_{\rm loc}=c\,\TxxiiiU\,a^p\,\mathcal O\Big[P_X\,a^n\TxxiiiD+\frac{Q_X}{H^2}\square\big(a^n\TxxiiiD\big)\Big],\qquad n=m-D .
+\end{equation}
+In every operator $p+m=D+2$ (scalar $\mathcal O$) or $p+m=D$ ($\nabla^2$-type $\mathcal O$). From \eqB{148}, \eqB{149} and $[\nabla^2,a^n]=0$ \tD:
+\begin{align}
+&\text{(R1)}\quad a^{2-n}H^2\square\big(a^n\TxxiiiD\big)=\big[S_2-n(n+D-1)S_3-2nS_6\big]\TxxiiiD,\nonumber\\
+&\text{(R2)}\quad a^{2-n}\square^2\big(a^n\TxxiiiD\big)=\big[S_1-2n(3n+D-1)S_2-4nS_5+4n^3S_6\nonumber\\
+&\hphantom{\text{(R2)}\quad a^{2-n}\square^2\big(a^n\TxxiiiD\big)=\big[}+4n(n-1)S_4+n^2(n+D-1)^2S_3\big]\TxxiiiD,\nonumber\\
+&\text{(R3)}\quad a^{-n}\nabla^2\square\big(a^n\TxxiiiD\big)=\big[S_7-n(n+D-1)S_4-2nS_9\big]\TxxiiiD,
+\label{T23:R}
+\end{align}
+and trivially $a^{2-n}H^4a^n\delta^D=S_3\delta^D$, $a^{-n}H^2\nabla^2(a^n\delta^D)=S_4\delta^D$.
+
+\subsubsection{The worked example: Eq.~(B.151)}
+\label{sec:T23:151}
+$\alpha$ has one piece, with $p=m=\frac D2+1$, so $n=1-\frac D2$, and $Q_\alpha=0$. With $3n+D-1=\frac{4-D}2$, $n-1=-\frac D2$ and $n+D-1=\frac D2$, (R2) gives the coefficients $-\frac{(D-2)(D-4)}2$, $2(D-2)$, $-\frac{(D-2)^3}2$, $D(D-2)$, $\frac{D^2(D-2)^2}{16}$. Multiplying by $P_\alpha=-\frac{D}{(D-2)(D-1)}$:
+\begin{equation*}
+\begin{aligned}
+\alpha f_\alpha\big|_{\rm loc}=\TxxiiiU\Big\{&-\frac{D}{(D-1)(D-2)}a^2\square^2+\frac{D(D-4)}{2(D-1)}H^2a^2\square-\frac{2D}{D-1}Ha\partial_0\square\\
+&+\frac{D(D-2)^2}{2(D-1)}H^3a\partial_0-\frac{D^2}{D-1}H^2\nabla^2-\frac{D^3(D-2)}{16(D-1)}H^4a^2\Big\}\TxxiiiD.
+\end{aligned}
+\tag{B.151$'$}
+\end{equation*}
+T17 confirms the Table XI Total, so (B.151$'$) is also the corrected result. The prefactor and the first two lines of \eqB{151} agree with this. The printed bracket is
+\begin{equation*}
+\Big\{-\tfrac{D}{D^2-3D+2}H^2a^2\square^2+\tfrac{D(D-4)}{2(D-1)}H^2a^2\square-\tfrac{2D}{D-1}Ha\partial_0\square+\tfrac{D}{D-1}H^2\nabla^2-\tfrac{D(D-2)}{D-1}H^3a\partial_0+H^4a^2\Big\}.
+\end{equation*}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item ``$H^2a^2\square^2$'' has one $H^2$ too many (every other term has the dimension of $\square^2$); its coefficient is right.
+\item $S_2$ and $S_5$ are confirmed.
+\item $H^2\nabla^2$: correct $P_\alpha\cdot4n(n-1)=-\frac{D^2}{D-1}$; printed $\frac D{D-1}=P_\alpha\cdot2n$. Table V copies it.
+\item $H^3a\partial_0$: correct $P_\alpha\cdot4n^3=\frac{D(D-2)^2}{2(D-1)}$; printed $-\frac{D(D-2)}{D-1}=P_\alpha\cdot4n^2$.
+\item $H^4a^2$: correct $-\frac{D^3(D-2)}{16(D-1)}$, which is what Table III prints; \eqB{151} prints $1$.
+\end{itemize}
+
+\subsubsection{General rows}
+\label{sec:T23:rows}
+The same steps give, for general $(P_X,Q_X)$ \tD:
+\begin{align}
+\beta_2:&\ \ 2Q\,S_1+[2P-(D^2-6D+20)Q]S_2+4(D-2)Q\,S_5+2(D^2-2D+4)Q\,S_4\nonumber\\
+&\ \ +(D-2)[2P-(D^2-4D+16)Q]S_6+\Big[\tfrac{D^2-2D-4}{2}P+\tfrac{D^4-4D^3-4D^2+16D+32}{8}Q\Big]S_3,\nonumber\\
+\gamma_1:&\ \ Q\,S_2+(D-2)Q\,S_6+\big[P+\tfrac{D(D-2)}4Q\big]S_3,\nonumber\\
+\gamma_2:&\ \ 2Q\,S_2+2(D-2)Q\,S_6+\big[2P+\tfrac{D^2-2D-4}2Q\big]S_3,\nonumber\\
+\gamma_3:&\ \ 4Q\,S_2+4(D-2)Q\,S_6+\big[4P+(D^2-2D-2)Q\big]S_3,\nonumber\\
+\delta:&\ \ 2P\,S_7+\tfrac{D^2-2D-4}2P\,S_4+2DP\,S_9\quad(Q_\delta=0),\nonumber\\
+\epsilon_1:&\ \ Q\,S_7+\big[P+\tfrac{D(D-2)}4Q\big]S_4+DQ\,S_9,\nonumber\\
+\epsilon_2:&\ \ 2Q\,S_7+\big[2P+\tfrac{D^2-2D-4}2Q\big]S_4+2DQ\,S_9,\nonumber\\
+\epsilon_3:&\ \ 4Q\,S_7+\big[4P+(D^2-2D-2)Q\big]S_4+4DQ\,S_9,
+\label{T23:gen}
+\end{align}
+each times $\TxxiiiU\,\TxxiiiD$; $\zeta$ gives nothing ($P_\zeta=Q_\zeta=0$). For $\beta_2$ the two pieces have $n=-\frac D2$ and $n=2-\frac D2$. Their (R1) coefficients $-n(n+D-1)$ are $\frac{D(D-2)}4$ and $\frac{(D-4)(D+2)}4$, summing to $\frac{D^2-2D-4}2$. The $\gamma$ and $\epsilon$ operators are sums of single pieces; for instance $\gamma_3=2\gamma_1+\gamma_2$ and $\epsilon_3=2\epsilon_1+\epsilon_2$ piece by piece.
+
+\subsubsection{The \texorpdfstring{$H^3a\partial_0$}{H3 a d0} column and \texorpdfstring{$x\leftrightarrow x'$}{x <-> x'} symmetry}
+\label{sec:T23:sym}
+A local kernel $\mathcal O_x\TxxiiiD$ is $x\leftrightarrow x'$ symmetric if and only if $\mathcal O$ equals its flat-measure adjoint. From \eqB{55}, $H^2\partial^\mu\partial_\mu=H^2[a^2\square+(D-2)Ha\partial_0]$ is symmetric, while $S_2$ alone is not. Row by row, and for any $(P,Q)$, \eqref{T23:gen} obeys
+\begin{equation}
+c_{S_5}=2(D-2)\,c_{S_1},\qquad c_{S_6}=(D-2)\big[c_{S_2}-(D-2)\,c_{S_1}\big],\qquad c_{S_9}=D\,c_{S_7},
+\label{T23:symrel}
+\end{equation}
+i.e.\ the symmetry conditions, which are T10-5's row test. So the $H^3a\partial_0$ entries cannot be dropped. A printed row that contains $S_2$ or $S_5$ without its $S_6$ entry is an asymmetric kernel (\texttt{check\_symmetry.py}). The omission of the column is T10-4 (ii) and is not counted again here.
+
+\subsubsection{Rows and Totals from the printed Totals (step check)}
+\begin{resultbox}[Step check: rows of Tables III--V from the printed Totals (unit $\TxxiiiU$), with the $S_6$ column]
+\small
+\vspace{-6pt}
+\begin{align*}
+\alpha:&\ \text{(B.151$'$)}\\
+\beta_2:&\ \tfrac{D}{(D-2)(D-1)}S_1-\tfrac{D^4-5D^3+2D^2+36D-8}{4(D-2)(D-1)}S_2-\tfrac{(D^2-4D-4)(D^4-6D^3+8D^2+8D-8)}{16(D-2)(D-1)}S_3\\
+&\ +\tfrac{D(D^2-2D+4)}{(D-2)(D-1)}S_4+\tfrac{2D}{D-1}S_5-\tfrac{D^4-5D^3+6D^2+28D-8}{4(D-1)}S_6\\
+\gamma_1^{\rm f}:&\ \tfrac{D^4-3D^3-2D^2+16D-24}{(D-2)^3(D-1)}\big[S_2+(D-2)S_6\big]\\
+&\ -\tfrac{15D^7-163D^6+748D^5-1820D^4+2288D^3-944D^2-640D+384}{16(D-2)^2(D-1)}S_3\\
+\gamma_2^{\rm f}:&\ -S_2+(2-D)S_6-\tfrac{4D^4-22D^3+13D^2+78D-100}{4}S_3\\
+\delta:&\ \tfrac{D(D^2-2D-4)}{4(D-2)(D-1)}S_4+\tfrac{D}{(D-2)(D-1)}S_7+\tfrac{D^2}{(D-2)(D-1)}S_9\\
+\epsilon_1:&\ -\tfrac{D^3+D^2-20D+16}{4(D-1)}S_4-\tfrac{D}{(D-2)(D-1)}S_7-\tfrac{D^2}{(D-2)(D-1)}S_9\\
+\epsilon_2:&\ -\tfrac{2D^2-7D+4}{D-1}S_4,\qquad
+\epsilon_3:\ -\tfrac{D^2-6D+6}{2(D-2)}S_4-\tfrac{2}{D-2}S_7-\tfrac{2D}{D-2}S_9
+\end{align*}
+($\gamma_3$ folded: $f_{\gamma_1}\to f_{\gamma_1}+2f_{\gamma_3}$, $f_{\gamma_2}\to f_{\gamma_2}+f_{\gamma_3}$, the layout of the printed tables.) Totals ($D=4$ values in parentheses):
+\begin{align*}
+&T_{S_1}=T_{S_5}=0,\quad T_{S_2}=-\tfrac{D^6-11D^5+46D^4-80D^3+48D^2-32D+96}{4(D-2)^3(D-1)}\ \big(-\tfrac73\big),\quad T_{S_6}=(D-2)T_{S_2},\\
+&T_{S_3}=-\tfrac{16D^7-171D^6+705D^5-1290D^4+508D^3+1744D^2-2528D+960}{8(D-2)^2(D-1)}\ \big(-\tfrac{146}3\big),\\
+&T_{S_4}=-\tfrac{D^4+8D^3-78D^2+140D-76}{4(D-2)(D-1)}\ \big(-\tfrac16\big),\quad
+T_{S_7}=-\tfrac2{D-2},\quad T_{S_9}=-\tfrac{2D}{D-2}\quad(\text{from }\epsilon_3).
+\end{align*}
+\end{resultbox}
+
+\subsubsection{Rows and Totals from the corrected Totals}
+\begin{resultbox}[Corrected rows of Tables III--V (unit $\TxxiiiU$; T17 Totals), with the $S_6$ column; $D=4$ values in brackets]
+\small
+\vspace{-6pt}
+\begin{align*}
+\alpha:&\ \text{(B.151$'$)}\quad[S_1\,{-\tfrac23},\ S_2\,0,\ S_3\,{-\tfrac83},\ S_4\,{-\tfrac{16}3},\ S_5\,{-\tfrac83},\ S_6\,\tfrac83]\\
+\beta_2:&\ \tfrac{D}{(D-2)(D-1)}S_1+\tfrac{D^4-10D^3+16D^2-12D-24}{4(D-2)(D-1)}S_2+\tfrac{(D+2)(D^5-11D^4+34D^3-20D^2-40D+48)}{16(D-2)(D-1)}S_3\\
+&\ +\tfrac{D(D^2-2D+4)}{(D-2)(D-1)}S_4+\tfrac{2D}{D-1}S_5+\tfrac{D^4-10D^3+12D^2-4D-24}{4(D-1)}S_6\\
+&\ [S_1\,\tfrac23,\ S_2\,{-\tfrac{25}3},\ S_3\,{-3},\ S_4\,8,\ S_5\,\tfrac83,\ S_6\,{-\tfrac{58}3}]\\
+\gamma_1:&\ \tfrac{D(3D-2)}{4(D-1)}\big[S_2+(D-2)S_6\big]+\tfrac{(D-2)(3D^4-40D^3+34D^2+28D-24)}{16(D-1)}S_3\quad[S_2\,\tfrac{10}3,\ S_3\,{-\tfrac{145}3}]\\
+\gamma_2:&\ -\tfrac{D}{D-2}\big[S_2+(D-2)S_6\big]-\tfrac{D^5-9D^4+17D^3+14D^2-68D+48}{4(D-2)(D-1)}S_3\quad[{-2},\ 8]\\
+\gamma_3:&\ \tfrac{2D}{D-2}\big[S_2+(D-2)S_6\big]+\tfrac{D(D^2-6D+6)}{2(D-2)}S_3\quad[4,\ {-2}]\\
+\delta:&\ \text{as in the step check}\quad[S_4\,\tfrac23,\ S_7\,\tfrac23,\ S_9\,\tfrac83]\\
+\epsilon_1:&\ -\tfrac{D^3-18D+16}{4(D-1)}S_4-\tfrac{D}{(D-2)(D-1)}S_7-\tfrac{D^2}{(D-2)(D-1)}S_9\quad[{-\tfrac23},\ {-\tfrac23},\ {-\tfrac83}]\\
+\epsilon_2:&\ -\tfrac{(D-2)(5D-2)}{2(D-1)}S_4\quad[-6],\qquad \epsilon_3:\ \tfrac{2(D-2)(2D-1)}{D-1}S_4\quad[\tfrac{28}3],\qquad \zeta:\ 0
+\end{align*}
+Folded ($\gamma_3$ into $\gamma_1,\gamma_2$): $\gamma_1^{\rm f}=\frac{D^2(3D-4)}{4(D-2)(D-1)}[S_2+(D-2)S_6]+\frac{3D^5-46D^4+118D^3-60D^2-64D+48}{16(D-1)}S_3$ ($\frac{16}3$, $-\frac{145}3$), $\gamma_2^{\rm f}=-\frac{(D-2)(D^3-6D^2-4D+12)}{4(D-1)}S_3$ ($6$).\\
+\textbf{Totals:} $T_{S_1}=T_{S_5}=T_{S_7}=T_{S_9}=0$;
+\begin{align*}
+&T_{S_2}=\tfrac{D^4-5D^3+4D-24}{4(D-2)(D-1)}\ (-3),\quad T_{S_6}=(D-2)T_{S_2}\ (-6),\quad
+T_{S_4}=-\tfrac{D^4-9D^3+12D^2-16}{4(D-2)(D-1)}\ (6),\\
+&T_{S_3}=\tfrac{2D^6-33D^5+133D^4-174D^3-20D^2+200D-96}{8(D-2)(D-1)}\ (-48).
+\end{align*}
+\end{resultbox}
+The $S_7$ and $S_9$ Totals vanish because $2P_\delta+Q_{\epsilon_1}=0$ and the corrected $t_1^{\epsilon_2}=t_1^{\epsilon_3}=0$. The ``very important check'' of p.~22 therefore holds for the corrected Totals; with the printed Table XIX Total it fails (step check above). $T_{S_1}=0$ because $P_\alpha+2Q_{\beta_2}=0$, with the same $t_2^\alpha$ and $t_1^{\beta_2}$ in both input sets. So $d_1=0$, and with it $d_5=2(D-2)d_1=0$, survive the correction.
+
+\subsubsection{The exact-\texorpdfstring{$D$}{D} \texorpdfstring{$1/y$}{1/y} slot}
+\label{sec:T23:slot}
+T17 notes that $\square$ acting on the propagator power in the slot $\TxxiiiN[a_Xy^{3-D}+b_X\frac{G_1}{g}y^{1-D/2}]$ gives $\delta^D/(D-4)$ terms. The question is whether the slot changes the poles of the $d_i$. Two consistent bookkeepings exist \tD:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(L)] \emph{Localize first} (the paper's: p.~22 keeps the $D=4$ $1/y$ terms as nonlocal functions under the external operators, Table VI). The slot is a locally integrable family, uniformly near $D=4$; its poles cancel pointwise and its limit is $(c+l\ln\frac y4)/y$. Then $\langle X[{\rm slot}_D],\varphi\rangle=\langle{\rm slot}_D,X^T\varphi\rangle\to\langle X[{\rm slot}_4],\varphi\rangle$, so there is no local term.
+\item[(B)] \emph{Box first:} $\square$ acts pointwise on $y^{3-D}$. ${\rm Bop}\,y^{3-D}=2(D-3)(D-4)y^{2-D}+2(D-3)y^{3-D}$, and $y^{2-D}$ is localized with \eqref{T23:loc}. $\square$ also acts on the propagator power: $\square y^{1-D/2}=mH^2y^{1-D/2}+\frac{i}{c_F}\frac{\delta^D}{a^D}$, with $F=c_Fy^{1-D/2}$. In units $\TxxiiiU/\TxxiiiN$ the two local coefficients are $\frac{128(D-3)(D-4)}{D-2}$ ($a$ part) and $\frac{2^{D+3}(D-4)(D-3)}{D-2}$ ($b$ part, per $H^2$). With $\square^2$, both multiply $[H^2\square+\mu H^4](\delta/a^D)$, where $\mu_a=2(D-3)$ and $\mu_b=m$ agree at $D=4$.
+\end{itemize}
+\texttt{check\_slot.py} evaluates (B) for the three operators with a $\square$ ($\alpha$, $\beta_2$, $\delta$) and the T17 coefficients:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+pole in $d_k$ (units $H^{D-4}/(4\pi)^{D/2}$) & $a$ part & $b$ part & total\\
+\midrule
+$\alpha$: $S_2$, $S_6$, $S_3$ & $12,\ 24,\ 48$ & $-12,\ -24,\ -48$ & $0$\\
+$\beta_2$: $S_3$ & $0$ & $0$ & $0$\\
+$\delta$: $S_4$ & $-16$ & $16$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the slot never changes the poles. (L) and (B) differ only by finite, symmetric local terms of counterterm form. (B) minus (L) shifts the finite parts of $(d_2,d_6,d_3,d_4)$ by $(-12,-24,-48,\frac{50}3)$. A \emph{hybrid} reading, which keeps the propagator-power $\delta$ terms but not the compensating $y^{3-D}$ terms, adds spurious poles, e.g.\ $-48$ in $d_3$; Sec.~\ref{sec:T23:shift} shows that this violates shift symmetry. I use (L), as the paper does; T24 must then keep the slot as $X[(c+l\ln\frac y4)/y]$ at $D=4$.
+
+\subsubsection{The other local parts: 4-point, local addition, logarithm part}
+\label{sec:T23:other}
+\paragraph{Printed \tP\ (step check).} In units $i\kappa^2k'$, with \eqB{152}--\eqB{157} reading $a^{D/2}\to a^2$ and $a^{D/2-1}\to a$ (a typo per T14-2):
+\begin{align*}
+\eqB{57}:&\ \{[\tfrac{D(D-5)}4\TxxiiiPc-\tfrac14\ln(aa')]S_2+[(D-2)\TxxiiiPc-\tfrac12-\tfrac12\ln(aa')]S_6\\
+&\ \ \ -[\tfrac{D(D-5)}4\TxxiiiPc+\tfrac12\ln(aa')]S_4\}\TxxiiiD,\\
+\eqB{67}:&\ -\{[C_A\TxxiiiPc+2]S_2+[C_A(D-2)\TxxiiiPc+4]S_6\\
+&\ \ \ -[C_A\tfrac{(D-2)(3D-8)}4\TxxiiiPc+4]S_3-[C_A\TxxiiiPc+\tfrac52]S_4\}\TxxiiiD,\\
+\eqB{72}_{\rm loc}:&\ \ln(aa')\big[3S_2+6S_6-6S_3-S_4\big]\delta^4\qquad(\text{units } i\kappa^2H^2/8\pi^2=i\kappa^2k'(4)).
+\end{align*}
+\paragraph{Corrected \tD.} The non-log shares in units $i\kappa^2k'$ (T13 4-point part, T16-14 addition, T15 logarithm part) are
+\begin{align}
+s_{S_2}&=\tfrac{D(D-1)}4\TxxiiiPc-\tfrac{D(D-4)}{2(D-2)(D-3)},\qquad s_{S_6}=(D-2)\,s_{S_2},\nonumber\\
+s_{S_3}&=\underbrace{\tfrac{D(D-2)}2\Big[C_A\TxxiiiPc+\tfrac{2}{(D-3)^2}\Big]}_{\text{T16-14}}\underbrace{-\tfrac{D(D-1)}4}_{\text{T13}}+\underbrace{\tfrac{D-1}{D-3}}_{\text{T15}}\nonumber\\
+&=\tfrac{D(D-2)}2\Big[C_A\TxxiiiPc+\tfrac{2}{(D-3)^2}\Big]-\tfrac{(D-1)(D-4)(D+1)}{4(D-3)},\nonumber\\
+s_{S_4}&=\underbrace{-D\TxxiiiPc+\tfrac{(D-1)(D-4)}{(D-2)(D-3)}}_{\text{T13}}+\underbrace{\tfrac1{D-2}}_{\text{T16-14}}=-D\TxxiiiPc+\tfrac{D^2-4D+1}{(D-2)(D-3)} .
+\label{T23:shares}
+\end{align}
+Together, T13 and T15 give the $\ln(aa')$ coefficients $-\frac{(D-4)(D+1)}{4(D-3)}[(D-1)\ln(aa')\,\partial^2-4\ln(aa')\,\nabla^2]$, which are exactly $\order{D-4}$ (T15 (5)). So the corrected kinetic sector has no $\ln(aa')$ term at $D=4$.
+
+\subsubsection{The coefficients \texorpdfstring{$d_1$--$d_6$}{d1-d6}}
+\label{sec:T23:d}
+For each structure \tD
+\begin{equation}
+d_k=\frac{H^{D-4}}{(4\pi)^{D/2}}\Big\{\frac{\Gamma(\frac D2)}{(D-4)(D-3)}\,T_k+\frac{\Gamma(D-1)}{\Gamma(\frac D2)}\,s_k\Big\},
+\label{T23:dform}
+\end{equation}
+with $T_k$ the Total of column $k$ (Tables, $+\kappa^2$) and $s_k=s_k^{(0)}+s_k^{(1)}\TxxiiiPc$ the local shares. From $\TxxiiiPc=\frac2\epsilon-\frac{\pi^2}6\epsilon$, $\frac{\Gamma(D-1)}{\Gamma(D/2)}=2+(2-\gamma)\epsilon$ and $\frac{\Gamma(D/2)}{D-3}=1-\frac{1+\gamma}2\epsilon$:
+\begin{equation}
+\{\cdots\}=\frac{T(4)+4s^{(1)}(4)}{D-4}+T'(4)-\tfrac{1+\gamma}2T(4)+2s^{(0)}(4)+4s^{(1)\prime}(4)+(4-2\gamma)s^{(1)}(4)+\order{D-4}.
+\label{T23:laur}
+\end{equation}
+The coefficient of $\gamma$ is $-\frac12$ times the residue.
+
+\begin{resultbox}[Corrected $d_i$ (sequential pass), exact in $D$; $d_k=\frac{H^{D-4}}{(4\pi)^{D/2}}\{d_k\}$]
+\small
+\vspace{-6pt}
+\begin{align*}
+\{d_1\}&=\{d_5\}=0,\\
+\{d_2\}&=\tfrac{\Gamma(\frac D2)}{(D-4)(D-3)}\tfrac{D^4-5D^3+4D-24}{4(D-2)(D-1)}+\tfrac{\Gamma(D-1)}{\Gamma(\frac D2)}\Big[\tfrac{D(D-1)}4\TxxiiiPc-\tfrac{D(D-4)}{2(D-2)(D-3)}\Big]\\
+&=\tfrac9{D-4}+\tfrac{143}6-\tfrac92\gamma+\order{D-4},\\
+\{d_3\}&=\tfrac{\Gamma(\frac D2)}{(D-4)(D-3)}\tfrac{2D^6-33D^5+133D^4-174D^3-20D^2+200D-96}{8(D-2)(D-1)}+\tfrac{\Gamma(D-1)}{\Gamma(\frac D2)}\,s_{S_3}
+=\tfrac{265}6+\order{D-4},\\
+\{d_4\}&=-\tfrac{\Gamma(\frac D2)}{(D-4)(D-3)}\tfrac{D^4-9D^3+12D^2-16}{4(D-2)(D-1)}+\tfrac{\Gamma(D-1)}{\Gamma(\frac D2)}\Big[-D\TxxiiiPc+\tfrac{D^2-4D+1}{(D-2)(D-3)}\Big]\\
+&=-\tfrac{10}{D-4}-\tfrac{71}3+5\gamma+\order{D-4},\\
+\{d_6\}&=(D-2)\{d_2\}=\tfrac{18}{D-4}+\tfrac{170}3-9\gamma+\order{D-4},\qquad \{d_{S_7}\}=\{d_{S_9}\}=0 .
+\end{align*}
+Residues: $d_2$: $T(4)+4s^{(1)}(4)=-3+12$; $d_3$: $-48+48=0$; $d_4$: $6-16$. The finite parts belong to bookkeeping (L) of Sec.~\ref{sec:T23:slot} with the local parts \eqref{T23:loc}; they are absorbed by $\Delta c_i$.
+\end{resultbox}
+The step check gives, from the printed inputs: $\{d_2\}=-\frac{55}{3\epsilon}-\frac{65}9+\frac{55}6\gamma$, $\{d_3\}=-\frac{74}{3\epsilon}-\frac{292}9+\frac{37}3\gamma$, $\{d_4\}=\frac{95}{6\epsilon}+\frac{67}{18}-\frac{95}{12}\gamma$ and $\{d_6\}=-\frac{62}{3\epsilon}-\frac{142}9+\frac{31}3\gamma$. In addition there are $\{S_7\}=-\frac1\epsilon+1+\frac\gamma2$ and $\{S_9\}=-\frac4\epsilon+3+2\gamma$ from the Table XIX $(1/y)^{D-1}$ term.
+
+\subsubsection{Shift symmetry}
+\label{sec:T23:shift}
+In the rescaled frame the kinetic sector uses only the vertices of $-\frac12\sqrt{-\tilde g}\tilde g^{\mu\nu}\partial_\mu\tilde\phi\partial_\nu\tilde\phi$: the cubic \eqB{21} and the quartic \eqB{14}. They are invariant under $\tilde\phi\to\tilde\phi+c$ in any $D$, and dimensional regularization keeps this. The divergent local part must then be cancelled by shift-symmetric counterterms. $P_1$, $P_2$, $P_4$ of \eqB{131}, \eqB{135} are shift symmetric; $P_3=\frac12c_3\kappa^2H^4\tilde\phi^2a^2$ is not. Hence \tD
+\begin{equation}
+\operatorname{Res}_{D=4}d_3\big|_{\rm kinetic}=0 .
+\label{T23:shift}
+\end{equation}
+\texttt{check\_shift.py} finds:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item The T13 4-point kernel annihilates constants exactly in $D$: with $S_2(\ln a)=(1-D)S_3$, $S_6(\ln a)=S_3$ and $S_4(\ln a)=0$, its $\ln(aa')$ terms give $+\frac{D(D-1)}4S_3$, which cancels its $-\frac{D(D-1)}4H^2a^2$. The T15 logarithm kernel annihilates constants as well.
+\item Corrected: residue of $d_3$ $=T_{S_3}(4)+4\cdot[2mC_A](4)=-48+48=0$. This cancellation between the Tables and the T16-14 addition tests T17's Totals and T16-14 together.
+\item Printed: residue $-\frac{74}3$ from the printed inputs, $-\frac{76}3$ in \eqB{155}. The printed \eqB{57}, \eqB{67} and local \eqB{72} also fail on constants. They leave $\frac{D-3}4S_3$, $(6\TxxiiiPc+4)S_3$ at $D=4$, and $(-3-12\ln a)S_3$, consistent with T13-7, T14-1 and T15-3.
+\item The hybrid reading of Sec.~\ref{sec:T23:slot} would give a residue of $-48$.
+\end{itemize}
+Only the pole is constrained. The finite $d_3=\frac{265}6$ is compensated by the nonlocal part acting on constants, which is not checked here (that involves infrared-sensitive integrals).
+
+\subsubsection{Counterterms and the corrected \texorpdfstring{\eqB{152}}{(B.152)}}
+\label{sec:T23:152}
+With $\partial^2=a^2\square+(D-2)Ha\partial_0$ and $d_6=(D-2)d_2$, the kinetic regulated result is \tD
+\begin{equation*}
+-i\tilde M^2_{\rm regK}=i\kappa^2\big[d_2H^2\partial^\mu\partial_\mu+d_3H^4a^2+d_4H^2\nabla^2\big]\TxxiiiD+\text{(nonlocal: Table VI, T24)}+\order{D-4},
+\tag{B.152$'$}
+\end{equation*}
+with no $\ln(aa')$ line. Its local part is $i\kappa^2[d_2V[P_2]+d_3V[P_3]+d_4V[P_4]]\TxxiiiD$, built from the corrected vertices. The choice $c_1=\Delta c_1$, $c_2=-d_2+\Delta c_2$, $c_3=-d_3+\Delta c_3$, $c_4=-d_4+\Delta c_4$ (vertices added) leaves only $i\kappa^2\sum_k\Delta c_kV[P_k]\delta^4$ plus the nonlocal part. No divergent $c_3$ is needed. There is no counterterm-independent local $H^3a\partial_0$ or $\ln(aa')$ term, so the kinetic sector contributes no physical local term.
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T23:comp}
+P = printed; S = derived from the printed inputs (step check); C = derived from the corrected inputs. NEW means $P\neq S$; INH means $S\neq C$ (inherited from the ledger items named). Values at $D=4$ unless stated; the exact forms are in \texttt{compare\_seq.txt}.
+\begingroup
+\small\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+item & P & S & C & status\\
+\midrule
+\endhead
+\eqB{151} $S_1$, $S_2$, $S_5$ & as (B.151$'$) & $=$P & $=$S & confirmed\\
+\eqB{151} ``$H^2a^2\square^2$'' & extra $H^2$ & $a^2\square^2$ & $=$S & NEW (typo)\\
+\eqB{151} $S_4$ & $\frac D{D-1}$ & $-\frac{D^2}{D-1}$ & $=$S & NEW\\
+\eqB{151} $S_6$ & $-\frac{D(D-2)}{D-1}$ & $\frac{D(D-2)^2}{2(D-1)}$ & $=$S & NEW\\
+\eqB{151} $S_3$ & $1$ & $-\frac{D^3(D-2)}{16(D-1)}$ & $=$S & NEW (typo)\\
+III $\alpha$; IV $\alpha$, $\beta_2$ ($S_1$); IV $\alpha$ ($S_2$); V $\beta_2$, $\delta$ ($S_4$); V $\alpha$, $\beta_2$ ($S_5$); V $\delta$, $\epsilon_1$ ($S_9$) & & $=$P & $=$S & confirmed\\
+III $\beta_2$ & $\frac73$ & $1$ & $-3$ & NEW; INH (T17-1)\\
+III $\gamma_1$ (folded) & $38$ & $-38$ & $-\frac{145}3$ & NEW; INH (T17-2, T17-3)\\
+III $\gamma_2$ (folded) & $-11$ & $-9$ & $6$ & NEW; INH (T16-10, T17-3)\\
+III Total & $-\frac{148}3$ ($\neq$ row sum) & $-\frac{146}3$ & $-48$ & NEW; INH\\
+IV $\beta_2$ ($S_2$) & $\frac{13}3$ & $-\frac{13}3$ & $-\frac{25}3$ & NEW; INH (T17-1)\\
+IV $\gamma_1$ ($S_2$, folded) & $3$ (differs in $D$) & $3$ & $\frac{16}3$ & NEW; INH\\
+IV $\gamma_2$ ($S_2$, folded) & $-1$ & $-1$ & $0$ & INH (T16-10)\\
+IV Total ($S_2$) & $\frac{19}3$ & $-\frac73$ & $-3$ & NEW; INH\\
+V $\alpha$ ($S_4$) & $\frac43$ & $-\frac{16}3$ & $=$S & NEW (from \eqB{151})\\
+V $\epsilon_1$ ($S_4$) & $\frac83$ & $-\frac43$ & $-\frac23$ & NEW; INH (T17-3)\\
+V $\epsilon_2$ ($S_4$) & $-\frac43$ & $-\frac83$ & $-6$ & NEW; INH (T16-10, T16-12)\\
+V $\epsilon_3$ row & absent & $\frac12$, $-1$, $-4$ & $\frac{28}3$ ($S_4$ only) & NEW (typo); INH (T17-4)\\
+V Total ($S_4$) & $\frac{34}3$ ($\neq$ row sum) & $-\frac16$ & $6$ & NEW; INH\\
+V $\nabla^2\square$ ($\delta$, $\epsilon_1$) & $\mp\frac23$ & $\pm\frac23$ & $=$S & NEW (sign typo)\\
+V Totals $S_5$, $S_7$, $S_9$ & $0,0,0$ & $0,-1,-4$ & $0,0,0$ & $S_7$, $S_9$: P $=$ C\\
+$S_6$ column & absent & Total $-\frac{14}3$ & $-6$ & INH (T10-4)\\
+\eqB{152} $\ln(aa')$ coefficients & $\frac{11}4,\frac{11}2,-6,-\frac32$ & $=$P & $0,0,0,0$ & INH (T13-7b, T15-3)\\
+\eqB{152} $\ln(aa')$ prefactor & $\frac{i\kappa^2}{(4\pi)^2}$ & $\frac{i\kappa^2}{8\pi^2}$ & (no line) & NEW\\
+\eqB{152} local structure & no $S_6$ & $d_6$ & $d_6=(D-2)d_2$ & INH (T10-4)\\
+\eqB{153}, \eqB{157} & $0$, $0$ & $0$, $0$ & $0$, $0$ & confirmed\\
+\eqB{154} bracket & $\frac{83}9$ & $-\frac73$ & $-3$ & NEW; INH\\
+\eqB{154} shares & $-2$; $\frac{D(D-5)}4-C_A$ & $=$P & $s_{S_2}$ & INH (T13-7a, T16-14)\\
+\eqB{154} Laurent & $-\frac{61}{9\epsilon}-\frac{989}{54}+\frac{61}{18}\gamma$ & $-\frac{55}{3\epsilon}-\frac{65}9+\frac{55}6\gamma$ & $\frac9\epsilon+\frac{143}6-\frac92\gamma$ & NEW; INH\\
+\eqB{155} bracket & Table III Total & $-\frac{146}3$ & $-48$ & NEW (via Table III); INH\\
+\eqB{155} constant & $-\frac92$ & $+4$ & $s_{S_3}$ & NEW; INH (T14-1, T16-14)\\
+\eqB{155} Laurent & $-\frac{76}{3\epsilon}-\frac{919}{18}+\frac{38}3\gamma$ & $-\frac{74}{3\epsilon}-\frac{292}9+\frac{37}3\gamma$ & $\frac{265}6$ & NEW; INH\\
+\eqB{156} bracket & Table V Total & $-\frac16$ & $6$ & NEW (via Table V); INH\\
+\eqB{156} Laurent & $\frac{82}{3\epsilon}+\frac{67}{18}-\frac{41}3\gamma$ & $\frac{95}{6\epsilon}+\frac{67}{18}-\frac{95}{12}\gamma$ & $-\frac{10}\epsilon-\frac{71}3+5\gamma$ & NEW; INH\\
+\eqB{154}--\eqB{156} second forms & see text & & & NEW\\
+$\gamma$ coefficients & $\frac{205}{18},\frac{98}3,-\frac{65}3$ & $\frac{55}6,\frac{37}3,-\frac{95}{12}$ & $-\frac92,0,5$ & NEW; INH\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Diagnostics of the new errors (\texttt{compare\_seq.py}).}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item The printed Table III Total equals $\alpha+\beta_2-\gamma_1+\gamma_2$ of the printed entries.
+\item The printed $\gamma_1$ row is reproduced (its $S_3$ entry up to sign) if the Table XIII coefficient $t_1$ is multiplied by $m^2=\frac{D^2(D-2)^2}{16}$. The Table III Total then uses the unflipped $S_3$ value. This is a hypothesis that fits the numbers.
+\item No single Table XII $t_2$ reproduces both printed $\beta_2$ entries, and $t_2\to-t_2$ does not either. The $\beta_2$ slip is not traced.
+\item The printed $\epsilon_2$ entry corresponds to $t_2^{\epsilon_2}=-\frac{D(D-2)}{128(D-1)}$, i.e.\ $D$ in place of $2D^2-7D+4$.
+\item The printed Table V $S_4$ Total equals the row sum with $\epsilon_1$ entry $-\frac{D(D^2-7D+4)}{4(D-1)}$, i.e.\ $4\leftrightarrow D$ relative to the printed entry; that value is still $\neq$ S.
+\item The bracket of \eqB{154} is not the printed Table IV Total: $+3D^4$ and $(D-1)^3$ instead of $-3D^4$ and $(D-1)^2$.
+\item The constant $-\frac92$ of \eqB{155} is the sum of the $S_6$ constants of \eqB{57} ($-\frac12$) and \eqB{67} ($-4$). The $S_3$ constant of \eqB{67} is $+4$: the two structures were conflated.
+\item Second forms: those of $d_2$ and $d_4$ are the first forms expanded with $\Gamma(D-1)/\Gamma(D/2)\to\Gamma(D-1)$ (finite parts off by $\mp8(1-\gamma)$). That of $d_3$ has the residue $-\frac{248}3$ against its first form's $-\frac{76}3$; it would need a Table III bracket $-\frac{320}3$, which no input gives.
+\item Euler's constant: the printed first forms give $\frac{61}{18},\frac{38}3,-\frac{41}3$; the printed $\frac{205}{18},\frac{98}3,-\frac{65}3$ follow the second forms.
+\end{itemize}
+
+% ===================================================================
+\subsection{Code checks}
+\label{sec:T23:code}
+All scripts are in \Txxiiicode{} (sympy 1.14, mpmath 1.3), with outputs in \texttt{expected\_output/}. They are separate from the analytic work and were run one at a time.
+\begingroup\sloppy
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \tC\ \texttt{check\_independent.py} (independent method, about 2\,min). For each of the ten operators, the local distribution $\TxxiiiN[t_1\TxxiiiK(\frac{8}{D-2}\frac\square{H^2}-8)+t_2\TxxiiiK16(D-2)](a^{-D}\delta^D)$ is acted on by the explicit operator pieces in conformal coordinates ($D$ symbolic). The result is paired with a test function and decomposed into the structures. The script uses neither \eqB{148}--\eqB{150} nor \eqref{T23:PQ}, and its inputs are re-typed. Result: \texttt{ALL AGREE: True} for the printed and for the corrected Totals.
+\item \tC\ \texttt{check\_identities.py}: \eqB{148}--\eqB{150} on test functions; pointwise \eqB{138} at $D=3,4$; \eqB{140}--\eqB{142}; the $\delta$ coefficients \eqB{142}$\to$\eqB{146}; \eqref{T23:NK}. All \texttt{True}.
+\item \tC\ \texttt{check\_symmetry.py}: all derived rows and Totals (both input sets) and the corrected local shares are symmetric. The Totals without the $S_6$ column are not; nor are the printed rows that have $S_2$ or $S_5$, the printed \eqB{151}, the pole part of \eqB{57}, or \eqB{133}.
+\item \tC\ \texttt{check\_slot.py}: the slot table of Sec.~\ref{sec:T23:slot}; it also re-derives both normalization factors. \texttt{ALL SLOT POLES CANCEL: True}.
+\item \tC\ \texttt{check\_shift.py}: Sec.~\ref{sec:T23:shift}; \texttt{SHIFT SYMMETRY CHECKS PASS: True}.
+\item \tC\ \texttt{check\_laurent.py}: every residue and finite part (step $d_i$, corrected $d_i$, printed first and second forms) is reproduced numerically at 50 digits, by Richardson extrapolation from $D=4\pm10^{-6}$ and $4\pm2\cdot10^{-6}$; all differences are below $10^{-15}$. \texttt{derived.py} also checks \eqref{T23:laur} against sympy series.
+\item The remaining scripts: \texttt{derived.py} provides \texttt{assemble(inputs)} for both input sets and \texttt{corrected\_outputs()}; \texttt{compare\_seq.py} gives the comparison and diagnostics above; \texttt{corrected\_inputs.py} holds the corrected inputs, whose transcription was compared with T17's own code in the scratch area (all 90 entries identical).
+\end{itemize}
+\endgroup
+Limitations: the identities are exact in $D$ except the numerical Laurent check. The corrected Totals, \eqB{57}$'$, the addition and the logarithm part are taken from T17, T13, T16 and T15; only the $H^2a^2$ part of the addition was re-derived. The shift-symmetry test constrains only the pole of $d_3$.
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T23:verdicts}
+\begingroup
+\small\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+target & verdict & evidence\\
+\midrule
+\endhead
+Method of \eqB{151} (localize the Total, then (148)--(150)) & confirmed & identity route and independent test-function route agree for all rows\\
+\eqB{151}: prefactor, $S_1$, $S_2$, $S_5$ & confirmed & (B.151$'$)\\
+\eqB{151}: ``$H^2a^2\square^2$''; $S_3$ ``$1$'' & typo (new, T23-1) & dimension; Table III has the correct $S_3$\\
+\eqB{151}: $S_4$, $S_6$ & absorbable (new, T23-1) & $P_\alpha\cdot2n$, $P_\alpha\cdot4n^2$ in place of $P_\alpha\cdot4n(n-1)$, $P_\alpha\cdot4n^3$\\
+Tables III--V: 11 entries & confirmed & Sec.~\ref{sec:T23:comp}\\
+Tables III--V: $\beta_2$, $\gamma_1$, $\gamma_2$, $\epsilon_1$, $\epsilon_2$ entries; III and V Totals & absorbable (new, T23-2); inherited (T16, T17) & not from the printed Totals; Totals $\neq$ row sums; counterterm columns\\
+Table V $\nabla^2\square$ signs & typo (new, T23-3) & both reversed; Total unaffected\\
+Missing $\epsilon_3$ row & typo (new, T23-3) & dropped part spurious (T17-4); corrected row from $t_2$ (inherited)\\
+Table V zero Totals ($S_5$, $S_7$, $S_9$) & confirmed & true for the corrected Totals\\
+Omitted $S_6$ column / $d_6$ & inherited (T10-4) & corrected $d_6=(D-2)d_2$\\
+\eqB{152}: $\ln(aa')$ prefactor & substantive (new, T23-4) & $i\kappa^2/(8\pi^2)$ from the printed inputs; the corrected line is zero\\
+\eqB{152}: $\ln(aa')$ coefficients & inherited (T13-7b, T15-3) & corrected: $0$ at $D=4$\\
+\eqB{153} $d_1=0$, \eqB{157} $d_5=0$ & confirmed & both input sets\\
+\eqB{154} bracket & absorbable (new, T23-5) & $\neq$ printed Table IV Total\\
+\eqB{155} constant $-\frac92$ & absorbable (new, T23-5) & $S_6$ constants put in $d_3$\\
+\eqB{154}--\eqB{156} second forms, $\gamma$ coefficients & absorbable (new, T23-6) & expansion slips; $d_3$ pole inconsistent\\
+\eqB{154}--\eqB{156} values & inherited (T10-4, T13-7, T14-1, T15-3, T16-10..14, T17-1..5) & corrected values in the result box\\
+Sign of the Tables in \eqB{152}--\eqB{157} & convention (confirmed) & $+\kappa^2$ as T16-6: \eqB{155}, \eqB{156} contain the Table III, V Totals with $+$\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ===================================================================
+\subsection{Inherited versus new errors (sequential pass)}
+\label{sec:T23:inherited}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inherited, not counted again.}
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item The Totals of Tables XI--XX (T16-10 to T16-13, T17-1 to T17-5) change the entries of Tables III--V and the brackets of $d_2$, $d_3$, $d_4$.
+\item \eqB{57} (T13-7a--c): the poles of $d_2$, $d_4$, the $S_6$ pole and the $\ln(aa')$ terms.
+\item \eqB{67} (T14-1, T14-2) and the double counting of the inner $\delta$ (T16-14): the $S_3$ share and the constants of $d_2$, $d_4$.
+\item \eqB{72} (T15-3): the $\ln(aa')$ terms.
+\item The omitted $S_6$ column and $d_6$, and \eqB{133} (T10-4, T10-5).
+\end{itemize}
+\item \textbf{Withdrawn or revised first-draft verdicts.}
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item The ``surviving divergent $H^3a\partial_0$'' and the ``substantive'' verdict on the local part of \eqB{152} came from the printed \eqB{57}. They are inherited from T13-7a: with (B.57$'$) nothing survives.
+\item The first draft's variants used first-draft T17 values (e.g.\ a doubled Table XI Total, $d_1\neq0$); these are replaced by the sequential inputs, which give $d_1=d_5=0$.
+\item The missing $\epsilon_3$ row, called ``convention'' in the draft, is a typo: it is inconsistent with the printed Table XIX Total, but harmless after T17-4.
+\end{itemize}
+\item \textbf{New in T23} (ledger T23-1 to T23-6):
+\begin{itemize}[leftmargin=10pt,itemsep=0pt]
+\item T23-1: \eqB{151};
+\item T23-2: Tables III--V entries and Totals;
+\item T23-3: Table V $\nabla^2\square$ signs and the missing $\epsilon_3$ row;
+\item T23-4: the prefactor of the \eqB{152} $\ln(aa')$ line;
+\item T23-5: the \eqB{154} bracket and the \eqB{155} constant;
+\item T23-6: the second forms and $\gamma$ coefficients.
+\end{itemize}
+Only T23-4 concerns a non-absorbable quantity. Its effect is superseded: the corrected line it multiplies is zero.
+\end{itemize}
+
+% ===================================================================
+\subsection{Reader flags concerning T23: rulings}
+\label{sec:T23:flags}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{(151) local part vs (149).} Confirmed in full: $S_4=-\frac{D^2}{D-1}$, $S_6=\frac{D(D-2)^2}{2(D-1)}$, $S_3=-\frac{D^3(D-2)}{16(D-1)}$, and ``$H^2a^2\square^2$'' should read $a^2\square^2$ (T23-1).
+\item \emph{Table row sums vs printed Totals.} Confirmed: III $=\alpha+\beta_2-\gamma_1+\gamma_2$; V ($S_4$) corresponds to $\epsilon_1=-\frac{D(D^2-7D+4)}{4(D-1)}$; IV rows and Total agree (T23-2).
+\item \emph{Low-confidence localization of Tables XVI, XVII.} Confirmed: both $\nabla^2\square$ entries have reversed signs, and the $\epsilon_1$ $S_4$ entry is $-\frac{D^3+D^2-20D+16}{4(D-1)}$ from the printed Total ($-\frac{D^3-18D+16}{4(D-1)}$ from the corrected one).
+\item \emph{Factor 2 in the $\ln(aa')$ coefficients of (152)/(174).} Confirmed for (152) (T23-4); (174) is T27's. Both input lines carry $i\kappa^2/(8\pi^2)$. The corrected kinetic line is zero (T13-7b, T15-3).
+\item \emph{Divergent $H^3a\partial_0\delta$ terms not collected; $-\frac92$ in (155).} The omission is T10-4 (inherited). With the corrected inputs $d_6=(D-2)d_2$ exactly, and $V[P_2]$ removes it. The $-\frac92$ is confirmed as the sum of the two $S_6$ constants (T23-5). The $+4$ of \eqB{67} is itself spurious (T14-1).
+\item \emph{Bookkeeping of the $d_i$} ((154) bracket, (155) second-form residue, $\gamma$ coefficients). All confirmed (T23-5, T23-6). The second forms of $d_2$, $d_4$ are traced to $\Gamma(D/2)\to1$ in $\Gamma(D-1)/\Gamma(D/2)$. Items on (162)--(169) belong to T25 and T27.
+\item \emph{$\ln(aa')$ terms do not cancel.} For the local kinetic terms: with (B.57$'$) and T15's local part they cancel exactly ($\order{D-4}$), as in KW07. The paper's survival is inherited (T13-7b, T15-3).
+\item \emph{The paper's ``nontrivial checks'' are weak.} Agreed for $d_5=2(D-2)d_1$ (a symmetry identity, T10-5) and for the zero Totals of Table V (insensitive to the $\nabla^2\square$ sign). The kinetic $d_1=0$ holds for both input sets: the Table XI tension is resolved by T16-8, coefficient 1. A stronger test is the vanishing $d_3$ pole (Sec.~\ref{sec:T23:shift}); the printed result fails it.
+\item \emph{Overall sign of the normal parts.} The tables correspond to $+\kappa^2$ (T16-6). Sec.~V of \PB\ used it: \eqB{155}, \eqB{156} contain the Table III, V Totals with $+$ sign. No effect.
+\item \emph{Distributional content of external operators acting on $1/y$ terms (double counting).} In the paper's bookkeeping (L), the $1/y$ terms give no separate local terms, and the slot as a whole gives no pole (Sec.~\ref{sec:T23:slot}). The double counting that does occur is the inner $\delta$ \eqB{67} added on top of rows that already contain it (T16-14, inherited). Keeping only the $\delta$ terms of $\square$ on the propagator power would double count in the opposite direction.
+\item \emph{(147) unused.} True for the kinetic sector, with printed and corrected Totals alike: no $(1/y)^D$ term.
+\item \emph{Equation-level typo (151) $H^2a^2\square^2$.} Confirmed (T23-1).
+\item \emph{Extra local terms in (64), (66).} T14-1 (inherited); their $S_3$ share in \eqB{155} is spurious. The correct addition is T16-14's.
+\end{itemize}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T23:record}
+\begingroup\sloppy
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item First draft (printed inputs). The analytic derivation \eqref{T23:NK}--\eqref{T23:symrel} and the step-check rows were re-checked in this pass. The localization formulas were re-derived by hand, and the $\alpha$ and $\beta_2$ rows done again by hand. \texttt{check\_independent.py} was re-run.
+\item Re-rendered pp.~8--10, 21--24 (200\,dpi) and Tables III--V and (153)--(157) at 400\,dpi; re-read the Totals of Tables XIII, XIV. All transcriptions confirmed.
+\item Read the ledger and the corrected outputs of T09, T10, T13--T17. Re-typed the corrected inputs and compared them with T17's code (all identical).
+\item Re-derived the $H^2a^2$ part of the T16-14 addition from the $\beta_1\to\gamma_1{\rm Bop}$ conversion.
+\item Corrected assembly, slot analysis, shift-symmetry test, comparison and numerical Laurent checks (\texttt{derived.py}, \texttt{check\_slot.py}, \texttt{check\_shift.py}, \texttt{compare\_seq.py}, \texttt{check\_laurent.py}).
+\item The shift-symmetry argument was found in this pass; it confirmed bookkeeping (L) independently of the slot computation.
+\item Only then were the reader flags read and ruled on.
+\end{enumerate}
+\endgroup

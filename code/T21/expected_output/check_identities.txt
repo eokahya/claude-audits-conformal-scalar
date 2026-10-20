@@ -1,0 +1,36 @@
+(a) d0, d0p, Lap, Box (B 55) of t21lib vs explicit coordinates, D=4              OK
+(a) AB engine structure functions reproduce T34, T56, D=4                        OK
+(a) d0, d0p, Lap, Box (B 55) of t21lib vs explicit coordinates, D=5              OK
+(a) AB engine structure functions reproduce T34, T56, D=5                        OK
+(a) d0, d0p, Lap, Box (B 55) of t21lib vs explicit coordinates, D=9/2            OK
+(a) AB engine structure functions reproduce T34, T56, D=9/2                      OK
+(b) d0 G + d0p G = 0 for G = (aa')^(D/2-1) y^(1-D/2), D=4                        OK
+(b) d0 G + d0p G = 0 for G = (aa')^(D/2-1) y^(1-D/2), D=9/2                      OK
+(c) Box f(y) = (4y-y^2) f'' + D(2-y) f' and Box' f(y) = Box f(y), D=4            OK
+(c) Box f(y) = (4y-y^2) f'' + D(2-y) f' and Box' f(y) = Box f(y), D=9/2          OK
+(d) d0^2[a^m phi] = a^m[-a^2 Box + Lap + m(m+1) a^2] phi, D=4                    OK
+(d) d0^2[a^m phi] = a^m[-a^2 Box + Lap + m(m+1) a^2] phi, D=5                    OK
+(d) d0^2[a^m phi] = a^m[-a^2 Box + Lap + m(m+1) a^2] phi, D=9/2                  OK
+(e) (B 73) and (B 74), D=4                                                       OK
+(e) (B 83) at H = 1 (generic n), D=4                                             OK
+(e) (B 86), (B 87), (B 121) for (0;jj) and (0;00), y-derivatives, D=4            OK
+(e) (B 73) and (B 74), D=9/2                                                     OK
+(e) (B 83) at H = 1 (generic n), D=9/2                                           OK
+(e) (B 86), (B 87), (B 121) for (0;jj) and (0;00), y-derivatives, D=9/2          OK
+(f) (aa')^m (a^2+a'^2)^2 h = eps2 I^2[h]/4 - gamma2[(y-2)h + (D-1)I[h]/2], D=4   OK
+(f) (aa')^m (a^2+a'^2)^2 h = eps2 I^2[h]/4 - gamma2[(y-2)h + (D-1)I[h]/2], D=9/2 OK
+(g) T5 = T3 - a'^2 d0[d0 G Box X] - (D-2) a' d0[d0 G d0' X], D=4                 OK
+(g) T5 = T3 - a'^2 d0[d0 G Box X] - (D-2) a' d0[d0 G d0' X], D=9/2               OK
+(i) d0^2 d0'^2[(aa')^m J] = (alpha - delta + zeta - 2m(m+1) beta1 + m(m+1) eps2 + m^2(m+1)^2 gamma1) J, D=4 OK
+(i) d0^2 d0'^2[(aa')^m J] = (alpha - delta + zeta - 2m(m+1) beta1 + m(m+1) eps2 + m^2(m+1)^2 gamma1) J, D=9/2 OK
+    T3, i Delta_A: Sum (113)-(120) = -4*(D - 2)/(D - 3) ; (104) gives -4*(D - 2)/(D - 3)
+    T3, i Delta_C: Sum (113)-(120) = 4/(D - 3) ; (104) gives 4/(D - 3)
+    T4, i Delta_A: Sum (113)-(120) = -4*(D - 2)/(D - 3) ; (104) gives -4*(D - 2)/(D - 3)
+    T4, i Delta_C: Sum (113)-(120) = 4/(D - 3) ; (104) gives 4/(D - 3)
+    T5, i Delta_A: Sum (113)-(120) = 4*(D - 1)/(D - 3) ; (104) gives 4*(D - 1)/(D - 3)
+    T5, i Delta_C: Sum (113)-(120) = -4*(D - 1)/(D - 3) ; (104) gives -4*(D - 1)/(D - 3)
+    T6, i Delta_A: Sum (113)-(120) = 4*(D - 1)/(D - 3) ; (104) gives 4*(D - 1)/(D - 3)
+    T6, i Delta_C: Sum (113)-(120) = -4*(D - 1)/(D - 3) ; (104) gives -4*(D - 1)/(D - 3)
+(h) 3rd-6th terms of (B 104) = sum of (B 113)-(B 120)                            OK
+
+ALL OK

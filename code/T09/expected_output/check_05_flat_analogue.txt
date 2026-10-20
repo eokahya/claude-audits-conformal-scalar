@@ -1,0 +1,7 @@
+(a) flat add-zero identity exact in D: True
+    (check Lap r^(2-D) = -(D-2) Omega delta on phi: <r^(2-D), Lap phi> = -4*pi**(D/2)/gamma(D/2 - 1)  = -(D-2) Omega: True )
+(b) r^(-2(D-1)) = Lap r^(-2(D-2))/(2(D-2)^2): True
+    r^(-2D) = Lap r^(-2(D-1))/(2D(D-1)):     True
+(c) (112): residue of <r^(-2m),phi> = -2*pi**2,  from dS local term = -2*pi**2: True
+(c) (113): residue of <r^(-2m),phi> = 2*pi**2,  from dS local term = 2*pi**2: True
+(c) (114): residue of <r^(-2m),phi> = -pi**2,  from dS local term = -pi**2: True

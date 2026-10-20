@@ -1,0 +1,312 @@
+% G03 -- global test of Paper B's kinetic-kinetic 3-point part: appendix Tables XI-XX and Table VI
+% Paper B = arXiv:1704.05880v3: (13) p. 3; (14), (21), (22) pp. 4; (40)-(48) pp. 6-7; (55)-(63) pp. 8; (72), (75),
+%   Table I pp. 10-11; (84)-(103) pp. 12-13; (152), Table VI pp. 22-23; Tables XI-XX pp. 32-36.
+% Code: code/G03/ (check_engine.py, check_G03a.py, check_G03b.py; run one at a time)
+\providecommand{\GzThU}{U}
+\section{G03: Global test of the kinetic--kinetic part of Paper B (Tables XI--XX and Table VI)}
+\label{G03:sec}
+
+\subsection{Summary}
+\label{G03:summary}
+
+\begin{resultbox}[G03 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item[(a)] \emph{Appendix test.} The brute-force normal part of the nine terms of \eqB{62} is compared, at $x\neq x'$, with $\sum_XX[f_X]$ built from the rows of Tables XI--XX, group by group and in total. Inputs: generic powers $A,B,C=y^{q}$ and $F=y^{p}$, at $D=4$ and $D=5$. Rows: the printed ones and the ledger ones, with both header signs $\pm C_C$.
+  \item[(b)] \emph{Table~VI test at $D=4$.} The kinetic 3-point self-mass is evaluated directly from the definition \eqB{13} with the vertex of the printed Lagrangian \eqB{21}, with the actual propagators including $k\ln(aa')$. It is compared with Table~VI in four versions: Table~I's $12\ln x$ included (b1); omitted, as printed (b2); Table~I recomputed with $y$-derivatives (b3); and the ledger Table~I (b4). The ledger Table~VI is the baseline.
+  \end{itemize}
+  The engine, the transcriptions and the points are new. Everything is exact rational arithmetic.
+\item \textbf{(a) The ledger rows are exact; the printed rows fail in every group.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The T16 rows with header $-C_C$ reproduce all four groups exactly (residual $0$) in all 12 cases ($D=4,5$; two $F$ powers; three points). The total ratio is exactly $+1$, i.e.\ $-i\tilde M^2_{\rm normal}=+\kappa^2\sum_XX[f_X]$ (T16-6).
+  \item With $+C_C$ the ledger rows fail (residual $2.0$--$2.3$; T16-7).
+  \item The printed rows fail in every group, literally and under every misprint or glyph reading tried. Group residuals range from $0.03$ to $4\times10^2$; totals from $2.4$ to $3.5\times10^2$, with ratios between $-344$ and $+300$ whose sign varies from point to point.
+  \item The exact identifications of T16-11 (printed $C_A^{-1}$ part $+$ missing $n_0$ terms) and T16-12 (printed $f(B)$ $-$ $n_0$ combination) both reproduce the brute force exactly, 12/12. They hold only with the glyph reading $I$ (Table XVIII) and the readings $\frac12$ (XIII) and $y[BF']$ (XVIII).
+  \end{itemize}
+\item \textbf{(b) The direct kernel.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Route \eqB{13}$+$\eqB{21}, route \eqB{62}, and T24's closed form $-H^4[384p^3/y^3+1920p^2(a-a')^2/y^4]$ agree exactly. The constant of $i\Delta_A$ drops out.
+  \item New: the three $1/y$ pieces cancel exactly, so the kernel comes only from the $-2\ln y$ of $i\Delta_A$ and from $k\ln(aa')$.
+  \item The ledger Table~I (T15) equals the direct $k\ln(aa')$ part exactly. The printed Table~I fails, and so does the $y$-calculus recomputation of the printed \eqB{72}.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}[G03 in brief (continued)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,start=4]
+\item \textbf{(b) Table VI.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The ledger Table~VI (T24, representation R) and T24's canonical representation equal the direct kernel exactly at all points (ratio $1$).
+  \item All printed versions fail: ratio direct/table b1 $0.20,0.28,0.094$; b2 $0.20,0.28,0.092$; b3 $0.21,0.30,2.9$; b4 $0.53,0.32,4.4$.
+  \item Every printed version keeps a nonzero coefficient of $\ln(y/4)$. So the $\ln x/x$ entries themselves are inconsistent, whatever is done with Table~I or the $1/x$ entries.
+  \item Ablations of the ledger table show that T24-6 (dropped logarithms), T24-4 (new row) and T15-4 (Table~I) are each necessary.
+  \end{itemize}
+\item \textbf{Ledger.} Nothing is overturned. The entries are confirmed: T14 (62)--(63) (now from the Euler--Lagrange vertex), T16-6, T16-7, T16-10--T16-12, T15-4, T24-1--T24-4 and T24-6, and T24's corrected Table~VI. Refinements are recorded for T16-11/12 (readings pinned), T15-4 and T24 (output (1)). No new discrepancy.
+\end{enumerate}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{G03:goal}
+
+\paragraph{Goal.} The plan entry for G03 asks for two global tests of \PB's kinetic--kinetic 3-point part:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item (a) the appendix test with generic powers at $D=4,5$, as described in the summary;
+\item (b) the Table~VI test at $D=4$, run three ways for Table~I's $12\ln x$, reporting ratios and residuals.
+\end{itemize}
+Our corrected results (the ledger) are the baseline, and the printed versions are reported alongside.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ For the direct side: the definition \eqB{13}; the printed Lagrangian \eqB{21}; the propagator \eqB{40}, \eqB{42}--\eqB{44}, \eqB{45}--\eqB{48}, with the remark below \eqB{48} that the $n$-sums vanish at $D=4$; $i\Delta_{\rm cf}=(aa')^{D/2-1}F$ \eqB{58}; and $y$ \eqB{31}. For part (a) also the nine terms \eqB{62} with \eqB{63}. These are re-derived from \eqB{13}$+$\eqB{21} in \texttt{check\_engine} E6 before use.
+\item \tP\ For the table side:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the operators \eqB{90}--\eqB{100}, with $\Box$ of \eqB{55} and $I$ of \eqB{84} (no integration constant);
+  \item the rows and headers of Tables XI--XX (pp.~32--36);
+  \item Table~I (p.~11) and Table~VI (p.~23);
+  \item \eqB{72} and \eqB{75}, used for version b3.
+  \end{itemize}
+  All were re-read for G03 from 170--300\,dpi renders. Our transcription of the rows agrees entry by entry with T16's, and our reading of Tables~I and VI agrees with T24's.
+\item \tA\ Ledger objects:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the T16 rows, re-typed from the T16 unit brackets $U_1$, $U_2$ ($=U_9$), $U_3{+}U_4$, $U_5$, $U_6{+}U_7$, $U_8$ and building blocks;
+  \item the T16-11 and T16-12 $n_0$ terms;
+  \item T15's Table~I (T15-4);
+  \item T24's corrected Table~VI (representation R, 15 rows), its canonical representation, and the dropped logarithms (T24-6).
+  \end{itemize}
+\item Not used on the direct side: any row, Total, identity, Table~I or Table~VI.
+\end{itemize}
+
+\paragraph{Conventions.} \tA\
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Background and frame: $\eta={\rm diag}(-1,1,\dots)$, $a=-1/(H\eta)$, $y=aa'H^2(\|\Delta\vec x\|^2-\Delta\eta^2)$. The kernel is the rescaled-frame $\tilde M^2$ (T01) in the definition sign of \eqB{13}.
+\item Units: $\kappa=1$; propagators in units $N=H^2/16\pi^2$; Table~VI's unit $\kappa^2H^4/(4\pi)^4=\kappa^2N^2\equiv\GzThU$.
+\item Variables: $x=y/4$, $\lambda=\ln x/x$, $\omega=1/x$, $p=aa'$, $\sigma=a^2+a'^2$. A Table~VI row $(\text{prefactor})\,\Box^n\nabla^{2m}H^{4-2n-2m}$ acts first on the function of $x$, and the prefactor then multiplies. The $\ln(aa')$ entries occur only in rows without $\Box$, where they commute with the operator.
+\item Row 11 of Table~VI is read as $(aa')^2\nabla^2\Box^2/H^2$ (T24-5); the literal $H^2$ reading is reported as a variant.
+\item Part (a) uses $H=\frac{13}{10}$. Part (b) uses $H=\frac32$ and the three spacelike points of G02 (common $x'$, $a'=\frac65$; $a=2,1,\frac13$; $y=2.547,\,0.543,\,5.153$).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{G03:method}
+
+\paragraph{Exact jets.} \tD\ All derivatives are taken from truncated Taylor polynomials, with exact rational coefficients, in the displacements of the $2D$ coordinates around a rational point.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Bi-jets are truncated at unprimed degree $\le2$ and primed degree $\le2$, which is everything a 3-point term needs.
+\item Uni-jets ($x'$ fixed) are truncated at total degree $\le6$, which covers $\Box^3$ and $\nabla^2\Box^2$.
+\item The building blocks are exact: $y=S/(\eta\eta')$ with $S$ polynomial; $1/\eta$, $(aa')^{s}$ and $\ln(aa')$ as finite series; and $f(y)=\sum_kf^{(k)}(y_0)\delta^k/k!$ with $\delta=y-y_0$.
+\item At $D=5$, $(aa')^{3/2}$ is kept rational by choosing $a,a'$ perfect squares.
+\item \texttt{check\_engine} E1--E2 compares the jets and the operators with plain sympy differentiation and with $\Box f(y)=H^2[(4y-y^2)f''+D(2-y)f']$. All residuals are $0$.
+\end{itemize}
+
+\paragraph{Generic powers without irrational numbers.} \tD\ With $A=y^{q_A}$, $F=y^{p}$, and so on, every term of group $X$ on both sides is $y_0^{q_X+p}$ times a rational number. Every row $f_X$ is a finite sum of powers in $q_X+p+\mathbb Z$. We therefore drop the common factor $y_0^{q_X+p}$ and compare exact rationals group by group. Only the total over groups, which mixes three factors, is formed numerically (30 digits). We take $q_A=-\frac3{11}$, $q_B=-\frac4{13}$, $q_C=\frac29$, and $p=-\frac57$ or $p=1-\frac D2$ (the true power of $F$). No exponent is $-1$, so $I$ never meets a logarithm.
+
+\paragraph{Vertex and definition route.} \tD\ The vertex is not typed by hand. sympy's \texttt{euler\_equations} is applied to
+\begin{equation*}
+\mathcal L_{K3}=-\tfrac12\kappa\,\partial_\mu\phi\,\partial_\nu\phi\big(-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h\big),
+\tag{B.21}
+\end{equation*}
+with $\phi$ and the $h_{ab}$ ($a\le b$) as independent fields. The result has 50 terms at $D=4$ and 80 at $D=5$. It reconstructs exactly and equals $\kappa\,\partial_\mu[(-h^{\mu\nu}+\frac12\eta^{\mu\nu}h)\partial_\nu\phi]$ (E4). Then
+\begin{equation}
+-i\tilde M^2_{\rm 3ptK}(x;x')=i\cdot i\sum_{t,t'}c_tc_{t'}\,
+\partial^{\alpha_t}\partial'^{\alpha_{t'}}\big\langle h_{a_tb_t}(x)h_{c_{t'}d_{t'}}(x')\big\rangle_0\;
+\partial^{\beta_t}\partial'^{\beta_{t'}}\big\langle\phi(x)\phi(x')\big\rangle_0 ,
+\label{G03:def}
+\end{equation}
+with $\langle h_{ab}h'_{cd}\rangle_0=\sum_I[T^I]_{abcd}\,i\Delta_I$ \eqB{40}, \eqB{42}--\eqB{44}. The sum runs over all components, and the shortcut $\partial'_i=-\partial_i$ is not used. The tensors pass the pair-symmetry test and the flat de Donder sum (E3).
+
+\paragraph{The nine terms of (62).} \tD\ Each term $\partial_\mu\partial'_\nu[X\,\partial_\rho\partial'_\sigma G]$ is expanded by the Leibniz rule from the derivative tables of $X$ and $G=(aa')^{D/2-1}F$. No identity of \PB\ is used, so this is the ``brute-force normal part''. The groups compared are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item term 2 (coefficient $C_A$), against the $C_A$-part of $f_X(A)$;
+\item $-(\text{terms }1{+}3{+}4)$, against the $C_A^{-1}$-marked part;
+\item terms $5$--$8$, against $f_X(B)$;
+\item term 9 (coefficient $-C_C$ in \eqB{62}), against $f_X(C)$ with header $\pm C_C$.
+\end{itemize}
+
+\paragraph{Row versions for (a).} \tA\
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item L: the ledger rows, header $-C_C$.
+\item P0: the printed rows literally, with the printed header $+C_C$. The C rows are the $C_A$-rows with $A\to C$, as printed (Table~XIX prints the letter $A$ in its C row).
+\item P1: P0 with $-C_C$ and the misprint readings: XI factor $2\to1$ (T16-8), XIII $f(B)$ $\frac14\to\frac12$ (T16-13), XVIII $y[BF]\to y[BF']$ (T16-9).
+\item P1g2, P1g3: the broken glyph `$I^{\lceil}[\dots]$' read as $I^2$, in the XVIII $C_A^{-1}$ entry or in the XIX $f(A)$ entry (default reading: $I$).
+\end{itemize}
+
+\paragraph{The $D=4$ functions for (b).} \tD\ In units $N$: $i\Delta_A=4/y-2\ln y+c+2\ln(aa')$ (so $k=2N$), $i\Delta_B=i\Delta_C=4/y$, and $i\Delta_{\rm cf}=aa'\,4/y$, which is \eqB{75}. The kernel is linear in $i\Delta_A$, so the constants $c$, $\ln y_0$ and $\ln(a_0a_0')$ multiply the kernel of a constant $i\Delta_A$. That kernel is computed separately, and it vanishes. The remaining contributions are exact rationals.
+
+\paragraph{Table I recomputed with $y$-derivatives (version b3).} \tD\ At $D=4$, in units $\kappa^2k$ ($k=H^2/8\pi^2$), the printed \eqB{72} contains
+\begin{align*}
+&-15[\tfrac85+L]H^4p^3F+\tfrac92[\tfrac43+L]H^2p^2\nabla^2I[F]-[-\tfrac12+L]H^2p^2\nabla^2[6F+4yF']\\
+&-[-\tfrac12+L]H^2p\,\sigma\nabla^2[2F+2yF']+[-\tfrac12+L]p\nabla^4I[F]-Lp\nabla^4F ,
+\end{align*}
+with $L=\ln(aa')$. Following \eqB{84}, use $y$-calculus with $F=H^2/(4\pi^2y)$: then $yF'=-F$, $\kappa^2kF=2/x\,\GzThU$, and $\kappa^2kI[F]=8\ln y\,\GzThU$, where the constant $8\ln4$ is annihilated by $\nabla^2$. This gives
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+operator & printed Table I & printed (72), $y$-calculus\\
+\midrule
+$p^3H^4$ & $-48/x-30L/x$ & $-48/x-30L/x$\\
+$p^2H^2\nabla^2$ & $12\ln x-10/x+L[9\ln x+20/x]$ & $48\ln x+2/x+L[36\ln x-4/x]$\\
+$p\sigma H^2\nabla^2$ & $-6/x+12L/x$ & $0$\\
+$p\nabla^4$ & $-\ln x+L[2\ln x-2/x]$ & $-4\ln x+L[8\ln x-2/x]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The printed Table~I is reproduced instead with $d/dx$ and $\int dx$ ($yF'\to-4F$, $I[F]\to\frac14\cdot8\ln x$), as T15-4 found. Version b3 replaces the printed Table~I contribution inside Table~VI by the right column; b4 replaces it by T15's Table~I ($p^2H^2\nabla^2$: $4/x$; $p\nabla^4$: $-8\ln x$).
+
+\paragraph{Reading the components.} \tD\ At a point, a table evaluates to $Q+P\,\ell_x+R\,\ell_a+S\,\ell_a\ell_x$, with $\ell_x=\ln(y_0/4)$, $\ell_a=\ln(a_0a_0')$ and $Q,P,R,S$ rational. The direct kernel is a rational function of the coordinates. Equality therefore requires $P=R=S=0$ as functions, which is a criterion independent of the rational part.
+
+% -------------------------------------------------------------------------------------
+\subsection{Results}
+\label{G03:results}
+
+\paragraph{Engine (E6): the definition reproduces (62).} \tC\ Off shell, with the generic powers, at $D=4$ and $D=5$ and two point pairs each (one of them timelike; the identity is algebraic), route \eqref{G03:def} equals $\sum_{i=1}^4c_it_i$, $\sum_{5}^8c_it_i$ and $c_9t_9$ of \eqB{62} exactly. The comparison is separate for $T^A$, $T^B$ and $T^C$, with $c_i=(-1,C_A,-1,-1,1,1,1,1,-C_C)$. This confirms T14's (62)--(63) by a route that starts from the Lagrangian.
+
+\paragraph{Part (a).} \tC\ \texttt{check\_G03a.py}, 12 cases. Table~\ref{G03:tab:a} lists the relative residuals $|{\rm RHS}-{\rm LHS}|/|{\rm LHS}|$ (min--max over cases).
+\begin{table}[ht]
+\centering\small
+\caption{G03 part (a): relative residuals of $\sum_XX[f_X]$ against the brute-force normal part of \eqB{62} ($D=4,5$; $p=-\frac57$ and $1-\frac D2$; three spacelike points each).}
+\label{G03:tab:a}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+rows & term 2 & terms 1,3,4 & terms 5--8 & term 9 & total\\
+\midrule
+L (ledger), $-C_C$ & $\mathbf 0$ & $\mathbf 0$ & $\mathbf 0$ & $\mathbf 0$ & $\mathbf 0$ (ratio $+1$)\\
+L, $+C_C$ & & & & & $2.0$--$2.3$\\
+P0 printed, $+C_C$ & $0.65$--$368$ & $0.033$--$15.6$ & $0.75$--$47$ & $3.7$--$274$ & $5.9$--$345$\\
+P0, $-C_C$ & & & & & $4.0$--$299$\\
+P1 readings, $-C_C$ & $0.088$--$420$ & $0.033$--$15.6$ & $0.16$--$13.9$ & $2.4$--$202$ & $2.4$--$210$\\
+P1g2 (XVIII $I^2$) & & $1.7$--$1345$ & & & $2.6$--$202$\\
+P1g3 (XIX $I^2$) & $0.18$--$339$ & & & & $2.4$--$210$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The ledger rows give exact zeros in every group and case. The total ratio is $+1$ with $-C_C$; with $+C_C$ it is $-1.003$ to $-1.34$.
+\item The ratio of the printed totals to the brute force ranges from $-344$ to $+300$ and changes sign from point to point. No normalization exists.
+\item \textbf{T16-11 identification.} Take the printed $C_A^{-1}$ part (glyph read as $I$) and add $\epsilon_1[n_0(D-1)G_A]$, $\epsilon_3[n_0yG_A']$ and $\zeta[\frac{n_0}2(I^2[AF']-I[G_A])]$. The result reproduces terms $1{+}3{+}4$ exactly, 12/12. With the glyph read as $I^2$ the residual is $0.93$--$1.3\times10^3$.
+\item \textbf{T16-12 identification.} Take the printed $f(B)$ with the readings $\frac12$ (XIII) and $y[BF']$ (XVIII) and subtract the ledger's $n_0\{\dots\}$. The result reproduces terms $5$--$8$ exactly, 12/12. With the literal $\frac14$ the residual is $2\times10^{-3}$--$0.65$; with the literal $y[BF]$ it is $0.2$--$33$.
+\end{itemize}
+
+\paragraph{Part (b): the direct kernel.} \tC\ \texttt{check\_G03b.py}, units $\GzThU$:
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & P1 & P2 & P3\\
+\midrule
+$-i\tilde M^2_{\rm 3ptK}$, \eqref{G03:def} & $-2476.812959746$ & $-27353.78955353$ & $-2.565141939179$\\
+normal part ($i\Delta_A\to4/y-2\ln y$) & $-3001.138$ & $-28137.18$ & $-5.5160$\\
+$k\ln(aa')$ part & $524.3247$ & $783.3865$ & $2.9509$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item The exact values agree with the nine terms of \eqB{62} and with T24's closed form.
+\item The constant of $i\Delta_A$ contributes exactly $0$ by both routes.
+\item The three $1/y$ pieces sum to exactly $0$ at every point, although each is large. $T^A,T^B,T^C$ on $4/y$ give:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item P1: $(-3363.8,\,9967.6,\,-6603.8)$;
+  \item P2: $(-1.307,\,4.742,\,-3.435)\times10^5$;
+  \item P3: $(-3.078,\,7.278,\,-4.200)$.
+  \end{itemize}
+\item The ledger Table~I evaluates to the $k\ln(aa')$ part exactly. The printed Table~I gives $-6861.9$, $-10680$, $-23.80$ and the $y$-calculus printed \eqB{72} gives $-6634.1$, $-5080.8$, $2.655$; both carry nonzero $\ln(aa')$ components.
+\end{itemize}
+
+\paragraph{Part (b): Table VI.} \tC\ Table~\ref{G03:tab:b} lists the results.
+\begin{table}[ht]
+\centering\small
+\caption{G03 part (b): ratio direct$/$table at P1, P2, P3, and the coefficient $P$ of $\ln(y_0/4)$ (must vanish).}
+\label{G03:tab:b}
+\begin{tabular}{@{}llll@{}}
+\toprule
+version & ratio direct/table & $P$ at P1, P2, P3 & $\ln(aa')$ part\\
+\midrule
+b1 printed $+12\ln x$ (Table I included) & $0.2049,\ 0.2810,\ 0.0938$ & $1599,\ 3320,\ 3.23$ & $\neq0$\\
+b2 as printed ($12\ln x$ omitted) & $0.1964,\ 0.2800,\ 0.0924$ & same & $\neq0$\\
+b3 Table I recomputed in $y$ & $0.2088,\ 0.2982,\ 2.915$ & same & $\neq0$\\
+b4 ledger Table I & $0.5266,\ 0.3185,\ 4.390$ & same & $0$\\
+b2 with row 11 literal ($H^2$) & $0.0807,\ 0.0368,\ 0.0649$ & & \\
+\textbf{LR ledger Table VI (rep.\ R)} & $\mathbf{1,\ 1,\ 1}$ \textbf{exact} & $0$ & $0$\\
+\textbf{LC ledger, canonical} & $\mathbf{1,\ 1,\ 1}$ \textbf{exact} & $0$ & $0$\\
+LR without dropped logs (T24-6) & $0.593,\ 0.895,\ 0.253$ & $0$ & $0$\\
+LR with printed Table I & $0.251,\ 0.705,\ 0.0875$ & $0$ & $\neq0$\\
+LR with $y$-calculus printed (72) & $0.257,\ 0.823,\ 0.897$ & $0$ & $\neq0$\\
+LR without the new row (T24-4) & $0.329,\ 0.145,\ 0.314$ & $185,\ 400,\ 0.62$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Attribution of the printed failure (b2).} \tD\ Since LR is exact, b2$-$direct splits into four parts:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item the Table~I error (printed incl.\ $12\ln x$ $\to$ T15);
+\item the omitted $12\ln x$;
+\item the dropped logarithms of T24-6;
+\item a rest, which consists of the localized Totals, the $1/y$ parts and the assembly (T16-10/12, T17, T24-1--T24-4).
+\end{itemize}
+The parts are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item P1: $-10134.2=-7386.2-521.3-1699.5-527.2$;
+\item P2: $-70327.1=-11463.5-339.0-3203.5-55321.2$;
+\item P3: $-25.18=-26.75-0.41-7.57+9.55$.
+\end{itemize}
+None dominates uniformly, and no single correction makes the printed table pass.
+
+% -------------------------------------------------------------------------------------
+\subsection{Analysis}
+\label{G03:analysis}
+
+\paragraph{How the printed versions fare.} \tD\
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Rows of Tables XI--XX.} All three row groups fail pointwise at $D=4$ and $D=5$, both for a generic $F$ and for the true power of $F$. This holds literally and under every misprint or glyph reading. The header sign printed ($+C_C$) is the wrong one, but correcting it does not rescue the C rows, which carry the same errors as the term-2 rows. The paper's overall sign $-\kappa^2$ of \eqB{103} is the opposite of the sign the brute force requires.
+\item \textbf{Table I.} It disagrees with the direct $k\ln(aa')$ part whether read literally or recomputed with $y$-derivatives from the printed \eqB{72}. Both carry $\ln(aa')$ terms that the direct kernel does not have. So the $x$-versus-$y$ calculus alone does not explain Table~I: the errors of the printed \eqB{68}--\eqB{72} (T15-1--T15-3) are also needed. This agrees with T15-4's two independent causes.
+\item \textbf{Table VI.} It fails in all three requested treatments of the $12\ln x$, and also with the ledger Table~I. The ratio direct/table is not constant: $0.09$--$0.53$, and $2.9$--$4.4$ at P3 for b3 and b4. The $12\ln x$ question is therefore immaterial, as T15-4 said: either way the table fails, and with the corrected inputs Table~I has no $12\ln x$.
+\item \textbf{The $\ln x/x$ entries.} In every printed version the coefficient of $\ln(y/4)$ is nonzero. That coefficient comes only from the $\lambda=\ln x/x$ entries, since the $\ln x$ entries sit under $\nabla^2$ and lose their constant. So the localized-Total part of the printed table is inconsistent by itself, independently of the Table~I and $1/x$ entries. This is consistent with T24-1 and T24-3 and with the inherited T16/T17 errors.
+\end{itemize}
+
+\paragraph{Ledger entries confirmed (no change).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{T14 (62)--(63)}, from the Euler--Lagrange vertex of \eqB{21} and a component contraction (E6). Also the definition sign: the brute force agrees with \eqref{G03:def} including the factor $i\cdot i$.
+\item \textbf{T16-6} ($+\kappa^2$) and \textbf{T16-7} ($-C_C$).
+\item \textbf{T16-10, T16-11, T16-12}: every printed row group fails, and T16-11 and T16-12 are reproduced exactly.
+\item \textbf{T15-4}: the corrected Table~I is exact, and the printed one fails under both calculi.
+\item \textbf{T24}: the corrected Table~VI (representation R) and the canonical representation are exact. T24-4 and T24-6 are each necessary. T24-1--T24-3 are consistent with the nonzero $\ln(y/4)$ coefficient.
+\end{itemize}
+
+\paragraph{Refinements.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{T16-11/T16-12 and the readings.} The exact identifications fix the readings of three printed glyphs or misprints:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the XVIII $C_A^{-1}$ glyph is $I$, not $I^2$;
+  \item the XVIII $f_{\epsilon_2}(B)$ entry is $y[BF']$ (T16-9);
+  \item the XIII $f_{\gamma_1}(B)$ factor $\frac14$ is a discrepancy separate from the $n_0$ terms (T16-13); its classification stays moot (T17-2).
+  \end{itemize}
+  The XIX $f(A)$ glyph cannot be decided by G03, because the term-2 group fails under both readings.
+\item \textbf{T24 output (1).} At $D=4$, $x\neq x'$, the parts of the kernel that come from the $4/y$ terms of $i\Delta_A$, $i\Delta_B$ and $i\Delta_C$ cancel exactly. The kinetic kernel is therefore generated entirely by the $-2\ln y$ of $i\Delta_A$ (normal part) and by $k\ln(aa')$. This explains the zero flat-space limit stated in T24.
+\item \textbf{T24-5} (row 11 operator). The literal reading $H^2\nabla^2\Box^2$ also fails, and does so worse. G03 cannot decide between the readings, because the printed table fails under both; the $1/H^2$ reading rests on dimensions and on T24's coefficient match.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdict and limits}
+\label{G03:verdict}
+
+\begin{resultbox}[Verdict]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Passed with the ledger baseline.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The ledger rows reproduce the brute-force normal part of \eqB{62} exactly, group by group, at $D=4,5$.
+  \item The ledger Table~VI and Table~I reproduce the directly evaluated kinetic 3-point kernel exactly at $D=4$.
+  \item That kernel is the same from \eqB{13}$+$\eqB{21} and from \eqB{62}.
+  \end{itemize}
+\item \textbf{The printed versions fail everywhere:} the rows (every group, every reading), the headers ($+C_C$), the sign of \eqB{103}, Table~I (both calculi), and Table~VI (all three treatments of the $12\ln x$, and with the ledger Table~I).
+\item \textbf{Ledger.} No entry is overturned and no new discrepancy is found.
+\end{itemize}
+\end{resultbox}
+
+\paragraph{Limits.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Both parts are pointwise at $x\neq x'$. Contact terms, Tables III--V, the $d_i$ and the representation-dependent $\delta$ content (T16-14, T23) are not tested.
+\item Part (a) uses generic powers. It tests the reduction identities, not the Totals (T17) or the non-integer-$D$ series.
+\item Part (b) tests the sum of Table~VI only. Because of the pointwise redundancy of the operators (T24 (5)), it cannot locate an error within the rows. The attribution above is relative to the ledger table.
+\item The overall normalization of the vertex is tested only through the agreement of the definition route with \eqB{62} and with the tables; the kernel does not vanish here, so a factor would have shown.
+\item Three points per case, with exact arithmetic. No claim is made beyond these points except through the algebraic structure, which is rational in the coordinates up to the explicit logarithms.
+\end{itemize}

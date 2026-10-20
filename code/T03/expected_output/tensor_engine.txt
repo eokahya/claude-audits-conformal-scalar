@@ -1,0 +1,5 @@
+eta^i_i               = D
+u.u                   = -1
+etabar^i_i            = D - 1
+etabar_ij u^j == 0    : True
+etabar_ij etabar^jk == etabar_ik : True

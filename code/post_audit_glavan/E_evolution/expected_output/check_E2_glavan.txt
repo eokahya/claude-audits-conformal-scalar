@@ -1,0 +1,111 @@
+E2. GMPW (115) inserted into the corrected rescaled-frame mode equation (post-audit comparison)
+    units: H = 1; Sigma in kappa^2 u0/(16 pi^2); R = eta^2 Sigma in kappa^2 u0 H^4/(4pi)^2;
+    u~1/u~0 in kappa^2 H^2/(4pi)^2 = G H^2/pi;  dh = 16 pi^2 delta_fin, gh = 16 pi^2 gamma_fin, ell = ln(4mu^2/H^2)
+
+A. Transcription (GMPW arXiv:2003.02549v2, 200 dpi renders)
+   GMPW (115), p. 19: \kappa^2\partial^2\partial'^2\{[\ln(aa')/(96\pi^2)-\alpha_{fin}]\,i\delta^4/(aa')\}+\kappa^2H^2\partial\cdot\partial'\{[19\ln(aa')/(96\pi^2)+\beta_{fin}]\,i\delta^4\}-\kappa^2H^2\vec\nabla\cdot\vec\nabla'\{[5\ln(aa')/(16\pi^2)+\gamma_{fin}]\,i\delta^4\}-\delta_{fin}\kappa^2H^4a^2\,i\delta^4
+   GMPW (115), p. 20 (identical to the nonlocal lines of (99), p. 17): +\frac{\kappa^2\partial^2\partial'^2}{384\pi^4}\Big(\frac{1}{aa'}\partial^2\Big[\frac{\ln(\mu^2\Delta x^2)}{\Delta x^2}\Big]\Big)-\frac{\kappa^2H^2(19\partial^4-18\nabla^2\partial^2)}{384\pi^4}\Big[\frac{\ln(\mu^2\Delta x^2)}{\Delta x^2}\Big]+\frac{\kappa^2H^2\partial^2\nabla^2}{16\pi^4}\Big[\frac{\frac12\ln(\frac14H^2\Delta x^2)+1}{\Delta x^2}\Big]
+   GMPW (114), p. 19: delta = 0 + kappa^2/(24 pi^2) + delta_fin
+   GMPW (99), p. 17: (kappa^2 H^2/(12 pi^2)) [(139/24) d^2 - (17/4) Lap + (1/2) H^2 a^2] i delta^4
+   GMPW (116), (119), (120), pp. 20-21: d^2 phi~ - int d^4x' M~^2 phi~' = J~;  M~^2 = M~^2_{++} + M~^2_{+-};  J~ = 0 => phi~ = {e^{-ik eta} + kappa^2 u1(eta,k) + O(kappa^4)} e^{ik.x}
+
+B. Local terms of (115) on the tree mode g = exp(-ik eta + ik.x): source s = Sigma/U (units kappa^2/(16pi^2))
+   alpha ln(aa')    pull-out: 0                        product rule: 0                       
+  [ok]   alpha ln(aa'): the two methods agree
+   alpha_fin        pull-out: 0                        product rule: 0                       
+  [ok]   alpha_fin: the two methods agree
+   beta ln(aa')     pull-out: -19*I*a*k/3              product rule: -19*I*a*k/3             
+  [ok]   beta ln(aa'): the two methods agree
+   beta_fin         pull-out: 0                        product rule: 0                       
+  [ok]   beta_fin: the two methods agree
+   gamma ln(aa')    pull-out: -10*k**2*log(a)          product rule: -10*k**2*log(a)         
+  [ok]   gamma ln(aa'): the two methods agree
+   gamma_fin        pull-out: -gammahat*k**2           product rule: -gammahat*k**2          
+  [ok]   gamma_fin: the two methods agree
+   delta_fin        pull-out: -a**2*deltahat           product rule: -a**2*deltahat          
+  [ok]   delta_fin: the two methods agree
+  [ok]   alpha ln(aa'): s = 0
+  [ok]   alpha_fin: s = 0
+  [ok]   beta ln(aa'): s = -19*I*a*k/3
+  [ok]   beta_fin: s = 0
+  [ok]   gamma ln(aa'): s = -10*k**2*log(a)
+  [ok]   gamma_fin: s = -gammahat*k**2
+  [ok]   delta_fin: s = -a**2*deltahat
+   Sigma_loc/U = -a**2*deltahat - 19*I*a*k/3 - gammahat*k**2 - 10*k**2*log(a)
+   R_loc/U = a^-2 s = -deltahat - 19*I*k/(3*a) - gammahat*k**2/a**2 - 10*k**2*log(a)/a**2   -> non-falling part: -deltahat
+  [ok]   only delta_fin gives a non-falling local source (R -> -dh)
+   the beta ln(aa') term gives R ~ k/a and the gamma terms R ~ k^2 (ln a)/a^2: falling; alpha_fin, beta_fin and
+   the alpha ln(aa') term vanish on the tree mode at every k, because d^2 g = 0.
+
+C. Nonlocal terms of (115) exactly in k (initial time eta_i = -1/H, i.e. a = 1)
+  [ok]   T1, operators pulled out: Lam(T), Lam'(T) drop out (elementary boundary terms)
+  [ok]   T1: operators pulled out (E-route) = d'^2 integrated by parts (independent form)
+   k -> 0:  R_nl(a) = -(21*a**2 - 34*a + 19)/(3*(a - 1)**4)
+  [ok]   k -> 0 (= C (54)): R_nl = -(21a^2 - 34a + 19)/(3(a-1)^4) for all a > 1
+  [ok]   k -> 0: identical to the audit's flat-representation source (G12 S_k0_exact; = every corrected table minus its (54) constant, G12b B5); mu drops out
+  [ok]   series through k^6, a^-6: no a^0 or a^-1 term at any order (R_nl falls like 1/a^2 for every k)
+   coefficient of a^-2 k^n (n = 0..6): [-7, -14*I, 11/3 - 3*ell, -16*I/3, 8/3, 58*I/45, -47/90]
+  [ok]   a^-2 k^0 coefficient -7 (equal to the audit's c2(0) = -7, T33/G12b)
+  [ok]   mu-dependence: dSigma/d ell = -3 k^2 U = 3 x (dSigma/d gh): only the combination gh + 3 ell enters
+   numerical a^2 R_nl(a, k) = Sigma_nl(eta = -1/a, k) (closed-form Lam, mu = H/2):
+     k = 0.3: a = 1e2, 1e4, 1e6: (-6.794317128 - 4.414588777j), (-6.650204212 - 4.341631502j), (-6.648791582 - 4.340913869j)
+  [ok]   k = 0.3: a^2 R_nl = Sigma_nl tends to a constant (R_nl ~ c2(k)/a^2, falling)
+     k = 1: a = 1e2, 1e4, 1e6: (-1.034243248 - 18.37534233j), (-1.138846831 - 18.21124222j), (-1.139898697 - 18.20962224j)
+  [ok]   k = 1: a^2 R_nl = Sigma_nl tends to a constant (R_nl ~ c2(k)/a^2, falling)
+     k = 3: a = 1e2, 1e4, 1e6: (76.21230212 - 82.04923345j), (72.84012884 - 84.1126548j), (72.80620371 - 84.13278231j)
+  [ok]   k = 3: a^2 R_nl = Sigma_nl tends to a constant (R_nl ~ c2(k)/a^2, falling)
+
+D. Late-time one-loop mode function
+   non-falling source (a^0 part of R = eta^2 Sigma): nonlocal 0 (C3), local -dh (B)  ->  R -> -dh
+   exact particular solution of (theta^2 + c theta) P = -dh: c = 1 (corrected operator) -La*deltahat;  c = 3 (printed C (27)) -La*deltahat/3
+  [ok]   corrected operator: u~1/u~0 -> -dh ln a = -16 pi^2 delta_fin ln a
+   end-to-end numerical solution, zero data at a0 = 1.25 (eta0 = -0.8), memory from a = 1; fit through a = 1e2..1e6
+   of  g ln a + C + (c1 + c2 ln a)/a + c3/a^2:
+   k/H = 0.3:
+     nonlocal T1+T2+T3 (mu = H/2)   g = (-3.69501e-10 - 1.51572e-10j) C = (-58.90462881 - 21.53171586j)
+  [ok]   nonlocal T1+T2+T3 (mu = H/2): growth coefficient 0 per unit ln a
+     beta ln(aa') [exact F_inv]     g = (-5.69748e-9 - 3.18516e-11j) C = (0.1806579796 - 1.500677954j)
+  [ok]   beta ln(aa') [exact F_inv]: growth coefficient 0 per unit ln a
+     gamma ln(aa')                  g = (4.49757e-9 + 2.59969e-11j) C = (-0.2056656064 - 0.02541889572j)
+  [ok]   gamma ln(aa'): growth coefficient 0 per unit ln a
+     per unit gh                    g = (-1.97703e-13 + 3.81316e-13j) C = (-0.0282512693 - 0.00455520612j)
+  [ok]   per unit gh: growth coefficient 0 per unit ln a
+     per unit dh [exact F_const]    g = (-1.0 - 8.41089e-12j)      C = (1.242233389 - 0.238471057j)
+  [ok]   per unit dh [exact F_const]: growth coefficient -1 per unit ln a
+   k/H = 1.0:
+     nonlocal T1+T2+T3 (mu = H/2)   g = (6.07721e-10 - 3.06851e-9j) C = (-21.95515202 - 54.93725693j)
+  [ok]   nonlocal T1+T2+T3 (mu = H/2): growth coefficient 0 per unit ln a
+     beta ln(aa') [exact F_inv]     g = (-6.306e-8 - 1.07661e-9j)  C = (1.822375701 - 4.399071523j)
+  [ok]   beta ln(aa') [exact F_inv]: growth coefficient 0 per unit ln a
+     gamma ln(aa')                  g = (4.97488e-8 + 8.49115e-10j) C = (-2.012865749 - 0.8620019938j)
+  [ok]   gamma ln(aa'): growth coefficient 0 per unit ln a
+     per unit gh                    g = (-1.59037e-11 - 3.75367e-13j) C = (-0.2572998803 - 0.1501065992j)
+  [ok]   per unit gh: growth coefficient 0 per unit ln a
+     per unit dh [exact F_const]    g = (-1.0 - 3.00222e-10j)      C = (1.423364117 - 0.7459307801j)
+  [ok]   per unit dh [exact F_const]: growth coefficient -1 per unit ln a
+   k/H = 3.0:
+     nonlocal T1+T2+T3 (mu = H/2)   g = (-2.34039e-8 + 2.6048e-8j) C = (44.79849884 + 19.45908095j)
+  [ok]   nonlocal T1+T2+T3 (mu = H/2): growth coefficient 0 per unit ln a
+     beta ln(aa') [exact F_inv]     g = (-5.61726e-7 - 1.95487e-8j) C = (7.420886195 - 5.034921434j)
+  [ok]   beta ln(aa') [exact F_inv]: growth coefficient 0 per unit ln a
+     gamma ln(aa')                  g = (4.44424e-7 + 1.5501e-8j)  C = (-6.367641172 - 11.25850391j)
+  [ok]   gamma ln(aa'): growth coefficient 0 per unit ln a
+     per unit gh                    g = (4.28419e-10 + 3.03806e-11j) C = (-0.2281252603 - 1.449041153j)
+  [ok]   per unit gh: growth coefficient 0 per unit ln a
+     per unit dh [exact F_const]    g = (-1.0 - 6.5303e-9j)        C = (2.359047003 - 1.399870806j)
+  [ok]   per unit dh [exact F_const]: growth coefficient -1 per unit ln a
+
+   Result for input (2) (all k, any initial time; units restored):
+     rescaled frame:  u~ -> (1/sqrt(2k)) e^{-ik eta} {1 - kappa^2 H^2 delta_fin ln a + kappa^2 C(k)} + O(kappa^2 k ln(a)/a)
+     physical frame:  u_CC = u~/a -> (1/sqrt(2k)) {(1 + kappa^2 C(k))/a - 16 pi G H^2 delta_fin ln(a)/a + ...}
+     resummed: u~ ~ a^(nu - 1/2), u_CC ~ a^(nu - 3/2), nu = sqrt(1/4 - kappa^2 H^2 delta_fin): a de Sitter mass shift delta m^2 = kappa^2 H^4 delta_fin
+     constants: delta_fin -> the only secular term; gamma_fin and mu -> only C(k) and falling terms, through
+     gamma_fin + (3/(16 pi^2)) ln(4 mu^2/H^2); alpha_fin, beta_fin -> no effect at all (their structures annihilate
+     the tree mode); the ln(aa') terms of (115) -> only C(k) and falling terms.
+  [ok]   delta_fin = 0: total growth coefficient (nonlocal + all ln(aa') terms, any gamma_fin, mu) is 0 at k/H = 0.3, 1, 3 -> no secular growth (GMPW pp. 21-22 expect this; here it is computed)
+   zero bare H^4 a^2 counterterm (delta = 0 in (114)): delta_fin = -1/(24 pi^2) -> u~1/u~0 -> 2/3 ln a
+  [ok]   delta = 0 gives +2/3 (units kappa^2 H^2/(4pi)^2): the audit's value at c3 = 0
+   cross-check from the primitive (99): finite H^4 a^2 coefficient x 16 pi^2 = 2/3; of which (98) bb: 1/3
+  [ok]   (99) gives 2/3 and (98) gives 1/3 (the audit: total 2/3, CC-CC 1/3; K2g per diagram)
+
+E2: ALL CHECKS PASSED

@@ -1,0 +1,123 @@
+== (b1) rows of C Tables VIII-X from the printed Tables I-III (G10 engine, printed Tables IV-VII unused) ==
+
+-- Table VIII (from Table I); entries raw (nu = 1); printed/raw ratio diagnoses the implicit weight --
+  row 1 (aa')^3 Box^3/H^2              printed 0; our a ln a, a coefficients (0, 0); non-falling rest: -36*La**2/5 + 252*La/5 - 378/5 + 24*pi**2/5
+  row 2 (aa')^3 Box^2                  printed 0; our a ln a, a coefficients (0, 0); non-falling rest: -18*La**2 + 624*La/5 - 933/5 + 12*pi**2
+  row 3 (aa')^3 H^2 Box                printed 0; our a ln a, a coefficients (0, 0); non-falling rest: 267*La**2/5 - 369*La - 178*pi**2/5 + 2634/5
+  row 4 (aa')^3 H^4                    printed 0; our a ln a, a coefficients (0, 0); non-falling rest: -129*La**2/5 + 213*La - 1323/5 + 86*pi**2/5
+  row 5 (aa')^2(a^2+a'^2) Box^3/H^2    raw a[36/5 La + -162/5]; x1/144: a[1/20 La + -9/40]; printed a[1/20 La + -9/40] -> MATCH (weighted)
+  row 6 (aa')^2(a^2+a'^2) Box^2        raw a[198/5 La + -774/5]; x1/144: a[11/40 La + -43/40]; printed a[11/40 La + -43/40] -> MATCH (weighted)
+  row 7 (aa')^2(a^2+a'^2) H^2 Box      raw a[-72 La + 303]; x1/144: a[-1/2 La + 101/48]; printed a[-101/24 La + 101/48] -> DIFFERS
+  row 8 (aa')^2(a^2+a'^2) H^4          raw a[108/5 La + -498/5]; x1/144: a[3/20 La + -83/120]; printed a[3/20 La + -83/120] -> MATCH (weighted)
+  Total: raw a[-18/5 La + 81/5]; x1/144: a[-1/40 La + 9/80]; printed a[-1/40 La + 9/80] -> MATCH (weighted)
+  printed rows summed: a[-56/15 La + 9/80]  (printed Total - printed row sum = (89/24, 0))
+  complete non-falling source from these rows (raw, beyond paper format): 21*La**2/5 - 15*La - 87 - 14*pi**2/5
+
+-- Table IX (from Table II); entries raw (nu = 1); printed/raw ratio diagnoses the implicit weight --
+  row 1 (aa')^3 Box^3/H^2              printed 0; our a ln a, a coefficients (0, 0); non-falling rest: -4*La**2/3 + 28*La/3 - 14 + 8*pi**2/9
+  row 2 (aa')^3 Box^2                  printed 0; our a ln a, a coefficients (0, 0); non-falling rest: 3*La**2 - 18*La - 2*pi**2 + 51/2
+  row 3 (aa')^3 H^2 Box                printed 0; our a ln a, a coefficients (0, 0); non-falling rest: -25*La**2 + 128*La - 359/2 + 50*pi**2/3
+  row 4 (aa')^3 H^4                    printed 0; our a ln a, a coefficients (0, 0); non-falling rest: 37*La**2 - 92*La - 44*pi**2/3 + 136
+  row 5 (aa')^2(a^2+a'^2) Box^3/H^2    raw a[4/3 La + -6]; x1: a[4/3 La + -6]; printed a[4/3 La + -6] -> MATCH (raw)
+  row 6 (aa')^2(a^2+a'^2) Box^2        raw a[-14/3 La + 58/3]; x1: a[-14/3 La + 58/3]; printed a[-14/3 La + 58/3] -> MATCH (raw)
+  row 7 (aa')^2(a^2+a'^2) H^2 Box      raw a[-2/3 La + 2/3]; x1: a[-2/3 La + 2/3]; printed a[-4/3 La + 26/3] -> DIFFERS
+  row 8 (aa')^2(a^2+a'^2) H^4          raw a[4 La + -17/2]; x1: a[4 La + -17/2]; printed a[4 La + -17/2] -> MATCH (raw)
+  Total: raw a[0 La + 11/2]; x1: a[0 La + 11/2]; printed a[-2/3 La + 51/2] -> DIFFERS
+  printed rows summed: a[-2/3 La + 27/2]  (printed Total - printed row sum = (0, 12))
+  complete non-falling source from these rows (raw, beyond paper format): 41*La**2/3 + 167*La/6 - 461/12 + 8*pi**2/9
+
+-- Table X (from Table III); entries raw (nu = 1); printed/raw ratio diagnoses the implicit weight --
+  row 1 (aa')^3 Box^3/H^2              printed 0; our a ln a, a coefficients (0, 0); non-falling rest: 0
+  row 2 (aa')^3 Box^2                  printed 0; our a ln a, a coefficients (0, 0); non-falling rest: 54*La**2 - 324*La - 36*pi**2 + 459
+  row 3 (aa')^3 H^2 Box                printed 0; our a ln a, a coefficients (0, 0); non-falling rest: 378*La**2 - 1772*La - 252*pi**2 + 2469
+  row 4 (aa')^3 H^4                    printed 0; our a ln a, a coefficients (0, 0); non-falling rest: -304*La**2 + 1652*La - 2260 + 608*pi**2/3
+  row 5 (aa')^2(a^2+a'^2) Box^3/H^2    raw a[-8 La + 36]; x1/12: a[-2/3 La + 3]; printed a[-8 La + 36] -> MATCH (raw)
+  row 6 (aa')^2(a^2+a'^2) Box^2        raw a[112 La + -452]; x1/12: a[28/3 La + -113/3]; printed a[112 La + -452] -> MATCH (raw)
+  row 7 (aa')^2(a^2+a'^2) H^2 Box      raw a[-356 La + 1298]; x1/12: a[-89/3 La + 649/6]; printed a[-712 La + 2952] -> DIFFERS
+  row 8 (aa')^2(a^2+a'^2) H^4          raw a[252 La + -690]; x1/12: a[21 La + -115/2]; printed a[128 La + -702] -> DIFFERS
+  Total: raw a[0 La + 192]; x1/12: a[0 La + 16]; printed a[-352 La + 1834] -> DIFFERS
+  printed rows summed: a[-480 La + 1834]  (printed Total - printed row sum = (128, 0))
+  complete non-falling source from these rows (raw, beyond paper format): 128*La**2 - 480*La - 256*pi**2/3 + 276
+
+  rows/Totals differing from the print: [('VIII', 7), ('IX', 7), ('IX', 'Total'), ('X', 7), ('X', 8), ('X', 'Total')]
+
+== (b2) diagnosis of the differing printed entries (variants) ==
+  VIII row 7: derived a[-1/2 La + 101/48] (x1/144); printed -101/24 = 2 x (-101/48): True
+  IX row 7: derived (-2/3, 2/3) ; N=2 rule with beta->-beta gives (-4/3, 26/3) ; printed (-4/3, 26/3)
+  X row 7: derived (-356, 1298) ; N=2 rule gives (-712, 2952) ; printed (-712, 2952)
+  X row 8: derived (252, -690) ; alpha=-256 gives (256, -702) ; printed (128, -702)
+  X Total printed = rows 5, 6 + row 7 (N=2) + row 8 (alpha=-256): True
+
+== (b3) Appendix E ==
+  (E1) with Box^3/H^2 = H^4 Dop^3: -4*La**2/3 + 28*La/3 - 14 + 8*pi**2/9
+       with Dop^2 (as printed)    : -2*La**2/3 + 4*La - 17/3 + 4*pi**2/9  printed: -2*La**2/3 + 4*La - 17/3 + 4*pi**2/9  equal: True
+  (E2): (4/3, -6)  printed (4/3, -6)  equal: True ; remainder through O(a^-2): -2*La**2/3 - 2*La - 4*La/(3*a) + 2*La/(3*a**2) + 7/3 + 4*pi**2/9 + 10/(3*a) + 28/(9*a**2)
+
+== (b4) OUR corrected inputs (ledger baseline): Tables VIII'-X' and the complete late-time source ==
+  Table I' V5        (nu = -1/36): Total a[0 La + 0]; complete source through O(a^-2) = 161/60
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+    (aa')^2(a^2+a'^2) Box^3/H^2    a[-1/5 La + 9/10] (nu incl.)
+    (aa')^2(a^2+a'^2) Box^2        a[-11/10 La + 43/10] (nu incl.)
+    (aa')^2(a^2+a'^2) H^2 Box      a[9/5 La + -457/60] (nu incl.)
+    (aa')^2(a^2+a'^2) H^4          a[-1/2 La + 29/12] (nu incl.)
+  Table I' V5b       (nu = -1/36): Total a[0 La + 0]; complete source through O(a^-2) = -277/180
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+    (aa')^2(a^2+a'^2) Box^3/H^2    a[11/45 La + -11/10] (nu incl.)
+    (aa')^2(a^2+a'^2) Box^2        a[61/90 La + -233/90] (nu incl.)
+    (aa')^2(a^2+a'^2) H^2 Box      a[-139/45 La + 1909/180] (nu incl.)
+    (aa')^2(a^2+a'^2) H^4          a[13/6 La + -83/12] (nu incl.)
+  Table II' R         (nu = 1): Total a[0 La + 0]; complete source through O(a^-2) = -265/6 - 9/a**2
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+    (aa')^2(a^2+a'^2) Box^3/H^2    a[4/3 La + -6] (nu incl.)
+    (aa')^2(a^2+a'^2) Box^2        a[-17/3 La + 70/3] (nu incl.)
+    (aa')^2(a^2+a'^2) H^2 Box      a[22/3 La + -131/6] (nu incl.)
+    (aa')^2(a^2+a'^2) H^4          a[-3 La + 9/2] (nu incl.)
+  Table II' canonical (nu = 1): Total a[0 La + 0]; complete source through O(a^-2) = 5/2 - 9/a**2
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+    (aa')^2(a^2+a'^2) Box^3/H^2    a[-5 La + 45/2] (nu incl.)
+    (aa')^2(a^2+a'^2) Box^2        a[10 La + -85/2] (nu incl.)
+    (aa')^2(a^2+a'^2) H^2 Box      a[-5 La + 20] (nu incl.)
+  Table III' canonical (nu = 1/12): Total a[0 La + 0]; complete source through O(a^-2) = 2/a**2
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+  Table III' R3        (nu = 1/12): Total a[0 La + 0]; complete source through O(a^-2) = 2/a**2
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+    (aa')^2(a^2+a'^2) H^2 Box      a[2 La + -7] (nu incl.)
+    (aa')^2(a^2+a'^2) H^4          a[-2 La + 7] (nu incl.)
+  Table III' R2        (nu = 1/12): Total a[0 La + 0]; complete source through O(a^-2) = 797/72 + 2/a**2
+    (aa')^3 Box^4/H^4              0 in paper format
+    (aa')^3 Box^3/H^2              0 in paper format
+    (aa')^3 Box^2                  0 in paper format
+    (aa')^3 H^2 Box                0 in paper format
+    (aa')^3 H^4                    0 in paper format
+    (aa')^2(a^2+a'^2) Box^4/H^4    a[-5/54 La + 25/54] (nu incl.)
+    (aa')^2(a^2+a'^2) Box^3/H^2    a[5/36 La + -145/216] (nu incl.)
+    (aa')^2(a^2+a'^2) Box^2        a[-2 La + 1733/216] (nu incl.)
+    (aa')^2(a^2+a'^2) H^2 Box      a[265/108 La + -1033/108] (nu incl.)
+    (aa')^2(a^2+a'^2) H^4          a[-1/2 La + 7/4] (nu incl.)
+  constants (nu included): {'I V5': 161/60, 'I V5b': -277/180, 'II R': -265/6, 'II canonical': 5/2, 'III canonical': 0, 'III R3': 0, 'III R2': 797/72}
+  Table I' constants raw (nu = 1): V5 -483/5, V5b 277/5
+
+== (b5) pairing with the local H^4 a^2 delta^4 terms (ledger values) -> regulated constant source ==
+  kinetic: R 0, canonical 0;  cross: R2 -5/3, R3 -5/3
+  Paper A V5: local d3 -47/20 + Table I' constant (nu = -1/36 incl.) 161/60 = 1/3   [raw constant -483/5]
+  Paper A V5b: local d3 337/180 + Table I' constant (nu = -1/36 incl.) -277/180 = 1/3   [raw constant 277/5]
+
+G10b: ALL CHECKS PASSED

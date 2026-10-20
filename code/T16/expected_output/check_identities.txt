@@ -1,0 +1,29 @@
+--- D = 4 ---
+  (83) n = D/2-1 : with H^2 True;   printed without H^2 False
+  (83) n = D/2   : with H^2 True;   printed without H^2 False
+  (83) n = 0     : with H^2 True;   printed without H^2 False
+  (83) n = 3/7   : with H^2 True;   printed without H^2 False
+  (86) True
+  (87) True
+  (88) True
+  (89) i=j True  i!=j True
+  (KW07 I.75 = A (70)) True
+  (Q) True
+  (R) True
+  (S) n = 1 True
+  (S) n = 2/5 True
+--- D = 5 ---
+  (83) n = D/2-1 : with H^2 True;   printed without H^2 False
+  (83) n = D/2   : with H^2 True;   printed without H^2 False
+  (83) n = 0     : with H^2 True;   printed without H^2 False
+  (83) n = 3/7   : with H^2 True;   printed without H^2 False
+  (86) True
+  (87) True
+  (88) True
+  (89) i=j True  i!=j True
+  (KW07 I.75 = A (70)) True
+  (Q) True
+  (R) True
+  (S) n = 3/2 True
+  (S) n = 2/5 True
+(CF) d^2[a^{D/2-1} g] = a^{D/2+1}(Box - D(D-2)H^2/4) g, general D: True

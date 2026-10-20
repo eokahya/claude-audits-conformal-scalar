@@ -1,0 +1,14 @@
+Corrected tables (ledger baseline):
+   A Table IV, V5 (null)              residual terms:   0   OK
+   A Table IV, V5b (null)             residual terms:   0   OK
+   B Table VI, representation R       residual terms:   0   OK
+   B Table VI, canonical              residual terms:   0   OK
+   B Table X, canonical               residual terms:   0   OK
+   B Table X, R3                      residual terms:   0   OK
+   B Table X, R2                      residual terms:   0   OK
+Printed tables (expected to fail):
+   A Table IV printed vs 0                residual terms:  17   (nonzero, as expected: True)
+   B Table VI printed (no ln(aa')) vs kin residual terms:  24   (nonzero, as expected: True)
+   B Table X printed vs cross             residual terms:  26   (nonzero, as expected: True)
+
+ALL TABLE CHECKS AS EXPECTED: True

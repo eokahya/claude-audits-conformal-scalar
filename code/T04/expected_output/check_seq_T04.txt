@@ -1,0 +1,98 @@
+(A) ledger entries and the T04 inputs
+   T01-1    : A (12) label (sqrt(-g~)R~, not R~): not a T04 input; the linear term kappa R1 of (15)/(22) is confirmed
+   T01-2a   : A (2)/B (1) curvature term: not a T04 input
+   T01-2b   : B (1) index: not a T04 input
+   T01-2c   : READING: (26)/(66) is the rescaled-frame kernel M~^2 of phi~ = a^(D/2-1) phi; physical M^2 = (aa')^(D/2-1) M~^2 (no value change)
+   T01-out4 : READING: definition -iM~^2 = <i dS3/dphi~(x) i dS3/dphi~(x')>_0 (= A (13)); T01 already states the CC-CC exchange is -4 kappa_t^2 <phi~phi~'>_0 <R1 R1'>_0 (hand-off to T04, not a ledger entry)
+   T02-1    : B (29) background: not a T04 input (A (31) is used)
+   T02-2    : READING: in A (49)-(50) i Delta_cf means F(y); T04 uses only that A, B, C are functions of y with the leading term F(y) -- true only in this reading; (aa')^(D/2-1) multiplies the scalar line only
+   T02-3    : B (18)/A (20) trace notation: A (20) used only as <h h'> = i[Delta] (no value change)
+   T02-4    : READING: i Delta_A = A(y) + k ln(aa'); the label of A (64) is the inherited item T02-4; dropping k ln(aa') in the 3-pt part is exact (T04 target, confirmed)
+   T02-out5 : delta rule [d0 d0' G]_sing = i a^(2-D) delta^D for G = A, B, C: hand-off "contact terms of A (60)" ruled on in T04 (they multiply F(y) and vanish in dim. reg.)
+   T03-1..6 : 4-point part: not T04 inputs
+   T03-out7 : frame split of the 4-point vertex: pointer only; the cubic split into kinetic and conformal parts is frame dependent in the same way (A (66) is the rescaled-frame CC-CC part)
+   T09-1..2 : A (114): downstream of T04 (T11/T12), not T04 inputs
+   T10-1..9 : counterterms: downstream of T04, not T04 inputs; T10-4/T10-5 hand-off numbers for Paper A scale with the T04-1 factor (X6 - 2 X2 = -1/5, or 0 with the corrected gamma2 entry)
+   T13-1..7c: Paper B kinetic 4-point part (B (17), (52)-(57)): not T04 inputs
+   T13-out  : coincidence limits and the ln(aa') delta rule (Lemma B): not used; in T04 k ln(aa') is annihilated before any delta function appears, and no delta term survives multiplication by F(y)
+   [check] CORRECTED_INPUTS equal the printed INPUTS in value: True
+
+(B) normalization and sign: A (24)-(26), B (20)
+   [check] cubic coefficient c3 = -(1/2) xi kappa equals -kappa_t (A (19), (22)): True
+   [check] A (15) prefactor -(D-2)/(8(D-1)) equals -(1/2) xi: True
+   [check] A (24): coefficient of phi d^2 h is -2 c3 = 2 kappa_t (printed -kappa_t[-2 phi d^2 h]): True
+   [check] A (25): coefficient of phi d_mu d_nu h^{mu nu} is 2 c3 = -2 kappa_t (printed -kappa_t[2 phi ...]): True
+   exchange factor i^2 (2 c3)^2 = -kappa**2*(D - 2)**2/(16*(D - 1)**2)
+   [check] exchange factor = -4 kappa_t^2: True
+   [check] exchange factor = -xi^2 kappa^2 (-i M~^2 = -xi^2 iDcf <R~1 R~1'>): True
+   [check] prior rule D6: V(x) V(x') = (2 i c3)^2 = -4 kappa_t^2: True
+   [check] printed (26) prefactor -kappa_t^2 is 1/4 of it: True
+   [check] toy model (N=3, Isserlis, zero-diagonal G): -iM^2 == -4 c3^2 (G o W): True
+   [check] toy model: the printed normalization -c3^2 (G o W) fails: True
+
+(C) contraction with T^A, T^B, T^C in explicit components, D = 4..8 (A (44)-(46), (60), (61), (66), (67))
+   [check] general P, P': component contraction == closed forms (A: E1/E2 forms, B: -4qw, C: N[(D-1)t-s][(D-1)t'-s']): True
+   [check] after A (61): == seven structures with the corrected C (D = 4..8): True
+   [check] after A (61): == printed (60) bracket (re-typed): True
+   [check] printed (67): A and B parts agree: True
+   [check] printed (67): the C part fails, and the defect is exactly the C1c and C3c terms: True
+   corrected C at D = 4: {'C1a': -12, 'C2a': -4, 'C3a': 8, 'Cb': 4, 'C1c': 9, 'C2c': 1, 'C3c': -3}
+
+(D) which C1c, C3c the appendix used: leading powers of the printed Table totals (general D)
+   L4 = (D + 2)*(D + 4)/(256*(D - 1)*(D + 1)) ;  L5 = -(D + 2)*(D + 4)/(256*(D - 3)*(D - 1)*(D + 1))
+   [check] L4 = (D+2)(D+4)/(256(D+1)(D-1)): True
+   IX                                             residual: corrected C -> 0;   printed C -> (D + 2)*(D + 4)*(2*D - 3)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))
+   [check] Table IX: reproduced with the corrected C1c, C3c and not with the printed ones: True
+   X                                              residual: corrected C -> 0;   printed C -> -(D + 2)*(D + 4)*(2*D - 3)/(128*(D - 3)*(D + 1))
+   [check] Table X: reproduced with the corrected C1c, C3c and not with the printed ones: True
+   XI                                             residual: corrected C -> 0;   printed C -> (D - 2)*(D + 2)*(D + 4)*(2*D - 3)/(256*(D - 3)*(D - 1)*(D + 1))
+   [check] Table XI: reproduced with the corrected C1c, C3c and not with the printed ones: True
+   XV                                             residual: corrected C -> 0;   printed C -> -(D + 2)*(D + 4)/(256*(D - 2)*(D - 1)*(D + 1))
+   [check] Table XV: reproduced with the corrected C1c, C3c and not with the printed ones: True
+   XV (header read literally: C1a in the 1c slot) residual: corrected C -> -(D + 2)*(D + 4)*(3*D - 5)/(128*(D - 3)*(D - 2)*(D + 1));   printed C -> -(D + 2)*(D + 4)*(6*D - 13)/(256*(D - 3)*(D - 2)*(D + 1))
+   [check] XV (header read literally: C1a in the 1c slot): inconsistent with its total (header typo): True
+   XIX lead                                       residual: corrected C -> 0;   printed C -> -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))
+   [check] Table XIX lead: reproduced with the corrected C1c, C3c and not with the printed ones: True
+   XIX y^(3-D)                                    residual: corrected C -> 0;   printed C -> -(D + 2)*(D**4 - 7*D**3 + 12*D**2 - 4*D + 48)/(1024*(D - 3)**2*(D - 2)*(D - 1)*(D + 1))
+   [check] Table XIX y^(3-D): reproduced with the corrected C1c, C3c and not with the printed ones: True
+   C1c solved from the Table IX total: [2*(D - 1)**2/((D - 3)*(D - 2))] ;  C3c from Table XIX (lead): [-2*(D - 1)/((D - 3)*(D - 2))]
+   [check] solving the Table IX total returns C1c = 2(D-1)^2/((D-3)(D-2)): True
+   [check] solving the Table XIX total returns C3c = -2(D-1)/((D-3)(D-2)): True
+
+(E) propagation of the normalization and of the sign into A (123) (hand-off to T11/T12)
+   [check] d3 (A (126)) = +kappa_t^2/kappa^2 x Table I total x Gamma(D/2)/((D-4)(D-3))  [no factor 4]: True
+   [check] d4 (A (127)) = +kappa_t^2/kappa^2 x Table II (H^2 nabla^2) total x ...  [no factor 4]: True
+   [check] d2 = 7/80 (A (125), D=4) = lim kappa_t^2/kappa^2 x Table II (H^2 a^2 Box) total x ...: True
+   [check] 9/40 of A (123) = lim kappa_t^2/kappa^2 x Table III (H^3 a d0) total x ...: True
+   alpha example: a^2 Box^2 delta coefficient of (aa')^(D/2-1) alpha f_alpha, in caption units: -(D + 2)*(D + 4)/(2*(D - 2)**2*(D + 1))
+   [check] equals the printed Table II alpha entry -(D+2)(D+4)/(2(D-2)^2(D+1)) (p. 15): entries = coefficients of the bracket: True
+   [check] A (122): alpha part of the Table IV (aa')^3 Box^3/H^2 entry is +3/5 (bracket coefficient, no -kappa_t^2): True
+   multiplier of the table entries implied by (91): sign -1 (printed magnitude kappa_t^2; corrected 4 kappa_t^2)
+   printed: Tables I-III captions +i kappa_t^2 (...); (123): -i kappa^2 a^2 d_i -> -i kappa_t^2 x Total (sign -),
+            +9 i kappa^2/40 -> +i kappa_t^2 x Table III total (sign +), "+Table IV" with Coef. of +kappa_t^2 (sign +)
+   [check] the d_i terms of (123) follow (91); the captions, the 9/40 term and "+Table IV" have the opposite sign: True
+   corrected multipliers: Tables I-III  -4 i kappa_t^2 H^(D-4)/(4pi)^(D/2) Gamma(D/2)/((D-4)(D-3));  Table IV  -4 kappa_t^2 H^4/(4pi)^4
+   factors on the printed (123) terms, if the table entries are right: d_i x4, 9 i kappa^2/40 term x(-4), Table IV x(-4)
+   T10-4 residual with the T04 normalization: X2 = -7/20 , X6 = -9/10 , X6 - 2 X2 = -1/5   (printed-normalization values: +7/80, +9/40, common-sign residual 1/20)
+   [check] X2 = -7/20 and X6 = -9/10 (= -4 x the printed 7/80 and 9/40): True
+   [check] T10-4 residual X6 - 2 X2 = -1/5 = -4 x (1/20) with the printed table entries: True
+   [check] with the gamma2 entry corrected by the T10-5 excess the residual vanishes (X6 - 2 X2 = 0): True
+
+(F) contact terms times F(y): flat regulated illustration (ledger T02 output 5 hand-off)
+   D=1.5 eps=1e-02:  delta weight W0 = 2.6220576 (eps-independent);  with F: W1 = 0.37081494
+   D=1.5 eps=1e-04:  delta weight W0 = 2.6220576 (eps-independent);  with F: W1 = 0.037081494
+   D=1.8 eps=1e-02:  delta weight W0 = 1.839547 (eps-independent);  with F: W1 = 0.84123413
+   D=1.8 eps=1e-04:  delta weight W0 = 1.839547 (eps-independent);  with F: W1 = 0.33490134
+   [check] closed forms of W0, W1 confirmed by quadrature; W1 = O(eps^(2-D)) -> 0 (1 < D < 2), i.e. F x contact = 0 in dim. reg.: True
+
+(G) k ln(aa') = f(eta) + g(eta') is annihilated by every d d d' d'
+   [check] all 256 mixed fourth derivatives d_mu d_nu d'_rho d'_sigma [f(eta) + g(eta')] vanish (D = 4): True
+
+(H) propagation into Paper C: C Table I versus A Table IV (statement only; both re-typed from renders)
+   A Table IV header: Coef. of kappa_t^2 H^4/(4 pi)^4,  kappa_t = (D-2) kappa/(8(D-1))
+   C Table I  header: Coeff. of kappa_t^2 H^4/(4 pi)^4, with kappa_t^2 = ((D-2)/(8(D-1)))^2 kappa^2 (C, Appendix A sentence; Erratum E, item 3, keeps this for Table I)
+   [check] C Table I equals A Table IV row by row (13 rows, ln(x)/x and 1/x coefficients): True
+   [check] C Table I uses the same kappa_t^2 as A (no factor 4 restored in C or in Erratum E): True
+   => the corrected CC-CC nonlocal part of C (11), (34), (43) is -4 x Table I (after the T12 corrections of the entries)
+
+SUMMARY: 40 of 40 checks passed.

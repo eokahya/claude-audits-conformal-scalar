@@ -1,0 +1,9 @@
+general L[z^q] formula: True
+(106) pointwise z^D - 2/((D-1)D) L z^(D-1) == 0: True
+(107) pointwise: True
+(108) pointwise: True
+(109) pointwise part: L z^(D/2-1) - D/2(D/2-1) z^(D/2-1) == 0: True
+derived (106) c = 2/(D*(D - 1))  remainder = 0  printed match: True
+derived (107) = {'c1': 2/(D**2 - 4*D + 4), 'c2': -2/(D - 2)}  printed match: True
+derived (108) = {'c1': 2/(D**2 - 7*D + 12), 'c2': -4/(D - 4)}  printed match: True
+(109) delta coeff 4^(D/2-1) Cres/H^2 == (4pi)^(D/2) H^-D/Gamma(D/2-1): True ; assemble(): True

@@ -1,0 +1,4 @@
+printed            differs from printed in: []
+printed_eps3_0     differs from printed in: ['totals']
+printed_literal_a  differs from printed in: ['a_reading']
+printed_sign103    differs from printed in: ['tables_sign']

@@ -1,0 +1,58 @@
+units: P = H^D a^2 Gamma(D-1)/((4pi)^{D/2} Gamma(D/2))  (= 2 H^4a^2/16pi^2 at D=4)
+D= 4: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [228 monomials]: True
+       <B>/P = -6;  -iM^2/(i k^2 P delta) = 1  == -D(D^2-9D+16)/16: True
+       V_i/P = ['4', '10', '-8', '-16', '8', '-4', '-4', '32', '-20', '-8']  == closed forms: True
+       Sigma = 3 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 2, dS-invariant part -1;  literal-primes bracket 9, all-one-leg bracket 3/4
+D= 5: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [510 monomials]: True
+       <B>/P = -20/3;  -iM^2/(i k^2 P delta) = 5/4  == -D(D^2-9D+16)/16: True
+       V_i/P = ['104/9', '376/9', '-56/9', '-520/9', '56/9', '-104/9', '-104/9', '280/9', '-208/9', '-56/9']  == closed forms: True
+       Sigma = 10/3 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 15/4, dS-invariant part -5/2;  literal-primes bracket 308/9, all-one-leg bracket -155/9
+D= 6: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [960 monomials]: True
+       <B>/P = -15/4;  -iM^2/(i k^2 P delta) = 3/4  == -D(D^2-9D+16)/16: True
+       V_i/P = ['83/4', '587/6', '-11/2', '-249/2', '11/2', '-83/4', '-83/4', '33', '-79/3', '-11/2']  == closed forms: True
+       Sigma = 15/8 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 6, dS-invariant part -21/4;  literal-primes bracket 625/8, all-one-leg bracket -1255/24
+D= 7: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [1617 monomials]: True
+       <B>/P = 21/5;  -iM^2/(i k^2 P delta) = -7/8  == -D(D^2-9D+16)/16: True
+       V_i/P = ['796/25', '4597/25', '-128/25', '-5572/25', '128/25', '-796/25', '-796/25', '896/25', '-746/25', '-128/25']  == closed forms: True
+       Sigma = -21/10 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 35/4, dS-invariant part -77/8;  literal-primes bracket 7317/50, all-one-leg bracket -21993/200
+D= 8: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [2520 monomials]: True
+       <B>/P = 56/3;  -iM^2/(i k^2 P delta) = -4  == -D(D^2-9D+16)/16: True
+       V_i/P = ['404/9', '13766/45', '-44/9', '-3232/9', '44/9', '-404/9', '-404/9', '352/9', '-1508/45', '-44/9']  == closed forms: True
+       Sigma = -28/3 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 12, dS-invariant part -16;  literal-primes bracket 2198/9, all-one-leg bracket -35203/180
+D= 9: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [3708 monomials]: True
+       <B>/P = 288/7;  -iM^2/(i k^2 P delta) = -9  == -D(D^2-9D+16)/16: True
+       V_i/P = ['2936/49', '69080/147', '-232/49', '-26424/49', '232/49', '-2936/49', '-2936/49', '2088/49', '-5480/147', '-232/49']  == closed forms: True
+       Sigma = -144/7 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 63/4, dS-invariant part -99/4;  literal-primes bracket 18476/49, all-one-leg bracket -46216/147
+D=10: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [5220 monomials]: True
+       <B>/P = 585/8;  -iM^2/(i k^2 P delta) = -65/4  == -D(D^2-9D+16)/16: True
+       V_i/P = ['1231/16', '38189/56', '-37/8', '-6155/8', '37/8', '-1231/16', '-1231/16', '185/4', '-1151/28', '-37/8']  == closed forms: True
+       Sigma = -585/16 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 20, dS-invariant part -145/4;  literal-primes bracket 4401/8, all-one-leg bracket -26415/56
+D=11: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [7095 monomials]: True
+       <B>/P = 1045/9;  -iM^2/(i k^2 P delta) = -209/8  == -D(D^2-9D+16)/16: True
+       V_i/P = ['7772/81', '153569/162', '-368/81', '-85492/81', '368/81', '-7772/81', '-7772/81', '4048/81', '-3643/81', '-368/81']  == closed forms: True
+       Sigma = -1045/18 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 99/4, dS-invariant part -407/8;  literal-primes bracket 124525/162, all-one-leg bracket -871865/1296
+D=12: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [9372 monomials]: True
+       <B>/P = 858/5;  -iM^2/(i k^2 P delta) = -39  == -D(D^2-9D+16)/16: True
+       V_i/P = ['2924/25', '286642/225', '-112/25', '-35088/25', '112/25', '-2924/25', '-2924/25', '1344/25', '-10996/225', '-112/25']  == closed forms: True
+       Sigma = -429/5 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 30, dS-invariant part -69;  literal-primes bracket 25949/25, all-one-leg bracket -830489/900
+D=13: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [12090 monomials]: True
+       <B>/P = 2652/11;  -iM^2/(i k^2 P delta) = -221/4  == -D(D^2-9D+16)/16: True
+       V_i/P = ['16936/121', '1007912/605', '-536/121', '-220168/121', '536/121', '-16936/121', '-16936/121', '6968/121', '-31936/605', '-536/121']  == closed forms: True
+       Sigma = -1326/11 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 143/4, dS-invariant part -91;  literal-primes bracket 164952/121, all-one-leg bracket -742359/605
+D=14: (134) True; (sqrt(-g)R)^(2) == bracket (15) exactly [15288 monomials]: True
+       <B>/P = 3913/12;  -iM^2/(i k^2 P delta) = -301/4  == -D(D^2-9D+16)/16: True
+       V_i/P = ['5939/36', '421735/198', '-79/18', '-41573/18', '79/18', '-5939/36', '-5939/36', '553/9', '-5615/99', '-79/18']  == closed forms: True
+       Sigma = -3913/24 == closed form: True;  total == (D-2)/(2(D-1)) Sigma: True
+       split (units i k^2 P delta): ln(aa') part 42, dS-invariant part -469/4;  literal-primes bracket 125983/72, all-one-leg bracket -1259921/792
+ALL TRUE: True
+11 points D=4..14; D(D-2)^2(D-3) x (each compared quantity) has degree <= 7 in D, so the closed forms hold identically in D.

@@ -1,0 +1,19 @@
+Part A: counterterm vertices from the Lagrangian C (10) (Euler-Lagrange, flat measure, vertices added)
+   Q_ct (Euler-Lagrange of C (10)) = Delta_c3*H**4 + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+   Q_ct + 2 eps H^4                = Delta_c3*H**4 + 2*H**4*epsilon + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+   derived.local_source_Q(corrected)= Delta_c3*H**4 + 2*H**4*epsilon + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+   equal: True ; equals H^4 (Dc3 + 2 eps) + (k^2 H^2/a^2)(8 Dc1 - Dc4): True
+   vertex c1 on Phi~0 / (kappa^2 a^2 Phi~0) = 8*H**2*k**2/a**2
+   vertex c2 on Phi~0 / (kappa^2 a^2 Phi~0) = 0
+   vertex c3 on Phi~0 / (kappa^2 a^2 Phi~0) = H**4
+   vertex c4 on Phi~0 / (kappa^2 a^2 Phi~0) = -H**2*k**2/a**2
+   (the c2 vertex H^2 d^2 annihilates the on-shell tree mode; c1 gives only k^2/a^2)
+   (Part A: 0.5 s)
+Part B: exact solution with the corrected local source, fit sqrt(2k) u~1 = A s^2 + B s + C at s = 25, 30, 35
+   corrected                  c=1 : fit A = (-9.9509437e-14 - 1.070472305e-13j) B = (0.022665147961767 + 6.9663921541521e-12j) expected B = 0.0226651479553  |dA| = 1.5e-13 |dB| = 9.5e-12 OK
+   corrected                  c=3 : fit A = (-6.397020612e-25 - 1.552723775e-15j) B = (0.0075550493184307 + 1.0103237678131e-13j) expected B = 0.00755504931843 |dA| = 1.6e-15 |dB| = 1.0e-13 OK
+   corrected_R2_bookkeeping   c=1 : fit A = (-9.950187595e-14 - 1.07069368e-13j) B = (0.022665147961767 + 6.9678325951871e-12j) expected B = 0.0226651479553  |dA| = 1.5e-13 |dB| = 9.5e-12 OK
+   corrected_with_A_Lhidden   c=1 : fit A = (-1.0238592e-13 - 7.331310856e-14j) B = (0.013166286995485 + 4.7709413901863e-12j) expected B = 0.0131662869888  |dA| = 1.3e-13 |dB| = 8.2e-12 OK
+   corrected_4pt_absorbed     c=1 : fit A = (-1.038240749e-13 - 6.218805864e-14j) B = (0.010000000006756 + 4.0469103157562e-12j) expected B = 0.01             |dA| = 1.2e-13 |dB| = 7.9e-12 OK
+   (Part B: 3.6 s)
+ALL OK  runtime 4.1 s

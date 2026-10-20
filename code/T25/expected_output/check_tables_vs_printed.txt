@@ -1,0 +1,110 @@
+(A) (158), braces of -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3)) {...} delta
+   H2a2Box        step-derived 16*(D - 1)                 printed 16*(D - 1)                 difference 0
+   H4a (printed)  step-derived 4*D*(D - 2)*(D - 1)        printed 4*D*(D - 2)*(D - 1)        difference 0
+   H3a_d0         step-derived 16*(D - 2)*(D - 1)         printed 16*(D - 2)*(D - 1)         difference 0
+   -> coefficients agree; "H^4 a" must read H^4 a^2.  Second line of (158): the 1/y term lacks the H^2 of beta1.
+   corrected beta1 row (R2 Total (D-6)(D-1)/4 instead of -(D-1)/2), braces: {'S2': -8*(D - 6)*(D - 1), 'S6': -8*(D - 6)*(D - 2)*(D - 1), 'S3': -2*D*(D - 6)*(D - 2)*(D - 1)}
+   ratio corrected/printed braces: {'S2': -(D - 6)/2, 'S6': -(D - 6)/2, 'S3': -(D - 6)/2}
+(B) Tables VII-IX entries: step-derived - printed  [with +304 in Table XXV in brackets]
+   column H4a2 (S3)
+      beta1   derived -8*D*(D - 1)                                               printed -8*D*(D - 1)                                               derived-printed = 0                        [0]
+      beta2   derived -D*(D + 2)*(D**3 - 6*D**2 + 8*D + 4)/(2*(D - 2))           printed -D*(D**2 - 4*D - 4)*(D**2 - 2*D - 2)/(2*(D - 2))           derived-printed = -D**2*(D - 1)            [-D**2*(D - 1)]
+      gamma1  derived -D**4 - 6*D**3 + 58*D**2 + 173*D - 344                     printed -D**4 - 6*D**3 + 58*D**2 + 173*D - 344                     derived-printed = 0                        [0]
+      gamma2  derived (D**5 - 4*D**4 + 10*D**3 - 254*D**2 + 156*D + 600)/(2*(D - 2)) printed (D**5 - 4*D**4 + 10*D**3 - 254*D**2 + 764*D - 616)/(2*(D - 2)) derived-printed = -304                     [0]
+      gamma3  derived (D**5 + 24*D**4 - 256*D**3 + 752*D**2 - 852*D + 324)/(D - 2) printed (D**5 + 24*D**4 - 253*D**3 + 752*D**2 - 852*D + 324)/(D - 2) derived-printed = -3*D**3/(D - 2)          [-3*D**3/(D - 2)]
+   column a2Box2 (S1)
+      beta2   derived -8/(D - 2)                                                 printed -8/(D - 2)                                                 derived-printed = 0                        [0]
+   column H2a2Box (S2)
+      beta1   derived -32*(D - 1)/(D - 2)                                        printed -32/(D - 2)                                                derived-printed = -32                      [-32]
+      beta2   derived -2*(D**3 - 5*D**2 + 10*D - 32)/(D - 2)                     printed -2*(D**3 - 3*D**2 - 18*D + 48)/(D - 2)                     derived-printed = 4*(D - 10)*(D - 4)/(D - 2) [4*(D - 10)*(D - 4)/(D - 2)]
+      gamma1  derived -4*(D**2 + 3*D + 1)/(D - 2)                                printed -4*(D**2 + 3*D + 1)/(D - 2)                                derived-printed = 0                        [0]
+      gamma2  derived 2*(D**2 + 6*D - 2)/(D - 2)                                 printed 2*(D**2 + 4*D + 2)/(D - 2)                                 derived-printed = 4                        [4]
+      gamma3  derived 4*(D**2 + 4*D - 10)/(D - 2)                                printed 4*(D**2 + 4*D - 10)/(D - 2)                                derived-printed = 0                        [0]
+   column H2Lap (S4)
+      beta2   derived -8*(D**2 - 2*D + 4)/(D - 2)                                printed -8*(D**2 - 2*D + 4)/(D - 2)                                derived-printed = 0                        [0]
+      eps1    derived -4*(D - 6)                                                 printed -4*(D - 6)                                                 derived-printed = 0                        [0]
+      eps2    derived -2*D*(D - 8)/(D - 1)                                       printed -2*D*(D - 8)/(D - 1)                                       derived-printed = 0                        [0]
+      eps3    derived -4*(D**3 - 3*D**2 + 22*D - 16)/((D - 3)*(D - 1))           printed -4*(D**3 - 3*D**2 + 22*D - 16)/((D - 3)*(D - 1))           derived-printed = 0                        [0]
+   column Ha_d0Box (S5)
+      beta2   derived -16                                                        printed -16                                                        derived-printed = 0                        [0]
+   column H3a_d0 = S6 (not tabulated in Paper B; T10-4/5):
+      beta1   -32*(D - 1)
+      beta2   -2*(D**3 - 5*D**2 + 6*D - 24)
+      gamma1  -4*(D**2 + 3*D + 1)
+      gamma2  2*(D**2 + 6*D - 2)
+      gamma3  4*(D**2 + 4*D - 10)
+      Total   -2*(D**3 - 6*D**2 + 14*D - 16)   (= -16 at D=4)
+(B') diagnoses
+   beta2 H^2a^2Box with the n = 2-D/2 term of (149) sign-flipped: -2*(D**3 - 3*D**2 - 18*D + 48)/(D - 2) ; printed -2*(D**3 - 3*D**2 - 18*D + 48)/(D - 2) ; equal: True
+   gamma2 H^2a^2Box with (D^2+4D+2) in the (1/y)^(D-1) coefficient: 2*(D**2 + 4*D + 2)/(D - 2) ; printed 2*(D**2 + 4*D + 2)/(D - 2) ; equal: True
+     (the same change would alter the Table VII gamma2 entry: (D**5 - 4*D**4 + 8*D**3 - 238*D**2 + 124*D + 616)/(2*(D - 2)) vs printed (D**5 - 4*D**4 + 10*D**3 - 254*D**2 + 764*D - 616)/(2*(D - 2)))
+(C) Totals
+   column H4a2
+      printed Total            (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(D - 2)
+      printed row sum          (21*D**4 - 187*D**3 + 698*D**2 - 1180*D + 704)/(D - 2)
+      step-derived Total       (20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(D - 2)   [+304: (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(D - 2)]
+      printed Total - printed row sum = -D**2*(D**2 + 2)/(D - 2) ; ratio = (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(21*D**4 - 187*D**3 + 698*D**2 - 1180*D + 704)
+      printed Total - derived Total   = 304 ; (+304 variant: 0)
+      (overall sign, entries taken as printed) reproducing the printed Total: [(1, ['gamma2'])]
+   column a2Box2
+      printed Total            -8/(D - 2)
+      printed row sum          -8/(D - 2)
+      step-derived Total       -8/(D - 2)   [+304: -8/(D - 2)]
+      printed Total - printed row sum = 0 ; ratio = 1
+      printed Total - derived Total   = 0 ; (+304 variant: 0)
+      (overall sign, entries taken as printed) reproducing the printed Total: [(1, [])]
+   column H2a2Box
+      printed Total            2*(D**3 - 4*D**2 - 24*D + 84)/(D - 2)
+      printed row sum          -2*(D**3 - 4*D**2 - 24*D + 84)/(D - 2)
+      step-derived Total       -2*(D**3 - 6*D**2 + 18*D - 24)/(D - 2)   [+304: -2*(D**3 - 6*D**2 + 18*D - 24)/(D - 2)]
+      printed Total - printed row sum = 4*(D**3 - 4*D**2 - 24*D + 84)/(D - 2) ; ratio = -1
+      printed Total - derived Total   = 4*(D**3 - 5*D**2 - 3*D + 30)/(D - 2) ; (+304 variant: 4*(D**3 - 5*D**2 - 3*D + 30)/(D - 2))
+      (overall sign, entries taken as printed) reproducing the printed Total: [(-1, ['beta1', 'beta2', 'gamma2'])]
+   column H2Lap
+      printed Total            -(D - 2)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(2*(D - 3)*(D - 1))
+      printed row sum          -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1))
+      step-derived Total       -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1))   [+304: -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1))]
+      printed Total - printed row sum = -D*(D - 4)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(2*(D - 3)*(D - 2)*(D - 1)) ; ratio = (D - 2)**2/4
+      printed Total - derived Total   = -D*(D - 4)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(2*(D - 3)*(D - 2)*(D - 1)) ; (+304 variant: -D*(D - 4)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(2*(D - 3)*(D - 2)*(D - 1)))
+      (overall sign, entries taken as printed) reproducing the printed Total: []
+   column Ha_d0Box
+      printed Total            -16
+      printed row sum          -16
+      step-derived Total       -16   [+304: -16]
+      printed Total - printed row sum = 0 ; ratio = 1
+      printed Total - derived Total   = 0 ; (+304 variant: 0)
+      (overall sign, entries taken as printed) reproducing the printed Total: [(1, [])]
+(D) gamma2 entries vs candidate Totals of Table XXV
+   quadratic D**2 + 6*D - 2 constant -304 : Table VII gamma2 not reproduced ; Table VIII gamma2 not reproduced
+   quadratic D**2 + 6*D - 2 constant +304 : Table VII gamma2 reproduced ; Table VIII gamma2 not reproduced
+   quadratic D**2 + 4*D + 2 constant -304 : Table VII gamma2 not reproduced ; Table VIII gamma2 reproduced
+   quadratic D**2 + 4*D + 2 constant +304 : Table VII gamma2 not reproduced ; Table VIII gamma2 reproduced
+(E) (160)-(164) brackets (printed weight (kappa~/kappa)^2)
+   d1: printed bracket -(D - 2)/(8*(D - 1)**2)
+       (kappa~/kappa)^2 x printed Table Total = -(D - 2)/(8*(D - 1)**2) ; printed/this = 1
+       step-derived bracket = -(D - 2)/(8*(D - 1)**2) ; printed/derived = 1
+       step-derived bracket (+304) = -(D - 2)/(8*(D - 1)**2) ; printed/derived = 1
+   d2: printed bracket (D - 2)*(D**3 - 4*D**2 - 24*D + 84)/(32*(D - 1)**2)
+       (kappa~/kappa)^2 x printed Table Total = (D - 2)*(D**3 - 4*D**2 - 24*D + 84)/(32*(D - 1)**2) ; printed/this = 1
+       step-derived bracket = -(D - 2)*(D**3 - 6*D**2 + 18*D - 24)/(32*(D - 1)**2) ; printed/derived = -(D**3 - 4*D**2 - 24*D + 84)/(D**3 - 6*D**2 + 18*D - 24)
+       step-derived bracket (+304) = -(D - 2)*(D**3 - 6*D**2 + 18*D - 24)/(32*(D - 1)**2) ; printed/derived = -(D**3 - 4*D**2 - 24*D + 84)/(D**3 - 6*D**2 + 18*D - 24)
+   d3: printed bracket (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(64*(D - 1)**2)
+       (kappa~/kappa)^2 x printed Table Total = (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(64*(D - 1)**2) ; printed/this = 1
+       step-derived bracket = (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(64*(D - 1)**2) ; printed/derived = (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)
+       step-derived bracket (+304) = (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(64*(D - 1)**2) ; printed/derived = 1
+   d4: printed bracket -(D - 2)**3*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(128*(D - 1)**2)
+       (kappa~/kappa)^2 x printed Table Total = -(D - 2)**3*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(128*(D - 3)*(D - 1)**3) ; printed/this = (D - 3)*(D - 1)
+       step-derived bracket = -(D - 2)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(32*(D - 3)*(D - 1)**3) ; printed/derived = (D - 3)*(D - 2)**2*(D - 1)/4
+       step-derived bracket (+304) = -(D - 2)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(32*(D - 3)*(D - 1)**3) ; printed/derived = (D - 3)*(D - 2)**2*(D - 1)/4
+   d5: printed bracket -(D - 2)**2/(4*(D - 1)**2)
+       (kappa~/kappa)^2 x printed Table Total = -(D - 2)**2/(4*(D - 1)**2) ; printed/this = 1
+       step-derived bracket = -(D - 2)**2/(4*(D - 1)**2) ; printed/derived = 1
+       step-derived bracket (+304) = -(D - 2)**2/(4*(D - 1)**2) ; printed/derived = 1
+(F) residues of d_j at D = 4 (units H^(D-4)/(4pi)^(D/2)/(D-4))
+        printed      printed x 8(D-1)/(D-2) step-derived x 8(D-1)/(D-2) corrected R2   corrected R3  
+   d1   -1/36        -1/3                   -1/3                     -1/3           -1/3          
+   d2   -1/12        -1                     -4/3                     -4/3           -4/3          
+   d3   17/18        34/3                   -14                      0              0             
+   d4   -55/18       -110/3                 -110/9                   -8/3           -8/3          
+   d5   -1/9         -4/3                   -4/3                     -4/3           -4/3          
+   d6   absent       absent                 -4/3                     -4/3           -4/3          

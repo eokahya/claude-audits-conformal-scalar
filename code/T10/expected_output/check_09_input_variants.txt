@@ -1,0 +1,30 @@
+== (a) rescaling exponent: exact A (7)/(16) s = D/2-1 versus the D = 4 form s = 1 (text before A (93)) ==
+  conformal identity a^s Box a^-s - (a^-2 d^2 + xi R):  exact: 0  | s = 1: -H*(D - 4)*(A*D*H*f_0000 - 2*A*H*f_0000 + 4*f_1000)/(4*A)
+  image k=0:  s = 1 minus exact = 0   (vanishes at D = 4: True)
+  image k=1:  s = 1 minus exact = H^4 a^2: -(D - 4)*(D - 2)/4, H^3 a d0: 4 - D   (vanishes at D = 4: True)
+  image k=2:  s = 1 minus exact = H^2 a^2 Box: (D - 4)*(D + 2)/2, H^4 a^2: -(D - 4)*(D - 2)**2*(D + 4)/16, H^2 Lap: -(D - 4)*(D + 2), H a d0 Box: -2*(D - 4), H^3 a d0: (D - 4)*(D**2 - 2*D + 4)/2   (vanishes at D = 4: True)
+  vertex of J1:  exact: S-form | s = 1: not of S-form (None)
+  vertex of I1:  exact: S-form | s = 1: not of S-form (None)
+  vertex of I2:  exact: S-form | s = 1: not of S-form (None)
+  vertex of I3:  exact: S-form | s = 1: not of S-form (None)
+  vertex of N3:  exact: S-form | s = 1: not of S-form (None)
+  closed forms with s = 1 (expected False except the P1 identity, which does not involve s):
+     J1 = 1/2 a^-2 (d^2 pt)^2 (exact)                                               False
+     I1 = 1/2 a^-2 (d^2 pt + xiR a^2 pt)^2 (exact)                                  False
+     I2 = -1/2 H^2 (d pt)^2 - s H^3 a pt d0 pt + 1/2 s^2 H^4 a^2 pt^2 (exact)       False
+     I2 - [-1/2 H^2 (d pt)^2 + 1/2 s(s+1) H^4 a^2 pt^2] = -d0(1/2 s H^3 a pt^2)     False
+     I3 = 1/2 H^4 a^2 pt^2 (exact)                                                  False
+     N1 = 1/2 a^-2 (d^2 pt + xiR a^2 pt) Lap pt (exact)                             False
+     N2 = 1/2 a^-2 (Lap pt)^2 (exact)                                               False
+     N3 = -1/2 H^2 grad pt . grad pt (exact)                                        False
+     P1 = J1 + (D-1)(D-2) P2 - D(D-2) P4 + d0(J^0) + d_i(J^i)                       True
+  D = 4 (numerical inputs): s = 1 coincides with s = D/2-1 = 1 for images: True, invariant vertices: True
+
+== (b) c4 in A (102) / B (135) ==
+  printed Delta L4 (no c4): delta^2/delta phi~ delta phi~ = H^2 Lap (coefficient 1): True
+  corrected Delta L4 (c4): = c4 H^2 Lap, i.e. A (103) = B (136): True
+
+== (c) printed Delta L1 versus the invariant image ==
+  V(P1) [printed Delta L1]   = a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2)
+  V(I1) [invariant, image]   = a^2 Box^2: 1, H^2 a^2 Box: -(D - 4)*(D - 2)/2, H^4 a^2: D**2*(D - 2)**2/16, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**3/2
+  V(P1) - V(I1)              = H^2 a^2 Box: (D - 2)**2/2, H^4 a^2: -D**2*(D - 2)**2/16, H^2 Lap: -D*(D - 2), H^3 a d0: (D - 2)**3/2

@@ -1,0 +1,16 @@
+== T18: Weyl-mode (pure-trace) test of the relative normalization of the three 3-point parts ==
+(a) exact formal test, pure-trace propagator, printed formal structures A (26)=B (20), B (28), B (22)
+  D = 4: printed prefactors (-kt^2, kt^2, kappa^2) satisfy the EOM identity: False
+         solution for the multipliers of the printed prefactors: [{lambda_CC: 4, lambda_x: 12}]
+         -> CC prefactor = -kappa**2/36 (= -4 kappa~^2: True);  cross prefactor = kappa**2/12 (= kappa kappa~: True)
+         CC corrected, cross printed (kappa~^2): False;  CC corrected, cross kappa kappa~: True
+         sequential (CC = -4 kappa~^2 from T04-1, KK = kappa^2): p_x = [kappa**2/12] ; = kappa kappa~: True
+  D = 5: printed prefactors (-kt^2, kt^2, kappa^2) satisfy the EOM identity: False
+         solution for the multipliers of the printed prefactors: [{lambda_CC: 4, lambda_x: 32/3}]
+         -> CC prefactor = -9*kappa**2/256 (= -4 kappa~^2: True);  cross prefactor = 3*kappa**2/32 (= kappa kappa~: True)
+         CC corrected, cross printed (kappa~^2): False;  CC corrected, cross kappa kappa~: True
+         sequential (CC = -4 kappa~^2 from T04-1, KK = kappa^2): p_x = [3*kappa**2/32] ; = kappa kappa~: True
+(b) pointwise test with true derivatives, D = 4, u = (Dx^2)^(1-D/2), G = (a a')^p (Dx^2)^s
+  Dx^2 = 2.58:  rel.res. derived = 7.51e-31 ;  printed = 0.461
+  Dx^2 = 1.61:  rel.res. derived = 1.4e-30 ;  printed = 0.314
+  Dx^2 = 4.3:  rel.res. derived = 5.3e-31 ;  printed = 0.82

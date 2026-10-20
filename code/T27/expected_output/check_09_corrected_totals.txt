@@ -1,0 +1,30 @@
+check_09: corrected total d_j (units K = H^(D-4)/(4pi)^(D/2))
+(a) numerical Laurent data, representation R3
+    S1  A=-1/3    B+C*gamma=EulerGamma/6 + 5/18    | numeric A=-0.333333333333333 finite=0.3739803885947 | max dev 4.34e-37
+    S2  A=23/3    B+C*gamma=455/18 - 23*EulerGamma/6 | numeric A=7.66666666666667 finite=23.0651177289886 | max dev 9.59e-36
+    S3  A=0       B+C*gamma=85/2                   | numeric A=-3.3171708348003e-35 finite=42.5 | max dev 3.32e-35
+    S4  A=-38/3   B+C*gamma=-233/9 + 19*EulerGamma/3 | numeric A=-12.6666666666667 finite=-22.2331896778458 | max dev 1.5e-35
+    S5  A=-4/3    B+C*gamma=2*EulerGamma/3 + 4/9   | numeric A=-1.33333333333333 finite=0.829254887712133 | max dev 9.39e-37
+    S6  A=50/3    B+C*gamma=526/9 - 25*EulerGamma/3 | numeric A=16.6666666666667 finite=53.6343139035983 | max dev 6.09e-36
+(a) numerical Laurent data, representation R2
+    S1  A=-1/3    B+C*gamma=EulerGamma/6 + 65/432  | numeric A=-0.333333333333333 finite=0.246665573779885 | max dev 2.21e-37
+    S2  A=23/3    B+C*gamma=11105/432 - 23*EulerGamma/6 | numeric A=7.66666666666667 finite=23.4933584697293 | max dev 9.95e-36
+    S3  A=0       B+C*gamma=2263/72                | numeric A=-3.56529059063836e-35 finite=31.4305555555556 | max dev 3.57e-35
+    S4  A=-38/3   B+C*gamma=-5809/216 + 19*EulerGamma/3 | numeric A=-12.6666666666667 finite=-23.2378193074755 | max dev 1.61e-35
+    S5  A=-4/3    B+C*gamma=-7/108 + 2*EulerGamma/3 | numeric A=-1.33333333333333 finite=0.319995628452874 | max dev 3.89e-37
+    S6  A=50/3    B+C*gamma=12919/216 - 25*EulerGamma/3 | numeric A=16.6666666666667 finite=55.0000546443391 | max dev 5.5e-36
+    S7  A=0       B+C*gamma=25/216                 | numeric A=-1.81937634928715e-37 finite=0.115740740740741 | max dev 2.25e-37
+    S9  A=0       B+C*gamma=25/54                  | numeric A=-6.1200979897412e-37 finite=0.462962962962963 | max dev 7.2e-37
+    largest deviation: 3.57e-35
+(b) sympy series at D = 4 + eps, R3 totals:
+    S2  series (A,B,C) = (23/3, 455/18, -23/6) ; formula (23/3, 455/18, -23/6) ; agree: True
+    S4  series (A,B,C) = (-38/3, -233/9, 19/3) ; formula (-38/3, -233/9, 19/3) ; agree: True
+    S6  series (A,B,C) = (50/3, 526/9, -25/3) ; formula (50/3, 526/9, -25/3) ; agree: True
+(c) Erratum (PRD 98, 029903(E)) Eqs. (1), (5) versus the corrected totals:
+    d1: Erratum (-1/3, 5/18, 1/6) | corrected R3 (-1/3, 5/18, 1/6) | corrected R2 (-1/3, 65/432, 1/6) | Erratum = R3: True
+    d5: Erratum (-4/3, 4/9, 2/3) | corrected R3 (-4/3, 4/9, 2/3) | corrected R2 (-4/3, -7/108, 2/3) | Erratum = R3: True
+    corrected R3 bracket / printed (166) bracket = 8*(D - 1)/(D - 2)  (= kappa/kappa~, T18-1)
+    corrected R3 bracket / printed (170) bracket = 8*(D - 1)/(D - 2)  (= kappa/kappa~, T18-1)
+(d) symmetry relations (exact in D) and the d3 pole:
+    R3: total (True, True), kinetic (True, True), cross (True, True) ; residue of d3: 0
+    R2: total (True, True), kinetic (True, True), cross (True, True) ; residue of d3: 0

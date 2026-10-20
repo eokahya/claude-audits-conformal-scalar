@@ -1,0 +1,21 @@
+== (A) Box of (55) on functions of y: explicit coordinates vs y-form ==
+  D = 4, g = y^s     : Box g(y) - H^2[(4y-y^2)g'' + D(2-y)g'] = 0 : True
+  D = 4, g = ln(y)/y : Box g(y) - H^2[(4y-y^2)g'' + D(2-y)g'] = 0 : True
+  D = 5, g = y^s     : Box g(y) - H^2[(4y-y^2)g'' + D(2-y)g'] = 0 : True
+  D = 5, g = ln(y)/y : Box g(y) - H^2[(4y-y^2)g'' + D(2-y)g'] = 0 : True
+== (B) pointwise reproduction of the powers at D = 4 (units: x 256) ==
+  (145) nonlocal part at D=4 reproduces (1/y)^2 pointwise: True
+  (146) nonlocal part at D=4 reproduces (1/y)^3 pointwise: True
+  (139)+(146) recomposed NL_0 reproduces (1/y)^4 pointwise: True
+  printed (147) nonlocal part - 256/y^4 = 2*(-10*y**2*log(y) + 20*y**2*log(2) + 15*y**2 + 56*y + 128)/(3*y**3)   (non-zero: printed (147) is not a pointwise identity)
+  ln(x)/x content of the printed (147) residual (coefficient of 4 ln(y)/y as y -> oo): -5/3
+  NL_0 at D=4, x 256, as {Bx power j: (coef of L, coef of W)}:
+     printed (147)          : {0: (1/3, -1/6), 2: (-1/3, 1/12), 3: (-1/12, 0)}
+     recomposed (139)+(146) : {1: (-1/3, 1/6), 2: (1/3, -1/12), 3: (-1/12, 0)}
+  Lemma used for the ln(x)/x-content test: Bx^n L - 2^n L is free of logarithms (n = 1..4): True
+== (C) D -> 4 limits of the terms of (143) and the 1/y forms ==
+  lim (143) Box-bracket = -(4/y)ln(y/4) : True
+  lim (143) other bracket = 2(4/y)ln(y/4) - 4/y : True
+  (145) nonlocal = 4^(2-D) x (144) nonlocal : True
+  (146) nonlocal at D=4 = (140) applied to (145) nonlocal : True
+  (1/y)^(D-1) -> (1/y)^(D-2) factor (1/4)[2/(D-2)^2 Bx - 2/(D-2)] at D=4 = 1/8 Bx -1/4

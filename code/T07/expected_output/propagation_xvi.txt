@@ -1,0 +1,9 @@
+Table XVI Total (f_eps1), units U = H^(2D-4) pi^(-D) Gamma(D/2-1)^2
+  (1/y)^(D-1) coefficient, printed / corrected Table VII row: 0 / 0   (printed Total: 0)
+  (1/y)^(D-2) with printed Table VII eps1 row  : (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/(64*(D - 1)*(D + 1))
+  printed Table XVI Total                      : (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/(64*(D - 1)*(D + 1))
+  equal?                                       : True
+  (1/y)^(D-2) with corrected Table VII eps1 row: (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/(64*(D - 1)*(D + 1))
+  corrected - printed                          : -(2*D - 3)*(3*D + 4)/(16*(D + 1))
+  (C3a+C3c) c(D)                               : -(2*D - 3)*(3*D + 4)/(16*(D + 1))
+  values at D=4: printed row 3/5 , corrected row -2/5

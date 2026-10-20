@@ -1,0 +1,468 @@
+% T31: Paper C -- result Tables VIII-X and Appendix E (Erratum item 4) -- sequential pass
+\providecommand{\TTiS}[2]{S_{#1}\!\left[#2\right]}
+\providecommand{\TTiE}{\mathcal{E}}
+\providecommand{\TTiL}{T_\lambda}
+\providecommand{\TTiW}{T_\omega}
+
+\section{T31: Paper C: result Tables VIII--X and Appendix E (Erratum item 4)}
+\label{sec:T31}
+
+\begin{resultbox}[Summary of findings (T31, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Rule (derived; this is \eqC{55}).} A row $c\,H^4a^pa'^K(\square/H^2)^N f(x)$ of Tables I--III with weight $\nu$ (in $\kappa^2$ units) contributes $\tilde u_0(0,k)\frac{H^4}{(4\pi)^2}\,\nu\,c\,a^{p-2}\Dop^N\TTiS Kf$ to the right side of \eqC{27}, with $\Dop=-(a^2\partial_a^2+4a\partial_a)$; $\nabla^2$ rows vanish exactly under \eqC{54}. For the $(aa')^2(a^2+a'^2)$ rows the leading terms are $\nu\,2^Na[-\alpha\ln a+(3+\frac N2)\alpha-\beta]$, so a table's Total is $-\nu\TTiL\,a\ln a+\nu(3\TTiL-\TTiW)a$, where $\TTiL,\TTiW$ are the $\frac{\ln y}y$ and $\frac1y$ tails at large $|y|$ of the $(aa')^2(a^2+a'^2)$ kernel.
+\item \textbf{Step check with the printed inputs.} Confirmed: rows 1--4 of all tables; rows 5, 6, 8 of VIII and IX; rows 5, 6 of X; the VIII Total; \eqC{E2}; the column unit; the $(4\pi)^4$ caption of v3. \emph{New errors of this step:}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item typo: VIII row 7 ($-\frac{101}{24}\ln a$ for $-\frac12\ln a$; the Total uses $-\frac12$); X row~1 label (pre-Erratum $2\frac{\ln x}x$); \eqC{E1} (two applications of $\square/H^2$ instead of three; correct value $H^4[-\frac43\ln^2a+\frac{28}3\ln a-14+\frac89\pi^2]$, still $\to0$);
+ \item substantive: IX row 7 (printed $a[-\frac43\ln a+\frac{26}3]$, correct $a[-\frac23\ln a+\frac23]$); IX Total ($\frac{51}2$ is 12 above its own rows); X row 7 (the $\square^2$ rule was used: printed $a[-712\ln a+2952]$, correct $a[-356\ln a+1298]$); X row 8 ($\alpha=-256$ used for $-252$; printed $a[128\ln a-702]$, correct $a[252\ln a-690]$); X Total (printed $a[-352\ln a+1834]$, correct $192a$ per $\tilde{\tilde\kappa}^2$);
+ \item convention: Table X omits $\tilde{\tilde\kappa}^2/\kappa^2=\frac1{12}$ while Table VIII includes $\frac1{144}$, under one caption; the caption's $iH^8\times$(Ext.\ opr) needs the dimensionless operators;
+ \item fixed-by-erratum: $(4\pi)^2\to(4\pi)^4$ in the captions of VIII and X (Erratum item~4 is right; v3 already has it).
+ \end{itemize}
+\item \textbf{Corrected inputs.} With C Table I$'=0$ (T08-1, T12), Table II$'$ = T24's corrected Table VI and Table III$'$ = T26's corrected Table X ($\nu=\frac1{12}$): Table VIII$'\equiv0$; the IX$'$ and X$'$ rows depend on the representation, but \emph{every Total has no $a\ln a$ and no $a$ term} ($\TTiL=\TTiW=0$ for all corrected tables). Exactly through $\order{a^0}$ the Totals are constants of $\Delta c_3$ form: kinetic $-\frac{265}6$ (rep.~R) or $\frac52$ (canonical), cross $0$ (canonical, R3) or $\frac{797}{72}$ (R2); the first falling terms, $-9/a^2$ and $+2/a^2$, are representation independent. This confirms T30's hand-off numbers with an independent engine and extends them.
+\item \textbf{Inherited versus new.} The printed VIII Total $a[-\frac1{40}\ln a+\frac9{80}]$ is reproduced by the step and is \emph{entirely} the T09-2 artifact (inherited). Of the printed IX Total, $\frac{11}2a$ is inherited (input Table II) and $-\frac23a\ln a+20a$ is new; of the printed X Total, $192a$ is inherited (input Table III) and $-352\,a\ln a+1642\,a$ is new. Corrected: all three Totals are $0$.
+\item \textbf{Pairing checks (new).} Under \eqC{54} only $H^4a^2\delta^4$ among the local terms gives a source, so local $d_3$ plus table constant must be booking independent. Kinetic: $\frac{265}6-\frac{265}6=0$, as the shift symmetry requires exactly; cross: $-\frac{917}{72}+\frac{797}{72}=-\frac53+0$; Paper~A: $-\frac{47}{20}+\frac{161}{60}=\frac{337}{180}-\frac{277}{180}=\frac13$. All pass.
+\item \textbf{For T32.} The nonlocal $a\ln a$ and $a$ terms of \eqC{56}, \eqC{58} have no corrected counterpart: within \eqC{54} the corrected one-loop source is a constant (of $\Delta c_3$ form) plus $\order{a^{-2}}$.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs, assumptions}
+\label{sec:T31:goal}
+
+\paragraph{Targets \tP{} (never used as inputs).} Read from 200--400\,dpi renders of pp.~14--15 of \PC{} arXiv v3 (1708.01831v3, 10~Jul~2018): rows 1--8 and the Totals of Tables VIII (conformal), IX (kinetic) and X (cross); \eqC{E1}, \eqC{E2}; the captions $-\frac{\tilde u(0,k)}{a^2}\frac{iH^8}{(4\pi)^4}\int d^4x'\,(\text{Ext.\ opr})\times[f(\frac{y_{++}}4)-f(\frac{y_{+-}}4)]$ and the column header ``Coefficient of $\tilde u(0,k)\times\frac{H^4}{(4\pi)^2}$''; the weights implicit in the entries. Erratum item~4 (p.~029903-2) states that the published captions of Tables VIII and X had $(4\pi)^2$; v3 already prints $(4\pi)^4$ in all three captions and also contains Erratum item~3. The Erratum does not change any entry of Tables VIII--X.
+
+\paragraph{Printed inputs \tP.} Tables I--III of v3 (pp.~10--11), rows without $\nabla^2$ (Table~\ref{tab:T31:inputs}); the Appendix-A sentence ($\tilde\kappa^2=(\frac{D-2}{8(D-1)})^2\kappa^2$, $\tilde{\tilde\kappa}^2=\frac{D-2}{8(D-1)}\kappa^2$); the header of Tables IV--VII,
+\[
+\TTiS Kf\equiv-\frac{iH^4}{16\pi^2}\int d^4x'\,a'^K\Big\{f\Big(\frac{y_{++}}4\Big)-f\Big(\frac{y_{+-}}4\Big)\Big\};
+\]
+\eqC{12}, \eqC{47} at $k\to0$, \eqC{54}, \eqC{55}; Erratum item~4. Definitions used: \eqC{9} (dimensions), \eqC{13}, \eqC{15}--\eqC{16}, \eqC{20} ($a(\eta_i)=1$), \eqC{21}, \eqC{43}, \eqC{49}--\eqC{50}, and the right side of \eqC{27}. The printed Tables IV--VII are used only in route [P] of the code; route [E] recomputes them.
+
+\begin{table}[h]
+\centering\small
+\caption{Printed inputs \tP: rows of Tables I--III without $\nabla^2$, written as $c(x)\,H^4\TTiE(a,a')(\square/H^2)^N$ with $c=\alpha\frac{\ln x}x+\beta\frac1x$ ($+\gamma\frac{\ln(aa')}x$), $x=y/4$. $\TTiE=(aa')^3$ (rows 1--4), $(aa')^2(a^2+a'^2)$ (rows 5--8). Weights $w$ as printed (Appendix-A sentence).}
+\label{tab:T31:inputs}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}cc|cc|ccc|cc@{}}
+\toprule
+row & $N$ & \multicolumn{2}{c|}{Table I ($w=\frac1{144}$)} & \multicolumn{3}{c|}{Table II ($w=1$)} & \multicolumn{2}{c}{Table III ($w=\frac1{12}$)}\\
+ & & $\alpha$ & $\beta$ & $\alpha$ & $\beta$ & $\gamma$ & $\alpha$ & $\beta$\\
+\midrule
+1 & 3 & $\frac95$ & 0 & $\frac13$ & 0 & 0 & 0 & 0\\
+2 & 2 & 9 & $-\frac{21}5$ & $-\frac32$ & 0 & 0 & $-27$ & 0\\
+3 & 1 & $-\frac{267}5$ & 51 & 25 & $-\frac32$ & 0 & $-378$ & $-59$\\
+4 & 0 & $\frac{258}5$ & $-\frac{549}5$ & $-44$ & $-26$ & $-30$ & 608 & $-436$\\
+5 & 3 & $-\frac9{10}$ & 0 & $-\frac16$ & 0 & 0 & 1 & 0\\
+6 & 2 & $-\frac{99}{10}$ & $-\frac9{10}$ & $\frac76$ & $-\frac16$ & 0 & $-28$ & 1\\
+7 & 1 & 36 & $-\frac{51}2$ & $\frac13$ & $\frac56$ & 0 & 178 & $-26$\\
+8 & 0 & $-\frac{108}5$ & $\frac{174}5$ & $-4$ & $-\frac72$ & 0 & $-252$ & $-66$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Corrected inputs (sequential pass) \tP\tD.} The ledger entries that touch T31's inputs:
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.67\textwidth}@{}}
+\toprule
+Ledger items & Effect on T31\\
+\midrule
+T08-1, T12 (3)--(4), (8) & C Table I$'=0$: the correct conformal--conformal nonlocal kernel vanishes at $D=4$. T12's corrected rows (bookings V5, V5b) are a null combination and are used only as a test.\\
+T04-1, T11-5, T12 (5) & Weight of Table I in $\kappa^2$ units: $\nu_{\rm I}=-4\tilde\kappa^2/\kappa^2=-\frac1{36}$ (printed reading $+\frac1{144}$). Moot.\\
+T09-2 (with T07-1, T08-1) & Origin of the difference between printed Table I rows 3, 4, 7, 8 and V5.\\
+T15-4, T16-10..12, T17-1..5, T24-1..6 & C Table II$'$ = T24's corrected Table VI: representation R (paper's rows; pairs with T23's local part) or the canonical form (no $\nabla^2$ rows). Per $\kappa^2$, $\nu_{\rm II}=1$.\\
+T18-1..T22-3, T26-1..3 & C Table III$'$ = T26's corrected Table X, entries per $\kappa\tilde\kappa$: canonical (recommended), R3, R2.\\
+T18-1, T28-5, T30-5 & $\nu_{\rm III}=\kappa\tilde\kappa/\kappa^2=\frac{D-2}{8(D-1)}\to\frac1{12}$.\\
+T29-1, T29-2 & Mode operator and particular solutions: not a T31 input (T31's targets are the right side of \eqC{27}, whose prefactor $-1/a^2$ T29 confirms). Hand-off to T32.\\
+T29-4, T30-1..6 & SK rule, key integrals, \eqC{55}: no change of value (T31 recomputes the key integrals itself).\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The corrected tables are transcribed in \texttt{corrected\_inputs.py} from the owners' outputs and checked pointwise: each complete table (with its $\nabla^2$ rows) reproduces its closed form exactly, $0$ (T12 V5 and V5b), $\Phi_{pp}=\frac{3840}{y^4}-\frac{384}{y^3}$, $\Phi_{ps}=-\frac{1920}{y^4}$ (T24, both representations), $\Phi_{pp}=-\frac{1536(y+4)}{y^4}$ (T26, all three), in the canonical form $-i\tilde M^2=(\text{coupling})\frac{H^8}{(4\pi)^4}[p^3\Phi_{pp}+p^2s\Phi_{ps}+ps^2\Phi_{ss}]$, $p=aa'$, $s=a^2+a'^2$ (\texttt{check\_corrected\_inputs.py}; the formulas for $\square f(y)$ and $\nabla^2f(y)$ used there are verified in explicit coordinates) \tC.
+
+\paragraph{Assumptions and conventions \tA.}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt,label=(\alph*)]
+\item \emph{Ordering.} Scale factors stand to the left of $\square$: $a^pa'^K\square^Nf=a^pa'^K(\square^Nf)$, as in \eqC{55} and \eqC{E2}, and as T05 (5) established for the operators.
+\item \emph{SK combination.} $M^2_{++}+M^2_{+-}$ is represented by $f(y_{++}/4)-f(y_{+-}/4)$ (\eqC{49}, \eqC{50}, \eqC{55}; ledger T29-4). Contact terms of $M^2_{++}$ are included because $\square$ is pulled out of the $x'$ integral (T30 (2)).
+\item \emph{Late time.} A printed entry is the $a\ln a$ and $a$ part; $\order{\ln^2a}$ and smaller are set to zero (text below Table~X and Appendix~E). With corrected inputs we also give the complete content through $\order{a^0}$ and $\order{a^{-2}}$.
+\item \emph{\eqC{54}, $k\to0$.} The $x'$ integral no longer depends on $\vec x$, so $\nabla^2\to0$ \emph{exactly} (the $\nabla^2$ rows drop) and $\square/H^2\to\Dop$ (T30-6). The validity of \eqC{54} is T33's subject.
+\end{enumerate}
+
+\paragraph{Notation.} $H=1$ where harmless; $L\equiv\ln a$; $\Delta\eta=\frac1{a'}-\frac1a$; $\epsilon=1/a$; $s=a'/a$ inside integrals; $\lambda=\frac{\ln x}x$, $\omega=\frac1x$; $\nu$ = weight of a table in $\kappa^2$ units.
+
+% ===================================================================
+\subsection{Derivation \texorpdfstring{\tD}{}}
+\label{sec:T31:deriv}
+
+\subsubsection{From the self-mass tables to the source term, and \eqC{55}}
+
+A row of Table I, II or III in \eqC{43}, with the table's coupling $\nu\kappa^2$, gives
+\begin{equation}
+-iM^2\supset\nu\kappa^2\frac{H^4}{(4\pi)^4}\,c(x)\,H^4a^pa'^K\Big(\frac{\square}{H^2}\Big)^N
+\;\Longrightarrow\;
+M_1^2\supset i\,\nu\frac{H^8}{(4\pi)^4}\,c\,a^pa'^K\Big(\frac{\square}{H^2}\Big)^N ,
+\label{eq:T31:M1}
+\end{equation}
+since $M^2=i(-iM^2)$ and $M_1^2$ is the $\kappa^2$ coefficient (\eqC{21}). The pairs $(p,K)$ are $(3,3)$ for $(aa')^3$ and $(4,2)+(2,4)$ for $(aa')^2(a^2+a'^2)$; always $p+K=6$. Insert into the right side of \eqC{27} under \eqC{54}; $\square$ acts on $x$ only and comes out of the integral; then use $\int d^4x'a'^K\Delta f=\frac{16\pi^2i}{H^4}\TTiS Kf$ with $\Delta f\equiv f(\frac{y_{++}}4)-f(\frac{y_{+-}}4)$:
+\begin{equation}
+\text{r.h.s.}=-\frac{\tilde u_0(0,k)}{a^2}\,i\nu\frac{H^8}{(4\pi)^4}\,c\,a^p\Dop^N\frac{16\pi^2i}{H^4}\TTiS Kf
+=\tilde u_0(0,k)\,\frac{H^4}{(4\pi)^2}\;\nu\,c\;a^{p-2}\,\Dop^N\,\TTiS Kf .
+\label{eq:T31:rhs}
+\end{equation}
+With $a^{p-2}=a^{4-K}$ this is
+\begin{equation*}
+-\tilde u_0(0,k)\frac{iH^8a^{4-K}}{(4\pi)^4}\Big(\frac{\square}{H^2}\Big)^N\!\!\int_{\eta_i}^0\!\!d\eta'a'^K\!\!\int\! d^3x'\Delta f
+=\tilde u_0(0,k)\frac{H^4}{(4\pi)^2}a^{4-K}\Dop^N\TTiS Kf ,
+\tag{C.55}
+\end{equation*}
+with $\nu c$ implicit (T30-5). In the column unit $\tilde u(0,k)H^4/(4\pi)^2$:
+\begin{equation}
+\boxed{\;\text{entry}=\nu\,c\,a^{p-2}\Dop^N\TTiS Kf\,\Big|_{a\ln a,\;a}\;}
+\label{eq:T31:entry}
+\end{equation}
+summed over the pieces $(p,K)$ of the row.
+
+\subsubsection{The operator \texorpdfstring{$\Dop$}{D}}
+
+With $\partial_0=Ha^2\partial_a$, \eqC{12} gives $\square g(a)=-H^2(a^2g''+4ag')$, i.e.\ \eqC{47} at $k=0$. For $g=a^nP(L)$:
+\begin{equation}
+\Dop\big[a^nP(L)\big]=-a^n\big[n(n+3)P+(2n+3)P'+P''\big] .
+\label{eq:T31:Drule}
+\end{equation}
+$\Dop$ preserves powers of $a$; $\Dop1=0$, $\Dop L=-3$, $\Dop L^2=-2-6L$; $\Dop[(b-cL)/a]=(2b+c-2cL)/a$, hence
+\begin{equation}
+\Dop^N\frac1a=\frac{2^N}a,\qquad \Dop^N\frac{3-L}a=\frac{2^N(3+\frac N2-L)}a .
+\label{eq:T31:DN}
+\end{equation}
+
+\subsubsection{The key integrals}
+
+Inside the past light cone $y_{++}=y_r+i0$, $y_{+-}=y_r-i0$, $y_r<0$ (\eqC{15}--\eqC{16}). With \eqC{49}--\eqC{50}, $r=\Delta\eta z$, $d\eta'=da'/a'^2$, $s=a'/a$:
+\begin{align}
+\TTiS K{\ln x}&=\frac{a^{K-4}}6\int_\epsilon^1\!ds\,s^{K-5}(1-s)^3,\nonumber\\
+\TTiS K{\ln^2x}&=a^{K-4}\int_\epsilon^1\!ds\,s^{K-5}(1-s)^3\Big[\tfrac23\ln(1-s)-\tfrac13\ln s-\tfrac89\Big],\label{eq:T31:Sln}
+\end{align}
+(the $\ln2$ of $\int_0^1z^2\ln(1-z^2)dz=\frac23\ln2-\frac89$ cancels the $\ln\frac14$). For $f=x^\lambda$, $\Delta x^\lambda=2i\sin(\pi\lambda)|x|^\lambda\theta(\Delta\eta-r)$ ($\lambda>-1$) gives
+\begin{equation}
+\TTiS K{x^\lambda}=-\frac{\Gamma(\frac32)}{4\,\Gamma(-\lambda)\Gamma(\lambda+\frac52)}\Big(\frac a4\Big)^{\!\lambda}\int_1^a\!da'\,a'^{K-2+\lambda}\Delta\eta^{3+2\lambda},
+\label{eq:T31:gen}
+\end{equation}
+continued analytically in $\lambda$. Its value and $\lambda$-derivatives give
+\begin{align}
+\TTiS K{\tfrac1x}&=-a^{K-4}\int_\epsilon^1\!ds\,s^{K-4}(1-s),&
+\TTiS K{\tfrac{\ln x}x}&=a^{K-4}\int_\epsilon^1\!ds\,s^{K-4}(1-s)\big[2+\ln s-2\ln(1-s)\big].\label{eq:T31:Sinv}
+\end{align}
+A second route uses \eqC{45}--\eqC{46}: $\TTiS K{\frac1x}=\Dop\TTiS K{\ln x}$ and $\TTiS K{\frac{\ln x}x}=\Dop(\frac12\TTiS K{\ln^2x}-\TTiS K{\ln x})+3\TTiS K{\ln x}$. Both agree exactly \tC. The values needed:
+\begin{align}
+\TTiS2{\tfrac1x}&=-\frac1a+\frac{1+L}{a^2},&
+\TTiS2{\tfrac{\ln x}x}&=\frac{3-L}a+\frac{\frac12L^2-1-\frac{\pi^2}3}{a^2}+\order{a^{-3}},\label{eq:T31:S2}\\
+\TTiS3{\tfrac1x}&=\frac{1-L}a-\frac1{a^2},&
+\TTiS3{\tfrac{\ln x}x}&=\frac{-\frac12L^2+2L-3+\frac{\pi^2}3}a+\order{\tfrac{L}{a^2}},\label{eq:T31:S3}\\
+\TTiS4{\tfrac1x}&=-\frac{(a-1)^2}{2a^2},&
+\TTiS4{\tfrac{\ln x}x}&=\frac34+\frac{L-1}a+\order{\tfrac{L}{a^2}},\label{eq:T31:S4}
+\end{align}
+($1/x$ entries exact). For the $\ln(aa')/x$ entry of printed Table II row 4: $-\frac{iH^4}{16\pi^2}\int d^4x'a'^3\ln a'\,\Delta\frac1x=\frac{-\frac12L^2+L-1}a+\frac1{a^2}$ (exact). The leading terms agree with the printed Tables V--VII (T30's targets).
+
+\emph{The $1/x^2$ pair (needed only for T26's R3, R2).} The entries $1/x^2$ of the $(aa')^3H^4$ and $(aa')^2(a^2+a'^2)H^4$ rows always come as $c\,(aa')^2(a-a')^2H^4/x^2$, whose weight gives $a^2S_2-2aS_3+S_4$. Route A: in \eqref{eq:T31:gen} the three weights combine to $a'^\lambda(a-a')^2=a^2a'^{\lambda+2}\Delta\eta^2$, and at $\lambda=-2$ ($\Gamma(2)=1$, prefactor $-\frac18$) the $a'$-integral $16\int_1^a\Delta\eta\,da'$ converges. Route B: $\Delta\frac1{x^2}=16[(y_r+i0)^{-2}-(y_r-i0)^{-2}]=32\pi i\,\delta'(y_r)$, so $\int d^3x'\Delta\frac1{x^2}=-32\pi^2i/(aa'(a-a'))$. Both give
+\begin{equation}
+\big[a^2S_2-2aS_3+S_4\big]\big[\tfrac1{x^2}\big]=-2\Big(\ln a-1+\frac1a\Big)\qquad\text{(exact)},
+\label{eq:T31:W2}
+\end{equation}
+in agreement with T30 \tC.
+
+\subsubsection{Power counting and the closed formula}
+\label{sec:T31:count}
+
+By \eqref{eq:T31:Drule}, $a^{p-2}\Dop^N\TTiS Kf$ has the powers of $a^{p-2}\TTiS Kf$. $(aa')^3$ rows give $a\cdot\order{L^2/a}=\order{\ln^2a}$; the $a^2a'^4$ piece gives $\order{1}$; only the $a^4a'^2$ piece grows like $a\ln a$ or $a$. From \eqref{eq:T31:S2} and \eqref{eq:T31:DN}, a row $\alpha\lambda+\beta\omega$ with $(aa')^2(a^2+a'^2)H^4(\square/H^2)^N$ gives
+\begin{equation}
+\boxed{\;\text{entry}=\nu\,a^2\Dop^N\Big[\alpha\frac{3-L}a-\frac\beta a\Big]=\nu\,2^N a\Big[-\alpha\ln a+\big(3+\tfrac N2\big)\alpha-\beta\Big]+\order{\ln^2a}.\;}
+\label{eq:T31:closed}
+\end{equation}
+Summed over a table,
+\begin{equation}
+\text{Total}=-\nu\TTiL\,a\ln a+\nu\big(3\TTiL-\TTiW\big)a,\qquad
+\TTiL=\sum_N2^N\alpha_N,\quad \TTiW=\sum_N\big(2^N\beta_N-N2^{N-1}\alpha_N\big).
+\label{eq:T31:total}
+\end{equation}
+
+\subsubsection{Pointwise meaning: large-\texorpdfstring{$|y|$}{|y|} tails}
+\label{sec:T31:tails}
+
+On functions of $y$, $\square/H^2=(4y-y^2)\partial_y^2+4(2-y)\partial_y\to-(y^2\partial_y^2+4y\partial_y)$ at large $|y|$, with eigenvalue $2$ on $1/y$. Exactly, $\frac{\square}{H^2}\frac{\ln y}y=\frac{2\ln y-1}y-\frac4{y^2}$, so $\frac{\square}{H^2}\lambda=2\lambda-\omega+\order{\frac{\ln x}{x^2}}$ and $\frac{\square}{H^2}\omega=2\omega+\order{x^{-2}}$. Hence
+\begin{equation}
+\sum_N\Big[\alpha_N\Big(\frac{\square}{H^2}\Big)^N\lambda+\beta_N\Big(\frac{\square}{H^2}\Big)^N\omega\Big]=\TTiL\,\lambda+\TTiW\,\omega+\order{\tfrac{\ln y}{y^2}} :
+\label{eq:T31:tail}
+\end{equation}
+$\TTiL$, $\TTiW$ are the $\frac{\ln y}y$ and $\frac1y$ tails of $\Phi_{ps}$ restricted to the rows without $\nabla^2$. The $a\ln a$ and $a$ growth comes from $a'\ll a$, i.e.\ from large $|y|$. Verified directly for the printed and all corrected tables (\texttt{check\_tails.py}) \tC. A row family built only from correctly localized powers (each nonlocal part of \eqB{145}--\eqB{147} reproduces $y^{-(4-k)}$ pointwise) and finite $\frac1y$ terms has no $\frac{\ln y}y$ tail, $\TTiL=0$: this is T26's ``$\ln x/x$ content'' identity $\sum_n2^np_n=0$. It fails for the printed Table I because of T09-2 (Sec.~\ref{sec:T31:comp}).
+
+% ===================================================================
+\subsection{Step check with the printed inputs}
+\label{sec:T31:step}
+
+\begin{table}[h]
+\centering\small
+\caption{Rows 5--8 from \eqref{eq:T31:closed} with the printed inputs, as $a[A\ln a+B]$ (units $\tilde u(0,k)H^4/(4\pi)^2$). ``Raw'' omits $w$; ``$w$ incl.'' includes the printed weights.}
+\label{tab:T31:rows}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cc|cc|cc@{}}
+\toprule
+table & row & raw $(A,B)$ & $w$ & $w$ incl.\ $(A,B)$ & printed $(A,B)$\\
+\midrule
+VIII & 5 & $(\frac{36}5,-\frac{162}5)$ & $\frac1{144}$ & $(\frac1{20},-\frac9{40})$ & $(\frac1{20},-\frac9{40})$\\
+     & 6 & $(\frac{198}5,-\frac{774}5)$ & & $(\frac{11}{40},-\frac{43}{40})$ & $(\frac{11}{40},-\frac{43}{40})$\\
+     & 7 & $(-72,303)$ & & $(-\frac12,\frac{101}{48})$ & $(-\frac{101}{24},\frac{101}{48})$\\
+     & 8 & $(\frac{108}5,-\frac{498}5)$ & & $(\frac3{20},-\frac{83}{120})$ & $(\frac3{20},-\frac{83}{120})$\\
+\midrule
+IX & 5 & $(\frac43,-6)$ & 1 & $(\frac43,-6)$ & $(\frac43,-6)$\\
+   & 6 & $(-\frac{14}3,\frac{58}3)$ & & $(-\frac{14}3,\frac{58}3)$ & $(-\frac{14}3,\frac{58}3)$\\
+   & 7 & $(-\frac23,\frac23)$ & & $(-\frac23,\frac23)$ & $(-\frac43,\frac{26}3)$\\
+   & 8 & $(4,-\frac{17}2)$ & & $(4,-\frac{17}2)$ & $(4,-\frac{34}4)$\\
+\midrule
+X & 5 & $(-8,36)$ & $\frac1{12}$ & $(-\frac23,3)$ & $(-8,36)$\\
+  & 6 & $(112,-452)$ & & $(\frac{28}3,-\frac{113}3)$ & $(112,-452)$\\
+  & 7 & $(-356,1298)$ & & $(-\frac{89}3,\frac{649}6)$ & $(-712,2952)$\\
+  & 8 & $(252,-690)$ & & $(21,-\frac{115}2)$ & $(128,-702)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rows 1--4.} The $(aa')^3$ rows are $\order{\ln^2a}$ but not zero (values in \texttt{expected\_output/derived.txt}; e.g.\ IX row 1 $=-\frac43L^2+\frac{28}3L-14+\frac89\pi^2$, and IX row 4 including the $a'^3\ln a'$ weight). The printed ``0'' means ``no $a\ln a$, $a$ term'' \tD\tC.
+
+\paragraph{Totals from the printed inputs.} By \eqref{eq:T31:total}: VIII: $\TTiL=\frac{18}5$, $\TTiW=-\frac{27}5$, Total $=\frac1{144}a[-\frac{18}5\ln a+\frac{81}5]=a[-\frac1{40}\ln a+\frac9{80}]$; IX: $\TTiL=0$, $\TTiW=-\frac{11}2$, Total $=\frac{11}2a$; X: $\TTiL=0$, $\TTiW=-192$, Total $=192a$ raw ($16a$ with $\frac1{12}$). The printed tables are also internally inconsistent: VIII rows sum to $a[-\frac{56}{15}\ln a+\frac9{80}]$; IX rows to $a[-\frac23\ln a+\frac{27}2]$ (Total prints $\frac{51}2$); X rows to $a[-480\ln a+1834]$ (Total prints $-352$).
+
+\begin{discbox}[Where the printed numbers come from (diagnosis, after the comparison)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{VIII row 7.} Only the $\ln a$ coefficient differs, and the printed Total uses the derived $-\frac12$. $-\frac{101}{24}=-2\times\frac{101}{48}$; no variant $(N',\alpha',\beta')$ reproduces it. \textbf{Typo.}
+\item \textbf{IX row 7.} The print equals \eqref{eq:T31:closed} with $N'=2$ and $\beta\to-\beta$ (the only simple variant). Its $\ln a$ coefficient enters the printed Total. \textbf{Substantive.}
+\item \textbf{IX Total.} $\frac{51}2$ exceeds the sum of the printed rows by 12 (any one of: row 5 constant $+6$, row 6 $\frac{94}3$, row 7 $\frac{62}3$, row 8 $+\frac72$; not decidable). \textbf{Substantive} (enters \eqC{56}).
+\item \textbf{X row 7.} The print is \eqref{eq:T31:closed} with $N'=2$: the $\square^2$ rule of row 6 applied to the $H^2\square$ row. \textbf{Substantive.}
+\item \textbf{X row 8.} $\alpha=-256$ for $-252$ gives $a[256\ln a-702]$: the printed constant. The row prints $128\ln a$, while the Total uses $256$. \PB's Table~X (diagnostic look only) also prints $-252$. \textbf{Substantive.}
+\item \textbf{X Total.} Rows 5, 6 + row 7 ($N'=2$) + row 8 ($\alpha=-256$) give $a[-352\ln a+1834]$ exactly. Its error is the sum of the two row errors (counted there). \textbf{Substantive} (enters \eqC{56}).
+\item \textbf{X row 1 label.} The first column shows $[2\frac{\ln x}x]$, the pre-Erratum Table~III entry; v3 Table~III row~1 is 0. The row result is ``0'' either way. \textbf{Typo.}
+\end{itemize}
+\end{discbox}
+
+\subsubsection{Appendix E: \texorpdfstring{\eqC{E1}}{(E1)} and \texorpdfstring{\eqC{E2}}{(E2)}}
+
+In Appendix~E the left sides stand for the table entries times $H^4$, the normalization being suppressed, and $\int d^4x'$ stands for $\TTiS Kf$ (notational).
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{(E2), Table II row 5.} $-\frac16H^4\Dop^3\TTiS4{\frac{\ln x}x}=\order{L/a}$ since $\Dop\frac34=0$, and $\Dop^3\frac{3-L}a=\frac{36-8L}a$:
+\begin{equation*}
+\frac1{a^2}(aa')^2(a^2+a'^2)\frac{\square^3}{H^2}\Big[-\frac{\ln x}{6x}\Big]\;\to\;-\frac16H^4a\,(36-8L)=H^4a\Big[\frac43\ln a-6\Big].
+\tag{C.E2}
+\end{equation*}
+As printed \tD\tC. Table II$'$ (rep.~R) has the same row 5, so (E2) also holds with corrected inputs.
+\item \emph{(E1), Table II row 1.} With $\TTiS3{\frac{\ln x}x}=P_0/a$ and $\Dop[P/a]=(2P-P'-P'')/a$: $P_1=-L^2+5L-7+\frac23\pi^2$, $P_2=-2L^2+12L-17+\frac43\pi^2$, $P_3=-4L^2+28L-42+\frac83\pi^2$, so
+\begin{equation*}
+\frac1{a^2}(aa')^3\frac{\square^3}{H^2}\Big[\frac{\ln x}{3x}\Big]\to\frac{H^4}3P_3=H^4\Big[-\frac43\ln^2a+\frac{28}3\ln a-14+\frac89\pi^2\Big]+\order{\tfrac{\ln a}a}\;\to0 .
+\tag{C.E1$'$}
+\end{equation*}
+The printed final value $H^4[-\frac23\ln^2a+4\ln a-\frac{17}3+\frac49\pi^2]=\frac{H^4}3P_2$ uses two applications of $\Dop$: line~2 writes ``$\frac13a^3H^4\square^2[\dots]$'' for $\square^3/H^2=H^4\Dop^3$, and line~1 drops the $/H^2$. The conclusion ($\order{\ln^2a}$, set to 0) is unaffected and no other result uses the value. \textbf{Typo} (a dropped power that propagates only within (E1)). Table II$'$ (rep.~R) has the same row 1.
+\end{itemize}
+
+\subsubsection{Weights and captions (Erratum item 4)}
+
+\emph{Weights.} Printed/raw $=\frac1{144}$ for VIII rows 5, 6, 8 (and the row-7 constant): Table VIII includes $\tilde\kappa^2/\kappa^2$. Printed/raw $=1$ for X rows 5, 6: Table X does \emph{not} include $\tilde{\tilde\kappa}^2/\kappa^2=\frac1{12}$, although all three tables share caption and column header. The printed \eqC{56} = Erratum (6) is reproduced exactly by VIII\,+\,IX\,+\,X$/12$ through \eqC{28}, \eqC{31} (with the opposite overall sign; T32), so the $\frac1{12}$ is applied there. \textbf{Convention}, no effect. The corrected weight of Table I, $-\frac1{36}$, is inherited (T04-1, T11-5) and moot.
+
+\emph{Captions.} A caption with $(4\pi)^P$, read with (Ext.\ opr) $=c\,a^pa'^K(\square/H^2)^N$, divided by the column unit gives $(4\pi)^{4-P}c\,a^{p-2}\Dop^N\TTiS Kf$, so the entries require $P=4$: Erratum item~4 is right (\textbf{fixed-by-erratum}; v3 already prints it). Dimensions: $[M^2]=6$ (\eqC{9}), $[\text{r.h.s.\ of \eqC{27}}]=\frac72=[\tilde uH^4]$; the caption has dimension $\frac72$ only for the dimensionless (Ext.\ opr), and $\frac{15}2$ with the listed operators ($\square^3/H^2,\dots,H^4$). \textbf{Convention.} The column unit is confirmed.
+
+% ===================================================================
+\subsection{Sequential pass: corrected Tables VIII\texorpdfstring{$'$}{'}--X\texorpdfstring{$'$}{'}}
+\label{sec:T31:seq}
+
+\paragraph{Method \tD\tC.} Every row without $\nabla^2$ of every corrected representation is fed through \eqref{eq:T31:rhs} with the exact engine (no printed Tables IV--VII), through $\order{a^0}$ and $\order{a^{-2}}$; the $\nabla^2$ rows give exactly zero under \eqC{54}; $1/x^2$ entries enter only through the pair \eqref{eq:T31:W2}. Units: $\tilde u_0(0,k)H^4/(4\pi)^2$, $\nu$ included.
+
+\begin{table}[h]
+\centering\small
+\caption{Corrected Tables VIII$'$--X$'$ in the paper's format ($a[A\ln a+B]$; ``0'' = no $a\ln a$, $a$ term), $\nu$ included. Rows 1--4 are ``0'' in every representation. Rows depend on the representation; only Totals are meaningful.}
+\label{tab:T31:corr}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+input (representation) & row 5 ($N{=}3$) & row 6 ($N{=}2$) & row 7 ($N{=}1$) & row 8 ($N{=}0$) & Total\\
+\midrule
+I$'$ (any) & 0 & 0 & 0 & 0 & 0\\
+I$'$, T12 V5 rows (test) & $a[-\frac15L+\frac9{10}]$ & $a[-\frac{11}{10}L+\frac{43}{10}]$ & $a[\frac95L-\frac{457}{60}]$ & $a[-\frac12L+\frac{29}{12}]$ & 0\\
+\midrule
+II$'$, rep.~R & $a[\frac43L-6]$ & $a[-\frac{17}3L+\frac{70}3]$ & $a[\frac{22}3L-\frac{131}6]$ & $a[-3L+\frac92]$ & 0\\
+II$'$, canonical & $a[-5L+\frac{45}2]$ & $a[10L-\frac{85}2]$ & $a[-5L+20]$ & 0 & 0\\
+\midrule
+III$'$, canonical & 0 & 0 & 0 & 0 & 0\\
+III$'$, R3 & 0 & 0 & $a[2L-7]$ & $a[-2L+7]$ & 0\\
+III$'$, R2$^{\,*}$ & $a[\frac5{36}L-\frac{145}{216}]$ & $a[-2L+\frac{1733}{216}]$ & $a[\frac{265}{108}L-\frac{1033}{108}]$ & $a[-\frac12L+\frac74]$ & 0\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^*$R2 also has an $N=4$ row $(aa')^2(a^2+a'^2)\square^4/H^4$: $a[-\frac5{54}L+\frac{25}{54}]$. In print normalization (raw, per $\tilde{\tilde\kappa}^2$) multiply III$'$ by 12.}
+\end{table}
+
+\paragraph{Complete late-time content \tD\tC.} The $(aa')^3$ rows are $\order{\ln^2a}$ one by one, and the $(aa')^2(a^2+a'^2)$ rows carry $\ln^2a$, $\ln a$ and constant terms besides $a\ln a$, $a$ (\texttt{check\_corrected.txt}). In every Total all non-constant terms cancel:
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+representation & $(aa')^3$ family & $(aa')^2(a^2+a'^2)$ family (+ $1/x^2$ pair) & Total through $\order{a^{-2}}$\\
+\midrule
+II$'$ rep.~R & $-42$ & $-\frac{13}6$ & $-\frac{265}6-\frac9{a^2}$\\
+II$'$ canonical & $0$ & $\frac52$ & $\frac52-\frac9{a^2}$\\
+III$'$ canonical & $0$ & -- & $\frac2{a^2}$\\
+III$'$ R3 & $0$ & $(2-2L)+(2L-2)$ & $\frac2{a^2}$\\
+III$'$ R2 & $8$ & $(\frac32L+\frac{113}{72})+(\frac32-\frac32L)$ & $\frac{797}{72}+\frac2{a^2}$\\
+I$'$ V5 (test) & $\frac23-L$ & $L+\frac{121}{60}$ & $\frac{161}{60}$ (exact for all $a$)\\
+I$'$ V5b (test) & $\frac23-L$ & $L-\frac{397}{180}$ & $-\frac{277}{180}$ (exact for all $a$)\\
+\bottomrule
+\end{tabular}}
+\end{center}
+No Total has an $a\ln a$, $a$, $\ln^2a$ or $\ln a$ term; $\TTiL=\TTiW=0$ for every corrected table, in agreement with \eqref{eq:T31:total} and with the absence of $\frac1y$, $\frac{\ln y}y$ tails in the corrected $\Phi_{ps}$ ($-\frac{1920}{y^4}$ kinetic, $0$ cross). Representation differences are pure constants for all $a$ ($-\frac{140}3$, $0$, $\frac{797}{72}$, $\frac{38}9$; exact functions at $a=2,5,10^2,10^6$, deviations below $10^{-98}$): contact terms under \eqC{54} can only produce constants, because among the local structures only $H^4a^2\delta^4$ does not annihilate the constant $\tilde u_0(0,k)$. The falling terms $-\frac9{a^2}$ (kinetic) and $+\frac2{a^2}$ (cross, $\nu=\frac1{12}$ included) are representation independent. The exact functions (all orders, $\Dop$ applied exactly) were evaluated at $a=10^2\dots10^{20}$: $|\text{Total}-\text{const}|$ falls like $a^{-2}$, and the T12 rows give the constant to 80 digits (\texttt{check\_corrected\_numeric.py}) \tC.
+
+These numbers confirm T30's hand-off ($-\frac{265}6$, $\frac52$, $0$, $0$, with the same family splits) with T31's independent engine, and add R2, the T12 test and the falling terms.
+
+\paragraph{Pairing with the local parts \tD\tC.} The constants combine with the finite local coefficient $d_3$ of $+i\kappa^2d_3\frac{H^4a^2}{16\pi^2}\delta^4$ (B/C sign) of the regulated self-mass, which under \eqC{54} gives the source $+d_3$. Each sector's sum must therefore be booking independent:
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+sector & bookkeeping (owner) & local $d_3$ & table constant & sum\\
+\midrule
+kinetic & (L) with rep.~R (T23, T24) & $\frac{265}6$ & $-\frac{265}6$ & $0$\\
+cross & R2 (T25, T26) & $-\frac{917}{72}$ & $\frac{797}{72}$ & $-\frac53$\\
+cross & R3 = canonical (T25, T26) & $-\frac53$ & $0$ & $-\frac53$\\
+Paper A & V5 (T11, T12) & $-\frac{47}{20}$ & $\frac{161}{60}$ & $\frac13$\\
+Paper A & V5b (T11, T12) & $\frac{337}{180}$ & $-\frac{277}{180}$ & $\frac13$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The kinetic vertices contain only $\partial\tilde\phi$, so the regulated kinetic self-mass annihilates constants exactly (T23 (6)); the vanishing sum is that statement, and it holds exactly. The cross and Paper~A sums agree between bookings. These are new, nontrivial checks of T11/T12, T23/T24, T25/T26 and of the T31 source rule (\texttt{check\_pairing.py}). Consequences: (i) the local $d_3$ that pairs with T24's canonical form is $-\frac52$, i.e.\ its contact content differs from rep.~R by $\frac{140}3$ in the $H^4a^2\delta^4$ direction (open point of T24 (4)); (ii) the $H^4a^2\delta^4$ part of the hidden local content of Table I$'$ (G09) is $h_3=\frac{161}{60}$ in booking V5 ($-\frac{277}{180}$ in V5b), in units $i\kappa^2H^4a^2\delta^4/16\pi^2$. The other hidden structures do not act under \eqC{54}.
+
+\paragraph{Consequences for \eqC{56} (information for T32) \tD.} With $c_j=-d_j+\Delta c_j$ (vertices added) the $d_3$ cancel, and the renormalized constant source is $(4\pi)^2\Delta c_3+2+h_3+c_{\rm kin}+c_{\rm cross}$ ($2$ is the conformal 4-point term, T03); with T28's pairing (V5, rep.~R, canonical) this is $(4\pi)^2\Delta c_3-\frac{2369}{60}$, arbitrary through $\Delta c_3$. With T29's corrected rule ($1\to\ln a/H^2$) a constant source gives a pure $\ln a$ in $\tilde u_1$, i.e.\ the mass-type correction of T29 (6). If no finite $c_3$ is added ($c_3=0$, allowed since $d_3$ has no pole), the source is the booking-independent regulated sum $\frac13+2+0-\frac53=\frac23$. Within \eqC{54} the corrected nonlocal source has no $a\ln a$ or $a$ term, so the corresponding terms of \eqC{56}, \eqC{58} (Erratum (6), (7)) have no corrected counterpart.
+
+% ===================================================================
+\subsection{Comparison: printed, step from printed inputs, corrected inputs}
+\label{sec:T31:comp}
+
+\begin{center}
+{\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{0.11\textwidth}p{0.19\textwidth}p{0.19\textwidth}p{0.2\textwidth}p{0.21\textwidth}@{}}
+\toprule
+entry & printed (v3) & step, printed inputs \tD & corrected inputs \tD & status\\
+\midrule
+\endhead
+VIII 1--4 & 0 & 0 [$\order{\ln^2a}$] & 0 & confirmed\\
+VIII 5 & $a[\frac1{20}L-\frac9{40}]$ & same & 0 & inherited (T08-1)\\
+VIII 6 & $a[\frac{11}{40}L-\frac{43}{40}]$ & same & 0 & inherited (T08-1)\\
+VIII 7 & $a[-\frac{101}{24}L+\frac{101}{48}]$ & $a[-\frac12L+\frac{101}{48}]$ & 0 & new typo (T31-1); rest inherited\\
+VIII 8 & $a[\frac3{20}L-\frac{83}{120}]$ & same & 0 & inherited (T08-1)\\
+VIII Total & $a[-\frac1{40}L+\frac9{80}]$ & same & 0 & inherited: T09-2 artifact (rows 7, 8), T08-1\\
+\midrule
+IX 1--4 & 0 & 0 & 0 & confirmed\\
+IX 5 & $a[\frac43L-6]$ & same & same (rep.~R) & confirmed\\
+IX 6 & $a[-\frac{14}3L+\frac{58}3]$ & same & $a[-\frac{17}3L+\frac{70}3]$ (R) & inherited (T24)\\
+IX 7 & $a[-\frac43L+\frac{26}3]$ & $a[-\frac23L+\frac23]$ & $a[\frac{22}3L-\frac{131}6]$ (R) & new (T31-2) + inherited\\
+IX 8 & $a[4L-\frac{34}4]$ & $a[4L-\frac{17}2]$ & $a[-3L+\frac92]$ (R) & inherited (T24)\\
+IX Total & $a[-\frac23L+\frac{51}2]$ & $a[0\cdot L+\frac{11}2]$ & 0 & new $-\frac23aL+20a$ (T31-2, T31-3); inherited $\frac{11}2a$\\
+\midrule
+X 1--4 & 0 & 0 & 0 & confirmed\\
+X 5 & $a[-8L+36]$ & same (raw) & 0 (canonical, R3) & inherited (T26)\\
+X 6 & $a[112L-452]$ & same & 0 & inherited (T26)\\
+X 7 & $a[-712L+2952]$ & $a[-356L+1298]$ & 0 (canon.); $a[24L-84]$ (R3, raw) & new (T31-4) + inherited\\
+X 8 & $a[128L-702]$ & $a[252L-690]$ & 0 (canon.); $a[-24L+84]$ (R3, raw) & new (T31-5) + inherited\\
+X Total & $a[-352L+1834]$ & $192a$ (raw), $16a$ ($w$) & 0 & new $-352aL+1642a$ (T31-6); inherited $192a$\\
+\midrule
+\eqC{E1} & $H^4[-\frac23L^2+4L-\frac{17}3+\frac49\pi^2]$ & $H^4[-\frac43L^2+\frac{28}3L-14+\frac89\pi^2]$ & same & new typo (T31-9)\\
+\eqC{E2} & $H^4a[\frac43L-6]$ & same & same & confirmed\\
+weights & VIII incl.\ $\frac1{144}$; X excl.\ $\frac1{12}$ & -- & $\nu=-\frac1{36}$ (moot), $1$, $\frac1{12}$ & convention (T31-8); I: inherited\\
+caption & $(4\pi)^4$ (v3) & $(4\pi)^4$ & $(4\pi)^4$ & fixed-by-erratum (T31-11)\\
+(Ext.\ opr) & listed, dim.\ 4 & dimensionless & same & convention (T31-10)\\
+column unit & $\tilde u(0,k)H^4/(4\pi)^2$ & same & same & confirmed\\
+\bottomrule
+\end{longtable}}
+\end{center}
+
+\paragraph{Inherited versus new, in words.} The printed VIII Total is the correct evaluation of the printed Table I, and its whole content comes from the T09-2 terms of rows 7, 8 ($\mp\frac95h$, $h=\frac{1-2\ln x}x$, which alone give $\frac1{144}a[-\frac{18}5\ln a+\frac{81}5]$): inherited. The printed IX and X Totals contain inherited parts ($\frac{11}2a$, $192a$ raw: the spurious $\frac1y$ tails $\TTiW=-\frac{11}2$, $-192$ of the printed input kernels) and new parts made in this step (rows 7 and 8, the IX Total constant). With corrected inputs all Totals vanish, so every new error is superseded; all of them would have entered \eqC{56}.
+
+% ===================================================================
+\subsection{Reader flags concerning T31: rulings}
+\label{sec:T31:flags}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{(56), overall sign; weight of Table X in (56).} Arithmetic confirmed: the printed bracket equals $-$(VIII\,+\,IX\,+\,X$/12$) through \eqC{28}, \eqC{31}. The weights: confirmed (T31-8). The sign and the operator belong to T32/T29. With corrected inputs the nonlocal $a\ln a$, $a$ coefficients vanish, so the sign is moot for them.
+\item \emph{Row-sum inconsistencies of VIII ($-\frac{56}{15}$), IX ($\frac{27}2$ vs $\frac{51}2$), X ($-480$ vs $-352$).} Confirmed; explained in the discbox (T31-1, T31-3, T31-5/T31-6).
+\item \emph{Rows vs the paper's own (E2) procedure.} Confirmed by an independent derivation (three routes). Additional detail: IX row 7 is the $\square^2$ rule with $\beta\to-\beta$; X row 8 used $\alpha=-256$.
+\item \emph{Table X row 1 label.} Confirmed, typo, no effect (T31-7). Incidentally, T26's corrected canonical Table III$'$ has row 1 $=2\frac{\ln x}x$ (T26-3); irrelevant here, the row is ``0'' either way.
+\item \emph{Table III vs Paper B Table X normalization.} Ruled by T26-3, T28-5. For T31: Table X is printed per $\tilde{\tilde\kappa}^2$ and \eqC{56} applies $\frac1{12}$, consistent with v3's $\tilde{\tilde\kappa}^2=\kappa\tilde\kappa$.
+\item \emph{Erratum attribution (the $d_i$ do not enter Tables VIII--X).} Confirmed for T31: the entries depend only on Tables I--III and $\nu$. The ruling on the Erratum's statement is T28 (9)/T32's.
+\item \emph{(54) inherited from KW08; neglected pieces.} T33's subject. Within \eqC{54} the corrected nonlocal source has no $a\ln a$ or $a$ term, so any growth would have to come from what \eqC{54} drops (T30: the first $k/H$ correction vanishes through $\order{a^0}$).
+\item \emph{(55): $N$ undefined, implicit factors, $K=1$ unused, $K=3$ only in rows set to 0.} Convention (T30-5). For the printed procedure confirmed; with corrected inputs the $(aa')^3$ rows are $\order{\ln^2a}$ one by one but cancel in the Totals (Sec.~\ref{sec:T31:seq}).
+\item \emph{Table II rows with $\ln(aa')$ need $a'^K\ln a'$ weights.} Confirmed; computed exactly; row 4 stays $\order{\ln^2a}$. Moot with corrected inputs (no $\ln(aa')$ entries, T15-4, T24).
+\item \emph{Table II row 11 (dimension 8).} T24-5; a $\nabla^2$ row, dropped.
+\item \emph{(E1): $/H^2$ missing, two $\square$'s for $\square^3/H^2$.} Confirmed; T31-9 with the correct value (C.E1$'$).
+\item \emph{KW07 overall-sign inheritance.} Not testable within T31. With corrected inputs the nonlocal source is a constant of $\Delta c_3$ form, whose sign is absorbed in any case.
+\item \emph{Paper A flag: external operators generate $\delta^4$ terms.} Included automatically in \eqC{55}; their effect is the representation-dependent constant, which pairs with the local $d_3$ into booking-independent sums (Sec.~\ref{sec:T31:seq}).
+\end{itemize}
+
+% ===================================================================
+\subsection{Code checks (separate from the analytic derivation) \texorpdfstring{\tC}{}}
+\label{sec:T31:code}
+
+Folder \texttt{code/T31/} (sympy, mpmath; outputs in \texttt{expected\_output/}; \texttt{run\_all.sh} runs the scripts one at a time, about 70\,s).
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item \texttt{check\_identities.py}: \eqC{45}, \eqC{46} in explicit coordinates; \eqC{47} from \eqC{12}; \eqref{eq:T31:Drule}, \eqref{eq:T31:DN}, \eqref{eq:T31:closed}. All residuals 0.
+\item \texttt{check\_engine.py}: validates \texttt{engine\_T31.py} (antiderivatives by differentiation, 30-digit quadrature, box route = power route, an all-numerical light-cone master function, agreement with the prior KW08 engine).
+\item \texttt{check\_rows.py}: rows and Totals from the printed inputs by three routes ([P] printed Tables IV--VII, [E] exact engine, [F] closed formula), compared with the print.
+\item \texttt{check\_numeric\_rows.py}: exact row functions at $a=10^3\dots10^{30}$ (150 digits); the differing printed values are excluded numerically.
+\item \texttt{check\_variants.py}: the diagnoses, weights, (E1) with $\Dop^2$/$\Dop^3$, the X row-1 label, the \eqC{56} arithmetic.
+\item \texttt{check\_captions.py}: $i$, signs, $(4\pi)$ and $H$ powers, mass dimensions.
+\item \texttt{corrected\_inputs.py}, \texttt{check\_corrected\_inputs.py}: the corrected tables and their pointwise closed forms.
+\item \texttt{check\_corrected.py}: corrected Tables VIII$'$--X$'$ through $\order{a^0}$, $\order{a^{-2}}$; the $1/x^2$ pair by two routes; representation differences.
+\item \texttt{check\_corrected\_numeric.py}: the corrected Totals from the exact functions at $a=10^2\dots10^{20}$ (80 digits).
+\item \texttt{check\_tails.py}: \eqref{eq:T31:tail} for the printed and all corrected tables; the VIII Total as T09-2 artifact.
+\item \texttt{check\_pairing.py}: local $d_3$ + table constants (kinetic shift symmetry, cross and Paper~A booking independence).
+\item \texttt{derived.py}: \texttt{assemble} (printed path); for the sequential pass \texttt{assemble\_\allowbreak corrected} and \texttt{corrected\_\allowbreak outputs} (\texttt{python3 derived.py corrected}).
+\end{enumerate}
+Not checked here: the corrected Tables I$'$--III$'$ themselves beyond their pointwise closed forms (owners T12, T24, T26), the validity of \eqC{54} (T33), and the mode operator (T29).
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T31:verdicts}
+
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}p{0.16\textwidth}@{}}
+\toprule
+target & evidence & verdict & effect\\
+\midrule
+\endhead
+VIII rows 1--4 & $\order{\ln^2a}$, no $a\ln a$, $a$ & confirmed & --\\
+VIII rows 5, 6, 8 & \eqref{eq:T31:closed}$\times\frac1{144}$ & confirmed (step) & inherited: 0 with corrected inputs\\
+VIII row 7 & $\ln a$ coefficient $-\frac{101}{24}$ vs $-\frac12$; Total uses $-\frac12$ & typo (T31-1) & none\\
+VIII Total & $a[-\frac1{40}\ln a+\frac9{80}]$ reproduced; = T09-2 artifact & confirmed (step) & inherited: 0 corrected\\
+IX rows 1--4 & $\order{\ln^2a}$ (row 4 with the $a'^3\ln a'$ weight) & confirmed & --\\
+IX rows 5, 6, 8 & equal to \eqref{eq:T31:closed}; row 8 unreduced $-\frac{34}4$ & confirmed (step) & rows 6, 8 inherited\\
+IX row 7 & $a[-\frac23\ln a+\frac23]$ vs $a[-\frac43\ln a+\frac{26}3]$ ($N'{=}2$, $-\beta$) & substantive (T31-2) & via IX Total\\
+IX Total & $\frac{11}2a$ vs $a[-\frac23\ln a+\frac{51}2]$; print not self-consistent (+12) & substantive (T31-3) & \eqC{56}; superseded\\
+X rows 1--4 & $\order{\ln^2a}$ & confirmed & --\\
+X rows 5, 6 & \eqref{eq:T31:closed} (raw) & confirmed (step) & inherited\\
+X row 7 & $a[-356\ln a+1298]$ vs $a[-712\ln a+2952]$ ($\square^2$ rule) & substantive (T31-4) & via X Total\\
+X row 8 & $a[252\ln a-690]$ vs $a[128\ln a-702]$ ($\alpha=-256$; 128 vs 256) & substantive (T31-5) & via X Total\\
+X Total & $192a$ raw vs $a[-352\ln a+1834]$ & substantive (T31-6) & \eqC{56}; superseded\\
+X row 1 label & pre-Erratum $[2\frac{\ln x}x]$; v3 Table III row 1 is 0 & typo (T31-7) & none\\
+weight in VIII & $\frac1{144}$ included (printed header) & confirmed (step) & $-\frac1{36}$ corrected, moot\\
+weight in X & $\frac1{12}$ not included; same header as VIII & convention (T31-8) & none (\eqC{56} adds it)\\
+\eqC{E1} & two applications of $\Dop$ for three; correct (C.E1$'$) & typo (T31-9) & none\\
+\eqC{E2} & reproduced; also with Table II$'$ & confirmed & --\\
+caption $(4\pi)^P$ & $P=4$ required; v3 has 4; PRD had 2 (VIII, X) & fixed-by-erratum (T31-11) & --\\
+caption (Ext.\ opr) & dimensionless reading needed; no $\nu$ shown & convention (T31-10) & none\\
+column unit & $\tilde u(0,k)H^4/(4\pi)^2$ & confirmed & --\\
+corrected VIII$'$--X$'$ & Totals: no $a\ln a$, $a$ (nor $\ln^2a$, $\ln a$); constants of $\Delta c_3$ form & (sequential result) & T32\\
+\bottomrule
+\end{longtable}
+}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T31:record}
+
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item \emph{Sources.} Tables I--III, VIII--X, \eqC{47}, \eqC{54}, \eqC{55}, (E1)--(E2) and the captions re-read from 200--400\,dpi renders of v3 (pp.~7, 10, 11, 14, 15); Erratum pp.~1--2. All transcriptions confirmed.
+\item \emph{By hand (first draft, re-checked).} The normalization chain \eqref{eq:T31:M1}--\eqref{eq:T31:entry}; \eqref{eq:T31:Drule}, \eqref{eq:T31:DN}; the master formulas, both routes; the needed $S_K$ values and the $\ln a'$ weight; the power counting; \eqref{eq:T31:closed}; all rows 5--8 and the Totals; (E1), (E2); captions.
+\item \emph{By hand (sequential pass).} \eqref{eq:T31:total} and its tail meaning \eqref{eq:T31:tail}; the $1/x^2$ pair by $\delta'(y_r)$; the closed-formula rows of the corrected tables (e.g.\ rep.~R: $\TTiL=8(-\frac16)+4\frac{17}{12}+2(-\frac{11}3)+3=0$, and the $a$ sum $0$); the inherited/new split; the pairing argument (only $H^4a^2\delta^4$ survives under \eqC{54}; the kinetic shift symmetry).
+\item \emph{By code.} All of the above, plus the complete late-time Totals through $\order{a^{-2}}$ for seven corrected representations, their exact-function evaluation, the pointwise closed forms of the corrected inputs, and the pairing sums. The first-draft scripts were re-run unchanged.
+\item \emph{Version.} All printed values from arXiv v3, which contains Erratum items 3 and 4; Tables VIII--X entries were not changed by the Erratum.
+\item \emph{Order of work.} The first-draft derivation and code preceded the comparison and the reader flags. In the sequential pass the corrected inputs were taken from the ledger and the owners' outputs, checked pointwise, and only then fed through \eqC{55}.
+\item \emph{Changes relative to the first draft.} (E1) is now classified as a typo (first draft: substantive): the dropped power of $\square/H^2$ is a slip in line~2 that the computation then followed, the conclusion is unaffected and no result uses the value. The first draft's propagated \eqC{56}-type coefficients from the printed inputs are superseded (all corrected Totals vanish). New: the corrected Tables VIII$'$--X$'$, the complete late-time content, the tail interpretation and the pairing checks.
+\end{enumerate}

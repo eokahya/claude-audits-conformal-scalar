@@ -1,0 +1,15 @@
+constant late-time sources (units u0(0,k) H^4/(4pi)^2), regulated self-mass, under (54):
+   Table II' [R   ]: local d3 =    265/6   table constant =   -265/6   sum = 0
+   Table III' [R2  ]: local d3 =  -917/72   table constant =   797/72   sum = -5/3
+   Table III' [R3  ]: local d3 =     -5/3   table constant =        0   sum = -5/3
+   Table I' [V5  ]: local d3 =   -47/20   table constant =   161/60   sum = 1/3
+   Table I' [V5b ]: local d3 =  337/180   table constant = -277/180   sum = 1/3
+kinetic (shift symmetry): total = 0  -> OK
+cross: R2 total = -5/3, R3 total = -5/3  -> OK
+Paper A: V5 total = 1/3, V5b total = 1/3  -> OK
+implied local d3 paired with the canonical Table II' (shift symmetry): -5/2  (contact content of canonical minus rep R in the S3 direction: 140/3)
+S3 part of the hidden local content of Table I' (h3, units i kappa^2 H^4 a^2 delta^4/16pi^2, B/C sign): V5 161/60, V5b -277/180
+regulated totals incl. the 4-point term 2: A + 4pt = 7/3, kinetic 0, cross -5/3;  sum = 2/3
+renormalized (c_j = -d_j + Delta c_j, vertices added): the d3 cancel; the constant source is
+   (4pi)^2 Delta c3 + 2 + h3 + c_kin + c_cross, e.g. with T28's pairing (V5, rep R, canonical): (4pi)^2 Delta c3 + -2369/60
+ALL PAIRING CHECKS PASSED

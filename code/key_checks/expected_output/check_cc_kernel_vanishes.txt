@@ -1,0 +1,22 @@
+Part 1: <R1 R1'> from the full index sum, exact (units N^2 = (H^2/16pi^2)^2, H = 1)
+   P1 spacelike: y =   0.39683   <R1R1'> = 0   largest single term = 5.3550e+04
+      controls: A alone 2.7370e+04, B alone -2.0419e+05, C alone 1.7682e+05, T^C x 1.01: 1.7682e+03
+   P2 spacelike: y =   0.13520   <R1R1'> = 0   largest single term = 2.5655e+06
+      controls: A alone 3.8142e+05, B alone -1.0092e+07, C alone 9.7104e+06, T^C x 1.01: 9.7104e+04
+   P3 spacelike: y =   7.43935   <R1R1'> = 0   largest single term = 1.8141e+01
+      controls: A alone 4.2896e+01, B alone -2.6595e+00, C alone -4.0236e+01, T^C x 1.01: -4.0236e-01
+   P4 timelike : y =  -2.03639   <R1R1'> = 0   largest single term = 1.1358e+02
+      controls: A alone 3.6454e+01, B alone 4.2816e+02, C alone -4.6461e+02, T^C x 1.01: -4.6461e+00
+PASS  <R1 R1'> = 0 exactly at all four points, although single terms of the sum are large
+PASS  controls: each propagator type alone and the 1 % deformed T^C are nonzero (the test is sharp)
+
+Part 2: the contraction as an operator (p0 = d_0, q0 = d_0', K = nabla^2):
+   T^A part: -4*K**2 + 8*K*p0**2 + 8*K*q0**2 - 12*p0**2*q0**2
+   T^B part: 4*K*p0*q0
+   T^C part: K**2 - 3*K*p0**2 - 3*K*q0**2 + 9*p0**2*q0**2
+PASS  (C1a, C2a, C3a, Cb, C1c, C2c, C3c) = (-12, -4, 8, 4, 9, 1, -3), the A (60) coefficients at D = 4
+   at (eta, eta', r) = (-1, -2, 3/2): ln y part = -43008/125,  1/y parts = 43008/125
+PASS  the bracket vanishes identically for x != x' (exact sympy identity in eta, eta', r); the ln y part of iDelta_A cancels the 1/y parts of all three types
+
+Conclusion: at D = 4 and x != x' the CC-CC 3-point kernel -4 kappa~^2 iDelta_cf <R1 R1'> is zero.
+ALL CHECKS PASS

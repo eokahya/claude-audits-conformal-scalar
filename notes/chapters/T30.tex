@@ -1,0 +1,515 @@
+% T30: Paper C -- key integrals, Tables IV-VII and Appendix C
+\providecommand{\TthS}[2]{S_{#1}\!\left[#2\right]}
+\providecommand{\TthD}{\Delta}
+\providecommand{\TthX}{X_0}
+\providecommand{\TthL}{\ln a}
+
+\section{T30: Paper C: key integrals, Tables IV--VII and Appendix C}
+\label{sec:T30}
+
+\begin{resultbox}[Summary of findings (T30)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Tables IV--VII: confirmed.} All 16 key integrals $\TthS{K}{f}$, $K=1,\dots,4$, $f=\frac1x,\frac{\ln x}x,\ln x,\ln^2x$, were derived in closed form as exact expansions in $1/a$. Three routes were used: (i) a generating function in the power $x^\lambda$, which needs neither \eqC{45} nor \eqC{46}; (ii) the identities \eqC{45}--\eqC{47}; (iii) the previously verified KW08 engine. Each printed entry agrees exactly with our result through the order the paper keeps. Direct quadrature at $a=50$ and $a=400$ agrees with the expansions to $3\times10^{-18}$ and $2\times10^{-26}$.
+\item \textbf{Tables VI and VII} coincide entry by entry with KW08 Tables~2 and~3. Those tables were verified in the prior audit (Ch.~9) and are re-derived here.
+\item \textbf{Remainders (typo, cosmetic).} For six entries the printed $\order{\cdot}$ is one power of $\ln a$ too small: Table~IV $\ln^2x$, all four entries of Table~V, and Table~VII $\frac{\ln x}x$. The last one is inherited from KW08 Table~3. No retained term is affected.
+\item \textbf{\eqC{45}--\eqC{50} confirmed.} \eqC{45}--\eqC{48} were checked by direct differentiation in explicit coordinates, using the $\square$ of \eqC{12} and the $y$ of \eqC{13}. \eqC{49} and \eqC{50} follow from \eqC{15} and \eqC{16}.
+\item \textbf{Typos in \eqC{51} and \eqC{52}.} \eqC{51} gives the value of $y_{+\pm}/4$ (i.e.\ of $x_{+\pm}$), not of $y_{+\pm}$: the left side lacks a factor $\frac14$. It also drops the $\pm i0$ on which \eqC{49}--\eqC{50} rest. In \eqC{52} the integrand writes $\sin(k\Delta x)/(k\Delta x)$ while the integration variable is called $r$; since $\Delta x\equiv\|\vec x-\vec x\,'\|=r$ this is a mixing of two names for one variable (cosmetic), not a wrong formula. \eqC{53} is correct.
+\item \textbf{\eqC{55} confirmed, given the implicit conventions.} We derived it from \eqC{27} (right side), \eqC{43}, \eqC{54} and the headers of Tables~I--III. $N\in\{0,1,2,3\}$ is the power of $\square/H^2$ in the external operator, written as $a^pa'^qH^4(\square/H^2)^N$. The factor $a^{4-K}$ is $a^{p-2}$ with $p+q=6$ and $K=q$. Implicit are the table coefficient, the factors $\tilde\kappa^2/\kappa^2=1/144$ (Table~I) and $\tilde{\tilde\kappa}^2/\kappa^2=1/12$ (Table~III) at $D=4$, the ordering (scale factors to the left of $\square$), and the SK sign reversal. With the headers of Tables~IV--VII this gives (55) $=c\,\nu\,\tilde u_0(0,k)\frac{H^4}{(4\pi)^2}a^{4-K}\Dop^N\TthS Kf$. $K=1$ (Table~IV) occurs only in $\nabla^2$ rows, which \eqC{54} removes. So Table~IV is never used.
+\item \textbf{Appendix C confirmed.} Every step and both results \eqC{C1} and \eqC{C2} were reproduced, and \eqC{C3} is the source of the $\pi^2$. There are notational slips: $f(4/y_{\pm\pm})$ for $f(y_{\pm\pm}/4)$, $d^4\eta'$ for $d\eta'$, and $f(\ln x/x)$ for $f(x)$.
+\item \textbf{Sequential pass (Sec.~\ref{sec:T30:seq}).} No ledger entry changes an input of the key integrals, so Tables IV--VII and Appendix C stand as derived. The ledger changes only the factors that multiply them in \eqC{55}: Table~I$'=0$ (its multiplier would be $-4\tilde\kappa^2$, $\nu_{\rm I}=-\frac1{36}$; T04-1, T08-1, T12), $\nu_{\rm III}=\frac1{12}$ (T28-5, confirmed), and the SK sign (T29-4, confirmed). The corrected Tables II$'$, III$'$ have no $\ln(aa')$ entries, so the uncovered weight $a'^3\ln a'$ is no longer needed. All T30 errors are new and all are typos or conventions; none propagates.
+\item \textbf{Hand-off (not a T30 target).} Feeding the corrected nonlocal tables (T24, T26) through \eqC{55} with Tables V--VII gives \emph{no} growing late-time source: no $a\ln a$, $a$, $\ln^2a$ or $\ln a$ term, exactly through $\order{a^0}$, in every representation tested. Only a representation-dependent constant remains (kinetic $\frac52$ canonical, $-\frac{265}6$ rep.~R; cross $0$), which has the form of a $\Delta c_3$ shift. The first $k/H$ correction to \eqC{54} also gives $0$ through $\order{a^0}$. Dropping the $\nabla^2$ rows under \eqC{54} is consistent with the null relation $\varepsilon_1[g]=\gamma_1[Pg]+\gamma_2[Qg]$, exactly in the power of $g$.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and notation}
+\label{sec:T30:goal}
+
+\paragraph{Targets \tP.} The following were read from 170--300\,dpi renders of arXiv:1708.01831v3, pp.~6--7 and 12--14. The Erratum does not touch any of them.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \eqC{45}--\eqC{53}: the seven-step procedure, i.e.\ the identities, the SK differences and the angular and $z$ integrals.
+\item \eqC{55}: the generic source term.
+\item Tables~IV--VII: the key integrals for the weights $a'^K$, $K=1$--$4$.
+\item Appendix~C: \eqC{C1}--\eqC{C3}. Here \eqC{C1} denotes the paper's equation (C1), and so on.
+\end{itemize}
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \eqC{12}: $\nabla^2=\partial_i\partial_i$, $\ \square=a^{-2}\big[-\partial_0^2-2aH\partial_0+\nabla^2\big]$.
+\item \eqC{2}: $a=-1/(H\eta)$.
+\item \eqC{13}: $y=aa'H^2\{\|\vec x-\vec x\,'\|^2-(|\eta-\eta'|-i\delta)^2\}$.
+\item \eqC{15}, \eqC{16}: $y_{++}=H^2aa'[\,r^2-(|\Delta\eta|-i\delta)^2]$ and $y_{+-}=H^2aa'[\,r^2-(\Delta\eta+i\delta)^2]$. The argument is misprinted as $(x;x)$.
+\item \eqC{20}: the SK equation with $M^2_{++}+M^2_{+-}$ and $\int_{\eta_i}^0d\eta'\int d^3x'$, $\eta_i=-1/H$, so that $a(\eta_i)=1$.
+\item \eqC{23}: $\tilde u_0=e^{-ik\eta}/\sqrt{2k}$.
+\item The right-hand side of \eqC{27}: $-a^{-2}\int d\eta'\,\tilde u_0(\eta',k)\int d^3x'\,\mathcal M_1^2\,e^{i\vec k\cdot(\vec x\,'-\vec x)}$. The left-hand operator of \eqC{27} is outside our scope.
+\item \eqC{43}: $-iM^2_{\rm ren}=\ldots+\text{Table I}+\text{Table II}+\text{Table III}$.
+\item \eqC{54}: $\tilde u_0(\eta',k)e^{i\vec k\cdot\Delta\vec x}\to\tilde u_0(0,k)$. This is the adopted simplification, taken as given here. Its justification was examined for KW08 in the prior audit (Ch.~9) and is not re-examined here.
+\item The headers of Tables~I--III and the sentence above Table~I: Table~I is in units of $\tilde\kappa^2H^4/(4\pi)^4$, Table~II of $\kappa^2H^4/(4\pi)^4$ and Table~III of $\tilde{\tilde\kappa}^2H^4/(4\pi)^4$, with $\tilde\kappa^2=(\frac{D-2}{8(D-1)})^2\kappa^2$ and $\tilde{\tilde\kappa}^2=\frac{D-2}{8(D-1)}\kappa^2$.
+\end{itemize}
+
+\paragraph{Reused \tP\tC.} From the prior audit of KW08 (\texttt{claude-audits-quantum-gravity}, Ch.~9) we reuse:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item the light-cone master formulas (eq.\ ch09-master), which are re-derived below;
+\item the verified KW08 Tables~2--3;
+\item the script \texttt{engine.py}, copied unchanged as \texttt{engine\_kw08.py}, and used only as a cross-check.
+\end{itemize}
+
+\paragraph{Notation.} We set $H=1$ where it is harmless and restore it in displayed results. We write $\Delta\eta=\eta-\eta'=\frac1H(\frac1{a'}-\frac1a)$, $r=\|\vec x\,'-\vec x\|$, $x=y/4$, $L\equiv\ln a$, and
+\begin{equation}
+\TthS Kf\equiv-\frac{iH^4}{16\pi^2}\int_{\eta_i}^{0}\!d\eta'\,a'^K\!\int\! d^3x'\,\Big\{f\Big(\frac{y_{++}}4\Big)-f\Big(\frac{y_{+-}}4\Big)\Big\},
+\label{eq:T30:SK}
+\end{equation}
+which is the quantity tabulated in Tables~IV--VII (their common header). We also use
+\begin{equation}
+\Dop\equiv\frac{\square}{H^2}\Big|_{k=0}=-\big(a^2\partial_a^2+4a\partial_a\big).
+\label{eq:T30:Dop}
+\end{equation}
+
+% ===================================================================
+\subsection{The identities \texorpdfstring{\eqC{45}--\eqC{48}}{(C.45)-(C.48)} \texorpdfstring{\tD}{}}
+\label{sec:T30:ident}
+
+\paragraph{$\square$ on functions of $y$.} We take $D$ general with the conformal-coordinate de~Sitter d'Alembertian $\square=a^{-2}[-\partial_0^2-(D-2)aH\partial_0+\nabla^2]$; \eqC{12} is its $D=4$ case. From \eqC{13} at $\delta=0$, with $\partial_0a=Ha^2$, one finds $\partial_iy=2aa'H^2\Delta x_i$ and $\partial_0y=Hay-2aa'H^2\Delta\eta$. A short calculation, checked symbolically in explicit coordinates for $D=3,4,5$, gives
+\begin{equation}
+\square f(y)=H^2\big[(4y-y^2)f''(y)+D(2-y)f'(y)\big].
+\label{eq:T30:boxy}
+\end{equation}
+For $f=\ln(y/4)$, $f'=1/y$ and $f''=-1/y^2$, so $\square f/H^2=[2D-4-(D-1)y]/y$. At $D=4$ this is $4/y-3$.
+For $f=\tfrac12\ln^2(y/4)-\ln(y/4)$ and $D=4$, $f'=(L_y-1)/y$ and $f''=(2-L_y)/y^2$ with $L_y=\ln(y/4)$. Then
+$\square f/H^2=(\tfrac4y-1)(2-L_y)+(\tfrac8y-4)(L_y-1)=\tfrac4yL_y-3L_y+2$. Hence
+\begin{equation*}
+\frac4y=\frac{\square}{H^2}\Big\{\ln\frac y4\Big\}+3,\qquad
+\frac4y\ln\frac y4=\frac{\square}{H^2}\Big\{\frac12\ln^2\frac y4-\ln\frac y4\Big\}+3\ln\frac y4-2 .
+\tag{C.45--46}
+\end{equation*}
+These are exactly as printed. They hold only at $D=4$, which is where the paper uses them. $\ln y$ and $\ln^2y$ are locally integrable in four dimensions, so $\square\ln y$ produces no $\delta^4$ remainder. Hence the identities may be used under $\int d^4x'$, and $\square_x$ commutes with the integral over the fixed region $[\eta_i,0]\times\mathbb R^3$ (Step~2).
+
+\paragraph{\eqC{47}, \eqC{48}.} With $a=-1/(H\eta)$ we have $\partial_0=Ha^2\partial_a$, hence $\partial_0^2=H^2(a^4\partial_a^2+2a^3\partial_a)$. On $F(a)e^{i\vec k\cdot\vec x}$, \eqC{12} gives
+\begin{equation*}
+\begin{aligned}
+\frac{\square}{H^2}&=-\frac{1}{a^2}\big[a^4\partial_a^2+2a^3\partial_a+2a^3\partial_a\big]-\frac{k^2}{a^2H^2}
+=-\Big[a^2\partial_a^2+4a\partial_a+\frac{k^2}{a^2H^2}\Big],\\
+\nabla^2&\to-k^2 .
+\end{aligned}
+\tag{C.47--48}
+\end{equation*}
+This is as printed \tD\tC.
+
+\begin{notebox}[Remark: \eqC{47} after the simplification \eqC{54}]
+After \eqC{54} the spatial integral $\int d^3x'\,F(|\vec x-\vec x\,'|)$ no longer depends on $\vec x$. Then $\nabla^2$, and with it the $k^2/(a^2H^2)$ term of \eqC{47}, gives zero. Within \eqC{54} the external operator is therefore $\Dop$ of \eqref{eq:T30:Dop}; this is the same statement as ``$\nabla^2$ rows drop'' (text below \eqC{54}). Keeping the $k^2$ term would be inconsistent with \eqC{54}. Its effect is at most $\order{k^2a^{2-K}}$ relative to the tabulated weights; e.g.\ in \eqC{C1} it would first appear at $\order{a^{-2}}$. Classification: \textbf{convention} (no effect at the printed order of Tables IV--VII and \eqC{C1}).
+\end{notebox}
+
+% ===================================================================
+\subsection{SK differences \texorpdfstring{\eqC{49}--\eqC{51}}{(C.49)-(C.51)} \texorpdfstring{\tD}{}}
+\label{sec:T30:diff}
+
+From \eqC{15}--\eqC{16} there are three regions:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $\Delta\eta<0$: $(\Delta\eta+i\delta)^2=(|\Delta\eta|-i\delta)^2$, so $y_{+-}=y_{++}$ and every difference vanishes.
+\item $\Delta\eta>0$, $r>\Delta\eta$: both $y$ are real and positive, and $f=\ln,\ln^2,1/x$ are analytic there, so the difference again vanishes.
+\item $\Delta\eta>r\ge0$: $y_{++}=H^2aa'(r^2-\Delta\eta^2)+2i\delta H^2aa'\Delta\eta=-|y|+i0$ and $y_{+-}=-|y|-i0$.
+\end{itemize}
+On the principal branch, $\ln(y_{+\pm}/4)=\ln|y/4|\pm i\pi$. Hence
+\begin{equation*}
+\begin{aligned}
+\ln\frac{y_{++}}4-\ln\frac{y_{+-}}4&=2\pi i\,\theta(\Delta\eta-\Delta x),\\
+\ln^2\frac{y_{++}}4-\ln^2\frac{y_{+-}}4&=4\pi i\,\theta(\Delta\eta-\Delta x)\ln\Big(\tfrac14H^2aa'(\Delta\eta^2-\Delta x^2)\Big),
+\end{aligned}
+\tag{C.49--50}
+\end{equation*}
+where $\theta(\Delta\eta-\Delta x)$ contains $\theta(\Delta\eta)$ because $\Delta x\ge0$. Both agree with the print \tD\tC. Inside the cone the values themselves are
+\begin{equation*}
+y_{+\pm}\longrightarrow-H^2aa'(\Delta\eta^2-\Delta x^2)\pm i0,\qquad\text{i.e.}\quad
+\frac{y_{+\pm}}4\longrightarrow-\frac14H^2aa'(\Delta\eta^2-\Delta x^2)\pm i0 .
+\tag{C.51$'$}
+\end{equation*}
+\begin{discbox}[\eqC{51}: typo]
+The printed \eqC{51}, $y_{+\pm}\to-\frac14H^2aa'(\Delta\eta^2-\Delta x^2)$, is the value of $y_{+\pm}/4=x_{+\pm}$; KW08 (II.41) writes $x$. The left side lacks the $\frac14$, and the $\pm i0$ that decides \eqC{49}--\eqC{50} is dropped. The numerical check in \texttt{check\_sk\_diff.py} gives $y_{+-}/[-H^2aa'(\Delta\eta^2-\Delta x^2)]=1$, against $4$ for the printed right side. Equations \eqC{50} and \eqC{52}--\eqC{53} use the correct $\frac14$. Classification: \textbf{typo}, with no consequence.
+\end{discbox}
+
+% ===================================================================
+\subsection{Angular and \texorpdfstring{$z$}{z} integrals \texorpdfstring{\eqC{52}--\eqC{53}}{(C.52)-(C.53)} \texorpdfstring{\tD}{}}
+\label{sec:T30:ang}
+
+With $\vec r=\vec x\,'-\vec x$, $\int d\Omega\,e^{i\vec k\cdot\vec r}=4\pi\sin(kr)/(kr)$. Hence
+\begin{equation*}
+\begin{aligned}
+&\int\! d^3x'\,\theta(\Delta\eta-\Delta x)\,F\Big(\tfrac14H^2aa'(\Delta\eta^2-\Delta x^2)\Big)e^{i\vec k\cdot(\vec x'-\vec x)}\\
+&\qquad=4\pi\theta(\Delta\eta)\!\int_0^{\Delta\eta}\!\!dr\,r^2F\Big(\tfrac14H^2aa'(\Delta\eta^2-r^2)\Big)\frac{\sin(kr)}{kr}.
+\end{aligned}
+\tag{C.52$'$}
+\end{equation*}
+With $r=\Delta\eta\,z$ and $H\Delta\eta=\frac1{a'}-\frac1a$, the argument becomes $aa'(\frac1{a'}-\frac1a)^2\frac{1-z^2}4$ and $dr\,r^2=\Delta\eta^3z^2dz$. This reproduces \eqC{53} exactly. Our check: the residual is $0$ in \texttt{check\_sk\_diff.py}.
+\begin{discbox}[\eqC{52}: typo]
+The printed integrand of \eqC{52} contains $\sin(k\Delta x)/(k\Delta x)$, while the radial integration variable is $r$. By the paper's own definition below \eqC{50}, $\Delta x\equiv\|\vec x-\vec x\,'\|$, which equals $r$ after the shift $\vec r=\vec x\,'-\vec x$; so the formula is right but uses two names for the same variable inside one integral. Writing $\sin(kr)/(kr)$ would be consistent. \eqC{53} has $\sin(k\Delta\eta z)/(k\Delta\eta z)$, as it should. Classification: \textbf{typo} (cosmetic notation), with no consequence. Under \eqC{54} the factor is replaced by $1$ anyway.
+\end{discbox}
+
+% ===================================================================
+\subsection{The generic source term \texorpdfstring{\eqC{55}}{(C.55)} \texorpdfstring{\tD}{}}
+\label{sec:T30:55}
+
+\paragraph{External operators.} Every external operator of Tables~I--III that contains no $\nabla^2$ has the form $a^pa'^q\,H^4(\square/H^2)^N$ with $p+q=6$ (the $\nabla^2$ rows have $p+q=4$ or $2$; they are removed by \eqC{54}, see below). For example,
+\begin{equation}
+\frac{\square^3}{H^2}=H^4\Big(\frac{\square}{H^2}\Big)^3,\quad \square^2=H^4\Big(\frac{\square}{H^2}\Big)^2,\quad H^2\square=H^4\,\frac{\square}{H^2},\quad H^4=H^4\Big(\frac{\square}{H^2}\Big)^0 .
+\label{eq:T30:ops}
+\end{equation}
+So $N\in\{3,2,1,0\}$ is the number of d'Alembertians, and $(aa')^2(a^2+a'^2)$ splits into $(p,q)=(4,2)$ and $(2,4)$.
+
+\paragraph{From \eqC{43} to $M^2_{++}+M^2_{+-}$.} By \eqC{43}, a table row contributes
+\[
+-iM^2\ni\nu\,c\,\kappa^2\frac{H^4}{(4\pi)^4}\,a^pa'^q H^4(\square/H^2)^N f(y/4).
+\]
+Here $c$ is the printed coefficient and, at $D=4$, the printed headers imply $\nu=\tilde\kappa^2/\kappa^2=1/144$ (Table~I), $\nu=1$ (Table~II), $\nu=\tilde{\tilde\kappa}^2/\kappa^2=1/12$ (Table~III). With the ledger, Table~I enters $-iM^2$ with $-4\tilde\kappa^2$ ($\nu_{\rm I}=-\frac1{36}$; T04-1, T11-5), but its correct content is zero (T08-1, T12), and $\nu_{\rm III}=\kappa\tilde\kappa/\kappa^2=\frac1{12}$ is confirmed (T18-1, T28-5). We assume \tA, as in KW08 and Ch.~9 and as in the reading convention of T05 (5), that the scale factors stand to the left and $\square$ acts on $f$ only. Hence $M^2_{++}=i\times(\ldots)$.
+
+$M^2_{+-}$ arises from the same diagrams with a $-$ vertex at $x'$. For real vertex functionals that vertex is the complex conjugate of the $+$ one, which gives an overall factor $-1$. In addition $y\to y_{+-}$, and the local terms are absent (prior audit, Ch.~9, eq.\ ch09-Mpm). The paper states only ``obtained by the substitution rule (16)''; the sign reversal enters silently through the difference $f(y_{++}/4)-f(y_{+-}/4)$ in \eqC{49}, \eqC{50} and \eqC{55}. This is ledger item T29-4 (not counted again here). Pulling $\square$ out of the $x'$ integral (Step~2) treats the table entries as distributions. It therefore includes the contact terms that $\square$ produces on $f(y_{++})$ (for instance $\square\frac1x\supset\delta^4$, reader flag A16), while $f(y_{+-})$ is smooth (its $y$ never vanishes at finite $\delta$) and gives none. These contact terms are legitimate parts of $M^2_{++}$ in the bookkeeping (L) of T23/T25. Thus
+\begin{equation}
+\mathcal M_1^2\ni i\,\nu c\,\frac{H^8}{(4\pi)^4}\,a^pa'^q\Big(\frac{\square}{H^2}\Big)^N\Big\{f\Big(\frac{y_{++}}4\Big)-f\Big(\frac{y_{+-}}4\Big)\Big\}.
+\label{eq:T30:M1}
+\end{equation}
+
+\paragraph{Into \eqC{27} with \eqC{54}.} We insert \eqref{eq:T30:M1} into $-a^{-2}\tilde u_0(0,k)\int d\eta'\int d^3x'\,\mathcal M_1^2$. With $K\equiv q$ and $a^{p-2}=a^{4-K}$ this gives
+\begin{equation*}
+\nu c\times\Big[-\tilde u_0(0,k)\frac{iH^8a^{4-K}}{(4\pi)^4}\Big(\frac{\square}{H^2}\Big)^N\int_{\eta_i}^0\!d\eta'\,a'^K\!\int\! d^3x'\Big\{f\Big(\frac{y_{++}}4\Big)-f\Big(\frac{y_{+-}}4\Big)\Big\}\Big].
+\tag{C.55}
+\end{equation*}
+This is the printed form, multiplied by the implicit factor $\nu c$. Since $\int d^4x'(\ldots)=\TthS Kf\,(16\pi^2i/H^4)$, the result is
+\begin{equation}
+\boxed{\ \text{(55)}=\nu c\;\tilde u_0(0,k)\,\frac{H^4}{(4\pi)^2}\;a^{4-K}\,\Dop^N\,\TthS Kf\ }
+\label{eq:T30:55S}
+\end{equation}
+(code: $(-iH^8/(4\pi)^4)/(-iH^4/16\pi^2)=H^4/(16\pi^2)$). This explains the unit ``coefficient of $\tilde u(0,k)\times H^4/(4\pi)^2$'' used in Tables VIII--X.
+
+\paragraph{Which tables are used.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $K=3$ comes from $(aa')^3$ (prefactor $a$).
+\item $K=2$ and $K=4$ come from $(aa')^2(a^2+a'^2)$ (prefactors $a^2$ and $a^0$).
+\item $K=1$ comes only from $(aa')(a^2+a'^2)$, and every such operator carries $\nabla^2$. These rows vanish under \eqC{54}, so Table~IV never enters Tables VIII--X.
+\item In Tables~I--III, a bare $\ln x$ occurs only in $\nabla^2$ rows (Table~II $(aa')\nabla^4$ and $(aa')^2H^2\nabla^2$, Table~III $(aa')^2H^2\nabla^2$), and $\ln^2x$ does not occur at all. The $\ln x$ and $\ln^2x$ rows of Tables~IV--VII therefore serve only as intermediate steps toward $\frac1x$ and $\frac{\ln x}x$, via \eqC{45}--\eqC{46}.
+\end{itemize}
+
+\begin{notebox}[Remark: a weight not covered by Tables IV--VII]
+Table~II, row $(aa')^3H^4$, contains $-\ln(aa')\frac{30}x$ and has no $\nabla^2$, so it survives \eqC{54}. Its $\ln a'$ part requires the weight $a'^3\ln a'$, which is in none of Tables~IV--VII. With the light-cone formula \eqref{eq:T30:inv} below we find \tD\tC
+\[
+T_3[\tfrac1x]\equiv-\tfrac{iH^4}{16\pi^2}\!\int\! d^4x'\,a'^3\ln a'\,\TthD\tfrac1x=-\frac{\ln^2a}{2a}+\frac{\ln a}a-\frac1a+\frac1{a^2}.
+\]
+Hence $a\,[\ln a\,\TthS3{\frac1x}+T_3[\frac1x]]=-\tfrac32\ln^2a+2\ln a-1+\order{a^{-1}}$. This is $\order{\ln^2a}$, subleading to the $a\ln a$ and $a$ orders kept in the result tables. We note it only because \eqC{55} and Tables~IV--VII do not cover this weight; the result tables themselves (Tables VIII--X) are audited in another task and were not compared here.
+
+\emph{Sequential pass.} The $\ln(aa')$ entries of the printed Table~II are inherited errors (T15-4, T24-1/T24-3). The corrected Tables II$'$ and III$'$ contain no $\ln(aa')$ (T24 (2), T26 (2)), so this weight is never needed with corrected inputs.
+\end{notebox}
+
+% ===================================================================
+\subsection{Master formulas for \texorpdfstring{$S_K[f]$}{S\_K[f]} \texorpdfstring{\tD}{}}
+\label{sec:T30:master}
+
+\paragraph{Light-cone formulas.} We use $d\eta'=da'/(Ha'^2)$, $a(\eta_i)=1$, $\int d^3r\,\theta(\Delta\eta-r)=\frac{4\pi}3\Delta\eta^3$ and $|x|=\TthX(1-z^2)$, where
+\begin{equation}
+\TthX\equiv\tfrac14H^2aa'\Delta\eta^2=\frac{(a-a')^2}{4aa'} .
+\end{equation}
+Then \eqC{49}, \eqC{50} and \eqC{53} give, for the two functions with a branch cut only,
+\begin{align}
+\TthS K{\ln x}&=\frac{(-i)(2\pi i)}{16\pi^2}\,\frac{4\pi}3\,H^4\!\!\int\! d\eta'\,a'^K\Delta\eta^3=\frac16\int_1^a\!da'\,a'^{K-2}\Big(\frac1{a'}-\frac1a\Big)^3,\label{eq:T30:ln}\\
+\TthS K{\ln^2x}&=\int_1^a\!da'\,a'^{K-2}\Big(\frac1{a'}-\frac1a\Big)^3\Big[\tfrac13\ln\TthX+C_0\Big],\label{eq:T30:ln2}\\
+C_0&=\int_0^1\!z^2\ln(1-z^2)\,dz=\tfrac23\ln2-\tfrac89 .\nonumber
+\end{align}
+In \eqref{eq:T30:ln2} the prefactor is $(-i)(4\pi i)(4\pi)/(16\pi^2)=1$. For $C_0$ we used $\int_0^1z^2\ln(1-z)\,dz=-\frac{11}{18}$ and $\int_0^1z^2\ln(1+z)\,dz=\frac23\ln2-\frac5{18}$.
+For $1/x$, \eqC{15}--\eqC{16} give $y_{++}=y_r+i\epsilon$ and $y_{+-}=y_r-i\epsilon$ ($\epsilon>0$, $\Delta\eta>0$, $y_r=H^2aa'(r^2-\Delta\eta^2)$). Hence $\TthD\frac1x=4[\frac1{y_r+i\epsilon}-\frac1{y_r-i\epsilon}]=-8\pi i\,\delta(y_r)$, and $\int d^3r\,\delta(y_r)=2\pi\Delta\eta/(H^2aa')$. Altogether
+\begin{equation}
+\TthS K{\tfrac1x}=-\frac1a\int_1^a\!da'\,a'^{K-3}\Big(\frac1{a'}-\frac1a\Big).
+\label{eq:T30:inv}
+\end{equation}
+This formula is independent of \eqC{45}.
+
+\paragraph{Generating function (new; covers $\frac{\ln x}x$ without \eqC{46}).} For a power $x^\lambda$, inside the cone $\TthD x^\lambda=|x|^\lambda(e^{i\pi\lambda}-e^{-i\pi\lambda})=2i\sin(\pi\lambda)|x|^\lambda$. Thus
+\begin{equation}
+\begin{aligned}
+\TthS K{x^\lambda}&=g(\lambda)\int_1^a\!da'\,a'^{K-2}\Big(\frac1{a'}-\frac1a\Big)^3\TthX^{\lambda},\\
+g(\lambda)&=\frac{\sin(\pi\lambda)}{2\pi}\int_0^1\!z^2(1-z^2)^\lambda dz=\frac{\sin(\pi\lambda)\,\Gamma(\frac32)\Gamma(\lambda+1)}{4\pi\,\Gamma(\lambda+\frac52)} .
+\end{aligned}
+\label{eq:T30:gen}
+\end{equation}
+This holds first for $\lambda>-1$. The distributions $(y\pm i0)^\lambda$ are entire in $\lambda$, and the right side is analytic for $\lambda>-2$ (near $a'=a$, $\TthX^\lambda(1-s)^3\sim(1-s)^{3+2\lambda}$), so \eqref{eq:T30:gen} continues to $\lambda=-1$. Then
+$\ln x=\partial_\lambda x^\lambda|_0$, $\ln^2x=\partial^2_\lambda x^\lambda|_0$, $\frac1x=x^{-1}$ and $\frac{\ln x}x=\partial_\lambda x^\lambda|_{-1}$.
+The expansion of $g$ is
+\begin{equation}
+g(0)=0,\quad g'(0)=\tfrac16,\quad g''(0)=C_0,\qquad g(-1)=-\tfrac14,\quad g'(-1)=\tfrac12(1-\ln2).
+\end{equation}
+For $\lambda=-1$ we used $\sin(\pi\lambda)\Gamma(\lambda+1)=-\pi+\pi\gamma\mu+\order{\mu^2}$ with $\lambda=-1+\mu$, together with $\psi(\frac32)=2-\gamma-2\ln2$.
+At $\lambda=0$ this reproduces \eqref{eq:T30:ln}--\eqref{eq:T30:ln2}, and at $\lambda=-1$ it reproduces \eqref{eq:T30:inv}.
+
+\paragraph{Scaling variable.} With $a'=as$ we have $\Delta\eta=(1-s)/(Has)$, $\TthX=(1-s)^2/(4s)$ independent of $a$, and $\ln\TthX=2\ln(1-s)-\ln s-2\ln2$, so
+\begin{equation}
+\int_1^a\!da'\,a'^{K-2}\Big(\frac1{a'}-\frac1a\Big)^3G=a^{K-4}\!\int_{1/a}^1\!ds\,s^{K-5}(1-s)^3\,G(s).
+\end{equation}
+In all four cases the $\ln2$ cancels \tD. For $\ln^2x$: $\frac13\ln\TthX+C_0=\frac23\ln(1-s)-\frac13\ln s-\frac89$. For $\frac{\ln x}x$: $\TthX^{-1}[g'(-1)+g(-1)\ln\TthX]$. The four master integrals become
+\begin{equation}
+\begin{aligned}
+\TthS K{\tfrac1x}&=-a^{K-4}\!\int_{\epsilon}^1\!ds\,s^{K-4}(1-s),\\
+\TthS K{\tfrac{\ln x}x}&=a^{K-4}\!\int_{\epsilon}^1\!ds\,s^{K-4}(1-s)\big[2-2\ln(1-s)+\ln s\big],\\
+\TthS K{\ln x}&=\tfrac16a^{K-4}\!\int_{\epsilon}^1\!ds\,s^{K-5}(1-s)^3,\\
+\TthS K{\ln^2x}&=a^{K-4}\!\int_{\epsilon}^1\!ds\,s^{K-5}(1-s)^3\big[\tfrac23\ln(1-s)-\tfrac13\ln s-\tfrac89\big],
+\end{aligned}
+\label{eq:T30:four}
+\end{equation}
+with $\epsilon=1/a$. Everything reduces to $\int_\epsilon^1s^p$, $\int_\epsilon^1s^p\ln s$ and $\int_\epsilon^1s^p\ln(1-s)$. For the last one we use $C_p-\sum_{n\le q}\frac1n\int_\epsilon^1s^{p+n}+\sum_{n>q}\frac{\epsilon^{p+n+1}}{n(p+n+1)}$, with $q=\max(0,-p-1)$ and $C_p=-\sum_{n>q}\frac1{n(n+p+1)}$. This gives $C_{-1}=-\zeta(2)=-\pi^2/6$, the only source of $\pi^2$, and for instance $C_{-2}=-1$, $C_{-3}=-\frac34$, $C_0=-1$.
+
+% ===================================================================
+\subsection{Hand derivations \texorpdfstring{\tD}{}}
+\label{sec:T30:hand}
+
+\paragraph{$1/x$, all $K$, from \eqref{eq:T30:inv}.}
+\begin{equation}
+\begin{aligned}
+\TthS1{\tfrac1x}&=-\tfrac1a\big[\tfrac12(1-a^{-2})-\tfrac1a(1-\tfrac1a)\big]=-\frac1{2a}+\frac1{a^2}-\frac1{2a^3},\\
+\TthS2{\tfrac1x}&=-\tfrac1a\big[1-\tfrac1a-\tfrac{\ln a}a\big]=-\frac1a+\frac{\ln a}{a^2}+\frac1{a^2},\\
+\TthS3{\tfrac1x}&=-\tfrac1a\big[\ln a-\tfrac{a-1}a\big]=-\frac{\ln a}a+\frac1a-\frac1{a^2},\\
+\TthS4{\tfrac1x}&=-\tfrac1a\big[a-1-\tfrac{a^2-1}{2a}\big]=-\frac12+\frac1a-\frac1{2a^2}.
+\end{aligned}
+\end{equation}
+
+\paragraph{$\ln x$, all $K$, from \eqref{eq:T30:ln}.} We expand $a'^{K-2}(\frac1{a'}-\frac1a)^3=a'^{K-5}-3a'^{K-4}/a+3a'^{K-3}/a^2-a'^{K-2}/a^3$:
+\begin{equation}
+\begin{aligned}
+\TthS1{\ln x}&=\tfrac1{18}-\tfrac1{4a}+\tfrac1{2a^2}-\tfrac{\ln a}{6a^3}-\tfrac{11}{36a^3},&
+\TthS2{\ln x}&=\tfrac1{12}-\tfrac1{2a}+\tfrac{\ln a}{2a^2}+\tfrac1{4a^2}+\tfrac1{6a^3},\\
+\TthS3{\ln x}&=\tfrac16-\tfrac{\ln a}{2a}+\tfrac1{4a}-\tfrac1{2a^2}+\tfrac1{12a^3},&
+\TthS4{\ln x}&=\tfrac16\ln a-\tfrac{11}{36}+\tfrac1{2a}-\tfrac1{4a^2}+\tfrac1{18a^3}.
+\end{aligned}
+\end{equation}
+(For $K=1$: $\frac13(1-a^{-3})-\frac3{2a}(1-a^{-2})+\frac3{a^2}(1-\frac1a)-\frac{\ln a}{a^3}$.)
+\emph{Consistency with \eqC{45} \tD.} We use $\Dop a^n=-n(n+3)a^n$, $\Dop\ln a=-3$, $\Dop(\ln a/a)=(2\ln a-1)/a$. For example, $\Dop\TthS2{\ln x}=-\frac12\cdot\frac2a+\order{\frac{\ln a}{a^2}}=-\frac1a$, which equals $\TthS2{\frac1x}$. Likewise $\Dop\TthS1{\ln x}=-\frac1{2a}+\ldots$.
+
+\paragraph{$\ln^2x$, $K=2$, from \eqref{eq:T30:four}.} The weight is $w=s^{-3}-3s^{-2}+3s^{-1}-1$. With $L=\ln a$ ($\ln\epsilon=-L$) and keeping $\epsilon^{-2}$ and $\epsilon^{-1}$ (the $\epsilon^0$ terms are $\order{a^{-2}}$ after the prefactor $a^{-2}$):
+\begin{equation*}
+\begin{aligned}
+\int w&=\tfrac12\epsilon^{-2}-3\epsilon^{-1}+3L+\tfrac32+\ldots,\\
+\int w\ln s&=\epsilon^{-2}\big(\tfrac14-\tfrac L2\big)+\epsilon^{-1}(3L-3)-\tfrac32L^2+\tfrac{15}4+\ldots,\\
+\int w\ln(1-s)&=-\epsilon^{-1}+\tfrac52L+\tfrac{17}4-\tfrac{\pi^2}2+\ldots .
+\end{aligned}
+\end{equation*}
+Then $\frac23\int w\ln(1-s)-\frac13\int w\ln s-\frac89\int w$ has the $\epsilon^{-2}$ coefficient $-\frac1{12}+\frac L6-\frac49=\frac L6-\frac{19}{36}$ and the $\epsilon^{-1}$ coefficient $-\frac23-L+1+\frac83=3-L$. So
+\begin{equation}
+\TthS2{\ln^2x}=\frac{\ln a}6-\frac{19}{36}-\frac{\ln a}a+\frac3a+\order{\frac{\ln^2a}{a^2}} .
+\end{equation}
+\paragraph{$\ln^2x$, $K=1$.} The weight is $s^{-4}-3s^{-3}+3s^{-2}-s^{-1}$ with prefactor $a^{-3}$. The $\epsilon^{-3}$ coefficient is $-\frac13(\frac19-\frac L3)-\frac89\cdot\frac13=\frac L9-\frac13$. The $\epsilon^{-2}$ coefficient is $\frac23(-\frac12)-\frac13(-\frac34+\frac32L)-\frac89(-\frac32)=\frac54-\frac L2$. Hence $\TthS1{\ln^2x}=\frac{\ln a}9-\frac13-\frac{\ln a}{2a}+\frac5{4a}+\order{\frac{\ln a}{a^2}}$.
+
+\paragraph{$\ln x/x$ directly, from \eqref{eq:T30:four}.}
+\begin{equation}
+\begin{aligned}
+K=4:&\quad \int_0^1(1-s)\big[2-2\ln(1-s)+\ln s\big]ds=1+\tfrac12-\tfrac34=\tfrac34,\\
+K=3:&\quad a^{-1}\big[2(L-1)-2\big(-\tfrac{\pi^2}6+1\big)+\big(-\tfrac{L^2}2+1\big)\big]=\frac{-\frac12L^2+2L-3+\frac{\pi^2}3}{a},\\
+K=2:&\quad a^{-2}\big[\epsilon^{-1}(2+1-L)+\ldots\big]=\frac{3-\ln a}{a}+\ldots,\\
+K=1:&\quad a^{-3}\big[\epsilon^{-2}\big(1+\tfrac14-\tfrac L2\big)+\ldots\big]=\frac{\frac54-\frac12\ln a}{a}+\ldots .
+\end{aligned}
+\end{equation}
+\emph{Identity route for comparison \tD.} Since the constant $-2$ is analytic and drops, \eqC{46} gives $\TthS K{\frac{\ln x}x}=\Dop(\frac12\TthS K{\ln^2x}-\TthS K{\ln x})+3\TthS K{\ln x}$. For $K=2$: $\frac12\TthS2{\ln^2x}-\TthS2{\ln x}=\frac L{12}-\frac{25}{72}+\frac{4-L}{2a}$. Then $\Dop(\ldots)=-\frac14+\frac4a-\frac{2L-1}{2a}$, and adding $3\TthS2{\ln x}=\frac14-\frac3{2a}$ gives $-\frac La+\frac3a$, the same as the direct route. For $K=1$ similarly: $-\frac16+\frac2a-\frac L{2a}+\frac16-\frac3{4a}=-\frac L{2a}+\frac5{4a}$.
+
+% ===================================================================
+\subsection{Tables IV--VII: comparison with the printed values}
+\label{sec:T30:comp}
+
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}c c p{0.33\textwidth} p{0.40\textwidth} c@{}}
+\caption{Tables IV--VII of \PC\ ($S_K[f]$ of \eqref{eq:T30:SK}, $H=1$): printed entry versus derived. The last column gives the derived first omitted term; $\ast$ marks a printed $\order{\cdot}$ that is too small by one power of $\ln a$.}\label{tab:T30:comp}\\
+\toprule
+$K$ & $f$ & printed (\PC) & derived $+$ first omitted term & \\
+\midrule
+\endfirsthead
+\toprule
+$K$ & $f$ & printed (\PC) & derived $+$ first omitted term & \\
+\midrule
+\endhead
+1 & $\frac1x$ & $-\frac1{2a}+\order{\frac1{a^2}}$ & $-\frac1{2a}+\frac1{a^2}$ & \checkmark\\
+1 & $\frac{\ln x}x$ & $-\frac{\ln a}{2a}+\frac5{4a}+\order{\frac{\ln a}{a^2}}$ & $-\frac{\ln a}{2a}+\frac5{4a}+\frac{\ln a-1}{a^2}$ & \checkmark\\
+1 & $\ln x$ & $-\frac1{4a}+\frac1{18}+\order{\frac1{a^2}}$ & $\frac1{18}-\frac1{4a}+\frac1{2a^2}$ & \checkmark\\
+1 & $\ln^2x$ & $\frac{\ln a}9-\frac13-\frac{\ln a}{2a}+\frac5{4a}+\order{\frac1{a^2}}$ & $\frac{\ln a}9-\frac13-\frac{\ln a}{2a}+\frac5{4a}+\frac{\ln a-2}{a^2}$ & \checkmark$^\ast$\\
+\midrule
+2 & $\frac1x$ & $-\frac1a+\order{\frac1{a^2}}$ & $-\frac1a+\frac{\ln a+1}{a^2}$ & \checkmark$^\ast$\\
+2 & $\frac{\ln x}x$ & $-\frac{\ln a}a+\frac3a+\order{\frac{\ln a}{a^2}}$ & $-\frac{\ln a}a+\frac3a+\frac{\frac12\ln^2a-1-\frac{\pi^2}3}{a^2}$ & \checkmark$^\ast$\\
+2 & $\ln x$ & $\frac1{12}-\frac1{2a}+\order{\frac1{a^2}}$ & $\frac1{12}-\frac1{2a}+\frac{\frac12\ln a+\frac14}{a^2}$ & \checkmark$^\ast$\\
+2 & $\ln^2x$ & $\frac{\ln a}6-\frac{19}{36}-\frac{\ln a}a+\frac3a+\order{\frac{\ln a}{a^2}}$ & $\frac{\ln a}6-\frac{19}{36}-\frac{\ln a}a+\frac3a+\frac{\frac12\ln^2a-\ln a+\frac14-\frac{\pi^2}3}{a^2}$ & \checkmark$^\ast$\\
+\midrule
+3 & $\frac1x$ & $-\frac{\ln a}a+\frac1a+\order{\frac1{a^2}}$ & $-\frac{\ln a}a+\frac1a-\frac1{a^2}$ & \checkmark\\
+3 & $\frac{\ln x}x$ & $-\frac{\ln^2a}{2a}+\frac{2\ln a}a-\frac3a+\frac{\pi^2}{3a}+\order{\frac{\ln a}{a^2}}$ & same $-\frac{\ln a+1}{a^2}$ & \checkmark\\
+3 & $\ln x$ & $\frac16-\frac{\ln a}{2a}+\frac1{4a}+\order{\frac1{a^2}}$ & same $-\frac1{2a^2}$ & \checkmark\\
+3 & $\ln^2x$ & $\frac13\ln a-\frac{11}9-\frac{\ln^2a}{2a}+\frac{2\ln a}a-\frac9{4a}+\frac{\pi^2}{3a}+\order{\frac{\ln a}{a^2}}$ & same $-\frac{\ln a}{a^2}$ & \checkmark\\
+\midrule
+4 & $\frac1x$ & $-\frac12+\order{\frac1a}$ & $-\frac12+\frac1a$ & \checkmark\\
+4 & $\frac{\ln x}x$ & $\frac34+\order{\frac1a}$ & $\frac34+\frac{\ln a-1}a$ & \checkmark$^\ast$\\
+4 & $\ln x$ & $\frac16\ln a-\frac{11}{36}+\order{\frac1a}$ & same $+\frac1{2a}$ & \checkmark\\
+4 & $\ln^2x$ & $\frac16\ln^2a-\frac89\ln a+\frac74-\frac{\pi^2}9+\order{\frac{\ln a}a}$ & same $+\frac{\ln a-1}a$ & \checkmark\\
+\bottomrule
+\end{longtable}
+}
+\end{center}
+
+\noindent All 16 printed entries agree exactly with our derivation through the printed order. The three routes (generating function, identities \eqC{45}--\eqC{47}, KW08 engine) agree exactly with each other through $a^{-5}$ \tC.
+\emph{Internal consistency of the print \tC:} applying $\Dop$ to the printed $\ln x$ and $\ln^2x$ rows reproduces the printed $\frac1x$ and $\frac{\ln x}x$ rows for every $K$. This works because $\Dop$ preserves the power of $a$, so truncation commutes with it.
+\emph{Tables VI and VII versus KW08 Tables~2 and~3:} the printed entries are identical, character by character (the comparison uses the prior audit's retyping), and all eight were re-derived here independently.
+
+\begin{discbox}[Remainders $\order{\cdot}$: typo (cosmetic)]
+For Table~IV $\ln^2x$, all of Table~V, and Table~VII $\frac{\ln x}x$, the first omitted term carries one more power of $\ln a$ than the printed $\order{\cdot}$; see the $\ast$ entries above. The Table~VII case is already present in KW08 Table~3 and was inherited. No retained term is wrong. In \eqC{55} the weight $a^{4-K}$ multiplies these remainders by $a^2$ ($K=2$) or $a^0$ ($K=4$). At $K=2$ this turns $\order{\ln^2a/a^2}$ into $\order{\ln^2a}$, still subleading to the $a\ln a$, $a$ terms that the result tables keep. Classification: \textbf{typo}.
+\end{discbox}
+
+% ===================================================================
+\subsection{Appendix C: \texorpdfstring{\eqC{C1}--\eqC{C3}}{(C1)-(C3)} \texorpdfstring{\tD}{}}
+\label{sec:T30:appC}
+
+\paragraph{\eqC{C1}, $f=\frac1x$, $K=3$.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Step 1 uses \eqC{45}; the constant $3$ cancels in the SK difference.
+\item Step 2 pulls $\square/H^2$ out of the integral.
+\item Step 3 uses \eqC{49}.
+\item Steps 4--5 give $2\pi i\times4\pi\Delta\eta^3\int_0^1z^2dz$, i.e.\ the prefactor $8\pi^2i$ with $\int z^2=\frac13$.
+\item Step 6 uses $d\eta'=da'/(Ha'^2)$ and $\Delta\eta^3=H^{-3}(\frac1{a'}-\frac1a)^3$. This gives $\frac{8\pi^2i}{3H^4}\frac{\square}{H^2}\int_1^ada'\,a'(\frac1{a'}-\frac1a)^3$, where
+\[
+I_3\equiv\int_1^a\!da'\,a'\Big(\frac1{a'}-\frac1a\Big)^3=1-\frac{3\ln a}a+\frac3{2a}-\frac3{a^2}+\frac1{2a^3}.
+\]
+\item Step 7 acts with $\Dop$: $\Dop I_3=-3\frac{2\ln a-1}a+\frac32\cdot\frac2a-\frac6{a^2}=-\frac{6\ln a}a+\frac6a-\frac6{a^2}$. Hence
+\begin{equation*}
+\int d^4x'\,a'^3\,\TthD\Big(\frac1x\Big)=\frac{16\pi^2i}{H^4}\Big[-\frac{\ln a}a+\frac1a-\frac1{a^2}+\ldots\Big],
+\tag{C.C1}
+\end{equation*}
+\end{itemize}
+which matches the printed result; the $-1/a^2$ is the omitted $\order{1/a^2}$. Multiplying by $-iH^4/16\pi^2$ reproduces the Table~VI entry. The direct route \eqref{eq:T30:inv} gives the same result without Step~1.
+
+\paragraph{\eqC{C2}, $f=\frac{\ln x}x$, $K=3$.} The printed rearrangement through \eqC{46} is correct: $\square/H^2$ acts on $\frac12\TthD\ln^2-\TthD\ln$, the term $3\TthD\ln$ is kept, and the constant $-2$ drops. Our result is
+$\frac{16\pi^2i}{H^4}[-\frac{\ln^2a}{2a}+\frac{2\ln a}a-\frac3a+\frac{\pi^2}{3a}-\frac{\ln a+1}{a^2}+\ldots]$, which matches the print \tD\tC. The $\pi^2$ comes from $C_{-1}=\int_0^1\ln(1-s)/s\,ds=-\zeta(2)$, which is \eqC{C3}.
+
+\begin{discbox}[Appendix C: notational slips (typo)]
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item First line of \eqC{C1}: $\{f(\frac4{y_{++}})-f(\frac4{y_{+-}})\}$ should be $\{f(\frac{y_{++}}4)-f(\frac{y_{+-}}4)\}$. For $f=1/x$ the printed version gives $y/4$, but the next line correctly uses $4/y$.
+\item Steps 4--5 of \eqC{C1}: $\int_{\eta_i}^{\eta}d^4\eta'$ should be $d\eta'$.
+\item First line of \eqC{C2}: $f(\frac{\ln x_{++}}{x_{++}})-f(\frac{\ln x_{+-}}{x_{+-}})$ should be $f(x_{++})-f(x_{+-})$ with $f=\ln x/x$.
+\item In both examples the left side $\int d^4x'\,a'^3f(x')$ is shorthand for the SK difference.
+\end{itemize}
+None affects a result. Classification: \textbf{typo}.
+\end{discbox}
+
+% ===================================================================
+\subsection{Code checks (separate from the analytic derivation) \texorpdfstring{\tC}{}}
+\label{sec:T30:code}
+
+Folder \texttt{code/T30/} contains standalone sympy/mpmath scripts; outputs are in \texttt{expected\_output/}, and \texttt{run\_all.py} runs everything in about 20\,s.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \texttt{check\_identities.py}: \eqref{eq:T30:boxy} for $D=3,4,5$ in explicit coordinates, with $f=e^{cy}$ so that the residual is a polynomial in $c$. Also \eqC{45}--\eqC{46} in explicit coordinates from \eqC{12}--\eqC{13}, \eqC{47}--\eqC{48} including the $k^2$ term, and the properties of $\Dop$. All residuals are $0$.
+\item \texttt{check\_sk\_diff.py}: \eqC{49}--\eqC{50} at $\delta=10^{-12}$ in all three regions. The value of $y_{+-}$ (ratio $1$ versus $4$ for the printed \eqC{51}). The angular integral and the substitution of \eqC{53} (residual $0$). The \emph{finite-$\delta$ radial integrals} $\int_0^\infty dr\,r^2\TthD f$ for $f=\frac1x$ and $\frac{\ln x}x$ at two $(aa',\Delta\eta)$ points. They converge linearly in $\delta$ to the generating-function values, $|{\rm diff}|=4\times10^{-5}$ and $1.3\times10^{-5}$ at $\delta=10^{-6}$. This tests the analytic continuation of \eqref{eq:T30:gen} without using \eqC{45}--\eqC{46}.
+\item \texttt{tables.py}: the three routes and the printed entries for all 16 entries (all differences $0$), the remainder check (six $\ast$ entries), Tables VI--VII versus KW08, and the internal consistency of the print.
+\item \texttt{numcheck.py}: for all 16 entries, the exact expansion through $a^{-8}$ against direct 30-digit quadrature in the original variable $a'$ (with the $z$ integral done numerically for $\ln^2x$), at $a=50$ and $a=400$. The maximal differences are $3.1\times10^{-18}$ and $2.3\times10^{-26}$. The identity route gives the same differences.
+\item \texttt{check\_appC.py}: the prefactors of \eqC{C1} Steps 4--7, the results \eqC{C1} and \eqC{C2}, and \eqC{C3}; also the extra weight $a'^3\ln a'$.
+\item \texttt{check\_corrected\_sources.py} (sequential pass): the null relation under \eqC{55} (coefficient $0$ exactly in $\lambda$); the $W^2$ pair; the pointwise canonical forms of the corrected input rows (reproduce T24 (1), T26 (1)); the late-time sources of the corrected tables through $\order{a^0}$; the first $k/H$ correction. \texttt{corrected\_inputs.py} lists the ledger entries that touch T30, and \texttt{derived.corrected\_outputs()} returns the corrected outputs.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} recomputes every target from \{friction coefficient of \eqC{12}, $a(\eta_i)$, $\TthD\ln$, table normalization, prefactor of \eqC{55}\}. \texttt{check\_propagation.py} exercises it with $a(\eta_i)=2$ and with a friction coefficient $3$.
+\end{itemize}
+
+% ===================================================================
+\subsection{Sequential pass: corrected inputs, hand-off and reader flags}
+\label{sec:T30:seq}
+
+\paragraph{Ledger entries that touch T30 \tP\tD.} The key integrals use only \eqC{2}, \eqC{12}, \eqC{13}, \eqC{15}--\eqC{16}, \eqC{20}, \eqC{23} and \eqC{54}. No ledger entry changes any of them; T29-5 (argument $(x;x)$) is cosmetic. Hence Tables IV--VII, \eqC{45}--\eqC{53} and Appendix~C stand exactly as derived above, and the first-draft code reproduces them unchanged (\texttt{run\_all.py}). The ledger touches only what multiplies or is fed into the key integrals:
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.74\textwidth}@{}}
+\toprule
+Ledger item & Effect on T30\\
+\midrule
+T29-1 & The left operator of \eqC{27} is wrong; its right side, $-a^{-2}\int d\eta'\tilde u_0\int d^3x'\mathcal M_1^2e^{i\vec k\cdot\Delta\vec x}$, is confirmed. \eqC{55} uses only the right side, so it is unchanged. The step source $\to\tilde u_1$ must use T29 (3) (owner T32).\\
+T29-4 & The SK rule is the sign reversal built into $f(y_{++}/4)-f(y_{+-}/4)$; confirmed, not counted again.\\
+T04-1, T11-5, T08-1, T12 & C Table~I$'=0$; its multiplier would be $-4\tilde\kappa^2$, i.e.\ $\nu_{\rm I}=-\frac1{36}$ instead of the implicit $+\frac1{144}$. Moot.\\
+T18-1, T28-5 & $\nu_{\rm III}=\kappa\tilde\kappa/\kappa^2=\frac1{12}$; the implicit factor of \eqC{55} for Table~III is confirmed.\\
+T15-4, T19-4, T24, T26 & The corrected Tables II$'$, III$'$ have no $\ln(aa')$ entries; the weight $a'^3\ln a'$ (notebox above) is not needed.\\
+T24, T26 & Corrected nonlocal tables: used below for the hand-off computation.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\paragraph{Power counting \tD.} With $\Dop a^n=-n(n+3)a^n$ and $\Dop(a^n\ln a)=-n(n+3)a^n\ln a-(2n+3)a^n$, $\Dop$ preserves the power of $a$. Hence $a^{4-K}\Dop^N\TthS Kf$ is $\order{a\ln a}$ or $\order{a}$ only for $K=2$ (the $a^4a'^2$ half of a $(aa')^2(a^2+a'^2)$ row). $K=3$ gives at most $\order{\ln^2a}$, $K=4$ at most $\order{1}$, and $K=1$ only multiplies $\nabla^2$ rows. The printed remainders that lack one $\ln a$ (Table~V, discbox above) stay subleading after the factor $a^2$.
+
+\paragraph{Null relation and the $\nabla^2$ truncation \tD\tC.} T24 (5) notes the pointwise identity $\varepsilon_1[g]=\gamma_1[Pg]+\gamma_2[Qg]$, with $P=4(y-2)\partial_y^2+6\partial_y$ and $Q=4\partial_y^2$ at $D=4$ (it follows from $\nabla^2f(y)=aa'H^2[(4(y-2)+4u)f''+6f']$, $u=(a^2+a'^2)/(aa')$). Under \eqC{54} the left side gives zero, so a consistent truncation requires $a\TthS3{Pg}+a^2\TthS2{Qg}+\TthS4{Qg}=0$. For $g=y^\lambda$ we have $Pg=\lambda(4\lambda+2)y^{\lambda-1}-8\lambda(\lambda-1)y^{\lambda-2}$ and $Qg=4\lambda(\lambda-1)y^{\lambda-2}$. With the generating function \eqref{eq:T30:gen} in the variable $s$, the three $Q$ terms combine through $s^{-3}-2s^{-2}+s^{-1}=s^{-3}(1-s)^2$. Every term then has the same integrand $s^{-\lambda-1}(1-s)^{2\lambda+1}$, with total coefficient
+\[
+\lambda(4\lambda+2)\,g(\lambda-1)+4\lambda(\lambda-1)\,g(\lambda-2)=0,
+\]
+because $g(\lambda-1)/g(\lambda-2)=-(\lambda-1)/(\lambda+\frac12)$. So the truncation is consistent with this null relation exactly in $\lambda$ (by hand; \texttt{check\_corrected\_sources.py} (1)). This refines the concern in T24 (5) as far as the nonlocal source within \eqC{54} is concerned. Contact terms may still differ between representations; see below.
+
+\paragraph{The weight $(aa')^2(a-a')^2$ with $1/x^2$ \tD\tC.} T26's representations R2, R3 contain $1/x^2$ entries that must be kept together as $-12(aa')^2(a-a')^2H^4/x^2$. The weight gives $a^2S_2-2aS_3+S_4$, i.e.\ the $s$-weight $s^{-3}(1-s)^2$. At $\lambda=-2$ the integrand is $(1-s)^{5+2\lambda}s^{-3}X_0^{\lambda}\propto(1-s)/s$, which is convergent. With $g(-2)=-\frac18$,
+\[
+\text{source}\big[(aa')^2(a-a')^2H^4\tfrac1{x^2}\big]=16\,g(-2)\!\int_{1/a}^1\!\frac{1-s}{s}\,ds=-2\Big(\ln a-1+\frac1a\Big).
+\]
+Independent check at fixed $a'$ by hand: $\TthD\frac1{x^2}=16[(y+i0)^{-2}-(y-i0)^{-2}]=32\pi i\,\delta'(y_r)$, and $\int d^3r\,\delta'(y_r)=-\pi/(A^2\Delta\eta)$ with $A=H^2aa'$. This gives the $a'$-integrand $-2a'^{K-4}/(a^2\Delta\eta)$ ($H=1$), which is exactly the $\lambda=-2$ value $g(-2)a'^{K-2}\Delta\eta^3X_0^{-2}$. The individual weights diverge as $1/\Delta\eta$ at $a'\to a$; the factor $(a-a')^2\propto\Delta\eta^2$ removes the divergence.
+
+\paragraph{Late-time sources of the corrected kernel \tD\tC\ (hand-off).} We feed the corrected tables through \eqref{eq:T30:55S}, drop the $\nabla^2$ rows as \eqC{54} requires, and keep everything exactly through $\order{a^0}$ (the expansions of $\TthS Kf$ are exact through $a^{-4}$). Units: coefficient of $\tilde u_0(0,k)H^4/(4\pi)^2$, with $\nu$ included.
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Corrected table (source) & $(aa')^3$ rows & $(aa')^2(a^2+a'^2)$ rows & total\\
+\midrule
+Table VI$'$, T24 rep.~R (rows R1--R8) & $-42$ & $-\frac{13}6$ & $-\frac{265}6$\\
+Table VI$'$, T24 canonical & $0$ & $\frac52$ & $\frac52$\\
+$\frac1{12}\times$Table X$'$, T26 canonical & $0$ & -- & $0$\\
+$\frac1{12}\times$Table X$'$, T26 R3 & $0$ & $2-2\ln a$ & $0$ (with the $W^2$ pair $2\ln a-2$)\\
+\bottomrule
+\end{tabular}}
+\end{center}
+Checks: the pointwise canonical forms of the input rows reproduce T24 (1) ($\Phi_{pp}=3840/y^4-384/y^3$, $\Phi_{ps}=-1920/y^4$ for the canonical rows) and T26 (1) ($\Phi_{pp}=-128(y+4)/y^4$ per $\kappa^2$ for both T26 representations). The $\nabla^2$-free rows of rep.~R differ from the full kernel pointwise (they give $\Phi_{ps}=(512-96y)/y^4$), yet their source differs from the canonical one only by a constant.
+
+\emph{Structure.} In the canonical rows the $\frac{\ln x}x$ coefficients form polynomials $q(t)(t-2)^2$ in $t=\square/H^2$, and the $\frac1x$ coefficients form $q(t)(t-2)$, with the same cofactor $q$: $2(t+6)$ (cross), $-\frac54t+3$ (kinetic $(aa')^3$), $\frac58t$ (kinetic $(aa')^2\sigma$). Pointwise $(\square/H^2-2)\frac1x=0$ and $(\square/H^2-2)\frac{\ln x}x=-\frac1{x^2}-\frac1x$ (by hand from \eqref{eq:T30:boxy}). On the late-time sector $a^{-1}\{\ln^2a,\ln a,1\}$, $\Dop-2$ is nilpotent, and $(\Dop-2)^2\TthS3{\frac{\ln x}x}+(\Dop-2)\TthS3{\frac1x}=0$ there. This explains the cancellations.
+
+\emph{Interpretation.} A constant source can come only from an $H^4a^2\delta^4$ term, since $H^2\partial^2\delta^4$ and $H^3a\partial_0\delta^4$ annihilate the constant $\tilde u_0(0,k)$. The leftover constants therefore have $\Delta c_3$ form and are absorbed. Their representation dependence ($\frac52$ against $-\frac{265}6$) reflects the different contact content of the representations, which T24 left uncomputed. Within \eqC{54}, the corrected nonlocal one-loop source thus produces no secular growth beyond the arbitrary $\Delta c_3$-type $\ln a$ of T29 (6). The nonlocal $a\ln a$ and $a$ terms of \eqC{56} and \eqC{58} have no counterpart with corrected inputs (owners T31, T32, G12).
+
+\paragraph{First correction to \eqC{54} \tD\tC.} $\tilde u_0(\eta',k)=\tilde u_0(0,k)[1+ik/(Ha')+\order{k^2/H^2a'^2}]$ ($\eta'=-1/(Ha')$), while the angular average of the phase gives $1-\order{k^2r^2}$. The $\order{k/H}$ term turns the weight $a'^K$ into $(ik/H)a'^{K-1}$, so Table~IV ($K=1$) would enter here. For the corrected rows (both T24 representations, T26 canonical) this correction vanishes through $\order{a^0}$.
+
+\paragraph{Reader flags (Paper C) concerning T30: rulings.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{(55): $N$ undefined, implicit factors, $a^{4-K}$ only for scale-factor power 6, $K=1$ never used, $K=3$ only in rows set to 0, $\ln x$ and $\ln^2x$ rows only intermediate.} Confirmed (Sec.~\ref{sec:T30:55}); recorded as convention. The statement ``$K=3$ only in rows set to 0'' is about C's procedure (owner T31). With corrected inputs, $K=3$ rows carry the whole cross part and are \emph{not} negligible term by term ($\order{\ln^2a}$ each), but they cancel; see above.
+\item \emph{Text after (20): sign reversal and dropped $\delta$ terms of $M^2_{+-}$.} Correct; ledger T29-4.
+\item \emph{Table II rows with $\ln(aa')$ need $a'^K\ln a'$ weights.} Correct for the printed tables (notebox, $\order{\ln^2a}$ for row 4). Moot with corrected inputs (T15-4, T24).
+\item \emph{(54) inherited from KW08; first order in $k/H$ for the CC mode.} The arithmetic is correct: the CC correction is $ik/(Ha')$, first order, whereas for the MMC mode it is second order. \eqC{54} is an adopted simplification (the text says so) and is valid at leading order in $k/H$. For the printed rows the $\order{k/H}$ correction would enter at the same power of $a$ (e.g.\ $a^2\Dop^N\TthS1f\sim a$). For the corrected rows it vanishes through $\order{a^0}$ (above). The $\nabla^2$ rows vanish identically under \eqC{54}, and their truncation is consistent with the null relation. The remaining parts of the flag (KW08's row-by-row failure, the cancellation mechanism) concern \eqC{54} itself, which T30 takes as given (open issue).
+\item \emph{(51) value of $x_{+\pm}$; (52) $\sin(k\Delta x)/(k\Delta x)$; (C1) $f(4/y_{++})$, $d^4\eta'$; (C2) $f(\ln x_{++}/x_{++})$.} All confirmed as typos (new entries T30-1, T30-2, T30-4).
+\item \emph{(15)--(18): $(x;x)$.} Ledger T29-5; not counted again.
+\item \emph{Paper A flag 16: external operators generate $\delta^4$ terms (e.g.\ $\square\frac1x\supset\delta^4$).} In \eqC{55} these contact terms are included automatically through Step~2, only in $M^2_{++}$ (see Sec.~\ref{sec:T30:55}). Their late-time effect is the representation-dependent constant above, of $\Delta c_3$ form.
+\end{itemize}
+
+\paragraph{Inherited versus new.} All T30 discrepancies are \emph{new} in this step: T30-1 to T30-6 (typos and conventions, with no downstream effect). Inherited, not counted again: the SK sign (T29-4), $(x;x)$ (T29-5), the Table~I multiplier (T04-1, T11-5), the $\ln(aa')$ weights (T15-4, T24). The Table~VII $\frac{\ln x}x$ remainder already occurs in KW08 Table~3 (outside this ledger); it is recorded under T30-3.
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T30:verd}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}p{0.26\textwidth} p{0.50\textwidth} p{0.16\textwidth}@{}}
+\toprule
+Target & Result & Verdict\\
+\midrule
+\endhead
+\eqC{45}, \eqC{46} & derived from \eqC{12}, \eqC{13} (coordinates, $D=4$) & confirmed\\
+\eqC{47}, \eqC{48} & derived from \eqC{12}; the $k^2$ term must be dropped under \eqC{54} & confirmed / convention (T30-6)\\
+\eqC{49}, \eqC{50} & from \eqC{15}, \eqC{16}, principal branch & confirmed\\
+\eqC{51} & value of $y_{+\pm}/4$, not of $y_{+\pm}$; $\pm i0$ dropped & typo (T30-1)\\
+\eqC{52} & correct; $\Delta x$ and $r$ used for the same variable & typo (T30-2)\\
+\eqC{53} & exact & confirmed\\
+\eqC{55} & derived; $N$ = power of $\square/H^2$, $a^{4-K}=a^{p-2}$; implicit factor $\nu c$ ($\nu_{\rm II}=1$, $\nu_{\rm III}=\frac1{12}$; Table I$'=0$), ordering; SK sign = T29-4; $K=1$ unused at leading order in $k/H$ & convention (T30-5)\\
+Table IV (4 entries) & all agree at printed order; $\ln^2x$ remainder lacks a $\ln a$ & confirmed (remainder: typo, T30-3)\\
+Table V (4 entries) & all agree at printed order; all remainders lack a $\ln a$ & confirmed (remainder: typo, T30-3)\\
+Table VI (4 entries) & all agree; identical to KW08 Table 2 & confirmed\\
+Table VII (4 entries) & all agree; identical to KW08 Table 3; $\frac{\ln x}x$ remainder lacks a $\ln a$ (from KW08) & confirmed (remainder: typo, T30-3)\\
+\eqC{C1} & every step and the result & confirmed (notation: typo, T30-4)\\
+\eqC{C2} & result & confirmed (notation: typo, T30-4)\\
+Hand-off & corrected Tables II$'$, III$'$ through \eqC{55}: no growing source, constant of $\Delta c_3$ form only & (not a target)\\
+\eqC{C3} & $\zeta(2)=\pi^2/6$, source of all $\pi^2$ & confirmed\\
+\bottomrule
+\end{longtable}
+}
+
+\noindent\textbf{KW07/KW08 inheritance.} None of the KW07 errors listed in the style guide enters this part; the overall sign question concerns the self-mass tables, not the key integrals. The only inherited feature is the KW08 Table~3 remainder of $\frac{\ln x}x$.
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T30:record}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Read the inputs \eqC{2}, \eqC{12}, \eqC{13}, \eqC{15}--\eqC{16}, \eqC{20}, \eqC{23}, \eqC{27} (right side), \eqC{43}, \eqC{54} and the Table~I--III headers from the page renders. The targets were looked at only after the derivation.
+\item By hand: \eqref{eq:T30:boxy}, \eqC{45}--\eqC{48}, \eqC{49}--\eqC{51}, \eqC{52}--\eqC{53}, \eqC{55}; the master formulas \eqref{eq:T30:ln}--\eqref{eq:T30:inv}; the generating function \eqref{eq:T30:gen} and its expansion; all $1/x$ and $\ln x$ entries; $\ln^2x$ for $K=1,2$; $\ln x/x$ for $K=1$--$4$ (direct) and for $K=1,2$ (identity route); the $K=3$ steps of \eqC{C1}.
+\item By code: all 16 entries exactly through $a^{-5}$ by three routes, plus quadrature, finite-$\delta$ radial integrals and the identities in explicit coordinates.
+\item Compared with the print: 16/16 table entries, \eqC{C1}, \eqC{C2}, \eqC{C3}; 6 remainder symbols too small; the typo in \eqC{51}, the cosmetic notation of \eqC{52} and the notation of Appendix~C.
+\item Sequential pass: re-ran all first-draft scripts (unchanged results); re-read \eqC{54}, \eqC{55}, Tables IV--VII and Appendix~C from 170--220\,dpi renders; checked which ledger entries touch the inputs; by hand: the null relation under \eqC{55}, the $W^2$ pair (via $\delta'(y_r)$), the power counting, the pointwise $(\square/H^2-2)$ actions; by code: \texttt{check\_corrected\_sources.py} (late-time sources of the corrected tables, pointwise canonical forms of the input rows, $k/H$ correction).
+\item Not checked here: the left-hand operator of \eqC{27} (T29), the justification of \eqC{54} beyond its first $k/H$ correction, the contact content of the representations (T24), and Tables VIII--X (T31).
+\end{itemize}

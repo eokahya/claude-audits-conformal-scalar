@@ -1,0 +1,249 @@
+1. Printed Totals against the Totals of the various row sets
+   slots: c_{D+1}, c_D, c_{D-1}, c_{D-2} exact in D (unit U); D=4 1/y as [c + l ln(y/4)] (unit H^4/pi^4)
+
+Table XXI (alpha): printed c_D 0 | c_{D-1} 0 | c_{D-2} 0 | 1/y 0
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/8 + 0 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/8 + 0 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/8 + 0 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 0 + 0 ln(y/4) [=]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 0 + 0 ln(y/4) [=]
+
+Table XXII (beta1): printed c_D 0 | c_{D-1} 0 | c_{D-2} -(D - 1)/2 | 1/y -3/2
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 1)/2 [=] | 1/y -3/4 + 0 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 1)/2 [=] | 1/y -3/4 + 0 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 1)/2 [=] | 1/y -3/4 + 0 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} (D - 6)*(D - 1)/4 [x] | 1/y 3/2 + 0 ln(y/4) [x]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [x] | 1/y 0 + 0 ln(y/4) [x]
+
+Table XXIII (beta2): printed c_D 0 | c_{D-1} -(D - 2)**2/8 | c_{D-2} -D*(D - 2)*(D - 1)/64 | 1/y 0
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2/8 [=] | c_{D-2} -D*(D - 2)*(D - 1)/64 [=] | 1/y 5/8 + 3/4 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2/8 [=] | c_{D-2} -D*(D - 2)*(D - 1)/64 [=] | 1/y 5/8 + 3/4 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2/8 [=] | c_{D-2} -D*(D - 2)*(D - 1)/64 [=] | 1/y 5/8 + 3/4 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2/8 [=] | c_{D-2} -D*(D - 2)*(D - 1)/64 [=] | 1/y 0 + 0 ln(y/4) [=]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [x] | c_{D-2} 0 [x] | 1/y 0 + 0 ln(y/4) [=]
+
+Table XXIV (gamma1): printed c_D 0 | c_{D-1} -(D - 2)**2*(D**2 + 3*D + 1)/8 | c_{D-2} -(D - 2)*(D**4 + 5*D**3 - 57*D**2 - 162*D + 348)/64 | 1/y 3/32
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2*(3*D + 2)/8 [x] | c_{D-2} -(D - 2)*(12*D**3 - 69*D**2 - 166*D + 364)/64 [x] | 1/y 103/8 + 15/4 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2*(3*D + 2)/8 [x] | c_{D-2} -(D - 2)*(12*D**3 - 69*D**2 - 166*D + 364)/64 [x] | 1/y 103/8 + 15/4 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D (D - 2)**2*(D**2 + 3*D - 24)/4 [x] | c_{D-1} (D - 2)**2*(D**5 - 8*D**4 - 91*D**3 + 1314*D**2 - 4076*D + 3280)/(32*(D - 4)*(D - 1)) [x] | c_{D-2} (D**9 - 22*D**8 + 261*D**7 - 928*D**6 - 10240*D**5 + 130816*D**4 - 613808*D**3 + 1417600*D**2 - 1578112*D + 671232)/(512*(D - 6)*(D - 4)*(D - 1)) [x] | 1/y 81/8 + 6 ln(y/4) [x]
+   R2                    c_{D+1} D*(D - 2)**2*(D + 1) | c_D (D - 2)**2*(D**3 - 14*D**2 + 11*D + 8)/8 [x] | c_{D-1} (D - 2)**2*(D**4 - 27*D**3 + 110*D**2 + 188*D - 424)/128 [x] | c_{D-2} (D**7 - 42*D**6 + 371*D**5 - 20*D**4 - 13788*D**3 + 70976*D**2 - 132000*D + 75264)/3072 [x] | 1/y -3 + 0 ln(y/4) [x]
+   R3                    c_{D+1} 0 | c_D -D*(D - 2)**2*(D - 1)/2 [x] | c_{D-1} -(D - 2)**2*(D - 1)*(D**2 - 8*D + 24)/16 [x] | c_{D-2} -(D - 2)*(D - 1)*(D**4 - 16*D**3 + 140*D**2 - 544*D + 768)/256 [x] | 1/y 0 + 0 ln(y/4) [x]
+
+Table XXV (gamma2): printed c_D 0 | c_{D-1} (D - 2)**2*(D**2 + 6*D - 2)/32 | c_{D-2} (D - 2)*(D**4 - 3*D**3 + 4*D**2 - 212*D - 304)/256 | 1/y 0
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} D*(D - 2)**2*(D + 6)/32 [x] | c_{D-2} (D**5 - 5*D**4 + 12*D**3 - 226*D**2 + 748*D - 624)/256 [x] | 1/y 3/4 + -3/2 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} D*(D - 2)**2*(D + 6)/32 [x] | c_{D-2} (D**5 - 5*D**4 + 12*D**3 - 226*D**2 + 748*D - 624)/256 [x] | 1/y 3/4 + -3/2 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D (D - 2)**2*(D**2 - 5*D + 24)/8 [x] | c_{D-1} (D - 2)**2*(D**5 + 6*D**4 - 57*D**3 - 518*D**2 + 2692*D - 2544)/(64*(D - 4)*(D - 1)) [x] | c_{D-2} (D**8 + 15*D**7 - 788*D**6 + 9368*D**5 - 54272*D**4 + 169392*D**3 - 272256*D**2 + 189184*D - 36864)/(1024*(D - 6)*(D - 4)) [x] | 1/y 31/16 + 3/4 ln(y/4) [x]
+   R2                    c_{D+1} -D*(D - 2)**2*(D + 1)/2 | c_D -(D - 2)**3*(D**2 - 10*D - 5)/16 [x] | c_{D-1} -(D - 2)**2*(D**4 - 23*D**3 + 86*D**2 - 72*D - 64)/256 [x] | c_{D-2} -(D - 2)*(D**6 - 34*D**5 + 207*D**4 + 28*D**3 - 4228*D**2 + 11328*D - 6912)/6144 [x] | 1/y 0 + 0 ln(y/4) [=]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} D*(D - 4)*(D - 2)**2/32 [x] | c_{D-2} (D - 6)*(D - 2)*(D - 1)*(D**2 - 20*D + 48)/256 [x] | 1/y 0 + 0 ln(y/4) [=]
+
+Table XXVI (gamma3): printed c_D 0 | c_{D-1} (D - 2)**2*(D**2 + 4*D - 10)/32 | c_{D-2} (D - 2)*(D**4 + 25*D**3 - 204*D**2 + 372*D - 192)/256 | 1/y 0
+   literal printed rows  c_{D+1} 0 | c_D -D*(D - 2)**2*(D - 1)/8 [x] | c_{D-1} -(D - 2)**2*(D**3 - 5*D**2 - 14*D + 28)/64 [x] | c_{D-2} -(D - 2)**2*(D**4 - 7*D**3 - 114*D**2 + 512*D - 576)/1024 [x] | 1/y -39/16 + -9/4 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D -D*(D - 2)**2*(D - 1)/8 [x] | c_{D-1} -(D - 2)**2*(D**3 - 5*D**2 - 14*D + 28)/64 [x] | c_{D-2} -(D - 2)**2*(D**4 - 7*D**3 - 114*D**2 + 512*D - 576)/1024 [x] | 1/y -39/16 + -9/4 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D -D*(D - 2)**2*(D - 1)/8 [x] | c_{D-1} -(D - 2)**2*(D**3 - 5*D**2 - 14*D + 28)/64 [x] | c_{D-2} -(D - 2)**2*(D**4 - 7*D**3 - 114*D**2 + 512*D - 576)/1024 [x] | 1/y -39/16 + -9/4 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2*(D - 1)/4 [x] | c_{D-2} -D*(D - 2)**2*(D - 1)/32 [x] | 1/y 0 + 0 ln(y/4) [=]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [x] | c_{D-2} 0 [x] | 1/y 0 + 0 ln(y/4) [=]
+
+Table XXVII (delta): printed c_D 0 | c_{D-1} 0 | c_{D-2} 0 | 1/y -1/16
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/16 + 0 ln(y/4) [=]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/16 + 0 ln(y/4) [=]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/16 + 0 ln(y/4) [=]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} (D - 2)/(16*(D - 1)) [x] | 1/y 0 + 0 ln(y/4) [x]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 0 + 0 ln(y/4) [x]
+
+Table XXVIII (eps1): printed c_D 0 | c_{D-1} 0 | c_{D-2} -(D - 6)*(D - 2)/16 | 1/y 0
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 2)**2*(2*D**2 - 6*D + 5)/(8*(D - 3)*(D - 1)) [x] | c_{D-2} -(D - 2)*(2*D**4 - 2*D**3 + 3*D**2 - 70*D + 172)/(64*(D - 3)*(D - 1)) [x] | 1/y -97/16 + -3/2 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -D*(D - 2)/16 [x] | 1/y -79/16 + -3/2 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 2)*(D**2 - D + 8)/(16*(D - 1)) [x] | 1/y -205/48 + -3/2 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} -(D - 3)*(D - 2)**2/(8*(D - 1)) [x] | c_{D-2} -(D - 2)*(D**3 - 14*D**2 + 49*D - 62)/(64*(D - 1)) [x] | 1/y 5/8 + 0 ln(y/4) [x]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [x] | 1/y 0 + 0 ln(y/4) [=]
+
+Table XXIX (eps2): printed c_D 0 | c_{D-1} 0 | c_{D-2} -D*(D - 8)*(D - 2)/(64*(D - 1)) | 1/y 3/4
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D**3 - 46*D**2 + 108*D - 56)/(64*(D - 1)) [x] | 1/y 0 + 0 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D**3 - 46*D**2 + 108*D - 56)/(64*(D - 1)) [x] | 1/y 0 + 0 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D**3 - 26*D**2 + 48*D - 16)/(64*(D - 1)) [x] | 1/y -1/4 + 0 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} (D - 2)**2/(8*(D - 1)) [x] | c_{D-2} -(4*D**3 - 17*D**2 + 8*D + 12)/(32*(D - 1)) [x] | 1/y -1/6 + 0 ln(y/4) [x]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 4)*(11*D**2 - 26*D + 16)/(64*(D - 1)) [x] | 1/y -1/4 + 0 ln(y/4) [x]
+
+Table XXX (eps3): printed c_D 0 | c_{D-1} 0 | c_{D-2} -(D - 2)*(D**3 - 3*D**2 + 22*D - 16)/(64*(D - 3)*(D - 1)) | 1/y 9/8
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 2)**2*(D**2 - 4*D + 10)/(32*(D - 3)*(D - 1)) [x] | 1/y -1/8 + 0 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 2)*(D**2 - 2*D + 8)/(64*(D - 1)) [x] | 1/y 1/8 + 0 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 2)*(D**2 - 2*D + 8)/(64*(D - 1)) [x] | 1/y 1/8 + 0 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} -(D - 6)*(D - 2)**2/(64*(D - 1)) [x] | 1/y -1/12 + 0 ln(y/4) [x]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [x] | 1/y 0 + 0 ln(y/4) [x]
+
+Table XXXI (zeta): printed c_D 0 | c_{D-1} 0 | c_{D-2} 0 | 1/y -1/16
+   literal printed rows  c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 1/4 + 0 ln(y/4) [x]
+   typo-fixed printed    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 0 + 0 ln(y/4) [x]
+   R1                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 0 + 0 ln(y/4) [x]
+   R2                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y -1/16 + 0 ln(y/4) [=]
+   R3                    c_{D+1} 0 | c_D 0 [=] | c_{D-1} 0 [=] | c_{D-2} 0 [=] | 1/y 0 + 0 ln(y/4) [x]
+
+
+2. Which rows reproduce the printed Total?  Exact-D (c_D, c_{D-1}, c_{D-2}) and the D=4 1/y term
+   groups (2A), (B), (3A,3C), (4A,4C), each from P = typo-fixed printed, L = literal printed, R1, R2;
+   (1A), (7A) printed (confirmed by T20).  'div' = exact-D coefficients reproduced, '1/y' = D=4 term reproduced
+   (finite part c and no ln(y/4) term).
+
+Table XXI    alpha : 256 combinations; div reproduced by 256, 1/y by 64, both by 64
+    both (64):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R1 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R2 4:R2 
+        ... (56 more)
+    div only (192):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:L 
+        ... (184 more)
+
+Table XXII   beta1 : 256 combinations; div reproduced by 192, 1/y by 0, both by 0
+    div only (192):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:L 
+        ... (184 more)
+
+Table XXIII  beta2 : 256 combinations; div reproduced by 256, 1/y by 64, both by 64
+    both (64):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R1 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R2 4:R2 
+        ... (56 more)
+    div only (192):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:L 
+        ... (184 more)
+
+Table XXIV   gamma1: 512 combinations; div reproduced by 16, 1/y by 0, both by 0
+    div only (16):
+        corrected headers; B-reading Bflip; 2A:P B:P 3:P 4:P 
+        corrected headers; B-reading Bflip; 2A:P B:P 3:P 4:L 
+        corrected headers; B-reading Bflip; 2A:P B:P 3:L 4:P 
+        corrected headers; B-reading Bflip; 2A:P B:P 3:L 4:L 
+        corrected headers; B-reading Bflip; 2A:P B:L 3:P 4:P 
+        corrected headers; B-reading Bflip; 2A:P B:L 3:P 4:L 
+        corrected headers; B-reading Bflip; 2A:P B:L 3:L 4:P 
+        corrected headers; B-reading Bflip; 2A:P B:L 3:L 4:L 
+        ... (8 more)
+
+Table XXV    gamma2: 256 combinations; div reproduced by 0, 1/y by 48, both by 0
+    1/y only (48):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:R1 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:R1 3:L 4:R2 
+        ... (40 more)
+
+Table XXVI   gamma3: 256 combinations; div reproduced by 0, 1/y by 16, both by 0
+    1/y only (16):
+        corrected headers; B-reading default; 2A:P B:P 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:R1 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:R2 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:L B:P 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:L B:L 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:L B:R1 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:L B:R2 3:R2 4:R2 
+        ... (8 more)
+
+Table XXVII  delta : 256 combinations; div reproduced by 192, 1/y by 192, both by 144
+    both (144):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:L 
+        ... (136 more)
+    div only (48):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R1 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:L 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R1 4:R2 
+        corrected headers; B-reading default; 2A:P B:L 3:R2 4:R2 
+        ... (40 more)
+    1/y only (48):
+        corrected headers; B-reading default; 2A:P B:R2 3:P 4:P 
+        corrected headers; B-reading default; 2A:P B:R2 3:P 4:L 
+        corrected headers; B-reading default; 2A:P B:R2 3:P 4:R1 
+        corrected headers; B-reading default; 2A:P B:R2 3:L 4:P 
+        corrected headers; B-reading default; 2A:P B:R2 3:L 4:L 
+        corrected headers; B-reading default; 2A:P B:R2 3:L 4:R1 
+        corrected headers; B-reading default; 2A:P B:R2 3:R1 4:P 
+        corrected headers; B-reading default; 2A:P B:R2 3:R1 4:L 
+        ... (40 more)
+
+Table XXVIII eps1  : 2048 combinations; div reproduced by 12, 1/y by 0, both by 0
+    div only (12):
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:P B:P 3:P 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:P B:P 3:L 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:P B:P 3:R1 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:P B:L 3:P 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:P B:L 3:L 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:P B:L 3:R1 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:L B:P 3:P 4:R2 
+        corrected hdr -C1 f(2A), -C2 f(3A); B-reading default; 2A:L B:P 3:L 4:R2 
+        ... (4 more)
+
+Table XXIX   eps2  : 256 combinations; div reproduced by 0, 1/y by 0, both by 0
+
+Table XXX    eps3  : 512 combinations; div reproduced by 0, 1/y by 0, both by 0
+
+Table XXXI   zeta  : 256 combinations; div reproduced by 256, 1/y by 12, both by 12
+    both (12):
+        corrected headers; B-reading default; 2A:P B:R2 3:R2 4:P 
+        corrected headers; B-reading default; 2A:P B:R2 3:R2 4:R1 
+        corrected headers; B-reading default; 2A:P B:R2 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:L B:R2 3:R2 4:P 
+        corrected headers; B-reading default; 2A:L B:R2 3:R2 4:R1 
+        corrected headers; B-reading default; 2A:L B:R2 3:R2 4:R2 
+        corrected headers; B-reading default; 2A:R1 B:R2 3:R2 4:P 
+        corrected headers; B-reading default; 2A:R1 B:R2 3:R2 4:R1 
+        ... (4 more)
+    div only (244):
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:P 4:R2 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:P 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:L 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R1 
+        corrected headers; B-reading default; 2A:P B:P 3:L 4:R2 
+        ... (236 more)
+
+runtime 263 s

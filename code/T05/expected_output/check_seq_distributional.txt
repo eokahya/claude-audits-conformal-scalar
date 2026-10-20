@@ -1,0 +1,33 @@
+LHS: derivatives of X in F d^4 X
+   X ~ y^(1-D/2+0): pole hits at (j, k) = [(1, 0), (2, 1), (3, 2), (4, 3)]
+   X ~ y^(1-D/2+1): pole hits at (j, k) = [(2, 0), (3, 1), (4, 2)]
+   X ~ y^(1-D/2+2): pole hits at (j, k) = [(3, 0), (4, 1)]
+   X ~ y^(1-D/2+3): pole hits at (j, k) = [(4, 0)]
+   X ~ y^(1-D/2+4): pole hits at (j, k) = []
+   X ~ y^(1-D/2+5): pole hits at (j, k) = []
+   X ~ y^0:         pole hits at (j, k) = []
+   X ~ y^1:         pole hits at (j, k) = []
+   X ~ y^2:         pole hits at (j, k) = []
+   X ~ y^3:         pole hits at (j, k) = []
+   X ~ y^4:         pole hits at (j, k) = []
+   X ~ y^5:         pole hits at (j, k) = []
+F times contact terms: the highest contact term from d^4 X is a second derivative of delta (see the count below).
+   F ~ |Dx|^(2-D): C^2 with vanishing value and first two derivatives at Dx = 0 iff Re(2-D) > 2, i.e. Re D < 0.
+   pole hits (n, j) that can carry a contact term, with the number of derivatives on delta: {(0, 2): 0, (0, 3): 1, (0, 4): 2, (1, 4): 0}
+   largest number of derivatives on delta in the LHS contact terms: 2
+RHS: G = I^4[F X''''] differentiated up to four times
+   X = y^(1-D/2+0):  G ~ y^(2 - D): contact terms []
+   X = y^(1-D/2+1):  G ~ y^(3 - D): contact terms []
+   X = y^(1-D/2+2):  G ~ y^(4 - D): contact terms []
+   X = y^(1-D/2+3):  G ~ y^(5 - D): contact terms []
+   X = y^(1-D/2+4):  G ~ y^(6 - D): contact terms []
+   X = y^(1-D/2+5):  G ~ y^(7 - D): contact terms []
+   X = y^4:          G ~ y^(5 - D/2): contact terms []
+   X = y^5:          G ~ y^(6 - D/2): contact terms []
+   X = y^6:          G ~ y^(7 - D/2): contact terms []
+   X = y^7:          G ~ y^(8 - D/2): contact terms []
+   X = y^8:          G ~ y^(9 - D/2): contact terms []
+   X = y^9:          G ~ y^(10 - D/2): contact terms []
+   (X = y^m with m < 4 has X'''' = 0 and gives G = 0.)
+RHS free of contact terms for generic D: True
+PASS

@@ -1,0 +1,45 @@
+A. Corrected inputs (ledger T04-2, T05-2, T06-1, T06-2, T07-1)
+   coefficients from (60) equal the T04 corrected values: True
+   matches with the printed Totals: 42/44
+   alpha   [IX   ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1));  1/y: -3/32;  match [True, True, True, True]
+   beta1   [X    ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 1)*(D + 2)*(D + 4)/(128*(D + 1));  1/y: 9/16;  match [True, True, True, True]
+   beta2   [XI   ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1));  1/y: -3/16;  match [True, True, True, True]
+   gamma1  [XII  ] (1/y)^D: D*(D - 20)*(D - 2)*(D - 1)*(D + 2)/(32*(D + 1));  (1/y)^(D-1): (D - 2)*(D**5 - 35*D**4 + 72*D**3 - 100*D**2 - 320*D + 256)/(256*(D + 1));  (1/y)^(D-2): (D**7 - 51*D**6 + 240*D**5 + 532*D**4 - 5008*D**3 + 7072*D**2 + 1472*D - 5632)/(4096*(D + 1));  1/y: -27/16;  match [True, True, True, True]
+   gamma2  [XIII ] (1/y)^D: 3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1));  (1/y)^(D-1): (D - 2)*(D**4 + 18*D**3 - 17*D**2 + 8*D + 8)/(64*(D + 1));  (1/y)^(D-2): -(D**7 - 55*D**6 + 536*D**5 - 2424*D**4 + 4916*D**3 - 1840*D**2 - 5552*D + 4544)/(1024*(D - 2)*(D + 1));  1/y: 3/16;  match [True, True, True, True]
+   gamma3  [XIV  ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y: 3/16;  match [True, True, True, True]
+   delta   [XV   ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y: 1/32;  match [True, True, True, True]
+   eps1    [XVI  ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/(64*(D - 1)*(D + 1));  1/y: -21/32;  match [True, True, False, False]
+   eps2    [XVII ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): -(D - 2)*(13*D**2 + 6*D - 16)/(128*(D - 1)*(D + 1));  1/y: 0;  match [True, True, True, True]
+   eps3    [XVIII] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): (D - 2)**2*(D + 2)*(D + 4)/(128*(D - 1)*(D + 1));  1/y: -1/16;  match [True, True, True, True]
+   zeta    [XIX  ] (1/y)^D: 0;  (1/y)^(D-1): 0;  (1/y)^(D-2): 0;  1/y: 0;  match [True, True, True, True]
+   Table XVI: corrected - printed, (1/y)^(D-2): -(2*D - 3)*(3*D + 4)/(16*(D + 1))  expected -(2D-3)(3D+4)/(16(D+1)): True ; at D=4: -1
+   Table XVI: corrected - printed, 1/y: -3/2
+   derived.corrected_outputs() agrees with this computation: True
+
+B. T06-2: do the printed XII/XIII Totals use the primed Table VI terms?
+   appendix variant (primes restored, Table VII as printed): XII [True, True, True, True]  XIII [True, True, True, True]
+   gamma1 last term unprimed only : XII [True, True, False, False]  XIII [True, True, True, True]  gamma1 (1/y)^D: D*(D - 20)*(D - 2)*(D - 1)*(D + 2)/(32*(D + 1))  1/y: 123/16
+   gamma2 -32y term unprimed only : XII [True, True, True, True]  XIII [True, False, False, False]  gamma2 (1/y)^D: 3*D*(D - 2)*(D - 1)*(D + 2)/(8*(D + 1))  1/y: -61/16
+
+C. D=4 direct, corrected inputs: all terms y^k ln^l y with l>0 (units H^4/pi^4)
+   alpha   none
+   beta1   none
+   beta2   none
+   gamma1  none
+   gamma2  none
+   gamma3  none
+   delta   none
+   eps1    {'y^0 ln^1y': '9/32'}
+   eps2    none
+   eps3    none
+   zeta    {'y^0 ln^1y': '-1/32'}
+
+D. Dropped ln y terms acting with their operators (D=4, functions of y)
+   eps1[ln y]/((aa')^2 H^4) = 2*(-2*u + y + 4)/y**2
+   zeta[ln y]/((aa')^2 H^4) = 4*(-24*u**2 - 8*u*y + 96*u + y**2 + 16*y - 96)/y**4
+   Delta/((aa')^2 H^4 * H^4/pi^4) = (48*u**2 - 18*u*y**2 + 16*u*y - 192*u + 9*y**3 + 34*y**2 - 32*y + 192)/(16*y**4)
+   coefficient of 1/y^4: 3*(u - 2)**2   (nonzero unless a = a')
+   Delta at y=1/3, u=5/2: 279/4
+   ln 4 shift is annihilated: lap(1) = 0
+   Table IV units (kappa~^2 H^4/(4pi)^4 = H^4/(256 pi^4)), x = y/4:
+     (aa')^2 H^2 nabla^2 (eps1) row: + 72 ln x ;  (aa') nabla^4 (zeta) row: -8 ln x

@@ -1,0 +1,90 @@
+B0. Ledger kernel in conformal coordinates (H = 1): y = aa' s, aa' = 1/(eta eta'), a - a' = aa'(eta - eta')
+  [ok]   kinetic: kernel = -(kappa^2 H^2/(4pi)^4)[384/s^3 + 0 eta eta'/s^4 + 1920 Deta^2/s^4]
+  [ok]   cross: kernel = -(kappa^2 H^2/(4pi)^4)[128/s^3 + 512 eta eta'/s^4 + 0 Deta^2/s^4]
+    CC-CC part: 0 at x != x' (G02, T08-1); weights nu = (-1/36 moot, 1, 1/12) (G11)
+
+B1. Lam(D,k) and the retarded Fourier transform
+    D = 0.5, k = 1.0: closed-quad 0.0, Lam' 9.9e-32, P Lam - 2cos/D 0.0, Bessel: B(-1) 0.0, dB(-1) 0.0, B(-2) 0.0
+  [ok]   Lam closed form, Lam', P Lam = 2cos(kD)/D, and FT_ret[ln(mu^2 s)/s] = 4pi^2 Lam (Bessel route)
+    D = 1.0, k = 0.3: closed-quad -3.9e-31, Lam' -1.1e-31, P Lam - 2cos/D -2.0e-31, Bessel: B(-1) 6.3e-30, dB(-1) 1.3e-29, B(-2) 0.0
+  [ok]   Lam closed form, Lam', P Lam = 2cos(kD)/D, and FT_ret[ln(mu^2 s)/s] = 4pi^2 Lam (Bessel route)
+    D = 0.8, k = 3.0: closed-quad -1.7e-31, Lam' 0.0, P Lam - 2cos/D -2.0e-30, Bessel: B(-1) 1.6e-30, dB(-1) 6.3e-30, B(-2) 0.0
+  [ok]   Lam closed form, Lam', P Lam = 2cos(kD)/D, and FT_ret[ln(mu^2 s)/s] = 4pi^2 Lam (Bessel route)
+    D = 1.0, k = 10.0: closed-quad 0.0, Lam' 0.0, P Lam - 2cos/D 2.6e-30, Bessel: B(-1) -3.9e-31, dB(-1) 0.0, B(-2) 0.0
+  [ok]   Lam closed form, Lam', P Lam = 2cos(kD)/D, and FT_ret[ln(mu^2 s)/s] = 4pi^2 Lam (Bessel route)
+  [ok]   k = 0: Lam = D(ln(4mu^2 D^2) - 2), Lam'' = 2/D
+
+B2. E-route (the E_m drop out; asserted inside g12_flat.PnJ)
+  [ok]   e^{ik eta} P J[U] = e^{ikT}(Lam'(T) - ik Lam(T)): P J[U] = e^{-ik eta_i}(Lam' - ik Lam)(T), a boundary term
+    P^2 J[U], P^2 J[eta'U], P^3 J[eta'U], P^3 J[U], P^3 J[eta'^2 U]: no E_m left (boundary terms only)
+  [ok]   kinetic: S(eta,k) free of E_m and regular at eta = 0 (only singular at T = 1 + eta = 0)
+  [ok]   cross: S(eta,k) free of E_m and regular at eta = 0 (only singular at T = 1 + eta = 0)
+  [ok]   total: S(eta,k) free of E_m and regular at eta = 0 (only singular at T = 1 + eta = 0)
+  [ok]   kinetic + cross = total
+
+B3. Numerical check: P^n J by direct quadrature + numerical differentiation (no E-route, no P Lam identity)
+    eta = -0.5, k = 1.0: P^1 J[eta'^0 U] numeric = (-1.88061874546 + 0.0506692103378j), E-route = (-1.88061874546 + 0.0506692103378j), rel. diff = 1.7e-26
+  [ok]     agreement
+    eta = -0.5, k = 1.0: P^2 J[eta'^1 U] numeric = (3.87355484761 + 16.1330908897j), E-route = (3.87355484761 + 16.1330908897j), rel. diff = 3.1e-27
+  [ok]     agreement
+    eta = -0.5, k = 1.0: P^3 J[eta'^2 U] numeric = (-56.0881152546 - 282.516481967j), E-route = (-56.0881152546 - 282.516481967j), rel. diff = 2.3e-25
+  [ok]     agreement
+    eta = -0.2, k = 3.0: P^1 J[eta'^0 U] numeric = (-3.20022474257 - 0.262932474952j), E-route = (-3.20022474257 - 0.262932474952j), rel. diff = 3.3e-26
+  [ok]     agreement
+    eta = -0.2, k = 3.0: P^2 J[eta'^1 U] numeric = (-1.70608326965 + 24.8060224024j), E-route = (-1.70608326965 + 24.8060224024j), rel. diff = 3.4e-26
+  [ok]     agreement
+    eta = -0.2, k = 3.0: P^3 J[eta'^2 U] numeric = (384.866500689 + 17.7925569627j), E-route = (384.866500689 + 17.7925569627j), rel. diff = 3.3e-26
+  [ok]     agreement
+
+B4. Late time: R_nl = c2(k)/a^2 + O(a^-3); comparison with T33 and with T31/G10 (k -> 0)
+    k = 0.3: c2 = (-5.6737773155412 - 4.34090662120626j)   T33 reference (-5.6737773155412 - 4.34090662120626j)   a^2 R_nl(a = 1e4) = (-5.67520421245 - 4.3416022525j)
+  [ok]     c2(k) equals T33's value (independent route)
+  [ok]     a^2 R_nl -> c2 (no a^0, a^-1, ln a terms)
+    k = 1.0: c2 = (9.69342401134806 - 18.2096058779034j)   T33 reference (9.69342401134806 - 18.2096058779034j)   a^2 R_nl(a = 1e4) = (9.6944864484 - 18.210158888j)
+  [ok]     c2(k) equals T33's value (independent route)
+  [ok]     a^2 R_nl -> c2 (no a^0, a^-1, ln a terms)
+    k = 3.0: c2 = (170.305861007751 - 84.1329855639266j)   T33 reference (170.305861007751 - 84.1329855639266j)   a^2 R_nl(a = 1e4) = (170.340124457 - 84.0834048008j)
+  [ok]     c2(k) equals T33's value (independent route)
+  [ok]     a^2 R_nl -> c2 (no a^0, a^-1, ln a terms)
+    k = 10.0: c2 = (2509.33577158874 - 847.316158899267j)   T33 reference (2509.33577158874 - 847.316158899267j)   a^2 R_nl(a = 1e4) = (2510.25741133 - 844.767320345j)
+  [ok]     c2(k) equals T33's value (independent route)
+  [ok]     a^2 R_nl -> c2 (no a^0, a^-1, ln a terms)
+    kinetic: c2(k) = (10*I*L0*k**3 - 10*L1*k**2 - 15*I*k**2*sin(k) + 15*k**2*cos(k) - 18*k*sin(k) - 18*I*k*cos(k) - 18*cos(k))*exp(I*k)/2
+  [ok]     k -> 0: c2 = -9  (T31/G10 falling term of the tables under (54): -9/a^2, representation independent)
+    cross: c2(k) = 2*(k*sin(k) + I*k*cos(k) + cos(k))*exp(I*k)
+  [ok]     k -> 0: c2 = 2  (T31/G10 falling term of the tables under (54): 2/a^2, representation independent)
+    total: c2(k) = (10*I*L0*k**3 - 10*L1*k**2 - 15*I*k**2*sin(k) + 15*k**2*cos(k) - 14*k*sin(k) - 14*I*k*cos(k) - 14*cos(k))*exp(I*k)/2
+  [ok]     k -> 0: c2 = -7  (T31/G10 falling term of the tables under (54): -7/a^2, representation independent)
+
+B5. k = 0 (= the simplification C (54)): all a
+  [ok]   kinetic: S(eta,0) independent of mu
+    kinetic: R_nl^(54)(a) = -9/(a - 1)**2
+  [ok]   cross: S(eta,0) independent of mu
+    cross: R_nl^(54)(a) = 2*(3*a**2 - 10*a + 4)/(3*(a - 1)**4)
+  [ok]   total: S(eta,0) independent of mu
+    total: R_nl^(54)(a) = -(21*a**2 - 34*a + 19)/(3*(a - 1)**4)
+  [ok]   kinetic: -9/(a-1)^2 exactly
+  [ok]   cross: 2(3a^2 - 10a + 4)/(3(a-1)^4) exactly
+  [ok]   total S(eta,0) equals T33's hand formula
+  [ok]   large a: -7/a^2 (kinetic -9, cross +2)
+    singular at the initial time a = 1 like (a-1)^-4 (sharp initial surface; cf. G10 remark)
+
+    Comparison with the seven corrected tables: exact all-a (54) sources from G10's route-L engine (copy)
+    Table I' V5       : max_a |table(a) - flat(a) - (161/60)| / max(1,|table|) = 2.01e-34   (a = 1.1 ... 1e5; table(1.1) = 2.6833333)
+  [ok]     table(a) = flat(a) + 161/60 for all a: the representation difference is a pure contact constant
+    Table I' V5b      : max_a |table(a) - flat(a) - (-277/180)| / max(1,|table|) = 4.32e-34   (a = 1.1 ... 1e5; table(1.1) = -1.5388889)
+  [ok]     table(a) = flat(a) + -277/180 for all a: the representation difference is a pure contact constant
+    Table II' R        : max_a |table(a) - flat(a) - (-265/6)| / max(1,|table|) = 5.04e-35   (a = 1.1 ... 1e5; table(1.1) = -944.16667)
+  [ok]     table(a) = flat(a) + -265/6 for all a: the representation difference is a pure contact constant
+    Table II' canonical: max_a |table(a) - flat(a) - (5/2)| / max(1,|table|) = 4.28e-33   (a = 1.1 ... 1e5; table(1.1) = -897.5)
+  [ok]     table(a) = flat(a) + 5/2 for all a: the representation difference is a pure contact constant
+    Table III' canonical: max_a |table(a) - flat(a) - (0)| / max(1,|table|) = 1.26e-38   (a = 1.1 ... 1e5; table(1.1) = -22466.667)
+  [ok]     table(a) = flat(a) + 0 for all a: the representation difference is a pure contact constant
+    Table III' R3       : max_a |table(a) - flat(a) - (0)| / max(1,|table|) = 6.05e-35   (a = 1.1 ... 1e5; table(1.1) = -22466.667)
+  [ok]     table(a) = flat(a) + 0 for all a: the representation difference is a pure contact constant
+    Table III' R2       : max_a |table(a) - flat(a) - (797/72)| / max(1,|table|) = 4.53e-34   (a = 1.1 ... 1e5; table(1.1) = -22455.597)
+  [ok]     table(a) = flat(a) + 797/72 for all a: the representation difference is a pure contact constant
+    => every corrected representation has the complete (54) source  const + R_nl^flat(a)  for all a; the
+       constant plus the paired local d3 gives the booking-independent sums of check_G12a (A5).
+
+G12b: ALL CHECKS PASSED

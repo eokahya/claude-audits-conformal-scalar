@@ -1,0 +1,604 @@
+% T08 -- Paper A: coefficient functions and their Totals, Tables IX--XIX
+\providecommand{\TzeroEightU}{\mathcal U}
+\providecommand{\TzeroEightI}{\mathcal I}
+\section{T08: Paper A: coefficient functions and their Totals, Tables IX--XIX}
+\label{T08:sec}
+
+\subsection{Summary}
+\label{T08:summary}
+
+\begin{resultbox}[T08 in brief (sequential pass)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inputs.} All inputs are taken in their corrected form from the ledger: $C_{1c},C_{3c}$ from \eqA{60} (T04-2); Table V row 3 $=\zeta$ (T05-2); Table VI with $\beta_1\leftrightarrow\beta_2$ (T06-1) and the two primes restored (T06-2); Table VII $\epsilon_1$ sign corrected (T07-1). The overall factor of T04-1 does not enter: Tables IX--XIX are coefficients of the bracket of \eqA{91}.
+\item \textbf{Corrected Totals} (Table~\ref{T08:tab:totals}). They agree with $42$ of the $44$ printed Total coefficients. The two that differ are the Table XVI ($\epsilon_1$) coefficients of $(1/y)^{D-2}$ and of $1/y$:
+  \begin{equation*}
+  f_{\epsilon_1}\big|_{\rm Total}=\frac{(D^4-12D^3+4D^2+24D-32)\,\TzeroEightU}{64(D^2-1)}\Big(\frac1y\Big)^{D-2}-\frac{21H^4}{32\pi^4}\frac1y
+  \end{equation*}
+  (printed $(D^4+12D^3-24D^2-20D+16)/(64(D^2-1))$ and $+27/32$). This is \emph{inherited from T07-1}: the appendix used the misprinted Table VII row. The $1/y$ shift $-\tfrac32H^4/\pi^4$ is now also derived by hand (Sec.~\ref{T08:hand}).
+\item \textbf{T06-2 confirmed as a typo.} The printed Totals of Tables XII and XIII are reproduced only with the primed Table VI terms. Restoring either unprimed term alone breaks the Total of XII (respectively XIII). The rows $(1a),(1c)$ of XII and XIII copy the unprimed form (inherited from T06-2).
+\item \textbf{The appendix used \eqA{60}, not \eqA{67}} (confirms T04-2). With \eqA{67} only $21$ (or $26$) of the $44$ numbers are reproduced.
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}[T08 in brief (continued)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,resume]
+\item \textbf{New errors found in this step.}
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Dropped logarithms (substantive).} At $D=4$, in the decomposition that the appendix uses, $f_{\epsilon_1}\supset+\tfrac{9}{32}\frac{H^4}{\pi^4}\ln y$ and $f_\zeta\supset-\tfrac{1}{32}\frac{H^4}{\pi^4}\ln y$. No other $f_X$ has a non-analytic term beyond its Total. The Totals, and hence Table IV, drop these terms. Their image $\Delta=\epsilon_1[\tfrac9{32}\ln y]+\zeta[-\tfrac1{32}\ln y]$ is nonzero and non-analytic: its $1/y^4$ coefficient is $3(u-2)^2(aa')^2H^4\cdot H^4/(16\pi^4)$, with $u=(a^2+a'^2)/(aa')$. In Table IV units, the $(aa')^2H^2\nabla^2$ row lacks $+72\ln x$ and the $(aa')\nabla^4$ row lacks $-8\ln x$. The paper's ``$\nabla^4$ row $=0$'' check therefore fails.
+  \item \emph{Resumed pass: the dropped part is the whole nonlocal answer.} An end-to-end test at $D=4$ (Sec.~\ref{T08:D4e2e}) uses the closed-form propagators and does not use the series engine. It shows that the bracket of \eqA{66}, i.e.\ $\langle R_1R_1'\rangle$, \emph{vanishes identically for $x\neq x'$ at $D=4$}. A direct contraction of the tensor propagator \eqA{42}--\eqA{46} confirms this. Hence $\sum_XX[\text{Total}_X]=-\Delta$ pointwise. The conformal--conformal 3-point kernel has no nonlocal part at $D=4$. A correctly built Table IV equals $-\Delta$ and cancels exactly against the missing entries. The nonlocal output of \PA's CC--CC computation (Table IV, and Paper C's Table I) is an artifact of the dropped logarithms; only local terms survive.
+  \item \emph{Slot labels (typo).} The $(1c)$ slot of Table XV must carry $C_{1c}$, not the printed $C_{1a}$; with $C_{1a}$ a $(1/y)^{D-2}$ term would survive. The $(1c)$ row of Table XIII must read $FC^{(4)}$, not $FB^{(4)}$; the Total does not change.
+  \end{itemize}
+\item \textbf{Relations.} $\mathrm{X}=-(D-2)(D-1)\,\mathrm{IX}$ and $\mathrm{XI}=\tfrac12(D-2)^2\,\mathrm{IX}$ hold exactly. $f_{\gamma_3}$ has no divergent part. The Total of XIX is $0$ for the kept powers, but $f_\zeta\neq0$ (previous item).
+\item \textbf{Other dropped terms are harmless.} The $1/(D-4)$ constants at the orders $y^0$--$y^2$ cancel in $\sum_XX[f_X]$, and every remaining dropped term is analytic. Such terms cancel in Schwinger--Keldysh differences, as \KW's S3 does.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Goal, inputs and conventions}
+\label{T08:goal}
+
+\paragraph{Goal.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Assemble $f_X$ for each of the eleven operators $X\in\{\alpha,\beta_1,\beta_2,\gamma_1,\gamma_2,\gamma_3,\delta,\epsilon_1,\epsilon_2,\epsilon_3,\zeta\}$ of \eqA{80}--\eqA{90}.
+\item Evaluate each Total in the paper's sense (Appendix B): the exact-$D$ coefficients of $(1/y)^D$, $(1/y)^{D-1}$ and $(1/y)^{D-2}$, plus the finite $D=4$ coefficient of $1/y$.
+\item Decide which coefficients and slot labels were used, and test the printed relations between Totals.
+\end{enumerate}
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ Tables V--VIII, read from 300-dpi renders of pp.\ 20--21.
+\item \tP\ \eqA{60} (p.\ 8), \eqA{66}--\eqA{67} (p.\ 9), the series \eqA{48}--\eqA{50} (p.\ 6), \eqA{63}, and the operators \eqA{80}--\eqA{91} with footnote 1 (p.\ 10).
+\item The printed rows and Totals of Tables IX--XIX (pp.\ 22--27) were \emph{not} used as inputs. They were read only after our derivation, for the comparison in Sec.~\ref{T08:compare}.
+\end{itemize}
+
+\paragraph{Corrected inputs (sequential pass).} \tA\ Where the ledger corrects an input, we use the corrected form:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ledger item & input & form used here\\
+\midrule
+T04-1 & prefactor of \eqA{66}, \eqA{91} & $-4\tilde\kappa^2$; does not enter the bracket coefficients $f_X$\\
+T04-2 & $C_{1c}$, $C_{3c}$ of \eqA{67} & $\frac{2(D-1)^2}{(D-3)(D-2)}$, $-\frac{2(D-1)}{(D-3)(D-2)}$ (from \eqA{60})\\
+T05-2 & Table V, row 3 & acts with $\zeta=\nabla^4$\\
+T06-1 & Table VI, $\beta$ rows & $\beta_1$: $-(D-2)(D-1)I^4$, $\beta_2$: $\tfrac12(D-2)^2I^4$\\
+T06-2 & Table VI, two terms & $I^2[F'A^{(3)}]$ (primed); confirmed here, Sec.~\ref{T08:compare}\\
+T06-3 & Table VI, brackets & stray brackets dropped\\
+T07-1 & Table VII, $\epsilon_1$ & $-4(D-1)(I^3[F'A'']+I^4[F'A^{(3)}])$\\
+T07-2 & Table VIII, title & $\nabla^2\partial_0\partial_0'$; the rows are as printed\\
+\bottomrule
+\end{tabular}
+\end{center}
+No other ledger item reaches T08. This was re-checked against the ledger as it stands after T16 (resumed pass): T05-1 concerns only the intermediate line of \eqA{77}, while Table V carries the correct $4(D^2-1)$; T05-3 and T05-4 are titles; T07-3 is layout; T13--T16 concern Paper B. T09-2 (nonlocal part of \eqA{114}) acts only after the Totals, in the localization (T11, T12). The derivation below was first done with printed inputs, and the input tests of Sec.~\ref{T08:inputs} located the same input errors independently. With the corrected inputs the derivation is unchanged; only the input set is fixed. In the code this input set is \texttt{derived.VARIANT\_CORRECTED} with \texttt{coeff\_from\_60()}, and \texttt{seq\_check.py} recomputes everything from it.
+
+\paragraph{Conventions.} \tA\ We write $N\equiv H^{D-2}/(4\pi)^{D/2}$, so that $F=N\,\Gamma(\tfrac D2-1)(4/y)^{D/2-1}$ \eqA{63}. All Totals are given in the units
+\begin{equation*}
+\TzeroEightU\equiv H^{2D-4}\pi^{-D}\Gamma\big(\tfrac D2-1\big)^2\quad\text{for the powers }(1/y)^{D-k},\qquad
+\frac{H^4}{\pi^4}\quad\text{for the }D=4\ 1/y\text{ part}.
+\end{equation*}
+Where the paper writes $\Gamma(D/2)^2$ (Tables XII and XVIII), we convert with $\Gamma(D/2)^2=\tfrac14(D-2)^2\Gamma(D/2-1)^2$.
+
+The iterated integral $I^n$ \eqA{68} is the canonical antiderivative $I[y^p]=y^{p+1}/(p+1)$, with no integration constant. For generic $D$ every term is a non-integer power, so this choice is unique (Sec.~\ref{T08:powers}). The prefactor $-\tilde\kappa^2(aa')^{D/2-1}$ of \eqA{91} is not part of $f_X$.
+
+\subsection{Derivation}
+\label{T08:deriv}
+
+\subsubsection{The seven coefficients of (66) from printed (60)}
+\label{T08:coeff}
+
+\tD\ With $\partial^2=-\partial_0^2+\nabla^2$ and $\partial'^2=-\partial_0'^2+\nabla^2$ \eqA{61},
+\begin{equation*}
+\partial^2\partial'^2=\partial_0^2\partial_0'^2-\nabla^2(\partial_0^2+\partial_0'^2)+\nabla^4 .
+\end{equation*}
+
+\emph{The $A$ terms of \eqA{60}.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The first term gives $-\frac{4(D-1)}{D-3}\big[\partial_0^2\partial_0'^2-\nabla^2(\partial_0^2+\partial_0'^2)+\nabla^4\big]$.
+\item The bracket $-\frac{4}{D-3}\big[-\nabla^2\partial'^2-\nabla^2\partial^2\big]$ equals $\frac{4}{D-3}\nabla^2(\partial^2+\partial'^2)=\frac4{D-3}\big[-\nabla^2(\partial_0^2+\partial_0'^2)+2\nabla^4\big]$.
+\item The last $A$ term is $\frac{2(D-4)}{D-3}\nabla^4$.
+\end{itemize}
+Collecting:
+\begin{gather*}
+C_{1a}=-\frac{4(D-1)}{D-3},\qquad
+C_{2a}=\frac{-4(D-1)+8+2(D-4)}{D-3}=-\frac{2(D-2)}{D-3},\\
+C_{3a}=\frac{4(D-1)-4}{D-3}=\frac{4(D-2)}{D-3},\qquad C_b=4 .
+\end{gather*}
+
+\emph{The $C$ terms of \eqA{60}.} Write $Q\equiv(D-3)(D-2)$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The first $C$ term is $\frac{8}{Q}\partial^2\partial'^2$.
+\item The mixed term is $-\frac{4}{Q}\big\{[(D-3)\partial_0^2+\nabla^2]\partial'^2+[(D-3)\partial_0'^2+\nabla^2]\partial^2\big\}$. Its braces equal $-2(D-3)\partial_0^2\partial_0'^2+(D-4)\nabla^2(\partial_0^2+\partial_0'^2)+2\nabla^4$.
+\item The last term is $\frac2Q\big[(D-3)^2\partial_0^2\partial_0'^2+(D-3)\nabla^2(\partial_0^2+\partial_0'^2)+\nabla^4\big]$.
+\end{itemize}
+Hence
+\begin{align*}
+C_{1c}&=\frac{8+8(D-3)+2(D-3)^2}{Q}=\frac{2(D-1)^2}{(D-3)(D-2)},\\
+C_{3c}&=\frac{-8-4(D-4)+2(D-3)}{Q}=-\frac{2(D-1)}{(D-3)(D-2)},\\
+C_{2c}&=\frac{8-8+2}{Q}=\frac{2}{(D-3)(D-2)} .
+\end{align*}
+
+\begin{discbox}[(67) versus (60)]
+$C_{1a},C_{2a},C_{3a},C_b,C_{2c}$ agree with printed \eqA{67}. The other two do not:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $C_{1c}$: \eqA{67} prints $2(D-2)^2/((D-3)(D-2))=2(D-2)/(D-3)$; \eqA{60} gives $2(D-1)^2/((D-3)(D-2))$.
+\item $C_{3c}$: \eqA{67} prints $(D-1)/((D-3)(D-2))$; \eqA{60} gives $-2(D-1)/((D-3)(D-2))$.
+\end{itemize}
+Whether \eqA{60} itself follows from \eqA{26} is task T04. Here \eqA{60} is an input.
+\end{discbox}
+
+\subsubsection{Flat-space structure}
+\label{T08:flat}
+
+\tD\ In the flat limit $A,B,C\to F$, and $\partial_0'=-\partial_0$ acts on functions of $x-x'$. The bracket of \eqA{66} then becomes
+\begin{equation*}
+F\big[(C_{1a}+C_{1c})\partial_0^4+(C_{2a}+C_{2c})\nabla^4+\big(2(C_{3a}+C_{3c})-C_b\big)\nabla^2\partial_0^2\big]F .
+\end{equation*}
+This is proportional to the Lorentz-invariant $(\partial^2)^2=\partial_0^4-2\nabla^2\partial_0^2+\nabla^4$ (the structure of T04 (e)) if and only if
+\begin{equation}
+C_{1a}+C_{1c}=C_{2a}+C_{2c}=-\tfrac12\big[2(C_{3a}+C_{3c})-C_b\big]\equiv k . \label{T08:flatrel}
+\end{equation}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The \eqA{60} values give $k=-2(D-1)/(D-2)$ in all three places.
+\item The \eqA{67} values give $-2D/(D-3)$, $-2(D-1)/(D-2)$ and $-(D-1)(2D-3)/((D-3)(D-2))$, so they violate \eqref{T08:flatrel}.
+\end{itemize}
+
+\subsubsection{Assembly rule}
+\label{T08:assembly}
+
+\tD\ Insert into \eqA{66} the identity tables: Table VI for $F\partial_0^2\partial_0'^2X$, Table V for $F\nabla^4X$, Table VII for $F\nabla^2(\partial_0^2+\partial_0'^2)X$, and Table VIII for $F\nabla^2\partial_0\partial_0'B$. Comparing with \eqA{91} then gives, for every $X$,
+\begin{equation}
+f_X=C_{1a}\,\Tab^{\rm VI}_X[A]+C_{2a}\,\Tab^{\rm V}_X[A]+C_{3a}\,\Tab^{\rm VII}_X[A]+C_b\,\Tab^{\rm VIII}_X[B]+C_{1c}\,\Tab^{\rm VI}_X[C]+C_{2c}\,\Tab^{\rm V}_X[C]+C_{3c}\,\Tab^{\rm VII}_X[C], \label{T08:assemble}
+\end{equation}
+where $\Tab^{\rm T}_X[Y]$ is the row $X$ of table T with $A\to Y$, and is zero if the row is absent.
+
+The operators receive components as follows:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\alpha,\beta_1,\beta_2,\gamma_3$: only $(1a),(1c)$;
+\item $\gamma_1,\epsilon_1,\zeta$: all seven components;
+\item $\gamma_2,\delta,\epsilon_2,\epsilon_3$: $(1a),(3a),(b),(1c),(3c)$.
+\end{itemize}
+This is the component structure in the headers of Tables IX--XIX.
+
+\subsubsection{Status of the input Tables V--VIII}
+\label{T08:inputs}
+
+The identity tables are inputs here; their derivation belongs to T05--T07, and their errors are ledger items T05-2, T06-1--T06-3 and T07-1. In the first draft, before those tasks had run, we tested every table pointwise as an identity, valid for \emph{arbitrary} $F$ and $X$. The test located the same errors independently. We used generic powers $F=y^p$, $X=y^q$, explicit conformal coordinates, naive derivatives, $D=4.3$ and $5$, two $(p,q)$ pairs and two spacelike points. The test is \texttt{check\_identity\_tables.py}, Sec.~\ref{T08:code}. It is a check, not a derivation of the tables. Results:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Table V} holds exactly if its third row (printed label $\delta$) acts with $\zeta=\nabla^4$, as \eqA{78} also states. With $\delta$ it fails.
+\item \textbf{Table VI} holds exactly only with three changes:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item[(i)] In the last term of the $\gamma_1$ row, $I[yI[F'A'']+yI^2[F'A^{(3)}]]$, the second $F$ must be primed.
+  \item[(ii)] In the $\gamma_2$ term $-32y(I[F'A'']+I^2[F'A^{(3)}])$, the second $F$ must be primed.
+  \item[(iii)] The $\beta_1$ and $\beta_2$ rows must be exchanged: the correct rows are $\beta_1$: $-(D-2)(D-1)I^4[FA^{(4)}]$ and $\beta_2$: $\tfrac12(D-2)^2I^4[FA^{(4)}]$.
+  \end{itemize}
+  Items (i) and (ii) also follow from homogeneity: every other term in the same bracket has net degree (number of integrals plus powers of $y$ minus number of derivatives) one lower than the unprimed form. The ambiguous ``$\tfrac12(D-2)2D$'' in the $\epsilon_1$ row means $D(D-2)$; the reading $\tfrac12(D-2)^2D$ fails.
+\item \textbf{Table VIII} holds exactly as printed. Only its title has a misprint ($\nabla^2\partial_0\partial_0'^{\,2}$).
+\item \textbf{Table VII fails as printed}: relative residuals between $5\times10^{-3}$ and $0.9$. A search over single coefficient changes and pairs found exactly one minimal correction, which makes the identity exact at all tested $D$ and points:
+\begin{equation*}
+\epsilon_1\text{ row of Table VII: }\ +4(D-1)\big(I^3[F'A'']+I^4[F'A^{(3)}]\big)\ \longrightarrow\ -4(D-1)\big(I^3[F'A'']+I^4[F'A^{(3)}]\big).
+\end{equation*}
+  The fitted change was $-8(D-1)$ at $D=4,5,6,7$.
+\end{itemize}
+
+\begin{notebox}[Non-uniqueness of the operator decomposition]
+\tD\ The eleven operators are not independent on functions of $y$. Using $\partial_iy=2H^2aa'\Delta x_i$ and $\nabla^2y=2(D-1)H^2aa'$ \eqA{76}, together with
+\begin{equation*}
+aa'H^2\|\Delta\vec x\|^2=y+aa'H^2\Delta\eta^2=y-2+\frac{a^2+a'^2}{aa'},
+\end{equation*}
+one finds, exactly,
+\begin{equation}
+\epsilon_1[g]=aa'H^2\nabla^2g(y)=\gamma_1\big[4(y-2)g''+2(D-1)g'\big]+\gamma_2\big[4g''\big]. \label{T08:e1gamma}
+\end{equation}
+Code check: \texttt{check\_identity\_tables.py}, used in the $\gamma$-equivalent variant. Two consequences:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The Table VII correction can equally be booked in the $\gamma_1$ and $\gamma_2$ rows, as variant V5b. This also passes the pointwise test.
+\item A Total of an individual operator is therefore meaningful only together with a fixed decomposition convention. The sum $\sum_X X[f_X]$ is unique.
+\end{itemize}
+\end{notebox}
+
+\subsubsection{Power structure, canonical integrals and what the Totals keep}
+\label{T08:powers}
+
+\tD\ From \eqA{48}--\eqA{50} and \eqA{63}, every propagator term is either
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item a ``half'' power $y^{j-D/2}$ with $j\ge1$: $F$; the terms $(4/y)^{D/2-1}$ and $(4/y)^{D/2-2}$; the $(y/4)^{n-D/2+2}$ series; or
+\item an integer power $y^n$, $n\ge1$.
+\end{itemize}
+The constant $-\pi\cot(\pi D/2)\Gamma(D-1)/\Gamma(D/2)$ and the $n=0$ constants of $B$ and $C$ never contribute, because Tables V--VIII contain $A,B,C$ only differentiated.
+
+Every term of every row has the form
+\begin{equation*}
+I^{n_1}\big[y^{k_1}I^{n_2}[\cdots F^{(a)}X^{(b)}]\big],\qquad a\in\{0,1\},\ b\ge1 .
+\end{equation*}
+So $f_X$ is a sum of
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item ``full'' powers $y^{j-D}$ (half $\times$ half), and
+\item half powers $y^{j-D/2}$ ($F\times$ integer power).
+\end{itemize}
+
+\emph{No logarithms appear for generic $D$.} An integral produces a pole only from $I[y^{3-D}]=y^{4-D}/(4-D)$ or $I[y^{1-D/2}]=y^{2-D/2}/(2-D/2)$, and these outputs ($j=4$ and $j=2$) lie above everything the Totals keep. Rows contain no derivative after an integral, so poles never feed back into lower powers. The $1/(D/2-2)$ of the $(4/y)^{D/2-2}$ term of $A$ is cancelled by the factor $(2-D/2)$ from its first derivative.
+
+\emph{Lowest half power.} $F'X^{(b)}$ with an integer power $y^n$ ($n\ge b$) gives $y^{n-b-D/2}$. In Tables V--VIII every term with $F'X^{(b)}$ carries integrals and explicit powers of $y$ adding up to at least $b-1$, so the lowest half power is $y^{1-D/2}$. The code confirms that no $y^{j-D/2}$ with $j\le0$ appears.
+
+\emph{What a Total keeps.} The coefficients of $y^{-D},y^{1-D},y^{2-D}$ are kept exactly in $D$; in $D=4$ these are $1/y^4$, $1/y^3$, $1/y^2$, which footnote 1 calls non-integrable. The finite $D=4$ coefficient of $1/y$ is
+\begin{equation}
+c_{1/y}=\lim_{D\to4}\Big[c_{\rm full}(y^{3-D})\,\TzeroEightU+c_{\rm half}(y^{1-D/2})\Big]\Big/\frac{H^4}{\pi^4} . \label{T08:fin}
+\end{equation}
+Both coefficients in \eqref{T08:fin} are pole-free. Everything else is dropped (Sec.~\ref{T08:dropped}).
+
+\subsubsection{Leading coefficients by hand}
+\label{T08:hand}
+
+\tD\ We use $F\simeq\tfrac14 N g\,y^{1-D/2}$ with $g\equiv\Gamma(\tfrac D2-1)4^{D/2}$; $X\in\{A,B,C\}$ has the same leading term. The basic leading quantities are:
+\begin{align*}
+FX^{(4)}&\simeq K\,y^{-2-D}\,N^2g^2,\qquad K=\tfrac1{16}\big(\tfrac D2-1\big)\tfrac D2\big(\tfrac D2+1\big)\big(\tfrac D2+2\big)=\frac{(D-2)D(D+2)(D+4)}{256},\\
+I^2[FX^{(4)}]&\simeq\frac{K}{D(D+1)}y^{-D},\qquad I^3[FX^{(4)}]\simeq-\frac{K}{(D-1)D(D+1)}y^{1-D},\\
+I^4[FX^{(4)}]&\simeq\frac{K}{(D-2)(D-1)D(D+1)}y^{2-D}.
+\end{align*}
+Since $N^2g^2=\TzeroEightU$, the leading coefficient of $I^4[FX^{(4)}]$ is
+\begin{equation*}
+L_4=\frac{(D+2)(D+4)}{256(D-1)(D+1)}\,\TzeroEightU .
+\end{equation*}
+
+\paragraph{$\alpha$, $\beta_{1,2}$.}
+\begin{equation*}
+f_\alpha\simeq(C_{1a}+C_{1c})L_4=-\frac{(D+2)(D+4)}{128(D-2)(D+1)}\Big(\frac1y\Big)^{D-2}\TzeroEightU .
+\end{equation*}
+By the corrected Table VI, $f_{\beta_1}=-(D-2)(D-1)f_\alpha$ and $f_{\beta_2}=\tfrac12(D-2)^2f_\alpha$ hold identically.
+
+\paragraph{$\gamma_3$.} At leading order,
+\begin{equation*}
+\tfrac12(D-2)^2\big(y^2I^2+yI^3\big)+\tfrac12(D-2)^3yI^3\ \to\ \tfrac12(D-2)^2\frac{K}{D(D+1)}\Big[1-\frac{1+(D-2)}{D-1}\Big]=0 .
+\end{equation*}
+The same cancellation holds at every order of $y^{j-D}$ with $j\le2$ (code), so $f_{\gamma_3}$ has no divergent part.
+
+\paragraph{$\delta$, $\zeta$.} Their leading coefficients are combinations of \eqref{T08:flatrel}:
+\begin{align*}
+f_\delta&\simeq\big[-(C_{1a}+C_{1c})-(C_{3a}+C_{3c})+\tfrac12C_b\big]L_4=0,\\
+f_\zeta&\simeq\big[(C_{1a}+C_{1c})+(C_{2a}+C_{2c})+2(C_{3a}+C_{3c})-C_b\big]L_4=0 .
+\end{align*}
+For $\zeta$ the $I^5$ coefficient also vanishes:
+\begin{equation*}
+\tfrac12(D-2)\big[(C_{1a}+C_{3a})+(C_{1c}+C_{3c})\big]-\tfrac14(D-2)C_b=\tfrac12(D-2)\big[-\tfrac{4}{D-3}+\tfrac{2(D-1)}{D-3}\big]-(D-2)=0 .
+\end{equation*}
+With the \eqA{67} values neither cancellation occurs.
+
+\paragraph{$\epsilon_3$.} The rows $-(D-2)yI^3[FX^{(4)}]$ of Tables VI and VII give $+(D-2)K/((D-1)D(D+1))$. The Table VIII row $\tfrac12y^2I^2+\tfrac12(D-1)yI^3$ gives $\tfrac12K/(D(D+1))-\tfrac12K/(D(D+1))=0$. With $C_{1a}+C_{3a}+C_{1c}+C_{3c}=2$,
+\begin{equation*}
+f_{\epsilon_3}\simeq\frac{(D-2)^2(D+2)(D+4)}{128(D^2-1)}\Big(\frac1y\Big)^{D-2}\TzeroEightU .
+\end{equation*}
+
+\paragraph{$\gamma_2$, $(1/y)^D$.} Define
+\begin{equation*}
+L_b\equiv\mathrm{lead}\,I^2[F'X^{(3)}]=\frac{(D-2)^2(D+2)}{256(D+1)},\qquad
+L_c\equiv\mathrm{lead}\,yI[F'X^{(3)}]=-\frac{(D-2)^2D(D+2)}{256(D+1)} .
+\end{equation*}
+Only terms of net degree $-2$ contribute:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Table VI: $48L_c+24(D-1)L_b=-\tfrac{3}{32}(D-2)^2(D+2)$;
+\item Table VII: $24(D-1)L_b$;
+\item Table VIII: $-12(D-1)L_b$.
+\end{itemize}
+Hence
+\begin{align*}
+f_{\gamma_2}\big|_{(1/y)^D}&=k\Big(-\tfrac{3}{32}(D-2)^2(D+2)\Big)+\Big[\frac{2(2D-3)}{D-2}\,24(D-1)-48(D-1)\Big]L_b\\
+&=\frac{3(D-1)(D-2)(D+2)}{16}\Big[1+\frac{D-1}{D+1}\Big]=\frac{3D(D-1)(D-2)(D+2)}{8(D+1)}\ \TzeroEightU .
+\end{align*}
+
+\paragraph{$D=4$ finite parts by hand.} \tD\ At $D=4$, $F=4N/y$, $A=N(4/y-2\ln y)+$const and $B=C=F$; the series cancel pairwise, and the pole of the $(4/y)^{D/2-2}$ term cancels against the $\cot$ term. The coefficients are $C_{1a}=-12$, $C_{3a}=8$, $C_b=4$, $C_{1c}=9$, $C_{3c}=-3$, $C_{2a}=-4$, $C_{2c}=1$. The only nonleading pieces come from $A\supset-2N\ln y$, with $A^{(4)}\supset12N/y^4$:
+\begin{equation*}
+I^4[F\cdot12N/y^4]=48N^2I^4[y^{-5}]=2N^2/y,\qquad I^5[\cdot]=2N^2\ln y .
+\end{equation*}
+In units $H^4/\pi^4$ we have $N^2=1/256$. Then:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $f_\alpha\supset C_{1a}\cdot2N^2/y=-\tfrac{3}{32}/y$;
+\item $f_\delta\supset-(C_{1a}+C_{3a})\cdot2N^2/y=+\tfrac{1}{32}/y$;
+\item $f_{\gamma_3}$: rows $2y^2I^2+6yI^3$ with $C_{1a}$ give $C_{1a}(8-12)N^2/y=+\tfrac{3}{16}/y$;
+\item $f_\zeta=-4I^5[FA^{(4)}]+4I^5[FF^{(4)}]+0\cdot I^4=-8N^2\ln y=-\tfrac1{32}\ln y$, with no $1/y$.
+\end{itemize}
+These agree with the printed $-\tfrac3{32}$, $\tfrac1{32}$, $\tfrac3{16}$ and with the code. The $f_\zeta$ result is the dropped logarithm of Sec.~\ref{T08:dropped}.
+
+\paragraph{Table XVI: the $1/y$ shift by hand.} \tD\ The T07-1 correction changes $f_{\epsilon_1}$ by $-8(D-1)\big\{C_{3a}S[A]+C_{3c}S[C]\big\}$, with $S[X]=I^3[F'X'']+I^4[F'X^{(3)}]$. At $D=4$, $F'=-4N/y^2$, and only the logarithm of $A$ reaches $1/y$: $A''\supset2N/y^2$ and $A^{(3)}\supset-4N/y^3$. Then
+\begin{equation*}
+I^3\big[-8N^2y^{-4}\big]=\tfrac43N^2y^{-1},\qquad I^4\big[16N^2y^{-5}\big]=\tfrac23N^2y^{-1},\qquad S[A]\supset2N^2/y .
+\end{equation*}
+The leading parts of $A$ and $C=F$ give only $y^{-2}$. Hence the shift is $-8\cdot3\cdot8\cdot2N^2/y=-384N^2/y=-\tfrac32\,(H^4/\pi^4)/y$, which turns the printed $+\tfrac{27}{32}$ into $-\tfrac{21}{32}$. The leading shift $-(2D-3)(3D+4)/(16(D+1))\,\TzeroEightU$ agrees with T07.
+
+\paragraph{The logarithm of $f_{\epsilon_1}$ by hand.} \tD\ At $D=4$ only $A\supset-2N\ln y$ can produce $\ln y$, through an integral of $y^{-1}$. In the Table VI $\epsilon_1$ row (corrected printed form, the decomposition used by the appendix), the first-line terms $I^4$, $I[yI^2]$, $I[y^2I^2]$, $I[yI^3]$, $I^5$ of $FA^{(4)}\supset48N^2y^{-5}$ give, with their row coefficients at $D=4$, $\ln y$ coefficients $0,0,-4,+8,-4$ (in units $N^2$). They sum to $0$, and the same sum vanishes in general $D$ at the order $y^{4-D}$. The remaining terms give, in units $N^2$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $I^3[F'A']+I^4[F'A'']+I^5[F'A^{(3)}]$: $4+\tfrac43+\tfrac23=6$;
+\item $10\,I^2[yI[F'A'']+yI^2[F'A^{(3)}]]$: $10(-\tfrac83-\tfrac43)=-40$;
+\item $7\,I^2[y^2I[F'A^{(3)}]]$: $7\cdot4=28$;
+\item all other terms: no $\ln y$.
+\end{itemize}
+The row thus carries $-6N^2\ln y$. Tables V, VII (corrected) and VIII carry none, and $B=C=F$ at $D=4$. So $f_{\epsilon_1}\supset C_{1a}(-6N^2)\ln y=72N^2\ln y=+\tfrac{9}{32}(H^4/\pi^4)\ln y$, the code value. The T07-1 correction does not change it.
+
+\subsubsection{All Totals}
+\label{T08:totals}
+
+\tD\ The remaining coefficients (all of $\gamma_1$; $\gamma_2$ at $(1/y)^{D-1},(1/y)^{D-2}$; $\epsilon_1$; $\epsilon_2$; and all $1/y$ parts) were obtained with the exact engine of Sec.~\ref{T08:code}. Each was confirmed by a second method:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item sympy power bookkeeping for the exact-$D$ coefficients;
+\item the direct $D=4$ computation in the basis $y^k\ln^ly$ for the $D=4$ values and the $1/y$ parts.
+\end{itemize}
+Table~\ref{T08:tab:totals} lists the Totals derived with the corrected inputs (variant V5). The coefficient functions are those of \eqref{T08:assemble}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Derived Totals (corrected inputs V5): coefficients of $(1/y)^{D},(1/y)^{D-1},(1/y)^{D-2}$ in units $\TzeroEightU$, and of $1/y$ at $D=4$ in units $H^4/\pi^4$. Only rows with nonzero entries in a column show them; ``$0$'' means the term is absent.}
+\label{T08:tab:totals}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.66\textwidth}r@{}}
+\toprule
+$X$ & exact-$D$ part & $1/y$\\
+\midrule
+$\alpha$ & $-\frac{(D+2)(D+4)}{128(D-2)(D+1)}y^{2-D}$ & $-\frac{3}{32}$\\
+$\beta_1$ & $\frac{(D-1)(D+2)(D+4)}{128(D+1)}y^{2-D}$ & $\frac{9}{16}$\\
+$\beta_2$ & $-\frac{(D-2)(D+2)(D+4)}{256(D+1)}y^{2-D}$ & $-\frac{3}{16}$\\
+$\gamma_1$ & $\frac{(D-20)(D-2)(D-1)D(D+2)}{32(D+1)}y^{-D}+\frac{(D-2)(D^5-35D^4+72D^3-100D^2-320D+256)}{256(D+1)}y^{1-D}$
+$\;+\frac{D^7-51D^6+240D^5+532D^4-5008D^3+7072D^2+1472D-5632}{4096(D+1)}y^{2-D}$ & $-\frac{27}{16}$\\
+$\gamma_2$ & $\frac{3D(D-2)(D-1)(D+2)}{8(D+1)}y^{-D}+\frac{(D-2)(D^4+18D^3-17D^2+8D+8)}{64(D+1)}y^{1-D}$
+$\;-\frac{D^7-55D^6+536D^5-2424D^4+4916D^3-1840D^2-5552D+4544}{1024(D-2)(D+1)}y^{2-D}$ & $\frac{3}{16}$\\
+$\gamma_3$ & $0$ & $\frac{3}{16}$\\
+$\delta$ & $0$ & $\frac{1}{32}$\\
+$\epsilon_1$ & $\frac{D^4-12D^3+4D^2+24D-32}{64(D^2-1)}y^{2-D}$ \quad(printed: $\frac{D^4+12D^3-24D^2-20D+16}{64(D^2-1)}$) & $-\frac{21}{32}$ (pr.\ $\frac{27}{32}$)\\
+$\epsilon_2$ & $-\frac{(D-2)(13D^2+6D-16)}{128(D^2-1)}y^{2-D}$ & $0$\\
+$\epsilon_3$ & $\frac{(D-2)^2(D+2)(D+4)}{128(D^2-1)}y^{2-D}$ & $-\frac1{16}$\\
+$\zeta$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the $\gamma$-equivalent correction V5b, Table XVI keeps the printed values, and Tables XII and XIII change instead:
+\begin{align*}
+f_{\gamma_1}^{\rm V5b}:\ &\frac{(D-2)(D-1)(D^3+78D^2-56D-192)}{32(D+1)}y^{-D}\\
+&+\frac{(D-2)(D^5+61D^4-360D^3+460D^2+320D-512)}{256(D+1)}y^{1-D}\\
+&+\frac{D^7+45D^6-512D^5+2916D^4-11568D^3+13536D^2+9024D-14336}{4096(D+1)}y^{2-D},\\
+&\quad 1/y:\ -\tfrac{27}{16};\\
+f_{\gamma_2}^{\rm V5b}:\ &-\frac{(D-2)(D-1)(9D^2-8D-24)}{8(D+1)}y^{-D}\\
+&-\frac{(D-2)(11D^4-48D^3+59D^2+28D-56)}{64(D+1)}y^{1-D}\\
+&-\frac{13D^7-125D^6+662D^5-2784D^4+5948D^3-2416D^2-6704D+5568}{1024(D-2)(D+1)}y^{2-D},\\
+&\quad 1/y:\ \tfrac{3}{16}.
+\end{align*}
+
+\subsubsection{Dropped terms (the analogue of KW07's S3)}
+\label{T08:dropped}
+
+\tD\ The Totals drop all full powers $y^{j-D}$ with $j\ge4$ and all half powers $y^{j-D/2}$ with $j\ge2$. These vanish at $D=4$ only if they carry no $1/(D-4)$. Expanding the first dropped orders at $D\to4$ (code, two methods; units $H^4/\pi^4$):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Constants with no pole}, in $f_\alpha$ ($-\tfrac{9}{512}$), $f_{\beta_1}$ ($\tfrac{27}{256}$), $f_{\beta_2}$ ($-\tfrac9{256}$), $f_\delta$ ($\tfrac1{384}$) and $f_{\epsilon_2}$ ($-\tfrac3{128}$). The operators annihilate them ($\Box1=0$, $\nabla^21=0$). Harmless.
+\item \emph{Poles $1/(D-4)$ at the orders $y^0,y^1,y^2$}:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item in $f_{\gamma_1}$, $f_{\gamma_2}$, $f_{\epsilon_1}$, $f_{\epsilon_2}$, $f_\zeta$;
+  \item for example, $f_{\gamma_1}\supset-\tfrac{117}{128}\frac{1}{D-4}$ and $f_{\gamma_2}\supset-\tfrac{9}{32}\frac1{D-4}$ at order $y^0$.
+  \end{itemize}
+  The multiplicative $\gamma$ operators do not annihilate them. They must cancel in $\sum_XX[f_X]$, because that sum equals the finite left-hand side of \eqA{66} identically. This holds since the identities are exact, and \texttt{check\_global\_sum.py} confirms the sum. In the paper's operator-by-operator procedure they are all dropped together. The constant pieces that remain at $D=4$ are analytic ($y$-independent) multiples of $(aa')^3H^4$. As with \KW's $72\gamma_2$ (S3), they drop out of Schwinger--Keldysh differences.
+\item \emph{Logarithms}, identical in V4, V5 and V5b:
+  \begin{equation*}
+  f_{\epsilon_1}\supset+\tfrac{9}{32}\ln y,\qquad f_\zeta\supset-\tfrac{1}{32}\ln y .
+  \end{equation*}
+  These follow from the exact-$D$ expansion and from the direct $D=4$ computation, and both are derived by hand (Sec.~\ref{T08:hand}). \texttt{seq\_check.py} (section C) lists every term $y^k\ln^ly$, $l\ge1$, of every $f_X$ at $D=4$ with the corrected inputs. Only these two occur. There are no $\ln y/y^k$, no $y^k\ln y$ with $k\ge1$, and no $\ln^2y$.
+\end{itemize}
+
+\begin{discbox}[The dropped logarithms are not harmless (new, substantive)]
+\tD\ On functions of $y$ at $D=4$, $\nabla^2g=H^2aa'\big[4(y+u-2)g''+6g'\big]$, with $u\equiv(a^2+a'^2)/(aa')$. This uses $\partial_iy=2H^2aa'\Delta x_i$, $\nabla^2y=6H^2aa'$ and $aa'H^2\|\Delta\vec x\|^2=y+u-2$. Hence $\epsilon_1=aa'H^2\nabla^2$ and $\zeta=\nabla^4$ give
+\begin{align*}
+\epsilon_1[\ln y]&=(aa')^2H^4\,\frac{2(y+4-2u)}{y^2},\\
+\zeta[\ln y]&=(aa')^2H^4\,\frac{4(y^2+16y-8uy-24u^2+96u-96)}{y^4},\\
+\Delta&\equiv\epsilon_1\big[\tfrac9{32}\ln y\big]+\zeta\big[-\tfrac1{32}\ln y\big]\\
+&=\frac{(aa')^2H^4}{16y^4}\big(9y^3+34y^2-18uy^2-32y+16uy\\
+&\qquad\qquad+48u^2-192u+192\big)\,\frac{H^4}{\pi^4}.
+\end{align*}
+The $1/y^4$ coefficient is $3(u-2)^2$, which vanishes only at $a=a'$. So $\Delta$ is nonzero and non-analytic at $y=0$. It is the image of terms that are integrable at $D=4$, hence a finite nonlocal distribution. It cannot cancel against the other dropped terms, which are all analytic. Two consequences:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\sum_X X[\text{Total}_X]$, and with it Table IV, misses $\Delta$. In the units of Table IV ($\tilde\kappa^2H^4/(4\pi)^4=H^4/(256\pi^4)$, bracket coefficients, $x=y/4$), the missing entries are $+72\ln x$ in the $(aa')^2H^2\nabla^2$ ($\epsilon_1$) row and $-8\ln x$ in the $(aa')\nabla^4$ ($\zeta$) row. The constants $\ln4$ are annihilated, because $\nabla^2 1=0$.
+\item The ``last check'' of \PA\ (p.\ 18), that the $\nabla^4$ row of Table IV vanishes, holds only for the kept powers. The analogous term was also missing in \KW's $\zeta$ row (prior audit S2).
+\end{itemize}
+Which $f_X$ carries the logarithm depends on the decomposition. In the T06 derived form of Table VI, which differs from the printed one by an identically vanishing kernel element, the $\ln y$ of $f_{\epsilon_1}$ moves into other rows. The deficit of the paper's procedure is a statement about the decomposition the appendix actually uses, and in that decomposition it is $\Delta$. The sign and the factor $4$ of the overall multiplier (T04-1) are applied in T12.
+\end{discbox}
+
+\subsubsection{End-to-end test at \texorpdfstring{$D=4$}{D=4}: the CC--CC bracket vanishes for \texorpdfstring{$x\neq x'$}{x != x'}}
+\label{T08:D4e2e}
+
+\paragraph{Why the dropped remainder is exactly $\Delta$ plus analytic terms.} \tD\ This argument is needed to compare the exact-$D$ Totals with a $D=4$ computation. Write a dropped term of $f_X$ as $f^{\rm drop}_X(y;D)=p_X(D)/(D-4)+g_X(y)+O(D-4)$. Here $p_X/(D-4)$ is the pole constant at a given order, and $g_X$ is the finite part, which contains the logarithms.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Derivative operators} ($\alpha,\beta_{1,2},\delta,\epsilon_{1,2,3},\zeta$) annihilate constants exactly in $D$. Acting on a locally integrable function that depends smoothly on $D$, a distributional derivative is smooth in $D$. Hence $X_D[f^{\rm drop}_X]\to X_4[g_X]$. For example, $\epsilon_1[c\,y^{4-D}/(D-4)]\to\epsilon_1[-c\ln y]$, with no pole and no extra $1/y$ term. A pole multiplying a positive power $y^n$ ($n\geq1$) produces only analytic terms, through the $D$-dependence of $\nabla^2y=2(D-1)H^2aa'$.
+\item \emph{Multiplicative operators} ($\gamma_{1,2,3}$) leave pole constants. These are analytic in $\Delta x$ and cancel in the sum over operators, because the sum is finite.
+\end{itemize}
+So the non-analytic part of $\sum_XX[f^{\rm drop}_X]$ at $D=4$ is $\sum_XX[\text{logarithms of }f_X^{D=4}]=\Delta$, and the remainder is analytic. This holds as a distributional statement, not only pointwise.
+
+\paragraph{The test.} \tC\ \texttt{check\_D4\_endtoend.py} builds the bracket of \eqA{66} at $D=4$ directly. It uses the coefficients from \eqA{60}, $(C_{1a},C_{2a},C_{3a},C_b,C_{1c},C_{2c},C_{3c})=(-12,-4,8,4,9,1,-3)$, and the closed-form propagators $F=B=C=4N/y$, $A=N(4/y-2\ln y)$ (T02 (2)). The derivatives are taken in conformal coordinates. The script then subtracts $\sum_XX[\text{Total}_X]$, with the derived Totals of Table~\ref{T08:tab:totals} evaluated at $D=4$, and $\sum_XX[\text{logs}]$. This test does not use the series engine. It was evaluated with 60 digits on two paths approaching the light cone, $y=10^{-2}\dots10^{-7}$, with $(\eta,\eta')=(-1,-2)$ and $(-1,-1.25)$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\mathrm{LHS}(66)-\sum_XX[\text{Total}_X]-\sum_XX[\text{logs}]$ is zero to $10^{-61}$ of the largest single structure, at every point. So there is not even an analytic remainder.
+\item \emph{$\mathrm{LHS}(66)$ itself is zero}, to the same accuracy.
+\item $y^4\big(\mathrm{LHS}-\sum_XX[\text{Total}_X]\big)\to768(u-2)^2(aa')^2$ in units $N^2=1$, which equals $+\Delta$ (its $1/y^4$ coefficient $3(u-2)^2(aa')^2H^4/16$ times $256$). The values are $48$ and $1.2288$ on the two paths.
+\item With the printed Table XVI Total in place of the corrected one, the remainder is $\approx-720/y^4$ and $-195/y^4$. The printed Totals therefore fail this test even after the logarithms are added. This is an independent $D=4$ confirmation of the inherited T07-1 effect on Table XVI.
+\end{itemize}
+
+\paragraph{Independent confirmation from the propagator.} \tC\ \texttt{check\_RR\_D4.py} uses neither \eqA{60} nor any T08 helper. It contracts the full tensor propagator \eqA{42}--\eqA{46} with $\Pi_{\mu\nu}(\partial)\Pi_{\rho\sigma}(\partial')$, $\Pi_{\mu\nu}=\partial_\mu\partial_\nu-\eta_{\mu\nu}\partial^2$ (T04 (1)), in Cartesian conformal coordinates at $D=4$. This is $\langle R_1(x)R_1(x')\rangle_0$. At three generic points it is zero to $10^{-50}$ of the largest term. A control with the $C$-type tensor multiplied by $1.01$ gives $2$--$4\times10^{-2}$. For $D\neq4$ the bracket does not vanish. \texttt{check\_lhs\_Ddep.py} finds the ratio to its largest structure to be $8.3\times10^{-5}$, $8.7\times10^{-4}$ and $2.8\times10^{-3}$ at $D=4.01$, $4.1$ and $4.3$, i.e.\ $O(D-4)$ (one point, series truncated at $n=6$).
+
+\begin{resultbox}[Consequence: the CC--CC 3-point kernel has no nonlocal part at $D=4$]
+\tD\ $-i\widetilde M^2_{\rm 3pt}=-4\tilde\kappa^2(aa')^{D/2-1}F\times[\text{bracket of \eqA{66}}]$ (T04-1), and the bracket vanishes for $x\neq x'$ at $D=4$. The renormalized $D\to4$ limit of Paper A's conformal--conformal 3-point kernel is therefore supported at $x=x'$: it is a purely local distribution, and its finite nonlocal part is \emph{zero}. In terms of the paper's procedure:
+\begin{equation*}
+\sum_XX\big[\text{Total}_X\big]\Big|_{D=4,\ x\neq x'}=-\Delta,\qquad
+\Delta=\epsilon_1\big[\tfrac{9}{32}\ln y\big]+\zeta\big[-\tfrac1{32}\ln y\big]\ \ (\text{units }H^4/\pi^4).
+\end{equation*}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Table IV collects the nonlocal parts of the localized Totals. For $x\neq x'$ these equal the pointwise image of the Totals at $D=4$, because the local terms of \eqA{112}--\eqA{114} vanish there. A correctly localized Table IV is therefore pointwise $-\Delta$.
+\item With the missing entries of T08-1 ($\epsilon_1$: $+72\ln x$, $\zeta$: $-8\ln x$, bracket units) added, it sums to zero for $x\neq x'$.
+\item The whole nonlocal output of the paper's conformal--conformal 3-point computation, i.e.\ Table IV, the physical part claimed in \eqA{123}/\eqA{129}, is an artifact of dropping $\Delta$. What survives at $D=4$ is local: the $d_i$ poles, finite local terms, and the local terms implicit in the distributional definition of $\Delta$.
+\end{itemize}
+This is a test for T12: after its own corrections (the XVI Total; the nonlocal part of \eqA{114}, T09-2), $\sum_XX[\text{Table IV}_X]+\epsilon_1[72\ln x]+\zeta[-8\ln x]$ must vanish identically for $x\neq x'$. It also gives the correct nonlocal content of Paper C's Table I (= A's Table IV), which is zero, so the T04-1 factor $-4$ acts on zero there. The local terms are for T11. Observation, for T10/T11 (reader flag 22): the flat-space locality of $\langle R_1R_1\rangle$ (T04 (6)) extends to de Sitter at $D=4$ in this gauge, but not to $D\neq4$.
+\end{resultbox}
+
+
+\paragraph{Integration constants.} \tD\ For generic $D$ every term is a non-integer power, so the constant-free antiderivative is unique and no integration constant enters (cf.\ reader flag 15). At $D=4$ directly, $I[1/y]=\ln y$ carries a scale; it changes $f_{\epsilon_1},f_\zeta$ only by constants (annihilated) and other $f_X$ by polynomials in $y$ (analytic, harmless for Schwinger--Keldysh).
+
+\subsection{Comparison with the printed Tables IX--XIX}
+\label{T08:compare}
+
+The printed values were read from pp.\ 22--27 after the derivation. Table~\ref{T08:tab:cmp} gives the number of matching printed coefficients for each variant: $4$ per table and $44$ in all.
+
+\begin{table}[ht]
+\centering\small
+\caption{Variants and agreement with the 44 printed Total coefficients. ``lit.''\ = Tables V--VIII read literally.}
+\label{T08:tab:cmp}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Variant & inputs & matches\\
+\midrule
+V1 & \eqA{67}, lit. & 21/44\\
+V2 & \eqA{60}, lit. & 31/44\\
+V3 & \eqA{60}, Table V row 3 $=\zeta$, Table VI primes restored & 40/44\\
+V4 & V3 + Table VI $\beta_1\leftrightarrow\beta_2$ & \textbf{44/44}\\
+V5 & V4 + Table VII $\epsilon_1$ sign (corrected; passes all identity tests) & 42/44 (XVI differs)\\
+V5b & V4 + the same correction in Table VII $\gamma_1,\gamma_2$ rows & 38/44 (XII, XIII differ)\\
+V6 & \eqA{67} with V4 tables & 26/44\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rows of Tables IX--XIX.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Rows that copy Tables V--VIII correctly: IX; X and XI (with the corrected $\beta$ assignment); the rows $(2a),(3a),(b),(2c),(3c)$ of XII; the rows of XIV; the rows of XV; XVII; XVIII; XIX.
+\item Rows that inherit the input misprints:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item XII $(1a),(1c)$ and XIII $(1a),(1c)$ carry the unprimed $F$ of Table VI (inherited from T06-2);
+  \item XVI $(3a),(3c)$ carry the wrong sign of Table VII (inherited from T07-1);
+  \item the stray brackets of XIII $(1a),(1c)$ and XIX $(1a),(1c)$ copy those of Table VI (inherited from T06-3).
+  \end{itemize}
+\item Slot labels:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{New (typo).} Table XV prints $C_{1a}f_{\delta(1c)}$. With $C_{1a}$ the Total would contain
+  \begin{equation*}\frac{(D+2)(D+4)(3D-5)}{128(D-3)(D-2)(D+1)}\Big(\frac1y\Big)^{D-2},\end{equation*}
+  but the printed Total has none, so the slot is $C_{1c}$ (typo).
+  \item \textbf{New (typo).} Table XIII prints $\tfrac12(D-2)^2yI^3[FB^{(4)}]$ in the $(1c)$ row. The Total does not depend on $B$ versus $C$ here, because $B^{(4)}-C^{(4)}$ first enters at $y^{3-D}$ with a factor vanishing at $D=4$. \eqref{T08:assemble} requires $FC^{(4)}$ (typo, not visible in the Total).
+  \end{itemize}
+\item Titles: XIV prints $aa'(a+a)^2H^4$ for $aa'(a+a')^2H^4$ (T05-4). XV carries an extra $H^2$ compared with \eqA{86}, which is dimensionally inconsistent (T05-3). The Table XVI header writes $f_{\epsilon_1(1C)}$ for $f_{\epsilon_1(1c)}$ (notation only).
+\end{itemize}
+
+\paragraph{Totals.} Every printed Total equals the V4 value. With the corrected inputs (V5) all agree except Table XVI:
+\begin{gather*}
+f_{\epsilon_1}\big|_{(1/y)^{D-2}}:\ \text{derived}-\text{printed}=-\frac{6D^2-D-12}{16(D+1)}\,\TzeroEightU\quad(=-1\text{ at }D=4),\\
+f_{\epsilon_1}\big|_{1/y}:\ -\tfrac{21}{32}-\tfrac{27}{32}=-\tfrac32\ \frac{H^4}{\pi^4}.
+\end{gather*}
+
+\paragraph{T06-2: which form did the Totals use?} \tC\ \texttt{seq\_check.py} (section B) starts from the appendix variant, which reproduces all of XII and XIII, and restores one unprimed term at a time. With the $\gamma_1$ last term unprimed, XII loses its $(1/y)^{D-2}$ and $1/y$ coefficients ($1/y$: $\tfrac{123}{16}$ instead of $-\tfrac{27}{16}$), and XIII is unchanged. With the $\gamma_2$ term $-32y(\cdots)$ unprimed, XIII loses three coefficients ($1/y$: $-\tfrac{61}{16}$), and XII is unchanged. So the printed Totals were computed with $F'$, and T06-2 is a typo in Table VI that the rows of XII and XIII copy.
+
+\begin{discbox}[Classification of the Table XVI discrepancy: inherited from T07-1]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The appendix assembled $f_{\epsilon_1}$ correctly from the misprinted Table VII row. With that row it reproduces the printed Total exactly. The error is therefore the one recorded as T07-1, not a new error of this step. T07-1 already names the XVI Total as its downstream effect.
+\item New in this pass is the derivation of the full corrected Total, including the $1/y$ part ($-\tfrac{21}{32}$, checked by hand in Sec.~\ref{T08:hand}). The leading shift $-(2D-3)(3D+4)/(16(D+1))\,\TzeroEightU$ equals T07's.
+\item Within the paper's decomposition the printed set XII, XIII, XVI does not reproduce \eqA{66}. The global test at $D=4.3$ gives an $O(10$--$10^3)$ relative residual for V4 and $0$ for V5 and V5b.
+\item Downstream (T11, T12): the $(1/y)^{D-2}$ change feeds the $\epsilon_1$ entries of Tables I--III through \eqA{112} (the pole part changes $d_4$, which is absorbable). The finite nonlocal remainder and the $1/y$ change alter Table IV, which is not absorbable.
+\end{itemize}
+\end{discbox}
+
+\paragraph{Printed relations.} \tC\ The following hold:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\mathrm{X}=-(D-2)(D-1)\,\mathrm{IX}$ and $\mathrm{XI}=\tfrac12(D-2)^2\,\mathrm{IX}$, exactly as functions; the Totals' $1/y$ parts use the factor at $D=4$;
+\item Table XIV has no divergent part;
+\item the Total of Table XIX is $0$.
+\end{itemize}
+But $f_\zeta\neq0$ (new entry, Sec.~\ref{T08:dropped}): at $D=4$ it contains $-\tfrac1{32}(H^4/\pi^4)\ln y$, and in general $D$ its lowest term is $\frac{D(D-2)}{256(D-4)(D-3)}y^{4-D}\TzeroEightU$ plus half-power terms.
+
+\subsection{Code checks}
+\label{T08:code}
+
+\tC\ All scripts are in \texttt{code/T08/}, with outputs in \texttt{expected\_output/}. They are separate from the hand derivation above.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \texttt{engine.py}, \texttt{printed\_inputs.py}, \texttt{derived.py}. Exact series engine over the field $\mathbb Q(D)$. The propagators \eqA{48}--\eqA{50} and \eqA{63} are kept to $n=12$. \texttt{assemble(inputs)} recomputes every target from a dictionary of coefficients, variant switches and slot overrides.
+\item \texttt{check\_totals.py} ($\sim130$\,s). Variants V1--V6 (Table~\ref{T08:tab:cmp}), the slot tests, the relations, and the dropped orders. V4 reproduces $44/44$.
+\item \texttt{check\_identity\_tables.py} ($\sim20$\,s). Pointwise test of Tables V--VIII with generic powers. The accepted variants give residual $0$ in exact evaluation; the failing variants give residuals of order $10^{-3}$ to $1$.
+\item \texttt{check\_global\_sum.py} ($\sim50$\,s). $\sum_XX[f_X]$ against the bracket of \eqA{66}, built from an independent transcription of \eqA{48}--\eqA{50}. $D=4.3$, two points, series truncated at $n=6$ on both sides, so there is no truncation error. Residual $0$ for V5 and V5b; relative residual $15$ and $2\times10^3$ for V4.
+\item \texttt{check\_D4\_direct.py} ($\sim17$\,s). Direct $D=4$ computation in the basis $y^k\ln^ly$. Its $1/y^4,\dots,1/y$ coefficients agree with the exact-$D$ results at $D=4$ for all $11$ operators in V4, V5 and V5b. No $\ln y/y$ terms appear. It gives the $\ln y$ coefficients $\tfrac9{32}$ ($\epsilon_1$) and $-\tfrac1{32}$ ($\zeta$).
+\item \texttt{check\_leading\_sympy.py} ($\sim20$\,s). Second method for all exact-$D$ coefficients (sympy power bookkeeping, with propagator coefficients from their $\Gamma$-function form). Agrees in V4 and V5.
+\item \texttt{check\_flat.py}. Relation \eqref{T08:flatrel} for \eqA{60} versus \eqA{67}, and the resulting leading coefficients of $f_\alpha$, $f_\delta$, $f_\zeta$.
+\item \texttt{seq\_check.py} ($\sim25$\,s; sequential pass). Inputs corrected per the ledger.
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item (A) Corrected Totals: $42/44$ agree with print. The XVI shifts are $-(2D-3)(3D+4)/(16(D+1))\,\TzeroEightU$ and $-\tfrac32$. \texttt{derived.corrected\_outputs()} is checked against the computation.
+  \item (B) The T06-2 toggle test.
+  \item (C) The complete list of logarithms at $D=4$.
+  \item (D) The closed form of $\Delta$ and its $1/y^4$ coefficient $3(u-2)^2$.
+  \end{itemize}
+\item \texttt{check\_D4\_endtoend.py} ($\sim3$\,s; resumed pass). End-to-end test at $D=4$ (Sec.~\ref{T08:D4e2e}). $\mathrm{LHS}(66)$ and $\mathrm{LHS}-X[\text{Totals}]-X[\text{logs}]$ are both $\lesssim10^{-61}$ of the largest structure. $y^4(\mathrm{LHS}-X[\text{Totals}])\to768(u-2)^2(aa')^2$. With the printed XVI Total the remainder is $-720/y^4$ and $-195/y^4$.
+\item \texttt{check\_RR\_D4.py} ($\sim2$\,s). $\langle R_1R_1'\rangle$ from the tensor propagator \eqA{42}--\eqA{46}, without \eqA{60}: zero to $10^{-50}$ at three points; the perturbed control gives $2$--$4\times10^{-2}$.
+\item \texttt{check\_lhs\_Ddep.py} ($\sim40$\,s). The bracket at $D=4.01,4.1,4.3$ is $O(D-4)$ relative to its structures.
+\end{itemize}
+All scripts were run one at a time, as single processes.
+
+What was \emph{not} checked here:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item a derivation of Tables V--VIII from \eqA{74} (T05--T07);
+\item the step \eqA{26}$\to$\eqA{60} (T04);
+\item the global $D=4$ test against the 3-point expression with the actual normalization (G01, G02);
+\item the assembly of Table IV itself (T12), which must add $\Delta$ (Sec.~\ref{T08:dropped}) and the corrected XVI Total, and whose sum must then vanish for $x\neq x'$ (Sec.~\ref{T08:D4e2e});
+\item the local terms that survive at $D=4$ (T11), and whether they all have counterterm form;
+\item that the dropped analytic remainders cancel in the Schwinger--Keldysh kernel. This is argued (analyticity), not computed (T29--T31).
+\end{itemize}
+
+\subsection{Verdicts}
+\label{T08:verdicts}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Target & Finding (corrected inputs) & Verdict\\
+\midrule\endhead
+IX, X, XI Totals & reproduced; $\mathrm{X}=-(D-2)(D-1)\mathrm{IX}$, $\mathrm{XI}=\tfrac12(D-2)^2\mathrm{IX}$ exactly & confirmed\\
+XII Total & reproduced; rows $(1a),(1c)$ unprimed $F$ & confirmed (rows: inherited T06-2)\\
+XIII Total & reproduced; rows unprimed $F$; $(1c)$ row $FB^{(4)}\to FC^{(4)}$ & confirmed (rows: T06-2; slot: \textbf{new typo})\\
+XIV Total & reproduced; no divergent part; title $(a+a)^2$ & confirmed (title: T05-4)\\
+XV Total & reproduced only with $C_{1c}$ in the $(1c)$ slot; title $H^2$ & confirmed (slot: \textbf{new typo}; title: T05-3)\\
+XVI Total & $(1/y)^{D-2}$: $\frac{D^4-12D^3+4D^2+24D-32}{64(D^2-1)}$; $1/y$: $-\tfrac{21}{32}$ (printed $\frac{D^4+12D^3-24D^2-20D+16}{64(D^2-1)}$, $+\tfrac{27}{32}$) & inherited from T07-1 (substantive there)\\
+XVII, XVIII Totals & reproduced & confirmed\\
+XIX Total & $0$ for the kept powers; $f_\zeta\supset-\tfrac1{32}\ln y$ dropped & confirmed as a Total; see next row\\
+Dropped terms & $\epsilon_1[\tfrac9{32}\ln y]+\zeta[-\tfrac1{32}\ln y]\neq0$, non-analytic; missing from Table IV ($+72\ln x$, $-8\ln x$) & \textbf{new, substantive}\\
+CC--CC bracket at $D=4$ & vanishes for $x\neq x'$ (two independent checks); $\sum_XX[\text{Total}_X]=-\Delta$; correct nonlocal CC--CC part $=0$; Table IV is an artifact of T08-1 & \textbf{part of T08-1}\\
+Other dropped terms & poles cancel in the sum; analytic remainders; at $D=4$ the remainder is exactly $0$ & harmless (argued; checked at $D=4$)\\
+Coefficients used & \eqA{60} values of $C_{1c},C_{3c}$, not \eqA{67} & confirms T04-2\\
+T06-2 status & printed XII, XIII Totals use $F'$ & confirmed: typo\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Inherited versus new errors}
+\label{T08:inhnew}
+
+\paragraph{Inherited (not counted again).} T04-2 ($C_{1c},C_{3c}$; the appendix used the correct values). T05-2 (Table V label). T05-3, T05-4 (titles of XV, XIV). T06-1 ($\beta$ labels; X and XI are correct). T06-2 (rows of XII, XIII; Totals correct). T06-3 (stray brackets copied into XIII, XIX). T07-1 (rows $(3a),(3c)$ and Total of XVI). T07-2 (Table VIII title). T04-1 (overall factor; it does not enter the $f_X$).
+
+\paragraph{New in this step.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item T08-1 (substantive): the logarithms of $f_{\epsilon_1}$ and $f_\zeta$ are dropped from the Totals, and therefore from Table IV. Since the bracket of \eqA{66} vanishes for $x\neq x'$ at $D=4$, the image of the Totals is exactly $-\Delta$. The correct nonlocal CC--CC 3-point part is zero, and Table IV (together with C's Table I) consists only of this artifact.
+\item T08-2 (typo): the slot labels $C_{1a}\to C_{1c}$ in the Table XV header and $FB^{(4)}\to FC^{(4)}$ in the Table XIII $(1c)$ row. T04-2 mentioned the XV slot in passing and handed it to T08.
+\end{enumerate}
+
+\subsection{Reader flags}
+\label{T08:flags}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Flag 5} (Table III $\gamma_2$ entry vs.\ the third terms of the XII/XIII Totals). The XII and XIII Totals, including their $(1/y)^{D-2}$ terms, are derived from the corrected inputs and agree with print. The discrepancy therefore does not sit in these Totals but in the localization step (T11), consistent with T10-5.
+\item \textbf{Flag 8} ($C_{1c},C_{3c}$). Confirmed: the appendix used the \eqA{60} values (T04-2).
+\item \textbf{Flag 9} ($\beta$ swap). Table VI is wrong; X and XI are right (T06-1, reconfirmed).
+\item \textbf{Flag 14} (contact terms). None arise at the level of Tables IX--XIX: the $f_X$ are pointwise functions of $y$ (T05).
+\item \textbf{Flag 15} (integration constants). For generic $D$ there are none. At $D=4$ they produce only constants and polynomials, which are annihilated or analytic. The real omission is the dropped logarithms (T08-1).
+\item \textbf{Flag 18} (Table V label). Confirmed; inherited (T05-2).
+\item \textbf{Flag 19} (table typos). VIII title (T07-2); XIV title (T05-4); XV title (T05-3); XV slot $C_{1a}$ and XIII $FB^{(4)}$ (T08-2); missing primes (T06-2, confirmed typo); stray brackets (T06-3, copied into XIII and XIX); ``$\tfrac12(D-2)2D$'' means $D(D-2)$ (T06). The mixed $\Gamma(D/2)^2$ and $\Gamma(D/2-1)^2$ prefactors of XII and XVIII are consistent after conversion: not an error.
+\item \textbf{Flag 23} (Totals not shown). All 44 coefficients are now derived, by two code methods, and partly by hand.
+\item \textbf{Flags 2, 16, 22, 25} (observations for their owners T11, T12, T28). The CC--CC 3-point kernel vanishes for $x\neq x'$ at $D=4$ (Sec.~\ref{T08:D4e2e}). Its renormalized remainder is local, and the nonlocal Table IV must cancel exactly once the dropped logarithms are restored. So the relative sign of Table IV (flag 2) has no nonlocal consequence. Table IV is not a physical part (flag 25). Only local terms remain to be classified (flags 16, 22).
+\item \textbf{Flag 24} (notation). $x$ for $y/4$ and $\gamma$ for both Euler's constant and the $\gamma_i$: notation only.
+\end{itemize}
+
+\subsection{Calculation record}
+\label{T08:record}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item We read the inputs from page renders: Tables V--VIII, \eqA{48}--\eqA{50}, \eqA{60}, \eqA{66}, \eqA{67}, \eqA{80}--\eqA{91}. They are transcribed in \texttt{printed\_inputs.py}.
+\item We expanded \eqA{60} by hand (Sec.~\ref{T08:coeff}) and in code (\texttt{derived.coeff\_from\_60}); the results agree.
+\item We wrote the exact engine and assembled \eqref{T08:assemble}. A first run with the literal tables gave $\gamma_1,\gamma_2$ Totals that are inconsistent in homogeneity, which suggested the missing primes.
+\item We ran the pointwise test of Tables V--VIII. It established the primes, the $\beta$ swap, the reading $D(D-2)$, and $\zeta$ for Table V; it found the Table VII failure. A sparse fit located the $\epsilon_1$ sign, and we derived the $\gamma$-equivalent form \eqref{T08:e1gamma}.
+\item Only after these steps did we read the printed Tables IX--XIX (pp.\ 22--27) and compare (Table~\ref{T08:tab:cmp}).
+\item We added second methods (sympy bookkeeping; direct $D=4$), the global sum test, the flat check, the hand calculations of Sec.~\ref{T08:hand}, and the analysis of the dropped orders.
+\item Sequential pass: we took the corrected inputs from the ledger (T04-2, T05-2, T06-1--3, T07-1) and recomputed all Totals (\texttt{seq\_check.py}, A). We confirmed T06-2 by the toggle test (B), listed all logarithms at $D=4$ (C), and showed that the dropped logarithms are not annihilated (D). We derived the XVI $1/y$ shift and the $f_{\epsilon_1}$ logarithm by hand, re-read Tables XIII, XV, XVI and XIX from page renders, and ruled on the reader flags.
+\item Resumed sequential pass, after the usage-limit interruption. We re-checked the ledger as it stands after T16: no input changes. Running \texttt{seq\_check.py} again gave output identical to the stored one. We added the dropped-remainder argument and the $D=4$ end-to-end test (\texttt{check\_D4\_endtoend.py}). The test found that $\mathrm{LHS}(66)\equiv0$ for $x\neq x'$ at $D=4$. We confirmed this from the tensor propagator (\texttt{check\_RR\_D4.py}) and showed that the bracket is $O(D-4)$ away from $D=4$ (\texttt{check\_lhs\_Ddep.py}). We then extended T08-1 with these consequences and updated \texttt{derived.corrected\_outputs()}.
+\end{enumerate}

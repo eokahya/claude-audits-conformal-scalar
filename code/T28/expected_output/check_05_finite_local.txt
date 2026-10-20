@@ -1,0 +1,13 @@
+16 pi^2 == (4 pi)^2 : True
+A (123) 4-point term in C units: coefficient of H^4        = 2
+A (123) last term    in C units: coefficient of (H^3/a) d0 = 9/40
+A (59) bracket sum = 6 ; first line gives 2 i kt^2 (...) ; last line printed 2 i kappa^2 (...)
+   first-line value in kappa^2 units: (D - 2)**2/(32*(D - 1)**2) -> D=4: 1/72
+Combined bracket (A finite local + B kinetic ln(aa') terms; cross part has none, B (159)):
+   H2Box_L  derived 11/4   printed C (34)/(43)/(11) 11/4   OK
+   H3d0     derived 9/40   printed C (34)/(43)/(11) 9/40   OK
+   H3d0_L   derived 11/2   printed C (34)/(43)/(11) 11/2   OK
+   H4       derived 2      printed C (34)/(43)/(11) 2      OK
+   H4_L     derived -6     printed C (34)/(43)/(11) -6     OK
+   H2Lap_L  derived -3/2   printed C (34)/(43)/(11) -3/2   OK
+ALL FINITE LOCAL COEFFICIENTS REPRODUCED: True

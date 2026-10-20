@@ -1,0 +1,20 @@
+== T18: local part of the cross terms ==
+(a) kink rule: delta-coefficient of d_t^2 f = 2*m(t)*n(t)*Subs(Derivative(g(_xi_1), _xi_1), _xi_1, 0) ; of d_t d_t' f = -2*m(t)*n(t)*Subs(Derivative(g(_xi_1), _xi_1), _xi_1, 0) ; opposite: True
+(b) coefficient of d_0^2 f in D_A f (time part, ghat = a^2 eta): -(-H*eta0)**(2 - D)  [= -a^(D-2): True]
+    => delta-part(d_0^2 i Delta_I) = -i a^(2-D) delta^D, and by the kink rule delta-part(d_0 d_0' i Delta_I) = +i a^(2-D) delta^D = B (60): True
+    leading coefficients of (4/y)^(D/2-1): A, B, C = [gamma(D/2 - 1), gamma(D/2 - 1), gamma(D/2 - 1)] ; F = gamma(D/2 - 1) ; all equal: True
+(c) inner delta sources in the derived 12-term form (3K invariants; K3 identical):
+    entries with d_0 d_0 on one graviton line: {'I2,A': '-4', 'I4,C': '-4*(D - 1)/(D - 3)', 'I4,A': '4*(D - 1)/(D - 3)'}
+    I4 (terms 5, 6 of (104)), coefficient of [d'_0 iDcf] x delta: 0
+    I2 (term 2 of (104)),     coefficient of [d'_i iDcf] x delta: 4*I*a**(2 - D)
+    d_mu (Dx^2)^(1-D/2) = (2-D) Dx_mu (Dx^2)^(-D/2): odd under Dx -> -Dx: True ; scaling |Dx|^(1-D) -> 0 at coincidence for Re D < 1 (dim reg: 0 for all D)
+    other invariants present (no d_0 d_0 on one line -> no inner delta): ['I1', 'I3', 'I5', 'I6', 'I7']
+    scalar line: in each ordering both derivatives on i Delta_cf sit at the kinetic vertex (no mixed pair)
+(d) dim-reg coincidence rule (keep integer powers of y) reproduces B (49), (50), (51): True True True
+    A'(0) = Nrm Gamma(D)/(4 Gamma(1+D/2)): True  ;  C'(0) = Nrm Gamma(D-2)/(2 Gamma(1+D/2)): True  ; at D=4: A'(0) = 3*H**2/(64*pi**2) , C'(0) = H**2/(64*pi**2)
+    at coincidence (D=4): nabla^2 y = 6/t**2 [= 2(D-1)H^2 a^2]; d_0 y = 0 ; d_0^2 y = -2/t**2 [= -2 H^2 a^2]; |grad y|^2 = 0
+    d_0^2 ln a = t**(-2) [= H^2 a^2]
+(e) expanded-convention delta term (both orderings): S(D) = 4(D-1)H^2 a^2/(D-3) * Nrm Gamma(D-2)/Gamma(1+D/2) * (-D^3+5D^2-7D+6): True ; equal to derived.py: True (numerically, D = 4.3, 5.7, 6.1, 3.53; 30 digits)
+    S(4) = -9*H**4*a**2/(4*pi**2)  [= -36 H^4 a^2/(16 pi^2): True ]
+    local term (expanded convention) = -i kappa kappa~ S delta^D -> at D=4: 3*I*H**4*a**2*kappa**2/(16*pi**2) x delta^4 (form i c3 kappa^2 H^4 a^2 delta^D of B (134): finite, absorbable)
+all checks passed: True

@@ -1,0 +1,36 @@
+block                    D      <LHS>                          rel. residual
+  alpha   (1/y)^(D-2)  4      27799.1474598496016            0.0
+  beta2   (1/y)^(D-2)  4      325.965313086699554            0.0
+  gamma1  (1/y)^(D  )  4      143.06028272993695             0.0
+  gamma1  (1/y)^(D-1)  4      20.0223406544807491            0.0
+  gamma2  (1/y)^(D  )  4      276.050085849789111            0.0
+  gamma2  (1/y)^(D-1)  4      39.3436984820855521            0.0
+  eps3    (1/y)^(D-2)  4      -5.69369115306385691           0.0
+  alpha   (1/y)^(D-2)  37/10  23509.225508726918             0.0
+  beta2   (1/y)^(D-2)  37/10  275.032759045966245            0.0
+  gamma1  (1/y)^(D  )  37/10  201.511164995432315            0.0
+  gamma1  (1/y)^(D-1)  37/10  23.5031211756087147            0.0
+  gamma2  (1/y)^(D  )  37/10  388.813858862493977            0.0
+  gamma2  (1/y)^(D-1)  37/10  46.1815566725398458            0.0
+  eps3    (1/y)^(D-2)  37/10  -4.83963748010427838           0.0
+  alpha   (1/y)^(D-2)  53/10  47192.6193173714141            0.0
+  beta2   (1/y)^(D-2)  53/10  559.795445782328266            0.0
+  gamma1  (1/y)^(D  )  53/10  46.5923036518816293            0.0
+  gamma1  (1/y)^(D-1)  53/10  12.3625713305411971            0.0
+  gamma2  (1/y)^(D  )  53/10  89.9388137409217334            0.0
+  gamma2  (1/y)^(D-1)  53/10  24.3003045841878814            0.0
+  eps3    (1/y)^(D-2)  53/10  -9.39459040255536391           0.0
+  worst relative residual (derived blocks): 0
+negative controls:
+  (119) as printed vs direct, D=4: <LHS>=27799.1474598  <RHS>=27788.0175632  rel. diff=0.0004004
+  x<->x' antisymmetric part, gamma2 cols II-III, D=4: printed 1.54486e-23   derived 1.54e-23
+  (119) as printed vs direct, D=37/10: <LHS>=23509.2255087  <RHS>=23502.9990318  rel. diff=0.0002649
+  x<->x' antisymmetric part, gamma2 cols II-III, D=37/10: printed -1.70342   derived 2.16e-23
+black-box pointwise test (nested mpmath.diff, no SymPy differentiation), D = 37/10, k = 0.7, H = 1:
+  alpha   (1/y)^(D-2) eta=-1.07  LHS=-92730.5634783111  rel. residual=1.44e-31
+  alpha   (1/y)^(D-2) eta=-0.93  LHS=-220206.823698587  rel. residual=5.52e-32
+  gamma1  (1/y)^(D  ) eta=-1.07  LHS=-809.418033520166  rel. residual=1.43e-31
+  gamma1  (1/y)^(D  ) eta=-0.93  LHS=-1917.64008438012  rel. residual=5.47e-32
+  gamma2  (1/y)^(D  ) eta=-1.07  LHS=-1662.88929697844  rel. residual=1.38e-31
+  gamma2  (1/y)^(D  ) eta=-0.93  LHS=-3909.50879708556  rel. residual=5.32e-32
+  worst relative residual (black-box): 1.44e-31

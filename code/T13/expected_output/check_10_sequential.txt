@@ -1,0 +1,74 @@
+== (a) <Q^{mu nu}> from B (14), (42)-(44), (49)-(51): explicit components vs closed forms ==
+  D=4: Q^00 == Q_u, Q^ii == Q_e, off-diagonal components zero                          True  (as expected: True)
+  D=5: Q^00 == Q_u, Q^ii == Q_e, off-diagonal components zero                          True  (as expected: True)
+  D=6: Q^00 == Q_u, Q^ii == Q_e, off-diagonal components zero                          True  (as expected: True)
+  closed forms: Q_e = (-D*(D - 5)/4) Lambda + ((D - 4)/(2*(D - 3))) k ;  Q_u = (D*(D - 1)/4) Lambda + (D*(D - 4)/(2*(D - 3)*(D - 2))) k
+
+== (b) kernel -iM^2/(i kappa^2) = -k2 Q_e u + d0(Q_u d0 u), Lambda = k(-P + 2 ln a): decomposition ==
+  coefficients (units i kappa^2 k/H^2), exact in D:
+     ln(aa') S2       -D*(D - 1)/4
+     ln(aa') S6       -D*(D - 2)*(D - 1)/4
+     ln(aa') S4       D
+     S2 H^2a^2Box     D*(D**3*P - 6*D**2*P + 11*D*P - 2*D - 6*P + 8)/(4*(D - 3)*(D - 2))
+     S3 H^4a^2        -D*(D - 1)/4
+     S4 H^2Lap        -(D**3*P - 5*D**2*P - D**2 + 6*D*P + 5*D - 4)/((D - 3)*(D - 2))
+     S6 H^3ad0        D*(D**3*P - 6*D**2*P + 11*D*P - 2*D - 6*P + 8)/(4*(D - 3))
+  decomposition == (B.57') exactly in D (incl. the O(D-4) B/C term)                    True  (as expected: True)
+  Laurent parts (1/eps coefficient, finite part):
+     ln(aa') S2       (0, -3)
+     ln(aa') S6       (0, -6)
+     ln(aa') S4       (0, 4)
+     S2 H^2a^2Box     (6, 7/2)
+     S3 H^4a^2        (0, -3)
+     S4 H^2Lap        (-8, -2)
+     S6 H^3ad0        (12, 13)
+
+== (c) (B.54') and x <-> x' symmetry (1D formal adjoint) ==
+  (B.54'): d^mu(ln a d_mu delta) = 1/2 ln(aa') d^2 delta + 1/2 H^2 a^2 delta           True  (as expected: True)
+  printed (54) line 2 == left-hand side                                                False (as expected: True)
+  derived kernel symmetric                                                             True  (as expected: True)
+  derived pole part P k{D(D-1)/4 d^2 - D Lap} symmetric                                True  (as expected: True)
+  derived ln part -k{D(D-1)/4 ln(aa') d^2 - D ln(aa') Lap} symmetric                   True  (as expected: True)
+  derived constant part -D(D-1)/4 k H^2 a^2 symmetric                                  True  (as expected: True)
+  printed (53) pole part P k [D(D-1)/4 - D] d^2 symmetric                              True  (as expected: True)
+  printed (57) pole part (literal a^{D/2}, a^{D/2-1}) symmetric                        False (as expected: True)
+     K^T - K of the printed (57) pole part, keys (d0 order, k2 power, a power, L power), units P k/H^2:
+       (0, 0, D/2, 0) : H**4*(D - 2)*(D**3 - 5*D**2 - 8*D + 16)/16   [D = 4: -4*H**4]
+       (1, 0, D/2 - 1, 0) : H**3*(D**3 - 5*D**2 - 8*D + 16)/4   [D = 4: -8*H**3]
+
+== (d) T10 row test on the pole coefficients: d5 = 2(D-2) d1, d6 = (D-2)[d2 - (D-2) d1] ==
+  derived (B.57'): both relations hold exactly in D                                    True  (as expected: True)
+  printed (53) (pure d^2 structure): both relations hold                               True  (as expected: True)
+  printed (57) with a^{D/2} -> a^2, a^{D/2-1} -> a: both relations hold                False (as expected: True)
+     printed (57): d6 - (D-2) d2 = -P*(D - 2)*(D**2 - 5*D - 4)/4 ; 1/eps residue at D = 4 (units k/H^2): 8
+
+== (e) counterterms (vertices added; T10 corrected outputs 1, 2, 5) ==
+  V[P2] = H^2 d^2 == S2 + (D-2) S6                                                     True  (as expected: True)
+  derived d6 == (D-2) d2 exactly in D (incl. the B/C term); d1 = d5 = 0                True  (as expected: True)
+  remainder == ln(aa') terms only, exactly in D                                        True  (as expected: True)
+     remainder (units i kappa^2 k/H^2): ln(aa') S2: -D*(D - 1)/4; ln(aa') S6: -D*(D - 2)*(D - 1)/4; ln(aa') S4: D
+     with the printed c2 vertex B (133): ln(aa') S2: -D*(D - 1)/4; ln(aa') S6: -D*(D - 2)*(D - 1)/4; ln(aa') S4: D; S6 H^3ad0: D*(D**3*P - 6*D**2*P + 11*D*P - 2*D - 6*P + 8)/(4*(D - 3))
+  with B (133) a divergent H^3 a d0 remainder is left                                  True  (as expected: True)
+     its Laurent parts (1/eps residue, finite): (12, 13)
+     kinetic 4-point counterterm shares (units k/H^2): c2 = -D*(D**3*P - 6*D**2*P + 11*D*P - 2*D - 6*P + 8)/(4*(D - 3)*(D - 2)); c3 = D*(D - 1)/4; c4 = (D**3*P - 5*D**2*P - D**2 + 6*D*P + 5*D - 4)/((D - 3)*(D - 2))
+
+== (f) hand-off numbers ==
+  d_j shares of the kinetic 4-point part (units k/H^2, exact D = pole + B/C term; Laurent at D = 4):
+     d2 = D*(D**3*P - 6*D**2*P + 11*D*P - 2*D - 6*P + 8)/(4*(D - 3)*(D - 2)) (6, 7/2)
+     d3 = -D*(D - 1)/4                                               (0, -3)
+     d4 = -(D**3*P - 5*D**2*P - D**2 + 6*D*P + 5*D - 4)/((D - 3)*(D - 2)) (-8, -2)
+     d6 = D*(D**3*P - 6*D**2*P + 11*D*P - 2*D - 6*P + 8)/(4*(D - 3)) (12, 13)
+  k/H^2 at D = 4 == 1/(8 pi^2) = 2/(4 pi)^2                                            True  (as expected: True)
+  B (152) basis [ln H^2a^2Box, ln H^3 a d0, ln H^4 a^2, ln H^2 Lap], units i kappa^2/(4pi)^2, D = 4: [-6, -12, 0, 8]
+  constant H^4 a^2 (absorbable in Delta c3), same units: -6
+  B (152) basis numbers == (-6, -12, 0, 8); constant == -6                             True  (as expected: True)
+  printed (57) as it enters (152) (reader flag, units i kappa^2/(4pi)^2): (-1/4, -1/2, 0, -1/2)
+
+== (g) observations (NOT T13 results; printed inputs of other tasks) ==
+  finite part of (B.57') + printed (72) local ln part == k{3 ln(aa') Lap - 6 ln(aa') H^2 a^2 - 3 H^2 a^2} True  (as expected: True)
+     i.e. (units i kappa^2 k/H^2, D = 4): ln(aa') S4: 3; ln(aa') S3: -6; S3 H^4a^2: -3
+    no ln(aa') S2 or ln(aa') S6 term left (the ln(aa') d^2 terms cancel)               True  (as expected: True)
+  printed (53) (1/4) d0^2 term / [term generated by KW07 (I.40), definition sign, a -> 1] = 1/4
+  ratio == 1/4                                                                         True  (as expected: True)
+
+ALL CHECKS AS EXPECTED: True (24 checks)

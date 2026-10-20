@@ -1,0 +1,13 @@
+== (a) P_I contracted from the tensor factors (44)-(46), compared with T04 (60) and corrected (67) ==
+   D = 4: P_A - T04 = 0,  P_B - T04 = 0,  P_C - T04 = 0
+   D = 5: P_A - T04 = 0,  P_B - T04 = 0,  P_C - T04 = 0
+== (b) Br = sum_I P_I iDelta_I at D = 4, exact spacelike points (units N = H^2/16pi^2, H = 1) ==
+   y = 113/24: F part (A, B, C sectors on 4/y) = 16809984/1442897;  ln part (A sector on -2 ln y) = -16809984/1442897;  SUM = 0
+        control: C sector with A(y) instead of C(y): 33.4339998303
+        control: printed (67) C1c, C3c in the C sector: 58.7681440253
+   y = 2357/750: F part (A, B, C sectors on 4/y) = 490926080000/353543218911;  ln part (A sector on -2 ln y) = -490926080000/353543218911;  SUM = 0
+        control: C sector with A(y) instead of C(y): 3.34739886643
+        control: printed (67) C1c, C3c in the C sector: 7.56686666602
+   y = 291089/184800: F part (A, B, C sectors on 4/y) = 210716844385259520000/24664787742737969;  ln part (A sector on -2 ln y) = -210716844385259520000/24664787742737969;  SUM = 0
+        control: C sector with A(y) instead of C(y): 10714.1546762
+        control: printed (67) C1c, C3c in the C sector: 27137.3855027

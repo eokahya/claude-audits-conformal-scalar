@@ -1,0 +1,237 @@
+== (1) localization: power rule and nonlocal parts at D = 4 ==
+  Box (4/y)^p / H^2 = [p*(-D + 2*p + 2)/2] (4/y)^(p+1) + [-p*(-D + p + 1)] (4/y)^p   (away from coincidence)
+  (139): derived A = 2/(D*(D - 1)), B = 0;  printed A = 2/(D*(D - 1)), B = 0;  agree: True
+  (140): derived A = 2/(D - 2)**2, B = -2/(D - 2);  printed A = 2/(D - 2)**2, B = -2/(D - 2);  agree: True
+  (141): derived A = 2/((D - 4)*(D - 3)), B = -4/(D - 4);  printed A = 2/((D - 4)*(D - 3)), B = -4/(D - 4);  agree: True
+  (145) (1/y)^(D-2): derived {1: -log(x)/(16*x), 0: log(x)/(8*x) - 1/(16*x)}
+      printed at D=4 {1: -log(x)/(16*x), 0: log(x)/(8*x) - 1/(16*x)};  derived - printed: 0
+  (146) (1/y)^(D-1): derived {2: -log(x)/(128*x), 1: log(x)/(32*x) - 1/(128*x), 0: -log(x)/(32*x) + 1/(64*x)}
+      printed at D=4 {2: -log(x)/(128*x), 1: log(x)/(32*x) - 1/(128*x), 0: -log(x)/(32*x) + 1/(64*x)};  derived - printed: 0
+  (147) (1/y)^D: derived {3: -log(x)/(3072*x), 2: log(x)/(768*x) - 1/(3072*x), 1: -log(x)/(768*x) + 1/(1536*x)}
+      printed at D=4 {3: -log(x)/(3072*x), 2: -log(x)/(768*x) + 1/(3072*x), 0: log(x)/(768*x) - 1/(1536*x)};  derived - printed: {3: 0, 2: (4*log(x) - 1)/(1536*x), 1: -(2*log(x) - 1)/(1536*x), 0: -(2*log(x) - 1)/(1536*x)}
+
+== (2) FIRST DRAFT (printed inputs): derived Table VI, s_N = +1, printed Table I ==
+  rows:
+  (aa')^3 Box^3/H^2                   : log(x)/(3*x)
+  (aa')^3 Box^2                       : -13*log(x)/(6*x) + 1/(3*x)
+  (aa')^3 H^2 Box                     : 25*log(x)/x - 3/(2*x)
+  (aa')^3 H^4                         : -30*lnaa/x - 44*log(x)/x - 26/x
+  (aa')^2(a^2+a'^2) Box^3/H^2         : -log(x)/(6*x)
+  (aa')^2(a^2+a'^2) Box^2             : 2*log(x)/(3*x) - 1/(6*x)
+  (aa')^2(a^2+a'^2) H^2 Box           : 4*log(x)/(3*x) + 1/(3*x)
+  (aa')^2(a^2+a'^2) H^4               : -4*log(x)/x + 7/(2*x)
+  (aa')^2 H^2 Lap                     : lnaa*(9*log(x) + 20/x) + (12 + 1/x)*log(x) - 25/(2*x)
+  (aa')^2 Lap Box                     : -5*log(x)/(3*x) + 7/(12*x)
+  (aa')^2 Lap Box^2/H^2               : 7*log(x)/(12*x)
+  (aa')(a^2+a'^2) H^2 Lap             : 12*lnaa/x - 5*log(x)/(6*x) - 85/(12*x)
+  (aa')(a^2+a'^2) Lap Box             : log(x)/(2*x) + 5/(8*x)
+  (aa')(a^2+a'^2) Lap Box^2/H^2       : -log(x)/(24*x)
+  (aa') Lap^2                         : lnaa*(2*log(x) - 2/x) - log(x) - 4/(3*x)
+
+== (5) finite part of (151) (printed Table XI Total) ==
+  (aa')^3 Box^3/H^2                   : derived log(x)/(3*x);  printed log(x)/(3*x);  diff 0
+  (aa')^3 Box^2                       : derived -2*log(x)/(3*x) + 1/(3*x);  printed -2*log(x)/(3*x) + 1/(3*x);  diff 0
+
+== (3) SEQUENTIAL PASS: corrected inputs ==
+  Totals: T17 corrected (c1, c2 at D=4; slot c, l); dropped y^0 logs (H^4/pi^4): {'delta': 3/128, 'zeta': -1/32}
+  contributions operator by operator (units kappa^2 H^4/(4pi)^4):
+    alpha:
+        (aa')^3 Box^3/H^2                   : log(x)/(3*x)
+        (aa')^3 Box^2                       : -20*log(x)/(3*x) - 35/(3*x)
+    beta2:
+        (aa')^2(a^2+a'^2) Box^3/H^2         : -log(x)/(6*x)
+        (aa')^2(a^2+a'^2) Box^2             : 17*log(x)/(12*x) - 1/(6*x)
+        (aa')^2(a^2+a'^2) H^2 Box           : -13*log(x)/(6*x) - 23/(12*x)
+    gamma1:
+        (aa')^3 Box^2                       : -5*log(x)/(3*x)
+        (aa')^3 H^2 Box                     : 185*log(x)/(6*x) - 5/(3*x)
+        (aa')^3 H^4                         : -31*log(x)/x + 91/(2*x)
+    gamma2:
+        (aa')^2(a^2+a'^2) Box^2             : log(x)/(2*x)
+        (aa')^2(a^2+a'^2) H^2 Box           : -7*log(x)/(2*x) + 1/(2*x)
+        (aa')^2(a^2+a'^2) H^4               : 5*log(x)/x + 1/(2*x)
+    gamma3:
+        (aa')^3 Box^2                       : -log(x)/x
+        (aa')^3 H^2 Box                     : 4*log(x)/x - 1/x
+        (aa')^3 H^4                         : -4*log(x)/x + 8/x
+        (aa')^2(a^2+a'^2) Box^2             : -log(x)/(2*x)
+        (aa')^2(a^2+a'^2) H^2 Box           : 2*log(x)/x - 1/(2*x)
+        (aa')^2(a^2+a'^2) H^4               : -2*log(x)/x + 4/x
+    delta:
+        (aa')(a^2+a'^2) Lap Box             : (6 + 13/(3*x))*log(x) + 49/(6*x)
+        (aa')(a^2+a'^2) Lap Box^2/H^2       : -log(x)/(6*x)
+    eps1:
+        (aa')^2 H^2 Lap                     : 2*log(x)/(3*x) + 10/(3*x)
+        (aa')^2 Lap Box                     : -log(x)/x + 1/(3*x)
+        (aa')^2 Lap Box^2/H^2               : log(x)/(3*x)
+    eps2:
+        (aa')(a^2+a'^2) H^2 Lap             : -11*log(x)/x - 113/(6*x)
+        (aa')(a^2+a'^2) Lap Box             : 3*log(x)/(2*x)
+    eps3:
+        (aa')^2 H^2 Lap                     : 14*log(x)/(3*x) + 1/x
+        (aa')^2 Lap Box                     : -7*log(x)/(3*x)
+        (aa')(a^2+a'^2) H^2 Lap             : 7*log(x)/(3*x) + 1/(2*x)
+        (aa')(a^2+a'^2) Lap Box             : -7*log(x)/(6*x)
+    zeta:
+        (aa') Lap^2                         : -8*log(x) - 2/(3*x)
+
+== corrected Table VI (representation R: paper's rows, T16/T17 Totals) ==
+  (aa')^3 Box^3/H^2                   : log(x)/(3*x)
+  (aa')^3 Box^2                       : -28*log(x)/(3*x) - 35/(3*x)
+  (aa')^3 H^2 Box                     : 209*log(x)/(6*x) - 8/(3*x)
+  (aa')^3 H^4                         : -35*log(x)/x + 107/(2*x)
+  (aa')^2(a^2+a'^2) Box^3/H^2         : -log(x)/(6*x)
+  (aa')^2(a^2+a'^2) Box^2             : 17*log(x)/(12*x) - 1/(6*x)
+  (aa')^2(a^2+a'^2) H^2 Box           : -11*log(x)/(3*x) - 23/(12*x)
+  (aa')^2(a^2+a'^2) H^4               : 3*log(x)/x + 9/(2*x)
+  (aa')^2 H^2 Lap                     : 16*log(x)/(3*x) + 25/(3*x)
+  (aa')^2 Lap Box                     : -10*log(x)/(3*x) + 1/(3*x)
+  (aa')^2 Lap Box^2/H^2               : log(x)/(3*x)
+  (aa')(a^2+a'^2) H^2 Lap             : -26*log(x)/(3*x) - 55/(3*x)
+  (aa')(a^2+a'^2) Lap Box             : (6 + 14/(3*x))*log(x) + 49/(6*x)
+  (aa')(a^2+a'^2) Lap Box^2/H^2       : -log(x)/(6*x)
+  (aa') Lap^2                         : -16*log(x) - 2/(3*x)
+
+  difference made by the dropped y^0 logarithms (corrected minus Totals-format only):
+    (aa')(a^2+a'^2) Lap Box             : 6*log(x)
+    (aa') Lap^2                         : -8*log(x)
+
+== (4) canonical content ==
+  -iM~^2_kin|_{x != x', D=4} = -(kappa^2 H^8/(4 pi)^4) [ 384 (aa')^3/y^3 + 1920 (aa')^2 (a-a')^2/y^4 ] = -(kappa^2 H^2/(4 pi)^4) [ 384/Dx^6 + 1920 Deta^2/Dx^8 ],  Dx^2 = |x-x'|^2 - Deta^2
+  Phi_pp = -384/y**3 + 3840/y**4 ; Phi_ps = -1920/y**4 ; Phi_ss = 0
+  canonical localized representation (no nabla^2 rows):
+  (aa')^3 Box^3/H^2                   : -5*log(x)/(4*x)
+  (aa')^3 Box^2                       : 8*log(x)/x - 5/(4*x)
+  (aa')^3 H^2 Box                     : -17*log(x)/x + 11/(2*x)
+  (aa')^3 H^4                         : 12*log(x)/x - 6/x
+  (aa')^2(a^2+a'^2) Box^3/H^2         : 5*log(x)/(8*x)
+  (aa')^2(a^2+a'^2) Box^2             : -5*log(x)/(2*x) + 5/(8*x)
+  (aa')^2(a^2+a'^2) H^2 Box           : 5*log(x)/(2*x) - 5/(4*x)
+  (aa')^2(a^2+a'^2) H^4               : 0
+  (aa')^2 H^2 Lap                     : 0
+  (aa')^2 Lap Box                     : 0
+  (aa')^2 Lap Box^2/H^2               : 0
+  (aa')(a^2+a'^2) H^2 Lap             : 0
+  (aa')(a^2+a'^2) Lap Box             : 0
+  (aa')(a^2+a'^2) Lap Box^2/H^2       : 0
+  (aa') Lap^2                         : 0
+
+== (5') alpha f_alpha with the corrected Table XI Total (units H^4/(4pi)^4) ==
+  (aa')^3 Box^3/H^2                   : log(x)/(3*x)
+  (aa')^3 Box^2                       : -20*log(x)/(3*x) - 35/(3*x)
+
+== (6) printed vs working-input assembly vs corrected, and classification ==
+  working inputs: printed Totals with c2(beta2) = -1/64 (rows' value, T17-1) and c1(eps3) = 0 (T17-4)
+  row  1 (aa')^3 Box^3/H^2                  [confirmed]
+      printed   : log(x)/(3*x)
+      working   : log(x)/(3*x)
+      corrected : log(x)/(3*x)
+  row  2 (aa')^3 Box^2                      [new + inherited]
+      printed   : -3*log(x)/(2*x)
+      working   : -13*log(x)/(6*x) + 1/(3*x)
+      corrected : -28*log(x)/(3*x) - 35/(3*x)
+      new assembly error (printed - working)      : 2*log(x)/(3*x) - 1/(3*x)
+      inherited (working - corrected, Totals fmt) : 43*log(x)/(6*x) + 12/x
+  row  3 (aa')^3 H^2 Box                    [inherited]
+      printed   : 25*log(x)/x - 3/(2*x)
+      working   : 25*log(x)/x - 3/(2*x)
+      corrected : 209*log(x)/(6*x) - 8/(3*x)
+      inherited (working - corrected, Totals fmt) : -59*log(x)/(6*x) + 7/(6*x)
+  row  4 (aa')^3 H^4                        [inherited]
+      printed   : -30*lnaa/x - 44*log(x)/x - 26/x
+      working   : -30*lnaa/x - 44*log(x)/x - 26/x
+      corrected : -35*log(x)/x + 107/(2*x)
+      inherited (working - corrected, Totals fmt) : -30*lnaa/x - 9*log(x)/x - 159/(2*x)
+  row  5 (aa')^2(a^2+a'^2) Box^3/H^2        [confirmed]
+      printed   : -log(x)/(6*x)
+      working   : -log(x)/(6*x)
+      corrected : -log(x)/(6*x)
+  row  6 (aa')^2(a^2+a'^2) Box^2            [inherited]
+      printed   : 7*log(x)/(6*x) - 1/(6*x)
+      working   : 7*log(x)/(6*x) - 1/(6*x)
+      corrected : 17*log(x)/(12*x) - 1/(6*x)
+      inherited (working - corrected, Totals fmt) : -log(x)/(4*x)
+  row  7 (aa')^2(a^2+a'^2) H^2 Box          [inherited]
+      printed   : log(x)/(3*x) + 5/(6*x)
+      working   : log(x)/(3*x) + 5/(6*x)
+      corrected : -11*log(x)/(3*x) - 23/(12*x)
+      inherited (working - corrected, Totals fmt) : 4*log(x)/x + 11/(4*x)
+  row  8 (aa')^2(a^2+a'^2) H^4              [new + inherited]
+      printed   : -4*log(x)/x - 7/(2*x)
+      working   : -4*log(x)/x + 7/(2*x)
+      corrected : 3*log(x)/x + 9/(2*x)
+      new assembly error (printed - working)      : -7/x
+      inherited (working - corrected, Totals fmt) : -7*log(x)/x - 1/x
+  row  9 (aa')^2 H^2 Lap                    [new + inherited]
+      printed   : lnaa*(9*log(x) + 20/x) + 4*log(x)/x - 14/x
+      working   : lnaa*(9*log(x) + 20/x) + 12*log(x) - 12/x
+      corrected : 16*log(x)/(3*x) + 25/(3*x)
+      new assembly error (printed - working)      : (-12 + 4/x)*log(x) - 2/x
+      inherited (working - corrected, Totals fmt) : lnaa*(9*log(x) + 20/x) + (12 - 16/(3*x))*log(x) - 61/(3*x)
+  row 10 (aa')^2 Lap Box                    [new + inherited]
+      printed   : 8*log(x)/(3*x) + 1/(3*x)
+      working   : -2*log(x)/(3*x) + 1/(3*x)
+      corrected : -10*log(x)/(3*x) + 1/(3*x)
+      new assembly error (printed - working)      : 10*log(x)/(3*x)
+      inherited (working - corrected, Totals fmt) : 8*log(x)/(3*x)
+  row 11 (aa')^2 Lap Box^2/H^2              [confirmed]
+      printed   : log(x)/(3*x)
+      working   : log(x)/(3*x)
+      corrected : log(x)/(3*x)
+  row 12 (aa')(a^2+a'^2) H^2 Lap            [new + inherited]
+      printed   : 12*lnaa/x + 22*log(x)/(3*x) - 67/(6*x)
+      working   : 12*lnaa/x - 4*log(x)/(3*x) - 41/(6*x)
+      corrected : -26*log(x)/(3*x) - 55/(3*x)
+      new assembly error (printed - working)      : 26*log(x)/(3*x) - 13/(3*x)
+      inherited (working - corrected, Totals fmt) : 12*lnaa/x + 22*log(x)/(3*x) + 23/(2*x)
+  row 13 (aa')(a^2+a'^2) Lap Box            [new + inherited + dropped log]
+      printed   : -11*log(x)/(3*x) + 2/(3*x)
+      working   : log(x)/x + 1/(2*x)
+      corrected : (6 + 14/(3*x))*log(x) + 49/(6*x)
+      new assembly error (printed - working)      : -14*log(x)/(3*x) + 1/(6*x)
+      inherited (working - corrected, Totals fmt) : -11*log(x)/(3*x) - 23/(3*x)
+      new, dropped y^0 logarithms                 : -6*log(x)
+  absent (aa')(a^2+a'^2) Lap Box^2/H^2      [new]
+      printed   : 0
+      working   : -log(x)/(6*x)
+      corrected : -log(x)/(6*x)
+      new assembly error (printed - working)      : log(x)/(6*x)
+  row 14 (aa') Lap^2                        [new + inherited + dropped log]
+      printed   : lnaa*(2*log(x) - 2/x) - log(x) + 16/(3*x)
+      working   : lnaa*(2*log(x) - 2/x) - log(x) - 4/(3*x)
+      corrected : -16*log(x) - 2/(3*x)
+      new assembly error (printed - working)      : 20/(3*x)
+      inherited (working - corrected, Totals fmt) : lnaa*(2*log(x) - 2/x) + 7*log(x) - 2/(3*x)
+      new, dropped y^0 logarithms                 : 8*log(x)
+
+== first-draft variants (printed inputs), keys agreeing with the printed table ==
+  V0 printed inputs           : 4 of 15
+  V2 c2(beta2) sign flipped   : 6 of 15
+  V4 s_N = -1                 : 0 of 15
+  W  working inputs           : 7 of 15
+  C  corrected inputs         : 3 of 15
+
+== (7) verdicts ==
+  (151) finite part                                   : confirmed as the localization of alpha on the printed Table XI Total; as alpha f_alpha it lacks the 1/y slot of the corrected Total (inherited from T17-5): extra (aa')^3 Box^2 [-6 ln x/x - 12/x]
+  Table VI row 1  (aa')^3 Box^3/H^2                   : confirmed
+  Table VI row 2  (aa')^3 Box^2                       : new (alpha's term omitted) + inherited (T16-10, T17-2, T17-5)
+  Table VI row 3  (aa')^3 H^2 Box                     : inherited (T16-10, T17-2, T17-3, T17-5)
+  Table VI row 4  (aa')^3 H^4                         : inherited (T16-10, T17-2, T17-3, T17-5; Table I T15-4)
+  Table VI row 5  (aa')^2(a^2+a'^2) Box^3/H^2         : confirmed
+  Table VI rows 6, 7 (aa')^2(a^2+a'^2) Box^2, H^2 Box : inherited (T17-1/T16-10, T17-3, T17-5); Table VI used the rows' value c2(beta2) = -1/64, not the misprinted Total
+  Table VI row 8  (aa')^2(a^2+a'^2) H^4               : new (sign of the 1/x term) + inherited (T16-10, T17-3, T17-5)
+  Table VI rows 9, 10, 12, 13, 14 (nabla^2)           : new (several slips; not reproducible by any Totals) + inherited
+  Table VI row 11 operator                            : typo: (aa')^2 Lap Box^2/H^2, printed (aa')^2 H^2 Lap Box^2
+  Table VI row 11 coefficient                         : confirmed (ln x/(3x) = corrected value; the first-draft discrepancy came from the spurious (1/y)^(D-1) term of the Table XIX Total, T17-4)
+  missing row (aa')(a^2+a'^2) Lap Box^2/H^2           : new (row omitted; corrected value -ln x/(6x))
+  dropped y^0 logarithms of f_delta, f_zeta           : new: Table VI misses delta[(3/128) ln y] + zeta[-(1/32) ln y] (H^4/pi^4); rows 13, 14 gain +6 ln x and -8 ln x
+  12 ln x of Table I                                  : omitted from row 9 (assembly slip); moot, the corrected Table I has no such term (T15-4)
+  relative sign normal part / Table I                 : confirmed: Table VI uses +kappa^2 sum X f_X, the sign of the tables (T16-6)
+
+== corrected_outputs() ==
+  tableVI_corrected_repR: {"(aa')^3 Box^3/H^2": log(x)/(3*x), "(aa')^3 Box^2": -28*log(x)/(3*x) - 35/(3*x), "(aa')^3 H^2 Box": 209*log(x)/(6*x) - 8/(3*x), "(aa')^3 H^4": -35*log(x)/x + 107/(2*x), "(aa')^2(a^2+a'^2) Box^3/H^2": -log(x)/(6*x), "(aa')^2(a^2+a'^2) Box^2": 17*log(x)/(12*x) - 1/(6*x), "(aa')^2(a^2+a'^2) H^2 Box": -11*log(x)/(3*x) - 23/(12*x), "(aa')^2(a^2+a'^2) H^4": 3*log(x)/x + 9/(2*x), "(aa')^2 H^2 Lap": 16*log(x)/(3*x) + 25/(3*x), "(aa')^2 Lap Box": -10*log(x)/(3*x) + 1/(3*x), "(aa')^2 Lap Box^2/H^2": log(x)/(3*x), "(aa')(a^2+a'^2) H^2 Lap": -26*log(x)/(3*x) - 55/(3*x), "(aa')(a^2+a'^2) Lap Box": 6*log(x) + 14*log(x)/(3*x) + 49/(6*x), "(aa')(a^2+a'^2) Lap Box^2/H^2": -log(x)/(6*x), "(aa') Lap^2": -16*log(x) - 2/(3*x)}
+  tableVI_canonical_rep: {"(aa')^3 Box^2": 8*log(x)/x - 5/(4*x), "(aa')^3 H^2 Box": -17*log(x)/x + 11/(2*x), "(aa')^3 H^4": 12*log(x)/x - 6/x, "(aa')^3 Box^3/H^2": -5*log(x)/(4*x), "(aa')^2(a^2+a'^2) Box^3/H^2": 5*log(x)/(8*x), "(aa')^2(a^2+a'^2) Box^2": -5*log(x)/(2*x) + 5/(8*x), "(aa')^2(a^2+a'^2) H^2 Box": 5*log(x)/(2*x) - 5/(4*x)}
+  canonical_form_units_kappa2H8_over_(4pi)^4_times_aa: {'pp': -384/y**3 + 3840/y**4, 'ps': -1920/y**4, 'ss': 0}
+  closed_form: -iM~^2_kin|_{x != x', D=4} = -(kappa^2 H^8/(4 pi)^4) [ 384 (aa')^3/y^3 + 1920 (aa')^2 (a-a')^2/y^4 ] = -(kappa^2 H^2/(4 pi)^4) [ 384/Dx^6 + 1920 Deta^2/Dx^8 ],  Dx^2 = |x-x'|^2 - Deta^2
+  dropped_logs_H4_over_pi4: {'delta': '3/128 ln y', 'zeta': '-1/32 ln y'}
+  eq151_alpha_finite_corrected: {"(aa')^3 Box^3/H^2": log(x)/(3*x), "(aa')^3 Box^2": -20*log(x)/(3*x) - 35/(3*x)}

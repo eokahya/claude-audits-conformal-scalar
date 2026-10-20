@@ -1,0 +1,141 @@
+\documentclass[11pt]{report}
+\usepackage[a4paper,margin=24mm]{geometry}
+\input{macros.tex}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,hypertexnames=false]{hyperref}
+\numberwithin{equation}{chapter}
+\setcounter{tocdepth}{1}
+\makeatletter % room for three-digit page numbers in the table of contents
+\renewcommand\@pnumwidth{2.2em}\renewcommand\@tocrmarg{3.2em}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.1em}} % room for section numbers such as 11.12
+\makeatother
+% links from the summary chapter to the task sections (anchors are set in the chNN files)
+% integration: boxes that start right below a chapter heading must be able to break across pages
+\tcbset{breakable}
+\newcommand{\tk}[1]{\hyperref[task:#1]{#1}}
+% script names (break at underscores)
+\newcommand{\scr}[1]{\nolinkurl{#1}}
+\title{\textbf{Auditing quantum gravity corrections\\ to a conformally coupled scalar on de Sitter}\\[6pt]
+\large Step-by-step derivation notes}
+\author{Emre Onur Kahya\\[2pt]\small (calculations carried out and checked with Claude Opus 5.5, Anthropic)}
+\date{October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+These notes record a blind, step-by-step re-derivation of three papers by S.~Boran, E.\,O.~Kahya and S.~Park on the one-loop
+quantum gravity correction to a conformally coupled scalar on a de Sitter background:
+the conformal--conformal part of the self-mass-squared (arXiv:1409.7753, \PA), its kinetic--kinetic and kinetic--conformal parts
+(arXiv:1704.05880, \PB), and the Schwinger--Keldysh late-time mode function (arXiv:1708.01831 = Phys.\ Rev.\ D \textbf{96}, 105003 (2017), \PC),
+together with its Erratum, Phys.\ Rev.\ D \textbf{98}, 029903(E) (2018).
+The calculation was split into 33 tasks, done in paper order, each re-deriving the printed equations from their inputs (never from the target),
+keeping the dimension $D$ general wherever the papers do, and checking every step with independent symbolic or numerical code.
+Corrections found in one task were passed forward through a ledger. Twelve global tests, with engines written for the tests, followed; all
+passed and none overturned a ledger entry.
+The building blocks are right: the Feynman rules, the graviton propagator and its coincidence limits, the conformal 4-point term and
+the Schwinger--Keldysh key integrals. The later steps are not. At $D=4$ the conformal--conformal 3-point kernel of \PA{} has no nonlocal part,
+so its finite nonlocal table and its finite local $9/40$ term are artifacts; the nonlocal tables, the cross coupling and the final
+weights of \PB{} are wrong; and the secular growth claimed in \PC{} does not survive. With the corrected self-mass the only late-time effect is
+a de Sitter mass shift whose size is set by the free finite counterterm $c_3$; it vanishes if one demands that gravity induce no mass.
+The notes list 43 substantive errors, 19 finite errors absorbed by counterterms, 73 typographical errors, 14 conventions and the status of each
+Erratum item, and state which checks are analytic, which are numerical at sample points, and what was not checked.
+\end{abstract}
+\tableofcontents
+
+\chapter*{How to read these notes}
+\addcontentsline{toc}{chapter}{How to read these notes}
+\label{ch:howto}
+
+\section*{The papers and their labels}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{\PA}: S.~Boran, E.\,O.~Kahya, S.~Park, \emph{Quantum gravity corrections to the conformally coupled scalar self-mass-squared on
+de Sitter background} (the conformal--conformal part), arXiv:1409.7753v2.
+\item \textbf{\PB}: the same authors, \emph{Quantum gravity corrections to the conformally coupled scalar self-mass-squared on de Sitter II:
+kinetic-conformal cross terms} (the kinetic--kinetic and kinetic--conformal parts), arXiv:1704.05880v3.
+\item \textbf{\PC}: the same authors, \emph{One loop corrected conformally coupled scalar mode equations during inflation}, arXiv:1708.01831v3
+$=$ Phys.\ Rev.\ D \textbf{96}, 105003 (2017).
+\item \textbf{Erratum E}: Phys.\ Rev.\ D \textbf{98}, 029903(E) (2018), to \PC. \PC{} v3 already contains all five Erratum items, so \eqE{6}, \eqE{7} are
+identical to \eqC{56}, \eqC{58}. All statements about \PC{} refer to v3. The 2017 print of \PC{} was not available.
+\end{itemize}
+An equation $(n)$ of \PA{} is written \eqA{n}, of \PB{} \eqB{n}, of \PC{} \eqC{n} and of the Erratum \eqE{n}. Tables keep the papers' Roman numerals
+(``A Table IV'', ``B Table X'', ``C Table IX''). When we display our own derivation of a numbered equation we tag it with the same number;
+a prime, e.g.\ (A.114$'$), marks a result that differs from the print.
+
+\paragraph{Prior work.} The three papers build on the minimally coupled case, treated by E.\,O.~Kahya and R.\,P.~Woodard in
+Phys.\ Rev.\ D \textbf{76}, 124005 (2007) [``KW07''] and Phys.\ Rev.\ D \textbf{77}, 084012 (2008) [``KW08''], with the same gauge, propagators and techniques. Those two papers were audited
+earlier by the same method (E.\,O.~Kahya, \emph{Auditing a quantum gravity calculation with an AI model: corrected scalar self-mass and unchanged
+late-time mode functions during inflation}, submitted to arXiv (2026)).\footnote{Repository: \url{https://github.com/eokahya/claude-audits-quantum-gravity}.}
+Results verified there are reused and cited, not re-derived; each task checks explicitly whether the errors found in KW07 were inherited.
+
+\section*{Frames, signs and units}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Frame.} \PA{} and \PB{} compute the kernel $\tilde M^2$ of the rescaled field $\tilde\phi=a^{D/2-1}\phi$ on
+$\tilde g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}$, with free propagator $(aa')^{D/2-1}F(y)$. The physical kernel is
+$M^2=(aa')^{D/2-1}\tilde M^2$ ($aa'\tilde M^2$ at $D=4$), with measure $d^Dx'$ in both frames, and modes map as $u=a^{1-D/2}\tilde u$
+($u_{\rm CC}=\tilde u/a$ at $D=4$). \PC{} works consistently in the rescaled frame. Conformal coordinates, $a=-1/(H\eta)$, and the de Sitter length
+function $y(x;x')$ follow the papers; $x\equiv y/4$.
+\item \textbf{Definition sign.} Throughout,
+\[
+-i\tilde M^2(x;x')=\Big\langle\frac{i\delta S_3}{\delta\tilde\phi(x)}\,\frac{i\delta S_3}{\delta\tilde\phi(x')}\Big\rangle_0
++\Big\langle\frac{i\delta^2S_4}{\delta\tilde\phi(x)\,\delta\tilde\phi(x')}\Big\rangle_0 ,
+\]
+and the effective field equation is
+\[
+\partial^2\tilde\phi(x)-\int d^Dx'\,\tilde M^2(x;x')\,\tilde\phi(x')=0\qquad\text{\eqC{9}},
+\]
+with both vertex orderings for mixed products. Counterterm vertices are \emph{added}: $c_1=-d_1+\Delta c_1$, $c_2=-d_2+(D-2)d_1+\Delta c_2$,
+$c_{3,4}=-d_{3,4}+\Delta c_{3,4}$. KW07's overall sign error (its printed $-iM^2$ is $-1$ times its own definition) is \emph{not} inherited by \PA--\PC.
+\item \textbf{Couplings.} $\kappa^2=16\pi G$; the conformal cubic vertex has $\tilde\kappa=(D-2)\kappa/(8(D-1))\to\kappa/12$; the exchange prefactors are
+$-4\tilde\kappa^2$ (conformal--conformal), $\kappa\tilde\kappa$ (cross) and $\kappa^2$ (kinetic--kinetic); at $D=4$, $\kappa\tilde\kappa=\kappa^2/12$ and
+$4\tilde\kappa^2=\kappa^2/36$.
+\item \textbf{Units.} $K=H^{D-4}/(4\pi)^{D/2}$ for the divergent coefficients $d_i$; $H^4/(4\pi)^4$ for nonlocal tables; $\lambda=\ln x/x$, $\omega=1/x$;
+$U=H^{2D-4}\pi^{-D}\Gamma(D/2-1)^2$ for the Totals of the appendix tables. Results are exact in $D$ unless ``at $D=4$'' is stated.
+\item \textbf{Representations.} The external operators of the nonlocal tables are linearly dependent, so single rows and single Totals depend on how a
+kernel is written (``representation'': \PA's bookings V5 or V5b; kinetic R or canonical; cross R2, R3 or canonical). Kernels at $x\neq x'$ do not.
+\end{itemize}
+
+\section*{Labels and classification}
+Every statement carries one of four labels: \tP{} given in the paper; \tD{} derived here; \tA{} assumption or convention; \tC{} independent check
+(by symbolic or numerical code unless the text says it is a hand check). Code checks are always kept separate from the analytic derivation, and a printed
+target is never used as input (earlier printed equations may be, and the text says so). Every discrepancy is classified as
+\texttt{typo}, \texttt{absorbable} (finite and of counterterm form), \texttt{substantive}, \texttt{convention}, \texttt{fixed-by-erratum} or \texttt{erratum-wrong}.
+Results are shown in green \emph{result} boxes and discrepancies in red \emph{discrepancy} boxes.
+
+\section*{Method: a sequential pass with a corrections ledger}
+The audit was blind: nobody indicated where errors were. It ran in two stages.
+\begin{enumerate}[leftmargin=18pt,itemsep=2pt]
+\item \textbf{Sequential pass, tasks T01--T33}, in paper order (Chapters~\ref{ch:ch01}--\ref{ch:ch10}). Each task re-derived its printed equations from
+their inputs, by hand and with independent code, compared with the print, and wrote its corrections into a ledger. Later tasks used the
+\emph{corrected} outputs of earlier ones; each task section states what it inherited. The ledger has 169 entries.
+\item \textbf{Global tests, G01--G12} (Chapter~\ref{ch:ch11}): pointwise tests of whole tables against direct evaluations of the kernels, divergence and
+counterterm consistency, the flat-space limit, Ward identities, the $\ln(aa')$ sector, hidden contact terms, an independent late-time engine, the sign and
+normalization ledger, and the propagation of all corrections to the late-time mode function. G05, G06, G08 and G11 share no code with the tasks.
+\end{enumerate}
+Parallelism was kept low: tasks ran one after the other, each starting from the ledger left by its predecessors.
+Most task sections open with a summary box (what was derived, what was confirmed, what is new, what is inherited), and every task section has a
+``Calculation record'' at or near its end; each global test has a verdict subsection near its end (and, for some, a list of its code).
+The task sections were written during the sequential pass, so a task section reports the state of knowledge at that point; where a later task or a
+global test refined an entry, Chapter~\ref{ch:summary} gives the final status.
+
+\section*{Where the code is}
+Each task and test has a folder \texttt{code/Txx/} or \texttt{code/Gxx/} next to these notes, with standalone Python scripts (sympy and mpmath only),
+a \texttt{README.md}, and the stored output of each script in \texttt{expected\_output/}. Each script's docstring states its purpose, the equations it
+checks, the method, the expected result and the runtime. Script names quoted in the text refer to the folder of the task or test where they appear.
+
+\section*{Where the findings are}
+Chapter~\ref{ch:summary} collects all findings with fixed identifiers: 43 substantive errors (S1--S43), 19 absorbable ones (B1--B19), the Erratum
+items (Table~E), 73 typographical errors (C1--C73), conventions and clarifications (K1--K19), the results confirmed as printed, the corrected late-time
+mode function, the limitations of the checks, and a summary for non-experts. Each item names the tasks and tests where it is derived; the
+identifiers there are linked to the corresponding sections.
+
+\input{ch01_foundations.tex}
+\input{ch02_paperA_fourpoint_threepoint.tex}
+\input{ch03_paperA_derivative_extraction.tex}
+\input{ch04_localization_counterterms.tex}
+\input{ch05_paperA_local_renormalized.tex}
+\input{ch06_paperB_kinetic.tex}
+\input{ch07_paperB_cross.tex}
+\input{ch08_paperB_renormalization.tex}
+\input{ch09_paperC_mode_equation.tex}
+\input{ch10_paperC_late_time.tex}
+\input{ch11_global_tests.tex}
+\input{summary_chapter.tex}
+\end{document}

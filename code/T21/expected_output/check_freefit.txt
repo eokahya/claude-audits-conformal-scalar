@@ -1,0 +1,13 @@
+(3A): printed atoms 35, equations 182, rank M = 27, rank [M|b] = 28
+      with 23 candidate atoms added (from the derived rows): rank 39, 39
+      added atoms needed, k = 1: none
+      added atoms needed, k = 2: [[('gamma2', 'y*F1*A2'), ('gamma2', 'y**2*F1*A2')]]
+      with these two atoms, printed coefficients changed k = 0: none
+      with these two atoms, printed coefficients changed k = 1: none
+      with these two atoms, printed coefficients changed k = 2: none
+      with these two atoms, printed coefficients changed k = 3: none
+      with these two atoms, printed coefficients changed k = 4: none
+(4A): printed atoms 102, equations 280, rank M = 68, rank [M|b] = 68
+      repair by changing k = 1 atoms: none
+      repair by changing k = 2 atoms: none
+      (k = 3 not run; use --full; result of the full run: none)

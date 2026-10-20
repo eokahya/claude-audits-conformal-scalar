@@ -1,0 +1,17 @@
+== (a) Euler-Lagrange variation of (21), explicit components, D = 3 ==
+  (21) == L_K3c + L_K3d with L_K3c = +kappa/2 dphi dphi h^{mn}, L_K3d = -kappa/4 (dphi)^2 h : True
+  dS_K3c/dphi == -kappa d_mu(d_nu phi h^{mu nu}) : True
+  dS_K3d/dphi == +(kappa/2) d_mu(d^mu phi h)      : True
+== (b) plane waves: outer derivative = total momentum, inner = scalar momentum ==
+  dS_K3/dphi on plane waves == -[kappa P_mu Q_nu eps^{mu nu} - kappa/2 (P.Q) eps] : True
+== (c) index algebra (13)+(21) -> (22), D = 3, generic within-pair-symmetric X ==
+  <i dS/dphi(x) i dS/dphi(x')> == printed (22)                         : True
+  (c,c) product == (22) term 2 ; (c,d) == term 1 ; (d,c) == term 4 ; (d,d) == term 3 : True True True True
+  KW07 (I.46) with W -> 1 == printed (22)                                : True
+  term map (22)_1,2,3,4 == (I.46)_3,1,4,2 (W -> 1)                         : True
+== (d) normalization of (13): zero-dimensional Gaussian model ==
+  d^2(i Gamma_1)/dPhi^2 = a_*b_*g**2    <i dS/dphi i dS/dphi>_0 = a_*b_*g**2    equal: True
+== (e) outer-leg rule with test functions (1D toy, exact integrals) ==
+  Gateaux d^2(i Gamma)/de1 de2 = -0.108298663514668
+  rule int f1 [d d' W] f2      = -0.108298663514668   equal: True
+  one outer leg with + sign    = 0.108298663514668   equal: False

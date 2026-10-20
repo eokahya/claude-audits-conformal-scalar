@@ -1,0 +1,45 @@
+a_0 closed form vs (46)                                                True
+b_0 closed form vs (47)                                                True
+c_0 closed form vs (48)                                                True
+a_1 closed form vs (46)                                                True
+b_1 closed form vs (47)                                                True
+c_1 closed form vs (48)                                                True
+a_2 closed form vs (46)                                                True
+b_2 closed form vs (47)                                                True
+c_2 closed form vs (48)                                                True
+a_3 closed form vs (46)                                                True
+b_3 closed form vs (47)                                                True
+c_3 closed form vs (48)                                                True
+a_4 closed form vs (46)                                                True
+b_4 closed form vs (47)                                                True
+c_4 closed form vs (48)                                                True
+a1 = D(D-2)/(2(D-4))                                                   True
+a2 = D(D+2)(D-2)/(8(D-6))                                              True
+b1 = (D-2)/2                                                           True
+c1 = (D-6)/2                                                           True
+c2 = (D-8)(D-2)/8                                                      True
+a1 - c1 = 4(D-3)/(D-4)                                                 True
+a2 - c2 = 2(D-2)(D-3)/(D-6)                                            True
+Q[y^s] = q(s) y^{s+h}                                                  True
+I[F'X'][y^s] = j(s) y^{s+h-1}                                          True
+q_0 = -(D-2)/(8(D-1))                                                  True
+q_1 = (D-2)(4-D)/(8(D-1)(D-3))                                         True
+j_0 = -(D-2)^2/(4(D-1))                                                True
+j_1 = (4-D)/4                                                          True
+j_2 = (D-2)(D-6)/(4(3-D))                                              True
+alpha (1/y)^{D-2} = 0                                                  True
+alpha (1/y)^{D-3} = -(D-2)/(16(D-3))                                   True
+beta1 (1/y)^{D-1} = 0                                                  True
+beta1 (1/y)^{D-2} = -(D-1)/2                                           True
+beta1 (1/y)^{D-3} = -(D-2)^2(D-1)/(8(D-3))                             True
+beta1 integer-part 1/y at D=4 = +3/4                                   True
+beta1 total 1/y at D=4 = -3/4                                          True
+beta2 weight of I[F'A'] = 8(D-1)                                       True
+beta2 weight of I[F'C'] = 0                                            True
+beta2 (1/y)^{D-1} = -(D-2)^2/8                                         True
+beta2 (1/y)^{D-2} = -D(D-1)(D-2)/64                                    True
+delta weights 12/(D-3), 8, (12-8D)/(D-3)                               True
+delta (1/y)^{D-2} = 0                                                  True
+delta bracket = 32(D-1)(D-3)                                           True
+delta (1/y)^{D-3} = -(D-2)/(32(D-3))                                   True
+ALL HAND FORMULAS VERIFIED: True

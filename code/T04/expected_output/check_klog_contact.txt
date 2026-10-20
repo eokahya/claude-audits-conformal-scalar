@@ -1,0 +1,9 @@
+(a) f(eta)+g(eta') through the four terms of (26), per tensor factor: {'A': [True, True, True, True], 'B': [True, True, True, True], 'C': [True, True, True, True]}
+    through the four structure types of (66): {'d0^2 d0p^2': True, 'nabla^4': True, 'nabla^2 (d0^2 + d0p^2)': True, 'nabla^2 d0 d0p': True}
+    but d0^2 [f(eta)+g(eta')] = Derivative(f(x0), (x0, 2)) (nonzero)
+(b) F^(j)(y) = c_j y^(1-D/2-j): ['y^(1 - D/2)', 'y^(-D/2)', 'y^(-D/2 - 1)', 'y^(-D/2 - 2)', 'y^(-D/2 - 3)']
+    |F|, |d0 d0' F|, |d0^2 d0'^2 F| as x' -> x (eps = 1e-1, 1e-2, 1e-3), spacelike approach:
+      D = -5: [('5.825e-10', '1.812e-7', '0.0002144'), ('5.234e-17', '1.546e-12', '1.848e-7'), ('5.179e-24', '1.529e-17', '1.828e-10')]
+      D = 7/2: [('95.25', '2.304e+4', '4.907e+7'), ('3082.0', '7.476e+7', '1.591e+13'), ('9.768e+4', '2.369e+11', '5.043e+18')]
+    -> the coincidence values vanish where Re D is small enough (D = -5) and diverge near D = 4:
+       their dimensionally regulated value is the analytic continuation of 0, i.e. 0.

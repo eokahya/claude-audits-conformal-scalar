@@ -1,0 +1,789 @@
+% =====================================================================================
+% T10: Counterterms for the rescaled field and the allowed local structures (A, B, C)
+% SEQUENTIAL PASS (uses the corrected outputs of T01, T02, T09; ledger entries T01-1..T09-2)
+% Paper A = arXiv:1409.7753v2, Eqs. (92)-(103), pp. 11-12 (uses in (119), (123), (128)-(129))
+% Paper B = arXiv:1704.05880v3, Eqs. (131)-(136), pp. 18-19 (uses in (151), (171)-(174))
+% Paper C = arXiv:1708.01831v3, Eq. (10), p. 2 (uses in (11), (34)-(43))
+% Code: code/T10/
+% =====================================================================================
+\providecommand{\tqp}{\tilde\phi}
+\providecommand{\tqO}{\mathcal{O}}
+\providecommand{\tqT}{\mathsf{T}}
+\providecommand{\tqS}[1]{\mathsf{S}_{#1}}
+\providecommand{\tqsim}{\mathrel{\simeq}}
+\providecommand{\tqok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+\providecommand{\tqno}{\textcolor{tagC}{\ensuremath{\times}}}
+\providecommand{\tqV}{\mathcal{V}}
+\providecommand{\tqxiR}{\xi\hat R}
+\providecommand{\tqM}{\tilde M}
+
+\section{T10: Counterterms for the rescaled field and the allowed local structures (A, B, C)}
+\label{sec:T10}
+
+\subsection{Goal and inputs}
+\label{sec:T10-goal}
+
+\paragraph{Goal.}
+Construct, for the conformally coupled (CC) scalar, the complete set of one-loop counterterms in the gauge of
+\eqA{35} (which is not de Sitter invariant), written for the rescaled field $\tqp=a^{D/2-1}\varphi$ exactly in $D$.
+Derive their vertices and the list of local $\delta$-structures that a divergence may have.
+Fix the sign with which counterterm vertices enter $-i\tqM^2$. The targets are:
+\begin{itemize}[itemsep=1pt]
+\item \PA\ \eqA{92} (completeness of the invariant list; the CC scalar has no shift symmetry), \eqA{93} exactly in $D$,
+\eqA{94}--\eqA{96} as literal second variations, \eqA{97}--\eqA{101} (cited from \KW), \eqA{102}--\eqA{103};
+\item \PB\ \eqB{131}--\eqB{136}, including the claim after \eqB{134} that \eqB{132} corrects \eqA{94} and \KW\ (130);
+\item \PC\ \eqC{10};
+\item the list of allowed $\delta$-structures (in particular $Ha\partial_0\square\delta^D$ and $H^3a\partial_0\delta^D$);
+\item whether counterterm vertices are added or subtracted, as needed by \eqA{128}, \eqB{171}--\eqB{172} and \eqC{40}--\eqC{41}.
+\end{itemize}
+All printed values below were read from page renders (150--400\,dpi) of arXiv v2 (A), v3 (B) and v3 (C).
+In this pass the following pages were re-rendered and re-read: \PA\ pp.~3, 11, 12, 17; \PB\ pp.~18, 19, 28, 29; \PC\ pp.~2, 5, 6.
+\PC\ v3 already contains the Erratum; \eqC{10} is not affected by it.
+
+\paragraph{Inputs (corrected inputs of the sequential pass).}
+\begin{itemize}[itemsep=1pt]
+\item \tP\ \eqA{3}: $\mathcal L=-\tfrac12\partial_\mu\phi\partial_\nu\phi g^{\mu\nu}\sqrt{-g}-\tfrac{D-2}{8(D-1)}\phi^2R\sqrt{-g}+\ldots$,
+so $\xi=\tfrac{D-2}{4(D-1)}$. \eqA{4}, \eqA{31}: $\hat g_{\mu\nu}=a^2\eta_{\mu\nu}$, $a=-1/(H\eta)$, $\partial_0a=Ha^2$,
+$\hat R=D(D-1)H^2$; text before \eqA{93}: $\hat R_{\mu\nu}=(D-1)H^2\hat g_{\mu\nu}$.
+Hence $\tqxiR=\tfrac{D(D-2)}4H^2$.
+\item \tP\ \eqA{7} with $\Omega=a$ and \eqA{16}: $\varphi=a^{(2-D)/2}\tqp$, i.e.\ $\tqp=a^{s}\varphi$ with $s\equiv\tfrac D2-1$
+(exact in $D$; the text before \eqA{93} writes the $D=4$ form $\tqp=a\varphi$). In the rescaled frame indices are moved with $\eta$.
+\item \tP\ \eqA{62} = \eqB{55}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2=a^{-D}\partial_\mu(a^{D-2}\eta^{\mu\nu}\partial_\nu)$,
+confirmed by T02 (corrected output 3), together with $a^D(\square-\tqxiR)(a^{1-D/2}\tqp)=a^{D/2-1}\partial^2\tqp$.
+\item \tP\ \eqA{13}, \eqA{14} (= \eqB{13}) and Fig.~1 of \PA. By \eqA{16} the field in these definitions is the \emph{rescaled} field, so they define
+\begin{equation*}
+-i\tqM^2_{\rm 3pt}(x;x')=\Big\langle i\frac{\delta S}{\delta\tqp(x)}\,i\frac{\delta S}{\delta\tqp(x')}\Big\rangle_0,\qquad
+-i\tqM^2_{\rm 4pt}(x;x')=\Big\langle i\frac{\delta^2S}{\delta\tqp(x)\delta\tqp(x')}\Big\rangle_0 ,
+\end{equation*}
+and Fig.~1 adds the counterterm diagram to the two primitive diagrams with a ``$+$''.
+\item \tD\ (T01, corrected output 4) The rescaled-frame effective action and field equation:
+$\tilde\Gamma=\tilde S-\tfrac12\!\int\!\!\int\tqp\tqM^2\tqp'$ and $\partial^2\tqp-\int d^Dx'\,\tqM^2\tqp'=0$ (= \eqC{9}).
+This replaces the printed \eqA{2} = \eqB{1}, which lacks $\sqrt{-g}$ on the $R\phi$ term (ledger T01-2a) and is the physical-frame form
+with kernel $M^2=(aa')^{D/2-1}\tqM^2$ (ledger T01-2c). It is used only for the sign of the counterterm insertion.
+\item \tP\ The printed counterterm Lagrangians \eqA{93}, \eqA{102} (= \eqB{131}, \eqB{135} = \eqC{10}) are inputs of the literal
+second variations (their exact-$D$ form is itself a target). With $\Delta\mathcal L=\kappa^2\sum_ic_iP_i$:
+\begin{equation}
+P_1=\tfrac12a^2(\square\tqp)^2,\quad P_2=-\tfrac12H^2\eta^{\mu\nu}\partial_\mu\tqp\,\partial_\nu\tqp,\quad
+P_3=\tfrac12H^4a^2\tqp^2,\quad P_4=-\tfrac12H^2\nabla\tqp\cdot\nabla\tqp .
+\label{eq:T10-P}
+\end{equation}
+($c_4$ is missing in \eqA{102} and \eqB{135}; it is present in \eqC{10}.)
+\item \tP\ Prior verified work, cited and not re-derived: the \KW\ symmetry analysis (I.126)--(I.145), audited in
+\texttt{claude-audits-quantum-gravity}, Ch.~7, Tasks 14--15 (findings D17, C14; scripts \texttt{check\_126\_135.py},
+\texttt{check\_136\_145.py}). Reused: the residual symmetries of the gauge \eqA{35} = \KW\ (I.15) (spatial translations,
+rotations, dilatation; the spatial special conformal transformations are broken); the form
+$\mathcal L_{\rm ct}=\kappa^2a^DQ(a^{-1}\partial_0,a^{-1}\partial_i,H)[\varphi,\varphi]$ of an admissible counterterm; the
+shift-symmetric basis $B_1,\ldots,B_5$; the flat-space-limit argument; the vertex $i\alpha_1\kappa^2a^D\square^2\delta^D$ of
+$\tfrac12\alpha_1\kappa^2a^D(\square\varphi)^2$ (\KW\ (I.130)); \KW\ adds its counterterm vertices, $\alpha_i=-\beta_i+\Delta\alpha_i$
+(prior audit, Ch.~8).
+\item \tA\ As in the \KW\ audit: dimensional regularization preserves the residual symmetries; the divergences are polynomial
+in $H$; for the one-loop self-mass only the part of a counterterm without graviton legs is needed, so the metric is set to
+$\hat g$.
+\end{itemize}
+
+\paragraph{Notation.}
+$\partial^2\equiv\eta^{\mu\nu}\partial_\mu\partial_\nu=-\partial_0^2+\nabla^2$; $\tqT\equiv a^{-1}\partial_0$;
+$\tqsim$ means equal up to a total derivative.
+A kernel $K(x,x')=\mathcal K_x\delta^D(x-x')$ is identified with the operator $\mathcal K$ (all factors of $a$ to the left).
+The structures are
+\begin{equation}
+\begin{gathered}
+\tqS1=a^2\square^2,\quad \tqS2=H^2a^2\square,\quad \tqS3=H^4a^2,\quad \tqS4=H^2\nabla^2,\quad
+\tqS5=Ha\partial_0\square,\quad \tqS6=H^3a\partial_0,\\
+\tqS7=\nabla^2\square,\quad \tqS8=a^{-2}\nabla^4,\quad \tqS9=Ha^{-1}\partial_0\nabla^2 .
+\end{gathered}
+\label{eq:T10-S}
+\end{equation}
+$\tqS1$--$\tqS6$ are the structures named in the task. With $\tqS7$--$\tqS9$ they exhaust the operators of the form
+$a^2\times$[a rotation-invariant operator of mass dimension four built from $\tqT$, $a^{-1}\partial_i$ and $H$], once
+$\partial_0^2$ has been eliminated through $\square$ (Sec.~\ref{sec:T10-allowed}).
+For a quadratic action, $\tqV[\,\cdot\,]$ denotes its vertex operator:
+$\delta^2S/\delta\tqp(x)\delta\tqp(x')=\tqV_x\delta^D(x-x')$.
+
+% -------------------------------------------------------------------------------------
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T10-seq}
+This chapter belongs to the sequential pass. Each task uses the corrected results of the earlier tasks wherever they differ
+from the print, reports the errors it finds, and continues with its own corrected result. The ledger handed to T10 holds the
+entries T01-1, T01-2a--c, T02-1--4, T09-1 and T09-2.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inputs affected by the ledger: none in value.} Two entries change how an input is read.
+\begin{itemize}[itemsep=1pt]
+\item T01-2c (frame). The definitions \eqA{13}, \eqA{14} are for $\tqp$ and $\tqM^2$. Counterterm vertices are therefore second
+variations with respect to $\tqp$, which is what the draft computed. The physical-frame kernel follows from $M^2=(aa')^{D/2-1}\tqM^2$,
+and the $\tqp$-vertex of a counterterm written for $\varphi$ is $(aa')^{1-D/2}$ times its $\varphi$-vertex (used in Step~5).
+\item T01-2a (missing $\sqrt{-g}$ in \eqA{2}). The insertion sign was read from \eqA{2} in the draft; it is now read from
+\eqC{9} / T01 (4) in the rescaled frame. The sign of the $\int M^2\phi'$ term is the same, so the result is unchanged.
+\end{itemize}
+T02 (corrected output 3) confirms the $\square$ of \eqA{62} and the conformal identity that T10 uses. T02-1 concerns \eqB{29},
+which T10 does not use. T09-1 and T09-2 concern \eqA{114} = \eqB{147}, which T10 does not use. T09 (corrected outputs 3, 5),
+\ie\ \eqA{115}--\eqA{116} and the wrong last two terms of \eqA{119}, enter only as comparisons, and they agree with the T10
+images (Step~5). Code: \texttt{printed\_inputs.LEDGER\_STATUS}; \texttt{assemble(CORRECTED\_INPUTS)} equals
+\texttt{assemble(INPUTS)} (\texttt{derived.py}).
+\item \textbf{Inherited errors: none counted.} The missing $\sqrt{-g}$ in \eqA{2}, \eqB{1} (T01-2a) and the unstated frame of $M^2$
+(T01-2c) recur in the inputs, but no T10 value depends on them.
+\item \textbf{New errors found in this step} (details in the steps below; ledger labels T10-1 to T10-9):
+\begin{itemize}[itemsep=1pt]
+\item T10-1, \eqA{92}: the invariant list is incomplete (typo; no effect).
+\item T10-2, \eqA{93} = \eqB{131} = \eqC{10}: $\Delta\mathcal L_1$ is not the rescaled image of $\sqrt{-g}(\square\varphi)^2$ and is not
+de Sitter invariant. $\Delta\mathcal L_2$ is not the image of its parent invariant alone. The printed set still spans the full counterterm
+space (convention).
+\item T10-3, \eqA{94}: the $c_1$ vertex is incomplete (absorbable; corrected by the authors in \eqB{132}).
+\item T10-4, \eqA{95} = \eqB{133}: the $c_2$ vertex lacks $(D-2)H^3a\partial_0\delta^D$ (substantive).
+\item T10-5: the classification of $Ha\partial_0\square\delta^D$ and $H^3a\partial_0\delta^D$ as ``non-permitted'' (\PA) or as signs of an
+error (\PB) is wrong. Both are counterterm structures under two symmetry relations (substantive; same root as T10-4).
+\item T10-6, \eqA{128} with \eqA{123}, \eqA{129}: requires subtracted vertices, contrary to the definition (convention).
+\item T10-7: \PB's remark that \KW\ (130) has the same mistake is wrong (typo).
+\item T10-8, \eqA{102} = \eqB{135}: $c_4$ is missing (typo).
+\item T10-9: notational typos, namely \eqA{99} $x'^i=kx^j$, ``$i\delta\Delta S$'' for $i\delta^2\Delta S$ in all printed vertices, and $\tqp=a\varphi$ (the $D=4$ form)
+before \eqA{93}.
+\end{itemize}
+\item \textbf{Adversarial re-check in this pass.} The printed equations were re-read from new renders. Every hand derivation of
+Steps~1--7 was redone. A new script, \texttt{check\_10\_sequential.py}, re-derives the key results by an independent route.
+It shares no code with the other T10 scripts: plane waves in space ($\nabla^2\to-k^2$), so that every operator is a
+differential operator in $\eta$, with $a'=Ha^2$ and the 1D formal adjoint. All earlier scripts were rerun one at a time, and their
+outputs are unchanged.
+\item \textbf{Hand-off.} The results later tasks must use are collected in Sec.~\ref{sec:T10-out}.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Derivation}
+\label{sec:T10-der}
+
+\subsubsection{Step 1. Power counting and the four-derivative invariants: Eq.~(A.92)}
+\label{sec:T10-92}
+\tD\ At one loop a counterterm is $\kappa^2\varphi\varphi\times X$. In $D=4$, $[\kappa^2]=-2$ and $[\varphi]=1$, so $[X]=4$.
+The four units come from derivatives, from curvatures (two units each) and from the only dimensionful parameter of \eqA{3},
+the cosmological constant $\Lambda=(D-1)H^2$. (In dimensional regularization the coefficients carry an extra $H^{D-4}$,
+visible in the printed $d_i$.) Parity-odd and odd-derivative scalars vanish for two scalar gradients.
+Up to total derivatives, the invariants are:
+\begin{itemize}[itemsep=1pt]
+\item both fields differentiated: $(\square\varphi)^2$, $\varphi_{;\mu\nu}\varphi^{;\mu\nu}$, $R\,\partial\varphi\cdot\partial\varphi$,
+$R^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi$, $\Lambda\,\partial\varphi\cdot\partial\varphi$;
+\item one or both fields undifferentiated: $\varphi\square^2\varphi$, $R\varphi\square\varphi$, $R^{\mu\nu}\varphi\varphi_{;\mu\nu}$,
+$\varphi\partial\varphi\cdot\partial R$, $\varphi^2\square R$, $\varphi^2R^2$, $\varphi^2R_{\mu\nu}R^{\mu\nu}$,
+$\varphi^2R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$, $\Lambda R\varphi^2$, $\Lambda^2\varphi^2$ (and $\Lambda\varphi\square\varphi\tqsim-\Lambda\partial\varphi\cdot\partial\varphi$).
+\end{itemize}
+The reductions $\varphi\square^2\varphi\tqsim(\square\varphi)^2$,
+$\varphi_{;\mu\nu}\varphi^{;\mu\nu}\tqsim(\square\varphi)^2-R_{\mu\nu}\varphi^{;\mu}\varphi^{;\nu}$ (prior audit, Ch.~7),
+$\varphi\partial\varphi\cdot\partial R\tqsim-\tfrac12\varphi^2\square R$ and
+$R\varphi\square\varphi\tqsim\tfrac12\varphi^2\square R-R\partial\varphi\cdot\partial\varphi$ hold on any background.
+\emph{Without shift symmetry none of the terms with an undifferentiated $\varphi$ is excluded.}
+On the background $\hat R_{\mu\nu\rho\sigma}=H^2(\hat g_{\mu\rho}\hat g_{\nu\sigma}-\hat g_{\mu\sigma}\hat g_{\nu\rho})$ (code check), so
+\begin{equation}
+\hat R^2=D^2(D-1)^2H^4,\quad \hat R_{\mu\nu}\hat R^{\mu\nu}=D(D-1)^2H^4,\quad
+\hat R_{\mu\nu\rho\sigma}\hat R^{\mu\nu\rho\sigma}=2D(D-1)H^4,\quad \square\hat R=0,
+\label{eq:T10-bgcurv}
+\end{equation}
+and the Weyl tensor vanishes. Every invariant then collapses onto three structures:
+\begin{equation}
+\sqrt{-\hat g}\,(\square\varphi)^2,\qquad H^2\sqrt{-\hat g}\,\hat g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi,\qquad H^4\sqrt{-\hat g}\,\varphi^2 .
+\label{eq:T10-three}
+\end{equation}
+For example $R^{\mu\nu}\varphi\varphi_{;\mu\nu}\tqsim-(D-1)H^2\partial\varphi\cdot\partial\varphi$,
+$\varphi^2R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\to2D(D-1)H^4\varphi^2$ and $\varphi^2\square R\to0$.
+\tC\ All fourteen reductions were checked at the level of Euler--Lagrange operators with the explicit metric in $D=4,5$
+(\texttt{check\_01}).
+
+\emph{Comparison and error T10-1.} \eqA{92} lists $(\square\varphi)^2$ (written $\varphi_{;\mu\nu}\varphi_{;\rho\sigma}g^{\mu\nu}g^{\rho\sigma}$),
+$R\partial\varphi\partial\varphi$, $R^{\mu\nu}\partial\varphi\partial\varphi$, $\varphi^2R^2$ and $\varphi^2R^{\mu\nu}R_{\mu\nu}$. It omits
+$\varphi^2R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$ and $\varphi^2\square R$ (the \KW\ omission C14), and the terms with an explicit $\Lambda$
+(the text says four units of mass ``can only be achieved by carrying four derivatives'').
+In \KW\ the shift symmetry removed the first two. For the CC scalar it does not, but on de Sitter they reduce to the
+$H^4\varphi^2$ structure and to zero, and the $\Lambda$ terms are degenerate with curvature terms. The conclusion
+``three invariant counterterms'' therefore stands, but it rests on the background reduction \eqref{eq:T10-bgcurv}, not on
+the list as printed. \emph{We continue with the three structures \eqref{eq:T10-three}.}
+
+\subsubsection{Step 2. Two operator identities}
+\label{sec:T10-lemmas}
+\tD\ \textbf{Power rule.} From \eqA{62}, $\partial_0a^n=nHa^{n+1}$ and $\hat g^{00}=-a^{-2}$ one has
+$\square(a^nF)=a^n\square F+2\hat g^{00}\partial_0(a^n)\,\partial_0F+F\,\square a^n$ with
+$\square a^n=-n(n+D-1)H^2a^n$. Hence
+\begin{equation}
+\square(a^nF)=a^n\big[\square-2nH\tqT-n(n+D-1)H^2\big]F .
+\label{eq:T10-power}
+\end{equation}
+\textbf{Conformal identity.} With $n=-s$, $-n(n+D-1)=s(s+1)=\tfrac{D(D-2)}4$ and $2sH\tqT=(D-2)H\tqT$ cancels the first-order
+term of $\square=a^{-2}\partial^2-(D-2)H\tqT$. Therefore
+\begin{equation}
+\tqO\equiv a^{s}\,\square\,a^{-s}=a^{-2}\partial^2+\tqxiR=\square+(D-2)H\tqT+\tfrac{D(D-2)}{4}H^2,\qquad
+a^{s}(\square-\tqxiR)a^{-s}=a^{-2}\partial^2 .
+\label{eq:T10-O}
+\end{equation}
+This is the conformal covariance of the Yamabe operator for $\hat g=a^2\eta$; it agrees with T02 (corrected output 3).
+\textbf{Commutators.} $\square=-\tqT^2-(D-1)H\tqT+a^{-2}\nabla^2$, $[\square,\tqT]=2Ha^{-2}\nabla^2$ and
+$\tqT^2=-\square-(D-1)H\tqT+a^{-2}\nabla^2$. These follow from $\partial_0(a^{-1})=-H$ and $\partial_0(a^{-2})=-2Ha^{-1}$.
+\tC\ \eqref{eq:T10-power} for symbolic $n$, $D$ and \eqref{eq:T10-O} for symbolic $D$ (\texttt{check\_02}; independently in
+\texttt{check\_10}, part a).
+
+\subsubsection{Step 3. The invariant counterterms for $\tqp$, exactly in $D$: Eq.~(A.93)}
+\label{sec:T10-93}
+\tD\ Insert $\varphi=a^{-s}\tqp$ into the three structures \eqref{eq:T10-three}, with $\sqrt{-\hat g}=a^D$,
+$\sqrt{-\hat g}\hat g^{\mu\nu}=a^{D-2}\eta^{\mu\nu}$ and $D-2s=2$.
+\begin{itemize}[itemsep=2pt]
+\item By \eqref{eq:T10-O}, $\square\varphi=a^{-s}\tqO\tqp$, hence (exactly, no total derivative)
+\begin{equation}
+\begin{aligned}
+I_1&\equiv\tfrac12\sqrt{-\hat g}(\square\varphi)^2=\tfrac12a^2(\tqO\tqp)^2=\tfrac12a^{-2}\big(\partial^2\tqp+\tqxiR\,a^2\tqp\big)^2,\\
+J_1&\equiv\tfrac12\sqrt{-\hat g}\big[(\square-\tqxiR)\varphi\big]^2=\tfrac12a^{-2}(\partial^2\tqp)^2 .
+\end{aligned}
+\label{eq:T10-I1}
+\end{equation}
+$I_1-J_1=\tqxiR\,\tqp\partial^2\tqp+\tfrac12(\tqxiR)^2a^2\tqp^2\tqsim\frac{2\tqxiR}{H^2}P_2+\big(\frac{\tqxiR}{H^2}\big)^2P_3$,
+so $J_1$ is an equivalent invariant basis element.
+\item $\partial_\mu\varphi=a^{-s}(\partial_\mu\tqp-sHa\delta^0_\mu\tqp)$ gives exactly
+\begin{equation}
+I_2\equiv-\tfrac12H^2\sqrt{-\hat g}\hat g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi
+=-\tfrac12H^2\partial\tqp\cdot\partial\tqp-sH^3a\tqp\partial_0\tqp+\tfrac12s^2H^4a^2\tqp^2
+\tqsim P_2+\tfrac{D(D-2)}4P_3 ,
+\label{eq:T10-I2}
+\end{equation}
+where the discarded term is $-\partial_0\big(\tfrac12sH^3a\tqp^2\big)$ and $\tfrac12s^2+\tfrac12s=\tfrac{D(D-2)}8$.
+\item $I_3\equiv\tfrac12H^4\sqrt{-\hat g}\varphi^2=\tfrac12H^4a^2\tqp^2=P_3$ and
+$N_3\equiv-\tfrac12H^2a^{D-2}\nabla\varphi\cdot\nabla\varphi=-\tfrac12H^2\nabla\tqp\cdot\nabla\tqp=P_4$, both exactly.
+\end{itemize}
+For the printed $P_1$ one has $a^2\square=\partial^2-(D-2)Ha\partial_0$, so
+$a^2(\square\tqp)^2=a^{-2}(\partial^2\tqp)^2-2(D-2)Ha^{-1}\partial_0\tqp\,\partial^2\tqp+(D-2)^2H^2(\partial_0\tqp)^2$.
+Integrating the middle term by parts in $\partial_0$ and $\partial_i$ (with $\partial_0a^{-1}=-H$) turns it into
+$(D-2)H^2[(\partial_0\tqp)^2+(\nabla\tqp)^2]$. With $(\partial_0\tqp)^2=(\nabla\tqp)^2-\partial\tqp\cdot\partial\tqp$ this gives
+\begin{equation}
+\begin{gathered}
+P_1=J_1+(D-1)(D-2)P_2-D(D-2)P_4+\partial_0J^0+\partial_iJ^i,\\
+J^0=\tfrac{D-2}{2}\frac Ha\big[(\partial_0\tqp)^2+(\nabla\tqp)^2\big],\qquad J^i=-(D-2)\frac Ha\partial_0\tqp\,\partial_i\tqp .
+\end{gathered}
+\label{eq:T10-P1}
+\end{equation}
+Since $J_1$ and $P_2=I_2-\tfrac{D(D-2)}4I_3$ are invariant and $P_4=N_3$ is not, \eqref{eq:T10-P1} shows that
+\emph{the printed $\Delta\mathcal L_1$ is not de Sitter invariant}: it contains $-D(D-2)c_1\kappa^2P_4=+\tfrac12D(D-2)c_1\kappa^2H^2(\nabla\tqp)^2$.
+\tC\ Two independent tests confirm this.
+(i) Isometries (\texttt{check\_02}): in terms of $\varphi$ at $D=4$, the action of $P_1$ is invariant under translations,
+rotations and dilatation, but not under the spatial special conformal transformation, while $P_1+8P_4$, $I_{1,2,3}$, $P_2$
+and $P_3$ are invariant under all four classes.
+(ii) Vertex decomposition (\texttt{check\_10}, part d): $\tqV[P_1]=\tqV[I_1]+\tfrac12(D-2)^2\tqV[I_2]-\tfrac{D(D-2)^2(3D-4)}{16}\tqV[I_3]-D(D-2)\tqS4$.
+The $H^2\nabla^2$ component is not the vertex of any invariant (the invariants reduce to $I_{1,2,3}$ by Step~1).
+
+\begin{discbox}[Error T10-2: (A.93) = (B.131) = (C.10) are not the rescaled invariants]
+\PA\ (p.~11), \PB\ (p.~18) and \PC\ (p.~2) present $\Delta\mathcal L_{1,2,3}$ as ``three de Sitter invariant counterterms'' obtained from
+\eqA{92} with the rescaled field. Exactly in $D$:
+(a) the image of $\tfrac12\sqrt{-g}(\square\varphi)^2$ is $\tfrac12a^2(\tqO\tqp)^2$, not $\tfrac12a^2(\square\tqp)^2$, and the printed $\Delta\mathcal L_1$ is
+\emph{not} de Sitter invariant (it contains $-D(D-2)c_1\kappa^2P_4$);
+(b) the image of the $H^2\partial\varphi\partial\varphi$ invariant is $P_2+\tfrac{D(D-2)}4P_3$; the printed $\Delta\mathcal L_2=c_2\kappa^2P_2$ is
+invariant but lacks $\tfrac18D(D-2)c_2\kappa^2H^4a^2\tqp^2$, which is a relabelling of $c_3$.
+The four printed Lagrangians nevertheless span the full four-dimensional space allowed after the flat limit (Steps~4, 6), so
+renormalization with them is complete. Only the statement of which coefficient breaks de Sitter invariance is wrong: it is
+$c_4-D(D-2)c_1$, not $c_4$ (map below). Classification: \textbf{convention} (mislabelled basis; no effect on finiteness or on the
+renormalized family, which carries arbitrary $\Delta c_i$).
+\end{discbox}
+
+\begin{resultbox}[Derived: the counterterm Lagrangian for $\tqp$, exactly in $D$ (A.93$'$), (A.102$'$)]
+With $c_1,\ldots,c_4$ the coefficients of $I_1,I_2,I_3,N_3$, up to total derivatives:
+\begin{equation*}
+\begin{split}
+\Delta\tilde{\mathcal L}={}&\tfrac12c_1\kappa^2a^2\Big[\Big(\square+(D-2)\frac Ha\partial_0+\frac{D(D-2)}{4}H^2\Big)\tqp\Big]^2
+-\tfrac12c_2\kappa^2H^2\partial_\mu\tqp\partial^\mu\tqp\\
+&+\tfrac12\Big[c_3+\frac{D(D-2)}{4}c_2\Big]\kappa^2H^4a^2\tqp^2-\tfrac12c_4\kappa^2H^2\nabla\tqp\cdot\nabla\tqp .
+\end{split}
+\tag{A.93$'$+A.102$'$}
+\end{equation*}
+The first bracket equals $a^{-2}(\partial^2+\tqxiR\,a^2)\tqp$. At $D=4$ it reads
+$\square\tqp+2Ha^{-1}\partial_0\tqp+2H^2\tqp$, not the printed $\square\tqp$.
+The printed set \eqref{eq:T10-P} spans the same four-dimensional space of actions:
+\begin{equation*}
+\begin{split}
+\textstyle\sum_ic_iP_i={}&c_1I_1+\big[c_2+\tfrac12(D-2)^2c_1\big]I_2\\
+&+\big[c_3-\tfrac{D(D-2)}4c_2-\tfrac{D(D-2)^2(3D-4)}{16}c_1\big]I_3+\big[c_4-D(D-2)c_1\big]N_3 .
+\end{split}
+\end{equation*}
+\end{resultbox}
+\emph{We continue with both bases. The map above relates the invariant basis $\{I_1,I_2,I_3,N_3\}$
+to the printed one, $\{P_1,\ldots,P_4\}$.}
+
+\subsubsection{Step 4. Noninvariant counterterms without shift symmetry: Eqs.~(A.97)--(A.102)}
+\label{sec:T10-97}
+\tP\ \eqA{97}--\eqA{100} transcribe \KW\ (I.132)--(I.135), and \eqA{101} transcribes \KW\ (I.144). All of these were derived
+in the prior audit, which also proved that the gauge \eqA{35} breaks exactly the spatial special conformal transformations.
+Remarks inherited from that audit: $k>0$ in \eqA{99}, and $x\cdot x=\|\vec x\|^2-\eta^2$ in \eqA{100}.
+New (part of T10-9): \eqA{99} prints $x'^i=kx^j$; the index must be $i$.
+
+\tD\ \textbf{Extension to the CC scalar.} The \KW\ completeness proof assumed the shift symmetry (each $\varphi$
+differentiated at least once). Without it, $Q$ may contain monomials $\varphi\cdot a^{D-j}H^{4-j}\partial^{j}\varphi$ ($j=0,\ldots,4$,
+rotation invariant). Move one derivative off the undifferentiated $\varphi$ by parts. This produces a shift-symmetric term
+plus $\varphi\,\partial(a^{D-j})H^{4-j}\partial^{j-1}\varphi$, where $\partial_0a^{p}=pHa^{p+1}$ raises the power of $H$ by one.
+Iterating ends at $H^4a^D\varphi^2$, or at $H^3a^{D-1}\varphi\partial_0\varphi=\tfrac12H^3a^{D-1}\partial_0\varphi^2\tqsim-\tfrac{D-1}2H^4a^D\varphi^2$.
+A single $\partial_i$ cannot be contracted, so these are the only end points. Hence the admissible space is
+$\mathrm{span}\{B_1,\ldots,B_5,B_6\}$ with $B_6\equiv H^4a^D\varphi^2$, which is de Sitter invariant.
+The noninvariant part remains $\mathrm{span}\{B_3,B_4,B_5\}$, i.e.\ \eqA{101}.
+\tC\ 28 candidates (the 15 shift-symmetric ones of the prior audit and 13 with an undifferentiated $\varphi$) lie in
+$\mathrm{span}\{B_1,\ldots,B_6\}$ at $D=4,5,6$, and $B_1,\ldots,B_6$ are independent (\texttt{check\_04}). The 15 old rows
+reproduce the prior-audit table.
+
+\tD\ \textbf{Flat-space limit.} At fixed comoving time ($a=e^{Ht}$, $a^{-1}\partial_\eta=\partial_t$) every structure
+\eqref{eq:T10-S} divided by $a^2$ tends to zero as $H\to0$, except $\tqS1\to(\partial^2)^2$, $\tqS7\to\nabla^2\partial^2$ and
+$\tqS8\to\nabla^4$. The coefficients are pure numbers, and the limit of the gauge-fixed theory is Poincar\'e invariant.
+Therefore a kernel $\sum_jk_j\tqS{j}$ is admissible only if $k_7=k_8=0$. This excludes $B_3$, $B_4$ and keeps
+$B_5\propto H^2$, i.e.\ \eqA{102}.
+The rescaled images are exact in $D$:
+$\tfrac12a^{D-4}(\nabla^2\varphi)^2=\tfrac12a^{-2}(\nabla^2\tqp)^2$,
+$\tfrac12a^{D-2}\square\varphi\nabla^2\varphi=\tfrac12a^{-2}(\partial^2\tqp+\tqxiR a^2\tqp)\nabla^2\tqp$, and
+\begin{equation*}
+-\tfrac12c_4\kappa^2H^2a^{D-2}\nabla\varphi\cdot\nabla\varphi=-\tfrac12c_4\kappa^2H^2\nabla\tqp\cdot\nabla\tqp .
+\tag{A.102$'$ = B.135$'$}
+\end{equation*}
+\emph{Error T10-8:} the printed \eqA{102} = \eqB{135} lacks $c_4$ (present in \eqC{10} and in the vertices \eqA{103} = \eqB{136}); typo.
+\tC\ Flat limits of all vertices (\texttt{check\_08}): those of $P_1$, $I_1$, $J_1$ tend to $(\partial^2)^2$ (Poincar\'e
+invariant); those of $N_1$, $N_2$ do not; $P_2$, $P_3$, $P_4$, $I_2$, $I_3$, $N_3\to0$.
+\emph{Remark (for T11).} Consequently the reason given in \PA\ after \eqA{119}, that a nonzero $a^2\square^2$ coefficient ``would not be
+zero in flat space and break Poincar\'e invariance'', is not valid: the $c_1$ counterterm is Poincar\'e invariant in that limit.
+That $d_1=0$ for the conformal--conformal part follows instead from the $H$-independence of the residue of $d_1$ together with its
+flat-space value. A sketch (by hand, not part of the code checks): in flat space the diagram is $-4\tilde\kappa^2\langle R^{(1)}(x)R^{(1)}(x')\rangle\,
+i\Delta(x;x')$ (T01 normalization). With the flat de Donder propagator, $\langle R^{(1)}R^{(1)\prime}\rangle=-\frac{2(D-1)}{D-2}(\partial^2)^2 i\Delta=-\frac{2(D-1)}{D-2}\,\partial^2 i\delta^D$
+is local. Only scaleless coincidence limits remain, and these vanish in dimensional regularization, so there is no $1/(D-4)$ pole.
+\emph{We continue with $N_3=P_4$ as the only noninvariant counterterm.}
+
+\subsubsection{Step 5. The literal second variations: Eqs.~(A.94)--(A.96), (A.103); (B.132)--(B.136)}
+\label{sec:T10-94}
+\tD\ The action is $\int d^Dx\,\Delta\tilde{\mathcal L}$ with the flat measure, since $\sqrt{-\tilde g}=1$ on the background and the densities already contain the factors of $a$.
+For $S=\tfrac12\int d^Dx\,w\,(\mathcal A\tqp)(\mathcal B\tqp)$ the vertex is
+$\tfrac12[\mathcal A^\dagger(w\mathcal B\delta^D)+\mathcal B^\dagger(w\mathcal A\delta^D)]$, with flat-measure adjoints
+\begin{equation}
+\square^\dagger=a^D\square\,a^{-D},\qquad \tqT^\dagger=-\tqT+H,\qquad (\nabla^2)^\dagger=\nabla^2,\qquad (a^n)^\dagger=a^n .
+\label{eq:T10-adj}
+\end{equation}
+\begin{itemize}[itemsep=2pt]
+\item $P_1$: $\tqV[P_1]=\square^\dagger(a^2\square)=a^D\square(a^{2-D}\square\,\cdot)$. By \eqref{eq:T10-power} with $n=2-D$
+[$-2n=2(D-2)$, $-n(n+D-1)=D-2$]:
+\begin{equation*}
+\frac{i\,\delta^2\Delta S_1}{\delta\tqp(x)\delta\tqp(x')}=ic_1\kappa^2\big[a^2\square^2+(D-2)H^2a^2\square+2(D-2)Ha\partial_0\square\big]\delta^D(x-x') .
+\tag{A.94$'$ = B.132}
+\end{equation*}
+This is the printed \eqB{132}. \emph{Error T10-3:} \eqA{94} keeps only $a^2\square^2$. Both missing terms come from $\partial_0a\neq0$:
+$\square$ is self-adjoint with the weight $a^D$, not with $a^2$. In \PA\ $d_1=0$, so the omission affects only the arbitrary family
+$\Delta c_1$ in \eqA{129} (absorbable). The authors corrected it in \eqB{132}, and \PC\ uses the corrected form.
+\item $P_2$: $\tqV[P_2]=H^2\partial^2$, and $\partial^2=a^2\square+(D-2)Ha\partial_0$, so
+\begin{equation*}
+\frac{i\,\delta^2\Delta S_2}{\delta\tqp(x)\delta\tqp(x')}=ic_2\kappa^2\big[H^2a^2\square+(D-2)H^3a\partial_0\big]\delta^D(x-x')=ic_2\kappa^2H^2\partial^2\delta^D(x-x') .
+\tag{A.95$'$ = B.133$'$}
+\end{equation*}
+\emph{Error T10-4:} the printed \eqA{95} = \eqB{133}, $ic_2\kappa^2H^2a^2\square\delta^D$, lacks $(D-2)H^3a\partial_0\delta^D$. The printed
+kernel is not symmetric under $x\leftrightarrow x'$ (Step~6), so it is not the second variation of \emph{any} local action.
+\item $\tqV[P_3]=H^4a^2$ and $\tqV[P_4]=H^2\nabla^2$: \eqA{96} = \eqB{134} and \eqA{103} = \eqB{136} \tqok\ (with $c_4$).
+\item Notation (part of T10-9): in all printed vertices the numerator reads $i\delta\Delta S_k$
+where $i\delta^2\Delta S_k$ is meant.
+\end{itemize}
+\textbf{Vertices of the invariants = rescaled images.} For $\tqp=a^s\varphi$, $\delta/\delta\tqp(x)=a^{-s}(x)\delta/\delta\varphi(x)$ and
+$a(x')^{-s}\delta^D(x-x')=a(x)^{-s}\delta^D(x-x')$. This is the T01 frame map $\tqM^2=(aa')^{1-D/2}M^2$ applied to a local kernel.
+The vertex $a^D\square^k\delta^D$ of the $\varphi$-invariant
+(\KW\ (I.130), (I.131)) therefore becomes $a^{D-s}\square^k(a^{-s}\delta^D)=a^{D/2+1}\square^k(a^{1-D/2}\delta^D)=a^2\tqO^k\delta^D$.
+Expanding with \eqref{eq:T10-O} and the commutators of Step~2 gives
+\begin{align}
+a^{\frac D2+1}(a^{1-\frac D2}\delta^D)&=a^2\delta^D,\nonumber\\
+H^2a^{\frac D2+1}\square(a^{1-\frac D2}\delta^D)&=\big[H^2a^2\square+(D-2)H^3a\partial_0+\tfrac{D(D-2)}4H^4a^2\big]\delta^D,\label{eq:T10-img1}\\
+a^{\frac D2+1}\square^2(a^{1-\frac D2}\delta^D)&=\big[a^2\square^2+2(D-2)Ha\partial_0\square-\tfrac{(D-2)(D-4)}2H^2a^2\square\nonumber\\
+&\qquad+D(D-2)H^2\nabla^2-\tfrac{(D-2)^3}2H^3a\partial_0+\tfrac{D^2(D-2)^2}{16}H^4a^2\big]\delta^D .\label{eq:T10-img}
+\end{align}
+These are $\tqV[I_3]$, $\tqV[I_2]$ and $\tqV[I_1]$. They agree with \eqA{115}, \eqA{116} at $n=1-\tfrac D2$, which T09 confirmed (\tC\ \texttt{check\_03}, \texttt{check\_10} part c).
+Also $\tqV[J_1]=\tqS1+2(D-2)\tqS5-(D-2)^2\tqS2+D(D-2)\tqS4-(D-1)(D-2)^2\tqS6$, $\tqV[N_3]=\tqS4$, $\tqV[N_2]=\tqS8$ and
+$\tqV[N_1]=\tqS7+D\,\tqS9+\tfrac{D^2-2D-4}4\tqS4$. In terms of the literal vertices,
+\begin{equation}
+\begin{gathered}
+\tqV[I_1]=\tqV[P_1]-\tfrac{(D-2)^2}2\tqV[P_2]+\tfrac{D^2(D-2)^2}{16}\tqV[P_3]+D(D-2)\tqV[P_4],\\
+\tqV[I_2]=\tqV[P_2]+\tfrac{D(D-2)}4\tqV[P_3] .
+\end{gathered}
+\label{eq:T10-basischange}
+\end{equation}
+
+\textbf{The claims of \PB\ after \eqB{134}.} (i) ``\eqB{132} corrects \eqA{94}'': confirmed, \eqB{132} is the literal
+variation of \eqA{93} = \eqB{131}. (ii) ``also in Eq.~(130) of Ref.~[14]'' ([14] = \KW, PRD 76, 124005): \emph{not} confirmed (error T10-7). \KW\ (I.130),
+$i\alpha_1\kappa^2a^D\square^2\delta^D$, belongs to $\tfrac12\alpha_1\kappa^2a^D(\square\varphi)^2$ for the un-rescaled field.
+Since $a^D\square=\partial_\mu(a^{D-2}\partial^\mu)$, it is exact and symmetric (\tC\ \texttt{check\_03}, \texttt{check\_10}; prior audit, Ch.~7).
+The extra terms arise only for $a^2(\square\tqp)^2$. (iii) The same kind of omission affects \eqB{133}; \PB\ does not correct it.
+\emph{We continue with the literal vertices $\tqV[P_1],\ldots,\tqV[P_4]$ and the images \eqref{eq:T10-img1}, \eqref{eq:T10-img}.}
+
+\subsubsection{Step 6. Allowed local $\delta$-structures}
+\label{sec:T10-allowed}
+\tD\ \textbf{Lemma.} A local kernel $\mathcal K_x\delta^D(x-x')$ is the second variation of a local action iff it is symmetric
+under $x\leftrightarrow x'$, i.e.\ iff $\mathcal K^\dagger=\mathcal K$ for the flat measure. ($\int\!\!\int f\,K\,g=\int f\mathcal Kg$; the
+converse action is $\tfrac12\int\tqp\mathcal K\tqp$.) The regulated $-i\tqM^2$ of \eqA{13}--\eqA{14} is symmetric: it is an
+expectation value of a time-ordered product of two bosonic operators plus a second variation. Its finite nonlocal remainder has a
+$D\to4$ limit, so any asymmetry of its representation is at most a finite local term. Hence \emph{the residue of the pole part
+of the local divergences must be a symmetric kernel.}
+
+\tD\ \textbf{Adjoints.} From \eqref{eq:T10-adj} and \eqref{eq:T10-power}:
+$\tqS2^\dagger=\tqS2+2(D-2)\tqS6+(D-2)\tqS3$ and $\tqS6^\dagger=-\tqS6-\tqS3$, so $\tqS2+(D-2)\tqS6=H^2\partial^2$ is symmetric while
+$\tqS2$ alone is not. Similarly $\tqS1^\dagger=a^D\square^2a^{2-D}\neq\tqS1$; its symmetric completion is $\tqV[P_1]$.
+$\tqS3$, $\tqS4$ and $\tqS8$ are symmetric alone; $\tqS7+D\tqS9$ is symmetric.
+Solving $\mathcal K^\dagger=\mathcal K$ for $\mathcal K=\sum_{j=1}^9k_j\tqS{j}$ gives a
+six-dimensional space, in which $k_3$, $k_4$, $k_8$ are free and
+\begin{equation}
+k_5=2(D-2)\,k_1,\qquad k_6=(D-2)\big[k_2-(D-2)k_1\big],\qquad k_9=D\,k_7 .
+\label{eq:T10-sym}
+\end{equation}
+\tC\ Symbolic $D$ and $D=4,5,6$ (\texttt{check\_05}); independently with the 1D adjoint (\texttt{check\_10}, part e).
+This space equals the space of the $\tqp$-vertices of $B_1,\ldots,B_6$ (\texttt{check\_04}): \emph{every symmetric local kernel of this weight is a
+counterterm vertex allowed by the residual symmetries.} The flat-space limit adds $k_7=k_8=0$ (hence $k_9=0$).
+
+\begin{resultbox}[Derived: the allowed $\delta$-structures for the rescaled self-mass]
+After the flat-space limit, the local divergences of $-i\tqM^2$ lie in the four-dimensional space
+\begin{equation*}
+\begin{split}
+\mathrm{span}\big\{\tqV[P_1],\tqV[P_2],\tqS3,\tqS4\big\}
+=\mathrm{span}\big\{&a^2\square^2+(D-2)H^2a^2\square+2(D-2)Ha\partial_0\square,\\
+&H^2a^2\square+(D-2)H^3a\partial_0,\;H^4a^2,\;H^2\nabla^2\big\}\delta^D .
+\end{split}
+\end{equation*}
+For the six coefficients of $d_1\tqS1+d_2\tqS2+d_3\tqS3+d_4\tqS4+d_5\tqS5+d_6\tqS6$, the conditions on the residues are
+\begin{equation*}
+d_5=2(D-2)\,d_1,\qquad d_6=(D-2)\,\big[d_2-(D-2)\,d_1\big] .
+\end{equation*}
+$Ha\partial_0\square\delta^D$ and $H^3a\partial_0\delta^D$ \emph{are} counterterm structures, but only in these combinations.
+$\nabla^2\square\delta^D$, $a^{-2}\nabla^4\delta^D$ and $Ha^{-1}\partial_0\nabla^2\delta^D$ are excluded.
+After renormalization, the only counterterm-independent local $Ha\partial_0\square$ and $H^3a\partial_0$ terms are the finite parts of
+$d_5-2(D-2)d_1$ and $d_6-(D-2)[d_2-(D-2)d_1]$.
+\end{resultbox}
+
+\begin{discbox}[Error T10-5: ``non-permitted'' structures (A p.~12, A (123)/(129); B p.~19)]
+\PA\ calls the $Ha\partial_0\square$ and $H^3a\partial_0$ divergences ``non-permitted'' (text after \eqA{103}, Table~III) and keeps the finite
+$(9i\kappa^2/40)(H^3a/16\pi^2)\partial_0\delta^4$ as a physical non-counterterm term in \eqA{123}, \eqA{129}. \PB\ states that ``any divergence
+that cannot be cancelled by these counterterms means an error'' with the vertex set \eqB{132}--\eqB{134}, \eqB{136}, which has no
+$H^3a\partial_0$ term. It presents $d_5=2(D-2)d_1$ as ``a nontrivial check''.
+With the correct vertices both structures are allowed under the two relations above.
+The printed vertex sets do not span the allowed space: the span of \eqA{94}--\eqA{96}, \eqA{103} meets it in two dimensions, that of
+\eqB{132}--\eqB{134}, \eqB{136} in three. \eqA{94} and \eqA{95} = \eqB{133} are not symmetric kernels.
+$d_5=2(D-2)d_1$ follows from the $x\leftrightarrow x'$ symmetry of the computed kernel alone, so it tests that symmetry, not the
+counterterm structure. The second relation is new: it requires a divergent $H^3a\partial_0\delta^D$ term whenever $d_2-(D-2)d_1$ has a pole.
+\emph{Origin:} \KW's statement after (I.145) that no $H^3a^{D-1}\partial_0\delta^D$ divergence can occur is correct for the shift-symmetric MMC scalar in the
+physical frame. In the rescaled frame, already the $\tqp$-image of the invariant $H^2\sqrt{-g}\partial\varphi\partial\varphi$ contains
+$(D-2)H^3a\partial_0$ \eqref{eq:T10-img1}. Classification: \textbf{substantive} (same root as T10-4; its numerical consequences are
+those listed under T10-4 and are not to be counted twice).
+\end{discbox}
+
+\subsubsection{Step 7. Insertion sign of the counterterm vertices}
+\label{sec:T10-sign}
+\tD\ The counterterm Lagrangian is part of the bare Lagrangian, $S\to S+\Delta S$. The definition \eqA{14} (for $\tqp$, see the inputs)
+is linear in $S$, and $\Delta S$ is quadratic in $\tqp$ with no graviton, so its contribution is
+\begin{equation}
+-i\tqM^2_{\rm ct}(x;x')=\Big\langle i\frac{\delta^2\Delta S}{\delta\tqp(x)\delta\tqp(x')}\Big\rangle_0=+\,i\,\frac{\delta^2\Delta S}{\delta\tqp(x)\delta\tqp(x')} .
+\label{eq:T10-sign}
+\end{equation}
+At $\mathcal O(\kappa^2)$, \eqA{13} receives nothing from $\Delta S\propto\kappa^2$. Fig.~1 of \PA\ adds the counterterm diagram with ``$+$''.
+\textbf{Cross-check with the corrected field equation} (T01 corrected output 4, \eqC{9}): $\tilde\Gamma\supset\Delta S$ contributes
+$\int(\delta^2\Delta S/\delta\tqp\delta\tqp')\tqp'$ to $\delta\tilde\Gamma/\delta\tqp$, which the equation writes as $-\int\tqM^2\tqp'$. So
+$-\tqM^2_{\rm ct}=\delta^2\Delta S$, i.e.\ \eqref{eq:T10-sign}. The printed \eqA{2} gives the same sign. Its missing $\sqrt{-g}$
+(T01-2a) and its physical-frame kernel $M^2=(aa')^{D/2-1}\tqM^2$ (T01-2c) do not affect the sign, because $\delta^2/\delta\tqp\delta\tqp'=(aa')^{1-D/2}\delta^2/\delta\varphi\delta\varphi'$.
+\tC\ In a finite-dimensional Gaussian model with $e^{iS}$, the exact Legendre transform gives $\Gamma''=S_0''+\Delta S''$
+(\texttt{check\_06}). The printed vertices $i\delta^2\Delta S_k/\delta\tqp\delta\tqp'$ are therefore to be \emph{added} to $-i\tqM^2$.
+This is also the \KW\ convention (prior audit, Ch.~8).
+
+\tD\ \textbf{What the printed renormalizations need} (\texttt{check\_06}; $d_5=2(D-2)d_1$ imposed for \PB, \PC; $d_1=0$, $d_2$ finite for \PA):
+\begin{itemize}[itemsep=1pt]
+\item \PA: \eqA{123} writes $-i\tqM^2_{\rm reg}=-i\kappa^2a^2(d_1\square^2+\ldots)\delta^D$. With the vertices $+ic_i\kappa^2(\ldots)$ and
+$c_i=-d_i+\Delta c_i$ \eqA{128}, the divergences cancel only if the vertices are \emph{subtracted}, and then \eqA{129}'s $-i\kappa^2a^2\Delta c_i$ follows.
+\emph{Error T10-6:} this contradicts \eqref{eq:T10-sign}, Fig.~1 of \PA, \PB, \PC\ and \KW. The renormalized family is unchanged up to
+$\Delta c_i\to-\Delta c_i$ (convention). The introduction of Sec.~IV of \PA\ (``by subtracting counterterms'') matches the subtraction.
+\emph{Hand-off to T11:} with the printed table entries, the coefficient of $i\kappa^2\tqS3$ obtained from Table~I (with
+$\tilde\kappa^2/\kappa^2=(D-2)^2/(64(D-1)^2)$) is exactly $+d_3$ of \eqA{126}, and Table~II likewise gives $+d_4$ (\tC). So the tables, with their headers taken at face value,
+correspond to $-i\tqM^2_{\rm reg}=+i\kappa^2a^2(d_i\ldots)$. If this is the true sign, the $-$ sign of the $d$-terms in \eqA{123} and the
+subtraction in \eqA{128} are two compensating sign slips. The $(9i\kappa^2/40)$ term of \eqA{123} carries the table sign. The
+relative signs in \eqA{123} are T11's targets.
+\item \PB: \eqB{152}/\eqB{159} write $+i\kappa^2a^2(\ldots+d_5H\partial_0\square/a)\delta^D$; with \eqB{171}--\eqB{172} the divergences
+cancel only if the vertices are \emph{added} \tqok. The text after \eqB{173} (``subtracting the counterterm vertex (132)'') and the
+introduction of Sec.~V (``subtracted by the local counterterms'') are loose wording.
+\item \PC: \eqC{34} with \eqC{40}--\eqC{41} needs \emph{added} vertices \tqok. \PC\ does not print the vertices; \eqC{41} and the
+$4\Delta c_1(H/a)\partial_0\square$ of \eqC{43} presuppose \eqB{132} at $D=4$.
+\end{itemize}
+
+\subsubsection{Step 8. Consequences for the renormalized results (hand-offs)}
+\label{sec:T10-cons}
+\tD\ \textbf{Renormalized local family.} With the literal vertices, added insertion and the choice \eqB{171}--\eqB{172}
+($c_1=-d_1+\Delta c_1$, $c_2=-d_2+(D-2)d_1+\Delta c_2$, $c_{3,4}=-d_{3,4}+\Delta c_{3,4}$), the arbitrary finite part at $D=4$ is
+\begin{equation}
+i\kappa^2\big[\Delta c_1(a^2\square^2+2H^2a^2\square+4Ha\partial_0\square)+\Delta c_2(H^2a^2\square+2H^3a\partial_0)+\Delta c_3H^4a^2+\Delta c_4H^2\nabla^2\big]\delta^4 .
+\label{eq:T10-ren}
+\end{equation}
+\eqB{174} and \eqC{11} = \eqC{43} print $\Delta c_1(\square^2+4H\partial_0\square/a)+\Delta c_2H^2\square+\ldots$. They lack
+$2\Delta c_1H^2a^2\square$, which is a relabelling of $\Delta c_2$, and $2\Delta c_2H^3a\partial_0$, which comes from the
+corrected $c_2$ vertex. \eqA{129} lacks, in addition, the $4\Delta c_1Ha\partial_0\square$ of $\tqV[P_1]$.
+With the literal vertices, \PB\ and \PC\ need $d_6=(D-2)[d_2-(D-2)d_1]$ (pole part) in $-i\tqM^2_{\rm reg}$ for finiteness.
+(Owners of \eqB{174}, \eqC{11}, \eqC{43}: T27, T28.)
+
+\tD\ \textbf{The finite $H^3a\partial_0\delta^4$ term of \PA} (owner T11). Only the combination $X_6-(D-2)X_2$ of the $\tqS6$ and $\tqS2$
+coefficients of $-i\tqM^2_{\rm reg}$ is independent of the $c_2$ counterterm, because $\tqV[P_2]$ has $X_6-(D-2)X_2=0$.
+In \PA\ $d_1=0$ and $d_2=\frac7{80}$ is finite (units $H^{D-4}(4\pi)^{-D/2}$). At $D=4$, in units $i\kappa^2/16\pi^2$:
+\begin{itemize}[itemsep=1pt]
+\item with the sign of A's table headers taken at face value ($X_2=+\tfrac7{80}$, $X_6=\tfrac9{40}$), $X_6-2X_2=\tfrac1{20}$;
+\item if instead all local terms carry the sign of the $d$-terms of \eqA{123} (the table entries lacking the $-\tilde\kappa^2$ of \eqA{91},
+reader flag A2), $X_6-2X_2=-\tfrac1{20}$;
+\item with the mixed signs as printed in \eqA{123} ($X_2=-\tfrac7{80}$, $X_6=+\tfrac9{40}$), $X_6-2X_2=\tfrac25$.
+\end{itemize}
+The first two cases differ only by the overall sign of A's local terms, which T11 must fix.
+In the units and sign of the tables, the residual $\frac1{20}$ is exactly the finite excess of the Table~III $H^3a\partial_0$ total over
+$(D-2)\times$ the Table~II $H^2a^2\square$ total. That excess sits entirely in the $\gamma_2$ row: printed minus symmetric value $=12(D-4)(D+2)/((D-2)(D+1))$. The rows $\alpha$,
+$\beta_1$, $\beta_2$, $\gamma_1$ satisfy \eqref{eq:T10-sym} exactly in $D$ (\tC\ \texttt{check\_07}). This is the expected property for rows whose
+external operator is transposition symmetric; for example $(aa')^{D/2+1}\square^2(\delta^D/a^D)=a^{D/2+1}\square^2(a^{1-D/2}\delta^D)$ is symmetric for
+every $D$. The reader flag A5 finds the same entry by re-assembly. If it is corrected accordingly, the finite $H^3a\partial_0$ term of \PA\ is
+\emph{entirely} of counterterm form (part of $\tqV[P_2]$) and vanishes after renormalization. Either way, \PA's ``surviving finite
+non-counterterm term'' $(9i\kappa^2/40)(H^3a/16\pi^2)\partial_0\delta^4$ does not stand as printed. The same holds for the constant $\frac9{40}$ in \eqC{11},
+\eqC{43} (owner T28). T10 does not settle the table sign or the $\gamma_2$ entry; these are T11's targets.
+
+\tD\ \textbf{Divergent $H^3a\partial_0\delta^D$ terms in \PB, \PC} (owners T23, T25, T27, T28). With the printed $d$'s
+(units $H^{D-4}(4\pi)^{-D/2}/(D-4)$), the residues of $d_2-(D-2)d_1$ at $D=4$ are as follows (\tC\ \texttt{check\_10}, part f).
+\begin{itemize}[itemsep=1pt]
+\item \eqC{35}, \eqC{36}: $-\frac{64}9$, so the symmetry of the kernel requires a divergent $H^3a\partial_0\delta^D$ term with residue $-\frac{128}9$.
+\item \eqB{166}, \eqB{167}, with the first printed form of \eqB{167}, which includes the $\pi\cot(\pi D/2)$ pole: $-\frac{245}{36}$, requiring the
+residue $-\frac{245}{18}$.
+\item The second printed form of \eqB{167} drops that pole and gives $\frac{331}{36}$, requiring $\frac{331}{18}$.
+\end{itemize}
+From the printed table totals alone, at $D=4$, the required $\tqS6$ totals are $\frac{38}3$ for the kinetic part (units of Tables~III--V)
+and $-8$ for the cross part (units of Tables~VII--IX). These totals are audited elsewhere; the Table~VIII $H^2a^2\square$ total is minus the sum of
+its rows (\texttt{check\_07}).
+\PB\ prints no such term: Tables~III--V and VII--IX have no column for it, although both localized examples contain one,
+\eqB{151} (kinetic, $\alpha$) and \eqB{158} (cross, $\beta_1$). The local part of \eqB{158} is exactly
+$16(D-1)\times$\eqref{eq:T10-img1}, including the term $16(D-2)(D-1)H^3a\partial_0$, and it is symmetric.
+The finiteness of \eqB{174} is therefore not demonstrated for this structure. With the corrected $c_2$ vertex the pole cancels
+automatically if the computation is symmetric; the finite remainder is unknown.
+
+\begin{discbox}[Observations outside the target list (for the localization tasks T11, T23, T25)]
+Up to a constant factor, the image \eqref{eq:T10-img} is the exact local part of every term $(aa')^{D/2+1}\square^2(1/y)^{D-2}$:
+\begin{itemize}[itemsep=1pt]
+\item \eqA{118}--\eqA{119}: the braces of \eqA{119} must equal $16(D-2)\times$\eqref{eq:T10-img}. Terms 1--4 agree. Term 5: printed
+$16(D-2)DH^2\nabla^2$, derived $16D(D-2)^2H^2\nabla^2$; Table~II ($\alpha$) has the derived value, so this is a typo in \eqA{119} only.
+Term 6: printed $-(D-2)^2D^2H^4a^2$, derived $+(D-2)^3D^2H^4a^2$; Table~I ($\alpha$) inherits the printed value. The effect goes into
+$d_3$. This agrees with T09 (corrected output 5) and the reader flag A6.
+\item \eqB{151}: the braces must equal $-\frac{D}{(D-1)(D-2)}\times$\eqref{eq:T10-img}. Of the six local coefficients, those of $\tqS1$, $\tqS2$ and $\tqS5$ agree.
+Three do not:
+\begin{itemize}[itemsep=0pt]
+\item $\tqS3$: printed $1$; derived $-\frac{D^3(D-2)}{16(D-1)}$, which is the Table~III $\alpha$ entry, so this is a typo in \eqB{151} only;
+\item $\tqS4$: printed (and Table~V) $\frac D{D-1}$; derived $-\frac{D^2}{D-1}$;
+\item $\tqS6$: printed $-\frac{D(D-2)}{D-1}$; derived $\frac{D(D-2)^2}{2(D-1)}$; there is no table column for it.
+\end{itemize}
+The printed local part violates \eqref{eq:T10-sym}, although $(aa')^{D/2+1}\square^2f(y)$ is a symmetric kernel. This agrees with T09 (corrected output 5).
+\item \eqB{158}: the braces must equal $16(D-1)\times$\eqref{eq:T10-img1}; all coefficients agree (reading the printed
+``$H^4a$'' as $H^4a^2$). The factor $-\frac2{D-2}$ that maps the $H^4a^2$ coefficient onto Table~VII ($\beta_1$: $-8D(D-1)$) gives
+$-\frac{32(D-1)}{D-2}$ for the Table~VIII $\beta_1$ entry, which is printed as $-\frac{32}{D-2}$, and an $H^3a\partial_0$ entry $-32(D-1)$
+that is not tabulated.
+\end{itemize}
+The symmetric-kernel conditions \eqref{eq:T10-sym} are a direct test for every printed local term. Here they are applied only to
+\eqA{119}, Tables~I--III of \PA, \eqB{151} and \eqB{158}; the transcriptions are those of the first draft (re-verification by the owners).
+\end{discbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{sec:T10-comp}
+\begin{center}
+\small
+\begin{longtable}{@{}p{2.1cm}p{7.6cm}p{4.9cm}@{}}
+\toprule
+Equation & Derived (corrected inputs) & Printed\\
+\midrule
+\endhead
+A92 & complete list reduces on dS to the three structures \eqref{eq:T10-three} & five invariants; $\varphi^2R_{\mu\nu\rho\sigma}^2$, $\varphi^2\square R$, $\Lambda$-terms omitted \tqno\ (no effect)\\
+A93 $\Delta\mathcal L_1$ & $\tfrac12c_1\kappa^2a^2[(\square+(D-2)\frac Ha\partial_0+\frac{D(D-2)}4H^2)\tqp]^2$ & $\tfrac12c_1\kappa^2a^2(\square\tqp)^2$ \tqno; $\tqsim$ invariant $+\tfrac12D(D-2)c_1\kappa^2H^2(\nabla\tqp)^2$\\
+A93 $\Delta\mathcal L_2$ & $-\tfrac12c_2\kappa^2H^2(\partial\tqp)^2+\tfrac18D(D-2)c_2\kappa^2H^4a^2\tqp^2$ & no $\tqp^2$ term \tqno\ (relabelling of $c_3$)\\
+A93 $\Delta\mathcal L_3$ & $\tfrac12c_3\kappa^2H^4a^2\tqp^2$ & same \tqok\\
+A94 & $ic_1\kappa^2[a^2\square^2+(D-2)H^2a^2\square+2(D-2)Ha\partial_0\square]\delta^D$ & $ic_1\kappa^2a^2\square^2\delta^D$ \tqno\\
+A95 & $ic_2\kappa^2[H^2a^2\square+(D-2)H^3a\partial_0]\delta^D$ & $ic_2\kappa^2H^2a^2\square\delta^D$ \tqno\\
+A96 & $ic_3\kappa^2H^4a^2\delta^D$ & same \tqok\\
+A97--A101 & \KW\ (I.132)--(I.135), (I.144) (prior audit); carries over without shift symmetry ($B_6$ invariant) & same; (99) $x^j\to x^i$ \tqno\\
+A102 & $-\tfrac12c_4\kappa^2H^2\nabla\tqp\cdot\nabla\tqp$ (exact in $D$) & $c_4$ missing \tqno\\
+A103 & $ic_4\kappa^2H^2\nabla^2\delta^D$ & same \tqok\\
+A94--96, 103 notation & $i\delta^2\Delta S_k/\delta\tqp\delta\tqp'$ & $i\delta\Delta S_k/\delta\phi\delta\phi'$ \tqno\\
+B131 & as A93$'$ & = A93 \tqno\\
+B132 & literal variation of B131 & same \tqok\\
+B132 claim & corrects A94 \tqok; \KW\ (130) is correct for $\tfrac12a^D(\square\varphi)^2$ & ``also in (130) of [14]'' \tqno\\
+B133 & as A95$'$ & = A95 \tqno\\
+B134, B136 & as A96, A103 & same \tqok\\
+B135 & as A102$'$ & $c_4$ missing \tqno\\
+C10 & as A93$'$+A102$'$ ($D=4$: first bracket $\square\tqp+2\frac Ha\partial_0\tqp+2H^2\tqp$) & printed $\square\tqp\square\tqp a^2$ \tqno; $c_4$ present \tqok\\
+allowed $\delta$ & span$\{\tqV[P_1],\tqV[P_2],\tqS3,\tqS4\}$; residues obey $d_5=2(D-2)d_1$, $d_6=(D-2)[d_2-(D-2)d_1]$ & A: $\{\tqS1,\tqS2,\tqS3,\tqS4\}$, $Ha\partial_0\square$, $H^3a\partial_0$ ``non-permitted''; B: $\{\tqV[P_1],\tqS2,\tqS3,\tqS4\}$ \tqno\\
+sign & vertices added, \eqref{eq:T10-sign} & A128: subtracted \tqno; B171--172, C40--41: added \tqok\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:T10-code}
+\tC\ Scripts in \texttt{code/T10/} (SymPy 1.14; total about 90\,s, run one at a time by \texttt{run\_all.py}; outputs in \texttt{expected\_output/}).
+They are independent of the analytic text. The vertex of an action is computed as its Euler--Lagrange operator, so that
+equality of operators is equality of actions up to total derivatives.
+Symbolic $D$ enters through powers of $a$ and the coefficients of $\square$; three explicit spatial coordinates suffice,
+since no trace $\delta_{ii}=D-1$ occurs.
+\begin{itemize}[itemsep=1pt]
+\item \texttt{printed\_inputs.py}: printed inputs, \texttt{LEDGER\_STATUS} (ledger entries touching each input) and \texttt{CORRECTED\_INPUTS}
+(equal in value to the printed ones).
+\item \texttt{derived.py}: the function \texttt{assemble(inputs)} recomputes all targets (symbolic $D$). The function
+\texttt{corrected\_outputs()} returns the sequential-pass results for later tasks. The script checks that the corrected and the
+printed inputs give identical targets.
+\item \texttt{check\_01}: background curvature from the metric ($D=3,4,5$): $\hat R$, $\hat R_{\mu\nu}$, maximal symmetry,
+$\hat R^2$, $\hat R_{\mu\nu}^2$, $\hat R_{\mu\nu\rho\sigma}^2$, Weyl${}^2=0$, $\square\hat R=0$. Fourteen reductions of
+Step~1 and the independence of the three structures, $D=4,5$.
+\item \texttt{check\_02}: \eqref{eq:T10-power}, \eqref{eq:T10-O} (symbolic $n$, $D$); closed forms \eqref{eq:T10-I1}--\eqref{eq:T10-P1}
+(symbolic $D$, and $D=4,5,6$); $\tqV[P_1]-\tqV[I_1]$; isometry test at $D=4$ (Killing vectors of the prior audit): $P_1$, $P_4$,
+$N_3$ fail only the special conformal transformation; $P_1+8P_4$ is invariant.
+\item \texttt{check\_03}: literal vertices vs the printed ones (symbolic $D$; $D=4,5,6$; a second route via $\square^\dagger$);
+the images \eqref{eq:T10-img1}, \eqref{eq:T10-img} vs \eqA{115}, \eqA{116}; symmetry of each printed vertex; \KW\ (I.130).
+\item \texttt{check\_04}: span test of 28 candidates without shift symmetry ($D=4,5,6$); rank 6 of the $\tqp$-images;
+rank 4 for $\{B_1,B_2,B_5,B_6\}\cup\{\tqV[P_i]\}$.
+\item \texttt{check\_05}: adjoint rules \eqref{eq:T10-adj}; the adjoint of each $\tqS{j}$; the symmetric space \eqref{eq:T10-sym}
+(symbolic $D$ and $D=4,5,6$); the flat-limit space; intersections with the printed vertex spans (2 and 3).
+\item \texttt{check\_06}: insertion sign from \eqA{14} and from the field equation; Gaussian model (exact Legendre transform, $3\times3$ symbolic);
+bookkeeping of \PA, \PB, \PC\ with the printed and the literal vertices; Table~I/II totals $=+d_3,+d_4$ of \eqA{126}, \eqA{127};
+$X_6-2X_2=\frac1{20}$ and $\frac25$.
+\item \texttt{check\_07}: \eqA{119}, Tables~I--III (with a transcription test: the printed rows sum to the printed totals in all six
+columns), \eqB{151}, \eqB{158}, B table entries and totals, and $d$-residues against the image formula and \eqref{eq:T10-sym}.
+\item \texttt{check\_08}: flat-space limits of $\tqS1$--$\tqS9$ and of all vertices (plane-wave symbols).
+\item \texttt{check\_09}: targets for the printed-input variants: the exponent $a^{D/2-1}$ of \eqA{7}, \eqA{16} versus the $D=4$ form
+$\tqp=a\varphi$ (with $a\varphi$ the conformal identity fails by a term $\propto(D-4)$, the images change at $\mathcal O(D-4)$ and the
+invariant densities acquire factors $a^{D-4}$; at $D=4$ both coincide); $c_4$ in \eqA{102}/\eqB{135}; printed $\Delta\mathcal L_1$ versus the invariant image.
+\item \texttt{check\_10\_sequential} (new in this pass; independent route, no shared code): plane waves in space, operators in $\eta$ with
+$a'=Ha^2$ and the 1D formal adjoint. (a) Power rule (symbolic $n$), conformal identity, $\square^\dagger$. (b) Literal vertices, their symmetry, and
+the printed ones. (c) Images for $n=0,1,2$ and agreement with T09's (116) at $n=1-D/2$; \KW\ (I.130) symmetric; frame map. (d) Basis change,
+coefficient map, and non-invariance of $P_1$. (e) Symmetric space: dimension 6 with \eqref{eq:T10-sym} (symbolic $D$; $D=4,5,6$).
+(f) Hand-off numbers from printed values: residues $-\frac{64}9$ (C), $-\frac{245}{36}$ and $\frac{331}{36}$ (B), and $X_6-2X_2=\frac1{20}$, $\frac25$ (A).
+\end{itemize}
+All of these checks are exact symbolic computations; the statements for numerical $D$ are restricted to $D=3,4,5,6$ as indicated.
+Every decomposition onto the structures \eqref{eq:T10-S} is verified by back-substitution into all coefficient equations (an expression
+outside the span is reported as such). In this pass all scripts were rerun one at a time; the outputs of \texttt{check\_01}--\texttt{check\_09}
+are identical to the first draft's.
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T10-verdicts}
+\begin{center}
+\small
+\begin{longtable}{@{}p{2.6cm}p{2.3cm}p{9.4cm}@{}}
+\toprule
+Target & Verdict & Reason\\
+\midrule
+\endhead
+A92 (T10-1) & typo & omission of $\varphi^2R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$, $\varphi^2\square R$ ($\Lambda$-terms); not removed by a symmetry for the CC scalar, but reduce to $H^4\varphi^2$ / zero on dS; no effect\\
+A93 = B131 = C10 (T10-2) & convention & $\Delta\mathcal L_1$ is not the image of $\sqrt{-g}(\square\varphi)^2$ and not dS invariant; $\Delta\mathcal L_2$ lacks $\tfrac18D(D-2)c_2H^4a^2\tqp^2$ (relabels $c_3$); the printed set spans the allowed space; dS-breaking coefficient $c_4-D(D-2)c_1$\\
+A93 $\Delta\mathcal L_3$ & confirmed & exact in $D$\\
+A94 (T10-3) & absorbable & lacks $(D-2)H^2a^2\square+2(D-2)Ha\partial_0\square$; no effect on A's divergences ($d_1=0$); A129's $\Delta c_1$ family incomplete; corrected in B132\\
+A95 = B133 (T10-4) & substantive & lacks $(D-2)H^3a\partial_0$; not a symmetric kernel; makes $H^3a\partial_0$ appear ``non-permitted''; A's finite $\frac9{40}$ term and B/C's divergent $H^3a\partial_0$ terms are affected\\
+A96 = B134 & confirmed & exact in $D$\\
+A97, A98, A100, A101 & confirmed & cited \KW\ analysis; extends to the CC scalar ($B_6$ invariant)\\
+A99 (T10-9) & typo & index $x'^i=kx^j\to kx^i$\\
+A102 = B135 (T10-8) & typo & $c_4$ missing; otherwise exact in $D$\\
+A103 = B136 & confirmed & with $c_4$\\
+vertex notation (T10-9) & typo & $i\delta\Delta S$ for $i\delta^2\Delta S$ in A94--96, A103, B132--134, B136; $\tqp=a\varphi$ ($D=4$ form) before A93\\
+B132 & confirmed & literal variation of B131; ``corrects A94'' confirmed\\
+B132 claim on \KW\ (130) (T10-7) & typo & incorrect remark: \KW\ (I.130) is exact for its own Lagrangian; no effect on B\\
+allowed $\delta$-structures (T10-5) & substantive & $Ha\partial_0\square$ and $H^3a\partial_0$ are counterterm structures with $d_5=2(D-2)d_1$, $d_6=(D-2)[d_2-(D-2)d_1]$; B/C omit a required divergent $H^3a\partial_0$ term; A's finite $\frac{9}{40}$ term is (at least partly) of counterterm form; same root as T10-4\\
+A128 sign (T10-6) & convention & needs subtracted vertices, against \eqA{14}, Fig.~1 and \eqC{9}; renormalized family unchanged up to $\Delta c\to-\Delta c$; whether the $d$-term sign of A123 is right is T11's\\
+B171--B172 & confirmed & added vertices; B174 lacks $2\Delta c_1H^2a^2\square$ (relabelling) and $2\Delta c_2H^3a\partial_0$ (T27)\\
+C40--C41 & confirmed & added vertices; same remarks for C43 = C11 (T28)\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags concerning T10: rulings}
+\label{sec:T10-flags}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{A2} (overall and relative sign bookkeeping). \emph{Insertion part confirmed}: the definition and Fig.~1 add the vertices; \eqA{123} with
+\eqA{128}, \eqA{129} subtracts them (T10-6). The relative sign of the $d$-terms, the $\frac9{40}$ term and Table~IV is handed to T11, T12.
+\item \textbf{A3} (renormalization signs (128)--(129) vs the vertices). \emph{Confirmed} (T10-6, convention; $\Delta c_i$ arbitrary). \KW\ adds its
+vertices with $\alpha_i=-\beta_i+\Delta\alpha_i$ (prior audit, Ch.~8), as \PB\ and \PC\ do.
+\item \textbf{A4} (counterterm basis for the rescaled field). \emph{Confirmed in full}: $\tqV[P_1]$ = \eqB{132} $\neq$ \eqA{94}; $\tqV[P_2]=H^2\partial^2$
+$\neq$ \eqA{95}; the images contain $Ha\partial_0\square$ and $H^3a\partial_0$; the $\alpha$ divergence of \eqA{118}--\eqA{119} is $\propto$ the image
+(apart from the typos in \eqA{119}'s last two terms). The ``non-permitted'' classification fails (T10-4, T10-5).
+\item \textbf{A5} (re-assembly of Tables~I--III). \emph{Consistent}: T10's symmetric-kernel test, applied row by row to the printed entries,
+singles out the same $\gamma_2$ $H^3a\partial_0$ entry (excess $12(D-4)(D+2)/((D-2)(D+1))$). With the symmetric value, the $\tqS6$ total equals
+$(D-2)\times$ the $\tqS2$ total. Decision on the entry (and on Table~I/$d_3$): T11.
+\item \textbf{A6} ((119) vs (116)). \emph{Confirmed} by the image \eqref{eq:T10-img}; agrees with T09 (corrected output 5). Owner T11.
+\item \textbf{A13} ((2) and (130): $\sqrt{-g}$ and the frame). Ledger T01-2a, T01-2c; no effect on T10 (Step~7).
+\item \textbf{A20} (small typos). \emph{Confirmed} for $i\delta\Delta S$ (all printed vertices), \eqA{99} and \eqA{102} (T10-8, T10-9).
+\item \textbf{A22} (reason for the vanishing of the (94) contribution). \emph{Confirmed}: the stated reason is invalid, since $\tqV[P_1]\to(\partial^2)^2$ is
+Poincar\'e invariant (\texttt{check\_08}). The flag's alternative reason (local flat $\langle R^{(1)}R^{(1)}\rangle$ times a scaleless coincidence limit) is the one sketched in
+Step~4. Owner T11.
+\item \textbf{A25} (the term $2i\kappa^2H^4a^2\delta^4/16\pi^2$ in \eqA{129} is redundant). \emph{Confirmed}: $H^4a^2\delta^4=\tqV[P_3]$ is a counterterm
+structure, so this finite term can be absorbed into $\Delta c_3$.
+\item \textbf{A26} ((92) repeats \KW's incomplete list). \emph{Confirmed} (T10-1; harmless on de Sitter).
+\item \textbf{B: divergent $H^3a\partial_0\delta$ terms not collected.} \emph{Structural part confirmed}: with the corrected $c_2$ vertex the symmetry of
+the kernel requires a divergent $H^3a\partial_0$ term of residue $(D-2)\,\mathrm{Res}[d_2-(D-2)d_1]$. This is $-\frac{245}{18}$ with B's first form of
+\eqB{167}, or $\frac{331}{18}$ with its second form, and B never collects it. The individual terms in \eqB{57}, \eqB{67}, \eqB{151}, \eqB{158} and the
+suspected conflation in $d_3$ go to T14, T23, T25, T27.
+\item \textbf{B: counterterms.} \emph{Confirmed}: the remark on \KW\ (130) is wrong (T10-7); \eqB{132} is the literal variation of \eqB{131} with the flat measure;
+$a^2(\square\tqp)^2$ is not the de Sitter invariant counterterm (T10-2); the conformally covariant invariant is $\sqrt{-g}[(\square-\xi R)\varphi]^2=a^{-2}(\partial^2\tqp)^2$
+\eqref{eq:T10-I1}; $c_4$ is missing in \eqB{135} (T10-8).
+\item \textbf{B: the ``nontrivial checks'' are weak.} \emph{Confirmed for $d_5=2(D-2)d_1$}: it follows from the $x\leftrightarrow x'$ symmetry of the kernel and does
+not test the counterterms (T10-5). The other parts go to T23, T25, T27.
+\item \textbf{B: (151) local part vs (149); (158) vs Table~VIII.} \emph{Consistent} with the image formula and the symmetric-kernel test (discbox in Step~8). Owners T23, T25.
+\item \textbf{C: (40)--(42) and the $D$-dimensional form of (10).} \emph{Resolved}: with the de Sitter $\square$ acting on $\tqp$ and the flat measure, the vertex of
+\eqC{10}'s first term is exactly \eqB{132}. \eqC{41} ($+(D-2)d_1$) and the $4\Delta c_1(H/a)\partial_0\square$ of \eqC{43} follow from it. With the corrected
+$c_2$ vertex, \PC\ also needs a divergent $d_6$ (residue $-\frac{128}9$ from the printed $d$'s), and its renormalized family gains $2\Delta c_2H^3a\partial_0$
+(T28, T29).
+\item \textbf{C: sign and normalization across A, B, C.} \emph{Counterterm part}: A's $-i\kappa^2a^2\Delta c_i$ and B/C's $+i\kappa^2a^2\Delta c_i$ differ by the insertion
+convention only (T10-6). The combination of the A and B results in \PC\ is T28's (G11 for the overall sign ledger).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T10-record}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Derived.} Power counting and the full list of four-derivative invariants without shift symmetry; their reduction
+on dS \eqref{eq:T10-bgcurv}, \eqref{eq:T10-three}. The power rule, the conformal identity and the commutators. The exact-$D$
+images \eqref{eq:T10-I1}--\eqref{eq:T10-P1} and (A.93$'$+A.102$'$). The extension of the \KW\ completeness proof to the CC
+scalar ($B_6$). The flat-space limit. The literal vertices (A.94$'$), (A.95$'$) and the rescaled images \eqref{eq:T10-img1}, \eqref{eq:T10-img},
+\eqref{eq:T10-basischange}. The symmetric-kernel lemma and the allowed space \eqref{eq:T10-sym}. The insertion sign
+\eqref{eq:T10-sign}. The bookkeeping of \PA, \PB, \PC\ and the corrected renormalized family \eqref{eq:T10-ren}.
+\item \textbf{Inputs used (corrected inputs).} \eqA{3}, \eqA{4}, \eqA{7}, \eqA{13}, \eqA{14}, \eqA{16}, Fig.~1, \eqA{31}, \eqA{62} = \eqB{55} (confirmed by T02);
+the rescaled-frame field equation \eqC{9} = T01 (4) in place of \eqA{2} (ledger T01-2a, T01-2c); the printed Lagrangians \eqA{93}, \eqA{102} (as inputs of the literal
+variations). Prior audit Ch.~7 (Tasks 14--15), Ch.~8 (insertion convention) and \KW\ (I.130).
+Printed $d_i$, \eqA{119}, \eqB{151}, \eqB{158} and table entries were used only in the consequence checks (Step~8).
+\item \textbf{Ledger entries checked against T10.} T01-1, T01-2b, T02-2--4, T09-1, T09-2: not T10 inputs. T01-2a, T01-2c: change only the reading of the definition
+and of the field equation; values unchanged. T02-1: \eqB{29} not used. T02 and T09 corrected outputs: agree with the T10 operator identities and images.
+\item \textbf{Printed inputs that look wrong, and the variants computed} (\texttt{check\_09}).
+(i) \eqA{102} = \eqB{135} lack $c_4$: with the printed input the vertex is $i\kappa^2H^2\nabla^2\delta^D$, with $c_4$ restored (as in
+\eqC{10}) it is \eqA{103} = \eqB{136}. (ii) The text before \eqA{93} writes $\tqp=a\varphi$, the $D=4$ form of \eqA{7}, \eqA{16}; all targets
+were computed with the exact $a^{D/2-1}$, and with $a\varphi$ they differ at $\mathcal O(D-4)$ (identical at $D=4$). (iii) The printed
+$\Delta\mathcal L_1$ is both an input of the literal variation and a target: its vertex (A.94$'$) = \eqB{132} and the vertex
+\eqref{eq:T10-img} of the invariant are both given.
+\item \textbf{Checks passed.} All of Sec.~\ref{sec:T10-code}, actually run in this pass (one script at a time).
+\item \textbf{Changes in this pass.} Inputs re-read in the rescaled frame (definition \eqA{13}--\eqA{14} for $\tqp$; insertion sign from \eqC{9}/T01 (4));
+classification of \eqA{93} = \eqB{131} = \eqC{10} changed from ``absorbable'' to ``convention'' (the printed set is a complete basis whose only defect is
+the de Sitter label; nothing finite is absorbed); new independent script \texttt{check\_10\_sequential.py}; \texttt{LEDGER\_STATUS}, \texttt{CORRECTED\_INPUTS}
+and \texttt{corrected\_outputs()} added; reader flags ruled; residue of the second printed form of \eqB{167} added.
+Earlier correction (first draft): the B Table~III $\alpha$ entry reads $-\frac{D^3(D-2)}{16(D-1)}$ (400\,dpi), and the decomposition routine back-substitutes
+every solution.
+\item \textbf{Discrepancies.} See the verdict table and the ledger labels T10-1 to T10-9 (Sec.~\ref{sec:T10-seq}).
+\item \textbf{KW07 items checked for inheritance.} The omission C14 is inherited in \eqA{92}; here it is not removed by a shift
+symmetry, but it is harmless on de Sitter. The verified \KW\ counterterm analysis (D17) carries over once $B_6$ is added. \KW's statement that no
+$H^3a^{D-1}\partial_0\delta^D$ divergence occurs does \emph{not} carry over to the rescaled CC field (T10-5). \KW\ adds the counterterm vertices; \PB\ and
+\PC\ follow this, while \eqA{128} needs the subtracted form.
+\item \textbf{Assumptions} \tA. Dimensional regularization preserves the residual symmetries; divergences are polynomial in
+$H$ (flat-space limit); only the background part of the counterterms is needed; the pole part of $-i\tqM^2_{\rm reg}$ inherits the
+$x\leftrightarrow x'$ symmetry (finite nonlocal remainder).
+\item \textbf{Open / hand-offs.} T11: the overall sign of A's local terms, the $\gamma_2$ entry of A Table~III, \eqA{119}, and the argument after \eqA{119}.
+T23, T25, T27: the B $H^3a\partial_0$ terms, B Table~VIII $\beta_1$ and total, and the two forms of \eqB{167}. T27, T28: the renormalized families \eqB{174},
+\eqC{11} = \eqC{43}. T29: the effect of the corrected family and of the corrected finite $H^3a\partial_0$ constant on \eqC{44}, \eqC{58} (not evaluated here).
+That $d_1=0$ in \PA\ is supported here only by a by-hand flat-space sketch.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Corrected outputs for later tasks}
+\label{sec:T10-out}
+\begin{resultbox}[T10 corrected outputs (layer L0)]
+Machine-readable form: \texttt{corrected\_outputs()} in \texttt{code/T10/derived.py}.
+\begin{enumerate}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Insertion.} $-i\tqM^2_{\rm ren}=-i\tqM^2_{\rm reg}+\sum_k i\,\delta^2\Delta S_k/\delta\tqp\delta\tqp'$ (vertices added; \eqA{13}--\eqA{14}, Fig.~1,
+T01 (4), \eqC{9}). \PB, \PC\ and \KW\ follow it; \eqA{128}--\eqA{129} with \eqA{123} correspond to subtraction ($\Delta c_i\to-\Delta c_i$).
+\item \textbf{Vertices} (exact in $D$; multiply $ic_k\kappa^2$ and act on $\delta^D$):
+$\tqV[P_1]=\tqS1+(D-2)\tqS2+2(D-2)\tqS5$ (= \eqB{132}); $\tqV[P_2]=\tqS2+(D-2)\tqS6=H^2\partial^2$ (replaces \eqA{95} = \eqB{133});
+$\tqV[P_3]=\tqS3$; $\tqV[P_4]=\tqS4$ (with $c_4$).
+\item \textbf{Invariant basis.} $\tqV[I_1]=a^{D/2+1}\square^2(a^{1-D/2}\,\cdot)$ \eqref{eq:T10-img}, $\tqV[I_2]=H^2a^{D/2+1}\square(a^{1-D/2}\,\cdot)$
+\eqref{eq:T10-img1}, $\tqV[I_3]=\tqS3$, $\tqV[N_3]=\tqS4$; relations \eqref{eq:T10-basischange} and the coefficient map of Step~3. $P_1$ is not de Sitter
+invariant; the only de Sitter-breaking direction is $N_3$, with coefficient $c_4-D(D-2)c_1$ in the printed basis.
+\item \textbf{Allowed local divergences.} The residues of $-i\tqM^2_{\rm reg}=i\kappa^2\sum_jd_j\tqS{j}\,\delta^D$ obey $d_5=2(D-2)d_1$ and
+$d_6=(D-2)[d_2-(D-2)d_1]$; $\tqS7$, $\tqS8$, $\tqS9$ are excluded. Rows built with transposition-symmetric external operators obey both relations exactly in $D$
+(a row test for T11, T23, T25). $d_5=2(D-2)d_1$ is a symmetry identity, not a test of the counterterms. The finite parts of $d_5-2(D-2)d_1$ and of
+$d_6-(D-2)[d_2-(D-2)d_1]$ are the only counterterm-independent local $Ha\partial_0\square$ and $H^3a\partial_0$ terms.
+\item \textbf{Renormalized family} (B/C convention, $c_2=-d_2+(D-2)d_1+\Delta c_2$, the others $-d_i+\Delta c_i$): \eqref{eq:T10-ren} at $D=4$, plus the finite
+remainders of item~4.
+\item \textbf{Hand-off numbers} (from printed values, not established by T10): A, $X_6-2X_2=\pm\frac1{20}$ (one common sign for all local terms;
+$+$ for the table headers) or $\frac25$ (the mixed signs printed in \eqA{123});
+A Table~III $\gamma_2$ $\tqS6$ excess $12(D-4)(D+2)/((D-2)(D+1))$; required $d_6$ residues $-\frac{128}9$ (C) and $-\frac{245}{18}$ (B, first form of \eqB{167};
+$\frac{331}{18}$ with the second form).
+\end{enumerate}
+\end{resultbox}

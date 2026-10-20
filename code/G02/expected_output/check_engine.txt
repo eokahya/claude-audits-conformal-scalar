@@ -1,0 +1,22 @@
+PASS E1 vertex from (22): reconstruction residual  residual = 0
+PASS E1 vertex from (22) equals -2 kappa_t R1 (18 terms)  18 terms
+PASS E2 pair symmetry of T^A, T^B, T^C (D = 4)
+PASS E2 T^A + T^B + T^C = flat de Donder tensor (D = 4)
+PASS E2 T_asym is NOT pair symmetric (control)
+PASS E3 A(y): pole terms of (48) -> -2 ln y + const at D = 4  d/dy of limit = -2/y
+PASS E3 F(y) = (34) and first term of A at D = 4: 4/y (units N)
+PASS E3 summand of the series of A (48) vanishes at D = 4 (symbolic n)
+PASS E3 summand of the series of B (49) vanishes at D = 4 (symbolic n)
+PASS E3 summand of the series of C (50) vanishes at D = 4 (symbolic n)
+PASS E4 FieldOps Box and Lap vs the y-space forms (4 functions, 3 points)  max |diff| = 0
+PASS E4 Box^3(ln x/x), Lap Box(1/x), Lap^2(ln x) vs y-space forms (3 points)  max |diff| = 0
+PASS E4 [Box, Lap] = 0 on ln x/x (exact, as field elements)
+PASS E5 FieldOps Box^2(ln x/x) vs plain sympy differentiation (P2)  |diff| = 0
+PASS E6 P1: NL(112) = 1/y^2, NL(113) = 1/y^3, NL(A.114') = 1/y^4 exactly
+PASS E6 P1: printed (114) and the used form differ from 1/y^4 (control)  printed - 1/y^4 = 0.0625881425134, used - 1/y^4 = -0.00720017024279
+PASS E6 P2: NL(112) = 1/y^2, NL(113) = 1/y^3, NL(A.114') = 1/y^4 exactly
+PASS E6 P2: printed (114) and the used form differ from 1/y^4 (control)  printed - 1/y^4 = 2.73859672672, used - 1/y^4 = -0.104058115132
+PASS E6 P3: NL(112) = 1/y^2, NL(113) = 1/y^3, NL(A.114') = 1/y^4 exactly
+PASS E6 P3: printed (114) and the used form differ from 1/y^4 (control)  printed - 1/y^4 = 0.0142259903783, used - 1/y^4 = -0.00204433301436
+PASS E7 double-divergence term of (26) at D = 4: B + C parts cancel identically (A part has a factor D-4)
+ALL PASS  runtime 32.7 s

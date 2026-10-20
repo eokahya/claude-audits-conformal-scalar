@@ -1,0 +1,16 @@
+Pointwise test at D = 4, y != 0: does 4^-4 Q(B; L, Z) equal (1/y)^p ?
+   printed (A.112) = (B.145) -> (1/y)^2:  residual = 0
+   printed (A.113) = (B.146) -> (1/y)^3:  residual = 0
+   printed (A.114) = (B.147) -> (1/y)^4:  residual = (y**2*(log(1048576/y**10) + 15) + 56*y + 128)/(384*y**3)
+   corrected (A.114')        -> (1/y)^4:  residual = 0
+PASS  the printed (A.112) and (A.113) pass the test (so the test is fair)
+PASS  [S4] the printed (A.114) = (B.147) FAILS: residual = [y^2 (15 - 10 ln(y/4)) + 56 y + 128]/(384 y^3)
+PASS  the printed form is not even proportional to y^-4 (it has ln y terms), and a local term (delta function) cannot remove a residual at y != 0
+PASS  the corrected (A.114') reproduces y^-4 exactly
+PASS  exactly in D: Box/H^2 (1/y)^(D-1) = 2D(D-1) (1/y)^D, i.e. (1/y)^4 = (1/24) B (1/y)^3 at D = 4
+PASS  corrected (A.114') = (1/24) B x [nonlocal part of (A.113)]; the printed (A.114) is not
+Independent numerical check (mpmath, 30 digits): relative deviation from y^-4 at y = 0.37, 1.9, 3.3, 7.5
+   printed (A.114) = (B.147): 0.148, 1.56, 4.27, 20.3
+   corrected (A.114')       : 2.96e-31, 1.97e-31, 1.97e-31, 3.94e-31
+PASS  numerically: corrected form = y^-4 to round-off; the printed form is off by more than 1 % at every point
+ALL CHECKS PASS

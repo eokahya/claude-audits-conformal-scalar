@@ -1,0 +1,291 @@
+====================================================================================================
+D = 4, generic pF=-5/7, C_A = 3, C_C = 4
+-- point 1: a = 4, a' = 9/4, y0 = 499743689/17640000 = 28.330141
+   brute force (62), group values / y0^(qX+pF): A_CA 2.818823e+02, A_unit -1.876867e+02, B 1.736954e+02, C 4.701321e+02
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 3.686e+01   A_unit 5.638e-01   B 1.715e+00   C 5.494e+01
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 1.869e+01   A_unit 5.638e-01   B 1.362e+00   C 4.462e+01
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 1.869e+01   A_unit 7.208e+01   B 1.362e+00   C 4.462e+01
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 1.892e+01   A_unit 5.638e-01   B 1.362e+00   C 4.462e+01
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 7.265e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 1.380e-01
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 2.154e-01
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -332.85946831829056469
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.1799693061805   rel. residual = 2.18
+     printed rows, printed +C_C             ratio RHS/LHS = -64.4965350140349   rel. residual = 65.5
+     printed rows, -C_C                     ratio RHS/LHS = 57.4470595702544   rel. residual = 56.4
+     printed + misprint readings, -C_C      ratio RHS/LHS = 47.9010653297029   rel. residual = 46.9
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 49.411161394768   rel. residual = 48.4
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 47.8795240457408   rel. residual = 46.9
+-- point 2: a = 1/4, a' = 9, y0 = 4633033/180000 = 25.739072
+   brute force (62), group values / y0^(qX+pF): A_CA 1.750575e+02, A_unit -2.428295e+02, B 1.862383e+02, C 2.037774e+02
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 3.377e+00   A_unit 1.431e+00   B 2.843e+00   C 3.699e+00
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 3.834e+00   A_unit 1.431e+00   B 1.459e+00   C 3.331e+00
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 3.834e+00   A_unit 2.690e+01   B 1.459e+00   C 3.331e+00
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 3.607e+00   A_unit 1.431e+00   B 1.459e+00   C 3.331e+00
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 2.547e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 2.213e-03
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 1.382e+00
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -146.68066671184922786
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.24787396966721   rel. residual = 2.25
+     printed rows, printed +C_C             ratio RHS/LHS = -4.8807794408304   rel. residual = 5.88
+     printed rows, -C_C                     ratio RHS/LHS = 5.68193732689263   rel. residual = 4.68
+     printed + misprint readings, -C_C      ratio RHS/LHS = 5.27074183070971   rel. residual = 4.27
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 3.56228852371152   rel. residual = 2.56
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 5.23787177658126   rel. residual = 4.24
+-- point 3: a = 9, a' = 16/9, y0 = 24135059/810000 = 29.796369
+   brute force (62), group values / y0^(qX+pF): A_CA 2.657904e+03, A_unit -2.790076e+03, B 2.359545e+03, C 3.814901e+03
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 2.468e+01   A_unit 1.021e+00   B 1.918e+00   C 5.050e+01
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 1.385e+01   A_unit 1.021e+00   B 1.334e+00   C 4.333e+01
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 1.385e+01   A_unit 4.771e+01   B 1.334e+00   C 4.333e+01
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 1.412e+01   A_unit 1.021e+00   B 1.334e+00   C 4.333e+01
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 4.873e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 5.426e-02
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 5.299e-01
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -2616.5413767017976158
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.19514745420163   rel. residual = 2.2
+     printed rows, printed +C_C             ratio RHS/LHS = -59.2498206513691   rel. residual = 60.2
+     printed rows, -C_C                     ratio RHS/LHS = 53.810941329233   rel. residual = 52.8
+     printed + misprint readings, -C_C      ratio RHS/LHS = 47.0778201511326   rel. residual = 46.1
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 48.9004380785277   rel. residual = 47.9
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 47.0490271756142   rel. residual = 46.0
+====================================================================================================
+D = 4, true pF=1-D/2, C_A = 3, C_C = 4
+-- point 1: a = 4, a' = 9/4, y0 = 499743689/17640000 = 28.330141
+   brute force (62), group values / y0^(qX+pF): A_CA 5.762018e+01, A_unit -2.565606e+02, B 3.162664e+02, C 6.526674e+01
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 1.470e+02   A_unit 2.000e+00   B 1.687e+00   C 2.741e+02
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 2.106e+01   A_unit 2.000e+00   B 2.081e+00   C 1.408e+02
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 2.106e+01   A_unit 1.902e+01   B 2.081e+00   C 1.408e+02
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 2.052e+01   A_unit 2.000e+00   B 2.081e+00   C 1.408e+02
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 2.102e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 9.295e-02
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 4.861e-01
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -16.571276399021704644
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.33829411320101   rel. residual = 2.34
+     printed rows, printed +C_C             ratio RHS/LHS = -343.553260207759   rel. residual = 345.0
+     printed rows, -C_C                     ratio RHS/LHS = 299.656564502651   rel. residual = 299.0
+     printed + misprint readings, -C_C      ratio RHS/LHS = 162.61472229607   rel. residual = 162.0
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 167.22867995967   rel. residual = 166.0
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 162.693933139769   rel. residual = 162.0
+-- point 2: a = 1/4, a' = 9, y0 = 4633033/180000 = 25.739072
+   brute force (62), group values / y0^(qX+pF): A_CA 1.633224e+01, A_unit -1.423241e+02, B 1.508130e+02, C 7.656141e+01
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 1.012e+02   A_unit 5.510e+00   B 1.460e+01   C 9.107e+00
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 1.082e+02   A_unit 5.510e+00   B 4.203e+00   C 1.087e+01
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 1.082e+02   A_unit 9.051e+01   B 4.203e+00   C 1.087e+01
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 9.457e+01   A_unit 5.510e+00   B 4.203e+00   C 1.087e+01
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 8.500e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 3.352e-03
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 1.040e+01
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -23.825765847043948691
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.05553672587492   rel. residual = 2.06
+     printed rows, printed +C_C             ratio RHS/LHS = 12.4325082377922   rel. residual = 11.4
+     printed rows, -C_C                     ratio RHS/LHS = -4.23097138765994   rel. residual = 5.23
+     printed + misprint readings, -C_C      ratio RHS/LHS = -6.75974893096745   rel. residual = 7.76
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = -14.8948412376012   rel. residual = 15.9
+     P1 + XIX glyph I^2                     ratio RHS/LHS = -7.20774884093932   rel. residual = 8.21
+-- point 3: a = 9, a' = 16/9, y0 = 24135059/810000 = 29.796369
+   brute force (62), group values / y0^(qX+pF): A_CA 4.194007e+02, A_unit -2.477177e+03, B 2.841857e+03, C 9.461076e+02
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 1.068e+02   A_unit 3.601e+00   B 4.460e+00   C 1.219e+02
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 9.834e+00   A_unit 3.601e+00   B 3.046e+00   C 7.014e+01
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 9.834e+00   A_unit 3.331e+00   B 3.046e+00   C 7.014e+01
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 1.164e+01   A_unit 3.601e+00   B 3.046e+00   C 7.014e+01
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 6.932e+00
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 5.526e-02
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 1.359e+00
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -252.68853443553956884
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.13733929166246   rel. residual = 2.14
+     printed rows, printed +C_C             ratio RHS/LHS = -138.330616836641   rel. residual = 139.0
+     printed rows, -C_C                     ratio RHS/LHS = 124.289067589231   rel. residual = 123.0
+     printed + misprint readings, -C_C      ratio RHS/LHS = 75.2397992271682   rel. residual = 74.2
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 76.1434940179194   rel. residual = 75.1
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 75.1202488751354   rel. residual = 74.1
+====================================================================================================
+D = 5, generic pF=-5/7, C_A = 2, C_C = 3
+-- point 1: a = 4, a' = 9/4, y0 = 618990089/17640000 = 35.090141
+   brute force (62), group values / y0^(qX+pF): A_CA 9.015097e+03, A_unit -1.183762e+02, B 2.672155e+02, C 1.563005e+04
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 6.675e+00   A_unit 3.329e-02   B 1.423e+00   C 4.180e+00
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 3.026e+00   A_unit 3.329e-02   B 1.590e-01   C 2.400e+00
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 3.026e+00   A_unit 1.345e+03   B 1.590e-01   C 2.400e+00
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 3.041e+00   A_unit 3.329e-02   B 1.590e-01   C 2.400e+00
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 1.345e+03
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 6.517e-01
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 2.233e+00
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -7600.7675087422013177
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.14252077966233   rel. residual = 2.14
+     printed rows, printed +C_C             ratio RHS/LHS = -6.09452914873865   rel. residual = 7.09
+     printed rows, -C_C                     ratio RHS/LHS = 5.00423929938284   rel. residual = 4.0
+     printed + misprint readings, -C_C      ratio RHS/LHS = 3.3573246953545   rel. residual = 2.36
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 3.98243858295162   rel. residual = 2.98
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 3.35620758775918   rel. residual = 2.36
+-- point 2: a = 1/4, a' = 9, y0 = 12346091/360000 = 34.294697
+   brute force (62), group values / y0^(qX+pF): A_CA 4.548794e+02, A_unit -4.639239e+02, B 2.034872e+02, C 4.902809e+02
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 6.522e-01   A_unit 7.658e-01   B 2.263e+00   C 6.124e+00
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 8.783e-02   A_unit 7.658e-01   B 1.497e+00   C 5.682e+00
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 8.783e-02   A_unit 1.700e+00   B 1.497e+00   C 5.682e+00
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 1.787e-01   A_unit 7.658e-01   B 1.497e+00   C 5.682e+00
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 9.343e-01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 6.841e-03
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 7.597e-01
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -239.20676032241745073
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.15970120876136   rel. residual = 2.16
+     printed rows, printed +C_C             ratio RHS/LHS = -7.8419477333852   rel. residual = 8.84
+     printed rows, -C_C                     ratio RHS/LHS = 7.54401234253891   rel. residual = 6.54
+     printed + misprint readings, -C_C      ratio RHS/LHS = 7.1145312126676   rel. residual = 6.11
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 7.05921113970381   rel. residual = 6.06
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 7.1039783049867   rel. residual = 6.1
+-- point 3: a = 9, a' = 16/9, y0 = 31587959/810000 = 38.997480
+   brute force (62), group values / y0^(qX+pF): A_CA 6.889663e+04, A_unit -6.559081e+03, B 5.270781e+03, C 1.176574e+05
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 7.711e+00   A_unit 3.387e-01   B 7.543e-01   C 6.957e+00
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 4.117e+00   A_unit 3.387e-01   B 5.213e-01   C 5.165e+00
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 4.117e+00   A_unit 3.771e+02   B 5.213e-01   C 5.165e+00
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 4.148e+00   A_unit 3.387e-01   B 5.213e-01   C 5.165e+00
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 3.775e+02
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 2.227e-01
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 1.498e+00
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -54536.258376468363213
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.13399805470241   rel. residual = 2.13
+     printed rows, printed +C_C             ratio RHS/LHS = -9.08411273700282   rel. residual = 10.1
+     printed rows, -C_C                     ratio RHS/LHS = 7.89654339635226   rel. residual = 6.9
+     printed + misprint readings, -C_C      ratio RHS/LHS = 6.23175649487067   rel. residual = 5.23
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = 7.45258834163981   rel. residual = 6.45
+     P1 + XIX glyph I^2                     ratio RHS/LHS = 6.22963868266069   rel. residual = 5.23
+====================================================================================================
+D = 5, true pF=1-D/2, C_A = 2, C_C = 3
+-- point 1: a = 4, a' = 9/4, y0 = 618990089/17640000 = 35.090141
+   brute force (62), group values / y0^(qX+pF): A_CA 2.069899e+02, A_unit -9.247108e+02, B 1.137661e+03, C 2.399755e+02
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 2.031e+02   A_unit 4.569e+00   B 2.693e+00   C 1.954e+02
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 1.656e+02   A_unit 4.569e+00   B 4.432e+00   C 2.021e+02
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 1.656e+02   A_unit 2.948e+01   B 4.432e+00   C 2.021e+02
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 1.696e+02   A_unit 4.569e+00   B 4.432e+00   C 2.021e+02
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 3.405e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 2.315e-01
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 1.970e+00
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -6.7359986147451170038
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.26732064756011   rel. residual = 2.27
+     printed rows, printed +C_C             ratio RHS/LHS = -245.97639802637   rel. residual = 247.0
+     printed rows, -C_C                     ratio RHS/LHS = 199.370171358715   rel. residual = 198.0
+     printed + misprint readings, -C_C      ratio RHS/LHS = -209.487936063131   rel. residual = 210.0
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = -200.967085529829   rel. residual = 202.0
+     P1 + XIX glyph I^2                     ratio RHS/LHS = -209.04470043914   rel. residual = 210.0
+-- point 2: a = 1/4, a' = 9, y0 = 12346091/360000 = 34.294697
+   brute force (62), group values / y0^(qX+pF): A_CA 1.143957e+01, A_unit -1.675386e+02, B 1.663467e+02, C 1.031620e+02
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 3.680e+02   A_unit 1.562e+01   B 4.730e+01   C 2.063e+01
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 4.201e+02   A_unit 1.562e+01   B 1.394e+01   C 2.786e+01
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 4.201e+02   A_unit 2.439e+02   B 1.394e+01   C 2.786e+01
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 3.388e+02   A_unit 1.562e+01   B 1.394e+01   C 2.786e+01
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 2.283e+02
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 1.266e-02
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 3.335e+01
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -3.3758973509673111637
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.00263953464556   rel. residual = 2.0
+     printed rows, printed +C_C             ratio RHS/LHS = 26.8336667236828   rel. residual = 25.8
+     printed rows, -C_C                     ratio RHS/LHS = -12.4876299716565   rel. residual = 13.5
+     printed + misprint readings, -C_C      ratio RHS/LHS = -21.8046613809343   rel. residual = 22.8
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = -43.3138958198107   rel. residual = 44.3
+     P1 + XIX glyph I^2                     ratio RHS/LHS = -22.8515575163363   rel. residual = 23.9
+-- point 3: a = 9, a' = 16/9, y0 = 31587959/810000 = 38.997480
+   brute force (62), group values / y0^(qX+pF): A_CA 1.531458e+03, A_unit -9.819256e+03, B 1.107164e+04, C 3.924159e+03
+   L     relative residual |RHS-LHS|/|LHS|:  A_CA 0.000e+00   A_unit 0.000e+00   B 0.000e+00   C 0.000e+00
+   P0    relative residual |RHS-LHS|/|LHS|:  A_CA 1.808e+02   A_unit 8.891e+00   B 9.757e+00   C 8.643e+01
+   P1    relative residual |RHS-LHS|/|LHS|:  A_CA 1.915e+02   A_unit 8.891e+00   B 7.853e+00   C 9.607e+01
+   P1g2  relative residual |RHS-LHS|/|LHS|:  A_CA 1.915e+02   A_unit 1.741e+00   B 7.853e+00   C 9.607e+01
+   P1g3  relative residual |RHS-LHS|/|LHS|:  A_CA 1.901e+02   A_unit 8.891e+00   B 7.853e+00   C 9.607e+01
+   L exact differences: A_CA 0, A_unit 0, B 0, C 0
+   T16-11 check: printed C_A^{-1} part + ledger n0 terms - brute force = 0
+       same with the XVIII glyph read as I^2: rel. residual 1.063e+01
+       T16-12 identification with XIII f(B) literal 1/4 : rel. residual 1.603e-01
+       T16-12 identification with XVIII literal y[BF]   : rel. residual 1.743e+00
+   T16-12 check: printed f(B) (XIII 1/2, XVIII y[BF']) - ledger n0 combination - brute force = 0
+   totals: LHS = kappa^-2 x (-iM^2_normal) = -104.60127349600654257
+     ledger rows, -C_C                      ratio RHS/LHS = 1.0   rel. residual = 0.0
+     ledger rows, +C_C                      ratio RHS/LHS = -1.08626627669215   rel. residual = 2.09
+     printed rows, printed +C_C             ratio RHS/LHS = -99.1397257682106   rel. residual = 100.0
+     printed rows, -C_C                     ratio RHS/LHS = 83.268425037931   rel. residual = 82.3
+     printed + misprint readings, -C_C      ratio RHS/LHS = -90.8902468480808   rel. residual = 91.9
+     P1 + XVIII glyph I^2                   ratio RHS/LHS = -89.3812756197953   rel. residual = 90.4
+     P1 + XIX glyph I^2                     ratio RHS/LHS = -90.9551151398496   rel. residual = 92.0
+====================================================================================================
+SUMMARY (max over points of the total relative residual):
+  D = 4, generic pF=-5/7  ledger rows, -C_C                      0.0
+  D = 4, generic pF=-5/7  ledger rows, +C_C                      2.25
+  D = 4, generic pF=-5/7  printed rows, printed +C_C             65.5
+  D = 4, generic pF=-5/7  printed rows, -C_C                     56.4
+  D = 4, generic pF=-5/7  printed + misprint readings, -C_C      46.9
+  D = 4, generic pF=-5/7  P1 + XVIII glyph I^2                   48.4
+  D = 4, generic pF=-5/7  P1 + XIX glyph I^2                     46.9
+  D = 4, true pF=1-D/2    ledger rows, -C_C                      0.0
+  D = 4, true pF=1-D/2    ledger rows, +C_C                      2.34
+  D = 4, true pF=1-D/2    printed rows, printed +C_C             345.0
+  D = 4, true pF=1-D/2    printed rows, -C_C                     299.0
+  D = 4, true pF=1-D/2    printed + misprint readings, -C_C      162.0
+  D = 4, true pF=1-D/2    P1 + XVIII glyph I^2                   166.0
+  D = 4, true pF=1-D/2    P1 + XIX glyph I^2                     162.0
+  D = 5, generic pF=-5/7  ledger rows, -C_C                      0.0
+  D = 5, generic pF=-5/7  ledger rows, +C_C                      2.16
+  D = 5, generic pF=-5/7  printed rows, printed +C_C             10.1
+  D = 5, generic pF=-5/7  printed rows, -C_C                     6.9
+  D = 5, generic pF=-5/7  printed + misprint readings, -C_C      6.11
+  D = 5, generic pF=-5/7  P1 + XVIII glyph I^2                   6.45
+  D = 5, generic pF=-5/7  P1 + XIX glyph I^2                     6.1
+  D = 5, true pF=1-D/2    ledger rows, -C_C                      0.0
+  D = 5, true pF=1-D/2    ledger rows, +C_C                      2.27
+  D = 5, true pF=1-D/2    printed rows, printed +C_C             247.0
+  D = 5, true pF=1-D/2    printed rows, -C_C                     198.0
+  D = 5, true pF=1-D/2    printed + misprint readings, -C_C      210.0
+  D = 5, true pF=1-D/2    P1 + XVIII glyph I^2                   202.0
+  D = 5, true pF=1-D/2    P1 + XIX glyph I^2                     210.0
+runtime 1.4 s

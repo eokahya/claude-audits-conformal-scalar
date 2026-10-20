@@ -1,0 +1,24 @@
+== (A) attribution of printed - corrected (rows; units kappa~^2 H^4/(4pi)^4) ==
+  row  1 (aa')^3 Box^3/H^2              printed==flipped assembly: True;  printed-corrected = 0  = -(T09-2 0) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  2 (aa')^3 Box^2                  printed==flipped assembly: True;  printed-corrected = 0  = -(T09-2 0) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  3 (aa')^3 H^2 Box                printed==flipped assembly: True;  printed-corrected = 12*(1 - 2*log(x))/(5*x)  = -(T09-2 24*log(x)/(5*x) - 12/(5*x)) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  4 (aa')^3 H^4                    printed==flipped assembly: True;  printed-corrected = 12*(2*log(x) - 1)/(5*x)  = -(T09-2 -24*log(x)/(5*x) + 12/(5*x)) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  5 (aa')^2(a^2+a'^2) Box^3/H^2    printed==flipped assembly: True;  printed-corrected = 0  = -(T09-2 0) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  6 (aa')^2(a^2+a'^2) Box^2        printed==flipped assembly: True;  printed-corrected = 0  = -(T09-2 0) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  7 (aa')^2(a^2+a'^2) H^2 Box      printed==flipped assembly: True;  printed-corrected = 9*(2*log(x) - 1)/(5*x)  = -(T09-2 -18*log(x)/(5*x) + 9/(5*x)) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  8 (aa')^2(a^2+a'^2) H^4          printed==flipped assembly: True;  printed-corrected = 9*(1 - 2*log(x))/(5*x)  = -(T09-2 18*log(x)/(5*x) - 9/(5*x)) - (T07-1 0) - (T08-1 0)  [check 0]
+  row  9 (aa')^2 H^2 Lap                printed==flipped assembly: True;  printed-corrected = 8*(-9*x*log(x) + 4*log(x) + 10)/x  = -(T09-2 0) - (T07-1 -32*log(x)/x - 80/x) - (T08-1 72*log(x))  [check 0]
+  row 10 (aa')^2 Lap Box                printed==flipped assembly: True;  printed-corrected = -16*log(x)/x  = -(T09-2 0) - (T07-1 16*log(x)/x) - (T08-1 0)  [check 0]
+  row 11 (aa')(a^2+a'^2) H^2 Lap        printed==flipped assembly: True;  printed-corrected = 0  = -(T09-2 0) - (T07-1 0) - (T08-1 0)  [check 0]
+  row 12 (aa')(a^2+a'^2) Lap Box        printed==flipped assembly: True;  printed-corrected = 0  = -(T09-2 0) - (T07-1 0) - (T08-1 0)  [check 0]
+  row 13 (aa') Lap^2                    printed==flipped assembly: True;  printed-corrected = 8*log(x)  = -(T09-2 0) - (T07-1 0) - (T08-1 -8*log(x))  [check 0]
+== (B) mechanism of T09-2 (units 4^-D; B = Box/H^2; functions of x = y/4) ==
+  correct (106)x(113) == T1 + T2 + B T3 : True
+  flipped (Table IV) == T1 + T2 + T3     : True
+  printed (114)      == -(-T1 + T2 + T3) : True
+== (C) zeta redundancy: zeta[f] = gamma1[P^2 f] + gamma2[Q P f] + eps2[Q f], explicit coordinates ==
+  D = 4: zeta[f] = 3.18233143215664,  gamma1[P^2 f] + gamma2[QPf] + eps2[Qf] = 3.18233143215664,  rel. residual = 0
+  D = 5: zeta[f] = 0.0871351759580256,  gamma1[P^2 f] + gamma2[QPf] + eps2[Qf] = 0.0871351759580256,  rel. residual = 0
+== (D) booking V5 vs V5b at D = 4 (units H^4/pi^4) ==
+  T07-1 change of f_eps1 (V5): -3/(2*y) - 1/y**2
+  V5b gamma1 change - gamma1-image: 0 ;  V5b gamma2 change - gamma2-image: 0

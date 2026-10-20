@@ -1,0 +1,24 @@
+[P, c=3, printed rules]  kappa^2 u~1/u~0 = s (kappa^2 H^2/pi^2) [b1 a ln a + b2 a],  b1 = -0.46914062, b2 = 3.2573568
+    (a) Delta c4 =     0: |nonlocal/local| at N = 10: 6.739e+4;  30: 8.22e+13;  60: 1.011e+27;  
+    (a) Delta c4 =    10: |nonlocal/local| at N = 10: 5464.0;  30: 6.665e+12;  60: 8.195e+25;  
+    (a) Delta c4 =  1000: |nonlocal/local| at N = 10: 50.58;  30: 6.17e+10;  60: 7.586e+23;  
+    u~1 changes sign at ln a = -b2/b1 = 6.9432417
+    (b) u_CC one loop = G H^2 (16/pi)(b1 ln a + b2): coefficient of ln a = -2.3893136 (x s)
+    (c) G H^2 = 1.0e-10: |kappa^2 u~1/u~0| = 1 at N* = ln a* = 19.6154 e-folds   (criterion G H^2 ln a = 1 would give N = 1.0e+10)
+    (c) G H^2 = 1.0e-12: |kappa^2 u~1/u~0| = 1 at N* = ln a* = 23.9277 e-folds   (criterion G H^2 ln a = 1 would give N = 1.0e+12)
+[P, c=1, exact]  kappa^2 u~1/u~0 = s (kappa^2 H^2/pi^2) [b1 a ln a + b2 a],  b1 = -0.93828125, b2 = 6.9838542
+    (a) Delta c4 =     0: |nonlocal/local| at N = 10: 3.758e+4;  30: 5.361e+13;  60: 6.674e+26;  
+    (a) Delta c4 =    10: |nonlocal/local| at N = 10: 3047.0;  30: 4.347e+12;  60: 5.412e+25;  
+    (a) Delta c4 =  1000: |nonlocal/local| at N = 10: 28.2;  30: 4.024e+10;  60: 5.01e+23;  
+    u~1 changes sign at ln a = -b2/b1 = 7.4432417
+    (b) u_CC one loop = G H^2 (16/pi)(b1 ln a + b2): coefficient of ln a = -4.7786272 (x s)
+    (c) G H^2 = 1.0e-10: |kappa^2 u~1/u~0| = 1 at N* = ln a* = 19.0133 e-folds   (criterion G H^2 ln a = 1 would give N = 1.0e+10)
+    (c) G H^2 = 1.0e-12: |kappa^2 u~1/u~0| = 1 at N* = ln a* = 23.3031 e-folds   (criterion G H^2 ln a = 1 would give N = 1.0e+12)
+[D, c=1, exact]  kappa^2 u~1/u~0 = s (kappa^2 H^2/pi^2) [b1 a ln a + b2 a],  b1 = -0.00078125, b2 = 0.6765625
+    (a) Delta c4 =     0: |nonlocal/local| at N = 10: 1.047e+4;  30: 1.654e+12;  60: 8.523e+24;  
+    (a) Delta c4 =    10: |nonlocal/local| at N = 10: 849.3;  30: 1.341e+11;  60: 6.91e+23;  
+    (a) Delta c4 =  1000: |nonlocal/local| at N = 10: 7.862;  30: 1.242e+9;  60: 6.397e+21;  
+    u~1 changes sign at ln a = -b2/b1 = 866.0
+    (b) u_CC one loop = G H^2 (16/pi)(b1 ln a + b2): coefficient of ln a = -0.0039788736 (x s)
+    (c) G H^2 = 1.0e-10: |kappa^2 u~1/u~0| = 1 at N* = ln a* = 21.8142 e-folds   (criterion G H^2 ln a = 1 would give N = 1.0e+10)
+    (c) G H^2 = 1.0e-12: |kappa^2 u~1/u~0| = 1 at N* = ln a* = 26.4249 e-folds   (criterion G H^2 ln a = 1 would give N = 1.0e+12)

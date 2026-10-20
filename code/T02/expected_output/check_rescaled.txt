@@ -1,0 +1,22 @@
+== (a) Box in conformal coordinates, general D ==
+  A (62)/B (55): True   C (12) = D->4 value: True
+== (b) a^D (Box - xi Rhat)(a^(1-D/2) g) = a^(D/2-1) d^2 g, general D ==
+  identity: True
+  xi Rhat with xi=(D-2)/(4(D-1)), Rhat=D(D-1)H^2: True
+== (c) free CC Lagrangian is conformal up to a total derivative (time dependence) ==
+  Euler-Lagrange operator of (L_phys - L_resc): 0
+  spatial-gradient part: a^(D-2) (a^(1-D/2))^2 = 1
+== (d) Box F = xi Rhat F, F ~ y^(1-D/2) ==
+  y-form, general D: True
+  explicit coordinates D=4: (Box - xi Rhat) F at a rational point = 0
+  explicit coordinates D=5: (Box - xi Rhat) F at a rational point = 0
+== (e) A (63) = B (32) = B (58) = B (175), with the i delta prescription ==
+  D=4.3: max relative difference over 6 random points (first = second = B(175) form): 3.8e-31
+  D=5: max relative difference over 6 random points (first = second = B(175) form): 3.51e-31
+  D=3.7: max relative difference over 6 random points (first = second = B(175) form): 3.15e-31
+  Im y >= 0 for delta > 0 (Feynman): True
+== (f) y = 4 sin^2(H l/2):  1 - y/2 = H^2 X.X' (flat-slicing embedding) ==
+  max |1 - y/2 - H^2 X.X'| over 6 random pairs (D=4): 1.26e-29
+== (g) literal reading iDelta_cf = (aa')^(D/2-1) F(y) in A (49)/B (47): D_B residual away from coincidence ==
+  D=4: D_B[iDelta_B(literal)] at a rational point = -1.0171873  (correct reading: 0)
+  D=5: D_B[iDelta_B(literal)] at a rational point = -0.51194813  (correct reading: 0)

@@ -1,0 +1,450 @@
+% G05 -- global test: divergence and counterterm consistency of the complete one-loop result (Papers A, B, C)
+% Paper A = arXiv:1409.7753v2: (59) p. 8; (62) p. 8; (92)-(103) pp. 11-12; (115)-(119), Table I p. 14; Tables II, III p. 15;
+%   (123)-(129) p. 17.
+% Paper B = arXiv:1704.05880v3: (13), (14) p. 3; (42)-(51) pp. 6-7; (52)-(57) pp. 7-8; (60)-(67) pp. 8-9; (72) p. 10;
+%   (132)-(136) p. 19; (148)-(151), Table III p. 21; Tables IV, V p. 22; (152) p. 23; (153)-(158) p. 24;
+%   Tables VII-IX p. 25; (159) p. 26; (160)-(165) p. 27; (166)-(173) p. 28; (174) p. 29.
+% Paper C = arXiv:1708.01831v3: (10), (11) p. 2; (34)-(37) p. 5; (38)-(43) p. 6.  Erratum PRD 98 029903: (1)-(5).
+% Code: code/G05/ (check_G05_basis.py, check_G05_kinetic.py, check_G05_collect.py; run one at a time)
+\providecommand{\GvS}[1]{S_{#1}}
+\providecommand{\GvK}{\mathcal K}
+\providecommand{\GvPc}{\pi\cot\!\big(\tfrac{\pi D}{2}\big)}
+\providecommand{\GvL}{\ln(aa')}
+\section{G05: Divergence and counterterm consistency of the complete one-loop result}
+\label{G05:sec}
+
+\subsection{Summary}
+\label{G05:summary}
+
+\begin{resultbox}[G05 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} Every local term of the complete one-loop rescaled-frame self-mass is collected, both as printed and as corrected by the ledger. The sources are \eqA{59}, Tables I--III of \PA; \eqB{57}, \eqB{64}--\eqB{67}, \eqB{72}, Tables III--V and VII--IX of \PB, together with the $H^3a\partial_0\delta^D$ terms that \PB{} does not tabulate; and the final regulated results \eqB{165} and \eqC{34}. All are written in the basis $\GvS1,\dots,\GvS9$ (defined below) and $\GvL\,\GvS j$.
+
+  Four questions are asked:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item[(i)] Do the pole parts lie in the span of the counterterm vertices: the three de~Sitter invariant counterterms in their rescaled-frame images, plus the gauge-induced $H^2\nabla^2$?
+  \item[(ii)] Is any divergence left over, in particular in $H^3a\partial_0\delta$ or $\GvL\delta$?
+  \item[(iii)] Does $d_5=2(D-2)d_1$ hold?
+  \item[(iv)] Are the finite remainders that are not of counterterm form physical?
+  \end{itemize}
+\item \textbf{Independent ingredients.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item (a) The counterterm vertices, derived exactly in $D$ by flat-measure adjoints and checked with sympy's \texttt{euler\_equations} at $D=4,5,6$. From them: the symmetric subspace, the flat-limit condition, the allowed space and its annihilator.
+  \item (b) The kinetic-sector local terms, the only ones in which the $A$-type propagator appears undifferentiated:
+    \begin{itemize}[leftmargin=*,itemsep=0pt]
+    \item the 4-point kernel from \eqB{14};
+    \item the 3-point constant parts and logarithms, by a new bilocal calculus;
+    \item a constant-graviton Ward identity.
+    \end{itemize}
+  \item (c) A global assembly with row tests exact in $D$.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+\begin{resultbox}[G05 in brief, continued]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,start=3]
+\item \textbf{Ledger baseline: passed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Every corrected source is $x\leftrightarrow x'$ symmetric, exactly in $D$.
+  \item The total pole part is $\frac{\GvK}{D-4}\big[-\tfrac13V[I_1]+\tfrac{23}{3}V[I_2]-14V[I_3]-10V[N_3]\big]$, where $\GvK=H^{D-4}/(4\pi)^{D/2}$. It lies in the allowed span: all five annihilator functionals vanish identically in $D$ in the R3 bookkeeping, and in R2 only finite $\Phi_7$, $\Phi_9$ remain. No divergence is left over.
+  \item There is no local $\GvL$ term at $D=4$. In the kinetic sector the local logarithms are $\propto(D-4)$ exactly in $D$.
+  \item $d_5=2(D-2)d_1$ holds identically.
+  \item The only finite terms that are not of counterterm form are the representation-dependent $d_7$, $d_9$ of the cross R2 bookkeeping. They are absent in R3.
+  \end{itemize}
+\item \textbf{Printed: fails.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \eqB{165} and \eqC{34} contain no $H^3a\partial_0$ term. They therefore leave an $H^3a\partial_0$ divergence with residue $\frac{245}{18}$ (B, first forms), $-\frac{331}{18}$ (B, second forms) and $\frac{128}{9}$ (C), in units $\GvK/(D-4)$.
+  \item The printed $c_2$ vertex \eqB{133} cannot remove any $H^3a\partial_0$ pole, yet \PB's own intermediate equations contain such poles: $8$ in \eqB{57}, $-24$ in \eqB{67}, $-\frac83$ in \eqB{151} and $-\frac23$ in \eqB{158}.
+  \item The printed kinetic sector violates the shift-symmetry constraint: $\mathrm{Res}\,d_3^K=-\frac{76}{3}\ne0$.
+  \end{itemize}
+\item \textbf{Finite remainders.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \PA's $\frac{9}{40}$ is an artifact. Of it, $\frac{7}{40}=(D-2)\times$A's own $d_2$ is the $H^3a\partial_0$ image of the $c_2$ counterterm, which the printed vertex \eqA{95} lacks; $\frac1{20}$ comes from the Table~III $\gamma_2$ entry error.
+  \item \PB's local $\GvL$ line is not a counterterm-basis artifact. It is the sum of the errors of \eqB{57} and \eqB{72}, and with corrected inputs it vanishes identically at $D=4$.
+  \end{itemize}
+\item \textbf{Ledger.} No entry is overturned. T10-4, T10-5, T11-4, T13-7a/b, T14-1, T15 (1)/(5), T16-14, T23-2, T23-3, T23-4, T23 (6), T25-4, T27 (1)/(2) and T28 (2) are confirmed. Refinements are given in \S\ref{G05:verdict}.
+\end{enumerate}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{G05:goal}
+
+\paragraph{Goal.} The plan entry G05 asks for the following:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Collect every divergent local term ($1/(D-4)$ or $\GvPc$) of the complete one-loop result. Write the terms in the basis $\{a^2\square^2,H^2a^2\square,H^4a^2,H^2\nabla^2,Ha\partial_0\square,H^3a\partial_0,\ \GvL\times\cdot\}\delta^D$.
+\item Test whether the pole parts lie in the span of T10's allowed counterterm vertices.
+\item Report any divergence that is left over.
+\item Test $d_5=2(D-2)d_1$ at the pole and at finite level.
+\item Decide whether A's $\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ and B's local $\GvL$ terms are physical or artifacts of the counterterm basis.
+\end{itemize}
+Two columns are required: the printed values and the task-derived (ledger) values. The ledger is the baseline.
+
+\paragraph{Structures and units \tA.} The basis is
+\begin{gather*}
+\GvS1=a^2\square^2,\quad \GvS2=H^2a^2\square,\quad \GvS3=H^4a^2,\quad \GvS4=H^2\nabla^2,\quad \GvS5=Ha\partial_0\square,\\
+\GvS6=H^3a\partial_0,\quad \GvS7=\nabla^2\square,\quad \GvS8=a^{-2}\nabla^4,\quad \GvS9=Ha^{-1}\nabla^2\partial_0,
+\end{gather*}
+with every structure acting on $\delta^D(x-x')$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$ (\eqA{62} = \eqB{55}).
+\item A local kernel $K(x,x')=O_x\delta^D(x-x')$ acts on a test function as $g\mapsto Og$.
+\item Sign convention of \PB{} and \PC: $-i\tilde M^2\supset+i\kappa^2\sum_jd_j\GvS j\delta^D$.
+\item The $d_j$ are quoted in units $\GvK=H^{D-4}/(4\pi)^{D/2}$, with $\GvK\to1/16\pi^2$; $\GvK$ is never expanded.
+\item ``Residue'' means the coefficient of $\GvK/(D-4)$. ``Finite'' means the $\mathcal O(1)$ part, with $\gamma_E$ shown separately.
+\item Logarithms: $i\kappa^2\sum_j l_j\,\GvL\,\GvS j\delta^4$ in the symmetric convention of T13 and T15, where $\GvL\,O\delta$ acts as $g\mapsto\ln a\,Og+O(\ln a\,g)$.
+\item Helpers: $G=\Gamma(\frac D2)/((D-4)(D-3))$, $R=\Gamma(D-1)/\Gamma(\frac D2)$, so that $k'=\GvK R$ and $k=H^2\GvK R$; $w=\tilde\kappa/\kappa=\frac{D-2}{8(D-1)}$; $C_A=\frac{D-1}{D-3}$, $C_C=\frac{2(D-2)}{D-3}$.
+\end{itemize}
+
+\paragraph{Printed inputs \tP.} All of them were transcribed for G05 from 150\,dpi renders. They agree in all $\approx100$ items with the independent transcriptions of T11, T23, T25, T27 and T28 (scratch comparison).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Counterterm Lagrangians: \eqA{93} = \eqB{131} = \eqC{10}, and \eqA{102} = \eqB{135} with $c_4$ (T10-8).
+\item The de~Sitter invariants of \eqA{92} reduced on de~Sitter (T10-1), with $\tilde\phi=a^{D/2-1}\varphi$.
+\item Printed vertices: \eqA{94}--\eqA{96}, \eqA{103}; \eqB{132}--\eqB{134}, \eqB{136}.
+\item Local sources:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \eqA{59}; Tables I--III with the caption ``multiplied by $i\tilde\kappa^2H^{D-4}\Gamma(\frac D2)/((4\pi)^{D/2}(D-4)(D-3))$''; \eqA{123}--\eqA{127};
+  \item \eqB{57}, \eqB{64}--\eqB{67}, \eqB{72};
+  \item Tables III--V and \eqB{151} (the only printed $H^3a\partial_0$ row of the kinetic tables);
+  \item Tables VII--IX and \eqB{158} (the only printed $H^3a\partial_0$ row of the cross tables);
+  \item \eqB{152}--\eqB{170} (both printed forms) and \eqB{173};
+  \item \eqC{34}--\eqC{39} = \eqE{1}--\eqE{5} and \eqC{42}.
+  \end{itemize}
+\item For part (b): \eqB{13}, \eqB{14}, \eqB{42}--\eqB{45}, \eqB{49}--\eqB{51} (coincidence limits), \eqB{60} and \eqB{62}--\eqB{63}.
+\end{itemize}
+
+\paragraph{Ledger baseline \tA.} The corrected outputs are those of the sequential pass:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item T03 (2): the conformal 4-point, exact in $D$.
+\item T11 (2)--(4): A's corrected rows; the multiplier is $-4\tilde\kappa^2U$ (T04-1, T11-5).
+\item T13 (4)--(5), (B.57$'$): the kinetic 4-point.
+\item T16-14: the local addition in reading~R.
+\item T15 (1): the kinetic 3-point logarithms.
+\item T23 (3): the kinetic Totals in bookkeeping~(L).
+\item T25 (3)--(4): the cross Totals in R2 and R3, including $w$ (T18-1).
+\item T19-3 and T18-6/T25 (6): the explicit cross $\GvS3$ shares.
+\end{itemize}
+The totals are compared with T27 (1) and T28 (2).
+
+\paragraph{Independence.} \texttt{g05lib.py} was written for G05. It shares no code with T10--T28.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The counterterm images are derived by two routes that share only the Lagrangians.
+\item The kinetic local terms of T13, T14 and T15 are re-derived from the printed vertex and coincidence data with a different calculus (bilocal, canonical reduction).
+\item The kinetic local terms are also cross-checked by a Ward identity that uses no position-space distribution theory.
+\item Not re-derived: the localized Totals of the 3-point normal parts (T11, T23, T25), which rest on T08, T17 and T22 and on G01, G03 and G04. For these, G05 tests consistency only: symmetry, the annihilator, shift symmetry, and agreement of the assembled totals with T27 and T28.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{G05:method}
+
+\paragraph{(a) Counterterm span \tD\tC.} For $\mathcal L=\frac12(P\tilde\phi)^2$ the vertex $\delta^2S/\delta\tilde\phi\delta\tilde\phi'$ is $P^{\rm T}P$, where $P^{\rm T}$ is the flat-measure adjoint ($\partial_0^{\rm T}=-\partial_0$). Route~1 evaluates this exactly in $D$ in the operator algebra of \texttt{g05lib.py}, using $\partial_0a^p=pHa^{p+1}$ and $\partial_0\ln a=Ha$. The cases are:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $P=a\square$ for $\Delta\mathcal L_1$;
+\item $H^2\partial^2$ for $\Delta\mathcal L_2$;
+\item $H^4a^2$ and $H^2\nabla^2$ for $\Delta\mathcal L_{3,4}$;
+\item $P=a^{D/2}\square\,a^{1-D/2}$ for $\frac12\sqrt{-g}(\square\varphi)^2$;
+\item $H^2a^{D/2+1}\square\,a^{1-D/2}$ for $-\frac12H^2\sqrt{-g}g^{\mu\nu}\partial\varphi\partial\varphi$.
+\end{itemize}
+Route~2 applies sympy's \texttt{euler\_equations} to the same Lagrangians in explicit coordinates $(\eta,x^1,\dots,x^{D-1})$ with $a=-1/(H\eta)$, at $D=4,5,6$. It acts on $\tilde\phi=f(\eta)e^{ikx^1}$. Symmetry of $K$ means $O=O^{\rm T}$; this is solved in $\mathrm{span}\{\GvS j\}$. The flat limit ($H\to0$) requires the $H^0$ part to be $\propto(\partial^2)^2$.
+
+\paragraph{(b) Kinetic local terms \tD\tC.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{4-point.} $\langle Q^{\mu\nu}\rangle$, with $Q$ the $\kappa^2$ coefficient of \eqB{14}, is built from explicit components of $T^{A,B,C}$ at $D=4,\dots,11$, reconstructed as a rational function and checked at $D=12,13$. The kernel is $-i\tilde M^2_{\rm K4}=i\kappa^2\partial_\mu[\langle Q^{\mu\nu}\rangle\partial_\nu\delta^D]$, i.e.\ $g\mapsto i\kappa^2[\partial_0(Q_u\partial_0g)+Q_e\nabla^2g]$. The coincidence values are \eqB{49}--\eqB{51}.
+\item \emph{3-point.} The kernels are $c(\eta,\eta')\,\partial_0^m\nabla^{2n}G$ and $c\,\partial_0^m\nabla^{2n}\delta$, where $G=i\Delta_{\rm cf}$ is flat with $\partial^2G=i\delta^D$. Outer derivatives act on everything at their point, and $\partial'=-\partial$ on $G(x-x')$. Every $\partial_0^2G$ is reduced to $\nabla^2G-i\delta^D$. The local part is converted to $x$-only coefficients by
+\[
+c(\eta,\eta')\,\partial_0^m\delta^D=\sum_{j=0}^m\binom mj\,\big(\partial_{\eta'}^jc\big)\big|_{\eta'=\eta}\,\partial_0^{m-j}\delta^D .
+\]
+The nine terms of \eqB{62} are evaluated with the constant coincident parts $A_c=-k\GvPc$, $B_c=-k/(D-2)$, $C_c=k/((D-2)(D-3))$. Two versions are computed: \PB's organization (the inner $\delta$ of \eqB{60} only) and the canonical split. Terms 1--4 are also evaluated with $i\Delta_A\to k\GvL$.
+\item \emph{Ward identity.} A constant graviton field with $\langle h_{ab}h_{cd}\rangle=c\,T^I_{abcd}$ is a constant metric. The exact scalar propagator is then $1/(\sqrt{-\tilde g}\,\tilde g^{\mu\nu}p_\mu p_\nu)$, and the one-loop self-mass is
+\[
+-i\tilde M^2_c=-i\kappa^2\Sigma_c,\qquad \Sigma_c=\langle Q^{\mu\nu}\rangle p_\mu p_\nu-\frac{\langle V_1^2\rangle}{p^2},\qquad V_1=\big(-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h\big)p_\mu p_\nu ,
+\]
+with $p_\mu\leftrightarrow-i\partial_\mu$. Its local part must equal the 4-point plus the canonical 3-point local terms for that channel.
+\end{itemize}
+
+\paragraph{(c) Collection \tC.} Each source is a 9-vector of exact functions of $D$, plus $l_j$ at $D=4$. The code performs:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item row tests of the printed and corrected tables;
+\item the residue and finite part of each source and of the totals;
+\item the five annihilator functionals of (a);
+\item the decomposition of the pole part on $\{V[I_1],V[I_2],V[I_3],V[N_3]\}$;
+\item the shift-symmetry constraint of the kinetic sector;
+\item $d_5-2(D-2)d_1$.
+\end{itemize}
+Two readings of A's sign are carried:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item the caption reading, in which every entry is $+w^2G\,T_j$;
+\item the reading of \eqA{123} and \eqC{34}, in which $d_1$--$d_4$ enter with $-$ and the $\GvS6$ column as the separate ``$+\frac{9}{40}$'' term.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Results}
+\label{G05:results}
+
+\paragraph{(a) The counterterm span (check\_G05\_basis.py) \tD\tC.} Route~1 and Route~2 agree for all eight Lagrangians at $D=4,5,6$, and all eight vertices are symmetric. Exactly in $D$:
+\begin{align*}
+V[P_1]&=\GvS1+(D-2)\GvS2+2(D-2)\GvS5\ (=\text{\eqB{132}}),\qquad V[P_2]=\GvS2+(D-2)\GvS6=H^2\partial^2,\\
+V[P_3]&=\GvS3,\qquad V[P_4]=\GvS4,\\
+V[I_1]&=\GvS1-\tfrac12(D-2)(D-4)\GvS2+\tfrac{1}{16}D^2(D-2)^2\GvS3+D(D-2)\GvS4\\
+&\quad+2(D-2)\GvS5-\tfrac12(D-2)^3\GvS6,\\
+V[I_2]&=\GvS2+\tfrac14D(D-2)\GvS3+(D-2)\GvS6,\qquad V[I_3]=\GvS3,\qquad V[N_3]=\GvS4 .
+\end{align*}
+The two sets are related by
+\begin{gather*}
+V[I_1]=V[P_1]-\tfrac12(D-2)^2V[P_2]+\tfrac1{16}D^2(D-2)^2V[P_3]+D(D-2)V[P_4],\\
+V[I_2]=V[P_2]+\tfrac14D(D-2)V[P_3],
+\end{gather*}
+which agrees with T10~(2)--(3).
+
+The adjoints of the basis structures are
+\begin{gather*}
+\GvS1^{\rm T}=\GvS1-2(D-2)(2D-5)\GvS2+(D-2)^2\GvS3+4(D-1)(D-2)\GvS4+4(D-2)\GvS5-4(D-2)^3\GvS6,\\
+\GvS5^{\rm T}=(2D-5)\GvS2-(D-2)\GvS3-2(D-1)\GvS4-\GvS5+(D-2)(2D-5)\GvS6,\\
+\GvS2^{\rm T}=\GvS2+(D-2)\GvS3+2(D-2)\GvS6,\qquad \GvS6^{\rm T}=-\GvS3-\GvS6,\\
+\GvS7^{\rm T}=\GvS7-D\GvS4+2D\GvS9,\qquad \GvS9^{\rm T}=\GvS4-\GvS9 ,
+\end{gather*}
+and $\GvS3$, $\GvS4$, $\GvS8$ are self-adjoint. A kernel $\sum k_j\GvS j$ is symmetric iff $k_5=2(D-2)k_1$, $k_6=(D-2)[k_2-(D-2)k_1]$ and $k_9=Dk_7$; this is a 6-dimensional space. The $H^0$ parts of $\GvS1$, $\GvS7$ and $\GvS8$ are $a^{-2}(\partial^2)^2$, $a^{-2}\nabla^2\partial^2$ and $a^{-2}\nabla^4$, so the flat limit adds $k_7=k_8=0$. This gives:
+\begin{resultbox}[(a) Allowed space and consistency functionals]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The allowed space is $\mathrm{span}\{V[I_1],V[I_2],V[I_3],V[N_3]\}=\mathrm{span}\{V[P_1],V[P_2],\GvS3,\GvS4\}$, of dimension 4. All ranks were checked.
+\item A pole vector $d$ lies in it iff
+\[
+\Phi_5=d_5-2(D-2)d_1,\quad \Phi_6=d_6-(D-2)d_2+(D-2)^2d_1,\quad \Phi_7=d_7,\quad \Phi_8=d_8,\quad \Phi_9=d_9
+\]
+all vanish. These five functionals are independent.
+\item Their finite parts, evaluated exactly in $D$, are the only counterterm-independent local terms.
+\end{itemize}
+\end{resultbox}
+\emph{Printed vertex sets.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqA{94} ($\GvS1$ alone) has $K^{\rm T}-K=-2(D-2)(2D-5)\GvS2+(D-2)^2\GvS3+4(D-1)(D-2)\GvS4+4(D-2)\GvS5-4(D-2)^3\GvS6$.
+\item \eqA{95} = \eqB{133} ($\GvS2$ alone) has $K^{\rm T}-K=(D-2)\GvS3+2(D-2)\GvS6$.
+\item Neither is the second variation of an action.
+\item With \PA's set, any $\GvS5$ or $\GvS6$ is ``non-permitted''. With \PB's set, any $\GvS6$ and any $d_5-2(D-2)d_1$ is.
+\end{itemize}
+This is the origin of the ``amazing'' cancellation of A p.~12 and of \PB's ``nontrivial check'' (173).
+
+\paragraph{(b) Kinetic local terms (check\_G05\_kinetic.py) \tD\tC.} The coincident contractions per unit $i\Delta_I(x;x)$ are as follows; the traces reproduce the $A$ coefficients and the $D=4$ constants $2k$, $-k$ of \eqB{52}:
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccc}
+\toprule
+$I$ & $Q_u=\langle Q^{00}\rangle$ & $Q_e=\langle Q^{11}\rangle$ & $\langle h^2\rangle$ & $\langle h_{\alpha\beta}h^{\alpha\beta}\rangle$\\
+\midrule
+$A$ & $\frac{D(D-1)}4$ & $-\frac{D(D-5)}4$ & $-\frac{4(D-1)}{D-3}$ & $\frac{(D-1)(D^2-3D-2)}{D-3}$\\
+$B$ & $-\frac{D-1}2$ & $-\frac{D-3}2$ & $0$ & $2(D-1)$\\
+$C$ & $-\frac32$ & $-\frac12$ & $\frac{8}{(D-2)(D-3)}$ & $\frac{2(D^2-5D+8)}{(D-2)(D-3)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{4-point.} The kernel equals T13's (B.57$'$) exactly in $D$, and it is symmetric:
+\begin{equation*}
+\begin{split}
+-i\tilde M^2_{\rm K4}={}&i\kappa^2k\Big\{\tfrac{D(D-1)}4\big[\GvPc-\GvL\big]\partial^2-D\big[\GvPc-\GvL\big]\nabla^2\\
+&\qquad-\tfrac{D(D-1)}4H^2a^2\Big\}\delta^D+i\kappa^2k\,\tfrac{D-4}{2(D-2)(D-3)}\big\{D\partial_0^2+(D-2)\nabla^2\big\}\delta^D .
+\end{split}\tag{B.57$'$}
+\end{equation*}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Its $\GvL$ coefficients at $D=4$ are $(l_2,l_6,l_3,l_4)=(-6,-12,0,8)$ in units $\GvK$. The printed \eqB{57} has $(-\frac12,-1,0,-1)$.
+  \item Its pole residues are $(d_2,d_6,d_4)=(12,24,-16)$. The printed \eqB{57}, read with $a^{D/2}\to a^2$, has $(-4,8,4)$ and is not symmetric: the residue of $\Phi_6$ is $16$.
+  \end{itemize}
+\item \emph{3-point, inner $\delta$} (\PB's organization). This equals T14~(3), $i\kappa^2k\{X\partial_0^2+\nabla^2/(D-2)\}\delta^D$ with $X=C_A\GvPc+2/(D-3)^2$. Compared with the printed \eqB{67}:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the $\GvS2$, $\GvS6$ and $\GvS4$ residues agree;
+  \item the printed $\GvS3$ pole ($24$) has no counterpart, as T14-1 states.
+  \end{itemize}
+\item \emph{3-point, canonical split.} This equals T14~(7), with nonlocal remainder $-\kappa^2k[(C_A-3)\GvPc+\frac4{D-2}+\frac2{(D-3)^2}]\nabla^4G$.
+\item \emph{Logarithms.} The local part of terms 1--4 equals T15~(1) exactly in $D$ and is symmetric:
+\begin{equation*}
+-i\tilde M^2_{\rm 3ptK,\log}\big|_{\rm loc}=i\kappa^2k\Big\{\GvL\Big[C_A\partial^2-\tfrac{4}{D-3}\nabla^2\Big]+C_AH^2a^2\Big\}\delta^D .\tag{B.72$'$}
+\end{equation*}
+  At $D=4$ this gives $\GvL$ coefficients $(6,12,0,-8)$ (units $\GvK$), against the printed $(6,12,-12,-2)$.
+\item \emph{Ward identity.} For each channel, the explicit 4-point plus canonical 3-point local terms equal the local part of $-i\kappa^2\Sigma_c$ exactly in $D$. The responses are
+\begin{equation*}
+\frac{\Sigma_A}{c}=\frac{D-4}{D-3}\Big[(D+1)|\vec p|^2-\tfrac14(D-1)(D+1)\,p^2-2\frac{|\vec p|^4}{p^2}\Big],
+\end{equation*}
+\begin{equation*}
+\frac{\Sigma_B}{c}=-(D+2)|\vec p|^2+\tfrac{D-1}2p^2+4\frac{|\vec p|^4}{p^2},\qquad
+\frac{\Sigma_C}{c}=\frac{2(D-1)}{D-3}|\vec p|^2-\frac{D+1}{2(D-3)}p^2-\frac{2(D-2)}{D-3}\frac{|\vec p|^4}{p^2}.
+\end{equation*}
+  The factor $D-4$ of the $A$ channel comes from $T^A_{ijkl}\hat p_i\hat p_j\hat p_k\hat p_l=2(D-4)/(D-3)$. Two consequences:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The $\GvPc$ poles of the coincident $A$ propagator cancel between the 4-point and the 3-point part (residues $0$ in $\GvS2$, $\GvS4$, $\GvS6$; T14~(9)).
+  \item Undifferentiated $\ln a$ terms, which are a local constant shift $2k\ln a$ of $i\Delta_A$, come with $D-4$.
+  \end{itemize}
+\item \emph{Total kinetic logarithms.} The explicit sum is
+\begin{equation*}
+\big[\text{4-point}+\text{3-point}\big]_{\ln}=-\frac{(D-4)(D+1)}{4(D-3)}\,i\kappa^2k\Big\{(D-1)\big[\GvL\partial^2+H^2a^2\big]-4\GvL\nabla^2\Big\}\delta^D ,
+\end{equation*}
+  which is T15~(5) and vanishes at $D=4$, including the tied $H^2a^2$ and $Ha\partial_0$ terms.
+\end{itemize}
+
+\paragraph{(c1) Row tests (check\_G05\_collect.py) \tC.} The symmetry defects $\mathrm{sym}_5=\Phi_5$, $\mathrm{sym}_6=\Phi_6$ and $\mathrm{sym}_9=\GvS9-D\GvS7$ were computed exactly in $D$ for each row.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{A, printed.} Only Table~III $\gamma_2$ fails, with $\mathrm{sym}_6=\frac{12(D-4)(D+2)}{(D-2)(D+1)}$ (T11-4). The rows sum to the printed Totals.
+\item \emph{A, corrected (T11).} Every row is symmetric, and the rows sum to T11's Totals.
+\item \emph{B kinetic, printed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item $\alpha$, with the $\GvS6$ of \eqB{151}: $\mathrm{sym}_6=-\frac{D^2(D-2)}{2(D-1)}$ (T23-1).
+  \item $\delta$, $\epsilon_1$: $\mathrm{sym}_9=\pm\frac{2D^2}{(D-2)(D-1)}$ (T23-3, reversed $\nabla^2\square$ signs).
+  \item $\beta_2$, $\gamma_1$, $\gamma_2$: $\GvS6$ is not printed.
+  \item The rows do not sum to the printed $\GvS3$ and $\GvS4$ Totals (T23-2).
+  \end{itemize}
+\item \emph{B kinetic, corrected (T23).} Every row is symmetric, and the rows sum to the Totals.
+\item \emph{B cross, printed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item $\GvS6$ is printed only for $\beta_1$, in \eqB{158}.
+  \item With Table~VIII's $\beta_1$ entry $-\frac{32}{D-2}$, $\mathrm{sym}_6=-32(D-2)$. With \eqB{158}'s own $-\frac{32(D-1)}{D-2}$ it is $0$, which confirms T25-4.
+  \item The rows do not sum to the printed $\GvS2$, $\GvS3$ and $\GvS4$ Totals (T25-2, -4, -5).
+  \end{itemize}
+\item \emph{B cross, corrected.} The R3 and R2 Totals are symmetric. R2 carries a finite, flat-violating $\GvS7$ term, $T_{\GvS7}=\frac{(D-4)(D+1)(D+6)}{2D(D-1)^2(D+2)}$ ($w$ included), with $T_{\GvS9}=D\,T_{\GvS7}$.
+\end{itemize}
+
+\paragraph{(c2), (c3) Sources and totals \tC.} Residues of $\GvK/(D-4)$ and, for the logarithms, $l_j$ at $D=4$ in units $\GvK$. A dash means the term is absent.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lccccccc}
+\toprule
+source & $\GvS1$ & $\GvS2$ & $\GvS3$ & $\GvS4$ & $\GvS5$ & $\GvS6$ & $\GvL\,(\GvS2,\GvS6,\GvS3,\GvS4)$\\
+\midrule
+\multicolumn{8}{l}{\emph{printed}}\\
+\eqA{59} (finite $\GvS3$: $2$) & -- & -- & $0$ & -- & -- & -- & --\\
+A Tables I--III, \eqA{123} signs & $0$ & $0$ & $-\frac3{40}$ & $-\frac29$ & $0$ & $0$ & --\\
+\eqB{57} & -- & $-4$ & -- & $4$ & -- & $8$ & $(-\frac12,-1,0,-1)$\\
+\eqB{67} & -- & $-12$ & $24$ & $12$ & -- & $-24$ & --\\
+\eqB{72} (local) & -- & -- & -- & -- & -- & -- & $(6,12,-12,-2)$\\
+B Tables III--V, \eqB{151} & $0$ & $\frac{19}3$ & $-\frac{148}3$ & $\frac{34}3$ & $0$ & ($\alpha$: $-\frac83$) & --\\
+B Tables VII--IX, \eqB{158} & $-\frac1{36}$ & $-\frac1{12}$ & $\frac{17}{18}$ & $-\frac{55}{54}$ & $-\frac19$ & ($\beta_1$: $-\frac23$) & --\\
+\eqB{165}, first forms & $-\frac1{36}$ & $-\frac{247}{36}$ & $-\frac{211}9$ & $\frac{437}{18}$ & $-\frac19$ & -- & $(\frac{11}4,\frac{11}2,-6,-\frac32)$\\
+\eqC{34} = \eqE{1}--\eqE{5} & $-\frac13$ & $-\frac{70}9$ & $-\frac{563}{80}$ & $\frac{4120}9$ & $-\frac43$ & -- & $(\frac{11}4,\frac{11}2,-6,-\frac32)$\\
+\midrule
+\multicolumn{8}{l}{\emph{corrected (ledger)}}\\
+T03 (finite $\GvS3$: $2$) & -- & -- & $0$ & -- & -- & -- & --\\
+T11 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & --\\
+T13 (B.57$'$) & -- & $12$ & $0$ & $-16$ & -- & $24$ & $(-6,-12,0,8)$\\
+T16-14 & -- & -- & $48$ & $0$ & -- & -- & --\\
+T15 (B.72$'$) & -- & -- & $0$ & -- & -- & -- & $(6,12,0,-8)$\\
+T23 Totals & $0$ & $-3$ & $-48$ & $6$ & $0$ & $-6$ & --\\
+T25 R3 Totals ($+$ T19-3, T18 shares) & $-\frac13$ & $-\frac43$ & $0$ & $-\frac83$ & $-\frac43$ & $-\frac43$ & --\\
+\midrule
+\textbf{corrected total} & $-\frac13$ & $\frac{23}3$ & $0$ & $-\frac{38}3$ & $-\frac43$ & $\frac{50}3$ & $(0,0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Corrected total.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The residues equal T27 (1).
+\item Without the 4-point constant, the finite parts are $(\frac5{18},\frac{4487}{180},\frac{803}{20},-\frac{257}{10},\frac49,\frac{5197}{90})$, exactly those of T28~(2) (R3 plus A booking V5). The $\gamma_E$ coefficients are $-\frac12\times$residue.
+\item In R2 the finite parts change (T28's R2 values) and finite $d_7=\frac{25}{216}$, $d_9=\frac{25}{54}$ appear, without poles.
+\item The kinetic sector alone, with residues $(d_2,d_3,d_4,d_6)=(9,0,-10,18)$, reproduces T23~(5) including the finite parts. It satisfies the shift-symmetry constraint $\mathrm{Res}\,d_3^K=0$. The printed \eqB{155} gives $-\frac{76}3$.
+\end{itemize}
+
+\begin{resultbox}[(c3) The two columns: pole test and leftover divergence]
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccc}
+\toprule
+residue of & printed \eqC{34} & \eqB{165}, 1st & \eqB{165}, 2nd & corrected\\
+\midrule
+$d_1$ ($\GvS1$) & $-\frac13$ & $-\frac1{36}$ & $-\frac1{36}$ & $-\frac13$\\
+$d_2$ ($\GvS2$) & $-\frac{70}9$ & $-\frac{247}{36}$ & $\frac{329}{36}$ & $\frac{23}3$\\
+$d_3$ ($\GvS3$) & $-\frac{563}{80}$ & $-\frac{211}9$ & $-\frac{427}9$ & $0$\\
+$d_4$ ($\GvS4$) & $\frac{4120}9$ & $\frac{437}{18}$ & $\frac{149}{18}$ & $-\frac{38}3$\\
+$d_5$ ($\GvS5$) & $-\frac43$ & $-\frac19$ & $-\frac19$ & $-\frac43$\\
+$d_6$ ($\GvS6$) & -- & -- & -- & $\frac{50}3$\\
+\midrule
+$\Phi_5$ & $0$ & $0$ & $0$ & $\equiv0$\\
+$\Phi_6$: leftover $H^3a\partial_0$ & $\frac{128}9$ & $\frac{245}{18}$ & $-\frac{331}{18}$ & $\equiv0$\\
+$\Phi_{7,8,9}$; $\GvL$ poles & $0$; none & $0$; none & $0$; none & $0$; none\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The corrected pole part is $\frac{\GvK}{D-4}\big[-\frac13V[I_1]+\frac{23}3V[I_2]-14V[I_3]-10V[N_3]\big]$. The gauge-induced $H^2\nabla^2$ counterterm is needed with residue $-10$.
+\item \PB's own intermediate $\GvS6$ poles, which are not collected, are $8$ in \eqB{57}, $-24$ in \eqB{67}, $-\frac83$ in \eqB{151} and $-\frac23$ in \eqB{158}; their sum is $-\frac{58}3$. The remaining rows do not print $\GvS6$.
+\item Even with every printed $\GvS6$ term restored and the tables completed by symmetry, \eqB{57} alone leaves $\mathrm{Res}\,\Phi_6=16$.
+\item With the printed vertex \eqB{133}, every $\GvS6$ pole is left over; with corrected inputs this would be $\frac{50}3$ (T27~(2)).
+\end{itemize}
+\end{resultbox}
+
+\paragraph{(c4) $d_5=2(D-2)d_1$ \tC.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item It holds identically in $D$ for: the first forms of \eqB{166} and \eqB{170}; the printed A, kinetic and cross tables; and the corrected totals in R3 and R2.
+\item For the second forms of \eqB{166} and \eqB{170} and for \eqC{35}, \eqC{39} it holds at the pole and at finite level. The remainder is $\mathcal O(D-4)$, because the $\gamma_E$ terms are not multiplied by $2(D-2)$.
+\item It therefore holds in every printed version, including those whose $d_2$--$d_4$ are wrong. It is the symmetry identity $k_5=2(D-2)k_1$ of (a) and carries no information on the correctness of the counterterms (T10-5, T27~(7)).
+\end{itemize}
+
+\paragraph{(c5) Finite remainders not of counterterm form \tC.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{A's $\frac{9}{40}$.} With the caption sign, $X_2=w^2G\,T_2\to\frac7{80}$ (\eqA{125}) and $X_6=w^2G\,T_6\to\frac9{40}$. Exactly,
+\[
+X_6=(D-2)X_2+w^2G\,\frac{12(D-4)(D+2)}{(D-2)(D+1)}\ \longrightarrow\ \frac{9}{40}=\underbrace{\frac{7}{40}}_{(D-2)X_2}+\underbrace{\frac1{20}}_{\gamma_2\ \text{entry}} .
+\]
+  The counterterm-independent combination $\Phi_6^{\rm fin}$ takes these values:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item $\frac1{20}$ with consistent caption signs;
+  \item $\frac25$ with the mixed signs of \eqA{123}, which \eqC{34} copies;
+  \item $-\frac15$ in the corrected normalization $-4w^2G$ with the printed entry;
+  \item exactly $0$ with T11's entries.
+  \end{itemize}
+  Only with the printed vertex \eqA{95} is the whole $\frac9{40}$ non-removable.
+\item \emph{B's local $\GvL$ line.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Printed in \eqB{152}, \eqB{165}, \eqB{174} and \eqC{34}, \eqC{43}: $(\frac{11}4,\frac{11}2,-6,-\frac32)$.
+  \item Printed inputs \eqB{57}$+$\eqB{72}: $(\frac{11}2,11,-12,-3)$, twice the printed line (T23-4).
+  \item Corrected, exactly in $D$: $-\frac{(D-4)(D+1)}{4(D-3)}R\,\big((D-1),(D-1)(D-2),0,-4\big)$, together with a tied $\GvS3$ term $-\frac{(D-1)(D-4)(D+1)}{4(D-3)}R$. All of this is $0$ at $D=4$.
+  \end{itemize}
+\item \emph{Cross R2.} $d_7\to\frac{25}{216}$ and $d_9\to\frac{25}{54}$ are finite, symmetric ($d_9=Dd_7$) and flat-Lorentz violating. They are compensated by the R2 Table~X (T25, not re-derived here) and are absent in R3.
+\item \emph{4-point constant.} $\GvS3$: $2$ (\eqA{59} = T03). It is of counterterm form and absorbed by $\Delta c_3$ in both columns.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdict}
+\label{G05:verdict}
+
+\begin{discbox}[G05 verdict: passed (ledger); printed fails]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Ledger baseline.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Every corrected local source is an $x\leftrightarrow x'$ symmetric kernel, exactly in $D$.
+  \item The total pole part lies in the span of the three de~Sitter invariant counterterm images and the gauge-induced $H^2\nabla^2$ counterterm, with $\Phi_5=\dots=\Phi_9\equiv0$.
+  \item No divergence is left over, in $H^3a\partial_0\delta$ or anywhere else. The $H^3a\partial_0$ pole ($\frac{50}{3}$) is removed by the correct $c_2$ vertex $H^2\partial^2$.
+  \item There is no $\GvL\delta$ term at $D=4$, divergent or finite.
+  \item $d_5=2(D-2)d_1$ holds identically.
+  \item The only finite non-counterterm terms are the R2 bookkeeping terms $d_7$, $d_9$.
+  \item \PA's contribution is a pure $\Delta c$ family (T11 (6)).
+  \end{itemize}
+\item \textbf{Printed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The final regulated results \eqB{165} and \eqC{34} are not symmetric kernels. They lack the $H^3a\partial_0$ pole that their own $d_1$ and $d_2$ require, so a divergence is left over: residue $\frac{245}{18}$ or $-\frac{331}{18}$ (B, first or second forms), $\frac{128}{9}$ (C), in units $\GvK/(D-4)$. This holds for any symmetric counterterm set.
+  \item \PB's printed vertex \eqB{133} removes no $H^3a\partial_0$ pole at all, although \PB's own intermediate equations contain such poles; \eqB{57} alone leaves residue 16 even if they are restored.
+  \item \PA's printed poles in $d_3$ and $d_4$ are of counterterm form but spurious (T11-3).
+  \item The printed kinetic sector violates shift symmetry ($\mathrm{Res}\,d_3^K=-\frac{76}3$).
+  \item No printed $\GvL$ term is divergent.
+  \end{itemize}
+\end{enumerate}
+\end{discbox}
+\begin{discbox}[G05 verdict, continued]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,start=3]
+\item \textbf{Physical or artifact.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \emph{A's $\frac{9}{40}$} is not physical. In the correct basis only $\Phi_6^{\rm fin}=X_6-(D-2)X_2$ is counterterm independent. Of the $\frac9{40}$, $\frac7{40}$ is the image of the $c_2$ counterterm that \eqA{95} omits (a basis artifact) and $\frac1{20}$ is the Table~III $\gamma_2$ entry error. With corrected inputs it is exactly zero.
+  \item \emph{B's local $\GvL$ terms} are not physical either, but they are not a basis artifact. No allowed counterterm produces $\GvL\delta$. Without errors they cancel identically between the kinetic 4-point and the 3-point logarithms, as the constant-metric Ward identity requires.
+  \item No counterterm-independent local term survives. The local source of \PC's mode equation is the arbitrary $\Delta c$ family plus the absorbable 4-point constant (T28, T29).
+  \end{itemize}
+\item \textbf{Ledger revisions.} No entry is overturned; no new entry is needed.
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item T10-4 and T10-5 are confirmed by an independent derivation. The leftover is quantified as above.
+  \item T11-4 is refined by the $\frac7{40}+\frac1{20}$ decomposition.
+  \item T13-7b, T15 (5) and T23-4 are confirmed by a re-derivation. The $\GvL$ cancellation and the $\GvPc$ pole cancellation of T14~(9) are explained by the Ward identity $\Sigma_A\propto(D-4)$, which answers T14's open question on the interpretation.
+  \item T10-5 and T27 (7) are confirmed: (173) and C (42) hold in every printed version, so they test nothing.
+  \item Also confirmed: T14-1, T16-14, T23-2, T23-3, T23 (6), T25-4, T27 (1)/(2) and T28 (2).
+  \end{itemize}
+\item \textbf{Limits.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The localized Totals of the 3-point normal parts (T11, T23, T25) are inputs. They are tested here only for symmetry, shift symmetry and the annihilator, and were not re-derived.
+  \item The compensation of the R2 terms $d_7$, $d_9$ by the R2 Table~X and the values of A's hidden local terms (G09) are not computed. Both are finite, and the latter are of counterterm form (T11~(6)).
+  \item The coincidence values \eqB{49}--\eqB{51} and the dimensional-regularization rule are taken as given.
+  \end{itemize}
+\end{enumerate}
+\end{discbox}

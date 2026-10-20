@@ -1,0 +1,31 @@
+(c) direct position-space evaluation of the ln sector of -iM^2_3pt at x != x'
+  D = 4: vertex dS/dphi has 45 terms (h derivative orders 0..2, phi orders 0..2)
+   point t=-1, t'=-3/2, dx=(1/2, 1/3, 1/5) (spacelike):
+      direct = 3552099375/(1336336*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = 6313125/(39304*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]
+   point t=-2, t'=-1/2, dx=(2, 1, 1/2) (spacelike):
+      direct = 169/(54*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = 17/(27*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]
+   point t=-1/3, t'=-1/4, dx=(1/7, 1/11, 1/13) (spacelike):
+      direct = 23536524027677647746189569787648/(253168936921928353207050625*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = 55495996020100866117888/(2538737539312800695*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]
+   point t=-1, t'=-2, dx=(1/3, 1/4, 0) (timelike):
+      direct = 2557918656/(200533921*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = -3948480/(1685159*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]
+  D = 5: vertex dS/dphi has 80 terms (h derivative orders 0..2, phi orders 0..2)
+   point t=-1, t'=-3/2, dx=(1/2, 1/3, 1/5, 1/4) (spacelike):
+      direct = 12150000*sqrt(769)*(-35368826256000*Lx - 35368826256000*Lxp + 517058830417)/(206803573429178881*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = 832238550000*sqrt(769)/(349707832321*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]
+   point t=-2, t'=-1/2, dx=(2, 1, 1/2, 1) (spacelike):
+      direct = 9*(-19865*Lx - 19865*Lxp + 8734)/(262144*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = 9333/(131072*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]
+   point t=-1/3, t'=-1/4, dx=(1/7, 1/11, 1/13, 1/9) (spacelike):
+      direct = 170913127912661675661120*sqrt(51932071)*(-28468511737479709278679296*Lx - 28468511737479709278679296*Lxp + 1147290775845754261691357)/(19616153580482705654841792704527466234197075921*pi**2)  [x kappa^2 k]
+      CC-CC ordering = 0;  cross = 20727941652831373705934451662400*sqrt(51932071)/(7273485354694925271805665619681*pi**2)
+      direct - prediction: (ln a part, ln a' part, ln-free part) = [0, 0, 0]

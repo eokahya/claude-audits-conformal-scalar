@@ -1,0 +1,125 @@
+K1b: brute-force numerical evaluation of the printed nonlocal part of Glavan et al. (115), D = 4, x != x'
+     post-audit comparison; values in units kappa^2/pi^4; 5-point stencil, step 1.0e-9, 90 digits
+
+P1  eta = -1, eta' = -3/5, x - x' = (0.9, 0.3, -0.2), H = 1, mu = 1, Dx^2 = 0.78 (spacelike)
+    term 115.1  numerical -2.890715605022993886596       hand-derived closed form -2.890715605022993886596       rel. diff 7.03e-34
+            term 115.1: rel. diff < 1e-20                                            True
+    term 115.2  numerical -3.349988177783656466709       hand-derived closed form -3.349988177783656466709       rel. diff 1.47e-34
+            term 115.2: rel. diff < 1e-20                                            True
+    term 115.3  numerical -4.457645559147607395218       hand-derived closed form -4.457645559147607395218       rel. diff 1.86e-34
+            term 115.3: rel. diff < 1e-20                                            True
+    (115) total    -10.69834934195425774852         audit kernel -10.69834934195425774852         rel. diff 3.14e-34
+            (a) (115) nonlocal part = audit kernel (rel. diff < 1e-20)               True
+    imaginary part / |total| = 3.15e-69
+            (b) the i pi of ln Dx^2 drops out (|Im|/|total| < 1e-20)                 True
+    with mu -> 7.3 mu, H -> 3H inside ln(H^2Dx^2/4), "+1" -> 0:  rel. change 6.24e-35
+            (c) mu, ln(H^2/4) and "+1" invisible at x != x'                          True
+    aa (60)      -6.402799984957472440404         audit kinetic  -6.402799984957472440404         rel. diff 1.65e-34
+            (d) aa (60) = audit kinetic share                                        True
+    ab+ba (81)   -4.295549356996785308119         audit cross    -4.295549356996785308119         rel. diff 5.35e-34
+            (d) ab+ba (81) = audit cross share                                       True
+    (e) 1/(aa') outside d^2 d'^2: -11.0495577799477  rel. diff from audit 0.0328283 (expected -(1/6)B1/audit = 0.0328283)
+            (e) the misreading is clearly distinguishable (rel. diff > 1e-6)         True
+
+P2  eta = -1/2, eta' = -2, x - x' = (0.4, -0.7, 1.1), H = 7/10, mu = 5/2, Dx^2 = -0.39 (timelike)
+    term 115.1  numerical -43.73787790568248768825       hand-derived closed form -43.73787790568248768825       rel. diff 1.54e-30
+            term 115.1: rel. diff < 1e-20                                            True
+    term 115.2  numerical -208.9463271378003588594       hand-derived closed form -208.9463271378003588594       rel. diff 1.5e-30
+            term 115.2: rel. diff < 1e-20                                            True
+    term 115.3  numerical -130.5782166046162404833       hand-derived closed form -130.5782166046162404833       rel. diff 3.15e-30
+            term 115.3: rel. diff < 1e-20                                            True
+    (115) total    -383.262421648099087031          audit kernel -383.262421648099087031          rel. diff 2.07e-30
+            (a) (115) nonlocal part = audit kernel (rel. diff < 1e-20)               True
+    imaginary part / |total| = 1.91e-30
+            (b) the i pi of ln Dx^2 drops out (|Im|/|total| < 1e-20)                 True
+    with mu -> 7.3 mu, H -> 3H inside ln(H^2Dx^2/4), "+1" -> 0:  rel. change 1.36e-30
+            (c) mu, ln(H^2/4) and "+1" invisible at x != x'                          True
+    aa (60)      -345.0314920501538617151         audit kinetic  -345.0314920501538617151         rel. diff 2.11e-30
+            (d) aa (60) = audit kinetic share                                        True
+    ab+ba (81)   -38.23092959794522531588         audit cross    -38.23092959794522531588         rel. diff 1.67e-30
+            (d) ab+ba (81) = audit cross share                                       True
+    (e) 1/(aa') outside d^2 d'^2: -381.885684571165  rel. diff from audit 0.00359215 (expected -(1/6)B1/audit = 0.00359215)
+            (e) the misreading is clearly distinguishable (rel. diff > 1e-6)         True
+
+P3  eta = -3, eta' = -1/4, x - x' = (2.0, 1.5, 0.5), H = 13/10, mu = 2/5, Dx^2 = -1.0625 (timelike)
+    term 115.1  numerical -2.223952937983660795888       hand-derived closed form -2.223952937983660795888       rel. diff 1.97e-30
+            term 115.1: rel. diff < 1e-20                                            True
+    term 115.2  numerical -44.18897794167534711829       hand-derived closed form -44.18897794167534711829       rel. diff 9.78e-31
+            term 115.2: rel. diff < 1e-20                                            True
+    term 115.3  numerical -27.97207887836591994828       hand-derived closed form -27.97207887836591994828       rel. diff 3.52e-31
+            term 115.3: rel. diff < 1e-20                                            True
+    (115) total    -74.38500975802492786245         audit kernel -74.38500975802492786245         rel. diff 6.54e-31
+            (a) (115) nonlocal part = audit kernel (rel. diff < 1e-20)               True
+    imaginary part / |total| = 5.75e-31
+            (b) the i pi of ln Dx^2 drops out (|Im|/|total| < 1e-20)                 True
+    with mu -> 7.3 mu, H -> 3H inside ln(H^2Dx^2/4), "+1" -> 0:  rel. change 4.09e-31
+            (c) mu, ln(H^2/4) and "+1" invisible at x != x'                          True
+    aa (60)      -73.10036613546293746483         audit kinetic  -73.10036613546293746483         rel. diff 7.28e-31
+            (d) aa (60) = audit kinetic share                                        True
+    ab+ba (81)   -1.284643622561990397625         audit cross    -1.284643622561990397625         rel. diff 3.54e-30
+            (d) ab+ba (81) = audit cross share                                       True
+    (e) 1/(aa') outside d^2 d'^2: -74.1501824291695  rel. diff from audit 0.00315692 (expected -(1/6)B1/audit = 0.00315692)
+            (e) the misreading is clearly distinguishable (rel. diff > 1e-6)         True
+
+P4  eta = -1/5, eta' = -3/10, x - x' = (0.05, 0.02, -0.01), H = 2, mu = 1, Dx^2 = -0.007 (timelike)
+    term 115.1  numerical -201860335.9711231431348       hand-derived closed form -201860335.9711231431348       rel. diff 3.41e-29
+            term 115.1: rel. diff < 1e-20                                            True
+    term 115.2  numerical -67194224.62862696098848       hand-derived closed form -67194224.62862696098848       rel. diff 6.51e-29
+            term 115.2: rel. diff < 1e-20                                            True
+    term 115.3  numerical -32486463.97334443981674       hand-derived closed form -32486463.97334443981674       rel. diff 6.39e-29
+            term 115.3: rel. diff < 1e-20                                            True
+    (115) total    -301541024.57309454394           audit kernel -301541024.57309454394           rel. diff 4.42e-29
+            (a) (115) nonlocal part = audit kernel (rel. diff < 1e-20)               True
+    imaginary part / |total| = 7.5e-30
+            (b) the i pi of ln Dx^2 drops out (|Im|/|total| < 1e-20)                 True
+    with mu -> 7.3 mu, H -> 3H inside ln(H^2Dx^2/4), "+1" -> 0:  rel. change 5.33e-30
+            (c) mu, ln(H^2/4) and "+1" invisible at x != x'                          True
+    aa (60)      -107455226.9887546855477         audit kinetic  -107455226.9887546855477         rel. diff 6.11e-29
+            (d) aa (60) = audit kinetic share                                        True
+    ab+ba (81)   -194085797.5843398583923         audit cross    -194085797.5843398583923         rel. diff 3.49e-29
+            (d) ab+ba (81) = audit cross share                                       True
+    (e) 1/(aa') outside d^2 d'^2: -299597389.976399  rel. diff from audit 0.00644567 (expected -(1/6)B1/audit = 0.00644567)
+            (e) the misreading is clearly distinguishable (rel. diff > 1e-6)         True
+
+P5  eta = -13/10, eta' = -13/10, x - x' = (0.2, 0.0, 0.3), H = 1/2, mu = 3, Dx^2 = 0.13 (spacelike)
+    term 115.1  numerical -2939.614626005158549537       hand-derived closed form -2939.614626005158549537       rel. diff 1.57e-34
+            term 115.1: rel. diff < 1e-20                                            True
+    term 115.2  numerical -75.86102260658473676225       hand-derived closed form -75.86102260658473676225       rel. diff 3.3e-33
+            term 115.2: rel. diff < 1e-20                                            True
+    term 115.3  numerical -170.6873008648156577151       hand-derived closed form -170.6873008648156577151       rel. diff 3.77e-33
+            term 115.3: rel. diff < 1e-20                                            True
+    (115) total    -3186.162949476558944015         audit kernel -3186.162949476558944015         rel. diff 1.36e-34
+            (a) (115) nonlocal part = audit kernel (rel. diff < 1e-20)               True
+    imaginary part / |total| = 3.36e-68
+            (b) the i pi of ln Dx^2 drops out (|Im|/|total| < 1e-20)                 True
+    with mu -> 7.3 mu, H -> 3H inside ln(H^2Dx^2/4), "+1" -> 0:  rel. change 1.73e-34
+            (c) mu, ln(H^2/4) and "+1" invisible at x != x'                          True
+    aa (60)      -170.6873008648156577151         audit kinetic  -170.6873008648156577151         rel. diff 4.72e-33
+            (d) aa (60) = audit kinetic share                                        True
+    ab+ba (81)   -3015.475648611743286299         audit cross    -3015.475648611743286299         rel. diff 1.24e-34
+            (d) ab+ba (81) = audit cross share                                       True
+    (e) 1/(aa') outside d^2 d'^2: -3205.12820512821  rel. diff from audit 0.00595238 (expected -(1/6)B1/audit = 0.00595238)
+            (e) the misreading is clearly distinguishable (rel. diff > 1e-6)         True
+
+P6  eta = -1/20, eta' = -2/25, x - x' = (1.5, -2.0, 0.7), H = 1, mu = 1, Dx^2 = 6.7391 (spacelike)
+    term 115.1  numerical 0.0005406779604806140133379    hand-derived closed form 0.0005406779604806140133379    rel. diff 8.47e-37
+            term 115.1: rel. diff < 1e-20                                            True
+    term 115.2  numerical -0.002180190080605476305789    hand-derived closed form -0.002180190080605476305789    rel. diff 5.03e-38
+            term 115.2: rel. diff < 1e-20                                            True
+    term 115.3  numerical -0.004902318688143046587644    hand-derived closed form -0.004902318688143046587644    rel. diff 1.58e-37
+            term 115.3: rel. diff < 1e-20                                            True
+    (115) total    -0.006541830808267908880095      audit kernel -0.006541830808267908880095      rel. diff 1.71e-37
+            (a) (115) nonlocal part = audit kernel (rel. diff < 1e-20)               True
+    imaginary part / |total| = 4.65e-71
+            (b) the i pi of ln Dx^2 drops out (|Im|/|total| < 1e-20)                 True
+    with mu -> 7.3 mu, H -> 3H inside ln(H^2Dx^2/4), "+1" -> 0:  rel. change 8.22e-37
+            (c) mu, ln(H^2/4) and "+1" invisible at x != x'                          True
+    aa (60)      -0.004904282262807851914201      audit kinetic  -0.004904282262807851914201      rel. diff 7.25e-38
+            (d) aa (60) = audit kinetic share                                        True
+    ab+ba (81)   -0.001637548545460056965894      audit cross    -0.001637548545460056965894      rel. diff 9.02e-37
+            (d) ab+ba (81) = audit cross share                                       True
+    (e) 1/(aa') outside d^2 d'^2: -0.00708638743475308  rel. diff from audit 0.0832422 (expected -(1/6)B1/audit = 0.0832422)
+            (e) the misreading is clearly distinguishable (rel. diff > 1e-6)         True
+
+worst relative differences: (a) 6.51e-29  (b) 7.5e-30  (c) 5.33e-30  (d) 6.11e-29
+ALL CHECKS PASSED

@@ -1,0 +1,20 @@
+== T18: Gateaux toy model (exact), cross part of -iM^2 = d^2(i Gamma)/dPhi dPhi ==
+couplings: kappa = 1 , kappa~ = 1/7  (kappa~/kappa = 1/7 )
+D = 2 lattice, N = 5 per side (V = 25 sites):
+   M entries == trilinear action on unit vectors (15 random)      True
+   3K: route G == route F with prefactor 2 kappa kappa~           True
+   K3: route G == route F with prefactor 2 kappa kappa~           True
+   ratio route F (prefactor 2 kappa~^2) / route G                 1/7
+   total == route F 3K only (A (29))                              False
+   total == route F 3K + K3                                       True
+   printed index slots (x'-pair first), generic G                 False
+   printed index slots, pair-symmetric G                          True
+D = 3 lattice, N = 3 per side (V = 27 sites):
+   M entries == trilinear action on unit vectors (15 random)      True
+   3K: route G == route F with prefactor 2 kappa kappa~           True
+   K3: route G == route F with prefactor 2 kappa kappa~           True
+   ratio route F (prefactor 2 kappa~^2) / route G                 1/7
+   total == route F 3K only (A (29))                              False
+   total == route F 3K + K3                                       True
+   printed index slots (x'-pair first), generic G                 False
+   printed index slots, pair-symmetric G                          True

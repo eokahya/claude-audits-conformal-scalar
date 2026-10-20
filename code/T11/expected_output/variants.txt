@@ -1,0 +1,44 @@
+== (a) printed inputs ==
+   d1: pole 0      finite 0
+   d2: pole 0      finite 7/80
+   d3: pole 0      finite 47/80
+   d4: pole 2/9    finite -59/540 - EulerGamma/9
+   d0 delta^4 coefficient (sign of (91)): -7/40   Table IV factor in -iM^2: -1
+   H^2 sector: T3b/((D-2) T2b) = 1 (1 = flat H^2 d^2, absorbed by a c2 vertex i c2 kappa^2 H^2 d^2 delta^D)
+== (b) norm91 = 4 [(26) with the factors 2 of (24)-(25)] ==
+   d1: pole 0      finite 0
+   d2: pole 0      finite 7/20
+   d3: pole 0      finite 47/20
+   d4: pole 8/9    finite -59/135 - 4*EulerGamma/9
+   d0 delta^4 coefficient (sign of (91)): -7/10   Table IV factor in -iM^2: -4
+   H^2 sector: T3b/((D-2) T2b) = 1 (1 = flat H^2 d^2, absorbed by a c2 vertex i c2 kappa^2 H^2 d^2 delta^D)
+== (c) corrected inputs: norm91 = 4 (T04-1) + Table XVI Total (T07-1/T08) ==
+   d1: pole 0      finite 0
+   d2: pole 0      finite 7/20
+   d3: pole 0      finite 47/20
+   d4: pole 0      finite -17/90
+   d0 delta^4 coefficient (sign of (91)): -7/10   Table IV factor in -iM^2: -4
+   H^2 sector: T3b/((D-2) T2b) = 1 (1 = flat H^2 d^2, absorbed by a c2 vertex i c2 kappa^2 H^2 d^2 delta^D)
+   corrected Table II eps1 entry: (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/((D - 2)*(D - 1)*(D + 1))   (printed: (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/((D - 2)*(D - 1)*(D + 1)) )
+   corrected Table II col.3 Total: 3*(D - 4)*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)/((D - 2)**2*(D - 1)*(D + 1))
+== (d) T08 equivalent booking V5b, norm91 = 4 ==
+   d1: pole 0      finite 0
+   d2: pole 0      finite -77/180
+   d3: pole 0      finite -337/180
+   d4: pole 0      finite 43/90
+   d0 delta^4 coefficient (sign of (91)): 77/90   Table IV factor in -iM^2: -4
+   H^2 sector: T3b/((D-2) T2b) = 1 (1 = flat H^2 d^2, absorbed by a c2 vertex i c2 kappa^2 H^2 d^2 delta^D)
+== (e) local part of (114) read literally (Box^2/H^2) ==
+   gamma1, a^2 Box^2 column: H**2*(D - 20)*(D + 2)/(2*(D - 2)**2*(D + 1))   (printed: (D - 20)*(D + 2)/(2*(D - 2)**2*(D + 1)), dimensionless)
+   gamma2, a^2 Box^2 column: 12*H**2*(D + 2)/((D - 2)**2*(D + 1))   (printed: 12*(D + 2)/((D - 2)**2*(D + 1)), dimensionless)
+   => the printed Table II gamma1/gamma2 entries were computed with Box^2/H^4 (typo in (114) only).
+== D = 4 values of the Table I entries (unit i H^(D-4) Gamma(D/2)/((4pi)^(D/2)(D-4)(D-3))) ==
+   alpha   derived -24/5    printed 12/5
+   beta1   derived 72/5     printed 72/5
+   beta2   derived -24/5    printed -24/5
+   gamma1  derived -138/5   printed -60
+   gamma2  derived 114/5    printed 294/5
+   Total   derived 0        printed 54/5
+   Table II col.2 Total/(D-4) at D=4: derived 63/5 printed 63/5
+   Table III col.2 Total/(D-4) at D=4: derived 126/5 printed 162/5
+   derived Table I Total/(D-4) at D=4: 423/5 ; kappa-tilde^2/kappa^2 at D=4 = 1/144

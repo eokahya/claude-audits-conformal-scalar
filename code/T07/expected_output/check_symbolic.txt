@@ -1,0 +1,30 @@
+Exact test with F = y^p, A = y^q (p, q, D symbolic).
+derived Table VII : LHS - sum_X X[f_X]                     ZERO
+printed Table VII : LHS - sum_X X[f_X]                     NONZERO
+     nonzero coefficients of y^(p+q+k):
+       k=-2: -32*a*b*p*q*(D - 1)*(a - b)**2*(q - 1)*(p + 2*q - 5)/((p + q - 3)*(p + q - 2))
+       k=-1: -16*a**2*b**2*p*q*(D - 1)*(q - 1)*(p + 2*q - 5)*(D + 2*p + 2*q - 3)/((p + q - 3)*(p + q - 2)*(p + q - 1))
+derived Table VIII : LHS - sum_X X[f_X]                    ZERO
+printed Table VIII : LHS - sum_X X[f_X]                    ZERO
+printed VII residual - eps1[8(D-1) I^2[K2]]                ZERO
+printed VII with eps1: +4(D-1)I^2[K2] -> -4(D-1)I^2[K2]    ZERO
+
+Row-by-row comparison (printed - derived), exact:
+  VII   gamma1  equal
+  VII   gamma2  equal
+  VII   delta   equal
+  VII   eps1    DIFFERENT  (printed - derived = 8(D-1) I^2[K2] exactly)
+  VII   eps2    equal
+  VII   eps3    equal
+  VII   zeta    equal
+  VIII  gamma1  equal
+  VIII  gamma2  equal
+  VIII  delta   equal
+  VIII  eps1    equal
+  VIII  eps2    equal
+  VIII  eps3    equal
+  VIII  zeta    equal
+derived VII with keep=none : LHS - sum                     ZERO
+derived VIII with keep=none : LHS - sum                    ZERO
+derived VII with keep=all : LHS - sum                      ZERO
+derived VIII with keep=all : LHS - sum                     ZERO

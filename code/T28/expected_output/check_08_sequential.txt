@@ -1,0 +1,47 @@
+(a1) exact Laurent data from the re-typed printed second forms (pole, finite, gamma)
+  d2 printed C (Fraction(-70, 9), Fraction(-57749, 2160), Fraction(-98, 9)) ; V2 (Fraction(-70, 9), Fraction(-56669, 2160), Fraction(107, 9)) ; NEW = printed - V2 (Fraction(0, 1), Fraction(-1, 2), Fraction(-205, 9))
+  d3 printed C (Fraction(-563, 80), Fraction(-64621, 3600), Fraction(2163, 80)) ; V2 (Fraction(-8569, 120), Fraction(19931, 400), Fraction(803, 80)) ; NEW = printed - V2 (Fraction(15449, 240), Fraction(-610, 9), Fraction(17, 1))
+  d4 printed C (Fraction(4120, 9), Fraction(-42091, 540), Fraction(-2327, 9)) ; V2 (Fraction(-86, 9), Fraction(-21391, 540), Fraction(-139, 9)) ; NEW = printed - V2 (Fraction(1402, 3), Fraction(-115, 3), Fraction(-2188, 9))
+  d3 CL (C-like inputs) (Fraction(-563, 40), Fraction(-95821, 3600), Fraction(2163, 80)) ; printed - CL (Fraction(563, 80), Fraction(26, 3), Fraction(0, 1))
+  NEW d2 = (0, -1/2, -205/9)                                                             True
+  NEW d3 = (15449/240, -610/9, 17)                                                       True
+  d3: printed - CL = (563/80, 26/3, 0)                                                   True
+  NEW d4 = (1402/3, -115/3, -2188/9)                                                     True
+  agrees with derived.py (sympy): printed, V2 and NEW for d2                             True
+  agrees with derived.py (sympy): printed, V2 and NEW for d3                             True
+  agrees with derived.py (sympy): printed, V2 and NEW for d4                             True
+(a2) forensic identities, exact rational arithmetic at 12 values of D
+  R_C2 = R_K2 + 4(D-1) R_X2                                                              True
+  R_C2 != R_K2 + w8 R_X2 (difference = (D-4)/2 w8 R_X2)                                  True
+  2 R_C3 = -R_A3 + R_K3' + w8 R_X3                                                       True
+  R_C4 + R_A4 - R_K4 = Y4 (sign of 256 D^2 flipped, prefactor (D-2)^2/8)                 True
+  gamma: g_C2 = -g_K2 + 12 g_X2                                                          True
+  gamma: g_C3 = -g_A3 + g_K3 + 12 (-17/36)                                               True
+  constants: c_C = c_K - c_A for d2, d3, d4                                              True
+(b) gamma rule  gamma coefficient = -residue/2
+  printed C d1: residue -1/3, gamma 1/6, -residue/2 1/6 -> rule True
+  printed C d2: residue -70/9, gamma -98/9, -residue/2 35/9 -> rule False
+  printed C d3: residue -563/80, gamma 2163/80, -residue/2 563/160 -> rule False
+  printed C d4: residue 4120/9, gamma -2327/9, -residue/2 -2060/9 -> rule False
+  printed C d5: residue -4/3, gamma 2/3, -residue/2 2/3 -> rule True
+  rule holds for printed d1, d5 and fails for printed d2, d3, d4                         True
+  rule holds for every part of the corrected d_j (R3, R2)                                True
+(c) mpmath Laurent extraction of the corrected d_j (closed forms, D = 4 +- 1e-20, 120 digits)
+  R3 S1: numeric pole -0.333333333333, finite 0.373980388595                             True
+  R3 S2: numeric pole 7.66666666667, finite 22.715117729                                 True
+  R3 S3: numeric pole -3.15970910529e-39, finite 40.15                                   True
+  R3 S4: numeric pole -12.6666666667, finite -22.044300789                               True
+  R3 S5: numeric pole -1.33333333333, finite 0.829254887712                              True
+  R3 S6: numeric pole 16.6666666667, finite 52.9343139036                                True
+  R2 S1: numeric pole -0.333333333333, finite 0.24666557378                              True
+  R2 S2: numeric pole 7.66666666667, finite 23.1433584697                                True
+  R2 S3: numeric pole -3.40782886112e-39, finite 29.0805555556                           True
+  R2 S4: numeric pole -12.6666666667, finite -23.0489304186                              True
+  R2 S5: numeric pole -1.33333333333, finite 0.319995628453                              True
+  R2 S6: numeric pole 16.6666666667, finite 54.3000546443                                True
+  R2 S7: numeric pole -1.81937634929e-41, finite 0.115740740741                          True
+  R2 S9: numeric pole -6.12009798974e-41, finite 0.462962962963                          True
+(d) C (35), (39) = w8 x B (160), (164) closed forms (numerical, pole and finite incl. gamma)
+  d1: w8 x B closed form vs printed C: pole -0.3333333333 / -0.3333333333, finite 0.373980388595 / 0.373980388595 True
+  d5: w8 x B closed form vs printed C: pole -1.333333333 / -1.333333333, finite 0.829254887712 / 0.829254887712 True
+ALL CHECKS PASSED: True

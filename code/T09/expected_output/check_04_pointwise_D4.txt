@@ -1,0 +1,16 @@
+(a) SymPy exact
+  derived (112)                -> (1/y)^2: True
+  derived (113)                -> (1/y)^3: True
+  derived (114)                -> (1/y)^4: True
+  printed (112)                -> (1/y)^2: True
+  printed (113)                -> (1/y)^3: True
+  printed (114)=(147)          -> (1/y)^4: False   residual = (y**2*(log(1048576/y**10) + 15) + 56*y + 128)/(384*y**3)
+  variant (114) sign-flipped   -> (1/y)^4: False   residual = (y*(log(y**2/16) - 3) - 8)/(384*y**2)
+(b) mpmath numerical (independent differentiation)
+  derived (112)                max relative error = 1.19e-30
+  derived (113)                max relative error = 4.43e-31
+  derived (114)                max relative error = 2.37e-31
+  printed (112)                max relative error = 1.19e-30
+  printed (113)                max relative error = 4.43e-31
+  printed (114)=(147)          max relative error = 4.27
+  variant (114) sign-flipped   max relative error = 0.544

@@ -1,0 +1,32 @@
+== (a) insertion sign ==
+  from A (14):  -iM^2_ct = (vertex_rule) d^2 Delta S, vertex_rule = I -> sign relative to i d^2 Delta S: 1
+  from A (2):   eq2_sign * M^2_ct = d^2 Delta S, eq2_sign = -1 -> -iM^2_ct = (-1/eq2_sign) i d^2 Delta S, sign: 1
+  Gaussian model: phi_cl(J) = -M^-1 J: True | Gamma'' = A + B (exact): True
+  => the counterterm part of Gamma'' is +B = +d^2 Delta S; with A (2), -M^2_ct = d^2 Delta S, -iM^2_ct = +i d^2 Delta S
+
+== (b) bookkeeping with the printed parametrisations ==
+  A with printed vertices: divergences cancel only for sigma = -1 (subtracted); renormalized coefficients of i k^2 S1..S6 = [-Dc1, -Dc2, -Dc3, -Dc4, 0, 0]
+  A with literal vertices: divergences cancel only for sigma = -1 (subtracted); renormalized coefficients of i k^2 S1..S6 = [-Dc1, -D*Dc1 + 2*Dc1 - Dc2, -Dc3, -Dc4, -2*Dc1*(D - 2), (D - 2)*(-Dc2 + d2)]
+     printed renormalized family (A (129)): sign -1, {1: 'Dc1', 2: 'Dc2', 3: 'Dc3', 4: 'Dc4'}
+  B with printed vertices: divergences cancel only for sigma = +1 (added); renormalized coefficients of i k^2 S1..S6 = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), 0]
+  B with literal vertices: divergences cancel only for sigma = +1 (added); renormalized coefficients of i k^2 S1..S6 = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), Dc2*(D - 2)]   [requires d6 = -(D - 2)*(D*d1 - 2*d1 - d2)]
+     printed renormalized family (B (174)): sign +1, {1: 'Dc1', 2: 'Dc2', 3: 'Dc3', 4: 'Dc4', 5: '4*Dc1'}
+  C with printed vertices: divergences cancel only for sigma = +1 (added); renormalized coefficients of i k^2 S1..S6 = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), 0]
+  C with literal vertices: divergences cancel only for sigma = +1 (added); renormalized coefficients of i k^2 S1..S6 = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), Dc2*(D - 2)]   [requires d6 = -(D - 2)*(D*d1 - 2*d1 - d2)]
+     printed renormalized family (C (43)): sign +1, {1: 'Dc1', 2: 'Dc2', 3: 'Dc3', 4: 'Dc4', 5: '4*Dc1'}
+  D = 4 forms (literal vertices):
+    A: [-Dc1, -2*Dc1 - Dc2, -Dc3, -Dc4, -4*Dc1, 2*(-Dc2 + d2)]
+    B, C: [Dc1, 2*Dc1 + Dc2, Dc3, Dc4, 4*Dc1, 2*Dc2]
+
+== (c) sign of the A (123) terms relative to A Tables I-III ==
+  table coefficient of i k^2 H^(D-4)(4pi)^(-D/2) H^4 a^2 delta  =  d3 of A (126): True
+  table coefficient of i k^2 ... H^2 Lap delta                  =  d4 of A (127): True
+  table coefficient of H^2 a^2 Box at D = 4: 7/80  (A (125): d2 = 7/80)
+  table coefficient of H^3 a d0 at D = 4  : 9/40  (A (123): + 9/40)
+  => tables give -iM^2 = + i k^2 a^2 (d_i ...) for the d-terms, but A (123) prints - i k^2 a^2 (d_i ...);
+     the 9/40 term is printed with the table sign.  A (128) "c_i = -d_i + Dc_i" then needs subtracted vertices.
+
+== (d) A (129) with the literal c2 vertex V(P2) = H^2 a^2 Box + (D-2) H^3 a d0 ==
+  A (123) as printed (X = -d2, vertices subtracted): H^3 a d0 coefficient (units i k^2/16pi^2) = 9/40 - 2X = 2/5, plus a term 2 Dc2 (sign by convention)
+  A Tables I-III sign (X = +d2, vertices added)    : H^3 a d0 coefficient (units i k^2/16pi^2) = 9/40 - 2X = 1/20, plus a term 2 Dc2 (sign by convention)
+  (the second value equals the finite S6 excess of A Table III over (D-2) x Table II, see check_07)

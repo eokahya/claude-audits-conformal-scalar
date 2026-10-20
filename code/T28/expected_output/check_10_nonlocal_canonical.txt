@@ -1,0 +1,41 @@
+(0) canon.py self-tests: Box f(y) = Bop f: True ; Lap f(y) = aa'(P + uQ) f: True
+(1) corrected tables -> closed forms
+  Table II' (T24, R) = kinetic closed form: True
+  Table III' (T26, canonical) = cross closed form (per kappa kappa~): True
+  Table III' (T26, R3) = cross closed form (per kappa kappa~): True
+  Table III' (T26, R2) = cross closed form (per kappa kappa~): True
+  corrected total (A: 0, kinetic + cross/12):  Phi_pp = -256*(2*Y - 13)/Y**4
+                                               Phi_ps = -1920/Y**4
+                                               Phi_ss = 0
+(2) Paper C's printed nonlocal input, kappa^2 units
+  Table I (= A Table IV), per kappa~^2:        Phi_pp = -32*(3*LYs*Y**3 - 6*Y**3*log(2) + 18*Y**3 - 47*Y**2 + 400*Y + 2400)/(5*Y**4)
+                                               Phi_ps = 4*(18*LYs*Y**3 - 27*Y**3 - 36*Y**3*log(2) + 288*Y**2 + 3520*Y + 11520)/(5*Y**4)
+                                               Phi_ss = -768/Y**4
+  Table II (= B Table VI), per kappa^2:        Phi_pp = 2*(16*LYs*Y**4 + 128*LYs*Y**3 - 1024*LYs*Y**2 - 153*Lu*Y**4 + 360*Lu*Y**3 - 2016*Lu*Y**2 + 5760*Lu*Y - 18432*Lu - 153*Lv*Y**4 + 360*Lv*Y**3 - 2016*Lv*Y**2 + 5760*Lv*Y - 18432*Lv - 312*Y**4 - 32*Y**4*log(2) - 1150*Y**3 - 256*Y**3*log(2) + 2048*Y**2*log(2) + 2752*Y**2 - 16704*Y + 55296)/(3*Y**5)
+                                               Phi_ps = 2*(512*LYs*Y**2 + 90*Lu*Y**3 - 288*Lu*Y**2 - 2304*Lu*Y + 18432*Lu + 90*Lv*Y**3 - 288*Lv*Y**2 - 2304*Lv*Y + 18432*Lv - 33*Y**4 - 146*Y**3 - 1024*Y**2*log(2) + 2880*Y - 52224)/(3*Y**5)
+                                               Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv - 37*Y**2 + 282*Y + 1536)/(3*Y**5)
+  Table III (v3, row 1 = 0), per kappa~~^2:    Phi_pp = -16*(192*LYs*Y**4 - 5*LYs*Y**3 + 40*LYs*Y**2 - 384*Y**4*log(2) + 60*Y**4 - 1623*Y**3 + 10*Y**3*log(2) - 80*Y**2*log(2) + 1860*Y**2 - 1920*Y - 4608)/(3*Y**5)
+                                               Phi_ps = 16*(20*LYs*Y**2 - 144*Y**4 - 135*Y**3 - 40*Y**2*log(2) + 330*Y**2 + 192*Y - 4608)/(3*Y**5)
+                                               Phi_ss = 192*(9*Y**2 - 24*Y + 32)/Y**5
+  printed total, C v3 weights (1/144, 1, 1/12): Phi_pp = -2*(1683*LYs*Y**4 - 1970*LYs*Y**3 + 15760*LYs*Y**2 + 2295*Lu*Y**4 - 5400*Lu*Y**3 + 30240*Lu*Y**2 - 86400*Lu*Y + 276480*Lu + 2295*Lv*Y**4 - 5400*Lv*Y**3 + 30240*Lv*Y**2 - 86400*Lv*Y + 276480*Lv - 3366*Y**4*log(2) + 5298*Y**4 + 973*Y**3 + 3940*Y**3*log(2) - 22280*Y**2 - 31520*Y**2*log(2) + 233760*Y - 875520)/(45*Y**5)
+                                               Phi_ps = (18*LYs*Y**4 + 63040*LYs*Y**2 + 10800*Lu*Y**3 - 34560*Lu*Y**2 - 276480*Lu*Y + 2211840*Lu + 10800*Lv*Y**3 - 34560*Lv*Y**2 - 276480*Lv*Y + 2211840*Lv - 15507*Y**4 - 36*Y**4*log(2) - 28032*Y**3 - 126080*Y**2*log(2) + 29920*Y**2 + 372480*Y - 6635520)/(180*Y**5)
+                                               Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv - 10*Y**2 + 209*Y + 1632)/(3*Y**5)
+  2017 reading (III weight 1/144, row 1 = 2L): Phi_pp = (522*LYs*Y**4 + 11545*LYs*Y**3 - 92360*LYs*Y**2 - 13770*Lu*Y**4 + 32400*Lu*Y**3 - 181440*Lu*Y**2 + 518400*Lu*Y - 1658880*Lu - 13770*Lv*Y**4 + 32400*Lv*Y**3 - 181440*Lv*Y**2 + 518400*Lv*Y - 1658880*Lv - 28578*Y**4 - 1044*Y**4*log(2) - 95463*Y**3 - 23090*Y**3*log(2) + 184720*Y**2*log(2) + 235020*Y**2 - 1513920*Y + 4999680)/(135*Y**5)
+                                               Phi_ps = (54*LYs*Y**4 + 184720*LYs*Y**2 + 32400*Lu*Y**3 - 103680*Lu*Y**2 - 829440*Lu*Y + 6635520*Lu + 32400*Lv*Y**3 - 103680*Lv*Y**2 - 829440*Lv*Y + 6635520*Lv - 14841*Y**4 - 108*Y**4*log(2) - 54396*Y**3 - 369440*Y**2*log(2) + 17160*Y**2 + 1075200*Y - 18892800)/(540*Y**5)
+                                               Phi_ss = 4*(288*Lu*Y**2 - 144*Lu*Y - 2304*Lu + 288*Lv*Y**2 - 144*Lv*Y - 2304*Lv - 139*Y**2 + 1100*Y + 6176)/(3*Y**5)
+(3) printed - corrected
+  Table I: printed - 0 (x 1/144):              Phi_pp = -2*(3*LYs*Y**3 - 6*Y**3*log(2) + 18*Y**3 - 47*Y**2 + 400*Y + 2400)/(45*Y**4)
+                                               Phi_ps = (18*LYs*Y**3 - 27*Y**3 - 36*Y**3*log(2) + 288*Y**2 + 3520*Y + 11520)/(180*Y**4)
+                                               Phi_ss = -16/(3*Y**4)
+  Table II: printed - corrected:               Phi_pp = 2*(16*LYs*Y**4 + 128*LYs*Y**3 - 1024*LYs*Y**2 - 153*Lu*Y**4 + 360*Lu*Y**3 - 2016*Lu*Y**2 + 5760*Lu*Y - 18432*Lu - 153*Lv*Y**4 + 360*Lv*Y**3 - 2016*Lv*Y**2 + 5760*Lv*Y - 18432*Lv - 312*Y**4 - 32*Y**4*log(2) - 1150*Y**3 - 256*Y**3*log(2) + 2048*Y**2*log(2) + 3328*Y**2 - 22464*Y + 55296)/(3*Y**5)
+                                               Phi_ps = 2*(512*LYs*Y**2 + 90*Lu*Y**3 - 288*Lu*Y**2 - 2304*Lu*Y + 18432*Lu + 90*Lv*Y**3 - 288*Lv*Y**2 - 2304*Lv*Y + 18432*Lv - 33*Y**4 - 146*Y**3 - 1024*Y**2*log(2) + 5760*Y - 52224)/(3*Y**5)
+                                               Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv - 37*Y**2 + 282*Y + 1536)/(3*Y**5)
+  Table III: printed - corrected (x 1/12):     Phi_pp = -4*(192*LYs*Y**4 - 5*LYs*Y**3 + 40*LYs*Y**2 - 384*Y**4*log(2) + 60*Y**4 - 1623*Y**3 + 10*Y**3*log(2) - 80*Y**2*log(2) + 1572*Y**2 - 3072*Y - 4608)/(9*Y**5)
+                                               Phi_ps = 4*(20*LYs*Y**2 - 144*Y**4 - 135*Y**3 - 40*Y**2*log(2) + 330*Y**2 + 192*Y - 4608)/(9*Y**5)
+                                               Phi_ss = 16*(9*Y**2 - 24*Y + 32)/Y**5
+  TOTAL printed (v3) - corrected:              Phi_pp = -2*(1683*LYs*Y**4 - 1970*LYs*Y**3 + 15760*LYs*Y**2 + 2295*Lu*Y**4 - 5400*Lu*Y**3 + 30240*Lu*Y**2 - 86400*Lu*Y + 276480*Lu + 2295*Lv*Y**4 - 5400*Lv*Y**3 + 30240*Lv*Y**2 - 86400*Lv*Y + 276480*Lv - 3366*Y**4*log(2) + 5298*Y**4 + 973*Y**3 + 3940*Y**3*log(2) - 33800*Y**2 - 31520*Y**2*log(2) + 308640*Y - 875520)/(45*Y**5)
+                                               Phi_ps = (18*LYs*Y**4 + 63040*LYs*Y**2 + 10800*Lu*Y**3 - 34560*Lu*Y**2 - 276480*Lu*Y + 2211840*Lu + 10800*Lv*Y**3 - 34560*Lv*Y**2 - 276480*Lv*Y + 2211840*Lv - 15507*Y**4 - 36*Y**4*log(2) - 28032*Y**3 - 126080*Y**2*log(2) + 29920*Y**2 + 718080*Y - 6635520)/(180*Y**5)
+                                               Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv - 10*Y**2 + 209*Y + 1632)/(3*Y**5)
+  total printed differs from corrected: True
+  printed total contains ln(aa') (Lu, Lv): True ; contains ln y: True
+ALL CONSISTENCY CHECKS (0), (1) PASSED: True

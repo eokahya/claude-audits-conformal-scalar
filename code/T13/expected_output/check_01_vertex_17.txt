@@ -1,0 +1,13 @@
+== (a) input check of (14): expansion of g~^{mu nu} sqrt(-g~) to O(kappa^2), g~ = eta + kappa h ==
+  D=3: (10) inverse to O(kappa^2): True;  (11) sqrt(-g) to O(kappa^2): True;  (14) coefficients (1/8, -1/4, -1/2, 1): True
+  D=4: (10) inverse to O(kappa^2): True;  (11) sqrt(-g) to O(kappa^2): True;  (14) coefficients (1/8, -1/4, -1/2, 1): True
+== (b) kernel from (13)+(14) by the Euler-Lagrange route, D=3, generic pair-symmetric X(x) ==
+  independent components of X: 21
+  EL kernel == (17) with derived coefficients (i/8, -i/4, -i/2, i): True
+  EL kernel == (17) with printed coefficients (i/8, -i/4, -i/4, i): False
+  symmetry of X4_a^s (needs pair symmetry of X): True
+== (c) same kernel from the closed form of Lemma A: -d_mu[(K+K^T)^{mu nu} d_nu delta], K = pref14 kappa^2 <Q> ==
+  Lemma A kernel == EL kernel: True
+== (d) calibration with Paper B's own counterterm vertices (same rule, not T13 targets) ==
+  (135) -> i dS/dphi dphi' acting on f == i c4 kappa^2 H^2 lap f  [(136)]: True
+  (131) c2 term -> i c2 kappa^2 H^2 d^mu d_mu f: True  [= i c2 kappa^2 H^2 (a^2 Box + (D-2) H a d_0) f by (55); (133) prints only a^2 Box]

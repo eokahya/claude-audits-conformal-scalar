@@ -1,0 +1,69 @@
+(22') coefficients / kappa^2 in the printed order of (22): [1/2, -1, -1/4, 1/2]
+(62') nine terms (coefficient / kappa^2):
+   d_i d'_i [ iDA d_j d'_j iDcf]            : -1
+   d_0 d'_0 [ iDA d_0 d'_0 iDcf]            : (D - 1)/(D - 3)
+   d_i d'_0 [ iDA d_i d'_0 iDcf]            : -1
+   d_0 d'_i [ iDA d_0 d'_i iDcf]            : -1
+   d_0 d'_0 [ iDB d_i d'_i iDcf]            : 1
+   d_i d'_0 [ iDB d_0 d'_i iDcf]            : 1
+   d_0 d'_i [ iDB d_i d'_0 iDcf]            : 1
+   d_i d'_i [ iDB d_0 d'_0 iDcf]            : 1
+   d_0 d'_0 [ iDC d_0 d'_0 iDcf]            : -2*(D - 2)/(D - 3)
+   crossed spatial pair  (coeff of (P.Q)(P'.Q'), coeff of (P.Q')(Q.P')) : {'dA': (1, -1), 'dB': (0, 0), 'dC': (0, 0)}
+(63') C_A = (D - 1)/(D - 3) ,  C_C = 2*(D - 2)/(D - 3)
+c_delta (coefficient of i delta^D in d_0 d'_0 iDcf) = 1
+(64') local part, units of -i kappa^2 k' (exact D):
+     H2 Box : Pc*(D - 1)/(D - 3)
+     H3 d0  : Pc*(D - 2)*(D - 1)/(D - 3)
+     H2 lap : -Pc*(D - 1)/(D - 3)
+     H4     : 0
+(65') local part, units of -i kappa^2 k' (exact D):
+     H2 Box : 0
+     H3 d0  : 0
+     H2 lap : -1/(D - 2)
+     H4     : 0
+(66') local part, units of -i kappa^2 k' (exact D):
+     H2 Box : 2/(D - 3)**2
+     H3 d0  : 2*(D - 2)/(D - 3)**2
+     H2 lap : -2/(D - 3)**2
+     H4     : 0
+(67') local part, units of -i kappa^2 k' (exact D):
+     H2 Box : (D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2
+     H3 d0  : (D - 2)*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2
+     H2 lap : -(D**3*Pc - 6*D**2*Pc + D**2 + 11*D*Pc - 4*D - 6*Pc + 5)/((D - 3)**2*(D - 2))
+     H4     : 0
+(67') Laurent expansion in eps = D-4 (units -i kappa^2 k'):
+     H2 Box : -2 + 6/eps
+     H3 d0  : 2 + 12/eps
+     H2 lap : 3/2 - 6/eps
+     H4     : 0
+log piece of term 2 (delta x k ln(aa'), units -i kappa^2 k', exact D):
+     H2 Box : -2*lna*(D - 1)/(D - 3)
+     H3 d0  : -2*(D - 1)*(D*lna - 2*lna - 1)/(D - 3)
+     H2 lap : 2*lna*(D - 1)/(D - 3)
+     H4     : 0
+
+sequential pass: assemble(CORRECTED_INPUTS) == assemble(INPUTS): True
+corrected outputs:
+   X: (2*D + Pc*(D - 3)**2*(D - 1) - 6)/(D - 3)**3
+   d_shares_units_k_over_H2: {'d1': 0, 'd2': -(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2, 'd3': 0, 'd4': (D**3*Pc - 6*D**2*Pc + D**2 + 11*D*Pc - 4*D - 6*Pc + 5)/((D - 3)**2*(D - 2)), 'd5': 0, 'd6': -(D - 2)*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2}
+   row_test_T10: (0, 0)
+   counterterm_shares_BC_convention: {'c2': (D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2, 'c4': -(D**3*Pc - 6*D**2*Pc + D**2 + 11*D*Pc - 4*D - 6*Pc + 5)/((D - 3)**2*(D - 2)), 'c3': 0}
+   d_j Laurent (1/eps residue, finite): {'d1': (0, 0), 'd2': (-6, 2), 'd3': (0, 0), 'd4': (6, -3/2), 'd5': (0, 0), 'd6': (-12, -2)}
+   local_kernel: -iM~^2_3ptK,loc = i kappa^2 k {X d0^2 + lap/(D-2)} delta^D, X = C_A Pc + 2/(D-3)^2, -d0^2 = a^2 Box + (D-2) H a d0 - lap; no H^4 a^2 term; powers a^2, a only
+   after_counterterms: nothing survives: with V[P2] = H^2 d^2 (T10-4) c2 removes d2 S2 + d6 S6 exactly; with the printed B (133) the divergent d6 H^3 a d0 (-12/eps - 2) would survive
+   printed_extra_H4: B (64): -(D-2)(3D-8)/4 Pc C_A H^4 a^{D/2}; B (66): +8 H^2 a^2 (x i kappa^2 H^2/(4pi)^2); B (67): -[Pc C_A (D-2)(3D-8)/4 + 4] H^4 a^{D/2}: spurious, S3 form, absorbable (T14-1); at D = 4 equal to the outer-delta content -(D(D-2)/4) H^2 a^2 i A_c of groups 1, 2
+   observation_log_canonical: logarithm contributions (terms 1-4, i Delta_A -> k ln(aa')), canonical split: local i kappa^2 k {C_A [ln(aa') (d^2 - 2 lap) + H^2 a^2] + 2 ln(aa') lap} delta^D; nonlocal kappa^2 k {(C_A - 3) ln(aa') lap^2 + (C_A - 1) H (a - a') d0 lap} iDelta_cf -> 2 kappa^2 k H (a - a') d0 lap iDelta_cf at D = 4 (no ln(aa')); local + T13 corrected finite 4-point terms = O(D-4) (T15, G08)
+   observation_local_poles_with_T13: d_j(T13 4-pt) + d_j(T14 3-pt local), Laurent at D = 4: d2 = 11/2, d6 = 11, d4 = -2/eps - 7/2, d3 = -3 (units k/H^2): the d2 and d6 poles cancel (T23)
+   constant_parts_3pt: y^0 parts of A, B, C in all nine terms, exactly in D: i kappa^2 k {X (d0^2 + lap) + [4/(D-2) - 2 Pc] lap} delta^D - kappa^2 k [(C_A - 3) Pc + 4/(D-2) + 2/(D-3)^2] lap^2 i Delta_cf; the last coefficient is O(D-4), so this part is local at D = 4
+   observation_constant_parts_with_T13: T13 4-point non-log shares + complete constant-part delta content of the 3-point part, units k/H^2, D -> 4: d2 = 11/2, d6 = 11, d4 = -4, d3 = -3: no pole; finite and of counterterm form (row test holds)
+   hidden_delta_normal_parts[convention]: canonical split: delta terms + terms with at most one time derivative on i Delta_cf; constant coincident parts A_c = -k Pc, B_c = -k/(D-2), C_c = k/((D-2)(D-3)); coefficient of i kappa^2 lap delta^D (all hidden terms are S4, c4 form)
+   hidden_delta_normal_parts[per_term_symbolic]: {'term1': 0, 'term2': '-C_A A_c', 'term3': 'A_c', 'term4': 'A_c', 'term5': '-B_c', 'term6': '-B_c', 'term7': '-B_c', 'term8': 0, 'term9': 'C_C C_c'}
+   hidden_delta_normal_parts[terms_2_8_9]: k*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2
+   hidden_delta_normal_parts[terms_3_to_7]: -k*(2*D*Pc - 4*Pc - 3)/(D - 2)
+   hidden_delta_normal_parts[total]: -k*(D**3*Pc - 10*D**2*Pc - 3*D**2 + 31*D*Pc + 16*D - 30*Pc - 23)/((D - 3)**2*(D - 2))
+   hidden_delta_normal_parts[note]: complete list; the first version of this hand-off listed only terms 2, 8, 9. Representation dependent: whoever localizes the normal parts adds only the delta content that their representation does not already contain (T16, T17, T23)
+   hidden total / k, Laurent (residue, finite): (2, -1/2)
+   term2_log_inner_delta[operator_form]: 2 i kappa^2 C_A k {ln a [a^2 Box + (D-2) H a d0 - lap] - H a d0} delta^D
+   term2_log_inner_delta[symmetric_form]: i kappa^2 C_A k {ln(aa') [a^2 Box + (D-2) H a d0 - lap] + H^2 a^2} delta^D, ln(aa') O delta acting as L O f + O(L f)
+   term2_log_inner_delta[D4]: i kappa^2 k {3 ln(aa') (d^2 - lap) + 3 H^2 a^2} delta^4, d^2 = a^2 Box + 2 H a d0

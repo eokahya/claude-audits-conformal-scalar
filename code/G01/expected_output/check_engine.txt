@@ -1,0 +1,11 @@
+(a) D=4: Faa di Bruno vs sympy, 8 random multisets: max rel. diff = 2.0e-30
+(a) D=5: Faa di Bruno vs sympy, 8 random multisets: max rel. diff = 6.89e-31
+(b) D=4: OpNum nabla^2 (eps1/(aa'H^2))          vs sympy: rel. diff = 2.33e-31
+(b) D=4: OpNum nabla^4 (zeta)                   vs sympy: rel. diff = 1.91e-30
+(b) D=4: OpNum Box (beta1/((aa')^2 H^2))        vs sympy: rel. diff = 4.54e-31
+(b) D=4: OpNum Box^2 (alpha/(aa')^2)            vs sympy: rel. diff = 4.48e-30
+(b) D=4: OpNum nabla^2 Box (delta/(a^2+a'^2))   vs sympy: rel. diff = 1.14e-30
+(c) D=4: pair-exchange symmetry of T^A, T^B, T^C: True;  T^A+T^B+T^C = 2 eta eta - 2/(D-2) eta eta: True
+(c) D=5: pair-exchange symmetry of T^A, T^B, T^C: True;  T^A+T^B+T^C = 2 eta eta - 2/(D-2) eta eta: True
+(c) D=6: pair-exchange symmetry of T^A, T^B, T^C: True;  T^A+T^B+T^C = 2 eta eta - 2/(D-2) eta eta: True
+(d) d/dy I[g] == g: True ; I[d/dy g] == g (no constant): True

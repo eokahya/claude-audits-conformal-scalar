@@ -1,0 +1,38 @@
+(a) building blocks, series (k^8) vs quadrature, a = 200
+  q=1 ln  lnap=0 k=0.3: series=5.257292111384e-02+1.205772911122e-02j  quadrature=5.257292111305e-02+1.205772912810e-02j  |diff|=1.7e-11  (size of k-dependent part 1.2e-02)
+  q=1 ln  lnap=0 k=1.0: series=3.681553199912e-02+3.414946722301e-02j  quadrature=3.681540066565e-02+3.415030741550e-02j  |diff|=8.5e-07  (size of k-dependent part 3.8e-02)
+  q=2 ln  lnap=0 k=0.3: series=7.872615273460e-02+1.606254312477e-02j  quadrature=7.872615273375e-02+1.606254314318e-02j  |diff|=1.8e-11  (size of k-dependent part 1.6e-02)
+  q=2 ln  lnap=0 k=1.0: series=5.889150593812e-02+4.626687835524e-02j  quadrature=5.889136366838e-02+4.626779491539e-02j  |diff|=9.3e-07  (size of k-dependent part 5.1e-02)
+  q=3 ln  lnap=0 k=0.3: series=1.517573861623e-01+2.398103398376e-02j  quadrature=1.517573861614e-01+2.398103400400e-02j  |diff|=2.0e-11  (size of k-dependent part 2.4e-02)
+  q=3 ln  lnap=0 k=1.0: series=1.250754434460e-01+7.080694707437e-02j  quadrature=1.250752882549e-01+7.080795525648e-02j  |diff|=1.0e-06  (size of k-dependent part 7.7e-02)
+  q=4 ln  lnap=0 k=0.3: series=5.756670791611e-01+4.601083933472e-02j  quadrature=5.756670791601e-01+4.601083935720e-02j  |diff|=2.3e-11  (size of k-dependent part 4.6e-02)
+  q=4 ln  lnap=0 k=1.0: series=5.352668583079e-01+1.411400887705e-01j  quadrature=5.352666876164e-01+1.411412089002e-01j  |diff|=1.1e-06  (size of k-dependent part 1.5e-01)
+  q=1 ln2 lnap=0 k=0.3: series=2.402346229688e-01+5.717768077478e-02j  quadrature=2.402346229659e-01+5.717768083989e-02j  |diff|=6.5e-11  (size of k-dependent part 5.8e-02)
+  q=1 ln2 lnap=0 k=1.0: series=1.656168543408e-01+1.626046255918e-01j  quadrature=1.656163619871e-01+1.626078709126e-01j  |diff|=3.3e-06  (size of k-dependent part 1.8e-01)
+  q=2 ln2 lnap=0 k=0.3: series=3.338778761279e-01+7.347830241600e-02j  quadrature=3.338778761247e-01+7.347830248674e-02j  |diff|=7.1e-11  (size of k-dependent part 7.4e-02)
+  q=2 ln2 lnap=0 k=1.0: series=2.420956528041e-01+2.117463236278e-01j  quadrature=2.420951212950e-01+2.117498498649e-01j  |diff|=3.6e-06  (size of k-dependent part 2.3e-01)
+  q=3 ln2 lnap=0 k=0.3: series=5.188619228867e-01+1.018858458472e-01j  quadrature=5.188619228833e-01+1.018858459246e-01j  |diff|=7.7e-11  (size of k-dependent part 1.0e-01)
+  q=3 ln2 lnap=0 k=1.0: series=4.001368368577e-01+2.989365788648e-01j  quadrature=4.001362594505e-01+2.989404390466e-01j  |diff|=3.9e-06  (size of k-dependent part 3.3e-01)
+  q=4 ln2 lnap=0 k=0.3: series=6.260681770826e-01+1.578713892870e-01j  quadrature=6.260681770788e-01+1.578713893725e-01j  |diff|=8.6e-11  (size of k-dependent part 1.6e-01)
+  q=4 ln2 lnap=0 k=1.0: series=4.601064170444e-01+4.738567931692e-01j  quadrature=4.601057850988e-01+4.738610568159e-01j  |diff|=4.3e-06  (size of k-dependent part 5.1e-01)
+  q=1 ln  lnap=1 k=0.3: series=1.755728519601e-02+3.010328938407e-03j  quadrature=1.755728519595e-02+3.010328939809e-03j  |diff|=1.4e-12  (size of k-dependent part 3.0e-03)
+  q=1 ln  lnap=1 k=1.0: series=1.430899412117e-02+9.009813123033e-03j  quadrature=1.430898402505e-02+9.009883132501e-03j  |diff|=7.1e-08  (size of k-dependent part 9.7e-03)
+  q=2 ln  lnap=1 k=0.3: series=3.884822268631e-02+5.325258049337e-03j  quadrature=3.884822268624e-02+5.325258051005e-03j  |diff|=1.7e-12  (size of k-dependent part 5.4e-03)
+  q=2 ln  lnap=1 k=1.0: series=3.373311566919e-02+1.626986926113e-02j  quadrature=3.373310382288e-02+1.626995256394e-02j  |diff|=8.4e-08  (size of k-dependent part 1.7e-02)
+  q=3 ln  lnap=1 k=0.3: series=1.341284276905e-01+1.174501921177e-02j  quadrature=1.341284276905e-01+1.174501921378e-02j  |diff|=2.0e-12  (size of k-dependent part 1.2e-02)
+  q=3 ln  lnap=1 k=1.0: series=1.249733838087e-01+3.682776133965e-02j  quadrature=1.249733697147e-01+3.682786211074e-02j  |diff|=1.0e-07  (size of k-dependent part 3.8e-02)
+(b) G_q[1/x]: D_k G_q[ln x] (series, via (45),(47)) vs direct light-cone formula (quadrature), a = 200
+  q=1 k=0.3: series=-2.401690632509e-03-4.874373959743e-04j  direct=-2.401690632448e-03-4.874373971995e-04j  |diff|=1.2e-12  (size of k-dependent part 4.9e-04)
+  q=1 k=1.0: series=-1.752051034508e-03-1.354449568046e-03j  direct=-1.752040885020e-03-1.354510397592e-03j  |diff|=6.2e-08  (size of k-dependent part 1.5e-03)
+  q=2 k=0.3: series=-4.744718286704e-03-7.315058775471e-04j  direct=-4.744718286638e-03-7.315058788946e-04j  |diff|=1.3e-12  (size of k-dependent part 7.4e-04)
+  q=2 k=1.0: series=-3.866628333136e-03-2.098356562796e-03j  direct=-3.866617260662e-03-2.098423482315e-03j  |diff|=6.8e-08  (size of k-dependent part 2.3e-03)
+  q=3 k=0.3: series=-2.137012153764e-02-1.438091459163e-03j  direct=-2.137012153757e-02-1.438091460660e-03j  |diff|=1.5e-12  (size of k-dependent part 1.4e-03)
+  q=3 k=1.0: series=-2.002850388646e-02-4.336660874355e-03j  direct=-2.002849170652e-02-4.336735237186e-03j  |diff|=7.5e-08  (size of k-dependent part 4.6e-03)
+  q=4 k=0.3: series=-4.947267468921e-01-6.433047741408e-03j  direct=-4.947267468920e-01-6.433047743091e-03j  |diff|=1.7e-12  (size of k-dependent part 6.4e-03)
+  q=4 k=1.0: series=-4.920241010503e-01-2.075141934251e-02j  direct=-4.920240875170e-01-2.075150300875e-02j  |diff|=8.5e-08  (size of k-dependent part 2.1e-02)
+(c) dilatation: G_q(a, k; a_i) vs a_i^(q-4) G_q(a/a_i, k/a_i; 1), a = 200, a_i = 2, k = 1
+  q=2 ln : lhs=1.819158187905554e-02+6.378021048670769e-03j  rhs=1.819158187905554e-02+6.378021048670769e-03j  |diff|=0.0
+  q=4 ln : lhs=4.554629174921475e-01+7.132254327469875e-02j  rhs=4.554629174921475e-01+7.132254327469875e-02j  |diff|=0.0
+  q=2 ln2: lhs=5.133422708373873e-02+2.019377590663274e-02j  rhs=5.133422708373873e-02+2.019377590663274e-02j  |diff|=0.0
+  q=1 ln : lhs=6.055286775528830e-03+2.393101366193919e-03j  rhs=6.055286775528830e-03+2.393101366193919e-03j  |diff|=0.0
+  (for ln^2 x the identity holds because X0 = a a' Deta^2/4 is dilatation invariant)

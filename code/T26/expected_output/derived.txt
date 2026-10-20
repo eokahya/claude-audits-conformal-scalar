@@ -1,0 +1,197 @@
+== FIRST DRAFT: Table X from the printed inputs (V0: printed Totals, (145)-(146), printed Table II, cN = +1) ==
+-- D = 4 finite nonlocal representation of each printed Total, units U = H^4/(4pi)^4: sum_j Bx^j g_j --
+  alpha   0
+  beta1   Bx^1[(24) ln(x)/x]; Bx^0[(-48) ln(x)/x + (-72)/x]
+  beta2   Bx^2[(1) ln(x)/x]; Bx^1[(2) ln(x)/x + (1)/x]; Bx^0[(-8) ln(x)/x + (4)/x]
+  gamma1  Bx^2[(29) ln(x)/x]; Bx^1[(-434) ln(x)/x + (29)/x]; Bx^0[(752) ln(x)/x + (-370)/x]
+  gamma2  Bx^2[(-19/2) ln(x)/x]; Bx^1[(166) ln(x)/x + (-19/2)/x]; Bx^0[(-294) ln(x)/x + (147)/x]
+  gamma3  Bx^2[(-11/2) ln(x)/x]; Bx^1[(36) ln(x)/x + (-11/2)/x]; Bx^0[(-50) ln(x)/x + (25)/x]
+  delta   Bx^0[(-4)/x]
+  eps1    Bx^1[(-4) ln(x)/x]; Bx^0[(8) ln(x)/x + (-4)/x]
+  eps2    Bx^1[(-8/3) ln(x)/x]; Bx^0[(16/3) ln(x)/x + (136/3)/x]
+  eps3    Bx^1[(44/3) ln(x)/x]; Bx^0[(-88/3) ln(x)/x + (260/3)/x]
+  zeta    Bx^0[(-4)/x]
+-- contributions by operator (row: coefficient function) --
+  beta1   -> (aa')^3 Box^2                      : (24) ln(x)/x
+  beta1   -> (aa')^3 H^2 Box                    : (-48) ln(x)/x + (-72)/x
+  beta2   -> (aa')^2(a^2+a'^2) Box^3/H^2        : (1) ln(x)/x
+  beta2   -> (aa')^2(a^2+a'^2) Box^2            : (2) ln(x)/x + (1)/x
+  beta2   -> (aa')^2(a^2+a'^2) H^2 Box          : (-8) ln(x)/x + (4)/x
+  gamma1  -> (aa')^3 Box^2                      : (29) ln(x)/x
+  gamma1  -> (aa')^3 H^2 Box                    : (-434) ln(x)/x + (29)/x
+  gamma1  -> (aa')^3 H^4                        : (752) ln(x)/x + (-370)/x
+  gamma2  -> (aa')^2(a^2+a'^2) Box^2            : (-19/2) ln(x)/x
+  gamma2  -> (aa')^2(a^2+a'^2) H^2 Box          : (166) ln(x)/x + (-19/2)/x
+  gamma2  -> (aa')^2(a^2+a'^2) H^4              : (-294) ln(x)/x + (147)/x
+  gamma3  -> (aa')^3 Box^2                      : (-11) ln(x)/x
+  gamma3  -> (aa')^3 H^2 Box                    : (72) ln(x)/x + (-11)/x
+  gamma3  -> (aa')^3 H^4                        : (-100) ln(x)/x + (50)/x
+  gamma3  -> (aa')^2(a^2+a'^2) Box^2            : (-11/2) ln(x)/x
+  gamma3  -> (aa')^2(a^2+a'^2) H^2 Box          : (36) ln(x)/x + (-11/2)/x
+  gamma3  -> (aa')^2(a^2+a'^2) H^4              : (-50) ln(x)/x + (25)/x
+  delta   -> (aa')(a^2+a'^2) Lap Box            : (-4)/x
+  eps1    -> (aa')^2 H^2 Lap                    : (8) ln(x)/x + (-4)/x
+  eps1    -> (aa')^2 Lap Box                    : (-4) ln(x)/x
+  eps2    -> (aa')(a^2+a'^2) H^2 Lap            : (16/3) ln(x)/x + (136/3)/x
+  eps2    -> (aa')(a^2+a'^2) Lap Box            : (-8/3) ln(x)/x
+  eps3    -> (aa')^2 H^2 Lap                    : (-176/3) ln(x)/x + (520/3)/x
+  eps3    -> (aa')^2 Lap Box                    : (88/3) ln(x)/x
+  eps3    -> (aa')(a^2+a'^2) H^2 Lap            : (-88/3) ln(x)/x + (260/3)/x
+  eps3    -> (aa')(a^2+a'^2) Lap Box            : (44/3) ln(x)/x
+  zeta    -> (aa') Lap^2                        : (-4)/x
+  TableII -> (aa')^3 H^4                        : (-144)/x
+  TableII -> (aa')^2(a^2+a'^2) H^4              : (-192)/x
+  TableII -> (aa')^2 H^2 Lap                    : (-24) ln(x)
+  TableII -> (aa')(a^2+a'^2) H^2 Lap            : (-8)/x
+-- V0 vs printed Table X (coefficients of kappa~^2 H^4/(4pi)^4, x = y/4) --
+  R1  (aa')^3 Box^3/H^2                  derived: 0                                              printed: (2) ln(x)/x                              DIFFER
+  R2  (aa')^3 Box^2                      derived: (42) ln(x)/x                                   printed: (-27) ln(x)/x                            DIFFER
+  R3  (aa')^3 H^2 Box                    derived: (-410) ln(x)/x + (-54)/x                       printed: (-378) ln(x)/x + (-59)/x                 DIFFER
+  R4  (aa')^3 H^4                        derived: (652) ln(x)/x + (-464)/x                       printed: (608) ln(x)/x + (-436)/x                 DIFFER
+  R5  (aa')^2(a^2+a'^2) Box^3/H^2        derived: (1) ln(x)/x                                    printed: (1) ln(x)/x                              agree
+  R6  (aa')^2(a^2+a'^2) Box^2            derived: (-13) ln(x)/x + (1)/x                          printed: (-28) ln(x)/x + (1)/x                    DIFFER
+  R7  (aa')^2(a^2+a'^2) H^2 Box          derived: (194) ln(x)/x + (-11)/x                        printed: (178) ln(x)/x + (-26)/x                  DIFFER
+  R8  (aa')^2(a^2+a'^2) H^4              derived: (-344) ln(x)/x + (-20)/x                       printed: (-252) ln(x)/x + (-66)/x                 DIFFER
+  R9  (aa')^2 H^2 Lap                    derived: (-24) ln(x) + (-152/3) ln(x)/x + (508/3)/x     printed: (-24) ln(x) + (-142/3) ln(x)/x + (508/3)/x DIFFER
+  R10 (aa')^2 Lap Box                    derived: (76/3) ln(x)/x                                 printed: (76/3) ln(x)/x                           agree
+  R11 (aa')(a^2+a'^2) H^2 Lap            derived: (-24) ln(x)/x + (124)/x                        printed: (-24) ln(x)/x + (58)/x                   DIFFER
+  R12 (aa')(a^2+a'^2) Lap Box            derived: (12) ln(x)/x + (-4)/x                          printed: (12) ln(x)/x + (4)/x                     DIFFER
+  R13 (aa') Lap^2                        derived: (-4)/x                                         printed: (4)/x                                    DIFFER
+  rows differing from B Table X: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13] ; from C Table III: [2, 3, 4, 6, 7, 8, 9, 11, 12, 13]
+-- finite part of (158) (beta1 alone, no Table II), unit H^4/(4pi)^4 --
+  (aa')^3 Box^2              derived: (24) ln(x)/x                 printed: (24) ln(x)/x
+  (aa')^3 H^2 Box            derived: (-48) ln(x)/x + (-72)/x      printed: (-48) ln(x)/x + (-72)/x
+  (158) finite part agrees (printed inputs): True
+-- ln(x)/x-content test per family, Table II excluded --
+  V0                 (aa') Lap^2: 0; (aa')(a^2+a'^2) Lap^1: 0; (aa')^2 Lap^1: 0; (aa')^2(a^2+a'^2) Lap^0: 0; (aa')^3 Lap^0: 0
+  printed B Table X  (aa') Lap^2: 0; (aa')(a^2+a'^2) Lap^1: 0; (aa')^2 Lap^1: 10/3; (aa')^2(a^2+a'^2) Lap^0: 0; (aa')^3 Lap^0: -240
+  C Table III        (aa') Lap^2: 0; (aa')(a^2+a'^2) Lap^1: 0; (aa')^2 Lap^1: 10/3; (aa')^2(a^2+a'^2) Lap^0: 0; (aa')^3 Lap^0: -256
+
+== SEQUENTIAL PASS: corrected Table X (units kappa kappa~ H^4/(4pi)^4, x = y/4) ==
+closed form of the kernel it must reproduce (check_06): -iM~^2_3pt,cross(x;x') = -1536 kappa kappa~ H^8/(4pi)^4 (aa')^3 (y+4)/y^4 = -(6 kappa kappa~/pi^4) [H^2/Dx^6 + 4/(aa' Dx^8)]   (x != x', D = 4, rescaled frame; kappa kappa~ = kappa^2/12)
+-- D = 4 representation of each corrected Total (R2), units U: sum_j Bx^j g_j --
+  beta1   Bx^1[(24) ln(x)/x]; Bx^0[(-48) ln(x)/x + (120)/x]
+  beta2   Bx^2[(1) ln(x)/x]; Bx^1[(2) ln(x)/x + (1)/x]; Bx^0[(-8) ln(x)/x + (4)/x]
+  gamma1  Bx^4[(-5/36) ln(x)/x]; Bx^3[(9/2) ln(x)/x + (-5/36)/x]; Bx^2[(-329/6) ln(x)/x + (38/9)/x]; Bx^1[(610/9) ln(x)/x + (-835/18)/x]; Bx^0[(50) ln(x)/x + (-217)/x + (-18)/x^2]
+  gamma2  Bx^4[(5/72) ln(x)/x]; Bx^3[(-29/24) ln(x)/x + (5/72)/x]; Bx^2[(-2) ln(x)/x + (-77/72)/x]; Bx^1[(-121/18) ln(x)/x + (-149/36)/x]; Bx^0[(30) ln(x)/x + (-15)/x + (9)/x^2]
+  gamma3  Bx^2[(6) ln(x)/x]; Bx^1[(6)/x]; Bx^0[(-24) ln(x)/x + (12)/x]
+  delta   Bx^1[(-2/3) ln(x)/x]; Bx^0[(4/3) ln(x)/x + (-2/3)/x]
+  eps1    Bx^2[(1/3) ln(x)/x]; Bx^1[(-17/3) ln(x)/x + (1/3)/x]; Bx^0[(10) ln(x)/x + (35)/x]
+  eps2    Bx^2[(-1/3) ln(x)/x]; Bx^1[(6) ln(x)/x + (-1/3)/x]; Bx^0[(-32/3) ln(x)/x + (-16/3)/x]
+  eps3    Bx^1[(-2/3) ln(x)/x]; Bx^0[(4/3) ln(x)/x + (-6)/x]
+  zeta    Bx^0[(-32/3) ln(x) + (-4)/x]
+-- D = 4 representation of each corrected Total (R3), units U: sum_j Bx^j g_j --
+  gamma1  Bx^3[(2) ln(x)/x]; Bx^2[(4) ln(x)/x + (2)/x]; Bx^1[(-16) ln(x)/x + (8)/x]; Bx^0[(24)/x^2]
+  gamma2  Bx^1[(-12) ln(x)/x]; Bx^0[(24) ln(x)/x + (-12)/x + (-12)/x^2]
+  eps2    Bx^0[(-16)/x]
+-- corrected Table X, R2 (PRIMARY; pairs with T25 R2 local part) --
+  (aa')^3 Box^3/H^2                      (9/2) ln(x)/x + (-5/36)/x
+  (aa')^3 Box^2                          (-113/6) ln(x)/x + (38/9)/x
+  (aa')^3 H^2 Box                        (178/9) ln(x)/x + (1541/18)/x
+  (aa')^3 H^4                            (2) ln(x)/x + (-193)/x + (-18)/x^2
+  (aa')^2(a^2+a'^2) Box^3/H^2            (-5/24) ln(x)/x + (5/72)/x
+  (aa')^2(a^2+a'^2) Box^2                (6) ln(x)/x + (-5/72)/x
+  (aa')^2(a^2+a'^2) H^2 Box              (-265/18) ln(x)/x + (211/36)/x
+  (aa')^2(a^2+a'^2) H^4                  (6) ln(x)/x + (-3)/x + (9)/x^2
+  (aa')^2 H^2 Lap                        (38/3) ln(x)/x + (23)/x
+  (aa')^2 Lap Box                        (-7) ln(x)/x + (1/3)/x
+  (aa')(a^2+a'^2) H^2 Lap                (-28/3) ln(x)/x + (14/3)/x
+  (aa')(a^2+a'^2) Lap Box                (20/3) ln(x)/x + (-1)/x
+  (aa') Lap^2                            (-32/3) ln(x) + (-4)/x
+  (aa')^3 Box^4/H^4                      (-5/36) ln(x)/x
+  (aa')^2(a^2+a'^2) Box^4/H^4            (5/72) ln(x)/x
+  (aa')^2 Lap Box^2/H^2                  (1/3) ln(x)/x
+  (aa')(a^2+a'^2) Lap Box^2/H^2          (-1) ln(x)/x
+  ln(x)/x content per family: {"(aa')^3 Lap^0": 0, "(aa')^2(a^2+a'^2) Lap^0": 0, "(aa')(a^2+a'^2) Lap^1": 0, "(aa')^2 Lap^1": 0, "(aa') Lap^2": 0}
+-- corrected Table X, R3 (pairs with T25 R3 local part) --
+  (aa')^3 Box^3/H^2                      (2) ln(x)/x
+  (aa')^3 Box^2                          (4) ln(x)/x + (2)/x
+  (aa')^3 H^2 Box                        (-16) ln(x)/x + (8)/x
+  (aa')^3 H^4                            (24)/x^2
+  (aa')^2(a^2+a'^2) H^2 Box              (-12) ln(x)/x
+  (aa')^2(a^2+a'^2) H^4                  (24) ln(x)/x + (-12)/x + (-12)/x^2
+  ln(x)/x content per family: {"(aa')^3 Lap^0": 0, "(aa')^2(a^2+a'^2) Lap^0": 0}
+-- corrected Table X, canonical (aa')^3-only representation (= R3 as distributions) --
+  (aa')^3 Box^3/H^2                      (2) ln(x)/x
+  (aa')^3 Box^2                          (4) ln(x)/x + (2)/x
+  (aa')^3 H^2 Box                        (-40) ln(x)/x + (8)/x
+  (aa')^3 H^4                            (48) ln(x)/x + (-24)/x
+  ln(x)/x content per family: {"(aa')^3 Lap^0": 0}
+-- row comparison: printed (B v3) / V0 (printed inputs) / corrected R2 / canonical; new = printed - V0, inherited = V0 - R2 --
+  R1  (aa')^3 Box^3/H^2                  printed: (2) ln(x)/x
+        V0: 0                                            R2: (9/2) ln(x)/x + (-5/36)/x
+        canonical: (2) ln(x)/x                           new: (2) ln(x)/x                        inherited: (-9/2) ln(x)/x + (5/36)/x
+  R2  (aa')^3 Box^2                      printed: (-27) ln(x)/x
+        V0: (42) ln(x)/x                                 R2: (-113/6) ln(x)/x + (38/9)/x
+        canonical: (4) ln(x)/x + (2)/x                   new: (-69) ln(x)/x                      inherited: (365/6) ln(x)/x + (-38/9)/x
+  R3  (aa')^3 H^2 Box                    printed: (-378) ln(x)/x + (-59)/x
+        V0: (-410) ln(x)/x + (-54)/x                     R2: (178/9) ln(x)/x + (1541/18)/x
+        canonical: (-40) ln(x)/x + (8)/x                 new: (32) ln(x)/x + (-5)/x              inherited: (-3868/9) ln(x)/x + (-2513/18)/x
+  R4  (aa')^3 H^4                        printed: (608) ln(x)/x + (-436)/x
+        V0: (652) ln(x)/x + (-464)/x                     R2: (2) ln(x)/x + (-193)/x + (-18)/x^2
+        canonical: (48) ln(x)/x + (-24)/x                new: (-44) ln(x)/x + (28)/x             inherited: (650) ln(x)/x + (-271)/x + (18)/x^2
+  R5  (aa')^2(a^2+a'^2) Box^3/H^2        printed: (1) ln(x)/x
+        V0: (1) ln(x)/x                                  R2: (-5/24) ln(x)/x + (5/72)/x
+        canonical: 0                                     new: 0                                  inherited: (29/24) ln(x)/x + (-5/72)/x
+  R6  (aa')^2(a^2+a'^2) Box^2            printed: (-28) ln(x)/x + (1)/x
+        V0: (-13) ln(x)/x + (1)/x                        R2: (6) ln(x)/x + (-5/72)/x
+        canonical: 0                                     new: (-15) ln(x)/x                      inherited: (-19) ln(x)/x + (77/72)/x
+  R7  (aa')^2(a^2+a'^2) H^2 Box          printed: (178) ln(x)/x + (-26)/x
+        V0: (194) ln(x)/x + (-11)/x                      R2: (-265/18) ln(x)/x + (211/36)/x
+        canonical: 0                                     new: (-16) ln(x)/x + (-15)/x            inherited: (3757/18) ln(x)/x + (-607/36)/x
+  R8  (aa')^2(a^2+a'^2) H^4              printed: (-252) ln(x)/x + (-66)/x
+        V0: (-344) ln(x)/x + (-20)/x                     R2: (6) ln(x)/x + (-3)/x + (9)/x^2
+        canonical: 0                                     new: (92) ln(x)/x + (-46)/x             inherited: (-350) ln(x)/x + (-17)/x + (-9)/x^2
+  R9  (aa')^2 H^2 Lap                    printed: (-24) ln(x) + (-142/3) ln(x)/x + (508/3)/x
+        V0: (-24) ln(x) + (-152/3) ln(x)/x + (508/3)/x   R2: (38/3) ln(x)/x + (23)/x
+        canonical: 0                                     new: (10/3) ln(x)/x                     inherited: (-24) ln(x) + (-190/3) ln(x)/x + (439/3)/x
+  R10 (aa')^2 Lap Box                    printed: (76/3) ln(x)/x
+        V0: (76/3) ln(x)/x                               R2: (-7) ln(x)/x + (1/3)/x
+        canonical: 0                                     new: 0                                  inherited: (97/3) ln(x)/x + (-1/3)/x
+  R11 (aa')(a^2+a'^2) H^2 Lap            printed: (-24) ln(x)/x + (58)/x
+        V0: (-24) ln(x)/x + (124)/x                      R2: (-28/3) ln(x)/x + (14/3)/x
+        canonical: 0                                     new: (-66)/x                            inherited: (-44/3) ln(x)/x + (358/3)/x
+  R12 (aa')(a^2+a'^2) Lap Box            printed: (12) ln(x)/x + (4)/x
+        V0: (12) ln(x)/x + (-4)/x                        R2: (20/3) ln(x)/x + (-1)/x
+        canonical: 0                                     new: (8)/x                              inherited: (16/3) ln(x)/x + (-3)/x
+  R13 (aa') Lap^2                        printed: (4)/x
+        V0: (-4)/x                                       R2: (-32/3) ln(x) + (-4)/x
+        canonical: 0                                     new: (8)/x                              inherited: (32/3) ln(x)
+  new (aa')^3 Box^4/H^4                  printed: 0
+        V0: 0                                            R2: (-5/36) ln(x)/x
+        canonical: 0                                     new: 0                                  inherited: (5/36) ln(x)/x
+  new (aa')^2(a^2+a'^2) Box^4/H^4        printed: 0
+        V0: 0                                            R2: (5/72) ln(x)/x
+        canonical: 0                                     new: 0                                  inherited: (-5/72) ln(x)/x
+  new (aa')^2 Lap Box^2/H^2              printed: 0
+        V0: 0                                            R2: (1/3) ln(x)/x
+        canonical: 0                                     new: 0                                  inherited: (-1/3) ln(x)/x
+  new (aa')(a^2+a'^2) Lap Box^2/H^2      printed: 0
+        V0: 0                                            R2: (-1) ln(x)/x
+        canonical: 0                                     new: 0                                  inherited: (1) ln(x)/x
+-- (158) finite part with corrected inputs (beta1 alone): --
+  R2: (aa')^3 Box^2: (24) ln(x)/x; (aa')^3 H^2 Box: (-48) ln(x)/x + (120)/x
+  R1 (paper's decomposition, 1/y coefficient -3/4 of T22): (aa')^3 Box^2: (24) ln(x)/x; (aa')^3 H^2 Box: (-48) ln(x)/x + (-24)/x
+-- variants: rows differing from the printed Table X --
+  V0 printed Totals + printed Table II, cN=+1 (first draft)      differ: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13]; rows outside the printed set: []
+  V1 = V0 with cN = -1 (literal sign of (130))                   differ: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; rows outside the printed set: []
+  V2 = V0 with Table II from the printed (112) in y-calculus     differ: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13]; rows outside the printed set: []
+  V3 = V0 with the corrected Table II (T19)                      differ: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13]; rows outside the printed set: []
+  V7 = V0 with the delta and zeta Totals entering with cN = -1   differ: [1, 2, 3, 4, 6, 7, 8, 9, 11]; rows outside the printed set: []
+  V8 = V0 with the Table XXV constant +304 (T25 reading)         differ: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13]; rows outside the printed set: []
+  C-R2 corrected inputs, representation R2 (PRIMARY)             differ: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; rows outside the printed set: ["(aa')^3 Box^4/H^4", "(aa')^2(a^2+a'^2) Box^4/H^4", "(aa')(a^2+a'^2) Lap Box^2/H^2", "(aa')^2 Lap Box^2/H^2"]
+  C-R2n = C-R2 without the dropped f_zeta logarithm              differ: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; rows outside the printed set: ["(aa')^3 Box^4/H^4", "(aa')^2(a^2+a'^2) Box^4/H^4", "(aa')(a^2+a'^2) Lap Box^2/H^2", "(aa')^2 Lap Box^2/H^2"]
+  C-R2p = C-R2 with the printed (147) for (1/y)^D, (1/y)^(D+1)   differ: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; rows outside the printed set: ["(aa')^3 Box^4/H^4", "(aa')^2(a^2+a'^2) Box^4/H^4", "(aa')(a^2+a'^2) Lap Box^2/H^2", "(aa')^2 Lap Box^2/H^2"]
+  C-R3 corrected inputs, representation R3                       differ: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; rows outside the printed set: []
+-- corrected outputs --
+  closed_form: -iM~^2_3pt,cross(x;x') = -1536 kappa kappa~ H^8/(4pi)^4 (aa')^3 (y+4)/y^4 = -(6 kappa kappa~/pi^4) [H^2/Dx^6 + 4/(aa' Dx^8)]   (x != x', D = 4, rescaled frame; kappa kappa~ = kappa^2/12)
+  canonical_form_units_N2: {'pp': '(-1536*Y - 6144)/Y**4', 'ps': '0', 'ss': '0'}
+  unit: kappa kappa~ H^4/(4pi)^4 (per prefactor; x kappa kappa~/kappa^2 = (D-2)/(8(D-1)) -> 1/12 for kappa^2 units)
+  sign: -iM~^2 = + kappa kappa~ sum_X X f_X + Table II (T20-1)
+  R2: {"(aa')^3 Box^3/H^2": '(9/2) ln(x)/x + (-5/36)/x', "(aa')^3 Box^2": '(-113/6) ln(x)/x + (38/9)/x', "(aa')^3 H^2 Box": '(178/9) ln(x)/x + (1541/18)/x', "(aa')^3 H^4": '(2) ln(x)/x + (-193)/x + (-18)/x^2', "(aa')^2(a^2+a'^2) Box^3/H^2": '(-5/24) ln(x)/x + (5/72)/x', "(aa')^2(a^2+a'^2) Box^2": '(6) ln(x)/x + (-5/72)/x', "(aa')^2(a^2+a'^2) H^2 Box": '(-265/18) ln(x)/x + (211/36)/x', "(aa')^2(a^2+a'^2) H^4": '(6) ln(x)/x + (-3)/x + (9)/x^2', "(aa')^2 H^2 Lap": '(38/3) ln(x)/x + (23)/x', "(aa')^2 Lap Box": '(-7) ln(x)/x + (1/3)/x', "(aa')(a^2+a'^2) H^2 Lap": '(-28/3) ln(x)/x + (14/3)/x', "(aa')(a^2+a'^2) Lap Box": '(20/3) ln(x)/x + (-1)/x', "(aa') Lap^2": '(-32/3) ln(x) + (-4)/x', "(aa')^3 Box^4/H^4": '(-5/36) ln(x)/x', "(aa')^2(a^2+a'^2) Box^4/H^4": '(5/72) ln(x)/x', "(aa')^2 Lap Box^2/H^2": '(1/3) ln(x)/x', "(aa')(a^2+a'^2) Lap Box^2/H^2": '(-1) ln(x)/x'}
+  R3: {"(aa')^3 Box^3/H^2": '(2) ln(x)/x', "(aa')^3 Box^2": '(4) ln(x)/x + (2)/x', "(aa')^3 H^2 Box": '(-16) ln(x)/x + (8)/x', "(aa')^3 H^4": '(24)/x^2', "(aa')^2(a^2+a'^2) H^2 Box": '(-12) ln(x)/x', "(aa')^2(a^2+a'^2) H^4": '(24) ln(x)/x + (-12)/x + (-12)/x^2'}
+  canonical: {"(aa')^3 Box^3/H^2": '(2) ln(x)/x', "(aa')^3 Box^2": '(4) ln(x)/x + (2)/x', "(aa')^3 H^2 Box": '(-40) ln(x)/x + (8)/x', "(aa')^3 H^4": '(48) ln(x)/x + (-24)/x'}
+  pairing: R2 with T25 (3) [R2 local part incl. d7, d9]; R3 = canonical (as distributions) with T25 (4) [R3 local part]
+  W2_entries: the 1/x^2 entries of the (aa')^3 H^4 and (aa')^2(a^2+a'^2) H^4 rows are the h0 slot and must be kept together: they combine to a multiple of (aa')^2 (a-a')^2 H^4 /x^2
+  dropped_log: f_zeta > -(1/24)(H^4/pi^4) ln y (R2) -> (aa') Lap^2 row: -(32/3) ln x
+  eq158_R2: {"(aa')^3 Box^2": '(24) ln(x)/x', "(aa')^3 H^2 Box": '(-48) ln(x)/x + (120)/x'}

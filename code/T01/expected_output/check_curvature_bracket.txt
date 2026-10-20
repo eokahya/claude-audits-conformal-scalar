@@ -1,0 +1,89 @@
+== (0a) curvature routine on de Sitter, g = a^2 eta, a = -1/(H eta) ==
+  D=3: R = 6*H**2   == D(D-1)H^2: True
+  D=4: R = 12*H**2   == D(D-1)H^2: True
+  D=5: R = 20*H**2   == D(D-1)H^2: True
+== (0b) jet routine versus direct differentiation, random polynomial h(x), D=3, kappa=1/3, x=0 ==
+  R(direct) = -286824165/36773888
+  R(jets)   = -286824165/36773888
+  equal: True
+  [1.6 s]
+== (1) exact expansion versus derived and printed brackets ==
+  D=3, fully symbolic 2-jet (60 symbols):
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  [11.6 s]
+  D=4, random rational jet, seed 1 [1.6 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  D=4, random rational jet, seed 2 [1.6 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  D=4, random rational jet, seed 3 [1.7 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  D=5, random rational jet, seed 4 [6.3 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  D=5, random rational jet, seed 5 [6.4 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  D=5, random rational jet, seed 6 [6.1 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+  D=6, random rational jet, seed 7 [20.3 s]:
+      R^(0) = 0                                        True
+      R^(1) = R1                                       True
+      R^(2) = derived R2 (8 terms)                     True
+      (sqrt(-g)R)^(1) = R1                             True
+      (sqrt(-g)R)^(2) = derived SR2 (10 terms)         True
+      printed (12)/(15) bracket = (sqrt(-g)R)^(2)      True
+      printed (12) bracket = R^(2) [label R~]          False
+      printed (12) - R^(2) == (1/2)(S10 - S9)          True
+== (2) coefficient fit from exact data alone (D = 4 and 5) ==
+  R^(2): 14 equations, rank 10 -> solution [(-2, 1, 1, 3/4, 1, -1, -1/2, -1/4, 0, 0)]
+      residual on two fresh jets (D=4, D=5): [0, 0]
+  (sqrt(-g)R)^(2): 14 equations, rank 10 -> solution [(-2, 1, 1, 3/4, 1, -1, -1/2, -1/4, -1/2, 1/2)]
+      residual on two fresh jets (D=4, D=5): [0, 0]
+total runtime 116.7 s

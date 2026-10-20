@@ -1,0 +1,47 @@
+=== Table VII: symmetrised remainder coefficients (H = 1) ===
+  atom J1:
+     alpha  = 0
+     beta   = 0
+     gamma  = 0
+     eta    = 4*(D - 1)
+     keep   = 4*(D - 1)
+     conv   = 0
+  atom K2:
+     alpha  = 0
+     beta   = 24
+     gamma  = 24*(D - 1)
+     eta    = 8*(D - 1)*(y - 2)
+     keep   = 8*y*(D - 1)
+     conv   = -16*(D - 1)
+  atom K3:
+     alpha  = 80
+     beta   = 24*(y - 2)
+     gamma  = 16*(D - 1)*(y - 2)
+     eta    = 2*(D - 1)*(y**2 - 4*y + 8)
+     keep   = 2*y**2*(D - 1)
+     conv   = -8*(D - 1)*(y - 2)
+=== Table VIII: symmetrised remainder coefficients (H = 1) ===
+  atom J1:
+     alpha  = 0
+     beta   = 0
+     gamma  = 2*(D - 1)
+     eta    = 0
+     keep   = 0
+     conv   = 0
+  atom K2:
+     alpha  = 16
+     beta   = 0
+     gamma  = 6*(D - 1)*(y - 2)
+     eta    = 8*(D - 1)
+     keep   = 0
+     conv   = 8*(D - 1)
+  atom K3:
+     alpha  = 20*(y - 2)
+     beta   = 24
+     gamma  = 2*(D - 1)*(y**2 - 4*y + 8)
+     eta    = 4*(D - 1)*(y - 2)
+     keep   = 0
+     conv   = 4*(D - 1)*(y - 2)
+Legend: remainder = sum_X [u(alpha p^2 + beta p sigma) + gamma p^2 + eta p sigma] X,
+        eta = keep + conv, conv part rewritten with p sigma = p^2 (u - y + 2).
+Sequential pass: assemble(CORRECTED_INPUTS) == assemble(PRINTED_INPUTS) row by row: True

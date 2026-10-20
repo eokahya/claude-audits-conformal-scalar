@@ -1,0 +1,26 @@
+(1) FT_ret[ln(mu^2 s)/s] = 4 pi^2 Lam, finite i eps (mu = 1/2)
+   D=1, k=0.3: eps=1e-5,1e-6,1e-7: (-77.3853673252 + 0.0j), (-77.38580301 + 0.0j), (-77.3858465785 + 0.0j);  4 pi^2 Lam = -77.3858514195;  |eps=1e-7 - exact| = 4.84e-6;  Richardson |(10 v7 - v6)/9 - exact| = 9.86e-13
+   D=1, k=1: eps=1e-5,1e-6,1e-7: (-62.3934455572 + 0.0j), (-62.393846146 + 0.0j), (-62.3938862049 + 0.0j);  4 pi^2 Lam = -62.3938906559;  |eps=1e-7 - exact| = 4.45e-6;  Richardson |(10 v7 - v6)/9 - exact| = 8.72e-13
+   D=0.6, k=2: eps=1e-5,1e-6,1e-7: (-52.2185827295 + 0.0j), (-52.2195021531 + 0.0j), (-52.2195940961 + 0.0j);  4 pi^2 Lam = -52.219604312;  |eps=1e-7 - exact| = 1.02e-5;  Richardson |(10 v7 - v6)/9 - exact| = 6.96e-12
+   Lam by quadrature vs Lam by series: 0.0
+(2) P Lam = 2 cos(kD)/D
+   D=0.7, k=0.3: P Lam = 2.794374042069;  2cos(kD)/D = 2.794374042069;  |diff| = 7.93e-18
+   D=1, k=1: P Lam = 1.08060461173628;  2cos(kD)/D = 1.08060461173628;  |diff| = 1.97e-31
+   D=1.5, k=3: P Lam = -0.281061065907706;  2cos(kD)/D = -0.281061065907706;  |diff| = 2.32e-30
+(3) boundary-term identity, J[U](eta) = int_{-1}^{eta} d eta' e^{-ik eta'} Lam(eta - eta')
+   eta=-0.299999999999999988897769753748, k=1.0: |P J - beta| = 4.41e-31 (|beta| = 1.7133);  |P^2 J - P beta| = 1.12e-30 (|P beta| = 5.4223)
+   eta=-0.0500000000000000027755575615629, k=0.299999999999999988897769753748: |P J - beta| = 9.86e-32 (|beta| = 0.58888);  |P^2 J - P beta| = 3.94e-31 (|P beta| = 2.3826)
+(4) exact-k source at a = 200 (flat route) versus the k^8 series of the corrected tables + contact terms
+   II' [canonical] k=0.3: table series = 2.499708812600e+00-9.888747397622e-03j;  flat exact + contact = 2.499708797115e+00-9.888753860887e-03j;  |diff| = 1.68e-08  (k-dependent part of the source 9.89e-03)
+   II' [canonical] k=1.0: table series = 2.499098298701e+00-3.303527121020e-02j;  flat exact + contact = 2.499098228513e+00-3.303500440214e-02j;  |diff| = 2.76e-07  (k-dependent part of the source 3.30e-02)
+   II' [R        ] k=0.3: table series = -4.416696197907e+01-7.988880608512e-02j;  flat exact + contact = -4.416696199455e+01-7.988881254839e-02j;  |diff| = 1.68e-08  (k-dependent part of the source 7.99e-02)
+   II' [R        ] k=1.0: table series = -4.416761420130e+01-2.663707781546e-01j;  flat exact + contact = -4.416761427149e+01-2.663705113466e-01j;  |diff| = 2.76e-07  (k-dependent part of the source 2.66e-01)
+   III' [canonical] k=0.3: table series = 4.128505974624e-05+4.029188047990e-03j;  flat exact + contact = 4.128268161439e-05+4.029187041483e-03j;  |diff| = 2.58e-09  (k-dependent part of the source 4.03e-03)
+   III' [canonical] k=1.0: table series = -3.539365079365e-05+1.340616666667e-02j;  flat exact + contact = -3.540107272921e-05+1.340619765121e-02j;  |diff| = 3.19e-08  (k-dependent part of the source 1.34e-02)
+   III' [R2       ] k=0.3: table series = 1.106947330763e+01+2.063334775372e-02j;  flat exact + contact = 1.106947330525e+01+2.063334674721e-02j;  |diff| = 2.58e-09  (k-dependent part of the source 2.06e-02)
+   III' [R2       ] k=1.0: table series = 1.106927102996e+01+6.875313107639e-02j;  flat exact + contact = 1.106927102254e+01+6.875316206094e-02j;  |diff| = 3.19e-08  (k-dependent part of the source 6.88e-02)
+(5) late-time limit a^2 R(a,k) -> c2(k) (mu = 1/2; total kernel)
+   k=0.3: c2 = (-5.67377731554 - 4.34090662121j);  a^2 R(1e4) = (-5.67520421245 - 4.3416022525j);  |a^2 R - c2| = 0.00159;  |c2(k) - c2(0)| = 4.53898
+   k=1: c2 = (9.69342401135 - 18.2096058779j);  a^2 R(1e4) = (9.6944864484 - 18.210158888j);  |a^2 R - c2| = 0.0012;  |c2(k) - c2(0)| = 24.7034
+   k=3: c2 = (170.305861008 - 84.1329855639j);  a^2 R(1e4) = (170.340124457 - 84.0834048008j);  |a^2 R - c2| = 0.0603;  |c2(k) - c2(0)| = 196.254
+   k=10: c2 = (2509.33577159 - 847.316158899j);  a^2 R(1e4) = (2510.25741133 - 844.767320345j);  |a^2 R - c2| = 2.71;  |c2(k) - c2(0)| = 2655.16

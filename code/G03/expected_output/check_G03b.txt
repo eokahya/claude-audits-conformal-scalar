@@ -1,0 +1,129 @@
+vertex from B (21): 50 terms, reconstruction residual 0
+units: kappa^2 N^2 = kappa^2 H^4/(4 pi)^4; H = 3/2; x' = (Fraction(1, 7), Fraction(-2, 5), Fraction(3, 11)), a' = 6/5
+
+P1: a = 2, y0 = 3821/1500 = 2.547333, u = (a^2+a'^2)/(aa') = 34/15
+   (b0) definition (13)+(21):   -iM^2 = -527960415744000000/213161197201681 = -2.476812959746e+03
+        T^A, T^B, T^C parts of the 1/y pieces: -3.363804e+03, 9.967632e+03, -6.603828e+03;  -2 ln y piece: -3.001138e+03
+        normal part (A = 4/y - 2 ln y): -639726095462400000/213161197201681 ;  k ln(aa') part: 111765679718400000/213161197201681
+        sum of the three 1/y pieces (exact) = 0  [the kernel comes from -2 ln y and k ln(aa') only]
+        constant in iDelta_A (multiplies c - 2 ln y0 + 2 ln a0a0'): (13)+(21) 0, (62) 0
+        nine terms of (62): -527960415744000000/213161197201681 ;  difference 0
+        T24 closed form -H^4[384 p^3/y^3 + 1920 p^2 (a-a')^2/y^4] = -527960415744000000/213161197201681 ;  difference 0
+   Table I vs the direct k ln(aa') part (111765679718400000/213161197201681 = 524.3246950459):
+     printed Table I              value -6861.91128221375 ; [1: -7.638146e+03, ln x: 0.000000e+00, ln(aa'): 8.866505e+02, ln(aa')ln x: 0.000000e+00]; minus direct = -7386.235977
+     printed (72) in y-calculus   value -6634.08194956015 ; [1: -2.927489e+03, ln x: 0.000000e+00, ln(aa'): -4.233839e+03, ln(aa')ln x: 0.000000e+00]; minus direct = -7158.406645
+     ledger Table I (T15)         value 524.324695045945 ; [1: 5.243247e+02, ln x: 0.000000e+00, ln(aa'): 0.000000e+00, ln(aa')ln x: 0.000000e+00]; minus direct = 0.0
+   Table VI versions vs direct:
+     b1      printed Table VI + Table I 12 ln x (Table I fully included)    value -12089.7433233  ratio direct/table 0.204868945  rel.res 3.881
+             components: 1: -1.214454e+04 (direct -2.476813e+03), ln x: 1.598765e+03, ln(aa'): 8.866505e+02, ln(aa') ln x: 0.000000e+00
+     b2      printed Table VI as printed (12 ln x omitted)                  value -12611.0555514  ratio direct/table 0.1964001308  rel.res 4.092
+             components: 1: -1.266585e+04 (direct -2.476813e+03), ln x: 1.598765e+03, ln(aa'): 8.866505e+02, ln(aa') ln x: 0.000000e+00
+     b3      printed Table VI with Table I recomputed in y (printed (72))   value -11861.9139906  ratio direct/table 0.2088038205  rel.res 3.789
+             components: 1: -7.433882e+03 (direct -2.476813e+03), ln x: 1.598765e+03, ln(aa'): -4.233839e+03, ln(aa') ln x: 0.000000e+00
+     b4      printed Table VI with the ledger Table I (T15-4)               value -4703.50734603  ratio direct/table 0.5265885174  rel.res 0.899
+             components: 1: -3.982069e+03 (direct -2.476813e+03), ln x: 1.598765e+03, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     LR      LEDGER: T24 corrected Table VI (representation R)              value -2476.81295975  ratio direct/table 1.0  rel.res 0.0  [EXACT]
+     LC      LEDGER: T24 canonical representation                           value -2476.81295975  ratio direct/table 1.0  rel.res 0.0  [EXACT]
+     LR-dl   ablation: LR without the dropped logs (T24-6)                  value -4176.28085979  ratio direct/table 0.5930666646  rel.res 0.6862
+             components: 1: -4.176281e+03 (direct -2.476813e+03), ln x: 0.000000e+00, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     LR-TIp  ablation: LR with printed Table I instead of T15               value -9863.04893701  ratio direct/table 0.2511204168  rel.res 2.982
+             components: 1: -1.063928e+04 (direct -2.476813e+03), ln x: 0.000000e+00, ln(aa'): 8.866505e+02, ln(aa') ln x: 0.000000e+00
+     LR-TIy  ablation: LR with Table I = printed (72) in y-calculus         value -9635.21960435  ratio direct/table 0.257058278  rel.res 2.89
+             components: 1: -5.928626e+03 (direct -2.476813e+03), ln x: 0.000000e+00, ln(aa'): -4.233839e+03, ln(aa') ln x: 0.000000e+00
+     LR-11   ablation: LR without the new row (aa')sigma Lap Box^2/H^2 (T24-4) value -7518.88183935  ratio direct/table 0.3294124063  rel.res 2.036
+             components: 1: -7.435412e+03 (direct -2.476813e+03), ln x: 1.849762e+02, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     b2-lit  printed with row 11 literally (aa')^2 H^2 Lap Box^2: value -30684.6480426  ratio 0.08071831087
+   attribution of b2 - direct = -10134.2425916:
+       Table I (printed incl. 12 ln x -> T15)     -7386.23597726
+       12 ln x omitted from row 9                 -521.312228096
+       dropped logs (T24-6)                       -1699.46790005
+       rest (Totals/rows/assembly, T16/T17/T24)   -527.226486235
+
+P2: a = 1, y0 = 6521/12000 = 0.543417, u = (a^2+a'^2)/(aa') = 61/30
+   (b0) definition (13)+(21):   -iM^2 = -49462299426816000000/1808243034480481 = -2.735378955353e+04
+        T^A, T^B, T^C parts of the 1/y pieces: -1.306821e+05, 4.742205e+05, -3.435384e+05;  -2 ln y piece: -2.813718e+04
+        normal part (A = 4/y - 2 ln y): -50878852625203200000/1808243034480481 ;  k ln(aa') part: 1416553198387200000/1808243034480481
+        sum of the three 1/y pieces (exact) = 0  [the kernel comes from -2 ln y and k ln(aa') only]
+        constant in iDelta_A (multiplies c - 2 ln y0 + 2 ln a0a0'): (13)+(21) 0, (62) 0
+        nine terms of (62): -49462299426816000000/1808243034480481 ;  difference 0
+        T24 closed form -H^4[384 p^3/y^3 + 1920 p^2 (a-a')^2/y^4] = -49462299426816000000/1808243034480481 ;  difference 0
+   Table I vs the direct k ln(aa') part (1416553198387200000/1808243034480481 = 783.3865091006):
+     printed Table I              value -10680.084480176 ; [1: -9.353643e+03, ln x: 0.000000e+00, ln(aa'): -7.275288e+03, ln(aa')ln x: 0.000000e+00]; minus direct = -11463.47099
+     printed (72) in y-calculus   value -5080.8286191381 ; [1: -1.343322e+03, ln x: 0.000000e+00, ln(aa'): -2.049953e+04, ln(aa')ln x: 0.000000e+00]; minus direct = -5864.215128
+     ledger Table I (T15)         value 783.386509100633 ; [1: 7.833865e+02, ln x: 0.000000e+00, ln(aa'): 0.000000e+00, ln(aa')ln x: 0.000000e+00]; minus direct = 0.0
+   Table VI versions vs direct:
+     b1      printed Table VI + Table I 12 ln x (Table I fully included)    value -97341.9627414  ratio direct/table 0.2810071708  rel.res 2.559
+             components: 1: -8.938848e+04 (direct -2.735379e+04), ln x: 3.319874e+03, ln(aa'): -7.275288e+03, ln(aa') ln x: 0.000000e+00
+     b2      printed Table VI as printed (12 ln x omitted)                  value -97680.9198993  ratio direct/table 0.2800320634  rel.res 2.571
+             components: 1: -8.972743e+04 (direct -2.735379e+04), ln x: 3.319874e+03, ln(aa'): -7.275288e+03, ln(aa') ln x: 0.000000e+00
+     b3      printed Table VI with Table I recomputed in y (printed (72))   value -91742.7068804  ratio direct/table 0.2981576464  rel.res 2.354
+             components: 1: -8.137816e+04 (direct -2.735379e+04), ln x: 3.319874e+03, ln(aa'): -2.049953e+04, ln(aa') ln x: 0.000000e+00
+     b4      printed Table VI with the ledger Table I (T15-4)               value -85878.4917521  ratio direct/table 0.3185173493  rel.res 2.14
+             components: 1: -7.925145e+04 (direct -2.735379e+04), ln x: 3.319874e+03, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     LR      LEDGER: T24 corrected Table VI (representation R)              value -27353.7895535  ratio direct/table 1.0  rel.res 0.0  [EXACT]
+     LC      LEDGER: T24 canonical representation                           value -27353.7895535  ratio direct/table 1.0  rel.res 0.0  [EXACT]
+     LR-dl   ablation: LR without the dropped logs (T24-6)                  value -30557.3245663  ratio direct/table 0.8951631055  rel.res 0.1171
+             components: 1: -3.055732e+04 (direct -2.735379e+04), ln x: 0.000000e+00, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     LR-TIp  ablation: LR with printed Table I instead of T15               value -38817.2605428  ratio direct/table 0.7046810921  rel.res 0.4191
+             components: 1: -3.749082e+04 (direct -2.735379e+04), ln x: 0.000000e+00, ln(aa'): -7.275288e+03, ln(aa') ln x: 0.000000e+00
+     LR-TIy  ablation: LR with Table I = printed (72) in y-calculus         value -33218.0046818  ratio direct/table 0.8234627521  rel.res 0.2144
+             components: 1: -2.948050e+04 (direct -2.735379e+04), ln x: 0.000000e+00, ln(aa'): -2.049953e+04, ln(aa') ln x: 0.000000e+00
+     LR-11   ablation: LR without the new row (aa')sigma Lap Box^2/H^2 (T24-4) value -188922.362227  ratio direct/table 0.1447885218  rel.res 5.907
+             components: 1: -1.881237e+05 (direct -2.735379e+04), ln x: 4.000787e+02, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     b2-lit  printed with row 11 literally (aa')^2 H^2 Lap Box^2: value -743293.044312  ratio 0.03680081465
+   attribution of b2 - direct = -70327.1303458:
+       Table I (printed incl. 12 ln x -> T15)     -11463.4709893
+       12 ln x omitted from row 9                 -338.957157865
+       dropped logs (T24-6)                       -3203.53501274
+       rest (Totals/rows/assembly, T16/T17/T24)   -55321.1671859
+
+P3: a = 1/3, y0 = 7421/1440 = 5.153472, u = (a^2+a'^2)/(aa') = 349/90
+   (b0) definition (13)+(21):   -iM^2 = -7779669145288704/3032841585280081 = -2.565141939179e+00
+        T^A, T^B, T^C parts of the 1/y pieces: -3.077930e+00, 7.277587e+00, -4.199658e+00;  -2 ln y piece: -5.516018e+00
+        normal part (A = 4/y - 2 ln y): -83646045490249728/15164207926400405 ;  k ln(aa') part: 44747699763806208/15164207926400405
+        sum of the three 1/y pieces (exact) = 0  [the kernel comes from -2 ln y and k ln(aa') only]
+        constant in iDelta_A (multiplies c - 2 ln y0 + 2 ln a0a0'): (13)+(21) 0, (62) 0
+        nine terms of (62): -7779669145288704/3032841585280081 ;  difference 0
+        T24 closed form -H^4[384 p^3/y^3 + 1920 p^2 (a-a')^2/y^4] = -7779669145288704/3032841585280081 ;  difference 0
+   Table I vs the direct k ln(aa') part (44747699763806208/15164207926400405 = 2.9508761672):
+     printed Table I              value -23.8033926040163 ; [1: -1.939161e+01, ln x: 0.000000e+00, ln(aa'): 4.814829e+00, ln(aa')ln x: 0.000000e+00]; minus direct = -26.75426877
+     printed (72) in y-calculus   value 2.655315422042 ; [1: -8.958462e+00, ln x: 0.000000e+00, ln(aa'): -1.267477e+01, ln(aa')ln x: 0.000000e+00]; minus direct = -0.2955607451
+     ledger Table I (T15)         value 2.95087616715555 ; [1: 2.950876e+00, ln x: 0.000000e+00, ln(aa'): 0.000000e+00, ln(aa')ln x: 0.000000e+00]; minus direct = 0.0
+   Table VI versions vs direct:
+     b1      printed Table VI + Table I 12 ln x (Table I fully included)    value -27.3385616246  ratio direct/table 0.09382870885  rel.res 9.658
+             components: 1: -2.374491e+01 (direct -2.565142e+00), ln x: 3.228935e+00, ln(aa'): 4.814829e+00, ln(aa') ln x: 0.000000e+00
+     b2      printed Table VI as printed (12 ln x omitted)                  value -27.747857771  ratio direct/table 0.09244468385  rel.res 9.817
+             components: 1: -2.415421e+01 (direct -2.565142e+00), ln x: 3.228935e+00, ln(aa'): 4.814829e+00, ln(aa') ln x: 0.000000e+00
+     b3      printed Table VI with Table I recomputed in y (printed (72))   value -0.879853598556  ratio direct/table 2.915419046  rel.res 0.657
+             components: 1: -1.331177e+01 (direct -2.565142e+00), ln x: 3.228935e+00, ln(aa'): -1.267477e+01, ln(aa') ln x: 0.000000e+00
+     b4      printed Table VI with the ledger Table I (T15-4)               value -0.584292853442  ratio direct/table 4.390164836  rel.res 0.7722
+             components: 1: -1.402429e+00 (direct -2.565142e+00), ln x: 3.228935e+00, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     LR      LEDGER: T24 corrected Table VI (representation R)              value -2.56514193918  ratio direct/table 1.0  rel.res 0.0  [EXACT]
+     LC      LEDGER: T24 canonical representation                           value -2.56514193918  ratio direct/table 1.0  rel.res 0.0  [EXACT]
+     LR-dl   ablation: LR without the dropped logs (T24-6)                  value -10.1369829927  ratio direct/table 0.2530478685  rel.res 2.952
+             components: 1: -1.013698e+01 (direct -2.565142e+00), ln x: 0.000000e+00, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     LR-TIp  ablation: LR with printed Table I instead of T15               value -29.3194107104  ratio direct/table 0.08748954624  rel.res 10.43
+             components: 1: -2.490763e+01 (direct -2.565142e+00), ln x: 0.000000e+00, ln(aa'): 4.814829e+00, ln(aa') ln x: 0.000000e+00
+     LR-TIy  ablation: LR with Table I = printed (72) in y-calculus         value -2.86070268429  ratio direct/table 0.8966824666  rel.res 0.1152
+             components: 1: -1.447448e+01 (direct -2.565142e+00), ln x: 0.000000e+00, ln(aa'): -1.267477e+01, ln(aa') ln x: 0.000000e+00
+     LR-11   ablation: LR without the new row (aa')sigma Lap Box^2/H^2 (T24-4) value -8.17249127891  ratio direct/table 0.3138751516  rel.res 2.186
+             components: 1: -8.329594e+00 (direct -2.565142e+00), ln x: 6.200372e-01, ln(aa'): 0.000000e+00, ln(aa') ln x: 0.000000e+00
+     b2-lit  printed with row 11 literally (aa')^2 H^2 Lap Box^2: value -39.4967809936  ratio 0.06494559492
+   attribution of b2 - direct = -25.1827158319:
+       Table I (printed incl. 12 ln x -> T15)     -26.7542687712
+       12 ln x omitted from row 9                 -0.409296146422
+       dropped logs (T24-6)                       -7.57184105351
+       rest (Totals/rows/assembly, T16/T17/T24)   9.55269013924
+
+SUMMARY: ratio direct/table at P1, P2, P3
+  b1      printed Table VI + Table I 12 ln x (Table I fully included)    0.20486894, 0.28100717, 0.093828709
+  b2      printed Table VI as printed (12 ln x omitted)                  0.19640013, 0.28003206, 0.092444684
+  b3      printed Table VI with Table I recomputed in y (printed (72))   0.20880382, 0.29815765, 2.915419
+  b4      printed Table VI with the ledger Table I (T15-4)               0.52658852, 0.31851735, 4.3901648
+  LR      LEDGER: T24 corrected Table VI (representation R)              1.0, 1.0, 1.0
+  LC      LEDGER: T24 canonical representation                           1.0, 1.0, 1.0
+  LR-dl   ablation: LR without the dropped logs (T24-6)                  0.59306666, 0.89516311, 0.25304787
+  LR-TIp  ablation: LR with printed Table I instead of T15               0.25112042, 0.70468109, 0.087489546
+  LR-TIy  ablation: LR with Table I = printed (72) in y-calculus         0.25705828, 0.82346275, 0.89668247
+  LR-11   ablation: LR without the new row (aa')sigma Lap Box^2/H^2 (T24-4) 0.32941241, 0.14478852, 0.31387515
+runtime 1.2 s

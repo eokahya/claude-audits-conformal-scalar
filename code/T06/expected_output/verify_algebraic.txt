@@ -1,0 +1,27 @@
+Box phi(y) from (62)+(33): -H**2*(D*P1*y - 2*D*P1 + P2*y**2 - 4*P2*y)   [should be H^2((4y-y^2)P2 + D(2-y)P1)]
+Engine cross-check vs brute force (D=4 Cartesian, generic f):
+   alpha               : True
+   beta1               : True
+   beta2               : True
+   gamma1              : True
+   gamma2              : True
+   gamma3              : True
+   delta               : True
+   eps1                : True
+   eps2                : True
+   eps3                : True
+   zeta                : True
+   LHS d0^2 d0'^2 A    : True
+
+derived table (T06.tex result box) : residual == 0 : True
+printed, primes restored=False, beta swap=False: residual == 0 : False   (7 monomials)
+printed, primes restored=True , beta swap=False: residual == 0 : False   (6 monomials)
+printed, primes restored=False, beta swap=True : residual == 0 : False   (6 monomials)
+printed, primes restored=True , beta swap=True : residual == 0 : True
+printed, both corrections, eps1 read as 1/2(D-2)^2 D   : residual == 0 : False
+
+residual(primes only) == c (beta1-beta2)[I^4], c=(D-2)(3D-4)/2 : True
+residual(beta swap only) == gamma1[-20(D-1)I[yI^2[(F-F')A''']]] + gamma2[-32y I^2[(F-F')A''']] : True
+kernel element K[f] sums to zero                                  : True
+printed(corrected) - derived, rows that differ: ['gamma1', 'gamma2', 'eps1']
+printed(corrected) - derived == K[f] row by row                   : True

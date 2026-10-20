@@ -1,0 +1,85 @@
+weights (kappa^2 units, D = 4): {'I': -1/36, 'II': 1, 'III': 1/12}
+Table I' [V5]  (13 rows)
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 9/5}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': 9, '1/x': -21/5}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': -243/5, '1/x': 243/5}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': 234/5, '1/x': -537/5}
+   (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': -9/10}
+   (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': -99/10, '1/x': -9/10}
+   (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': 162/5, '1/x': -237/10}
+   (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': -18, '1/x': 33}
+   (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx/x': -32/5, '1/x': -234/5, 'lnx': 72}
+   (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': 16/5}
+   (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': -4, '1/x': -2}
+   (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': 2, '1/x': 2}
+   (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {'lnx': -8}
+Table I' [V5b]  (13 rows)
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': -11/5}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': 1, '1/x': -41/5}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': 397/5, '1/x': 163/5}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': -726/5, '1/x': -57/5}
+   (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': 11/10}
+   (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': 61/10, '1/x': 11/10}
+   (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': -278/5, '1/x': -37/10}
+   (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': 78, '1/x': -15}
+   (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx/x': 128/5, '1/x': 166/5, 'lnx': 72}
+   (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': -64/5}
+   (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': -4, '1/x': -2}
+   (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': 2, '1/x': 2}
+   (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {'lnx': -8}
+Table II' [R]  (15 rows)
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 1/3}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': -28/3, '1/x': -35/3}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': 209/6, '1/x': -8/3}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': -35, '1/x': 107/2}
+   (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': -1/6}
+   (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': 17/12, '1/x': -1/6}
+   (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': -11/3, '1/x': -23/12}
+   (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': 3, '1/x': 9/2}
+   (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx/x': 16/3, '1/x': 25/3}
+   (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': -10/3, '1/x': 1/3}
+   (aa')^2 Lap Box^2/H^2              monomials=[(2, 2)] n_box=2 n_lap=1  {'lnx/x': 1/3}
+   (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': -26/3, '1/x': -55/3}
+   (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': 14/3, '1/x': 49/6, 'lnx': 6}
+   (aa')(a^2+a'^2) Lap Box^2/H^2      monomials=[(3, 1), (1, 3)] n_box=2 n_lap=1  {'lnx/x': -1/6}
+   (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {'1/x': -2/3, 'lnx': -16}
+Table II' [canonical]  (7 rows)
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': -5/4}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': 8, '1/x': -5/4}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': -17, '1/x': 11/2}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': 12, '1/x': -6}
+   (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': 5/8}
+   (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': -5/2, '1/x': 5/8}
+   (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': 5/2, '1/x': -5/4}
+Table III' [canonical]  (4 rows)
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 2}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': 4, '1/x': 2}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': -40, '1/x': 8}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': 48, '1/x': -24}
+Table III' [R3]  (6 rows)
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 2}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': 4, '1/x': 2}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': -16, '1/x': 8}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'1/x2': 24}
+   (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': -12}
+   (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': 24, '1/x': -12, '1/x2': -12}
+Table III' [R2]  (17 rows)
+   (aa')^3 Box^4/H^4                  monomials=[(3, 3)] n_box=4 n_lap=0  {'lnx/x': -5/36}
+   (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 9/2, '1/x': -5/36}
+   (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': -113/6, '1/x': 38/9}
+   (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': 178/9, '1/x': 1541/18}
+   (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': 2, '1/x': -193, '1/x2': -18}
+   (aa')^2(a^2+a'^2) Box^4/H^4        monomials=[(4, 2), (2, 4)] n_box=4 n_lap=0  {'lnx/x': 5/72}
+   (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': -5/24, '1/x': 5/72}
+   (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': 6, '1/x': -5/72}
+   (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': -265/18, '1/x': 211/36}
+   (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': 6, '1/x': -3, '1/x2': 9}
+   (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx/x': 38/3, '1/x': 23}
+   (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': -7, '1/x': 1/3}
+   (aa')^2 Lap Box^2/H^2              monomials=[(2, 2)] n_box=2 n_lap=1  {'lnx/x': 1/3}
+   (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': -28/3, '1/x': 14/3}
+   (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': 20/3, '1/x': -1}
+   (aa')(a^2+a'^2) Lap Box^2/H^2      monomials=[(3, 1), (1, 3)] n_box=2 n_lap=1  {'lnx/x': -1}
+   (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {'1/x': -4, 'lnx': -32/3}
+kernel in conformal coordinates: {'kinetic': {'c3': 384, 'c4p': 0, 'c4d': 1920}, 'cross': {'c3': 128, 'c4p': 512, 'c4d': 0}, 'total': {'c3': 512, 'c4p': 512, 'c4d': 1920}}
+local d3 pairing constants: {('II', 'R'): 265/6, ('II', 'canonical'): -5/2, ('III', 'canonical'): -5/3, ('III', 'R3'): -5/3, ('III', 'R2'): -917/72, ('I', 'V5'): -47/20, ('I', 'V5b'): 337/180}  4-point: 2  S_tot(c3=0): 2/3

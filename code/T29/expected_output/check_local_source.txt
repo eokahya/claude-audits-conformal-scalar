@@ -1,0 +1,23 @@
+Part A: mollified delta versus the readings L, S, R  (eta0 = -0.1, H = 1, k = 0.7)
+   box2             mollified (-0.01655149860424 + 0.23606365220837j)        rel.diff L 2.4e-17  S 2.4e-17  R 2.4e-17
+   box2   ln(aa')x  mollified (-0.076195418748994 + 0.84989103598716j)       rel.diff L 7.3e-09  S 2.2e-01  R 3.8e-01
+   H2box            mollified (-0.00827574930212 + 0.11803182610418j)        rel.diff L 2.4e-17  S 2.4e-17  R 2.4e-17
+   H2box  ln(aa')x  mollified (-2.5756403998878 + 0.48425098763266j)         rel.diff L 4.4e-11  S 4.7e+00  R 4.9e-01
+   d0box            mollified (0.016537977129413 - 0.11745252365304j)        rel.diff L 2.2e-17  S 2.2e-17  R 2.2e-17
+   d0box  ln(aa')x  mollified (0.072008802398357 - 0.36326181858265j)        rel.diff L 1.9e-09  S 3.3e-01  R 9.0e-01
+   d0               mollified (0.00413787465106 - 0.059015913052092j)        rel.diff L 2.4e-17  S 2.4e-17  R 2.4e-17
+   d0     ln(aa')x  mollified (0.86214008916189 - 0.21266582827137j)         rel.diff L 1.4e-11  S 3.1e+00  R 4.9e-01
+   H4               mollified (0.84308447217275 + 0.059112495015143j)        rel.diff L 1.9e-17  S 1.9e-17  R 1.9e-17
+   H4     ln(aa')x  mollified (3.8825474755216 + 0.27222309966308j)          rel.diff L 5.4e-13  S 5.4e-13  R 5.4e-13
+   lap              mollified (-0.0041311139136465 - 0.0002896512255742j)    rel.diff L 6.1e-17  S 6.1e-17  R 6.1e-17
+   lap    ln(aa')x  mollified (-0.019024482630056 - 0.0013338931883491j)     rel.diff L 5.4e-13  S 5.4e-13  R 5.4e-13
+   literal reading L reproduced for every structure: True
+Part B: full local source, exact solution, fit sqrt(2k) u~1 = A s^2 + B s + C at s = 30, 35, 40
+   c=1  fit A = (-0.0379954438659 + 7.78139822594e-14j), B = (0.0812414572486 - 5.8426212572e-12j)
+        analytic A = -0.0379954438659, B = 0.0812414572485   |diff| = 7.8e-14, 5.8e-12   OK
+   c=3  fit A = (-0.0126651479553 + 1.78818731788e-15j), B = (0.0101936218096 - 1.34247331583e-13j)
+        analytic A = -0.0126651479553, B = 0.0101936218091   |diff| = 7.1e-15, 4.7e-13   OK
+Part C: separate pieces, derived operator c = 1, k = 0.5
+   only Delta c4 = 0.7 : A = (2.9751e-16 + 7.4268e-17j), B = (-2.2333e-14 - 5.5752e-15j)  (falls off: True)
+   only Delta c3 = 0.01: A = (2.2954e-17 - 2.8481e-16j), B = (0.01 + 2.13834969723e-14j)  (B = Delta c3: True)
+ALL OK  runtime 20.0 s

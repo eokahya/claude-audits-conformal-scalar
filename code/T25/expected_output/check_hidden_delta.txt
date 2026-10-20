@@ -1,0 +1,11 @@
+(1) U (G1/g)/(c_F k) = 8*(D - 1)
+   U (G1/g)/c_F = 8(D-1) k                                                                    OK
+   (142): delta coefficient of Box y^(1-D/2) is i/c_F                                         OK
+(2) R2: b1(beta1) = 2/(D - 2), b1(beta2) = (D - 1)/(2*D)  ->  d3 = (D**2 - D + 2)/D (units k/H^2)
+   R2 delta content = T18 hidden delta (D^2-D+2)/D                                            OK
+   R2: alpha has no slot, delta has b1 = 0                                                    OK
+(3) R3: Box operators with b1 != 0: []
+   R3 has no reading-R delta content (R2 = R3 + T18 delta)                                    OK
+(4) D = 4, slot used as a distribution: delta content 4 = T18 (b1) 7/2 + a3 part 1/2
+   4 = 7/2 + 1/2                                                                              OK
+ALL CHECKS PASSED

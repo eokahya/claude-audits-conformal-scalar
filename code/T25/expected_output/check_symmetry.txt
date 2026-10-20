@@ -1,0 +1,43 @@
+(A) self-adjointness of rows and Totals
+  inputs: printed
+     beta1   self-adjoint
+     beta2   self-adjoint
+     gamma1  self-adjoint
+     gamma2  self-adjoint
+     gamma3  self-adjoint
+     eps1    self-adjoint
+     eps2    self-adjoint
+     eps3    self-adjoint
+     Total   self-adjoint
+  inputs: corrected (R2, kappa kappa~, +, T19-3)
+     beta1   self-adjoint
+     beta2   self-adjoint
+     gamma1  self-adjoint
+     gamma2  self-adjoint
+     gamma3  self-adjoint
+     delta   self-adjoint
+     eps1    self-adjoint
+     eps2    self-adjoint
+     eps3    self-adjoint
+     Total   self-adjoint
+  inputs: R3 representation (cross-check; T19-3 share only)
+     gamma1  self-adjoint
+     gamma2  self-adjoint
+     eps2    self-adjoint
+     Total   self-adjoint
+(B) single structures and the counterterm vertices
+     S2                                 not self-adjoint
+     S5                                 not self-adjoint
+     S6                                 not self-adjoint
+     R1                                 not self-adjoint
+     Q1                                 not self-adjoint
+     S7                                 not self-adjoint
+     V[P1] = S1+(D-2)S2+2(D-2)S5        self-adjoint
+     V[P2] = S2+(D-2)S6 = H^2 d^2       self-adjoint
+     S3                                 self-adjoint
+     S4                                 self-adjoint
+     S7 + D S9                          self-adjoint
+(C) printed Tables VII-IX (no H^3 a d0 column)
+     printed Totals of Tables VII-IX: not self-adjoint
+ALL ROWS AND TOTALS SELF-ADJOINT
+runtime 39 s

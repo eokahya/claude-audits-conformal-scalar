@@ -1,0 +1,29 @@
+(a) SK differences at delta = 1e-12 (A = aa'H^2 = 3):
+    inside cone : Delta ln = (0.0 + 6.28318530717j)  [2 pi i = (0.0 + 6.28318530718j)]
+                  Delta ln^2 = (0.0 - 11.12776086j)  [expected (0.0 - 11.12776086j)]
+    spacelike   : Delta ln = (0.0 + 1.98757763975e-12j)  [2 pi i = (0.0 + 6.28318530718j)]
+                  Delta ln^2 = (0.0 + 7.49523901792e-13j)  [expected 0]
+    eta' > eta  : Delta ln = (0.0 + 0.0j)  [2 pi i = (0.0 + 6.28318530718j)]
+                  Delta ln^2 = (0.0 + 0.0j)  [expected 0]
+(b) y+- / (-H^2 aa'(Deta^2-Dx^2))      = (1.0 + 2.90909090909e-15j)
+    y+- / (printed (51) RHS, with 1/4)  = (4.0 + 1.16363636364e-14j)  -> printed (51) holds for y+-/4, not y+-
+(c) angular integral - 4 pi sin(kr)/(kr) = 0 ;  (53) argument residual = 0
+(d) radial integrals at finite delta vs generating-function values:
+    A=1.0 Deta=1.0 delta=0.0001:
+       1/x    : quad = (0.0 - 12.5663706144j)   formula = (0.0 - 12.5663706144j)   |diff| = 0.0
+       ln x/x : quad = (0.0 + 25.1287935126j)   formula = (0.0 + 25.1327412287j)   |diff| = 0.00395
+    A=1.0 Deta=1.0 delta=1.0e-5:
+       1/x    : quad = (0.0 - 12.5663706144j)   formula = (0.0 - 12.5663706144j)   |diff| = 0.0
+       ln x/x : quad = (0.0 + 25.1323464458j)   formula = (0.0 + 25.1327412287j)   |diff| = 0.000395
+    A=1.0 Deta=1.0 delta=1.0e-6:
+       1/x    : quad = (0.0 - 12.5663706144j)   formula = (0.0 - 12.5663706144j)   |diff| = 0.0
+       ln x/x : quad = (0.0 + 25.1327017503j)   formula = (0.0 + 25.1327412287j)   |diff| = 3.95e-5
+    A=3.0 Deta=0.7 delta=0.0001:
+       1/x    : quad = (0.0 - 2.93215314335j)   formula = (0.0 - 2.93215314335j)   |diff| = 3.94e-31
+       ln x/x : quad = (0.0 + 4.73334203979j)   formula = (0.0 + 4.73465792721j)   |diff| = 0.00132
+    A=3.0 Deta=0.7 delta=1.0e-5:
+       1/x    : quad = (0.0 - 2.93215314335j)   formula = (0.0 - 2.93215314335j)   |diff| = 3.94e-31
+       ln x/x : quad = (0.0 + 4.73452633308j)   formula = (0.0 + 4.73465792721j)   |diff| = 0.000132
+    A=3.0 Deta=0.7 delta=1.0e-6:
+       1/x    : quad = (0.0 - 2.93215314335j)   formula = (0.0 - 2.93215314335j)   |diff| = 3.94e-31
+       ln x/x : quad = (0.0 + 4.73464476774j)   formula = (0.0 + 4.73465792721j)   |diff| = 1.32e-5

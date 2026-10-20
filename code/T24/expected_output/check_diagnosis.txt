@@ -1,0 +1,48 @@
+== (i) operator decomposition of the derived rows (s_N = +1) ==
+  (aa')^3 Box^3/H^2                  <- alpha: log(x)/(3*x)
+  (aa')^3 Box^2                      <- alpha: -2*log(x)/(3*x) + 1/(3*x) | gamma3: -3*log(x)/(2*x)
+  (aa')^3 H^2 Box                    <- gamma1: -6*log(x)/x | gamma3: 31*log(x)/x - 3/(2*x)
+  (aa')^3 H^4                        <- gamma1: 12*log(x)/x - 15/(2*x) | gamma3: -56*log(x)/x + 59/(2*x)
+  (aa')^2(a^2+a'^2) Box^3/H^2        <- beta2: -log(x)/(6*x)
+  (aa')^2(a^2+a'^2) Box^2            <- beta2: 5*log(x)/(12*x) - 1/(6*x) | gamma2: log(x)/x | gamma3: -3*log(x)/(4*x)
+  (aa')^2(a^2+a'^2) H^2 Box          <- beta2: -log(x)/(6*x) + 1/(12*x) | gamma2: -14*log(x)/x + 1/x | gamma3: 31*log(x)/(2*x) - 3/(4*x)
+  (aa')^2(a^2+a'^2) H^4              <- gamma2: 24*log(x)/x - 45/(4*x) | gamma3: -28*log(x)/x + 59/(4*x)
+  (aa')^2 H^2 Lap                    <- eps1: -1/(3*x) | eps3: log(x)/x - 13/(6*x)
+  (aa')^2 Lap Box                    <- eps1: -2*log(x)/(3*x) + 1/(3*x) | eps3: -log(x)/x + 1/(4*x)
+  (aa')^2 Lap Box^2/H^2              <- eps1: log(x)/(3*x) | eps3: log(x)/(4*x)
+  (aa')(a^2+a'^2) H^2 Lap            <- eps2: -4*log(x)/(3*x) | eps3: log(x)/(2*x) - 13/(12*x)
+  (aa')(a^2+a'^2) Lap Box            <- delta: log(x)/(3*x) + 1/(2*x) | eps2: 2*log(x)/(3*x) | eps3: -log(x)/(2*x) + 1/(8*x)
+  (aa')(a^2+a'^2) Lap Box^2/H^2      <- delta: -log(x)/(6*x) | eps3: log(x)/(8*x)
+  (aa') Lap^2                        <- zeta: -4/(3*x)
+
+== (ii) linear consistency of the printed rows with the paper's localization scheme ==
+  block 1 [printed rows, Table I printed]: INCONSISTENT (no Totals reproduce these printed rows)
+      consistent after dropping 1 row(s): [row 1]; [row 2]; [row 3]
+  block 1 [printed rows, Table I without 12 ln x]: INCONSISTENT (no Totals reproduce these printed rows)
+      consistent after dropping 1 row(s): [row 1]; [row 2]; [row 3]
+  block 2 [printed rows, Table I printed]: INCONSISTENT (no Totals reproduce these printed rows)
+      consistent after dropping 1 row(s): [row 9]
+  block 2 [printed rows, Table I without 12 ln x]: INCONSISTENT (no Totals reproduce these printed rows)
+      consistent after dropping 1 row(s): [row 9]; [row 10]
+  block 1 [row 2 + alpha term, row 8 with +7/(2x)]: consistent; required D=4 Totals (free parameters left symbolic):
+      alpha  : c1 = 0, c2 = -1/48, e = 0   (printed: 0, -1/48, 0; equal: [True, True, True])
+      beta2  : c1 = 1/12, c2 = -c2_gamma2/2 - c2_gamma3/2 - 3/32, e = 0   (printed: 1/12, 1/64, 0; equal: [True, False, True])
+      gamma1 : c1 = 3/4 - 2*c1_gamma3, c2 = -2*c2_gamma3 - 19/16, e = -2*e_gamma3   (printed: 0, 3/8, -3/128; equal: [False, False, False])
+      gamma2 : c1 = -c1_gamma3 + 4*c2_gamma2 + 4*c2_gamma3 + 1/2, c2 = c2_gamma2, e = 3/128 - e_gamma3   (printed: -1/2, 5/8, 3/256; equal: [False, False, False])
+      gamma3 : c1 = c1_gamma3, c2 = c2_gamma3, e = e_gamma3   (printed: 3/8, -25/32, 3/256; equal: [False, False, False])
+      combination gamma1 + 2 gamma3  c1: required 3/4;  printed 3/4
+      combination gamma1 + 2 gamma3  c2: required -19/16;  printed -19/16
+      combination gamma1 + 2 gamma3  e: required 0;  printed 0
+      combination gamma2 + gamma3    c1: required 4*c2_gamma2 + 4*c2_gamma3 + 1/2;  printed -1/8
+      combination gamma2 + gamma3    c2: required c2_gamma2 + c2_gamma3;  printed -5/32
+      combination gamma2 + gamma3    e: required 3/128;  printed 3/128
+      beta2 c2 required, given the printed gamma2 + gamma3 combination: -1/64  (printed 1/64)
+
+== (iii) single changes that reproduce printed rows ==
+  row 2: derived - alpha's (aa')^3 Box^2 term = -3*log(x)/(2*x);  printed = -3*log(x)/(2*x)
+  row 6: with c2(beta2) = -1/64: 7*log(x)/(6*x) - 1/(6*x);  printed = 7*log(x)/(6*x) - 1/(6*x)
+  row 7: with c2(beta2) = -1/64: log(x)/(3*x) + 5/(6*x);  printed = log(x)/(3*x) + 5/(6*x)
+  row 8: derived -4*log(x)/x + 7/(2*x); printed -4*log(x)/x - 7/(2*x): they differ only in the sign of the 1/x term;
+         beta2 does not enter this row, and the 1/x term of this row cannot be changed alone by
+         c1 or c2 (their L and 1/x parts are tied: dX = -dL/2); a pure 1/x change needs e(gamma2)+e(gamma3)
+         e(gamma2)+e(gamma3) required for -7/(2x): -11/128 (printed sum 3/128)

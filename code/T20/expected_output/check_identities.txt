@@ -1,0 +1,10 @@
+D=4 (B.121), 27 index choices: max rel. residual = 0 ; unnormalized-symmetrization variant: max rel. residual = 1.0548 (must be O(1))
+D=4 three unprimed derivatives (form used for (2A)):      max rel. residual = 0
+D=4 (B.124) residuals: ['0.0', '0.0', '0.0', '0.0', '0.0', '0.0']
+D=4 (B.85) all 9 index pairs: 0 ; (B.86): 0.0
+D=4 (B.127): rel. residual 0.0
+D=5 (B.121), 27 index choices: max rel. residual = 0 ; unnormalized-symmetrization variant: max rel. residual = 1.1376 (must be O(1))
+D=5 three unprimed derivatives (form used for (2A)):      max rel. residual = 0
+D=5 (B.124) residuals: ['0.0', '0.0', '0.0', '0.0', '0.0', '0.0']
+D=5 (B.85) all 9 index pairs: 0 ; (B.86): 0.0
+D=5 (B.127): rel. residual 0.0

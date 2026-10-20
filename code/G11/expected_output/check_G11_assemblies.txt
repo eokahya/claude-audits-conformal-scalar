@@ -1,0 +1,116 @@
+G11 part (b): overall factors of the nonlocal tables against the direct D = 4 kernel (units kappa^2 N^2)
+H = 3/2, x' = (1/7, -2/5, 3/11), a' = 6/5; kappa~ = kappa/12; ratios = direct / assembly
+
+P1: a = 2, y = 3821/1500;  KK = -2476.81295975,  X/(kappa kappa~) = -16715.1898833,  total = -3869.74545002
+P2: a = 1, y = 6521/12000;  KK = -27353.7895535,  X/(kappa kappa~) = -700084.947893,  total = -85694.2018779
+P3: a = 1/3, y = 7421/1440;  KK = -2.56514193918,  X/(kappa kappa~) = -6.45836128176,  total = -3.10333871266
+
+corr: Table IV' alone (T12 V5)
+   P1: assembly = 0.0  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P2: assembly = 0.0  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P3: assembly = 0.0  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+corr: C (34)/(43) = -1/36 I' + II'(R) + 1/12 III'(canon)
+   P1: assembly = -3869.74545002  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P2: assembly = -85694.2018779  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P3: assembly = -3.10333871266  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+corr: same, II' canonical, III' R3
+   P1: assembly = -3869.74545002  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P2: assembly = -85694.2018779  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P3: assembly = -3.10333871266  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+corr: same, II' R, III' R2
+   P1: assembly = -3869.74545002  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P2: assembly = -85694.2018779  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P3: assembly = -3.10333871266  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+corr: kinetic II'(R) alone
+   P1: assembly = -2476.81295975  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P2: assembly = -27353.7895535  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P3: assembly = -2.56514193918  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+corr: cross III'(canon) alone, per kappa kappa~
+   P1: assembly = -16715.1898833  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P2: assembly = -700084.947893  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+   P3: assembly = -6.45836128176  [ln(y/4) coeff 0.0; ln(aa') coeff 0.0; product 0.0]  -> exact equality
+prnt: A (129) "+Table IV" (weight +1/144)
+   P1: assembly = 159.849461435  [ln(y/4) coeff 2.5641874; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 0.0
+   P2: assembly = 1478.80472156  [ln(y/4) coeff 1.1268701; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 0.0
+   P3: assembly = 0.183956412225  [ln(y/4) coeff 0.015996982; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 0.0
+prnt: C (34)/(43) v3: 1/144 I + II + 1/12 III
+   P1: assembly = -10289.4990876  [ln(y/4) coeff -709.06806; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.37608686
+   P2: assembly = -130896.614523  [ln(y/4) coeff 2029.2761; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.65467088
+   P3: assembly = -37.6565268173  [ln(y/4) coeff -2.0533712; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.082411709
+prnt: C tables with corrected weights -1/36, 1, 1/12
+   P1: assembly = -11088.7463948  [ln(y/4) coeff -721.889; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.34897953
+   P2: assembly = -138290.638131  [ln(y/4) coeff 2023.6417; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.61966741
+   P3: assembly = -38.5763088784  [ln(y/4) coeff -2.1333561; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.080446751
+prnt: C 2017 weights 1/144, 1, 1/144 (III row 1 = 2L)
+   P1: assembly = -12424.6736605  [ln(y/4) coeff 1421.0062; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.31145651
+   P2: assembly = -103865.207458  [ln(y/4) coeff 3220.512; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.82505205
+   P3: assembly = -28.5087520985  [ln(y/4) coeff 2.8313495; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.10885565
+prnt: C (34) without Table I: II + 1/12 III (B-only part)
+   P1: assembly = -10449.348549  [ln(y/4) coeff -711.63225; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.37033366
+   P2: assembly = -132375.419245  [ln(y/4) coeff 2028.1492; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.64735736
+   P3: assembly = -37.8404832295  [ln(y/4) coeff -2.0693682; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.082011075
+prnt: B (152)+(159) as headed: VI + 1/144 X
+   P1: assembly = -12584.523122  [ln(y/4) coeff 1418.442; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.30750036
+   P2: assembly = -105344.012179  [ln(y/4) coeff 3219.3852; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.81347008
+   P3: assembly = -28.6927085107  [ln(y/4) coeff 2.8153525; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.10815775
+prnt: B (165)/(174) literal: VI + 144 x (1/144) X
+   P1: assembly = -8790.38571728  [ln(y/4) coeff -24367.698; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.44022476
+   P2: assembly = -1201166.2082  [ln(y/4) coeff -11150.544; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.071342501
+   P3: assembly = -163.806364286  [ln(y/4) coeff -56.327013; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.018945166
+prnt: B (165)/(174) common unit: VI + 144 X
+   P1: assembly = 537565.40056  [ln(y/4) coeff -3737571.9; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = -0.0071986505
+   P2: assembly = -158999562.436  [ln(y/4) coeff -2080420.4; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.00053895873
+   P3: assembly = -19620.172796  [ln(y/4) coeff -8572.8277; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.00015817081
+prnt: kinetic C II = B VI alone
+   P1: assembly = -12611.0555514  [ln(y/4) coeff 1598.7647; ln(aa') coeff 886.65046; product 0.0]  -> direct/assembly = 0.19640013
+   P2: assembly = -97680.9198993  [ln(y/4) coeff 3319.8742; ln(aa') coeff -7275.2879; product 0.0]  -> direct/assembly = 0.28003206
+   P3: assembly = -27.747857771  [ln(y/4) coeff 3.2289355; ln(aa') coeff 4.8148286; product 0.0]  -> direct/assembly = 0.092444684
+prnt: cross C III v3 per kappa kappa~
+   P1: assembly = 25940.484028  [ln(y/4) coeff -27724.763; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = -0.64436692
+   P2: assembly = -416333.992148  [ln(y/4) coeff -15500.7; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 1.6815465
+   P3: assembly = -121.111505502  [ln(y/4) coeff -63.579644; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 0.053325745
+prnt: cross B X per kappa kappa~ (row 1 = 2L)
+   P1: assembly = 3820.6698341  [ln(y/4) coeff -25966.463; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = -4.374937
+   P2: assembly = -1103485.2883  [ln(y/4) coeff -14470.418; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 0.6344307
+   P3: assembly = -136.058506515  [ln(y/4) coeff -59.555949; ln(aa') coeff 0.0; product 0.0]  -> direct/assembly = 0.04746753
+
+Exact weight fit: weights w_j with sum_j w_j T_j = direct kernel at P1-P3 (logarithm coefficients must vanish)
+   corrected: II'(R), III'(canon) vs total              -> {(1, 1/12)}
+   corrected: I'(V5), II'(R), III'(canon) vs total      -> {(w0, 1, 1/12)}
+   corrected: II'(canon), III'(R2) vs total             -> {(1, 1/12)}
+   printed C: I, II, III(v3) vs total                   -> no solution
+   printed C: II, III(v3) vs total                      -> no solution
+   printed B: VI, X vs total                            -> no solution
+   printed: C II = B VI vs kinetic                      -> no solution
+   printed: C III(v3) vs cross per kappa kappa~         -> no solution
+   printed: A IV = C I vs CC (= 0), nontrivial weight?  -> rank 1 of 1: only w = 0 (table never vanishes)
+
+SUMMARY (direct / assembly at P1, P2, P3; "=" means exact equality incl. vanishing logarithms)
+  corr: Table IV' alone (T12 V5)                                 sector CC   =, =, =
+  corr: C (34)/(43) = -1/36 I' + II'(R) + 1/12 III'(canon)       sector TOT  =, =, =
+  corr: same, II' canonical, III' R3                             sector TOT  =, =, =
+  corr: same, II' R, III' R2                                     sector TOT  =, =, =
+  corr: kinetic II'(R) alone                                     sector KK   =, =, =
+  corr: cross III'(canon) alone, per kappa kappa~                sector Xkk  =, =, =
+  prnt: A (129) "+Table IV" (weight +1/144)                      sector CC   0.0, 0.0, 0.0
+  prnt: C (34)/(43) v3: 1/144 I + II + 1/12 III                  sector TOT  0.376087, 0.654671, 0.0824117
+  prnt: C tables with corrected weights -1/36, 1, 1/12           sector TOT  0.34898, 0.619667, 0.0804468
+  prnt: C 2017 weights 1/144, 1, 1/144 (III row 1 = 2L)          sector TOT  0.311457, 0.825052, 0.108856
+  prnt: C (34) without Table I: II + 1/12 III (B-only part)      sector KX   0.370334, 0.647357, 0.0820111
+  prnt: B (152)+(159) as headed: VI + 1/144 X                    sector KX   0.3075, 0.81347, 0.108158
+  prnt: B (165)/(174) literal: VI + 144 x (1/144) X              sector KX   0.440225, 0.0713425, 0.0189452
+  prnt: B (165)/(174) common unit: VI + 144 X                    sector KX   -0.00719865, 0.000538959, 0.000158171
+  prnt: kinetic C II = B VI alone                                sector KK   0.1964, 0.280032, 0.0924447
+  prnt: cross C III v3 per kappa kappa~                          sector Xkk  -0.644367, 1.68155, 0.0533257
+  prnt: cross B X per kappa kappa~ (row 1 = 2L)                  sector Xkk  -4.37494, 0.634431, 0.0474675
+  exact weight fits:
+    corrected: II'(R), III'(canon) vs total              {(1, 1/12)}
+    corrected: I'(V5), II'(R), III'(canon) vs total      {(w0, 1, 1/12)}
+    corrected: II'(canon), III'(R2) vs total             {(1, 1/12)}
+    printed C: I, II, III(v3) vs total                   no solution
+    printed C: II, III(v3) vs total                      no solution
+    printed B: VI, X vs total                            no solution
+    printed: C II = B VI vs kinetic                      no solution
+    printed: C III(v3) vs cross per kappa kappa~         no solution
+    printed: A IV = C I vs CC (= 0), nontrivial weight?  rank 1 of 1: only w = 0 (table never vanishes)
+  runtime 0 s

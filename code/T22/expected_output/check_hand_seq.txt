@@ -1,0 +1,11 @@
+weight of I[F'A'] = 8(D-1)                              True
+weight of I[F'C'] = 0                                   True
+R2 f_beta2 == 8(D-1) I[F'A'] (all orders)               True
+(1/y)^{D-1} = -(D-2)^2/8                                True
+(1/y)^{D-2} = -D(D-1)(D-2)/64                           True
+a3 = -D(D-1)(D+2)(D-2)^2/(1024(D-3))                    True
+a3(4) = -9/32                                           True
+integer part = +9/32                                    True
+engine: R2 b1 slot of beta2 = (D-1)/(2D)                True
+no alpha row in any R2 label                            True
+ALL TRUE: True

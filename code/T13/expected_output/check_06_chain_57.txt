@@ -1,0 +1,64 @@
+== Laurent coefficients (units i kappa^2 k; coefficient of d_0^2 f, lap f, d_0 f, f) ==
+  derived (57')
+     M_tt : pole/eps -6                           finite 6*L_ - 7/2
+     M_xx : pole/eps -2                           finite 2*L_ + 3/2
+     M_t  : pole/eps 0                            finite 6*A_*H
+     M_0  : pole/eps 0                            finite 0
+  printed (57)
+     M_tt : pole/eps 2                            finite 3*L_/2 - 3/2
+     M_xx : pole/eps 0                            finite -5*L_/2
+     M_t  : pole/eps 8*A_*H                       finite 4*A_*H*L_ + A_*H
+     M_0  : pole/eps 0                            finite A_**2*H**2/4
+  printed (53)
+     M_tt : pole/eps 2                            finite -2*L_ - 2
+     M_xx : pole/eps -2                           finite 2*L_ + 3/2
+     M_t  : pole/eps 0                            finite -2*A_*H
+     M_0  : pole/eps 0                            finite 0
+  chain A = printed (53) + printed (54)
+     M_tt : pole/eps 2                            finite 2*L_ - 2
+     M_xx : pole/eps -2                           finite 2*L_ + 3/2
+     M_t  : pole/eps 0                            finite 0
+     M_0  : pole/eps 0                            finite A_**2*H**2
+== (a)-(d) comparisons ==
+  (a) printed (57) vs derived (57'): pole parts equal False; finite parts equal False
+       d_0^2 f : d(pole) = 8                      d(finite) = 2 - 9*L_/2
+       lap f   : d(pole) = 2                      d(finite) = -9*L_/2 - 3/2
+       d_0 f   : d(pole) = 8*A_*H                 d(finite) = 4*A_*H*L_ - 5*A_*H
+       f       : d(pole) = 0                      d(finite) = A_**2*H**2/4
+  (b) printed (57) vs chain A [printed (53)+(54)]: pole parts equal False; finite parts equal False
+       d_0^2 f : d(pole) = 0                      d(finite) = 1/2 - L_/2
+       lap f   : d(pole) = 2                      d(finite) = -9*L_/2 - 3/2
+       d_0 f   : d(pole) = 8*A_*H                 d(finite) = 4*A_*H*L_ + A_*H
+       f       : d(pole) = 0                      d(finite) = -3*A_**2*H**2/4
+  (c) printed (57) vs printed (53): pole parts equal False; finite parts equal False
+       d_0^2 f : d(pole) = 0                      d(finite) = 7*L_/2 + 1/2
+       lap f   : d(pole) = 2                      d(finite) = -9*L_/2 - 3/2
+       d_0 f   : d(pole) = 8*A_*H                 d(finite) = 4*A_*H*L_ + 3*A_*H
+       f       : d(pole) = 0                      d(finite) = A_**2*H**2/4
+  (d) printed (53) vs derived (57'): pole parts equal False; finite parts equal False
+       d_0^2 f : d(pole) = 8                      d(finite) = 3/2 - 8*L_
+       d_0 f   : d(pole) = 0                      d(finite) = -8*A_*H
+== (e) a^{D/2} instead of a^2 (a^{D/2-1} instead of a) in the pole terms of the derived kernel ==
+  derived with a^{D/2} vs derived (57'): pole parts equal True; finite parts equal False
+       d_0^2 f : d(pole) = 0                      d(finite) = -3*L_
+       lap f   : d(pole) = 0                      d(finite) = 3*L_
+  the finite shift equals +3 ln a d^mu d_mu delta (i.e. +3 ln a [a^2 Box + 2 H a d_0] at D=4): True
+== (f) which reading of (17)/(52) reproduces the bracket of the printed (53)? ==
+  third coeff -i/2 (derived)       line3 A: etabar  line4 A: deltabar  -> -i k^2 [D*(D - 1)/4] d^mu(Lam d_mu) + i k^2 [D] Lam lap ; printed (53) form: False
+  third coeff -i/2 (derived)       line3 A: etabar  line4 A: delta     -> -i k^2 [(D**3 - 8*D**2 + 15*D + 8)/(4*(D - 3))] d^mu(Lam d_mu) + i k^2 [2/(D - 3)] Lam lap ; printed (53) form: False
+  third coeff -i/2 (derived)       line3 A: eta     line4 A: deltabar  -> -i k^2 [(D**3 - 4*D**2 + 3*D - 8)/(4*(D - 3))] d^mu(Lam d_mu) + i k^2 [(D**2 - 3*D - 2)/(D - 3)] Lam lap ; printed (53) form: False
+  third coeff -i/2 (derived)       line3 A: eta     line4 A: delta     -> -i k^2 [D*(D - 5)/4] d^mu(Lam d_mu) + i k^2 [0] Lam lap ; printed (53) form: True
+  third coeff -i/4 (printed (17))  line3 A: etabar  line4 A: deltabar  -> -i k^2 [D*(D - 1)/4] d^mu(Lam d_mu) + i k^2 [(D**2 - 3*D - 1)/(D - 3)] Lam lap ; printed (53) form: False
+  third coeff -i/4 (printed (17))  line3 A: etabar  line4 A: delta     -> -i k^2 [(D**3 - 8*D**2 + 15*D + 8)/(4*(D - 3))] d^mu(Lam d_mu) + i k^2 [1/(D - 3)] Lam lap ; printed (53) form: False
+  third coeff -i/4 (printed (17))  line3 A: eta     line4 A: deltabar  -> -i k^2 [(D**3 - 4*D**2 + 3*D - 4)/(4*(D - 3))] d^mu(Lam d_mu) + i k^2 [(D**2 - 3*D - 2)/(D - 3)] Lam lap ; printed (53) form: False
+  third coeff -i/4 (printed (17))  line3 A: eta     line4 A: delta     -> -i k^2 [(D - 4)*(D**2 - 4*D - 1)/(4*(D - 3))] d^mu(Lam d_mu) + i k^2 [0] Lam lap ; printed (53) form: False
+== (g) finite B/C part of (53) at D = 4 for readings of (52) lines 3, 4 (units i kappa^2 h, h = H^2/16pi^2) ==
+  third -i/2, line-3 etabar coeff 2, line-4 finite -2h d0d0 -> 0 d_0^2 + 0 lap
+  third -i/2, line-3 etabar coeff 2, line-4 finite +2h d0d0 -> -4*h d_0^2 + 0 lap
+  third -i/2, line-3 etabar coeff 1, line-4 finite -2h d0d0 -> 0 d_0^2 + h/2 lap
+  third -i/2, line-3 etabar coeff 1, line-4 finite +2h d0d0 -> -4*h d_0^2 + h/2 lap
+  third -i/4, line-3 etabar coeff 2, line-4 finite -2h d0d0 -> h/2 d_0^2 + h/2 lap
+  third -i/4, line-3 etabar coeff 2, line-4 finite +2h d0d0 -> -7*h/2 d_0^2 + h/2 lap
+  third -i/4, line-3 etabar coeff 1, line-4 finite -2h d0d0 -> h/2 d_0^2 + 3*h/4 lap
+  third -i/4, line-3 etabar coeff 1, line-4 finite +2h d0d0 -> -7*h/2 d_0^2 + 3*h/4 lap
+  printed (53): -i kappa^2 (H^2/4pi^2)(1/4) d_0^2 = -i kappa^2 h d_0^2  ->  -h d_0^2 + 0 lap

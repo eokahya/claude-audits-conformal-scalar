@@ -1,0 +1,27 @@
+(i) printed rows 5-8 summed vs printed Total   [ (coef of a ln a, coef of a) ]
+    VIII: row sum = (-56/15, 9/80)   Total = (-1/40, 9/80)   agree (ln a, a) = (False, True)
+    IX  : row sum = (-2/3, 27/2)   Total = (-2/3, 51/2)   agree (ln a, a) = (True, False)
+    X   : row sum = (-480, 1834)   Total = (-352, 1834)   agree (ln a, a) = (False, True)
+(ii) weights contained in the printed entries (rows 5: same operator, f = c ln x/x)
+    VIII row 5 / IX row 5 = [3/80, 3/80]  ;  ratio of f coefficients = 27/5  ;  implied weight inside the VIII entries = [1/144, 1/144]
+    X row 5 / IX row 5 = [-6, -6]  ;  ratio of f coefficients = -6  ;  implied weight inside the X entries = [1, 1]
+    D = 4 weights from the Appendix-A sentence: Table I 1/144 , Table III 1/12
+(iii) rows 5-8 recomputed (variant D) versus printed
+    VIII row 5 (N=3): recomputed (1/20, -9/40)   printed (1/20, -9/40)   ok
+    VIII row 6 (N=2): recomputed (11/40, -43/40)   printed (11/40, -43/40)   ok
+    VIII row 7 (N=1): recomputed (-1/2, 101/48)   printed (-101/24, 101/48)   DIFFERS
+    VIII row 8 (N=0): recomputed (3/20, -83/120)   printed (3/20, -83/120)   ok
+    VIII recomputed Total = (-1/40, 9/80)   printed Total = (-1/40, 9/80)
+    IX   row 5 (N=3): recomputed (4/3, -6)   printed (4/3, -6)   ok
+    IX   row 6 (N=2): recomputed (-14/3, 58/3)   printed (-14/3, 58/3)   ok
+    IX   row 7 (N=1): recomputed (-2/3, 2/3)   printed (-4/3, 26/3)   DIFFERS
+    IX   row 8 (N=0): recomputed (4, -17/2)   printed (4, -17/2)   ok
+    IX   recomputed Total = (0, 11/2)   printed Total = (-2/3, 51/2)
+    X    row 5 (N=3): recomputed (-8, 36)   printed (-8, 36)   ok
+    X    row 6 (N=2): recomputed (112, -452)   printed (112, -452)   ok
+    X    row 7 (N=1): recomputed (-356, 1298)   printed (-712, 2952)   DIFFERS
+    X    row 8 (N=0): recomputed (252, -690)   printed (128, -702)   DIFFERS
+    X    recomputed Total = (0, 192)   printed Total = (-352, 1834)
+    diagnostic IX row 7 with D^2 instead of D^1: (-4/3, 2)   printed (-4/3, 26/3)
+    diagnostic X row 7 with D^2 instead of D^1: (-712, 2952)   printed (-712, 2952)
+    diagnostic VIII row 7 with D^2 instead of D^1: (-1, 113/24)   printed (-101/24, 101/48)

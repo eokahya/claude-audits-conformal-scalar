@@ -1,0 +1,23 @@
+Printed rules (28)-(33) substituted into theta^2 + 3 theta (printed operator, H = 1):
+   source a      : residual = 0
+   source 1      : residual = 0
+   source 1/a    : residual = 0
+   source a ln a : residual = a/4
+   source ln a   : residual = 0
+   source ln a/a : residual = 0
+Exact particular solutions for theta^2 + 3 theta (multiply by 1/H^2):
+   source a       -> a/4
+   source 1       -> log(a)/3
+   source 1/a     -> -1/(2*a)
+   source a ln a  -> a*(4*log(a) - 5)/16
+   source ln a    -> (3*log(a) - 2)*log(a)/18
+   source ln a/a  -> (-2*log(a) - 1)/(4*a)
+Exact particular solutions for theta^2 + 1 theta (multiply by 1/H^2):
+   source a       -> a/2
+   source 1       -> log(a)
+   source 1/a     -> -log(a)/a
+   source a ln a  -> a*(2*log(a) - 3)/4
+   source ln a    -> (log(a) - 2)*log(a)/2
+   source ln a/a  -> (-log(a) - 2)*log(a)/(2*a)
+dsolve, c = 3: particular part = A*N*exp(N)/4 + (-5*A/16 + B/4)*exp(N)
+dsolve, c = 1: particular part = A*N*exp(N)/2 + (-3*A/4 + B/2)*exp(N)

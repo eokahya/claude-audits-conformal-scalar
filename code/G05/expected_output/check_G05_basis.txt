@@ -1,0 +1,69 @@
+====================================================================================================
+G05 part (a): counterterm vertices, symmetric kernels, allowed span (exact in D)
+====================================================================================================
+
+[1] Vertices delta^2 Delta S/delta phi~ delta phi~' in the S basis (Route 1, exact in D):
+  P1 [1/2 a^2 (Box phi~)^2, A(93)]                 {'S1': '1', 'S2': 'D - 2', 'S5': '2*(D - 2)'}   symmetric: True
+  P2 [-1/2 H^2 d phi~.d phi~, A(93)]               {'S2': '1', 'S6': 'D - 2'}   symmetric: True
+  P3 [1/2 H^4 a^2 phi~^2, A(93)]                   {'S3': '1'}   symmetric: True
+  P4 [-1/2 c4 H^2 grad phi~.grad phi~, A(102)]     {'S4': '1'}   symmetric: True
+  I1 [1/2 sqrt(-g)(Box varphi)^2]                  {'S1': '1', 'S2': '-(D - 4)*(D - 2)/2', 'S3': 'D**2*(D - 2)**2/16', 'S4': 'D*(D - 2)', 'S5': '2*(D - 2)', 'S6': '-(D - 2)**3/2'}   symmetric: True
+  I2 [-1/2 H^2 sqrt(-g) g dvarphi dvarphi]         {'S2': '1', 'S3': 'D*(D - 2)/4', 'S6': 'D - 2'}   symmetric: True
+  I3 [1/2 H^4 sqrt(-g) varphi^2]                   {'S3': '1'}   symmetric: True
+  N3 [-1/2 H^2 a^{D-2} grad varphi.grad varphi]    {'S4': '1'}   symmetric: True
+  agreement with the expected exact-D vectors (T10 (2)-(3) values, used here only as a comparison): True
+  V[I1] = (1) V[P1] + (-(D - 2)**2/2) V[P2] + (D**2*(D - 2)**2/16) V[P3] + (D*(D - 2)) V[P4]
+  V[I2] = (1) V[P2] + (D*(D - 2)/4) V[P3]
+  V[I3] = (1) V[P3]
+  V[N3] = (1) V[P4]
+
+[2] Route 2: sympy euler_equations in explicit coordinates, phi = f(eta) exp(i k x1):
+  D = 4: Route 2 == Route 1 for ['P1', 'P2', 'P3', 'P4', 'I1', 'I2', 'I3', 'N3'] : [True, True, True, True, True, True, True, True]
+  D = 5: Route 2 == Route 1 for ['P1', 'P2', 'P3', 'P4', 'I1', 'I2', 'I3', 'N3'] : [True, True, True, True, True, True, True, True]
+  D = 6: Route 2 == Route 1 for ['P1', 'P2', 'P3', 'P4', 'I1', 'I2', 'I3', 'N3'] : [True, True, True, True, True, True, True, True]
+
+[3] x <-> x' symmetric kernels in span{S1..S9} (O = O^T, flat measure):
+  S1^T = {'S1': '1', 'S2': '-2*(D - 2)*(2*D - 5)', 'S3': '(D - 2)**2', 'S4': '4*(D - 2)*(D - 1)', 'S5': '4*(D - 2)', 'S6': '-4*(D - 2)**3'}
+  S2^T = {'S2': '1', 'S3': 'D - 2', 'S6': '2*(D - 2)'}
+  S3^T = {'S3': '1'}
+  S4^T = {'S4': '1'}
+  S5^T = {'S2': '2*D - 5', 'S3': '2 - D', 'S4': '-2*(D - 1)', 'S5': '-1', 'S6': '(D - 2)*(2*D - 5)'}
+  S6^T = {'S3': '-1', 'S6': '-1'}
+  S7^T = {'S4': '-D', 'S7': '1', 'S9': '2*D'}
+  S8^T = {'S8': '1'}
+  S9^T = {'S4': '1', 'S9': '-1'}
+  dim of the symmetric subspace = 6
+  symmetry relations: {'k1': 'k5/(2*(D - 2))', 'k2': '(D*k5 - 2*k5 + 2*k6)/(2*(D - 2))', 'k7': 'k9/D'}
+
+[4] Flat limit (H -> 0, a -> 1): H^0 parts of the S_j
+  S1 -> {(4, 0): a**(-2), (2, 1): -2/a**2, (0, 2): a**(-2)}
+  S7 -> {(2, 1): -1/a**2, (0, 2): a**(-2)}
+  S8 -> {(0, 2): a**(-2)}
+  Lorentz invariance of the flat-space divergence (only (d^2)^2 allowed) => k7 = k8 = 0.
+
+[5] Allowed space = symmetric AND flat-Lorentz:
+  dim = 4
+  rank[allowed] = 4 ; rank[allowed | V[I1],V[I2],V[I3],V[N3]] = 4 ; rank[V[I*]] = 4 ; rank[V[I*] | V[P*]] = 4
+  => span{V[I1],V[I2],V[I3],V[N3]} = span{V[P1],V[P2],S3,S4} = allowed space.
+  annihilator (linear functionals z.d vanishing on the allowed space): dim = 5 ... relations {'z1': '-(D - 2)*(-D*z6 + 2*z5 + 2*z6)', 'z2': '-z6*(D - 2)', 'z3': '0', 'z4': '0'}
+  Phi5..Phi9 (g05lib) vanish on V[I1],V[I2],V[I3],V[N3]: True
+  Phi5..Phi9 independent (rank of their coefficient matrix) = 5
+  Phi5 = d5 - 2(D-2) d1 ; Phi6 = d6 - (D-2) d2 + (D-2)^2 d1 ; Phi7 = d7 ; Phi8 = d8 ; Phi9 = d9
+
+[6] Printed vertex sets:
+  A (94)-(96),(103)
+     c1 vertex {'S1': '1'} : K^T - K = {'S2': '-2*(D - 2)*(2*D - 5)', 'S3': '(D - 2)**2', 'S4': '4*(D - 2)*(D - 1)', 'S5': '4*(D - 2)', 'S6': '-4*(D - 2)**3'}
+     c2 vertex {'S2': '1'} : K^T - K = {'S3': 'D - 2', 'S6': '2*(D - 2)'}
+     c3 vertex {'S3': '1'} : K^T - K = 0
+     c4 vertex {'S4': '1'} : K^T - K = 0
+     structures this set cannot remove (annihilator relations): {'z1': '0', 'z2': '0', 'z3': '0', 'z4': '0'}
+     rank[printed set | allowed] = 6 (4 would mean the same span)
+  B (132)-(134),(136)
+     c1 vertex {'S1': '1', 'S2': 'D - 2', 'S5': '2*(D - 2)'} : K^T - K = 0
+     c2 vertex {'S2': '1'} : K^T - K = {'S3': 'D - 2', 'S6': '2*(D - 2)'}
+     c3 vertex {'S3': '1'} : K^T - K = 0
+     c4 vertex {'S4': '1'} : K^T - K = 0
+     structures this set cannot remove (annihilator relations): {'z1': '-2*z5*(D - 2)', 'z2': '0', 'z3': '0', 'z4': '0'}
+     rank[printed set | allowed] = 5 (4 would mean the same span)
+
+runtime 3.0 s

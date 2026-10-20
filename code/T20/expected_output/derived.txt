@@ -1,0 +1,72 @@
+--- derived rows f(1A) (header 4):
+   eps1  : (4*(D - 1)) I[F' A'] + (-4*(D + 1)) I^2[F' A'']
+   zeta  : (2) I^2[F A''] + (-2) I^3[F A^(3)]
+--- derived rows f(7A) (header -4):
+   eps1  : (4) I[F' A'] + (-4*(D + 1)) I^2[F' A'']
+   zeta  : (2) I^2[F A''] + (-2) I^3[F A^(3)]
+--- derived rows f(2A) (header -4):
+   delta : (-1) I^2[F A''] + (1) I^3[F A^(3)]
+   zeta  : (2) I^2[F A''] + (-2) I^3[F A^(3)] + ((D - 2)/2) I^3[F A''] + (-(D - 2)/2) I^4[F A^(3)]
+   eps3  : (2 - D) y I[F A''] + (D - 2) y I^2[F A^(3)]
+   eps1  : (4) I[F' A'] + (-(D - 2)*(D - 1)) I^2[F A''] + (-12) I^2[F' A''] + ((D - 2)*(D - 1)) I^3[F A^(3)]
+   eps2  : (-4) I[F' A'] + (2) y I[F' A'] + (-2) I^2[F' A'] + (8) I^2[F' A''] + (-4) y I^2[F' A''] + (2) I^3[F' A'']
+--- exact (u,y) expansion of O_2A (unit prefactor):
+   P0 = (-32*(D + 2)) [F' A''] + (8*(D - 1)) [F' A'] + (128) [F' A^(3)] + (-32) [F'' A'] + (128) [F'' A''] + (-128) [y F' A^(3)] + (16*(D + 2)) [y F' A''] + (-128) [y F'' A''] + (16) [y F'' A'] + (32) [y^2 F' A^(3)] + (32) [y^2 F'' A'']
+   P1 = (-128) [F' A^(3)] + (-8*(D + 1)) [F' A'] + (16*(D + 6)) [F' A''] + (-128) [F'' A''] + (48) [F'' A'] + (-8*(D + 7)) [y F' A''] + (4*(D + 1)) [y F' A'] + (96) [y F' A^(3)] + (-32) [y F'' A'] + (96) [y F'' A''] + (-24) [y^2 F' A^(3)] + (2*(D + 7)) [y^2 F' A''] + (-24) [y^2 F'' A''] + (8) [y^2 F'' A'] + (4) [y^3 F' A^(3)] + (4) [y^3 F'' A'']
+   P2 = (-32) [F' A''] + (8) [F' A'] + (32) [F' A^(3)] + (-16) [F'' A'] + (32) [F'' A''] + (-16) [y F' A^(3)] + (16) [y F' A''] + (-16) [y F'' A''] + (8) [y F'' A'] + (4) [y^2 F' A^(3)] + (4) [y^2 F'' A'']
+--- exact (u,y) expansion of O_B (unit prefactor):
+   P0 = (4*(D - 2)*(D + 3)) [F B''] + (-2*(D - 2)*(D - 1)) [F B'] + (-16*(D - 2)) [F B^(3)] + (-64*(D + 2)) [F' B''] + (8*(3*D + 1)) [F' B'] + (256) [F' B^(3)] + (-64) [F'' B'] + (256) [F'' B''] + (16*(D - 2)) [y F B^(3)] + (-2*(D - 2)*(D + 3)) [y F B''] + (-256) [y F' B^(3)] + (-4*(3*D + 1)) [y F' B'] + (48*(D + 3)) [y F' B''] + (-256) [y F'' B''] + (64) [y F'' B'] + (-4*(D - 2)) [y^2 F B^(3)] + (-12*(D + 3)) [y^2 F' B''] + (96) [y^2 F' B^(3)] + (-16) [y^2 F'' B'] + (96) [y^2 F'' B''] + (-16) [y^3 F' B^(3)] + (-16) [y^3 F'' B'']
+   P1 = (16*(D - 2)) [F B^(3)] + (-2*(D - 2)*(D + 3)) [F B''] + (-256) [F' B^(3)] + (-4*(3*D + 1)) [F' B'] + (16*(3*D + 10)) [F' B''] + (-256) [F'' B''] + (64) [F'' B'] + (-8*(D - 2)) [y F B^(3)] + (-8*(3*D + 10)) [y F' B''] + (192) [y F' B^(3)] + (-32) [y F'' B'] + (192) [y F'' B''] + (-48) [y^2 F' B^(3)] + (-48) [y^2 F'' B'']
+   P2 = (-4*(D - 2)) [F B^(3)] + (-8*(D + 6)) [F' B''] + (64) [F' B^(3)] + (-16) [F'' B'] + (64) [F'' B''] + (-32) [y F' B^(3)] + (-32) [y F'' B'']
+--- minimal correction of the printed 2A set: eps1, gamma1 rows replaced by
+   eps1  : (-4) [F A'] + (4) [y F A'] + (2*(D - 1)) I[F A'] + (8) I[F A''] + (-12) I[y F A''] + (-D**2 - 3*D - 8) I^2[F A''] + (-4) I^2[F A^(3)] + (8) I^2[y F A^(3)] + (D**2 + D + 14) I^3[F A^(3)]
+   gamma1: 0
+    difference corrected - printed (normal form):
+   eps1  : (-32) I^2[F A''] + (32) I^3[F A^(3)]
+   gamma1: (64*(D - 1)) I[F A''] + (-64*(D - 1)) I^2[F A^(3)]
+    the same difference in compact form (asserted equal):
+   eps1  : (-32) I^3[F' A'']
+   gamma1: (64*(D - 1)) I^2[F' A'']
+--- minimal correction of the printed B set: eps1, gamma1 rows replaced by
+   eps1  : (-4*(D - 2)) I[F B''] + (D + 3) I[F B'] + (D - 7) I[y F B''] + (-(D**2 + 5*D + 26)/2) I^2[F B''] + (4*(D - 2)) I^2[F B^(3)] + (7 - D) I^2[y F B^(3)] + (D**2 - D + 18) I^3[F B^(3)]
+   gamma1: (2*(D - 1)) [F B'] + (8*D*(D - 1)) [F B''] + (-2*(D - 1)*(D + 1)) [y F B''] + (-(D - 1)*(D**2 + D + 2)) I[F B''] + (-8*D*(D - 1)) I[F B^(3)] + (2*(D - 1)*(D + 1)) I[y F B^(3)] + ((D - 1)*(D + 1)*(D + 2)) I^2[F B^(3)]
+    difference corrected - printed (normal form):
+   eps1  : (-2*(D - 2)) I[F B'] + (6*(D - 10)) I^2[F B''] + (-4*(D - 14)) I^3[F B^(3)]
+   gamma1: (-4*(D - 1)*(D + 1)) [y F B''] + (-8*(D - 14)*(D - 1)) I[F B''] + (4*(D - 1)*(D + 1)) I[y F B^(3)] + (12*(D - 9)*(D - 1)) I^2[F B^(3)]
+    the same difference in compact form (asserted equal):
+   eps1  : (-2*(D - 2)) I^2[F' B'] + (4*(D - 14)) I^3[F' B'']
+   gamma1: (-4*(D - 1)*(D + 1)) y I[F' B''] + (-8*(D - 14)*(D - 1)) I^2[F' B'']
+--- canonical {zeta, eps1, gamma1} decomposition of f(B):
+   zeta  : (4) I^2[F B''] + (-1) I^2[F B'] + (-2) I^2[y F B''] + (-(D - 6)/2) I^3[F B''] + (-4) I^3[F B^(3)] + (2) I^3[y F B^(3)] + ((D + 2)/4) I^4[F B^(3)]
+   eps1  : (-16) [y F B''] + (4) [y^2 F B''] + (-4*(3*D - 2)) I[F B''] + (D + 3) I[F B'] + (2*(3*D - 2)) I[y F B''] + (16) I[y F B^(3)] + (-4) I[y^2 F B^(3)] + ((3*D**2 - 11*D - 8)/2) I^2[F B''] + (4*(3*D + 2)) I^2[F B^(3)] + (-2*(3*D + 2)) I^2[y F B^(3)] + (-(D + 1)*(D + 2)) I^3[F B^(3)]
+   gamma1: (2*(D - 1)) [F B'] + (8*D*(D - 1)) [F B''] + (-4*D*(D - 1)) [y F B''] + (16*(D - 1)) [y F' B''] + (-4*(D - 1)) [y^2 F' B''] + (-(D - 1)*(D**2 - D + 4)) I[F B''] + (-8*D*(D - 1)) I[F B^(3)] + (4*D*(D - 1)) I[y F B^(3)] + ((D - 1)*(D + 1)*(D + 2)) I^2[F B^(3)]
+--- literal comparisons
+   f_eps1(1A): derived = printed ? True
+   f_zeta(1A): derived = printed ? True
+   f_eps1(7A): derived = printed ? True
+   f_zeta(7A): derived = printed ? True
+   (129) eps1 coefficient: derived(table conv.) = printed ? True ;  = -printed ? False
+   (129) zeta coefficient: derived(table conv.) = printed ? True ;  = -printed ? False
+--- sequential pass: corrected_outputs()
+   convention: -iM~^2_3ptcross(normal) = +kappa*kappa~ sum_op op[f_op]; kappa*kappa~ = (D-2)kappa^2/(8(D-1))
+   rows 1A (header 4):
+      eps1  : (4*(D - 1)) [F A'] + (-8*D) I[F A''] + (4*(D + 1)) I^2[F A^(3)]
+      zeta  : (2) I^2[F A''] + (-2) I^3[F A^(3)]
+   rows 7A (header -4):
+      eps1  : (4) [F A'] + (-4*(D + 2)) I[F A''] + (4*(D + 1)) I^2[F A^(3)]
+      zeta  : (2) I^2[F A''] + (-2) I^3[F A^(3)]
+   rows 2A (header -4):
+      delta : (-1) I^2[F A''] + (1) I^3[F A^(3)]
+      zeta  : (2) I^2[F A''] + (-2) I^3[F A^(3)] + ((D - 2)/2) I^3[F A''] + (-(D - 2)/2) I^4[F A^(3)]
+      eps3  : (2 - D) I[y F A''] + (2 - D) I^2[F A''] + (D - 2) I^2[y F A^(3)] + (2*(D - 2)) I^3[F A^(3)]
+      eps1  : (4) [F A'] + (-16) I[F A''] + (12) I^2[F A^(3)] + (-(D - 2)*(D - 1)) I^2[F A''] + ((D - 2)*(D - 1)) I^3[F A^(3)]
+      eps2  : (-4) [F A'] + (2) [y F A'] + (-2) I[F A'] + (12) I[F A''] + (-6) I[y F A''] + (-2) I^2[F A''] + (-8) I^2[F A^(3)] + (4) I^2[y F A^(3)] + (6) I^3[F A^(3)]
+   rows B (header 4):
+      gamma1: (8*D*(D - 1)) [F B''] + (2*(D - 1)) [F B'] + (-2*(D - 1)*(D + 1)) [y F B''] + (-8*D*(D - 1)) I[F B^(3)] + (-(D - 1)*(D**2 + D + 2)) I[F B''] + (2*(D - 1)*(D + 1)) I[y F B^(3)] + ((D - 1)*(D + 1)*(D + 2)) I^2[F B^(3)]
+      gamma3: (4*(D - 1)) [y F' B'']
+      delta : (-2) I^2[F B''] + (2) I^3[F B^(3)]
+      eps1  : (D + 3) I[F B'] + (-4*(D - 2)) I[F B''] + (D - 7) I[y F B''] + (-(D**2 + 5*D + 26)/2) I^2[F B''] + (4*(D - 2)) I^2[F B^(3)] + (7 - D) I^2[y F B^(3)] + (D**2 - D + 18) I^3[F B^(3)]
+      eps2  : (-4) I[y F B''] + (-4) I^2[F B''] + (4) I^2[y F B^(3)] + (8) I^3[F B^(3)]
+      eps3  : (-2) [y^2 F B''] + (-2*(D - 2)) I[y F B''] + (2) I[y^2 F B^(3)] + (-2*(D - 2)) I^2[F B''] + (2*D) I^2[y F B^(3)] + (4*(D - 1)) I^3[F B^(3)]
+      zeta  : (4) I^2[F B''] + (-1) I^2[F B'] + (-4) I^3[F B^(3)] + ((D + 6)/2) I^3[F B''] + (-3*(D + 2)/4) I^4[F B^(3)]
+runtime 6.1 s

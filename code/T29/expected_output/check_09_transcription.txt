@@ -1,0 +1,14 @@
+   T28 S1 (box2): stored Delta_c1               corrected_inputs Delta_c1               True
+   T28 S2 (H2box): stored 2*Delta_c1 + Delta_c2  corrected_inputs 2*Delta_c1 + Delta_c2  True
+   T28 S3 (H4): stored Delta_c3               corrected_inputs Delta_c3               True
+   T28 S4 (lap): stored Delta_c4               corrected_inputs Delta_c4               True
+   T28 S5 (d0box): stored 4*Delta_c1             corrected_inputs 4*Delta_c1             True
+   T28 S6 (d0): stored 2*Delta_c2             corrected_inputs 2*Delta_c2             True
+   T28 finite local bracket: {'H2Box_L': 0, 'H3d0': 0, 'H3d0_L': 0, 'H4': 2, 'H4_L': 0, 'H2Lap_L': 0} ; corrected_inputs: constant 2, local_B = {}  -> True
+   T10 renormalized family at D = 4: [Delta_c1, 2*Delta_c1 + Delta_c2, Delta_c3, Delta_c4, 4*Delta_c1, 2*Delta_c2] -> equals corrected_inputs Delta c part: True
+   T03 4-point coefficient: stored 2, corrected_inputs 2 -> True
+   T25 R2 finite d7, d9 (units 1/(4 pi)^2): stored -> 25/216, 25/54 ; corrected_inputs 25/216, 25/54 -> True
+   T01 hand-off: mode_operator_rescaled_D4    = (d_t^2 + H d_t + k^2/a^2) u~_1 = -a^{-2} int d eta' u~_0 int d^3x' M~^2_1 e^{ik.(x'-x)}
+                 mode_operator_physical_D4    = (d_t^2 + 3H d_t + 2H^2 + k^2/a^2) u_1 = -a^{-4} int d eta' u_0 int d^3x' M^2_1 e^{ik.(x'-x)}
+   T29 derived friction coefficient c = 1; consistent with T01: True
+ALL TRANSCRIPTIONS CONFIRMED

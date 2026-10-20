@@ -1,0 +1,30 @@
+check_11: transcription of the upstream corrected outputs (read only)
+(a) T23 kinetic S1 (a^2 Box^2): T and s OK
+(a) T23 kinetic S2 (H^2 a^2 Box): T and s OK
+(a) T23 kinetic S3 (H^4 a^2): T and s OK
+(a) T23 kinetic S4 (H^2 Lap): T and s OK
+(a) T23 kinetic S5 (H a d0 Box): T and s OK
+(a) T23 kinetic S6 (H^3 a d0): T and s OK
+(b) T25 cross R3 S1: bracket and share OK
+(b) T25 cross R3 S2: bracket and share OK
+(b) T25 cross R3 S3: bracket and share OK
+(b) T25 cross R3 S4: bracket and share OK
+(b) T25 cross R3 S5: bracket and share OK
+(b) T25 cross R3 S6: bracket and share OK
+(b) T25 cross R3 S7: bracket and share OK
+(b) T25 cross R3 S8: bracket and share OK
+(b) T25 cross R3 S9: bracket and share OK
+(b) T25 cross R2 S1: bracket and share OK
+(b) T25 cross R2 S2: bracket and share OK
+(b) T25 cross R2 S3: bracket and share OK
+(b) T25 cross R2 S4: bracket and share OK
+(b) T25 cross R2 S5: bracket and share OK
+(b) T25 cross R2 S6: bracket and share OK
+(b) T25 cross R2 S7: bracket and share OK
+(b) T25 cross R2 S8: bracket and share OK
+(b) T25 cross R2 S9: bracket and share OK
+(c) T24 corrected Table VI (R), 15 rows: OK
+(d) T26 corrected Table X R2        17 rows: OK
+(d) T26 corrected Table X R3         6 rows: OK
+(d) T26 corrected Table X canonical  4 rows: OK
+ALL TRANSCRIPTIONS OK: True

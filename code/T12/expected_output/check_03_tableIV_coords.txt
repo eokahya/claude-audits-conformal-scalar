@@ -1,0 +1,19 @@
+== Global pointwise test at D = 4 (30 digits); residual = LHS - RHS ==
+  point 0: H=13/10, eta=-5/4, eta'=-9/2, r=109/20, y=3.4026667
+     corrected V5  | corrected V5 rows             : LHS =   3.3280069439e-31, residual =   4.68386e-31,  relative = 1.41
+     corrected V5  | printed Table IV              : LHS =   3.3280069439e-31, residual =      -1.06718,  relative = 3.21e+30
+     corrected V5b | V5b rows                      : LHS =  1.84889274661e-31, residual =   6.16298e-31,  relative = 3.33
+     printed       | printed-input rows (recomposed): LHS =      1.16875943886, residual =   1.97215e-31,  relative = 1.69e-31
+     printed       | printed Table IV              : LHS =      1.16875943886, residual =      0.101574,  relative = 0.0869
+  point 1: H=7/10, eta=-1, eta'=-4, r=16/5, y=0.31000000
+     corrected V5  | corrected V5 rows             : LHS = -1.05013163703e-25, residual =   1.31977e-23,  relative = 126.0
+     corrected V5  | printed Table IV              : LHS = -1.05013163703e-25, residual =      -44770.0,  relative = 4.26e+29
+     corrected V5b | V5b rows                      : LHS =  -1.2440020931e-25, residual =  -1.63255e-23,  relative = 131.0
+     printed       | printed-input rows (recomposed): LHS =      44843.2910236, residual =   1.29829e-23,  relative = 2.9e-28
+     printed       | printed Table IV              : LHS =      44843.2910236, residual =       73.2749,  relative = 0.00163
+  point 2: H=3/2, eta=-3/2, eta'=-7/2, r=21/5, y=2.5980952
+     corrected V5  | corrected V5 rows             : LHS =  1.84889274661e-31, residual =  -2.21867e-31,  relative = 1.2
+     corrected V5  | printed Table IV              : LHS =  1.84889274661e-31, residual =      -1.40848,  relative = 7.62e+30
+     corrected V5b | V5b rows                      : LHS = -6.16297582204e-32, residual =    1.2326e-31,  relative = 2.0
+     printed       | printed-input rows (recomposed): LHS =      1.49289862704, residual =  -7.88861e-31,  relative = 5.28e-31
+     printed       | printed Table IV              : LHS =      1.49289862704, residual =     0.0844144,  relative = 0.0565

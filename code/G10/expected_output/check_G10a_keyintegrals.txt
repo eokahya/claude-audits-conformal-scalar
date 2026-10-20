@@ -1,0 +1,79 @@
+== (a1) route L (exact light-cone) vs route K (prior KW08 engine via (45)-(46)), through a^-3 ==
+  K=1 1/x     L - K = 0
+  K=1 ln x/x  L - K = 0
+  K=1 ln x    L - K = 0
+  K=1 ln^2 x  L - K = 0
+  K=2 1/x     L - K = 0
+  K=2 ln x/x  L - K = 0
+  K=2 ln x    L - K = 0
+  K=2 ln^2 x  L - K = 0
+  K=3 1/x     L - K = 0
+  K=3 ln x/x  L - K = 0
+  K=3 ln x    L - K = 0
+  K=3 ln^2 x  L - K = 0
+  K=4 1/x     L - K = 0
+  K=4 ln x/x  L - K = 0
+  K=4 ln x    L - K = 0
+  K=4 ln^2 x  L - K = 0
+
+== (a2) route L vs printed Tables IV-VII (retained terms; first omitted term vs printed O(.)) ==
+  Table IV   1/x     retained terms correct: True;  first omitted: a**(-2) ;  printed O(a^-2 ln^0 a): as printed
+  Table IV   ln x/x  retained terms correct: True;  first omitted: (La - 1)/a**2 ;  printed O(a^-2 ln^1 a): as printed
+  Table IV   ln x    retained terms correct: True;  first omitted: 1/(2*a**2) ;  printed O(a^-2 ln^0 a): as printed
+  Table IV   ln^2 x  retained terms correct: True;  first omitted: (La - 2)/a**2 ;  printed O(a^-2 ln^0 a): UNDERSTATED (one more ln a)
+  Table V    1/x     retained terms correct: True;  first omitted: (La + 1)/a**2 ;  printed O(a^-2 ln^0 a): UNDERSTATED (one more ln a)
+  Table V    ln x/x  retained terms correct: True;  first omitted: (3*La**2 - 2*pi**2 - 6)/(6*a**2) ;  printed O(a^-2 ln^1 a): UNDERSTATED (one more ln a)
+  Table V    ln x    retained terms correct: True;  first omitted: (2*La + 1)/(4*a**2) ;  printed O(a^-2 ln^0 a): UNDERSTATED (one more ln a)
+  Table V    ln^2 x  retained terms correct: True;  first omitted: (6*La**2 - 12*La - 4*pi**2 + 3)/(12*a**2) ;  printed O(a^-2 ln^1 a): UNDERSTATED (one more ln a)
+  Table VI   1/x     retained terms correct: True;  first omitted: -1/a**2 ;  printed O(a^-2 ln^0 a): as printed
+  Table VI   ln x/x  retained terms correct: True;  first omitted: -(La + 1)/a**2 ;  printed O(a^-2 ln^1 a): as printed
+  Table VI   ln x    retained terms correct: True;  first omitted: -1/(2*a**2) ;  printed O(a^-2 ln^0 a): as printed
+  Table VI   ln^2 x  retained terms correct: True;  first omitted: -La/a**2 ;  printed O(a^-2 ln^1 a): as printed
+  Table VII  1/x     retained terms correct: True;  first omitted: 1/a ;  printed O(a^-1 ln^0 a): as printed
+  Table VII  ln x/x  retained terms correct: True;  first omitted: (La - 1)/a ;  printed O(a^-1 ln^0 a): UNDERSTATED (one more ln a)
+  Table VII  ln x    retained terms correct: True;  first omitted: 1/(2*a) ;  printed O(a^-1 ln^0 a): as printed
+  Table VII  ln^2 x  retained terms correct: True;  first omitted: (La - 1)/a ;  printed O(a^-1 ln^1 a): as printed
+  understated remainders: [('IV', 'ln^2 x'), ('V', '1/x'), ('V', 'ln x/x'), ('V', 'ln x'), ('V', 'ln^2 x'), ('VII', 'ln x/x')]
+
+== (a3) route Q (numerical contour quadrature) vs exact closed forms (route L) and the print ==
+  a= 50 K=1 1/x     quad = -9.60400000000000e-03  exact = -9.60400000000000e-03  rel.diff = 1.8e-16  (exact - printed =  3.960e-04; Im exact = 0e+00)
+  a= 50 K=1 ln x/x  quad = -1.29926634339987e-02  exact = -1.29926634339987e-02  rel.diff = 1.3e-16  (exact - printed =  1.128e-03; Im exact = 0e+00)
+  a= 50 K=1 ln x    quad =  5.07478950804372e-02  exact =  5.07478950804372e-02  rel.diff = 1.4e-16  (exact - printed =  1.923e-04; Im exact = 0e+00)
+  a= 50 K=1 ln^2 x  quad =  8.79597850154235e-02  exact =  8.79597850154236e-02  rel.diff = 3.2e-16  (exact - printed =  7.441e-04; Im exact = 0e+00)
+  a= 50 K=2 1/x     quad = -1.80351907978287e-02  exact = -1.80351907978287e-02  rel.diff = 1.9e-16  (exact - printed =  1.965e-03; Im exact = 0e+00)
+  a= 50 K=2 ln x/x  quad = -1.68875957169800e-02  exact = -1.68875957169800e-02  rel.diff = 0.0e+00  (exact - printed =  1.353e-03; Im exact = 0e+00)
+  a= 50 K=2 ln x    quad =  7.42170712677523e-02  exact =  7.42170712677523e-02  rel.diff = 3.7e-16  (exact - printed =  8.837e-04; Im exact = 0e+00)
+  a= 50 K=2 ln^2 x  quad =  1.06281376720647e-01  exact =  1.06281376720647e-01  rel.diff = 3.9e-16  (exact - printed =  2.958e-04; Im exact = 0e+00)
+  a= 50 K=3 1/x     quad = -5.86404601085629e-02  exact = -5.86404601085629e-02  rel.diff = 1.2e-16  (exact - printed = -4.000e-04; Im exact = 0e+00)
+  a= 50 K=3 ln x/x  quad =  7.27825165129851e-03  exact =  7.27825165129851e-03  rel.diff = 1.2e-16  (exact - printed = -1.961e-03; Im exact = 0e+00)
+  a= 50 K=3 ln x    quad =  1.32347103279052e-01  exact =  1.32347103279052e-01  rel.diff = 2.1e-16  (exact - printed = -1.993e-04; Im exact = 0e+00)
+  a= 50 K=3 ln^2 x  quad =  1.04466887107695e-01  exact =  1.04466887107695e-01  rel.diff = 5.3e-16  (exact - printed = -1.558e-03; Im exact = 0e+00)
+  a= 50 K=4 1/x     quad = -4.80200000000000e-01  exact = -4.80200000000000e-01  rel.diff = 0.0e+00  (exact - printed =  1.980e-02; Im exact = 0e+00)
+  a= 50 K=4 ln x/x  quad =  8.07360735615223e-01  exact =  8.07360735615223e-01  rel.diff = 1.4e-16  (exact - printed =  5.736e-02; Im exact = 0e+00)
+  a= 50 K=4 ln x    quad =  3.56348723126913e-01  exact =  3.56348723126913e-01  rel.diff = 1.6e-16  (exact - printed =  9.900e-03; Im exact = 0e+00)
+  a= 50 K=4 ln^2 x  quad = -2.15759783310111e-01  exact = -2.15759783310111e-01  rel.diff = 5.1e-16  (exact - printed =  5.756e-02; Im exact = 0e+00)
+  a=400 K=1 1/x     quad = -1.24375781250000e-03  exact = -1.24375781250000e-03  rel.diff = 0.0e+00  (exact - printed =  6.242e-06; Im exact = 0e+00)
+  a=400 K=1 ln x/x  quad = -4.33323935282012e-03  exact = -4.33323935282012e-03  rel.diff = 2.0e-16  (exact - printed =  3.109e-05; Im exact = 0e+00)
+  a=400 K=1 ln x    quad =  5.49336601784777e-02  exact =  5.49336601784777e-02  rel.diff = 5.1e-16  (exact - printed =  3.105e-06; Im exact = 0e+00)
+  a=400 K=1 ln^2 x  quad =  3.28045460836258e-01  exact =  3.28045460836258e-01  rel.diff = 3.4e-16  (exact - printed =  2.484e-05; Im exact = 0e+00)
+  a=400 K=2 1/x     quad = -2.45630334658058e-03  exact = -2.45630334658057e-03  rel.diff = 1.8e-16  (exact - printed =  4.370e-05; Im exact = 0e+00)
+  a=400 K=2 ln x/x  quad = -7.39327726390455e-03  exact = -7.39327726390455e-03  rel.diff = 1.2e-16  (exact - printed =  8.538e-05; Im exact = 0e+00)
+  a=400 K=2 ln x    quad =  8.21036217642097e-02  exact =  8.21036217642097e-02  rel.diff = 3.4e-16  (exact - printed =  2.029e-05; Im exact = 0e+00)
+  a=400 K=2 ln^2 x  quad =  4.63376761310334e-01  exact =  4.63376761310334e-01  rel.diff = 3.6e-16  (exact - printed =  5.578e-05; Im exact = 0e+00)
+  a=400 K=3 1/x     quad = -1.24849113677700e-02  exact = -1.24849113677700e-02  rel.diff = 1.4e-16  (exact - printed = -6.250e-06; Im exact = 0e+00)
+  a=400 K=3 ln x/x  quad = -1.42337550408589e-02  exact = -1.42337550408589e-02  rel.diff = 1.2e-16  (exact - printed = -4.369e-05; Im exact = 0e+00)
+  a=400 K=3 ln x    quad =  1.59799212284865e-01  exact =  1.59799212284865e-01  rel.diff = 3.5e-16  (exact - printed = -3.124e-06; Im exact = 0e+00)
+  a=400 K=3 ln^2 x  quad =  7.62580133462920e-01  exact =  7.62580133462920e-01  rel.diff = 2.9e-16  (exact - printed = -3.743e-05; Im exact = 0e+00)
+  a=400 K=4 1/x     quad = -4.97503125000000e-01  exact = -4.97503125000000e-01  rel.diff = 1.1e-16  (exact - printed =  2.497e-03; Im exact = 0e+00)
+  a=400 K=4 ln x/x  quad =  7.62458380752652e-01  exact =  7.62458380752652e-01  rel.diff = 0.0e+00  (exact - printed =  1.246e-02; Im exact = 0e+00)
+  a=400 K=4 ln x    quad =  6.94270307330497e-01  exact =  6.94270307330497e-01  rel.diff = 1.6e-16  (exact - printed =  1.248e-03; Im exact = 0e+00)
+  a=400 K=4 ln^2 x  quad =  1.32303377446994e+00  exact =  1.32303377446994e+00  rel.diff = 5.0e-16  (exact - printed =  1.246e-02; Im exact = 0e+00)
+  worst relative difference quad/exact: 5.31e-16
+
+== (a4) exact closed forms (route L), a few, for the record ==
+  S_1[1/x] = (-a**2 + 2*a - 1)/(2*a**3)
+  S_2[1/x] = (-a + log(a) + 1)/a**2
+  S_2[ln x] = (a*(a**2 - 6*a + 6*log(a) + 3) + 2)/(12*a**3)
+  S_2[ln x/x] = (-12*a*log((a - 1)/a) + 18*a + 3*log(a)**2 - log(a**(6*a)) + 12*log((a - 1)/a) + 12*polylog(2, 1/a) - 2*pi**2 - 18)/(6*a**2)
+
+G10a: ALL CHECKS PASSED

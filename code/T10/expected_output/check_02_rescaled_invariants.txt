@@ -1,0 +1,41 @@
+== (a) conformal identity and power rule (symbolic D, n) ==
+  a^s (Box - xi R)(a^-s F) - a^-2 d^2 F = 0 : True
+  Box(a^n F) - a^n[Box - 2nH a^-1 d0 - n(n+D-1)H^2]F = 0 : True
+
+== (b) closed forms (symbolic D, from derived.assemble) ==
+  J1 = 1/2 a^-2 (d^2 pt)^2 (exact)                                               True
+  I1 = 1/2 a^-2 (d^2 pt + xiR a^2 pt)^2 (exact)                                  True
+  I2 = -1/2 H^2 (d pt)^2 - s H^3 a pt d0 pt + 1/2 s^2 H^4 a^2 pt^2 (exact)       True
+  I2 - [-1/2 H^2 (d pt)^2 + 1/2 s(s+1) H^4 a^2 pt^2] = -d0(1/2 s H^3 a pt^2)     True
+  I3 = 1/2 H^4 a^2 pt^2 (exact)                                                  True
+  N1 = 1/2 a^-2 (d^2 pt + xiR a^2 pt) Lap pt (exact)                             True
+  N2 = 1/2 a^-2 (Lap pt)^2 (exact)                                               True
+  N3 = -1/2 H^2 grad pt . grad pt (exact)                                        True
+  P1 = J1 + (D-1)(D-2) P2 - D(D-2) P4 + d0(J^0) + d_i(J^i)                       True
+  ...and re-verified at D = 4, 5, 6 with numerical exponents:
+    D=4: J1, I1, I2 (mod d0), I3, N3 closed forms: [True, True, True, True, True]
+    D=5: J1, I1, I2 (mod d0), I3, N3 closed forms: [True, True, True, True, True]
+    D=6: J1, I1, I2 (mod d0), I3, N3 closed forms: [True, True, True, True, True]
+
+== (c) printed Lagrangians against the images (Euler-Lagrange operators, symbolic D) ==
+  V(P1) - V(I1) = H^2 a^2 Box: (D - 2)**2/2, H^4 a^2: -D**2*(D - 2)**2/16, H^2 Lap: -D*(D - 2), H^3 a d0: (D - 2)**3/2
+  = 1/2(D-2)^2 V(P2) - D(D-2) V(P4) - D^2(D-2)^2/16 V(P3): True
+  V(P2) = V(I2) - D(D-2)/4 V(I3): True
+  V(P3) = V(I3): True    V(P4) = V(N3): True
+  coefficient map (printed basis -> invariant basis I1, I2, I3 and noninvariant N3):
+     coefficient of I1 : c1
+     coefficient of I2 : (D**2*c1 - 4*D*c1 + 4*c1 + 2*c2)/2
+     coefficient of I3 : -(3*D**4*c1 - 16*D**3*c1 + 28*D**2*c1 + 4*D**2*c2 - 16*D*c1 - 8*D*c2 - 16*c3)/16
+     coefficient of N3 : -D**2*c1 + 2*D*c1 + c4
+  D = 4: I1 = 1/2 a^2 (Box pt + 2 H a^-1 d0 pt + 2 H^2 pt)^2 exactly: True
+
+== (d) isometry test at D = 4 (physical field varphi; Killing vectors of g^ = a^2 eta) ==
+  I1 = 1/2 a^4 (Box varphi)^2            translation: True  rotation: True  dilatation: True  spatial: True
+  I2 = -1/2 H^2 a^2 eta dvarphi dvarphi  translation: True  rotation: True  dilatation: True  spatial: True
+  I3 = 1/2 H^4 a^4 varphi^2              translation: True  rotation: True  dilatation: True  spatial: True
+  N3 = -1/2 H^2 a^2 (grad varphi)^2      translation: True  rotation: True  dilatation: True  spatial: False
+  printed P1 (phi~ = a varphi)           translation: True  rotation: True  dilatation: True  spatial: False
+  printed P2 (phi~ = a varphi)           translation: True  rotation: True  dilatation: True  spatial: True
+  printed P3 (phi~ = a varphi)           translation: True  rotation: True  dilatation: True  spatial: True
+  printed P4 (phi~ = a varphi)           translation: True  rotation: True  dilatation: True  spatial: False
+  printed P1 + D(D-2) P4 = P1 + 8 P4     translation: True  rotation: True  dilatation: True  spatial: True

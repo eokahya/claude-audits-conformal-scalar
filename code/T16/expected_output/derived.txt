@@ -1,0 +1,14 @@
+derived.py: coefficients of the unit brackets in (62): {1: -1, 2: (D - 1)/(D - 3), 34: -1, 5: 1, 67: 1, 8: 1, 9: -(2*D - 4)/(D - 3)}
+  unit 1: operators ['eps1', 'zeta']
+  unit 2: operators ['alpha', 'beta2', 'delta', 'eps1', 'eps2', 'eps3', 'gamma1', 'gamma2', 'gamma3', 'zeta']
+  unit 34: operators ['delta', 'eps1', 'eps2', 'eps3', 'zeta']
+  unit 5: operators ['beta2', 'delta', 'eps1', 'eps2', 'eps3', 'gamma1', 'gamma2', 'gamma3', 'zeta']
+  unit 67: operators ['delta', 'eps1', 'eps2', 'eps3', 'zeta']
+  unit 8: operators ['eps1', 'eps2', 'eps3', 'zeta']
+  unit 9: operators ['alpha', 'beta2', 'delta', 'eps1', 'eps2', 'eps3', 'gamma1', 'gamma2', 'gamma3', 'zeta']
+Header convention implied by (62): f_X = C_A f_X(A) + [unit-coefficient A terms] + f_X(B) - C_C f_X(C)
+  C-row multiplier (c_9 / C_C) = -1
+  overall: -iM^2_3ptK(normal) = +kappa^2 * sum_X X[f_X]   (printed (103): -kappa^2)
+Sequential pass: local addition (units i kappa^2 k) to sum_X X[f_X] under reading R:
+  H^2 a^2 delta coefficient 2 m X = D*(D - 2)*(2*D + Pc*(D - 3)**2*(D - 1) - 6)/(2*(D - 3)**3) ;  Lap delta coefficient = 1/(D - 2) ;  X = Pc*(D - 1)/(D - 3) + 2/(D - 3)**2
+  at D = 4 + e:  2 m X = 10 + 24/e

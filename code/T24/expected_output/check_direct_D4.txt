@@ -1,0 +1,87 @@
+== (0) calculus sanity ==
+  Box f(y) = Bop f : True    Lap f(y) = p P f + s Q f : True
+
+== (1) direct kernel of B (62) at D = 4, x != x' (units kappa^2 H^8/(4pi)^4 (aa')) ==
+  normal part with A = 4/y - 2 ln(y/4) - 1 + cA:
+      Phi_pp = 384/Y**3 + 768/Y**4;
+            Phi_ps = -384/Y**3 + 1152/Y**4;
+            Phi_ss = -768/Y**4
+  cA drops out: True   antisymmetric part: (0, 0)
+  logarithm part (k ln(aa') in terms 1-4):
+      Phi_pp = -768/Y**3 + 3072/Y**4;
+            Phi_ps = 384/Y**3 - 3072/Y**4;
+            Phi_ss = 768/Y**4
+  ln(aa') cancels (no Lu, Lv left): True   antisym: (0, 0)
+  TOTAL direct kernel:
+      Phi_pp = -384/Y**3 + 3840/Y**4;
+            Phi_ps = -1920/Y**4;
+            Phi_ss = 0
+  equal to derived.PHI_CORR (closed form): True
+  closed form: -iM~^2_kin|_{x != x', D=4} = -(kappa^2 H^8/(4 pi)^4) [ 384 (aa')^3/y^3 + 1920 (aa')^2 (a-a')^2/y^4 ] = -(kappa^2 H^2/(4 pi)^4) [ 384/Dx^6 + 1920 Deta^2/Dx^8 ],  Dx^2 = |x-x'|^2 - Deta^2
+
+== (2) Table I versus the direct logarithm part ==
+  corrected Table I (T15) equal to direct log part: True
+  printed Table I minus direct log part:
+      Phi_pp = Lu*(-102/Y + 240/Y**2 - 1344/Y**3 + 3840/Y**4 - 12288/Y**5) + Lv*(-102/Y + 240/Y**2 - 1344/Y**3 + 3840/Y**4 - 12288/Y**5) - 168/Y + 12/Y**2 + 1344/Y**3 - 2688/Y**4;
+            Phi_ps = Lu*(60/Y**2 - 192/Y**3 - 1536/Y**4 + 12288/Y**5) + Lv*(60/Y**2 - 192/Y**3 - 1536/Y**4 + 12288/Y**5) - 96/Y**2 - 288/Y**3 + 2688/Y**4;
+            Phi_ss = Lu*(384/Y**3 - 192/Y**4 - 3072/Y**5) + Lv*(384/Y**3 - 192/Y**4 - 3072/Y**5) - 192/Y**3 - 672/Y**4
+
+== (3) complete D = 4 coefficient functions (T16 rows) versus the direct normal part ==
+  sum_X X[f_X complete] equal to direct normal part (cA arbitrary): True
+  terms outside the Totals format (units N^2): {'delta': 6*log(Y), 'eps2': 6, 'eps3': 12, 'zeta': -8*log(Y)}
+  their image (missing from any table built from the Totals format):
+      Phi_pp = -32/Y**2 - 512/Y**3 + 3072/Y**4;
+            Phi_ps = 48/Y**2 - 128/Y**3 - 3072/Y**4;
+            Phi_ss = 192/Y**3 + 768/Y**4
+  image equal to that of delta[6 ln y] + zeta[-8 ln y] alone: True
+  Totals format + image of the remainder = direct normal part: True
+  Totals-format parts equal to the T17 corrected Totals (cA = 0): True
+
+== (4) corrected Table VI versus the direct kernel ==
+  corrected Table VI (representation R) equal to direct kernel: True
+  same without the dropped y^0 logarithms equal to direct kernel: False
+    missing part (direct - table):
+      Phi_pp = -32/Y**2 - 512/Y**3 + 3072/Y**4;
+            Phi_ps = 48/Y**2 - 128/Y**3 - 3072/Y**4;
+            Phi_ss = 192/Y**3 + 768/Y**4
+  canonical localized representation (no nabla^2 rows) equal to direct kernel: True
+
+== (5) printed Table VI versus the direct kernel ==
+  printed Table VI minus direct kernel (Lu, Lv = ln a, ln a'):
+      Phi_pp = LYs*(32/(3*Y) + 256/(3*Y**2) - 2048/(3*Y**3)) + Lu*(-102/Y + 240/Y**2 - 1344/Y**3 + 3840/Y**4 - 12288/Y**5) + Lv*(-102/Y + 240/Y**2 - 1344/Y**3 + 3840/Y**4 - 12288/Y**5) - 208/Y - 64*log(2)/(3*Y) - 2300/(3*Y**2) - 512*log(2)/(3*Y**2) + 4096*log(2)/(3*Y**3) + 6656/(3*Y**3) - 14976/Y**4 + 36864/Y**5;
+            Phi_ps = 1024*LYs/(3*Y**3) + Lu*(60/Y**2 - 192/Y**3 - 1536/Y**4 + 12288/Y**5) + Lv*(60/Y**2 - 192/Y**3 - 1536/Y**4 + 12288/Y**5) - 22/Y - 292/(3*Y**2) - 2048*log(2)/(3*Y**3) + 3840/Y**4 - 34816/Y**5;
+            Phi_ss = Lu*(384/Y**3 - 192/Y**4 - 3072/Y**5) + Lv*(384/Y**3 - 192/Y**4 - 3072/Y**5) - 592/(3*Y**3) + 1504/Y**4 + 8192/Y**5
+  canonical image of the 'new' component:
+      Phi_pp = LYs*(32/(3*Y) + 256/(3*Y**2) - 2048/(3*Y**3)) - 40/Y - 64*log(2)/(3*Y) - 1312/(3*Y**2) - 512*log(2)/(3*Y**2) + 4096*log(2)/(3*Y**3) + 1280/Y**3 - 12800/Y**4 + 40960/Y**5;
+            Phi_ps = 1024*LYs/(3*Y**3) - 28/Y + 48/Y**2 - 2048*log(2)/(3*Y**3) + 256/(3*Y**3) + 2688/Y**4 - 38912/Y**5;
+            Phi_ss = 1536/Y**4 + 9216/Y**5
+  canonical image of the 'inherited' component:
+      Phi_pp = Lu*(-102/Y + 240/Y**2 - 1344/Y**3 + 3840/Y**4 - 12288/Y**5) + Lv*(-102/Y + 240/Y**2 - 1344/Y**3 + 3840/Y**4 - 12288/Y**5) - 168/Y - 1084/(3*Y**2) + 1280/(3*Y**3) + 896/Y**4 - 4096/Y**5;
+            Phi_ps = Lu*(60/Y**2 - 192/Y**3 - 1536/Y**4 + 12288/Y**5) + Lv*(60/Y**2 - 192/Y**3 - 1536/Y**4 + 12288/Y**5) + 6/Y - 292/(3*Y**2) - 640/(3*Y**3) - 1920/Y**4 + 4096/Y**5;
+            Phi_ss = Lu*(384/Y**3 - 192/Y**4 - 3072/Y**5) + Lv*(384/Y**3 - 192/Y**4 - 3072/Y**5) - 16/(3*Y**3) + 736/Y**4 - 1024/Y**5
+  canonical image of the 'droppedlog' component:
+      Phi_pp = 32/Y**2 + 512/Y**3 - 3072/Y**4;
+            Phi_ps = -48/Y**2 + 128/Y**3 + 3072/Y**4;
+            Phi_ss = -192/Y**3 - 768/Y**4
+  sum of the three components equal to (printed - direct): True
+  each new assembly error is a nonzero kernel (canonical image nonzero):
+    row  2 (aa')^3 Box^2                     : nonzero = True
+    row  8 (aa')^2(a^2+a'^2) H^4             : nonzero = True
+    row  9 (aa')^2 H^2 Lap                   : nonzero = True
+    row 10 (aa')^2 Lap Box                   : nonzero = True
+    row 12 (aa')(a^2+a'^2) H^2 Lap           : nonzero = True
+    row 13 (aa')(a^2+a'^2) Lap Box           : nonzero = True
+    absent (aa')(a^2+a'^2) Lap Box^2/H^2     : nonzero = True
+    row 14 (aa') Lap^2                       : nonzero = True
+
+== (6) representation freedom ==
+  eps1[g] = gamma1[P g] + gamma2[Q g]  (any g, D = 4): True
+  canonical image of the nabla^2 rows of the corrected table (nonzero, so dropping them changes the kernel): True
+  its s-type components (Phi_ps, Phi_ss), which a late-time truncation to (aa')^2(a^2+a'^2) rows loses:
+      Phi_ps = 96/Y**3 - 2432/Y**4 ;  Phi_ss = 0
+
+== (7) flat-space limit ==
+  nine-term combination with all propagators flat vanishes at x != x': True
+  corrected (= direct) kernel, powers of H in conformal coordinates: {2: -384*(5*Deta**2 + Dx**2)/Dx**8}
+  printed Table VI, coefficients of H^n for n < 2 (must vanish):
+      H^0: -256*(8*Deta**2 + 5*Dx**2)/(Dx**10*p)

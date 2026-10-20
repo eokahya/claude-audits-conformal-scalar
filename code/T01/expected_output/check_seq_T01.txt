@@ -1,0 +1,54 @@
+== (P1) R~ and sqrt(-g~) R~ to O(kappa^2), pointwise, exact Fraction series ==
+  D=3 jet 0: O(1)=0 True; O(k)=R1 True; R~^(2)=derived(8 terms) True; (sqrt(-g)R)^(2)=derived(10 terms) True
+           printed (12) bracket == R~^(2): False;  == (sqrt(-g~)R~)^(2): True;  printed - R~^(2) == (1/2)(S10-S9) = (1/2) h R1: True (value -1651/100)
+  D=3 jet 1: O(1)=0 True; O(k)=R1 True; R~^(2)=derived(8 terms) True; (sqrt(-g)R)^(2)=derived(10 terms) True
+           printed (12) bracket == R~^(2): False;  == (sqrt(-g~)R~)^(2): True;  printed - R~^(2) == (1/2)(S10-S9) = (1/2) h R1: True (value -1/10)
+  D=4 jet 0: O(1)=0 True; O(k)=R1 True; R~^(2)=derived(8 terms) True; (sqrt(-g)R)^(2)=derived(10 terms) True
+           printed (12) bracket == R~^(2): False;  == (sqrt(-g~)R~)^(2): True;  printed - R~^(2) == (1/2)(S10-S9) = (1/2) h R1: True (value -623/900)
+  D=4 jet 1: O(1)=0 True; O(k)=R1 True; R~^(2)=derived(8 terms) True; (sqrt(-g)R)^(2)=derived(10 terms) True
+           printed (12) bracket == R~^(2): False;  == (sqrt(-g~)R~)^(2): True;  printed - R~^(2) == (1/2)(S10-S9) = (1/2) h R1: True (value -2257/800)
+  D=5 jet 0: O(1)=0 True; O(k)=R1 True; R~^(2)=derived(8 terms) True; (sqrt(-g)R)^(2)=derived(10 terms) True
+           printed (12) bracket == R~^(2): False;  == (sqrt(-g~)R~)^(2): True;  printed - R~^(2) == (1/2)(S10-S9) = (1/2) h R1: True (value -145883/3600)
+  D=5 jet 1: O(1)=0 True; O(k)=R1 True; R~^(2)=derived(8 terms) True; (sqrt(-g)R)^(2)=derived(10 terms) True
+           printed (12) bracket == R~^(2): False;  == (sqrt(-g~)R~)^(2): True;  printed - R~^(2) == (1/2)(S10-S9) = (1/2) h R1: True (value -4949/800)
+  fit of R~^(2) from 14 exact jets (D=4,5): rank 10, consistent True, solution ('-2', '1', '1', '3/4', '1', '-1', '-1/2', '-1/4', '0', '0'); equals hand derivation: True
+  fit of (sqrt(-g~)R~)^(2) from 14 exact jets (D=4,5): rank 10, consistent True, solution ('-2', '1', '1', '3/4', '1', '-1', '-1/2', '-1/4', '-1/2', '1/2'); equals hand derivation: True
+  validation, h_mn = sigma eta_mn (conformally flat): R = -(D-1)k d^2 sigma + k^2 (D-1)[2 sigma d^2 sigma + (6-D)/4 (d sigma)^2]
+    D=3: O(k) True, O(k^2) True
+    D=4: O(k) True, O(k^2) True
+    D=5: O(k) True, O(k^2) True
+
+== (P2) inverse metric and volume element (generic series, compared with A (10), A (11)) ==
+  A (10) coefficients (1, -1, +1): True;  A (11) coefficients (1, 1/2, 1/8, -1/4): True
+
+== (P3) Weyl identity A (8): obstructions at symbolic D ==
+  c_xi from the phi~ d phi~ . d ln Omega obstruction: [(2 - D)/(8*(D - 1))]; from the phi~^2 (d ln Omega)^2 one: [(2 - D)/(8*(D - 1))]
+  both equal -(D-2)/(8(D-1)) [A (3)]: True
+  coefficient of the total derivative d_mu[phi~^2 sqrt(-g~) g~^(mu nu) d_nu ln Omega]: (D - 2)/4  (expected (D-2)/4)
+
+== (P4) Weyl-mode tests (h_mn = sigma eta_mn) at symbolic D ==
+  (sqrt(-g~)R~)^(2) at h = sigma eta: -(D - 4)*(D - 1)/2 sigma d^2 sigma + -(D - 6)*(D - 1)/4 (d sigma)^2
+  direct Weyl formula, O(k^2): sigma d^2 sigma coeff -(D - 4)*(D - 1)/2, (d sigma)^2 coeff -(D - 6)*(D - 1)/4; agree: True
+  cubic: c = kappa*(D - 2)/4 (expected (D-2) kappa/4: True); leftover sigma (d phi)^2 = 0 (expected 0)
+  negative control, kinetic coupling kappa~ instead of kappa: leftover = kappa*(D - 2)*(7*D - 6)/(32*(D - 1))
+  quartic (P, X, Q): {'P': -(D - 4)*(D - 2)/16, 'X': -(D - 4)*(D - 2)/8, 'Q': -(D - 2)**2/32}  vs exp of (1+k sigma)^{(D-2)/4}: {'P': -(D - 4)*(D - 2)/16, 'X': -(D - 4)*(D - 2)/8, 'Q': -(D - 2)**2/32}  agree: True
+
+== (P5) finite-dimensional model for A (13), A (14) = B (13) ==
+  -iM^2 := d^2(i Gamma_1)/dPhi dPhi  ==  <i dS3 i dS3>_0 + <i d^2 S4>_0 : True
+  opposite convention (Gamma = S + 1/2 Phi M^2 Phi, i.e. +iM^2 = d^2 i Gamma_1) would need hess = -(diagrams): False
+  Gamma~[Phi~] = Gamma[L Phi~]  ->  M~^2 = L M^2 L : True
+
+== (P6) tree identity, printed curvature term, kernel map, mode operators ==
+  time part of [d(a^(D-2) d) - D(D-2)H^2 a^D/4](a^(1-D/2) f) - a^(D/2-1) d^2 f = 0  (symbolic D)
+  printed A (2)/B (1) curvature term -(1/6) R phi (no sqrt(-g)), D=4: residual = 2*H**2*(a - 1)*(a + 1)*(a**2 + 1)*f(a)/a
+  kernel term with M^2 = (aa')^(D/2-1) M~^2: M^2 phi' / (a^(D/2-1) M~^2 phi~') = 1
+  C (57): exponent of a in phi = a^(1-D/2) phi~ at D = 4: -1
+  rescaled: d^2 -> -a^2 [H*Derivative(ut(t), t) + k**2*ut(t)*exp(-2*H*t) + Derivative(ut(t), (t, 2))]
+  physical operator on u = ut/a equals a x rescaled operator on ut: True
+  physical: [d(a^2 d) - 2H^2 a^4] -> -a^4 [2*H**2*u(t) + 3*H*Derivative(u(t), t) + k**2*u(t)*exp(-2*H*t) + Derivative(u(t), (t, 2))]
+
+== (P7) A (1) ==
+  |u|^2 -> H**2/(2*k**3);  Delta_h^2 = (k^3/2pi^2) 64 pi G |u|^2 -> 16*G*H**2/pi
+  with |v|^2 -> H^2/(2k^3 eps): Delta_R^2 -> G*H**2/(pi*epsilon)
+
+total runtime 1.1 s

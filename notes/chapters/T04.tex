@@ -1,0 +1,816 @@
+% =====================================================================================
+% T04: Paper A: 3-point setup -- normalization, sign and graviton contraction
+% SEQUENTIAL PASS (uses the corrected outputs of T01, T02, T09, T10, T03, T13; ledger entries T01-1 ... T10-9,
+%                  T03-1 ... T03-6, T13-1 ... T13-7c).  Second run of the sequential pass (this version).
+% Paper A = arXiv:1409.7753v2 (PDF built 8 Nov 2018): Eqs. (13) p. 3, (22)-(26) p. 4, (27), (31)-(34) p. 5,
+%           (37)-(50) p. 6, (60)-(65) p. 8, (66)-(67) p. 9, (91) p. 10, (117)-(129) and Tables I-IV pp. 14-17,
+%           (134) p. 18, Tables VI-XIX pp. 21-27.   Paper B = arXiv:1704.05880v3, Eqs. (19)-(28) pp. 4-5.
+%           Paper C = arXiv:1708.01831v3, Table I p. 10 (propagation statement only); Erratum E item 3.
+% Code: code/T04/
+% =====================================================================================
+\providecommand{\TivR}{\mathcal{R}}
+\providecommand{\TivPi}{\Pi}
+\providecommand{\TivN}{\mathcal{N}}
+\providecommand{\Tivkt}{\tilde\kappa}
+\providecommand{\TivDcf}{i\Delta_{\rm cf}}
+\providecommand{\TivG}[2]{i\big[{}#1\Delta#2\big]}
+\providecommand{\Tivok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+\providecommand{\Tivno}{\textcolor{tagC}{\ensuremath{\times}}}
+\providecommand{\Tivcode}[1]{\texttt{code/T04/#1}}
+\providecommand{\TivMt}{\tilde M}
+\providecommand{\Tivmult}{\tfrac{H^{D-4}}{(4\pi)^{D/2}}\tfrac{\Gamma(D/2)}{(D-4)(D-3)}}
+
+\section{T04: Paper A: 3-point setup --- normalization, sign and graviton contraction}
+\label{sec:T04}
+
+\begin{discbox}[T04: summary of findings (sequential pass)]
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Ledger.} No ledger entry changes the value of a T04 input (Section~\ref{sec:T04-seq}). Four entries fix only how an
+input is read:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item T01-2c: the result is the rescaled-frame kernel \(\TivMt^2\) of \(\tilde\phi=a^{D/2-1}\varphi\).
+\item T01 (corrected output 4): the definition \eqA{13}; T01 already handed the exchange factor \(-4\Tivkt^2\) to T04.
+\item T02-2: \(A,B,C\) are functions of \(y\) with leading term \(F(y)\) only if \(\TivDcf\) means \(F(y)\) in \eqA{49}--\eqA{50}.
+\item T02-4: \(i\Delta_A=A(y)+k\ln(aa')\); the label of \eqA{64} is that inherited item.
+\end{itemize}
+The hand-off of T02 (``contact terms of \eqA{60}'') is ruled on here: they multiply \(F(y)\) and vanish in dimensional regularization.
+The entries T13-1 to T13-7c (Paper~B, kinetic 4-point part) touch no T04 input.
+\item \textbf{Result} (re-derived with the corrected inputs; unchanged from the first draft):
+\(-i\TivMt^2_{\rm 3pt}=-4\Tivkt^2\,\TivDcf\,\langle\TivR(x)\TivR(x')\rangle_0=-\xi^2\,\TivDcf\,\langle\tilde R^{(1)}\tilde R^{(1)\prime}\rangle_0\),
+\(\xi=\frac{D-2}{4(D-1)}\), with the seven coefficients \eqref{eq:T04-C7}.
+\item \textbf{Confirmed:} \eqA{23}--\eqA{25}; the structure, every sign and the sign relative to the definition of \eqA{26}; \eqA{27};
+every coefficient of the bracket of \eqA{60}; \eqA{61}; dropping \(k\ln(aa')\) (exact); \eqA{65}; the structures of \eqA{66};
+\(C_{1a},C_{2a},C_{3a},C_b,C_{2c}\); \eqA{134}; \eqB{24}--\eqB{25}.
+\item \textbf{New errors} (ledger labels T04-1 to T04-3):
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item T04-1 (substantive): the overall factor of \eqA{26} \(=\) \eqB{20}, repeated in \eqA{60}, \eqA{66}, \eqA{91}, is printed \(-\Tivkt^2\);
+it is \(-4\Tivkt^2=i\cdot i\cdot(2\Tivkt)^2\), from the paper's own factors 2 in \eqA{24}--\eqA{25}. The tables, the \(d_i\), the
+\(\frac{9i\kappa^2}{40}\) term and the nonlocal Table~IV carry the printed factor, so every conformal--conformal 3-point number of
+\PA{} is \(\frac14\) of its value relative to \eqA{59} and to \PB.
+\item T04-2 (typo): \(C_{1c}\) and \(C_{3c}\) of \eqA{67}. Correct: \(\frac{2(D-1)^2}{(D-3)(D-2)}\) and \(-\frac{2(D-1)}{(D-3)(D-2)}\). The appendix
+used the correct values.
+\item T04-3 (convention): the index placement in the middle bracket of \eqA{26} \(=\) \eqB{20}; exact for the propagator \eqA{42}--\eqA{46}.
+\end{itemize}
+\item \textbf{Inherited (not counted again):} the double meaning of \(\TivDcf\) (T02-2) and the label of \eqA{64} (T02-4).
+\item \textbf{Hand-offs:} to T11/T12, the sign bookkeeping of \eqA{123}: the table entries are coefficients of the bracket of \eqA{66}, so
+their multipliers are \(-4i\Tivkt^2\Tivmult\) (Tables I--III) and \(-4\Tivkt^2H^4/(4\pi)^4\) (Table~IV), whereas the captions, the
+\(\frac{9i\kappa^2}{40}\) term and ``\(+\)Table~IV'' carry \(+\Tivkt^2\). With this, the counterterm-independent \(H^3a\,\partial_0\delta^4\)
+residual of ledger T10-4 is \(X_6-2X_2=-\frac15\) (units \(i\kappa^2H^3a\,\partial_0\delta^4/16\pi^2\)) with the printed entries, and \(0\) with the
+\(\gamma_2\) entry corrected as in T10-5. To T28, T31, T32, G11, G12: Paper~C's Table~I is Paper~A's Table~IV row by row, with the same
+\(\Tivkt^2\) header (Erratum~E keeps it), so the factor reaches \PC\ unchanged. To T07 and T08, the title of Table~VIII and the \(C_{1a}\) in the
+\((1c)\) slot of Table~XV (confirmed on renders).
+\item \textbf{Re-check in this pass} (second run of the sequential pass, with T13 in the ledger): printed equations re-read from new renders;
+\eqA{60}\(\to\)\eqA{67}, \eqA{134}, the \(d_i\) relation and the Table~II \(\alpha\) entry redone by hand; the six unchanged scripts re-run one at a
+time (outputs byte-identical); \texttt{printed\_inputs.py}, \texttt{derived.py} and \texttt{check\_seq\_T04.py} extended (40 of 40 checks pass).
+\end{itemize}
+\end{discbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and scope}
+\label{sec:T04-goal}
+
+\paragraph{Goal.} Follow the path from the cubic conformal vertex to the seven structures of \eqA{66}. This covers:
+the vertex variations; the formal 3-point expression with its overall factor and sign; the contraction with the graviton
+propagator; the coefficients \eqA{67}; the fate of \(k\ln(aa')\) and of contact terms; and the flat-space structure \eqA{134}.
+
+\paragraph{Targets} \tP\ (never used as inputs; compared only in Section~\ref{sec:T04-comp}):
+\eqA{23}; \eqA{24}--\eqA{25}; \eqA{26}, including its overall factor and its sign relative to the definition; \eqA{27};
+\eqA{60}, every coefficient; \eqA{61}; \eqA{64}, including the fate of \(k\ln(aa')\) and of contact terms;
+\eqA{65}; \eqA{66}; \eqA{67}, all seven coefficients; \eqA{134}; and \PB{} \eqB{20}.
+All are from arXiv:1409.7753v2, pp.~4, 5, 8, 9, 18; \eqB{20} is from arXiv:1704.05880v3, p.~4.
+In the sequential pass every printed value quoted below was re-read from page renders (130--150\,dpi pages, 300\,dpi crops of \eqA{24}--\eqA{26},
+\eqA{60}, \eqA{63}--\eqA{67}, and a 400\,dpi crop of the Table~VIII title); the transcribed table totals are cross-checked by \eqA{125}--\eqA{127}.
+In its second run they were read again from fresh renders (150\,dpi: \PA{} pp.~3--6, 8--10, 14--18 and \PB{} pp.~4--5; 300\,dpi crops of
+\eqA{22}--\eqA{26}, \eqA{60}, \eqA{66}--\eqA{67}; 130\,dpi: \PC{} p.~10).
+
+\paragraph{Inputs (corrected inputs of the sequential pass).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ \eqA{13}: \(-iM^2_{\rm 3pt}(x;x')\equiv\big\langle i\frac{\delta S}{\delta\phi(x)}\,i\frac{\delta S}{\delta\phi(x')}\big\rangle_0\), read for
+the rescaled field (\eqA{16}; T01 corrected output~4; ledger T01-2c): \(\tilde g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}\),
+\(\tilde\phi=a^{D/2-1}\varphi\).
+\item \tP\ \eqA{22} with the definition of \(\Tivkt\) after \eqA{19}:
+\(\mathcal L_{\rm 3pt}=-\Tivkt\,\phi^2\big(-h^{,\mu}{}_{,\mu}+h^{\mu\nu}{}_{,\mu\nu}\big)\), \(\Tivkt\equiv\frac{D-2}{8(D-1)}\kappa\). T01 confirms it
+(corrected output~3; the linear term \(\kappa R_1\) of \(\sqrt{-\tilde g}\tilde R\) is not affected by ledger T01-1).
+\item \tP\ \eqA{31}--\eqA{34}, \eqA{41}--\eqA{50}: the background; \(\bar\eta_{\mu\nu}=\eta_{\mu\nu}+\delta^0_\mu\delta^0_\nu\); \(y(x;x')\);
+the decomposition \(i[{}_{\mu\nu}\Delta_{\rho\sigma}]=\sum_I[{}_{\mu\nu}T^I_{\rho\sigma}]\,i\Delta_I\) with \(T^A,T^B,T^C\) of \eqA{44}--\eqA{46}
+(T02: they invert \eqA{37}); \(i\Delta_A=A(y)+k\ln(aa')\) (ledger T02-4), \(i\Delta_B=B(y)\), \(i\Delta_C=C(y)\), with \(\TivDcf\to F(y)\)
+in \eqA{49}--\eqA{50} (ledger T02-2). Of \eqA{48}--\eqA{50} we use that \(A,B,C\) are functions of \(y\), their common leading term
+\(F(y)\), and (in the check of Section~\ref{sec:T04-66}) their \((4/y)^{D/2-2}\) terms.
+\item \tP\ \eqA{63}: \(\TivDcf=\frac{\Gamma(D/2-1)}{(4\pi)^{D/2}}\big(\frac{4}{\Delta x^2}\big)^{D/2-1}=(aa')^{D/2-1}F(y)\), with \(F\) the
+right-hand side of \eqA{34} (T02 corrected output~3).
+\item \tP\ Prior verified work (\KW{} audit, Ch.~3, Tasks~6--7; findings D6, D7, S1; Lemma~A of Ch.~2). Used:
+the 3-point normalization rule \(-iM^2=V(x)V(x')\,i[\Delta]\,i\Delta\) with vertices \(V=2i\times\)(Lagrangian coefficient) and symmetry
+factor~1 [D6]; the component-contraction code \texttt{check\_47\_49.py}, adapted; the lesson of S1.
+\item \tA\ The \(\delta\)-rule of T02 (corrected output~5): \([\partial_0\partial'_0G]_{\rm sing}=i\,a^{2-D}\delta^D(x-x')\) for \(G=A,B,C\); and the
+dimensional-regularization rule that \(D\)-dependent powers of \(y\) vanish at coincidence (used by \PA{} itself in \eqA{55}--\eqA{57}).
+\end{itemize}
+
+\paragraph{Notation and conventions} \tA.
+\begin{equation}
+\TivR\equiv-\partial^2h+\partial_\mu\partial_\nu h^{\mu\nu}=\TivPi_{\mu\nu}(\partial)\,h^{\mu\nu},\qquad
+\TivPi_{\mu\nu}(\partial)\equiv\partial_\mu\partial_\nu-\eta_{\mu\nu}\partial^2,
+\label{eq:T04-R}
+\end{equation}
+so that \(\tilde R^{(1)}=\kappa\TivR\) and \(\mathcal L_{\rm 3pt}=-\Tivkt\,\phi^2\TivR\). Here \(\partial^2=\eta^{\mu\nu}\partial_\mu\partial_\nu=-\partial_0^2+\nabla^2\)
+is the flat d'Alembertian; \(\partial\) acts on \(x\) and \(\partial'\) on \(x'\). \(u_\mu\equiv\delta^0_\mu\), \(u^\mu=-\delta^\mu_0\), and indices are moved with \(\eta\).
+For monomials of derivatives acting on a single function of \((x;x')\) we write
+\[
+t\equiv\partial_0^2,\quad t'\equiv\partial_0'^2,\quad s\equiv\nabla^2,\quad s'\equiv\nabla'^2,\quad q\equiv\partial_0\partial'_0,\quad w\equiv\nabla\!\cdot\!\nabla'=\textstyle\sum_i\partial_i\partial'_i .
+\]
+Signs are given in the \emph{definition sign}: \(-iM^2=\delta^2(i\Gamma)/\delta\phi\,\delta\phi'\), as fixed by \eqA{2} and \eqA{13}.
+The kernel computed is that of the rescaled field; the physical kernel is \(M^2_{\rm phys}=(aa')^{D/2-1}\TivMt^2\) (ledger T01-2c), a
+positive factor that affects no sign. \(D\) is kept general throughout.
+
+% -------------------------------------------------------------------------------------
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T04-seq}
+This chapter belongs to the sequential pass. Each task uses the corrected results of the earlier tasks wherever they differ
+from the print, reports the errors it finds, and continues with its own corrected result. The ledger handed to T04 holds the
+entries T01-1, T01-2a--c, T02-1--4, T09-1--2, T10-1--9, T03-1--6 and T13-1--7c, together with the corrected outputs of T01, T02, T09,
+T10, T03 and T13. (A first run of the sequential pass, with the same ledger minus the T13 entries, gave the same results.)
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.14\textwidth}p{0.32\textwidth}p{0.48\textwidth}@{}}
+\toprule
+ledger entry & content & effect on T04\\
+\midrule
+\endhead
+T01-1 & \eqA{12}: the bracket is that of \(\sqrt{-\tilde g}\tilde R\) & none: only the linear term \(\kappa R_1\) enters \eqA{22}\\
+T01-2a, 2b & \eqA{2}, \eqB{1}: curvature term, index & not T04 inputs\\
+T01-2c & frame of \(M^2\) & reading only: \eqA{26}, \eqA{66} give \(\TivMt^2\); physical form in Section~\ref{sec:T04-out}\\
+T01, output 4 & definition of \(-i\TivMt^2\); exchange \(-4\Tivkt^2\) & the definition \eqA{13}; T01's hand-off on the factor is settled here (T04-1)\\
+T02-1 & \eqB{29}: background & not a T04 input (\eqA{31} is used)\\
+T02-2 & \(\TivDcf\) in \eqA{49}--\eqA{50} is \(F(y)\) & needed: only in this reading are \(B,C\) functions of \(y\), so that \eqA{61} applies; the scalar line alone carries \((aa')^{D/2-1}\). Its appearance in \eqA{27}/\eqA{63} versus \eqA{34} is inherited, not counted\\
+T02-3 & \eqA{20} \(=\) \eqB{18} is a trace & \eqA{20} is used only as \(\langle hh'\rangle_0=i[\Delta]\)\\
+T02-4 & \(i\Delta_A=A(y)+k\ln(aa')\) & the label of \eqA{64} is this inherited item; dropping \(k\ln(aa')\) is a T04 target and is exact (Section~\ref{sec:T04-64})\\
+T02, output 5 & \(\delta\)-rule, ``contact terms of \eqA{60} go to T04'' & ruled on in Section~\ref{sec:T04-64}: they vanish with \(F(y)\)\\
+T03-1--6 & 4-point part & not T04 inputs\\
+T03, output 7 & frame split of the 4-point vertex & pointer only: the split of the cubic vertices into kinetic and conformal parts is frame dependent in
+the same way; \eqA{66} is the rescaled-frame part (Section~\ref{sec:T04-record})\\
+T09-1, 2; T10-1--9 & \eqA{114}; counterterms & downstream of T04; not inputs. The T10-4/T10-5 numbers for \PA{} scale with T04-1
+(Section~\ref{sec:T04-prop})\\
+T13-1--7c & \PB{} kinetic 4-point part, \eqB{17}, \eqB{52}--\eqB{57} & not T04 inputs\\
+T13, outputs & coincidence limits; \(\ln(aa')\) times \(\delta\)-terms (Lemma~B) & not used: \(k\ln(aa')\) is annihilated before any \(\delta\)-function
+appears, and no \(\delta\)-term survives multiplication by \(F(y)\) (Section~\ref{sec:T04-64})\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inputs affected by the ledger: none in value.} The dictionary \texttt{LEDGER\_STATUS} records the status of each entry
+(\Tivcode{printed\_inputs.py}). The dictionary \texttt{CORRECTED\_INPUTS} equals the printed inputs up to reading notes, and
+\texttt{assemble} gives the same output for both (\Tivcode{derived.py}). The derivation below is therefore the derivation with the
+corrected inputs.
+\item \textbf{Inherited errors (not counted again).} The symbol \(\TivDcf\) means \((aa')^{D/2-1}F\) in \eqA{26}, \eqA{27}, \eqA{63} and \(F\) in
+\eqA{34}, \eqA{49}, \eqA{50} (T02-2). The label \(i\Delta_A\equiv A(y)\) of \eqA{64} omits \(k\ln(aa')\) (T02-4).
+\item \textbf{New errors found in this step} (details in the derivation):
+\begin{itemize}[itemsep=1pt]
+\item T04-1, \eqA{26} \(=\) \eqB{20}, repeated in \eqA{60}, \eqA{66}, \eqA{91}: overall factor \(-\Tivkt^2\) instead of \(-4\Tivkt^2\) (substantive).
+\item T04-2, \eqA{67}: \(C_{1c}\), \(C_{3c}\) (typo; the appendix used the correct values).
+\item T04-3, \eqA{26} \(=\) \eqB{20}: trace placement in the middle bracket (convention; exact for the propagator in use).
+\end{itemize}
+\item \textbf{Hand-off.} Section~\ref{sec:T04-out} collects the results later tasks must use.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Derivation}
+\label{sec:T04-der}
+
+\subsubsection{Vertex variations: Eqs.~(A.24), (A.25), (A.23)}
+\label{sec:T04-24}
+\tD\ With \(S_{3a}=\int d^Dz\,(-\Tivkt)\phi^2(z)\big(-\partial_\mu\partial^\mu h(z)\big)\) and \(\delta\phi^2(z)/\delta\phi(x)=2\phi(z)\delta^D(z-x)\):
+\begin{equation*}
+\frac{\delta S_{3a}}{\delta\phi(x)}=-\Tivkt\big[-2\phi(x)\partial_\mu\partial^\mu h(x)\big],\qquad
+\frac{\delta S_{3b}}{\delta\phi(x)}=-\Tivkt\big[2\phi(x)\partial_\mu\partial_\nu h^{\mu\nu}(x)\big],
+\tag{A.24, A.25}
+\end{equation*}
+hence
+\begin{equation}
+\frac{\delta S_3}{\delta\phi(x)}=\frac{\delta S_{3a}}{\delta\phi(x)}+\frac{\delta S_{3b}}{\delta\phi(x)}=-2\Tivkt\,\phi(x)\,\TivR(x).
+\label{eq:T04-dS}
+\end{equation}
+No derivative acts on the scalar. The factor 2 is the derivative of \(\phi^2\); it is explicit in the printed \eqA{24}--\eqA{25}
+(and in \eqB{24}--\eqB{25}). Inserting the sum into \eqA{13} and expanding the product gives the four products of \eqA{23} \Tivok.
+From T01's data directly: \(\mathcal L_{\rm CC}=-\frac12\xi\tilde\phi^2\sqrt{-\tilde g}\tilde R\) with \(\sqrt{-\tilde g}\tilde R=\kappa R_1+O(\kappa^2)\) gives the
+cubic coefficient \(-\frac12\xi\kappa=-\Tivkt\) (\Tivcode{check\_seq\_T04.py} (B)).
+
+\subsubsection{The formal 3-point expression and its normalization: Eq.~(A.26)}
+\label{sec:T04-26}
+\paragraph{Route 1: from the definition (A.13)} \tD.
+The free fields \(\phi\) and \(h\) are independent, \(\langle h\rangle_0=0\) and \(\langle\phi\,h\rangle_0=0\). Therefore the only pairing is
+\begin{equation}
+-i\TivMt^2_{\rm 3pt}(x;x')=i^2(-2\Tivkt)^2\big\langle\phi(x)\phi(x')\big\rangle_0\big\langle\TivR(x)\TivR(x')\big\rangle_0
+=-4\Tivkt^2\;\TivDcf(x;x')\;\big\langle\TivR(x)\TivR(x')\big\rangle_0 ,
+\label{eq:T04-route1}
+\end{equation}
+with \(\TivDcf=\langle\phi\phi'\rangle_0\) (\eqA{27}, Section~\ref{sec:T04-27}). By \eqref{eq:T04-R} and \eqA{20},
+\begin{equation}
+\big\langle\TivR(x)\TivR(x')\big\rangle_0=\TivPi_{\mu\nu}(\partial)\,\TivPi_{\rho\sigma}(\partial')\,\TivG{^{\mu\nu}}{^{\rho\sigma}}(x;x').
+\label{eq:T04-RR}
+\end{equation}
+Expanding the two projectors gives the four terms with their index placements:
+\begin{equation*}
+\boxed{\;
+\begin{aligned}
+-i\TivMt^2_{\rm 3pt}(x;x')={}&-4\Tivkt^2\,\TivDcf(x;x')\Big\{\partial^2\partial'^2\,\TivG{^{\alpha}{}_{\alpha}}{^{\beta}{}_{\beta}}
+-\partial_\mu\partial_\nu\partial'^2\,\TivG{^{\mu\nu}}{^{\beta}{}_{\beta}}\\
+&\qquad-\partial'_\mu\partial'_\nu\partial^2\,\TivG{^{\alpha}{}_{\alpha}}{^{\mu\nu}}
++\partial_\mu\partial_\nu\partial'_\alpha\partial'_\beta\,\TivG{^{\mu\nu}}{^{\alpha\beta}}\Big\}(x;x')
+\end{aligned}\;}
+\tag{A.26$'$}
+\end{equation*}
+Every derivative acts on the graviton propagator, and \(\TivDcf\) is undifferentiated.
+
+\paragraph{Route 2: from the 1PI effective action} \tD.
+Write \(\phi=\Phi+\varphi\) (background plus quantum field) in \(e^{i\Gamma[\Phi]}=\int[Dh][D\varphi]_{\rm 1PI}e^{iS[\Phi+\varphi,h]}\).
+At order \(\Tivkt^2\), \(i\Gamma\supset\tfrac12\langle(iS_3)^2\rangle_{0,\rm c,1PI}\). In \(\phi^2=\Phi^2+2\Phi\varphi+\varphi^2\) only the cross term gives
+a 1PI contribution quadratic in \(\Phi\):
+\begin{equation*}
+i\Gamma_{\rm 3pt}[\Phi]=\tfrac12\,i^2\Tivkt^2\cdot4\iint d^Dz\,d^Dz'\,\Phi(z)\Phi(z')\,\TivDcf(z;z')\,\langle\TivR(z)\TivR(z')\rangle_0 .
+\end{equation*}
+The term \(\Phi^2(z)\langle\varphi^2(z')\rangle\) is a tadpole; it vanishes because \(\TivDcf(z';z')=0\) in dimensional regularization. No
+derivative acts on a scalar leg, so Lemma~A of the prior audit reduces to symmetrization. The kernel is symmetric under \(z\leftrightarrow z'\),
+so \(\delta^2/\delta\Phi(x)\delta\Phi(x')\) gives a factor 2:
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+factor & cumulant & cross terms & \(e^{iS}\) & \(\delta^2\) (two assignments) & total\\
+\midrule
+value & \(\tfrac12\) & \(2\times2\) & \(i^2\) & \(2\) & \(-4\) (times \(\Tivkt^2\))\\
+\bottomrule
+\end{tabular}
+\end{center}
+This reproduces \eqref{eq:T04-route1} \Tivok.
+
+\paragraph{Route 3: the prior-verified vertex rule} \tC.
+In the \KW{} convention [prior Ch.~1, Task~2; Ch.~3, Task~6, D6], the vertex is \(2i\) times the coefficient in the Lagrangian, with
+symmetry factor~1 (the textbook \(\frac g2\phi^2\chi\) normalization): \(V^{\alpha\beta}=2i(-\Tivkt)\TivPi^{\alpha\beta}(\partial)\), acting on the
+graviton leg. The rule \(-iM^2=V(x)V(x')\,i[\Delta](x;x')\,\TivDcf\) gives \((2i)^2\Tivkt^2=-4\Tivkt^2\) \Tivok.
+
+\paragraph{Route 4: a Gaussian toy model} \tC\ (new in this pass, \Tivcode{check\_seq\_T04.py} (B)).
+Three sites, Gaussian fields \(\phi_i\), \(R_i\) with covariances \(G\) and \(W\), vertex \(c_3\sum_i\phi_i^2R_i\). The full propagator to
+\(O(c_3^2)\) is computed by Isserlis' theorem, and \(-iM^2=G^{-1}(G_{\rm full}-G)G^{-1}\). \(G\) is given a vanishing diagonal, which mimics
+\(\TivDcf(x;x)=0\) and removes the tadpoles. Result, exact: \(-iM^2=-4c_3^2\,(G\circ W)\); the printed normalization fails. (The first draft
+had two further toy routes and its verifier the fluctuation determinant; Section~\ref{sec:T04-hist}.)
+
+\paragraph{A compact form.} Since \(2\Tivkt=\xi\kappa\) with \(\xi=\frac{D-2}{4(D-1)}\), and \(\tilde R^{(1)}=\kappa\TivR\),
+\begin{equation}
+-i\TivMt^2_{\rm 3pt}(x;x')=-\xi^2\;\TivDcf(x;x')\;\big\langle\tilde R^{(1)}(x)\,\tilde R^{(1)}(x')\big\rangle_0 ,\qquad
+\xi\big|_{D=4}=\tfrac16 .
+\label{eq:T04-xi}
+\end{equation}
+
+\paragraph{Sign} \tD.
+The sign is the definition sign: route~2 is \(\delta^2(i\Gamma)/\delta\Phi\,\delta\Phi'\). It is fixed entirely by \(i^2=-1\), because
+\(\Tivkt^2>0\) and the vertex carries no derivative of the scalar. The two sources of the \KW{} sign error S1 were (i) a derivative
+acting on \(\delta^D\) in the 4-point rule and (ii) a sign slip in the propagator insertion. Neither can occur here: (i) there is no scalar
+derivative at all, and (ii) the insertion is checked term by term in Section~\ref{sec:T04-60}.
+
+\begin{discbox}[New error T04-1: overall factor of (A.26) = (B.20), repeated in (A.60), (A.66), (A.91)]
+Derived: \(-4\Tivkt^2\). Printed: \(-\Tivkt^2\). The printed \eqA{26} is \(\tfrac14\) of the derived one and is inconsistent with the paper's own
+\eqA{24}--\eqA{25}, whose factors 2 give \(i\cdot i\cdot(2\Tivkt)\cdot(2\Tivkt)\). The printed value is what one obtains if the factor 2 of
+\(\delta\phi^2/\delta\phi\) is dropped at both vertices (\Tivcode{derived.py}, diagnostic variant). Structure, signs and index contractions agree.
+By contrast, the 4-point \eqA{18}--\eqA{19} keeps the factor 2 of \(\delta^2\phi^2/\delta\phi\delta\phi'\) (T03).
+The printed \eqA{60}, \eqA{66} and \eqA{91} carry the same \(-\Tivkt^2\) (\eqA{91} is T05's target and inherits this item).
+\emph{Propagation} (re-checked in this pass, Section~\ref{sec:T04-prop}): the tables are built from the bracket with \(C_X\), not \(4C_X\);
+\(d_2\), \(d_3\), \(d_4\) and the \(\frac{9i\kappa^2}{40}\) term equal \(\Tivkt^2/\kappa^2\times\)(Table total)\(\times\frac{\Gamma(D/2)}{(D-4)(D-3)}\), with no
+factor 4; Table~IV is the coefficient of \(\Tivkt^2H^4/(4\pi)^4\) of the nonlocal part of the bracket. So the factor \(\frac14\) reaches \eqA{123},
+\eqA{129} and Table~IV, and through them \PC\ (whose Table~I is \PA's Table~IV). Classification: \textbf{substantive}, because the nonlocal
+Table~IV is physical and no local counterterm can absorb its change. The divergent \(d_i\) are absorbed by the counterterms whatever their size;
+the counterterm-independent finite \(H^3a\,\partial_0\delta^4\) residual of T10-4 scales by \(-4\) (Section~\ref{sec:T04-prop}).
+\end{discbox}
+
+\subsubsection{Index placement in (A.26): new item T04-3}
+\label{sec:T04-plc}
+\tD\ The printed \eqA{26} writes both members of the middle bracket as acting on \(\TivG{^{\alpha}{}_{\alpha}}{^{\mu\nu}}\), i.e.\ with the trace
+on the \(x\) pair. For the member \(\partial_\mu\partial_\nu\partial'^2\), \eqA{24}--\eqA{25} give \(\TivG{^{\mu\nu}}{^{\beta}{}_{\beta}}\). For a generic
+two-point tensor the two differ. For the propagator \eqA{42}--\eqA{46} they coincide, because every \(T^I\) is a constant tensor symmetric under
+pair exchange (code checks in Section~\ref{sec:T04-code}). \eqB{20} repeats the placement. Classification: convention (no value changes).
+
+\subsubsection{The conformal propagator: Eq.~(A.27)}
+\label{sec:T04-27}
+\tD\ With \eqA{16}, \(\phi\) is the rescaled field. Its free action is \(-\frac12\eta^{\mu\nu}\partial_\mu\phi\partial_\nu\phi\); the conformal term
+vanishes on \(\eta\) because \(\tilde R[\eta]=0\). So \(\langle\phi(x)\phi(x')\rangle_0\) is the flat massless Feynman propagator, and \eqA{63} gives
+\(\TivDcf=(aa')^{D/2-1}F(y)\) (T02 corrected output~3; \Tivcode{check\_pointwise\_dS.py} (c)). Under \(\phi_{\rm resc}=a^{D/2-1}\phi_{\rm phys}\)
+this equals \((aa')^{D/2-1}\) times \eqA{34}, as it must. The double use of the symbol \(\TivDcf\) is the inherited item T02-2.
+
+\subsubsection{Contraction with the graviton propagator: Eq.~(A.60)}
+\label{sec:T04-60}
+\paragraph{Invariant basis} \tD.
+Every \(T^I\) is built from \(u_\mu\) and \(\bar\eta_{\mu\nu}\) and is symmetric within each pair. We use
+\begin{align*}
+E_1&=\bar\eta_{\mu\rho}\bar\eta_{\nu\sigma}+\bar\eta_{\mu\sigma}\bar\eta_{\nu\rho}, &
+E_2&=\bar\eta_{\mu\nu}\bar\eta_{\rho\sigma}, &
+E_3&=u_\mu\bar\eta_{\nu\rho}u_\sigma+u_\mu\bar\eta_{\nu\sigma}u_\rho+u_\nu\bar\eta_{\mu\rho}u_\sigma+u_\nu\bar\eta_{\mu\sigma}u_\rho,\\
+E_{4a}&=u_\mu u_\nu\bar\eta_{\rho\sigma}, & E_{4b}&=\bar\eta_{\mu\nu}u_\rho u_\sigma, & E_5&=u_\mu u_\nu u_\rho u_\sigma .
+\end{align*}
+Then \eqA{44}--\eqA{46} read, with \(\TivN\equiv\frac{2}{(D-3)(D-2)}\),
+\begin{equation}
+T^A=E_1-\tfrac{2}{D-3}E_2,\qquad T^B=-E_3,\qquad T^C=\TivN\big[E_2+(D-3)(E_{4a}+E_{4b})+(D-3)^2E_5\big].
+\label{eq:T04-Tbasis}
+\end{equation}
+\Tivcode{derived.py} checks these decompositions against the literal component arrays for \(D=4,\ldots,7\).
+
+\paragraph{Contraction of each basis element} \tD.
+By \eqref{eq:T04-RR}, the bracket of (A.26\(\,'\)) for propagator type \(I\) is \(\TivPi_{\mu\nu}(\partial)\,T_I^{\mu\nu\rho\sigma}\,\TivPi_{\rho\sigma}(\partial')\,i\Delta_I\).
+The needed components are
+\begin{equation*}
+\TivPi^{00}(\partial)=\partial_0^2+\partial^2=s,\qquad \TivPi^{0j}(\partial)=-\partial_0\partial_j,\qquad
+\bar\eta_{\mu\nu}\TivPi^{\mu\nu}(\partial)=s-(D-1)\partial^2,
+\end{equation*}
+\begin{equation*}
+\textstyle\sum_{ij}\TivPi_{ij}(\partial)\TivPi_{ij}(\partial')=w^2-\partial'^2s-\partial^2s'+(D-1)\partial^2\partial'^2 ,
+\end{equation*}
+with \(\partial^2=-t+s\) and \(\partial'^2=-t'+s'\). Since \(u_\mu u_\nu\TivPi^{\mu\nu}=\TivPi^{00}\) and \(u^\mu\bar\eta_{\mu\nu}=0\), they give
+\begin{align}
+E_1&\to2\big[w^2-\partial'^2s-\partial^2s'+(D-1)\partial^2\partial'^2\big], & E_2&\to\big[s-(D-1)\partial^2\big]\big[s'-(D-1)\partial'^2\big],\notag\\
+E_{4a}&\to s\big[s'-(D-1)\partial'^2\big], & E_{4b}&\to\big[s-(D-1)\partial^2\big]s',\notag\\
+E_3&\to4\,q\,w, & E_5&\to s\,s'.
+\label{eq:T04-Econ}
+\end{align}
+For \(E_3\), each of the four terms gives \(\sum_j\TivPi^{0j}(\partial)\TivPi^{j0}(\partial')=\sum_j(-\partial_0\partial_j)(-\partial'_0\partial'_j)=qw\).
+
+\paragraph{Homogeneity, Eq.~(A.61)} \tD.
+\(A(y)\), \(B(y)\), \(C(y)\) (ledger T02-2) and \(k\ln(aa')\) depend on \(\vec x,\vec x'\) only through \(\|\vec x-\vec x'\|\). On them, therefore,
+\(\partial'_i=-\partial_i\), \(s'\to s\), \(w\to-s\) and \(w^2\to s^2\), while \(\partial'_0\) stays independent of \(\partial_0\) (the factors \(a\), \(a'\) break time
+translations). This is \eqA{61} \Tivok. It holds only on such functions, which is how it is used.
+
+\paragraph{Result per propagator type} \tD.
+Inserting \eqref{eq:T04-Tbasis} into \eqref{eq:T04-Econ} and using \eqA{61}:
+\begin{align}
+A:&\quad 2\big[(D-1)tt'-(D-2)s(t+t')+(D-2)s^2\big]\notag\\
+&\qquad-\tfrac{2}{D-3}\big[(D-1)t-(D-2)s\big]\big[(D-1)t'-(D-2)s\big]\notag\\
+&\qquad=-\tfrac{4(D-1)}{D-3}\,tt'+\tfrac{4(D-2)}{D-3}\,s(t+t')-\tfrac{2(D-2)}{D-3}\,s^2,\label{eq:T04-A}\\
+B:&\quad -4\,q\,w\;\to\;+4\,s\,q=4\nabla^2\partial_0\partial'_0,\label{eq:T04-B}\\
+C:&\quad \TivN\,\big[(D-1)t-s\big]\big[(D-1)t'-s\big]=\TivN\big[(D-1)^2tt'-(D-1)s(t+t')+s^2\big].\label{eq:T04-C}
+\end{align}
+For \(C\) we used \(f_{\mu\nu}\TivPi^{\mu\nu}=(D-3)\TivPi^{00}+\bar\eta_{\mu\nu}\TivPi^{\mu\nu}=(D-1)t-s\), where \(f_{\mu\nu}\equiv(D-3)u_\mu u_\nu+\bar\eta_{\mu\nu}\);
+this needs no homogeneity. No other structure appears, in particular no \(\nabla^2\partial_0\partial'_0\) in the \(A\) and \(C\) parts.
+
+\paragraph{The paper's grouping} \tD.
+\eqA{60} keeps the four terms of \eqA{26} apart. The trace data are
+\begin{gather*}
+\eta_{\mu\nu}\eta_{\rho\sigma}T_A^{\mu\nu\rho\sigma}=-\tfrac{4(D-1)}{D-3},\qquad \eta_{\mu\nu}\eta_{\rho\sigma}T_B^{\mu\nu\rho\sigma}=0,\qquad
+\eta_{\mu\nu}\eta_{\rho\sigma}T_C^{\mu\nu\rho\sigma}=\tfrac{8}{(D-3)(D-2)};\\
+\eta_{\rho\sigma}T_A^{\mu\nu\rho\sigma}=-\tfrac{4}{D-3}\bar\eta^{\mu\nu},\qquad \eta_{\rho\sigma}T_B^{\mu\nu\rho\sigma}=0,\qquad
+\eta_{\rho\sigma}T_C^{\mu\nu\rho\sigma}=2\TivN f^{\mu\nu},
+\end{gather*}
+and the same for the trace on the first pair (pair symmetry). The double contractions are
+\(2w^2-\frac{2}{D-3}ss'\) (\(A\)), \(-4qw\) (\(B\)) and \(\TivN[(D-3)t+s][(D-3)t'+s']\) (\(C\)). With \(u^\mu u^\nu\partial_\mu\partial_\nu=\partial_0^2\) and \eqA{61},
+\begin{equation*}
+\begin{aligned}
+-i\TivMt^2_{\rm 3pt}={}&-4\Tivkt^2\,\TivDcf\Big\{-\tfrac{4(D-1)}{D-3}\partial^2\partial'^2i\Delta_A+\tfrac{8}{(D-3)(D-2)}\partial^2\partial'^2i\Delta_C\\
+&-\tfrac{4}{D-3}\Big[-\nabla^2\partial'^2i\Delta_A-\nabla^2\partial^2i\Delta_A\\
+&+\tfrac{1}{D-2}\big[(D-3)\partial_0^2+\nabla^2\big]\partial'^2i\Delta_C+\tfrac{1}{D-2}\big[(D-3)\partial_0'^2+\nabla^2\big]\partial^2i\Delta_C\Big]\\
+&+\tfrac{2(D-4)}{D-3}\nabla^4i\Delta_A+4\nabla^2\partial_0\partial'_0i\Delta_B\\
+&+\tfrac{2}{(D-3)(D-2)}\Big[(D-3)^2\partial_0^2\partial_0'^2+(D-3)\nabla^2(\partial_0'^2+\partial_0^2)+\nabla^4\Big]i\Delta_C\Big\}.
+\end{aligned}
+\tag{A.60$'$}
+\end{equation*}
+The bracket is identical, coefficient by coefficient, to the printed \eqA{60} (Table~\ref{tab:T04-60}); only the prefactor differs
+(T04-1). Expanded, it is \eqref{eq:T04-A}--\eqref{eq:T04-C}. The \(C\) part of the printed \eqA{60} factorizes as
+\(\TivN[(D-1)\partial_0^2-\nabla^2][(D-1)\partial_0'^2-\nabla^2]\). The printed \eqA{60} has no left-hand side; it continues \eqA{26} (notational).
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}c}
+\toprule
+coefficient in (A.60) & printed & derived & \\
+\midrule
+\(\partial^2\partial'^2 i\Delta_A\) & \(-\frac{4(D-1)}{D-3}\) & \(\eta\eta T^A=-\frac{4(D-1)}{D-3}\) & \Tivok\\
+\(\partial^2\partial'^2 i\Delta_C\) & \(\frac{8}{(D-3)(D-2)}\) & \(\eta\eta T^C=\frac{8}{(D-3)(D-2)}\) & \Tivok\\
+\(\partial^2\partial'^2 i\Delta_B\), single traces of \(T^B\) & absent & \(0\) & \Tivok\\
+\(\nabla^2\partial'^2i\Delta_A\), \(\nabla^2\partial^2i\Delta_A\) & \(-\frac{4}{D-3}\times(-1)\) each & \(-(-\frac{4}{D-3})\) each & \Tivok\\
+\([(D-3)\partial_0^2+\nabla^2]\partial'^2i\Delta_C\) and mirror & \(-\frac{4}{D-3}\cdot\frac{1}{D-2}\) each & \(-2\TivN\) each & \Tivok\\
+\(\nabla^4 i\Delta_A\) (double contraction) & \(\frac{2(D-4)}{D-3}\) & \(2-\frac{2}{D-3}\) & \Tivok\\
+\(\nabla^2\partial_0\partial'_0 i\Delta_B\) & \(4\) & \(-4\times(w\to-s)\) & \Tivok\\
+\(C\) double contraction & \(\frac{2}{(D-3)(D-2)}[(D-3)^2,\,(D-3),\,1]\) & \(\TivN[(D-3)^2,\,(D-3),\,1]\) & \Tivok\\
+overall factor & \(-\Tivkt^2\) & \(-4\Tivkt^2\) & \Tivno\\
+\bottomrule
+\end{tabular}
+\caption{T04: the coefficients of \eqA{60}, printed and derived (general \(D\)).}
+\label{tab:T04-60}
+\end{table}
+
+\subsubsection{The de Sitter breaking term and the contact terms: Eq.~(A.64)}
+\label{sec:T04-64}
+\paragraph{\(k\ln(aa')\)} \tD.
+Each of the four terms of \eqA{26} contains two derivatives with respect to \(x\) and two with respect to \(x'\). The function
+\(k\ln(aa')=k\ln a(\eta)+k\ln a(\eta')\) is a sum of a function of \(x\) alone and a function of \(x'\) alone, and derivatives at \(x\) and \(x'\)
+commute. Hence every term annihilates it:
+\begin{equation*}
+\partial_\mu\partial_\nu\partial'_\rho\partial'_\sigma\,\big[f(\eta)+g(\eta')\big]=0 .
+\end{equation*}
+This holds pointwise and as a distribution, since \(\ln a\) is smooth for \(\eta<0\). Dropping it in \eqA{64} is therefore \emph{exact} for the
+3-point part (the reason given by T02-4, that every \(i\Delta_A\) term of \eqA{60} contains \(\nabla^2\) or \(\partial^2\partial'^2\), is equivalent).
+In the seven-structure form each structure kills it separately; for \(\nabla^2[\partial_0^2+\partial_0'^2]\) this is due to the \(\nabla^2\) alone,
+since \(\partial_0^2\ln a=\eta^{-2}\neq0\).
+
+\paragraph{Contact terms (hand-off of T02)} \tD\,\tA.
+As distributions, the four-derivative structures acting on \(A,B,C\) contain terms supported at \(x=x'\). The inner \(\partial_0\partial'_0\) gives
+\([\partial_0\partial'_0 G]_{\rm sing}=i\,a^{2-D}\delta^D(x-x')\) (T02's rule), the outer derivatives act on it, and the outer derivatives acting
+on the pointwise remainder produce further terms of the same kind. By dimensional counting (\(\partial^4G\sim|\Delta x|^{-D-2}\)) all of them are
+finite sums \(\sum_{n\le2}c_n\,\partial^n\delta^D(x-x')\) with smooth coefficients. In \eqA{66} they are multiplied by \((aa')^{D/2-1}F(y)\).
+Moving the derivatives off the \(\delta\)-function by the Leibniz rule, every coefficient becomes a coincidence value of \(\partial^m F\), i.e.\ a
+\(D\)-dependent power \(y^{1-D/2-j}\) times a polynomial in \(\Delta x\) (plus multiples of \(\delta^D(0)\) from the singular part of \(\partial^2F\)).
+For \(\mathrm{Re}\,D<0\), \(F\) and its first two derivatives vanish at coincidence, so these products are zero identically; their analytic
+continuation is zero. Equivalently, for \(\mathrm{Re}\,D<0\) the pointwise product \(F\cdot\partial^4G\sim|\Delta x|^{-2D}\) is locally integrable and
+\emph{is} the distributional product, which then defines it for all \(D\). This is the rule \PA{} applies itself in \eqA{55}--\eqA{57} (only
+\(y\)-independent terms survive at coincidence). Hence
+\[
+F(y)\times(\text{contact terms of }\partial_0^2\partial_0'^2,\ \nabla^4,\ \nabla^2\partial_0^2,\ \nabla^2\partial_0'^2,\ \nabla^2\partial_0\partial'_0\text{ on }A,B,C)=0 ,
+\]
+and \eqA{66}, read pointwise, is complete at this stage: the conformal--conformal 3-point part has no local term of its own.
+A regulated illustration (\Tivcode{check\_seq\_T04.py} (F); not a proof): in flat space the contact term of \(\partial_t\partial_{t'}\) acting on
+\((r^2-(|t|-i\epsilon)^2)^{1-D/2}\) is \(\propto\epsilon\,\delta(t)(r^2+\epsilon^2)^{-D/2}\), whose weight over \(r\) does not depend on \(\epsilon\) (a genuine
+\(\delta\)-function); multiplied by \(F\propto(r^2+\epsilon^2)^{1-D/2}\) the weight is \(\epsilon^{2-D}\tfrac12B(\tfrac{D-1}2,\tfrac{D-1}2)\to0\) for \(1<\mathrm{Re}\,D<2\).
+The contrast with \KW{} is structural: there the derivatives acted on the \emph{scalar}, and \(\delta^D\) multiplied the coincident graviton
+propagator, which has \(y\)-independent terms. Here the roles are exchanged, and \(F\) has no \(y\)-independent term. Whether the later
+extractions \eqA{69}--\eqA{79} generate \(\delta\)-terms is a separate question (T05--T09).
+
+\subsubsection{The seven structures: Eqs.~(A.65)--(A.67)}
+\label{sec:T04-66}
+\tD\ From \eqref{eq:T04-A}--\eqref{eq:T04-C}, with \(\TivDcf=(aa')^{D/2-1}F(y)\) and \(i\Delta_{A,B,C}\to A,B,C\), the only derivative structures are
+\(\partial_0^2\partial_0'^2\), \(\nabla^4\) and \(\nabla^2[\partial_0^2+\partial_0'^2]\) (on \(A\) and \(C\), with equal coefficients for \(\nabla^2\partial_0^2\) and
+\(\nabla^2\partial_0'^2\)), and \(\nabla^2\partial_0\partial'_0\) (on \(B\) only). These are the four types of \eqA{65} \Tivok. Therefore
+\begin{equation*}
+\begin{aligned}
+-i\TivMt^2_{\rm 3pt}(x;x')={}&-4\Tivkt^2(aa')^{\frac D2-1}\Big\{C_{1a}F\partial_0^2\partial_0'^2A+C_{2a}F\nabla^4A+C_{3a}F\nabla^2[\partial_0^2+\partial_0'^2]A\\
+&+C_bF\nabla^2\partial_0\partial'_0B+C_{1c}F\partial_0^2\partial_0'^2C+C_{2c}F\nabla^4C+C_{3c}F\nabla^2[\partial_0^2+\partial_0'^2]C\Big\},
+\end{aligned}
+\tag{A.66$'$}
+\end{equation*}
+with
+\begin{equation}
+\boxed{\;
+\begin{aligned}
+&C_{1a}=-\tfrac{4(D-1)}{D-3},\quad C_{2a}=-\tfrac{2(D-2)}{D-3},\quad C_{3a}=\tfrac{4(D-2)}{D-3},\quad C_b=4,\\
+&C_{1c}=\tfrac{2(D-1)^2}{(D-3)(D-2)},\quad C_{2c}=\tfrac{2}{(D-3)(D-2)},\quad C_{3c}=-\tfrac{2(D-1)}{(D-3)(D-2)}.
+\end{aligned}\;}
+\label{eq:T04-C7}
+\tag{A.67$'$}
+\end{equation}
+At \(D=4\): \((C_{1a},C_{2a},C_{3a},C_b,C_{1c},C_{2c},C_{3c})=(-12,-4,8,4,9,1,-3)\).
+If the printed prefactor \(-\Tivkt^2\) is kept, as in \eqA{91} and in the later tables, the coefficients that reproduce the derived contribution are
+\(4\times\)\eqref{eq:T04-C7}.
+
+\begin{discbox}[New error T04-2: coefficients \(C_{1c}\) and \(C_{3c}\) of (A.67)]
+Printed: \(C_{1c}=\frac{2(D-2)^2}{(D-3)(D-2)}\) (\(=4\) at \(D=4\)) and \(C_{3c}=\frac{D-1}{(D-3)(D-2)}\) (\(=\frac32\)).
+Derived from the paper's own \eqA{60}: \(\frac{2(D-1)^2}{(D-3)(D-2)}\) (\(9\)) and \(-\frac{2(D-1)}{(D-3)(D-2)}\) (\(-3\)); the ratios printed/derived are
+\((D-2)^2/(D-1)^2\) and \(-\frac12\). The other five coefficients agree. They also violate two of the three flat relations
+(Section~\ref{sec:T04-134}).
+\emph{Which values did the appendix use?} (\Tivcode{check\_seq\_T04.py} (D), an independent recomputation of the first-draft verifier's V3.)
+The leading terms of \(A\), \(B\), \(C\) coincide with \(F=K_1y^{1-D/2}\), \(K_1=\frac{H^{D-2}\Gamma(D/2-1)}{4\pi^{D/2}}\), so the most singular power of
+every Table total depends only on sums of the \(C\)'s. With \(I^4[FX^{(4)}]\to L_4\,y^{2-D}\), \(L_4=\frac{(D+2)(D+4)}{256(D+1)(D-1)}\) (units
+\(H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2\)), the printed totals of Tables IX (\(f_\alpha\)), X (\(f_{\beta_1}\)) and XI (\(f_{\beta_2}\)) require
+\(C_{1a}+C_{1c}=-\frac{2(D-1)}{D-2}\): for example \(f_\alpha\to(C_{1a}+C_{1c})L_4=-\frac{(D+2)(D+4)}{128(D-2)(D+1)}\), exactly the printed Table~IX total.
+The absence of \((1/y)^{D-2}\) in Tables XV and XIX needs the corrected \(C_{1c}\) and \(C_{3c}\); so does the vanishing of the next power \(y^{3-D}\) of
+Table~XIX, which involves the \((4/y)^{D/2-2}\) terms of \eqA{48}--\eqA{50} (weights \(\frac{D(D-2)}{D-3}\), \(-2(D-2)\), \(\frac{(D-2)(D-6)}{D-3}\), sum 0).
+Solving the Table~IX total for \(C_{1c}\) and then the Table~XIX total for \(C_{3c}\) returns exactly the corrected values. Read literally, the
+Table~XV header (\(C_{1a}\) in the \((1c)\) slot) is inconsistent with its own total; it is a header typo (owner T08).
+Classification: \textbf{typo}. No downstream correction of the tables is needed for \(C_{1c}\), \(C_{3c}\); T06--T08 and G01 must use the corrected values.
+\end{discbox}
+
+\subsubsection{Flat-space structure: Eq.~(A.134) and relations among the coefficients}
+\label{sec:T04-134}
+\paragraph{Eq.~(A.134)} \tD.
+With \(\eta=\bar\eta-uu\),
+\begin{equation*}
+2\eta_{\mu(\rho}\eta_{\sigma)\nu}=E_1-E_3+2E_5,\qquad \eta_{\mu\nu}\eta_{\rho\sigma}=E_2-E_{4a}-E_{4b}+E_5 .
+\end{equation*}
+Comparing with \eqref{eq:T04-Tbasis} coefficient by coefficient:
+\[
+\begin{aligned}
+E_1&: 1=1, & E_3&: -1=-1, & E_2&: -\tfrac{2}{D-3}+\TivN=-\tfrac{2}{D-2},\\
+E_{4a},E_{4b}&: (D-3)\TivN=\tfrac{2}{D-2}, & E_5&: (D-3)^2\TivN=2-\tfrac{2}{D-2}.
+\end{aligned}
+\]
+So
+\begin{equation*}
+T^A+T^B+T^C=2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\tfrac{2}{D-2}\eta_{\mu\nu}\eta_{\rho\sigma},
+\tag{A.134}
+\end{equation*}
+the flat-space graviton tensor for \(g=\eta+\kappa h\), \(\kappa^2=16\pi G\), in de~Donder gauge \Tivok.
+The flat de~Donder kinetic operator \([\frac12\mathbb 1-\frac14\eta\eta]\partial^2\), the flat limit of \eqA{37}, has exactly this inverse.
+
+\paragraph{Flat \(\langle R^{(1)}R^{(1)}\rangle\)} \tD.
+If \(A\), \(B\) and \(C\) are replaced by one function \(G(x-x')\), the bracket becomes \(\TivPi(\partial)[2\eta\eta-\frac{2}{D-2}\eta\eta]\TivPi(\partial')G\).
+With \(\mathrm{tr}\,\TivPi(\partial)=-(D-1)\partial^2\), \(\TivPi(\partial)\!\cdot\!\TivPi(\partial')=(\partial\!\cdot\!\partial')^2+(D-2)\partial^2\partial'^2\) and \(\partial'=-\partial\),
+\begin{equation}
+\TivPi(\partial)\Big[2\eta\eta-\tfrac{2}{D-2}\eta\eta\Big]\TivPi(\partial')\,G=\Big[2(D-1)-\tfrac{2(D-1)^2}{D-2}\Big]\partial^4G
+=-\frac{2(D-1)}{D-2}\,\partial^4G .
+\label{eq:T04-flat}
+\end{equation}
+For the massless propagator, \(\partial^2 i\Delta=i\delta^D\), so \(\langle R^{(1)}R^{(1)}\rangle_{\rm flat}=-\frac{2(D-1)}{D-2}\kappa^2\,i\partial^2\delta^D(x-x')\) is local.
+Multiplied by \(\TivDcf\), it vanishes in dimensional regularization. Physically, \(R^{(1)}\) is invariant under linearized diffeomorphisms and
+vanishes on transverse-traceless gravitons, so only a contact term survives.
+
+\paragraph{Relations among the seven coefficients} \tD.
+The three scalar propagators have the same leading singular term (\eqA{48}--\eqA{50} with \(\TivDcf\to F\)), and the leading singularity of
+\eqA{66} is the flat expression \eqref{eq:T04-flat}. Set \(A=B=C=G(x-x')\) in \eqA{66}. Then \(\partial'_0=-\partial_0\), so \(\partial_0^2\partial_0'^2\to t^2\),
+\(\nabla^2[\partial_0^2+\partial_0'^2]\to2st\) and \(\nabla^2\partial_0\partial'_0\to-st\). The bracket becomes
+\((C_{1a}+C_{1c})t^2+(C_{2a}+C_{2c})s^2+[2(C_{3a}+C_{3c})-C_b]st\). Requiring this to equal \(-\frac{2(D-1)}{D-2}(t-s)^2\) gives
+\begin{equation}
+\text{R1: }C_{1a}+C_{1c}=-\tfrac{2(D-1)}{D-2},\qquad \text{R2: }C_{2a}+C_{2c}=-\tfrac{2(D-1)}{D-2},\qquad
+\text{R3: }2(C_{3a}+C_{3c})-C_b=\tfrac{4(D-1)}{D-2}.
+\label{eq:T04-R123}
+\end{equation}
+The derived \eqref{eq:T04-C7} satisfy all three identically in \(D\). With the printed \eqA{67}, R2 holds, but
+\[
+\text{R1: }C_{1a}+C_{1c}+\tfrac{2(D-1)}{D-2}=-\tfrac{2(2D-3)}{(D-3)(D-2)}\neq0,\qquad
+\text{R3: }2(C_{3a}+C_{3c})-C_b-\tfrac{4(D-1)}{D-2}=\tfrac{6(D-1)}{(D-3)(D-2)}\neq0 .
+\]
+With the printed values the leading singularity would be neither Lorentz invariant nor local; for instance \(f_\zeta\) (\(\zeta=\nabla^4\)) would
+acquire a \((1/y)^{D-2}\) term, i.e.\ a divergent \(\nabla^4\delta^D\) term. The paper's second remark after \eqA{134} (``the most singular terms in the
+full computation are identical to those of flat space'') is the correct mechanism for the vanishing \(a^2\square^2\delta^D\) total of Table~II, provided
+R1--R3 hold, i.e.\ with the corrected \(C_{1c}\), \(C_{3c}\).
+
+\subsubsection{Paper B, Eq.~(B.20)}
+\label{sec:T04-B20}
+\tP\ \eqB{20} (arXiv:1704.05880v3, p.~4) is identical to \eqA{26}, including the prefactor \(-\Tivkt^2\) and the index placement (re-read on a new
+render). \eqB{24}--\eqB{25} reprint \eqA{24}--\eqA{25} with the factors 2, so \eqB{20} has the same factor-\(\frac14\) discrepancy (T04-1) and the same
+placement (T04-3). \PB{} takes the conformal--conformal part from \PA{} (``This contribution was calculated in a previous work'') and does not use
+\eqB{20} further. \emph{Observation for T18:} in the cross part \eqB{28} the factor 2 of the conformal-vertex variation is kept: the coefficients
+\(2\Tivkt^2\) and \(\Tivkt^2\) are \(2\times1\) and \(2\times\frac12\), the second factor coming from the kinetic vertex \eqB{26}--\eqB{27} (whose coupling
+\(\kappa\) versus \(\Tivkt\) is a separate Paper~B flag).
+
+\subsubsection{Propagation of the normalization and the sign (hand-off to T11/T12)}
+\label{sec:T04-prop}
+\tD\ This subsection determines how the printed factor travels downstream; the entries of the tables themselves are not re-derived here
+(T05--T12, G01, G02). Check: \Tivcode{check\_seq\_T04.py} (E).
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{No factor 4 downstream.} \(d_3\) \eqA{126} and \(d_4\) \eqA{127} (general \(D\)), and \(d_2=\frac{7}{80}\) \eqA{125} and the \(\frac{9}{40}\) of \eqA{123}
+(\(D=4\)), equal \(+\frac{\Tivkt^2}{\kappa^2}\times\)(Table I, II or III total)\(\times\frac{\Gamma(D/2)}{(D-4)(D-3)}\) in units \(\frac{H^{D-4}}{(4\pi)^{D/2}}\), with
+\(\frac{\Tivkt^2}{\kappa^2}=\frac{(D-2)^2}{64(D-1)^2}\); for example \(\frac{1}{144}\cdot\frac{2016}{160}=\frac{7}{80}\) and \(\frac{1}{144}\cdot\frac{2592}{80}=\frac{9}{40}\).
+\item \emph{The entries are coefficients of the bracket.} Localizing the leading term of the Table~IX total,
+\((aa')^{D/2-1}\alpha f_\alpha\supset c_\alpha(aa')^{D/2+1}\square^2(1/y)^{D-2}\) with \(c_\alpha=-\frac{(D+2)(D+4)H^{2D-4}\Gamma(D/2-1)^2}{128(D-2)(D+1)\pi^D}\), with the
+local part of \eqA{112} (\(16(D-2)K\delta^D/a^D\), \(K=\frac{iH^{-D}\pi^{D/2}}{(D-4)(D-3)\Gamma(D/2)4^{D/2}}\); T09: as printed) and the first term of \eqA{116}
+at \(n=1-\frac D2\), gives the \(a^2\square^2\delta^D\) coefficient \(-\frac{(D+2)(D+4)}{2(D-2)^2(D+1)}\) in units \(i\Tivmult\): the printed Table~II
+\(\alpha\) entry. Likewise the \(\alpha\) part of the Table~IV entry of \((aa')^3\square^3/H^2\) is \(+\frac35\) (\eqA{122}). The entries are thus
+coefficients of \((aa')^{D/2-1}Xf_X\), the bracket of \eqA{66}/\eqA{91}, without its prefactor.
+\item \emph{Sign.} By \eqA{91} and T04-1, the entries enter \(-i\TivMt^2\) multiplied by \(-4i\Tivkt^2\Tivmult\) (Tables I--III) and by
+\(-4\Tivkt^2H^4/(4\pi)^4\) (Table~IV). Printed: the captions of Tables I--III say \(+i\Tivkt^2\Tivmult\); in \eqA{123} the \(d_i\) terms
+\(-i\kappa^2a^2d_i\) follow \eqA{91} (sign \(-\)), whereas \(+\frac{9i\kappa^2}{40}\) \((=+i\Tivkt^2\times\)Table~III) and ``\(+\)Table~IV'' (``Coef.\ of
+\(\Tivkt^2H^4/(4\pi)^4\)'') follow the captions (sign \(+\)).
+\item \emph{Consequence, conditional on the entries being right} (T11/T12 own \eqA{123}, Tables I--IV and their relative signs): in \eqA{123} and
+\eqA{129} the conformal--conformal 3-point part becomes \(-i\kappa^2a^2(4d_1\square^2+4d_2H^2\square+4d_3H^4+4d_4H^2\nabla^2/a^2)\delta^D\), the finite term
+\(-\frac{9i\kappa^2}{10}\frac{H^3a}{16\pi^2}\partial_0\delta^4\) (i.e.\ \(-4\times\) the printed one), and \(-4\times\)Table~IV; the 4-point term \eqA{59} is
+unchanged. Further corrections to these numbers from other tasks (T09-2, T10-4, T10-5) are separate.
+\item \emph{The T10-4 residual with this normalization} (\Tivcode{check\_seq\_T04.py} (E)). By ledger T10-4 and T10-5 only
+\(X_6-(D-2)X_2\) is independent of the \(c_2\) counterterm, where \(X_6\), \(X_2\) are the coefficients of \(H^3a\,\partial_0\delta^4\) and
+\(H^2a^2\square\,\delta^4\) in \(-i\TivMt^2\) (units \(i\kappa^2/16\pi^2\), \(D=4\)). All entries of Tables I--III enter with the single multiplier
+\(-4i\Tivkt^2\Tivmult\), so the ``mixed sign'' reading of \eqA{123} does not arise. From the printed totals: \(X_2=-4\cdot\frac{7}{80}=-\frac{7}{20}\),
+\(X_6=-4\cdot\frac{9}{40}=-\frac{9}{10}\), hence \(X_6-2X_2=-\frac15\) (T10's common-sign value \(\frac1{20}\), times \(-4\)). With the \(\gamma_2\) entry of Table~III
+lowered by the T10-5 excess \(\frac{12(D-4)(D+2)}{(D-2)(D+1)}\) the residual is exactly \(0\). Which of the two holds is T11's to decide.
+\item \emph{Propagation into \PC} (\Tivcode{check\_seq\_T04.py} (H); renders of \PA{} p.~16 and \PC{} p.~10). \PC's Table~I (``All finite
+nonlocal `conformal' contributions'') reproduces \PA's Table~IV row by row, with the header ``Coeff.\ of \(\Tivkt^2H^4/(4\pi)^4\)'' and
+\(\Tivkt^2=(\frac{D-2}{8(D-1)})^2\kappa^2\); Erratum~E (item~3) keeps this for Table~I. It enters \PC\ (11), (34), (43) as ``\(+\)Table~I''. The
+constant \(\frac{9}{40}\) multiplying \(i\kappa^2H^3a\,\partial_0\delta^4/16\pi^2\) in \PC\ (11)/(34) coincides with \PA's term (identified by its value, not
+re-derived here). So the factor \(\frac14\) and the sign of the captions reach \PC\ unchanged: the
+corrected conformal--conformal nonlocal part of \PC\ is \(-4\times\)Table~I (after T12's corrections of the entries), and \PA's share of the
+\(d_i\) of \PC\ (35)--(39) scales by 4 (absorbed by the counterterms). Owners: T28, T31, T32, G11, G12.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed equations}
+\label{sec:T04-comp}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}c}
+\toprule
+target & printed & derived (corrected inputs) & \\
+\midrule
+\endhead
+\eqA{23} & four products of \(\delta S_{3a},\delta S_{3b}\) & expansion of \eqref{eq:T04-dS} in \eqA{13} & \Tivok\\
+\eqA{24} & \(-\Tivkt[-2\phi\,\partial_\mu\partial^\mu h]\) & same & \Tivok\\
+\eqA{25} & \(-\Tivkt[2\phi\,\partial_\mu\partial_\nu h^{\mu\nu}]\) & same & \Tivok\\
+\eqA{26}: structure, signs & as (A.26\(\,'\)) & (A.26\(\,'\)) & \Tivok\\
+\eqA{26}: sign vs definition & negative factor & \(i^2=-1\), definition sign & \Tivok\\
+\eqA{26}: overall factor & \(-\Tivkt^2\) & \(-4\Tivkt^2\) (T04-1) & \Tivno\\
+\eqA{26}: index placement & \(\TivG{^{\alpha}{}_{\alpha}}{^{\mu\nu}}\) for both middle terms & \(\TivG{^{\mu\nu}}{^{\beta}{}_{\beta}}\) for \(\partial_\mu\partial_\nu\partial'^2\); equal for the propagator \eqA{42} (T04-3) & \Tivok\\
+\eqA{27} & \(\TivDcf=\langle\phi\phi'\rangle_0\) & flat propagator \(=(aa')^{D/2-1}F(y)\) & \Tivok\\
+\eqA{60}: bracket & Table~\ref{tab:T04-60} & Table~\ref{tab:T04-60} & \Tivok\\
+\eqA{60}: prefactor & \(-\Tivkt^2\) & \(-4\Tivkt^2\) (T04-1) & \Tivno\\
+\eqA{61} & \(\partial'_i=-\partial_i\), \(\nabla'^2=\nabla^2\), \(\partial^2=-\partial_0^2+\nabla^2\) & valid on functions of \(\vec x-\vec x'\) & \Tivok\\
+\eqA{64} & \(k\ln(aa')\) dropped & exact (annihilated); label = T02-4 & \Tivok\\
+\eqA{64}: contact terms & not discussed & vanish with \(F(y)\) (dim.\ reg.) & \Tivok\\
+\eqA{65} & four types & four types & \Tivok\\
+\eqA{66}: structures & seven structures & seven structures & \Tivok\\
+\eqA{66}: prefactor & \(-\Tivkt^2(aa')^{D/2-1}\) & \(-4\Tivkt^2(aa')^{D/2-1}\) (T04-1) & \Tivno\\
+\eqA{67}: \(C_{1a}\) & \(-\frac{4(D-1)}{D-3}\) & same & \Tivok\\
+\eqA{67}: \(C_{2a}\) & \(-\frac{2(D-2)}{D-3}\) & same & \Tivok\\
+\eqA{67}: \(C_{3a}\) & \(\frac{4(D-2)}{D-3}\) & same & \Tivok\\
+\eqA{67}: \(C_b\) & \(4\) & same & \Tivok\\
+\eqA{67}: \(C_{1c}\) & \(\frac{2(D-2)^2}{(D-3)(D-2)}\) & \(\frac{2(D-1)^2}{(D-3)(D-2)}\) (T04-2) & \Tivno\\
+\eqA{67}: \(C_{2c}\) & \(\frac{2}{(D-3)(D-2)}\) & same & \Tivok\\
+\eqA{67}: \(C_{3c}\) & \(\frac{D-1}{(D-3)(D-2)}\) & \(-\frac{2(D-1)}{(D-3)(D-2)}\) (T04-2) & \Tivno\\
+\eqA{134} & identity & identity, plus R1--R3 & \Tivok\\
+\eqB{20} & \(=\) \eqA{26}, prefactor \(-\Tivkt^2\) & \(-4\Tivkt^2\) (T04-1) & \Tivno\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:T04-code}
+\tC\ All scripts are in \Tivcode{}; they use sympy and mpmath only and are independent of the analytic derivation above
+(\Tivcode{derived.py} is the coded version of the derivation, not a check). Outputs are in \Tivcode{expected\_output/}. In the first run of the
+sequential pass all eight first-draft scripts were re-run \emph{one at a time}, with byte-identical outputs, and \Tivcode{printed\_inputs.py},
+\Tivcode{derived.py} were extended (ledger status, corrected inputs, \texttt{corrected\_outputs()}). In the second run (this version)
+\Tivcode{printed\_inputs.py} (ledger status including T13; \texttt{DOWNSTREAM\_PRINTED}: \PA{} Table~IV and \PC{} Table~I, each re-typed from its
+own render), \Tivcode{derived.py} (rescaled T10-4 residual, propagation into \PC) and \texttt{check\_seq\_T04.py} were extended; the six other scripts
+were re-run one at a time (about 2.3\,min in total, of which 106\,s for \texttt{check\_pointwise\_dS.py}) and every output is byte-identical to the
+stored one.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{\texttt{check\_seq\_T04.py}} (sequential pass; independent of \texttt{derived.py} and of the other checks; about 2\,s; 40 checks, all \texttt{True}).
+(A) ledger status; corrected inputs \(=\) printed inputs in value.
+(B) cubic coefficient from T01's data; \eqA{24}, \eqA{25}; exchange factor \(-4\Tivkt^2=-\xi^2\kappa^2\); rule D6; the Gaussian toy model of route~4.
+(C) fresh component transcription of \eqA{44}--\eqA{46}, \(D=4,\ldots,8\), exact integers: \(\TivPi(P)T^I\TivPi(P')\) for \emph{general} \(P,P'\) equals the
+closed forms (\(E_1\)/\(E_2\) form for \(A\), \(-4qw\), \(\TivN[(D-1)t-s][(D-1)t'-s']\)); with \(\vec p\,'=-\vec p\) it equals the seven structures with
+\eqref{eq:T04-C7} and the re-typed printed \eqA{60}; the printed \eqA{67} fails only in the \(C\) part, by exactly the \(C_{1c}\), \(C_{3c}\) terms.
+(D) leading powers of the printed totals of Tables IX, X, XI, XV, XIX and the \(y^{3-D}\) power of Table~XIX, from pure-power integrals:
+residual 0 with the corrected \(C_{1c}\), \(C_{3c}\), nonzero with the printed ones (e.g.\ \(\frac{(D+2)(D+4)(2D-3)}{128(D-3)(D-2)(D-1)(D+1)}\) for Table~IX);
+solving returns the corrected values; the literal Table~XV header fails.
+(E) \(d_2\), \(d_3\), \(d_4\), \(\frac9{40}\) against the Table totals (no factor 4); the \(\alpha\) example reproduces the Table~II \(\alpha\) entry; the sign bookkeeping
+of Section~\ref{sec:T04-prop}; the T10-4 residual \(X_6-2X_2=-\frac15\) with the corrected normalization, and \(0\) with the T10-5 correction of the
+\(\gamma_2\) entry (new in the second run).
+(F) the regulated contact-term illustration: closed forms confirmed by quadrature at \(D=1.5,1.8\), \(\epsilon=10^{-2},10^{-4}\).
+(G) all 256 mixed fourth derivatives of \(f(\eta)+g(\eta')\) vanish.
+(H) \PC{} Table~I equals \PA{} Table~IV row by row (13 rows), with the same \(\Tivkt^2\) (new in the second run).
+\item \textbf{\texttt{check\_contraction\_components.py}} (first draft; adapted from the prior \texttt{check\_47\_49.py}; exact, \(D=4,5,6\)).
+The four-term bracket equals \(\TivPi(P)X\TivPi(P')\) for a generic two-point tensor \(X\); the printed placement differs for generic \(X\) and agrees for
+pair-symmetric \(X\); with the literal \(T^I\) the result equals the printed \eqA{60} and the derived seven structures, and differs from the printed
+\eqA{67} exactly by the \(C_{1c}\), \(C_{3c}\) terms.
+\item \textbf{\texttt{check\_normalization\_toy.py}} (first draft). Brute-force Wick pairings in two toy variants; propagator route and Gateaux route of the
+1PI action both give \(\Sigma=-4\Tivkt^2(G\circ W)\); printed normalization ratio 4.
+\item \textbf{\texttt{check\_pointwise\_dS.py}} (first draft; explicit de~Sitter conformal coordinates, \(D=4,5\), 30 digits, three spacelike pairs each).
+The bracket of \eqA{26}, computed with true derivatives, against \eqA{66}: relative residual \(\le8\times10^{-31}\) with \eqref{eq:T04-C7}, \(0.96\)--\(2.35\)
+with the printed \eqA{67}; side checks of \eqA{62}, \eqA{63} and of \(\ln(aa')\).
+\item \textbf{\texttt{check\_flat.py}} (first draft). \eqA{134} componentwise (\(D=4,\ldots,8\) and symbolic \(D\)); flat \(\langle R^{(1)}R^{(1)}\rangle\) in momentum and
+position space; the massless bracket vanishes pointwise; R1--R3 at general \(D\).
+\item \textbf{\texttt{check\_klog\_contact.py}} (first draft). \(f(\eta)+g(\eta')\) is annihilated by all terms of \eqA{26} and all structures of \eqA{66};
+a numerical illustration of the coincidence rule at \(D=-5\) and \(D=3.5\).
+\item \textbf{\texttt{check\_verifier\_independent.py}} (first-draft verifier). V1: \eqA{26}\(\to\)\eqA{66} for an arbitrary \(f(y)\) (Fa\`a di Bruno) at
+\(D=4,\ldots,7\); V2: the fluctuation determinant; V3, V4: as (D), (E) above. (Its two ``XIX next'' lines print the predicted parts, not residuals;
+both are 0 for the corrected coefficients.)
+\item \textbf{\texttt{derived.py}}: \texttt{assemble(inputs)} at general \(D\); \texttt{corrected\_outputs()} for later tasks; basis decomposition against the
+literal components (\(D=4,\ldots,7\)); \texttt{assemble(corrected)} \(=\) \texttt{assemble(printed)}.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T04-verdicts}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}}
+\toprule
+target & verdict & evidence / remark\\
+\midrule
+\endhead
+\eqA{23} & confirmed & expansion of \eqref{eq:T04-dS} inserted in \eqA{13}\\
+\eqA{24}--\eqA{25} & confirmed & derived from \eqA{22}; explicit factors 2\\
+\eqA{26}: structure, signs, sign vs definition & confirmed & four routes; definition sign; no S1-type mechanism\\
+\eqA{26}: overall factor & substantive (new, T04-1) & derived \(-4\Tivkt^2\), printed \(-\Tivkt^2\). Repeated in \eqA{60}, \eqA{66}, \eqA{91}; carried without a factor 4 into
+the tables, the \(d_i\), the \(\frac{9i\kappa^2}{40}\) term and Table~IV (Section~\ref{sec:T04-prop}), hence into \eqA{123}, \eqA{129} and \PC\\
+\eqA{26}: index placement & convention (new, T04-3) & exact for the propagator, since the \(T^I\) are pair-symmetric\\
+\eqA{27} & confirmed & flat propagator of the rescaled field, \(=(aa')^{D/2-1}F(y)\); notation clash with \eqA{34} \(=\) T02-2 (inherited)\\
+\eqA{60}: every bracket coefficient & confirmed & Table~\ref{tab:T04-60}; component and pointwise checks\\
+\eqA{60}: prefactor & substantive & same item as \eqA{26} (T04-1)\\
+\eqA{61} & confirmed & on functions of \(\vec x-\vec x'\)\\
+\eqA{64}: \(k\ln(aa')\) & confirmed & exactly annihilated by every term; the label is T02-4 (inherited)\\
+\eqA{64}: contact terms & confirmed & \(F\times\)(contact terms) \(=0\) in dimensional regularization; an analytic argument under the dim.-reg.\ rule (\tA), with a
+regulated illustration, not a term-by-term computation\\
+\eqA{65} & confirmed & \\
+\eqA{66}: structures & confirmed & \\
+\eqA{66}: prefactor & substantive & same item as \eqA{26} (T04-1)\\
+\eqA{67}: \(C_{1a},C_{2a},C_{3a},C_b,C_{2c}\) & confirmed & \\
+\eqA{67}: \(C_{1c}\) & typo (new, T04-2) & derived \(\frac{2(D-1)^2}{(D-3)(D-2)}\); the printed value contradicts \eqA{60} and R1; the totals of Tables IX, X, XI, XV, XIX are reproduced
+(leading power, general \(D\)) only with the corrected value\\
+\eqA{67}: \(C_{3c}\) & typo (new, T04-2) & derived \(-\frac{2(D-1)}{(D-3)(D-2)}\); the printed value contradicts \eqA{60} and R3; Tables XV and XIX (leading and next power) need the
+corrected value\\
+\eqA{134} & confirmed & identity; implies R1--R3\\
+\eqB{20} & substantive & same items as \eqA{26} (T04-1, T04-3), quoted; not used further inside \PB\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags concerning T04: rulings}
+\label{sec:T04-flags}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.2\textwidth}p{0.17\textwidth}p{0.57\textwidth}@{}}
+\toprule
+flag & ruling & reason\\
+\midrule
+\endhead
+A-1: factor 4 in \eqA{26} & confirmed error (T04-1), substantive & Four analytic routes and toy models give \(-4\Tivkt^2\); the propagation into the tables, the \(d_i\) and \eqA{123} is
+verified (Section~\ref{sec:T04-prop}).\\
+A-2: sign bookkeeping & not an error for T04's targets; inconsistency in \eqA{123} confirmed & The sign of \eqA{26}/\eqA{60}/\eqA{66}/\eqA{91} relative to the definition is
+right. The flag's premise (table entries are bracket coefficients) is confirmed by the \(\alpha\) example (Table~II \(\alpha\) entry, general \(D\); \(+\frac35\) in Table~IV).
+Hence the captions, the \(\frac{9i\kappa^2}{40}\) term and ``\(+\)Table~IV'' carry the wrong sign relative to \eqA{91}, while the \(d_i\) terms follow \eqA{91}. For the
+sign question left to T11 by ledger T10-6 this means: given the entries, the minus sign of the \(d_i\) terms of \eqA{123} is the one implied by the definition,
+and the captions' plus is not. Recording and the numerical consequences belong to T11/T12 (Section~\ref{sec:T04-prop}).\\
+A-8: \(C_{1c}\), \(C_{3c}\) & confirmed error (T04-2), typo & The appendix totals are reproduced only with the corrected values. The \(C_{1a}\) in the \((1c)\) slot of
+Table~XV is a header typo (owner T08).\\
+A-14: \(k\ln(aa')\), contact terms & not an error & \(k\ln(aa')\) is annihilated exactly (each term has two \(\partial\) and two \(\partial'\)); the contact terms multiply \(F\) and vanish in
+dimensional regularization. The distributional reading of \eqA{69}--\eqA{74} is outside T04 (T05--T09).\\
+A-19: table typos & two items confirmed on renders; owners elsewhere & The Table~VIII title prints \(\nabla^2(\partial_0\partial_0'^2)B\) (400\,dpi), whereas \eqA{66} and
+\eqref{eq:T04-B} have \(\nabla^2\partial_0\partial'_0\) (owner T07). Table~XV prints \(C_{1a}\) in the \((1c)\) slot (re-read in the second run, p.~25; owner T08);
+with \(C_{1c}\) there, its rows give no \((1/y)^{D-2}\) term, as its total requires. The other items concern no T04 target.\\
+A-20: \eqA{60} has no left-hand side & notational & \eqA{60} continues \eqA{26}; not an error.\\
+A-21: mirror terms missing in \eqA{29} & outside T04 & \eqA{29} is the cross part (owner T18). \eqA{23}, the T04 target, lists both orderings of
+\(S_{3a}\), \(S_{3b}\), as it must.\\
+A-22: reason for the vanishing \(a^2\square^2\) total & agreed, no error in the result & The Poincar\'e argument after \eqA{119} is invalid (T10). The mechanism is the
+paper's own second remark after \eqA{134}: with R1--R3 the leading singularity is the flat \(\TivDcf\langle\TivR\TivR'\rangle_{\rm flat}\propto\TivDcf\,\partial^2\delta^D\),
+which vanishes in dimensional regularization. Whether the corrected Table~II total is zero is T11's.\\
+A-24: notation clashes & inherited / notational & The double meaning of \(\TivDcf\) is T02-2. Table~IV in units of \(\Tivkt^2\) is consistent with Section~\ref{sec:T04-prop}.\\
+B: \eqB{20}, input from \PA{} & confirmed & Same item as A-1 (T04-1).\\
+B: organization difference (no local or log pieces in the CC--CC 3-point part) & confirmed for the CC--CC part & No \(k\ln(aa')\) piece (exact) and no contact piece
+(dimensional regularization) at the stage of \eqA{66}. The local terms of Tables I--III come later, from the derivative extraction.\\
+B: notation clashes (\(\TivDcf\) in \eqB{47}--\eqB{48}) & inherited & T02-2.\\
+C: weights of Tables VIII--X in \PC\ (56) (Table~VIII rows already contain \(\Tivkt^2/\kappa^2=\frac1{144}\)) & consistent with T04; owners T31, T32 & \PC's
+Table~I is \PA's Table~IV with the same \(\Tivkt^2\) header (\PC{} p.~10, checked row by row), so the conformal--conformal rows of \PC\ carry \PA's printed
+normalization. With T04-1 they need a factor \(-4\) relative to the print (after T12's corrections of the entries). The Table~X weight and the other
+items of the flag are outside T04.\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{History: first draft and its adversarial verification}
+\label{sec:T04-hist}
+The first draft (from printed inputs) obtained the same results: the factor \(-4\Tivkt^2\) along three analytic routes and a toy model, the
+confirmed bracket of \eqA{60}, the corrected \(C_{1c}\), \(C_{3c}\), the exactness of dropping \(k\ln(aa')\) and the dimensional-regularization argument for
+the contact terms. It left the classification of \(C_{1c}\), \(C_{3c}\) undetermined and made that of the factor conditional. Its adversarial verifier
+added the fluctuation-determinant route, the Fa\`a di Bruno test for arbitrary \(f(y)\) at \(D=4,\ldots,7\), the leading-power test of the Table totals
+(V3, which settled ``typo'' for \(C_{1c}\), \(C_{3c}\)), and the normalization chain into \(d_i\) and \eqA{123} (V4, which made ``substantive'' unconditional);
+a second verification session redid V3, V4 by hand and localized the \(\alpha\) term. The sequential pass re-derived everything with the corrected
+inputs, reproduced V3 and V4 independently (\texttt{check\_seq\_T04.py} (D), (E)), turned the sign observation into the explicit hand-off of
+Section~\ref{sec:T04-prop}, ruled on T02's contact-term hand-off, and attached the ledger labels T04-1 to T04-3.
+The second run of the sequential pass received the ledger with the T13 entries added. It re-read the printed targets from fresh renders and
+re-derived by hand, independently of the earlier text, the four terms of \eqA{26} from \eqA{24}--\eqA{25}, every coefficient of \eqA{60}, the
+expansion to \eqA{67}, \eqA{134} on the \(E\)-basis, the relation of \(d_2\), \(d_3\), \(d_4\) and \(\frac9{40}\) to the table totals, and the Table~II \(\alpha\)
+entry at general \(D\). It found no change to the first run's results. It added the rescaled T10-4 residual, the propagation into \PC\ (its Table~I
+is \PA's Table~IV) and the reader-flag rulings A-21 and C (Tables VIII--X weights).
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T04-record}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Ledger entries checked against T04.} See Section~\ref{sec:T04-seq}. No input value changes. T01-2c, T01 output~4, T02-2 and T02-4
+fix readings; T02's \(\delta\)-rule hand-off is ruled on; T13-1 to T13-7c and T13's outputs touch no T04 input. Inherited, not counted: T02-2
+(\(\TivDcf\)), T02-4 (label of \eqA{64}).
+\item \textbf{Derived} (general \(D\), with the corrected inputs). The vertex variation \eqref{eq:T04-dS}, i.e.\ \eqA{24}--\eqA{25}, and \eqA{23}.
+The formal expression (A.26\(\,'\)) with overall factor \(-4\Tivkt^2\) (four routes) and its compact form \eqref{eq:T04-xi}. The sign relative to the definition.
+The structure lemma \eqref{eq:T04-RR}. The basis form \eqref{eq:T04-Tbasis} and the contractions \eqref{eq:T04-Econ}. The brackets
+\eqref{eq:T04-A}--\eqref{eq:T04-C}. (A.60\(\,'\)), coefficient by coefficient. The exactness of dropping \(k\ln(aa')\). The vanishing of contact terms
+times \(F\) (argument; rule \tA). (A.66\(\,'\)) and \eqref{eq:T04-C7}. \eqA{134}, the flat \(\langle R^{(1)}R^{(1)}\rangle\), R1--R3. \eqB{20} compared.
+The propagation of the factor and the sign bookkeeping of \eqA{123} (Section~\ref{sec:T04-prop}).
+\item \textbf{Checks run in the sequential pass} (one Python process at a time). First run: the eight first-draft scripts (identical outputs),
+\texttt{check\_seq\_T04.py} (35/35), \texttt{printed\_inputs.py} and \texttt{derived.py} (extended). Second run: the six unchanged scripts
+(identical outputs), \texttt{check\_seq\_T04.py} (40/40), \texttt{printed\_inputs.py} and \texttt{derived.py} (extended again).
+\item \textbf{By hand in the second run.} \eqA{24}--\eqA{26}; all coefficients of \eqA{60} and their expansion into \eqA{67}; \eqA{134}; \(L_4\) and the leading
+Table~IX coefficient \((C_{1a}+C_{1c})L_4\); \(d_3\), \(d_4\) against the Table~I/II totals, \(\frac{2016}{160}\cdot\frac1{144}=\frac7{80}\) and \(\frac{2592}{80}\cdot\frac1{144}=\frac9{40}\);
+the Table~II \(\alpha\) entry from \eqA{117}--\eqA{119} at general \(D\); \(X_6-2X_2\).
+\item \textbf{New errors.} T04-1 (substantive), T04-2 (typo), T04-3 (convention). Minor, owned elsewhere: Table~VIII title (T07), Table~XV header (T08).
+\item \textbf{Not checked here.} The table entries themselves (T05--T08, G01); the \(\delta\)-content generated by the later derivative extractions (T05--T09);
+the values and relative signs in \eqA{123}, \eqA{129} beyond the bookkeeping above (T11, T12, G02).
+\item \textbf{Frame remark (pointer, not an error).} \eqA{66} is the rescaled-frame conformal\(\times\)conformal part. As for the 4-point (T03-6), the split
+of the cubic vertices into kinetic and conformal parts depends on the frame (the Weyl total derivative of T01, corrected output~1, has cubic pieces
+\(\propto\partial\ln a\)), so it must be combined with kinetic and cross parts built in the same frame (owners T13, T18, G08).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Corrected outputs for later tasks}
+\label{sec:T04-out}
+\begin{resultbox}[T04 corrected outputs (sequential pass)]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{Definition, frame.} \(-i\TivMt^2_{\rm 3pt}=\langle i\delta S_3/\delta\tilde\phi(x)\,i\delta S_3/\delta\tilde\phi(x')\rangle_0\), \(\mathcal L_{\rm 3pt}=-\Tivkt\tilde\phi^2\TivR\),
+\(\Tivkt=\frac{(D-2)\kappa}{8(D-1)}\); rescaled frame (T01-2c); definition sign.
+\item \textbf{Result (general \(D\)).} \(-i\TivMt^2_{\rm 3pt}=-4\Tivkt^2\,\TivDcf\,\TivPi_{\mu\nu}(\partial)\TivPi_{\rho\sigma}(\partial')\,\TivG{^{\mu\nu}}{^{\rho\sigma}}
+=-\xi^2\TivDcf\langle\tilde R^{(1)}\tilde R^{(1)\prime}\rangle_0\), \(\TivDcf=(aa')^{D/2-1}F(y)\).
+\item \textbf{Seven structures.} \((\mathrm{A}.66')\) with prefactor \(-4\Tivkt^2(aa')^{D/2-1}\) and \eqref{eq:T04-C7}; per type \eqref{eq:T04-A}--\eqref{eq:T04-C};
+at \(D=4\): \((-12,-4,8,4,9,1,-3)\). Equivalently, keep \(-\Tivkt^2\) and use \(4C_X\).
+\item \textbf{\(k\ln(aa')\) and contact terms.} \(k\ln(aa')\) drops out exactly; contact terms times \(F\) vanish (dim.\ reg.); no local or \(\ln a\) term at the
+stage of \eqA{66}.
+\item \textbf{Flat relations} R1--R3 \eqref{eq:T04-R123}; flat \(\langle R^{(1)}R^{(1)}\rangle=-\frac{2(D-1)}{D-2}\kappa^2\partial^4i\Delta\). The leading power \((1/y)^{D-2}\) of every
+table total depends only on these sums (row test for T08, G01).
+\item \textbf{Tables and \eqA{123}.} The appendix used the correct \(C_X\) (no change of rows for \(C_{1c}\), \(C_{3c}\)) but the printed factor: multiply the
+conformal--conformal 3-point part by 4. Table entries are bracket coefficients; corrected multipliers \(-4i\Tivkt^2\Tivmult\) (Tables I--III) and
+\(-4\Tivkt^2H^4/(4\pi)^4\) (Table~IV). If the entries are right: \(d_i\to4d_i\) in \(-i\kappa^2a^2d_i\), \(\frac{9i\kappa^2}{40}\to-\frac{9i\kappa^2}{10}\),
+``\(+\)Table~IV'' \(\to-4\times\)Table~IV (T11, T12, T28). The sign of the captions is wrong; the minus sign of the \(d_i\) terms is the one implied by the
+definition (T10-6 question).
+\item \textbf{T10-4 residual of \PA.} Counterterm-independent \(H^3a\,\partial_0\delta^4\) coefficient \(X_6-2X_2=-\frac15\) (units \(i\kappa^2/16\pi^2\), \(D=4\))
+with the printed entries (\(X_2=-\frac7{20}\), \(X_6=-\frac9{10}\)); \(0\) if the \(\gamma_2\) entry of Table~III is corrected as in T10-5 (T11 decides).
+\item \textbf{\PC.} \PC's Table~I \(=\) \PA's Table~IV (same \(\Tivkt^2\) header, kept by Erratum~E): the conformal--conformal nonlocal part of \PC\ (11), (34),
+(43) is \(-4\times\)Table~I, the \(\frac9{40}\) term of \PC\ (11)/(34) follows \PA's, and \PA's share of the \(d_i\) of \PC\ (35)--(39) scales by 4
+(T28, T31, T32, G11, G12).
+\item \textbf{Physical frame.} \(-iM^2_{\rm phys,3pt}=(aa')^{D/2-1}(-i\TivMt^2_{\rm 3pt})=-4\Tivkt^2(aa')^{D-2}F(y)\langle\TivR\TivR'\rangle_0\).
+\end{enumerate}
+Machine-readable: \texttt{corrected\_outputs()} in \Tivcode{derived.py}.
+\end{resultbox}

@@ -1,0 +1,44 @@
+== (1) corrected Table X, representation R2, against the direct kernel ==
+  R2 table: Phi_pp = -1536*(Y + 4)/Y**4;  Phi_ps = 0;  Phi_ss = 0
+  equal to the direct kernel: True
+  without the dropped f_zeta logarithm                 equal to the direct kernel: False
+  with the printed (147) (nonlocal part of (1/y)^D)    equal to the direct kernel: False
+  with cN = -1 (literal sign of (130))                 equal to the direct kernel: False
+  with the printed Table II                            equal to the direct kernel: False
+
+== (2) R3 and the canonical representation ==
+  R3 equal to the direct kernel: True ;  canonical rows equal to the direct kernel: True
+  R3 - canonical = (3/4)(aa')^2 (a-a')^2 H^4 [N_2 - 16 W^2] row by row: True
+
+== (3) printed tables: canonical forms and the split of the error ==
+  printed B Table X : Phi_pp = -16*(180*LYs*Y**4 - 5*LYs*Y**3 + 40*LYs*Y**2 - 360*Y**4*log(2) + 78*Y**4 - 1551*Y**3 + 10*Y**3*log(2) - 80*Y**2*log(2) + 2052*Y**2 - 768*Y - 4608)/(3*Y**5);  Phi_ps = 16*(20*LYs*Y**2 - 144*Y**4 - 135*Y**3 - 40*Y**2*log(2) + 330*Y**2 + 192*Y - 4608)/(3*Y**5);  Phi_ss = 192*(9*Y**2 - 24*Y + 32)/Y**5
+  printed C Table III: Phi_pp = -16*(192*LYs*Y**4 - 5*LYs*Y**3 + 40*LYs*Y**2 - 384*Y**4*log(2) + 60*Y**4 - 1623*Y**3 + 10*Y**3*log(2) - 80*Y**2*log(2) + 1860*Y**2 - 1920*Y - 4608)/(3*Y**5);  Phi_ps = 16*(20*LYs*Y**2 - 144*Y**4 - 135*Y**3 - 40*Y**2*log(2) + 330*Y**2 + 192*Y - 4608)/(3*Y**5);  Phi_ss = 192*(9*Y**2 - 24*Y + 32)/Y**5
+  V0 (printed inputs): Phi_pp = -8*(171*Y**4 - 604*Y**3 + 2480*Y**2 - 3584*Y + 3072)/Y**5;  Phi_ps = -128*(6*Y**4 + 12*Y**3 + 25*Y**2 + 64*Y - 192)/Y**5;  Phi_ss = 256*(13*Y**2 - 18*Y - 24)/Y**5
+  printed - direct                                           nonzero: True  Phi_pp = -16*(180*LYs*Y**4 - 5*LYs*Y**3 + 40*LYs*Y**2 - 360*Y**4*log(2) + 78*Y**4 - 1551*Y**3 + 10*Y**3*log(2) - 80*Y**2*log(2) + 1764*Y**2 - 1920*Y - 4608)/(3*Y**5);  Phi_ps = 16*(20*LYs*Y**2 - 144*Y**4 - 135*Y**3 - 40*Y**2*log(2) + 330*Y**2 + 192*Y - 4608)/(3*Y**5);  Phi_ss = 192*(9*Y**2 - 24*Y + 32)/Y**5
+  new (assembly): printed - V0                               nonzero: True  Phi_pp = -8*(360*LYs*Y**4 - 10*LYs*Y**3 + 80*LYs*Y**2 - 720*Y**4*log(2) - 357*Y**4 - 1290*Y**3 + 20*Y**3*log(2) - 3336*Y**2 - 160*Y**2*log(2) + 9216*Y - 18432)/(3*Y**5);  Phi_ps = 16*(20*LYs*Y**2 + 153*Y**3 - 40*Y**2*log(2) + 930*Y**2 + 1728*Y - 9216)/(3*Y**5);  Phi_ss = -64*(25*Y**2 - 192)/Y**5
+  inherited: V0 - R2nolog                                    nonzero: True  Phi_pp = -8*(513*Y**4 - 1796*Y**3 + 7120*Y**2 - 14592*Y + 9216)/(3*Y**5);  Phi_ps = -128*(18*Y**4 + 36*Y**3 + 67*Y**2 + 288*Y - 576)/(3*Y**5);  Phi_ss = 256*(Y - 2)*(13*Y + 12)/Y**5
+     of which Table II (T19): V0 - V0[T19 Table II]          nonzero: True  Phi_pp = -48*(13*Y + 4)/Y**2;  Phi_ps = -96*(8*Y**2 + Y - 16)/Y**3;  Phi_ss = -768/Y**3
+     of which Totals (T20-T22): V0[T19 Table II] - R2nolog   nonzero: True  Phi_pp = -8*(279*Y**4 - 1868*Y**3 + 7120*Y**2 - 14592*Y + 9216)/(3*Y**5);  Phi_ps = -32*(135*Y**3 + 412*Y**2 + 1152*Y - 2304)/(3*Y**5);  Phi_ss = 512*(8*Y**2 - 7*Y - 12)/Y**5
+  new (dropped log): R2nolog - direct                        nonzero: True  Phi_pp = 128*(Y**2 + 16*Y - 96)/(3*Y**4);  Phi_ps = -1024*(Y - 12)/(3*Y**4);  Phi_ss = -1024/Y**4
+  C Table III - B Table X (row 1)                            nonzero: True  Phi_pp = -32*(2*LYs*Y**3 - 3*Y**3 - 4*Y**3*log(2) - 12*Y**2 - 32*Y - 192)/Y**4;  Phi_ps = 0;  Phi_ss = 0
+  components add up to printed - direct: True
+  printed B table contains ln y in its canonical form (not a rational kernel): True ;  V0: False
+
+== (4) flat-space limit (H -> 0 at fixed p = aa', Dx, Deta; conformal coordinates) ==
+  corrected (= direct)   powers of H present: [0, 2]
+      H^0 / (correct flat kernel -6144/(aa' Dx^8)) = 1
+      H^0: -6144/(Dx**8*p)
+  printed B Table X      powers of H present: [0, 2, 4, 6, 8]
+      H^0 / (correct flat kernel -6144/(aa' Dx^8)) = 2
+      H^0: -12288/(Dx**8*p)
+  printed C Table III    powers of H present: [0, 2, 4, 6, 8]
+      H^0 / (correct flat kernel -6144/(aa' Dx^8)) = 1
+      H^0: -6144/(Dx**8*p)
+  V0 (printed inputs)    powers of H present: [0, 2, 4, 6, 8]
+      H^0 / (correct flat kernel -6144/(aa' Dx^8)) = 1
+      H^0: -6144/(Dx**8*p)
+
+== (5) ln(x)/x content per family of the corrected tables (must vanish) ==
+  R2         {('p3', 0): 0, ('p2s', 0): 0, ('p1s', 1): 0, ('p2', 1): 0, ('p1', 2): 0}
+  R3         {('p3', 0): 0, ('p2s', 0): 0}
+  canonical  {('p3', 0): 0}

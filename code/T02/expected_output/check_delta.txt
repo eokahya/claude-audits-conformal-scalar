@@ -1,0 +1,50 @@
+== (a) kink lemma ==
+  d0 d0' g(|deta|) = -2*DiracDelta(u - v)*Subs(Derivative(g(_xi_1), _xi_1), _xi_1, Abs(u - v)) - sign(u - v)**2*Subs(Derivative(g(_xi_1), (_xi_1, 2)), _xi_1, Abs(u - v))
+  d0^2   g(|deta|) = 2*DiracDelta(u - v)*Subs(Derivative(g(_xi_1), _xi_1), _xi_1, Abs(u - v)) + sign(u - v)**2*Subs(Derivative(g(_xi_1), (_xi_1, 2)), _xi_1, Abs(u - v))
+  (sympy writes d sign(x)/dx = 2 DiracDelta(x); the coefficients are -2 g'(0) and +2 g'(0))
+  d0 d'_j y, d_i d'_0 y, d_i d'_j y contain DiracDelta: [False, False, False]
+  d0 d0' y contains DiracDelta: True
+== (b) nascent-delta numerics ==
+  D=4.2, a=1.7:  [integral / predicted coefficient] for delta=1e-2,1e-3,1e-4
+      F(y): 0.976893, 0.997661, 0.999766
+      A(y): 0.983895, 0.99838, 0.999838
+      B(y): 0.980631, 0.998035, 0.999803
+      C(y): 0.97334, 0.997305, 0.99973
+      (aa')^(D/2-1)F: 0.976893, 0.997661, 0.999766
+  D=4.2, a=0.6:  [integral / predicted coefficient] for delta=1e-2,1e-3,1e-4
+      F(y): 0.976893, 0.997661, 0.999766
+      A(y): 0.978298, 0.997804, 0.99978
+      B(y): 0.976955, 0.997667, 0.999766
+      C(y): 0.976842, 0.997656, 0.999765
+      (aa')^(D/2-1)F: 0.976893, 0.997661, 0.999766
+  D=5, a=1.7:  [integral / predicted coefficient] for delta=1e-2,1e-3,1e-4
+      F(y): 0.973809, 0.997345, 0.999734
+      A(y): 0.930431, 0.993039, 0.999304
+      B(y): 1.01561, 1.00153, 1.00015
+      C(y): 0.939312, 0.993894, 0.999389
+      (aa')^(D/2-1)F: 0.973809, 0.997345, 0.999734
+  D=5, a=0.6:  [integral / predicted coefficient] for delta=1e-2,1e-3,1e-4
+      F(y): 0.973809, 0.997345, 0.999734
+      A(y): 0.975753, 0.997544, 0.999754
+      B(y): 0.974175, 0.997383, 0.999738
+      C(y): 0.973689, 0.997333, 0.999733
+      (aa')^(D/2-1)F: 0.973809, 0.997345, 0.999734
+  D=3.6, a=1.7:  [integral / predicted coefficient] for delta=1e-2,1e-3,1e-4
+      F(y): 0.979502, 0.997927, 0.999792
+      A(y): 0.991477, 0.999136, 0.999914
+      B(y): 0.975485, 0.997524, 0.999752
+      C(y): 0.98413, 0.998392, 0.999839
+      (aa')^(D/2-1)F: 0.979502, 0.997927, 0.999792
+  D=3.6, a=0.6:  [integral / predicted coefficient] for delta=1e-2,1e-3,1e-4
+      F(y): 0.979502, 0.997927, 0.999792
+      A(y): 0.980529, 0.998031, 0.999803
+      B(y): 0.979395, 0.997916, 0.999791
+      C(y): 0.979664, 0.997944, 0.999794
+      (aa')^(D/2-1)F: 0.979502, 0.997927, 0.999792
+== (c) three routes for the coefficient (symbolic) ==
+  route 1 (direct, c0 = Gamma(D/2-1)):  coefficient = I*a**(2 - D)
+  route 2 (field equations): [d0d0'F]_sing = I*a**(2 - D) ;  [d0d0' iDelta_cf]_sing = I
+  route 1 == route 2 for F: True
+  (aa')^(D/2-1) * i a^(2-D) at a'=a equals i: True
+== (d) coefficient with the KW07-printed first coefficient Gamma(D/2-1)/(D/2-1) ==
+  coefficient = 2*I*a**(2 - D)/(D - 2)

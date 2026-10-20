@@ -1,0 +1,38 @@
+== (a) engine self-tests ==
+  d^2 G == i delta                       : True
+  a' d_0 delta == a d_0 delta + H a^2 delta : True
+  c(t,tp) delta == c(t,t) delta          : True
+== (b) inner-delta local parts of terms 2, 8, 9 and the k ln(aa') piece of term 2 ==
+  d_0 d'_0 iDcf = i delta - lap iDcf      : True
+  term 2 : {'a2Box': I*A_c*(D - 1)/(D - 3), 'Had0': I*A_c*(D**2 - 3*D + 2)/(D - 3), 'lap': I*A_c*(1 - D)/(D - 3), 'H2a2': 0}
+  term 8 : {'a2Box': 0, 'Had0': 0, 'lap': -I*B_c, 'H2a2': 0}
+  term 9 : {'a2Box': 2*I*C_c*(2 - D)/(D - 3), 'Had0': 2*I*C_c*(-D**2 + 4*D - 4)/(D - 3), 'lap': 2*I*C_c*(D - 2)/(D - 3), 'H2a2': 0}
+  term 2, k ln(aa') piece: {'a2Box': 2*I*k*lna*(D - 1)/(D - 3), 'Had0': 2*I*k*(D - 1)*(D*lna - 2*lna - 1)/(D - 3), 'lap': -2*I*k*lna*(D - 1)/(D - 3), 'H2a2': 0}
+  engine == derived.assemble() for (64') : True
+  engine == derived.assemble() for (65') : True
+  engine == derived.assemble() for (66') : True
+  engine == derived.assemble() for the k ln(aa') piece of term 2 : True
+== (c) the three groups of (64), second line (A_c constant) ==
+  group1 + group2 + group3 == full term (A_c const) : True
+  inner delta of group 3 == inner delta of the full term : True
+  delta content, group 1        : {'a2Box': 0, 'Had0': 0, 'lap': 0, 'H2a2': I*A_c*(D**2 - 4*D + 4)/4}
+  delta content, group 2        : {'a2Box': 0, 'Had0': 0, 'lap': 0, 'H2a2': I*A_c*(-D**2 + 3*D - 2)/2}
+  delta content, group 3 (outer): {'a2Box': 0, 'Had0': 0, 'lap': -I*A_c, 'H2a2': I*A_c*D*(D - 2)/4}
+  groups 1+2   == -(D(D-2)/4) H^2 a^2 A_c i delta        : True
+  group 3 outer == +(D(D-2)/4) H^2 a^2 A_c i - A_c i lap   : True
+  total outer delta content == -A_c i lap delta (no H^2 a^2) : True
+== (d) origin of the extra H^4 a^2 terms of the printed (64), (66) ==
+  [inner + groups 1,2] per i A_c : {'a2Box': 1, 'Had0': D - 2, 'lap': -1, 'H2a2': D*(2 - D)/4}
+  == printed (64) bracket at D = 4 (powers a^{D/2} -> a^2) : True
+  == printed (64) bracket in general D  (expected False)    : False ; H^2 a^2 coefficient: content -D*(D - 2)/4  printed -(D - 2)*(3*D - 8)/4  difference -(D - 4)*(D - 2)/2
+  -C_C C(0) [inner + groups 1,2] at D=4, per i (H^2/(4pi)^2) : {'a2Box': -4*h, 'Had0': -8*h, 'lap': 4*h, 'H2a2': 8*h}   == printed (66) {-4 a^2 Box, -8 H a d0, +4 lap, +8 H^2 a^2} : True
+== (e) hidden (outer) delta content of the normal parts (hand-off) ==
+  term 2 normal part (A -> A_c): {'a2Box': 0, 'Had0': 0, 'lap': I*A_c*(1 - D)/(D - 3), 'H2a2': 0}  == -C_A A_c i lap : True
+  term 8 normal part (B -> B_c): {'a2Box': 0, 'Had0': 0, 'lap': 0, 'H2a2': 0}  == 0 : True
+  term 9 normal part (C -> C_c): {'a2Box': 0, 'Had0': 0, 'lap': 2*I*C_c*(D - 2)/(D - 3), 'H2a2': 0}  == +C_C C_c i lap : True
+== (f) hand-off to T15: the same bookkeeping for the k ln(aa') part of term 2 (D = 4) ==
+  inner delta only, C_A x [..] at D=4, per i k        : {'a2Box': 6*lna, 'Had0': 6*(2*lna - 1), 'lap': -6*lna, 'H2a2': 0}
+  inner + groups 1,2, C_A x [..] at D=4, per i k      : {'a2Box': 6*lna, 'Had0': 6*(2*lna - 1), 'lap': -6*lna, 'H2a2': -12*lna}
+  printed (69) local part, per i k (ln(aa') = 2 ln a)  : {'a2Box': 6*lna, 'Had0': 12*lna, 'lap': -6*lna, 'H2a2': -12*lna}
+  printed (69) == inner + groups 1,2 : False    printed (69) == inner only : False
+  [ln(aa') not differentiated] + groups 1,2, per i k   : {'a2Box': 6*lna, 'Had0': 12*lna, 'lap': -6*lna, 'H2a2': -12*lna}   == printed (69): True

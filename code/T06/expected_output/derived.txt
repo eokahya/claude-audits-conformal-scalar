@@ -1,0 +1,27 @@
+y-derivatives from (33) [a, b=a']:
+  d0^1 d0'^0 y = H*(a*y - 2*a + 2*b)
+  d0^0 d0'^1 y = H*(2*a + b*y - 2*b)
+  d0^2 d0'^0 y = 2*H**2*a*(a*y - 2*a + b)
+  d0^0 d0'^2 y = 2*H**2*b*(a + b*y - 2*b)
+  d0^1 d0'^1 y = H**2*(2*a**2 + a*b*y - 2*a*b + 2*b**2)
+  d0^2 d0'^1 y = 2*H**3*a*(2*a**2 + a*b*y - 2*a*b + b**2)
+  d0^1 d0'^2 y = 2*H**3*b*(a**2 + a*b*y - 2*a*b + 2*b**2)
+  d0^2 d0'^2 y = 4*H**4*a*b*(a**2 + a*b*y - 2*a*b + b**2)
+  Y22 (J1): P = 4*(y - 2),  Q = 4,  S = 0
+  K2 (J2): P = 2*(7*y**2 - 28*y + 22),  Q = 32*(y - 2),  S = 24
+  K3 (J3): P = 8*(y - 2)*(y**2 - 4*y + 6),  Q = 2*(13*y**2 - 52*y + 72),  S = 24*(y - 2)
+
+Derived Table VI (abstract F, A):
+  alpha  : Iy(F(y)*Derivative(A(y), (y, 4)), 4)
+  beta1  : -D**2*Iy(F(y)*Derivative(A(y), (y, 4)), 4) + 3*D*Iy(F(y)*Derivative(A(y), (y, 4)), 4) - 2*Iy(F(y)*Derivative(A(y), (y, 4)), 4)
+  beta2  : D**2*Iy(F(y)*Derivative(A(y), (y, 4)), 4)/2 - 2*D*Iy(F(y)*Derivative(A(y), (y, 4)), 4) + 2*Iy(F(y)*Derivative(A(y), (y, 4)), 4)
+  gamma1 : D**4*Iy(F(y)*Derivative(A(y), (y, 4)), 4)/2 - 7*D**3*Iy(F(y)*Derivative(A(y), (y, 4)), 4)/2 + 9*D**2*Iy(F(y)*Derivative(A(y), (y, 4)), 4) - 10*D*Iy(F(y)*Derivative(A(y), (y, 4)), 4) + 8*y**3*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 14*y**2*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) - 48*y**2*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 14*y**2*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2) + 4*y*Iy(Derivative(A(y), y)*Derivative(F(y), y), 1) - 56*y*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) + 4*y*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 2) + 112*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) - 56*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2) + 4*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 3) + 4*Iy(F(y)*Derivative(A(y), (y, 4)), 4) - 8*Iy(Derivative(A(y), y)*Derivative(F(y), y), 1) + 44*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) - 8*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 2) - 96*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 44*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2) - 8*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 3)
+  gamma2 : D**2*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3)/2 + D*(-2*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3) - Iy(24*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 24*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) - 48*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 24*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2), 1)/2) + 2*y**2*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 2*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3) + 8*y*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) - 8*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 8*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2) + 4*Iy(Derivative(A(y), y)*Derivative(F(y), y), 1) - 16*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) + 4*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 2) + 48*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) - 16*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2) + 4*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 3) + Iy(24*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 24*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) - 48*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 24*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2), 1)/2
+  gamma3 : D**3*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3)/2 + D**2*(y**2*Iy(F(y)*Derivative(A(y), (y, 4)), 2)/2 - 5*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3)/2) + D*(-2*y**2*Iy(F(y)*Derivative(A(y), (y, 4)), 2) + 4*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3)) + 2*y**2*Iy(F(y)*Derivative(A(y), (y, 4)), 2) - 2*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3)
+  delta  : -Iy(F(y)*Derivative(A(y), (y, 4)), 4)
+  eps1   : -D**3*Iy(F(y)*Derivative(A(y), (y, 4)), 5)/4 + D**2*(-2*Iy(F(y)*Derivative(A(y), (y, 4)), 4) + 3*Iy(F(y)*Derivative(A(y), (y, 4)), 5)/2) + D*(7*Iy(F(y)*Derivative(A(y), (y, 4)), 4) - 3*Iy(F(y)*Derivative(A(y), (y, 4)), 5) + Iy(-D*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3) + 2*D*Iy(F(y)*Derivative(A(y), (y, 4)), 3) - y**2*Iy(F(y)*Derivative(A(y), (y, 4)), 2) + 4*y*Iy(F(y)*Derivative(A(y), (y, 4)), 2), 1)/2) - 6*Iy(F(y)*Derivative(A(y), (y, 4)), 4) + 2*Iy(F(y)*Derivative(A(y), (y, 4)), 5) - Iy(-D*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3) + 2*D*Iy(F(y)*Derivative(A(y), (y, 4)), 3) - y**2*Iy(F(y)*Derivative(A(y), (y, 4)), 2) + 4*y*Iy(F(y)*Derivative(A(y), (y, 4)), 2), 1)
+  eps2   : Iy(24*y*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 24*Iy(Derivative(A(y), (y, 2))*Derivative(F(y), y), 1) - 48*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 1) + 24*Iy(Derivative(A(y), (y, 3))*Derivative(F(y), y), 2), 2)/4
+  eps3   : -D*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3) + 2*y*Iy(F(y)*Derivative(A(y), (y, 4)), 3)
+  zeta   : D*Iy(F(y)*Derivative(A(y), (y, 4)), 5)/2 + Iy(F(y)*Derivative(A(y), (y, 4)), 4) - Iy(F(y)*Derivative(A(y), (y, 4)), 5)
+
+SEQUENTIAL PASS: assemble(CORRECTED_INPUTS) == assemble(INPUTS): True

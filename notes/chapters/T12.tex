@@ -1,0 +1,669 @@
+% =====================================================================================
+% T12 (sequential pass): Paper A: finite nonlocal terms (Table IV) and the renormalized result (129)
+% Paper A = arXiv:1409.7753v2 (PDF stamp 8 Nov 2018):
+%   (59) p. 8; (80)-(91) p. 10; (105)-(114) p. 13; (120)-(122) and Table IV p. 16; (123)-(129) p. 17;
+%   Discussion pp. 18-19; Tables IX-XIX pp. 22-27
+% Ledger items used: T01-2c, T03, T04-1, T04-2, T05-3, T07-1 (with T08's corrected Totals), T08-1, T09-1, T09-2,
+%   T10-3, T10-4, T10-6, T11 (corrected local part and classification of the local terms), T11-4, T11-5
+% Code: code/T12/ (run_all.py runs every script one at a time)
+% =====================================================================================
+\providecommand{\TtwlB}{\mathsf{B}}
+\providecommand{\TtwlN}{\mathcal{N}}
+\providecommand{\TtwlT}{\mathcal{T}}
+\providecommand{\TtwlR}[1]{\textsf{R#1}}
+\providecommand{\Ttwlkt}{\tilde\kappa}
+\providecommand{\TtwlL}{L_{\rm hid}}
+
+\section{T12: Paper A: finite nonlocal terms (Table IV) and the renormalized result (129)}
+\label{T12:sec}
+
+\begin{notebox}[Sequential pass]
+This is the sequential version of T12. It re-checks the first draft, which used only printed inputs, with a second
+implementation that shares no code with the first, and then repeats the assembly with the corrected inputs of the
+ledger: T09-2 (nonlocal part of \eqA{114}); T07-1, with T08's corrected Table~XVI Total; T08-1 (the $\ln y$ terms
+dropped from $f_{\epsilon_1}$ and $f_\zeta$); T04-1 and T11-5 (factor and sign of Table~IV in $-iM^2$); T03, T10-3, T10-4,
+T10-6, T11 and T11-4 (the other terms of \eqA{129}). Each discrepancy is marked \emph{new} (made in this step) or
+\emph{inherited} (caused by a ledger item and not counted again).
+
+Results.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item The printed Table~IV is reproduced exactly, in all 13 rows, from the printed Totals. The assembly step adds no new
+  numerical error: every row discrepancy is inherited (T09-2, T07-1, T08-1).
+\item The decisive test announced by T08-1 passes. With the corrected inputs the 13 rows of Table~IV sum to zero
+  pointwise at $D=4$. This was checked by three methods, one of them fully independent, and the direct bracket
+  $\langle R_1(x)R_1(x')\rangle$ vanishes at $D=4$ by two methods. Each of the three corrections alone breaks the
+  cancellation. Table~IV has no nonlocal content; what remains is a finite local distribution, which is of
+  counterterm form by T11's classification.
+\item The corrected \eqA{129} is T11's (A.129$'$): only the arbitrary $\Delta c_i$ family survives.
+\item One new item, at the level of a statement: the zero $\nabla^4$ row of Table~IV, which the Discussion uses as a check, is
+  not a check (T12-1).
+\end{itemize}
+\end{notebox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, scope and inputs}
+\label{T12:goal}
+\paragraph{Goal and targets.}
+After the divergent powers of the eleven coefficient functions $f_X(y)$ of \eqA{91} are localized, \PA\ collects the
+finite nonlocal three-point terms at $D=4$ in Table~IV. The table has 13 operator rows, headed ``Coef.\ of
+$\Ttwlkt^2H^4/(4\pi)^4$'', with $x\equiv y/4$. The paper shows one worked example, \eqA{120}--\eqA{122} for $\alpha$, and
+assembles the renormalized conformal--conformal self-mass-squared \eqA{129}. The targets are:
+\begin{itemize}[itemsep=1pt]
+\item \eqA{120}--\eqA{122};
+\item all 13 rows of Table~IV;
+\item \eqA{129};
+\item the Discussion claims about them (pp.~17--19): (129) is ``the fully renormalized result \dots\ with the finite nonlocal
+  contributions in TABLE IV''; the $\nabla^4$ row is zero, as a check; the four-point $H^4a^2\delta^4$ term can be removed by
+  $\Delta c_3$; and the finite terms ``may give some enhancement'', with ``no a priori reason why they should add up to
+  zero''.
+\end{itemize}
+All printed targets and inputs were re-read in this pass from renders: pp.~13, 16--19 at 150--220\,dpi, Table~IV at
+400\,dpi, and the Totals of Tables IX--XIX at 110--200\,dpi.
+
+\paragraph{Printed inputs.}
+\begin{itemize}[itemsep=1pt]
+\item \tP\ The Totals of Tables IX--XIX (pp.~22--27): the coefficients of $(1/y)^D$, $(1/y)^{D-1}$, $(1/y)^{D-2}$ (exact in $D$)
+  and of $1/y$ at $D=4$.
+\item \tP\ The nonlocal parts of \eqA{112}--\eqA{114}, and \eqA{106}, \eqA{113} (p.~13).
+\item \tP\ The external operators \eqA{80}--\eqA{90}: $\alpha=(aa')^2\Box^2$, $\beta_1=(aa')^2H^2\Box$, $\beta_2=aa'(a^2+a'^2)H^2\Box$,
+  $\gamma_1=(aa')^2H^4$, $\gamma_2=aa'(a^2+a'^2)H^4$, $\gamma_3=aa'(a+a')^2H^4$, $\delta=(a^2+a'^2)\nabla^2\Box$,
+  $\epsilon_1=aa'H^2\nabla^2$, $\epsilon_2=(a^2+a'^2)H^2\nabla^2$, $\epsilon_3=(a+a')^2H^2\nabla^2$, $\zeta=\nabla^4$. The factors of
+  $a$, $a'$ stand to the left; $\Box$ \eqA{62} and $\nabla^2$ act on $x$.
+\item \tP\ \eqA{91}, \eqA{59}, \eqA{123}--\eqA{128}; \eqA{33} and \eqA{62} for the coordinate checks; \eqA{44}--\eqA{50} for the
+  direct checks.
+\item Table~IV, \eqA{120}--\eqA{122} and \eqA{129} are \emph{not} inputs. Tables I--III are quoted only as a
+  printed-versus-printed reference for the sign convention of \eqA{123} (Sec.~\ref{T12:129}).
+\end{itemize}
+
+\paragraph{Corrected inputs (ledger).}
+\begin{itemize}[itemsep=1pt]
+\item \tA\ T09-2: the nonlocal part of $(1/y)^D$ is (A.114$'$) below, i.e.\ \eqA{106} applied to \eqA{113}. T09-1: the local
+  part of \eqA{114} has $\Box^2/H^4$; it is used only in the sign reference.
+\item \tA\ T07-1, with T08's corrected Totals (booking ``V5''): Table~XVI has $(1/y)^{D-2}$ coefficient
+  $\frac{D^4-12D^3+4D^2+24D-32}{64(D^2-1)}\,H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$ ($-\frac25\frac{H^4}{\pi^4}$ at $D=4$; printed $\frac35$)
+  and $1/y$ coefficient $-\frac{21}{32}\frac{H^4}{\pi^4}$ (printed $+\frac{27}{32}$). All other Totals are confirmed by T08.
+\item \tA\ T08-1: at $D=4$, $f_{\epsilon_1}$ contains $+\frac9{32}\frac{H^4}{\pi^4}\ln y$ and $f_\zeta$ contains $-\frac1{32}\frac{H^4}{\pi^4}\ln y$.
+  The Totals drop these terms, and no other $f_X$ has a non-analytic term beyond its Total. T08-1 also states that the
+  bracket of \eqA{66} vanishes for $x\neq x'$ at $D=4$, so that the corrected Table~IV must be a null combination
+  pointwise; this is the decisive test of Sec.~\ref{T12:null}.
+\item \tA\ T04-1 and T11-5: $-i\tilde M^2_{\rm 3pt}=-4\Ttwlkt^2(aa')^{\frac D2-1}\sum_XXf_X$. The table entries are bracket
+  coefficients, so in $-iM^2$ Table~IV enters with $-4\Ttwlkt^2H^4/(4\pi)^4$ (printed: ``$+$Table IV'').
+\item \tA\ For \eqA{129}:
+  \begin{itemize}[itemsep=0pt]
+  \item T03: the four-point term $2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4$ is correct;
+  \item T10-3, T10-4: the counterterm vertices $V[P_1]=a^2\Box^2+2H^2a^2\Box+4Ha\partial_0\Box$ and
+    $V[P_2]=H^2a^2\Box+2H^3a\partial_0=H^2\partial^2$ at $D=4$, acting on $\delta^4$;
+  \item T10-6: the vertices are added to $-iM^2$;
+  \item T11 and T11-4: the local part has no pole, and no $H^3a\partial_0\delta^4$ term survives. T11's classification: every
+    local term of the conformal--conformal three-point part at $D=4$, including the content hidden in the corrected
+    Table~IV, lies in ${\rm span}\{V[P_2],\,S_3=H^4a^2\delta^4,\,S_4=H^2\nabla^2\delta^4\}$.
+  \end{itemize}
+\item \tA\ T01-2c: everything is the rescaled-frame kernel $\tilde M^2$ of $\tilde\phi=a^{D/2-1}\phi$; $M^2_{\rm phys}=aa'\tilde M^2$ at $D=4$.
+\item \tA\ Cross-check booking ``V5b'' (T08): Table~XVI as printed, with the same correction carried by the $\gamma_1$, $\gamma_2$
+  Totals. It is used only to show which statements depend on the booking (Sec.~\ref{T12:null}).
+\end{itemize}
+
+\paragraph{Conventions and notation.}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \tA\ $x\equiv y/4$ as in the paper (here $x$ is not the spacetime point; the clash is the paper's). We write
+  $\lambda\equiv\ln x/x=(4/y)\ln(y/4)$, $\omega\equiv1/x=4/y$ and $h\equiv(1-2\ln x)/x=\omega-2\lambda$.
+\item \tA\ $\TtwlB\equiv\Box/H^2$, a formal operator. On functions of $y$ at $x\neq x'$ it acts as $Lf=(4y-y^2)f''+D(2-y)f'$
+  (checked in explicit coordinates, \texttt{check\_01}).
+\item \tA\ $p\equiv aa'$, $\sigma\equiv a^2+a'^2$, $u\equiv\sigma/p$. Unit $U\equiv H^4/(4\pi)^4$. A row is labelled
+  (a-structure, $n_\Box$, $n_\nabla$) and denotes (a-structure)$\,\Box^{n_\Box}\nabla^{2n_\nabla}H^{4-2n_\Box-2n_\nabla}$, as in
+  Table~IV. The rows are \TtwlR{1}--\TtwlR{13} in printed order.
+\item \tA\ ``Table-IV quantity'' $\TtwlT_{\rm IV}$: the nonlocal part of $+\Ttwlkt^2(aa')^{D/2-1}\sum_XXf_X$ at $D=4$
+  (bracket coefficients). This is how the $\alpha$ example is computed. Sec.~\ref{T12:129} confirms that Table~IV uses
+  this convention.
+\item \tA\ Only sums over operators are meaningful: the row decomposition is not unique (redundancies $\gamma_3=2\gamma_1+\gamma_2$,
+  $\epsilon_3=2\epsilon_1+\epsilon_2$, the identities of T06, T07, and \eqref{T12:zetared} below). Row-by-row comparisons are
+  made only against the paper's own booking.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{The nonlocal parts of the localization identities at \texorpdfstring{$D=4$}{D=4}}
+\label{T12:loc}
+\paragraph{Pointwise lemma.} \tD\ For a pure power, $L\,y^{-s}=2s(2s+2-D)y^{-s-1}+s(D-s-1)y^{-s}$. For $s=D-1,D-2,D-3$
+this gives \eqA{106}--\eqA{108} exactly in $D$, with no $\delta$ term; $s=D/2-1$ gives the pointwise part of \eqA{109}. Away
+from coincidence every localization identity is an exact pointwise identity. Hence the nonlocal part $\TtwlN_k$ of
+$(1/y)^{D-k}$ at $D=4$ obeys
+\begin{equation}
+  \TtwlN_k\big|_{x\neq x'}=y^{-(4-k)} .
+  \label{T12:lemma}
+\end{equation}
+
+\paragraph{(112), (113).} \tD\ Expanding \eqA{110} in $D-4$ and multiplying by $4^{2-D}$ gives
+\begin{align}
+  \TtwlN_2&=\tfrac1{16}\big[-\TtwlB\lambda+2\lambda-\omega\big], \label{T12:N2}\\
+  \TtwlN_1&=\tfrac1{256}\big[-2\TtwlB^2\lambda+\TtwlB(8\lambda-2\omega)-8\lambda+4\omega\big], \label{T12:N1}
+\end{align}
+in agreement with the printed \eqA{112} and \eqA{113}. Both satisfy \eqref{T12:lemma} exactly (\texttt{check\_01}).
+
+\paragraph{(114) recomposed from (106) and (113) (= ledger T09-2).} \tD\ \eqA{106} divided by $4^D$ is the exact-$D$ relation
+$(1/y)^D=\frac1{2(D-1)D}\TtwlB(1/y)^{D-1}$. Applied to all of \eqA{113} it gives
+\begin{equation*}
+\begin{split}
+\Big(\frac1y\Big)^{D}=&\;\frac{iH^{-D}\pi^{D/2}}{(D-4)(D-3)\Gamma(\frac D2)4^{D/2}}
+  \Big\{\frac{4}{(D-2)(D-1)D}\frac{\Box^2}{H^4}-\frac{4}{(D-1)D}\frac{\Box}{H^2}\Big\}\frac{\delta^D(x-x')}{a^D}\\
+&-\frac1{4^D}\Big\{\frac1{12}\frac{\Box^3}{H^6}\Big[\frac4y\ln\frac y4\Big]
+  -\frac{\Box^2}{H^4}\Big[\frac13\frac4y\ln\frac y4-\frac1{12}\frac4y\Big]
+  +\frac{\Box}{H^2}\Big[\frac13\frac4y\ln\frac y4-\frac16\frac4y\Big]\Big\}+\order{D-4},
+\end{split}\tag{A.114$'$}
+\end{equation*}
+so that at $D=4$
+\begin{equation}
+  \TtwlN_0=\tfrac1{256}\Big[-\tfrac1{12}\TtwlB^3\lambda+\TtwlB^2\big(\tfrac13\lambda-\tfrac1{12}\omega\big)
+  -\TtwlB\big(\tfrac13\lambda-\tfrac16\omega\big)\Big],\qquad \TtwlN_0-y^{-4}=0 .
+  \label{T12:N0}
+\end{equation}
+
+\paragraph{How the printed (114) and the form behind Table IV arose (refines T09-2).} \tD\ Write, in units $4^{-D}$,
+$T_1=-\frac1{12}\TtwlB^3\lambda$, $T_2=\TtwlB^2[\frac13\lambda-\frac1{12}\omega]$ and $T_3=-\frac13\lambda+\frac16\omega$. Then
+\begin{equation}
+\text{(A.114$'$)}=T_1+T_2+\TtwlB\,T_3,\qquad \text{Table~IV used}\ T_1+T_2+T_3,\qquad \text{printed (114)}=-\big(-T_1+T_2+T_3\big).
+\label{T12:mech}
+\end{equation}
+All three statements are exact (\texttt{check\_06}~(B)). The form behind Table~IV results from applying $\TtwlB/(2D(D-1))$ to
+\eqA{113} but not to its operator-free last group $-8\lambda+4\omega$. The printed \eqA{114} is that working form with an
+overall minus sign pulled out but only the first term flipped. Only the missing $\TtwlB$ propagated into Table~IV
+(Sec.~\ref{T12:compare}); the two sign slips are confined to the print. Pointwise,
+$\TtwlN_0^{\rm printed}-y^{-4}=[y^2(15-10\ln\frac y4)+56y+128]/(384y^3)$ and
+$\TtwlN_0^{\rm used}-y^{-4}=(2y\ln\frac y4-3y-8)/(384y^2)$; both are nonzero.
+
+% -------------------------------------------------------------------------------------
+\subsection{Composition rules and the \texorpdfstring{$D=4$}{D=4} coefficients}
+\label{T12:comp}
+\tD\ Every operator appears as $(aa')^{D/2-1}X$. For the nonlocal part we set $(aa')^{D/2-1}\to aa'$ and use the $D=4$ values
+of the Total coefficients. This is legitimate because the Totals have no pole at $D=4$ and the localization remainders
+are finite: writing $(1/y)^{D-k}=\text{Loc}_k/(D-4)+\TtwlN_k(D)$ with $\TtwlN_k(D)=\TtwlN_k+\order{D-4}$ in the distributional
+sense, the $(D-4)\ln(aa')$ and $(D-4)P_k'(4)$ corrections multiply only the local poles, which are T11's. Then
+\begin{equation}
+\begin{aligned}
+&p\alpha=p^3H^4\TtwlB^2,\quad p\beta_1=p^3H^4\TtwlB,\quad p\beta_2=p^2\sigma H^4\TtwlB,\quad
+p\gamma_1=p^3H^4,\quad p\gamma_2=p^2\sigma H^4,\\
+&p\gamma_3=(2p^3+p^2\sigma)H^4,\quad p\delta=p\sigma H^2\nabla^2\TtwlB,\quad p\epsilon_1=p^2H^2\nabla^2,\quad
+p\epsilon_2=p\sigma H^2\nabla^2,\\
+&p\epsilon_3=(2p^2+p\sigma)H^2\nabla^2,\quad p\zeta=p\nabla^4 .
+\end{aligned}\label{T12:ops}
+\end{equation}
+This splits $\gamma_3=2\gamma_1+\gamma_2$ and $\epsilon_3=2\epsilon_1+\epsilon_2$. Each extracted $\TtwlB^n$ lands on the Table~IV operators.
+Write each coefficient function as $f_X=P_0(1/y)^D+P_1(1/y)^{D-1}+P_2(1/y)^{D-2}+I/y+c\ln y$. Here $c\ln y$ is the non-analytic
+term of T08-1, added as $c\ln x$: the constant $c\ln4$ is annihilated, because $\epsilon_1$ and $\zeta$ contain $\nabla^2$. In
+units $U$ ($256\times$ the $H^4/\pi^4$ values; all re-derived by hand from the Totals in this pass):
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccccc}
+\toprule
+$X$ & $256P_0$ & $256P_1$ & $256P_2$ & $64I$ (coef.\ of $\omega$) & $256c$ (coef.\ of $\ln x$)\\
+\midrule
+$\alpha$ (IX) & -- & -- & $-48/5$ & $-6$ & --\\
+$\beta_1$ (X) & -- & -- & $288/5$ & $36$ & --\\
+$\beta_2$ (XI) & -- & -- & $-96/5$ & $-12$ & --\\
+$\gamma_1$ (XII) & $-18432/5$ & $-11904/5$ & $-1104/5$ & $-108$ & --\\
+$\gamma_2$ (XIII) & $13824/5$ & $9408/5$ & $1632/5$ & $12$ & --\\
+$\gamma_3$ (XIV) & -- & -- & -- & $12$ & --\\
+$\delta$ (XV) & -- & -- & -- & $2$ & --\\
+$\epsilon_1$ (XVI, printed) & -- & -- & $768/5$ & $54$ & --\\
+$\epsilon_1$ (corrected: T07-1, T08-1) & -- & -- & $-512/5$ & $-42$ & $72$\\
+$\epsilon_2$ (XVII) & -- & -- & $-288/5$ & $0$ & --\\
+$\epsilon_3$ (XVIII) & -- & -- & $128/5$ & $-4$ & --\\
+$\zeta$ (XIX; corrected: T08-1) & -- & -- & -- & $0$ & $-8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The nonlocal part of $(aa')Xf_X$ is obtained by replacing each $(1/y)^{D-k}$ by $256P_k\TtwlN_k$ and composing.
+
+% -------------------------------------------------------------------------------------
+\subsection{Contributions operator by operator}
+\label{T12:contrib}
+\tD\ Using \eqref{T12:N2}, \eqref{T12:N1}, \eqref{T12:N0}, \eqref{T12:ops} and the table (units $U$):
+\begin{align*}
+p\alpha f_\alpha&\to p^3H^4\big[\tfrac35\TtwlB^3\lambda+\TtwlB^2\big(-\tfrac65\lambda-\tfrac{27}5\omega\big)\big],\qquad
+p\beta_1 f_{\beta_1}\to p^3H^4\big[-\tfrac{18}5\TtwlB^2\lambda+\TtwlB\big(\tfrac{36}5\lambda+\tfrac{162}5\omega\big)\big],\\
+p\beta_2 f_{\beta_2}&\to p^2\sigma H^4\big[\tfrac65\TtwlB^2\lambda+\TtwlB\big(-\tfrac{12}5\lambda-\tfrac{54}5\omega\big)\big],\\
+p\gamma_1 f_{\gamma_1}&\to p^3H^4\big[\tfrac65\TtwlB^3\lambda+\TtwlB^2\big(\tfrac{69}5\lambda+\tfrac65\omega\big)
+   +\TtwlB\big(-\tfrac{279}5\lambda+\tfrac{81}5\omega\big)+\tfrac{234}5\lambda-\tfrac{657}5\omega\big],\\
+p\gamma_2 f_{\gamma_2}&\to p^2\sigma H^4\big[-\tfrac9{10}\TtwlB^3\lambda+\TtwlB^2\big(-\tfrac{111}{10}\lambda-\tfrac9{10}\omega\big)
+   +\TtwlB\big(\tfrac{174}5\lambda-\tfrac{129}{10}\omega\big)-18\lambda+21\omega\big],\\
+p\gamma_3 f_{\gamma_3}&\to p^3H^4(24\omega)+p^2\sigma H^4(12\omega),\qquad
+p\delta f_\delta\to p\sigma H^2\nabla^2\TtwlB(2\omega),\\
+p\epsilon_1 f_{\epsilon_1}&\to p^2H^2\nabla^2\big[\tfrac{32}5\TtwlB\lambda-\tfrac{64}5\lambda-\tfrac{178}5\omega+72\ln x\big]
+  \quad\big(\text{printed inputs: }-\tfrac{48}5\TtwlB\lambda+\tfrac{96}5\lambda+\tfrac{222}5\omega\big),\\
+p\epsilon_2 f_{\epsilon_2}&\to p\sigma H^2\nabla^2\big[\tfrac{18}5\TtwlB\lambda-\tfrac{36}5\lambda+\tfrac{18}5\omega\big],\qquad
+p\epsilon_3 f_{\epsilon_3}\to(2p^2+p\sigma)H^2\nabla^2\big[-\tfrac85\TtwlB\lambda+\tfrac{16}5\lambda-\tfrac{28}5\omega\big],\\
+p\zeta f_\zeta&\to p\nabla^4\big[-8\ln x\big]\quad(\text{printed inputs: }0).
+\end{align*}
+In the $\gamma_1$ and $\gamma_2$ lines, the $P_0$ pieces $\TtwlB(\frac{24}5\lambda-\frac{12}5\omega)$ and $\TtwlB(-\frac{18}5\lambda+\frac95\omega)$ come from
+the last group of (A.114$'$). Without the operator $\TtwlB$ they would land in the $H^4$ rows instead of the $H^2\Box$ rows.
+Every line was redone by hand in this pass (e.g.\ for $\gamma_1$: $P_0\TtwlN_0$ gives $\frac65\TtwlB^3\lambda-\frac{24}5\TtwlB^2\lambda
++\frac65\TtwlB^2\omega+\frac{24}5\TtwlB\lambda-\frac{12}5\TtwlB\omega$, $P_1\TtwlN_1$ gives $\frac{93}5\TtwlB^2\lambda-\frac{372}5\TtwlB\lambda+\frac{93}5\TtwlB\omega
++\frac{372}5\lambda-\frac{186}5\omega$, $P_2\TtwlN_2$ gives $\frac{69}5\TtwlB\lambda-\frac{138}5\lambda+\frac{69}5\omega$, and $I/y$ gives $-108\omega$).
+
+\paragraph{The $\alpha$ example.} \tD\ With \eqA{80} and the Table~IX Total (unchanged by the ledger),
+\begin{equation*}
+\begin{split}
+(aa')^{\frac D2-1}\alpha\Big\{-c_\alpha(D)\Big(\frac1y\Big)^{D-2}-\frac{3H^4}{32\pi^4}\frac1y\Big\}
+&=-c_\alpha(D)(aa')^{\frac D2+1}\Box^2\Big(\frac1y\Big)^{D-2}-(aa')^{\frac D2+1}\Box^2\frac{3H^4}{32\pi^4}\frac1y,
+\end{split}\tag{A.120}
+\end{equation*}
+with $c_\alpha(D)=(D+2)(D+4)H^{2D-4}\Gamma(\frac D2-1)^2/[128(D-2)(D+1)\pi^D]$, because $a'$ commutes with $\Box$. Inserting the
+nonlocal part of \eqA{112} gives \eqA{121}; at $D=4$ the prefactor is $-\frac3{80}H^4/\pi^4$, and
+\begin{equation*}
+=\frac3{1280}\frac{H^2}{\pi^4}(aa')^3\Box^3\Big(\frac{\ln x}{x}\Big)-\frac3{640}\frac{H^4}{\pi^4}(aa')^3\Box^2\Big(\frac{\ln x}x+\frac9{2x}\Big),
+\tag{A.122}
+\end{equation*}
+since $\frac3{80}\cdot\frac1{16}-\frac3{128}=-\frac{27}{1280}$. All three lines agree with the print (\texttt{check\_04}); in Table-IV units
+they are the $\alpha$ entries $\frac35\lambda$ of \TtwlR{1} and $-\frac65\lambda-\frac{27}5\omega$ of \TtwlR{2}.
+
+% -------------------------------------------------------------------------------------
+\subsection{The corrected Table IV}
+\label{T12:rows}
+\tD\ Summing the contributions row by row gives the corrected rows (booking V5; coefficients of $\Ttwlkt^2H^4/(4\pi)^4$,
+i.e.\ $\TtwlT_{\rm IV}$). The last column lists the contributing operators. The rows were obtained by hand and by two
+independent codes (\texttt{derived.py}; \texttt{check\_08}), with identical results.
+\begin{resultbox}[{Corrected Table IV ($x=y/4$, $\lambda=\ln x/x$, $\omega=1/x$, $\sigma=a^2+a'^2$)}]
+\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}rlll@{}}
+ & row operator & corrected coefficient & contributions\\
+\midrule
+\TtwlR{1} & $(aa')^3\Box^3/H^2$ & $\frac95\lambda$ & $\alpha\ \frac35\lambda$; $\gamma_1\ \frac65\lambda$\\
+\TtwlR{2} & $(aa')^3\Box^2$ & $9\lambda-\frac{21}5\omega$ & $\alpha$, $\beta_1$, $\gamma_1$\\
+\TtwlR{3} & $(aa')^3H^2\Box$ & $-\frac{243}5\lambda+\frac{243}5\omega$ & $\beta_1\ (\frac{36}5\lambda+\frac{162}5\omega)$; $\gamma_1\ (-\frac{279}5\lambda+\frac{81}5\omega)$\\
+\TtwlR{4} & $(aa')^3H^4$ & $\frac{234}5\lambda-\frac{537}5\omega$ & $\gamma_1\ (\frac{234}5\lambda-\frac{657}5\omega)$; $\gamma_3\ 24\omega$\\
+\TtwlR{5} & $(aa')^2\sigma\,\Box^3/H^2$ & $-\frac9{10}\lambda$ & $\gamma_2$\\
+\TtwlR{6} & $(aa')^2\sigma\,\Box^2$ & $-\frac{99}{10}\lambda-\frac9{10}\omega$ & $\beta_2\ \frac65\lambda$; $\gamma_2$\\
+\TtwlR{7} & $(aa')^2\sigma\,H^2\Box$ & $\frac{162}5\lambda-\frac{237}{10}\omega$ & $\beta_2\ (-\frac{12}5\lambda-\frac{54}5\omega)$; $\gamma_2\ (\frac{174}5\lambda-\frac{129}{10}\omega)$\\
+\TtwlR{8} & $(aa')^2\sigma\,H^4$ & $-18\lambda+33\omega$ & $\gamma_2\ (-18\lambda+21\omega)$; $\gamma_3\ 12\omega$\\
+\TtwlR{9} & $(aa')^2H^2\nabla^2$ & $-\frac{32}5\lambda-\frac{234}5\omega+72\ln x$ & $\epsilon_1\ (-\frac{64}5\lambda-\frac{178}5\omega+72\ln x)$; $\epsilon_3\ (\frac{32}5\lambda-\frac{56}5\omega)$\\
+\TtwlR{10} & $(aa')^2\nabla^2\Box$ & $\frac{16}5\lambda$ & $\epsilon_1\ \frac{32}5\lambda$; $\epsilon_3\ (-\frac{16}5\lambda)$\\
+\TtwlR{11} & $(aa')\sigma\,H^2\nabla^2$ & $-4\lambda-2\omega$ & $\epsilon_2$, $\epsilon_3$\\
+\TtwlR{12} & $(aa')\sigma\,\nabla^2\Box$ & $2\lambda+2\omega$ & $\delta\ 2\omega$; $\epsilon_2\ \frac{18}5\lambda$; $\epsilon_3\ (-\frac85\lambda)$\\
+\TtwlR{13} & $(aa')\nabla^4$ & $-8\ln x$ & $\zeta$\\
+\end{tabular}
+\end{resultbox}
+In $-i\tilde M^2$ these rows enter with $-4\Ttwlkt^2H^4/(4\pi)^4=-\kappa^2H^4/(9216\pi^4)$ (T04-1, T11-5). The
+leading rows satisfy $\frac95-2\cdot\frac9{10}=0$ at $a=a'$ (relevant to G06; also $-\frac{11}5+2\cdot\frac{11}{10}=0$ in booking V5b). The
+next section shows that the 13 rows sum to zero away from coincidence, so the rows are not physical individually.
+
+% -------------------------------------------------------------------------------------
+\subsection{The decisive test: the corrected Table IV is a pointwise null combination}
+\label{T12:null}
+\paragraph{Exact reduction in $(y,u)$.} \tD\ At $x\neq x'$ and $D=4$, on functions of $y$,
+\begin{equation}
+\Box g(y)=H^2Lg,\qquad \nabla^2h(y;u)=aa'H^2\,Mh,\quad Mh\equiv4(y+u-2)\partial_y^2h+6\,\partial_yh,
+\label{T12:yu}
+\end{equation}
+with $u=(a^2+a'^2)/(aa')$. This uses $\partial_iy=2aa'H^2\Delta x_i$ and $aa'H^2(\eta-\eta')^2=u-2$; $u$ is constant in space,
+$[\Box,\nabla^2]=0$, and $\Box$ is applied first. Every term of $(aa')\sum_XX[f_X]$ and of $\sum_rO_r[g_r]$ is then
+$(aa')^3H^4\times$(polynomial in $u$)$\times$(function of $y$). Since $M$ brings in $u$, the $\nabla^2$ rows mix with the $\gamma$
+rows, and the residual must vanish identically in $(y,u)$.
+
+\paragraph{Result.} \tD\ \tC\ Built directly from the inputs, not from the assembly code (\texttt{check\_02}, exact
+$(y,u)$ version), with $\hat\Sigma\equiv(aa')\sum_XX[f_X]/((aa')^3H^4U)$:
+\begin{equation}
+\begin{split}
+\hat\Sigma_{\rm printed\ inputs}&=\frac{-16(9y^3-14y^2+160y+960)+32u(9y^2+88y+288)-768u^2}{y^4},\\
+\hat\Sigma_{\rm corrected\ inputs\ (V5,\,V5b)}&=0 .
+\end{split}
+\label{T12:lhs}
+\end{equation}
+Without the T08-1 logarithms, the corrected total equals minus their image,
+$-16(48u^2-18uy^2+16uy-192u+9y^3+34y^2-32y+192)/y^4$; this is $256\times$ T08-1's closed form. The assembly passes the
+pointwise test exactly in every variant: corrected V5 rows, V5b rows, and the printed-input rows with (A.114$'$). The
+$\delta$-free sum of the 13 corrected rows is therefore zero: $\sum_rO_r[g_r]=0$ for $x\neq x'$.
+
+\paragraph{Independent exact test in coordinates.} \tC\ \texttt{check\_08} repeats the test without any code of the first
+implementation and without the reduction \eqref{T12:yu}. It has its own transcription of the Totals (re-read from the
+pages in this pass; it agrees symbol by symbol with \texttt{printed\_inputs.py}) and its own assembly of the rows. It applies
+every operator literally in conformal coordinates, $\Box=-a^{-2}\partial_\eta^2-2Ha^{-1}\partial_\eta+a^{-2}\nabla^2$ with
+$\nabla^2=\partial_r^2+\frac2r\partial_r$, by exact truncated Taylor jets around rational points. Each value is $A+B\ln(y_0/4)$ with
+rational $A$, $B$. At four spacelike points:
+\begin{itemize}[itemsep=0pt]
+\item the corrected rows, and the corrected $(aa')\sum_XX[f_X]$, give $A=B=0$ exactly;
+\item removing any one correction gives a nonzero value: the T08-1 logarithms, the T09-2 form of (114) (i.e.\ using
+  $T_1+T_2+T_3$), or the T07-1 Total;
+\item the printed table is nonzero;
+\item the printed-input rows with (A.114$'$) equal the printed-input $(aa')\sum_XX[f_X]$ exactly (lemma \eqref{T12:lemma});
+\item the rows built from the printed Totals with $T_1+T_2+T_3$ equal the printed table exactly.
+\end{itemize}
+The 30-digit coordinate test of the first draft (\texttt{check\_03}, three points) agrees: there the corrected left-hand
+side is $10^{-31}$--$10^{-25}$, against $1$--$4\times10^4$ for the printed inputs.
+
+\paragraph{Direct check from the propagators.} \tC\ The bracket of \eqA{66} (T04 output (3)),
+\[
+\mathrm{Br}=\sum_sC_s\,S_s[\cdot],\qquad -i\tilde M^2_{\rm 3pt}=-4\Ttwlkt^2(aa')^{\frac D2-1}F(y)\,\mathrm{Br},
+\]
+was evaluated at $D=4$ without any identity table, Total or Table~IV, twice. \texttt{check\_07} works in $(\eta,\eta',r)$ with the
+coefficients of \eqA{60}, $(C_{1a},C_{2a},C_{3a},C_b,C_{1c},C_{2c},C_{3c})=(-12,-4,8,4,9,1,-3)$. \texttt{check\_09} works in Cartesian
+coordinates, with the scalar operators $P_I=\Pi_{\mu\nu}(\partial)\Pi_{\rho\sigma}(\partial')T_I^{\mu\nu\rho\sigma}$ contracted afresh from
+\eqA{44}--\eqA{46}. Both use the closed-form $D=4$ propagators $F=4N/y$, $A=N(4/y-2\ln y)+{\rm const}+k\ln(aa')$, $B=C=F$,
+$N=H^2/16\pi^2$; the series of \eqA{48}--\eqA{50} cancel pairwise at $D=4$, which was checked by hand from the printed
+series for $A$, $B$ and $C$. Results:
+\begin{equation}
+\mathrm{Br}\big|_{D=4,\,x\neq x'}=\underbrace{\frac{128N\,(r^2+3\Delta\eta^2)}{(\Delta x^2)^3}}_{\text{seven structures on }F}
+\;\underbrace{-\;\frac{128N\,(r^2+3\Delta\eta^2)}{(\Delta x^2)^3}}_{C_{1a},C_{2a},C_{3a}\text{ on }-2N\ln y}=0 ,
+\label{T12:direct}
+\end{equation}
+exactly. It holds symbolically, and as an exact rational zero at eight points in all. Controls are nonzero: the printed
+\eqA{67} ($C_{1c}=4$, $C_{3c}=\frac32$), and $C\to A$ in the C sector. The contracted operators agree with T04's coefficients at
+$D=4$ and $D=5$: $P_A=-\frac{4(D-1)}{D-3}\partial_0^2\partial_0'^2+\frac{4(D-2)}{D-3}\nabla^2(\partial_0^2+\partial_0'^2)-\frac{2(D-2)}{D-3}\nabla^4$,
+$P_B=4\nabla^2\partial_0\partial_0'$, $P_C=\frac{2}{(D-3)(D-2)}[(D-1)\partial_0^2-\nabla^2][(D-1)\partial_0'^2-\nabla^2]$.
+
+\begin{discbox}[Table IV with the corrected inputs: no nonlocal content (confirms T08-1)]
+In the gauge of the papers, $\langle R_1(x)R_1(x')\rangle=0$ for $x\neq x'$ at $D=4$. Hence the conformal--conformal
+three-point self-mass of \PA\ vanishes away from coincidence, in the rescaled frame and, multiplied by $aa'$, in the
+physical frame. This is T08-1's conclusion. T12 has carried out the decisive test that T08-1 assigned to it; the
+consequence for Table~IV is inherited from T08-1 and is not counted again.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item The 13 corrected rows form a pointwise null combination. As a distribution, $\sum_rO_r[g_r]$ (operators acting
+  distributionally on the locally integrable $\lambda$, $\omega$, $\ln x$) is supported at $x=x'$: it is a \emph{finite local}
+  distribution $\TtwlL$. By T11's classification (dilatation and $E(3)$ covariance, no $H^0$ part, $x\leftrightarrow x'$ symmetry),
+  $\TtwlL\in{\rm span}\{V[P_2],S_3,S_4\}$, which is of counterterm form. Its values are not needed for any physical
+  statement and were not computed (G09).
+\item The printed Table~IV, and the first-draft rows built from the printed Totals, are not null \eqref{T12:lhs}.
+  Their nonzero pointwise sum is an artifact of T09-2, T07-1 and T08-1. Each of the three alone breaks the cancellation
+  (\texttt{check\_08} (3)--(5)).
+\item The analytic terms dropped from the Totals (T08) are harmless here. Their images are smooth, so they carry no
+  local content, and their pointwise sum vanishes: the full kernel \eqref{T12:direct} and the sum of the Totals plus the
+  logarithms are both zero.
+\item Row contents depend on the booking: V5b changes \TtwlR{1}--\TtwlR{10} (e.g.\ \TtwlR{1}$=-\frac{11}5\lambda$,
+  \TtwlR{4}$=-\frac{726}5\lambda-\frac{57}5\omega$, \TtwlR{9}$=\frac{128}5\lambda+\frac{166}5\omega+72\ln x$; \texttt{derived.py}), yet V5b is again null
+  pointwise. The difference between the two bookings is a local distribution of counterterm form.
+\end{itemize}
+\end{discbox}
+T11 found that no $1/(D-4)$ pole survives in the local part. That is consistent with this result but not implied by it:
+pointwise vanishing at $D=4$ alone does not exclude a pole (toy example:
+$|x|^{-1+\epsilon}-|x|^{-1+2\epsilon}\to0$ pointwise, but it equals $\delta(x)/\epsilon$ plus a finite distribution).
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed Table IV and attribution}
+\label{T12:compare}
+Columns: printed; first draft (printed inputs with (A.114$'$)); corrected (ledger); printed minus corrected, split by
+cause.
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+row & printed & first draft & corrected & printed $-$ corrected (cause)\\
+\midrule
+\endhead
+\TtwlR{1}, \TtwlR{2}, \TtwlR{5}, \TtwlR{6}, \TtwlR{11}, \TtwlR{12} & as corrected & same & box above & 0\\
+\TtwlR{3} & $-\frac{267}5\lambda+51\omega$ & $-\frac{243}5\lambda+\frac{243}5\omega$ & same & $+\frac{12}5h$ (T09-2)\\
+\TtwlR{4} & $\frac{258}5\lambda-\frac{549}5\omega$ & $\frac{234}5\lambda-\frac{537}5\omega$ & same & $-\frac{12}5h$ (T09-2)\\
+\TtwlR{7} & $36\lambda-\frac{51}2\omega$ & $\frac{162}5\lambda-\frac{237}{10}\omega$ & same & $-\frac95h$ (T09-2)\\
+\TtwlR{8} & $-\frac{108}5\lambda+\frac{174}5\omega$ & $-18\lambda+33\omega$ & same & $+\frac95h$ (T09-2)\\
+\TtwlR{9} & $\frac{128}5\lambda+\frac{166}5\omega$ & as printed & $-\frac{32}5\lambda-\frac{234}5\omega+72\ln x$ & $32\lambda+80\omega$ (T07-1); $-72\ln x$ (T08-1)\\
+\TtwlR{10} & $-\frac{64}5\lambda$ & as printed & $\frac{16}5\lambda$ & $-16\lambda$ (T07-1)\\
+\TtwlR{13} & $0$ & $0$ & $-8\ln x$ & $+8\ln x$ (T08-1)\\
+\bottomrule
+\end{longtable}
+\endgroup
+\noindent The printed table is reproduced in all 13 rows by assembling the \emph{printed} Totals with the form
+$T_1+T_2+T_3$ of \eqref{T12:mech} (\texttt{derived.py}, \texttt{check\_06}~(A), and independently \texttt{check\_08} (8)). Hence the
+assembly step itself contains no further error, and every row discrepancy is inherited. The T09-2 part is
+$\sum_{X=\gamma_1,\gamma_2}\frac{P_0^X}6(aa')X(1-\TtwlB)h=-\frac{12}5(aa')^3H^4(1-\TtwlB)h+\frac95(aa')^2\sigma H^4(1-\TtwlB)h$, with $P_0^X$ in
+$H^4/\pi^4$. Since $(L-1)h=-4(2y\ln\frac y4-3y-8)/y^2$, the printed-input total exceeds the printed table pointwise by
+$\big(\frac{48}5-\frac{36}5u\big)\frac{2y\ln(y/4)-3y-8}{y^2}$, in units $(aa')^3H^4U$. Against the corrected (zero) total, the printed
+table leaves the full printed-input total \eqref{T12:lhs} minus this amount; it contains $\ln y$ and is not of contact type.
+
+% -------------------------------------------------------------------------------------
+\subsection{The renormalized result (129): conventions and the corrected form}
+\label{T12:129}
+\paragraph{Convention of Table IV.} \tD\ With the printed Totals and the form used for Table~IV, all 12 nonzero printed
+rows equal $+$ the derived ones; with (A.114$'$), 8 do; none equals $-$ the derived ones. This matches the $\alpha$ example
+and the header. Table~IV therefore lists bracket coefficients $\TtwlT_{\rm IV}$.
+
+\paragraph{Signs inside (123) (printed-versus-printed reference).} \tD\ The $a^2\Box^2\delta^D$ entries of Table~II for
+$\alpha$, $\gamma_1$, $\gamma_2$ are reproduced with sign $+1$ from the local parts of \eqA{112} and (A.114$'$), so Tables~I--III
+also list $+$bracket. The printed $d_3$, $d_4$ (closed forms) and $d_2=\frac7{80}$ equal
+$+(\Ttwlkt/\kappa)^2\frac{\Gamma(D/2)}{(D-4)(D-3)}\times$ the Totals, so $-i\kappa^2a^2d_iO_i$ follows \eqA{91}. The
+$+\frac9{40}$ and ``$+$Table~IV'' carry the opposite sign. This is T11-5 (sign) and T04-1 (factor 4), inherited here.
+
+\paragraph{From (123) and (128) to (129).} \tD\ With $-iM^2_{\rm ren}=-iM^2_{\rm reg}+s\,(+ic_i\kappa^2a^2O_i\delta)$ and $c_i=-d_i+\Delta c_i$,
+the local coefficient of $-i\kappa^2a^2O_i\delta$ is $\Delta c_i$ only for $s=-1$ (vertices subtracted). With the vertices added
+(T10-6), the same family arises from $c_i=d_i+\Delta c_i$ with $+i\kappa^2\Delta c_i$. This is a convention, inherited from T10-6.
+
+\paragraph{Corrected (129).} \tD\ At $D=4$, rescaled frame. Written out before any absorption, in \PA's convention (vertices
+subtracted, \eqA{128} as printed, $c_i=-d_i+\Delta c_i$ with the complete $d_i$ of T11):
+\begin{equation*}
+\begin{split}
+-i\tilde M^2_{\rm ren}(x;x')=&-i\kappa^2\Big[\Delta c_1V[P_1]+\Delta c_2V[P_2]+\Delta c_3H^4a^2+\Delta c_4H^2\nabla^2\Big]\delta^4\\
+&+2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4
+-4\Ttwlkt^2\frac{H^4}{(4\pi)^4}\sum_{r=1}^{13}O_r\big[g_r^{\rm corr}\big] ,
+\end{split}
+\end{equation*}
+with $V[P_1]=a^2\Box^2+2H^2a^2\Box+4Ha\partial_0\Box$ and $V[P_2]=H^2a^2\Box+2H^3a\partial_0$ acting on $\delta^4$. The last term vanishes for
+$x\neq x'$ (Sec.~\ref{T12:null}) and is the finite local $\TtwlL\in{\rm span}\{V[P_2],S_3,S_4\}$ (T11). The four-point term is $S_3$.
+Both are therefore absorbed by finite shifts of $\Delta c_2$, $\Delta c_3$, $\Delta c_4$, which gives T11's form:
+\begin{resultbox}[Corrected (129), consistent with T11]
+\begin{equation*}
+\begin{split}
+-i\tilde M^2_{\rm ren}(x;x')=i\kappa^2\Big[&\Delta c_1\big(a^2\Box^2+2H^2a^2\Box+4Ha\partial_0\Box\big)+\Delta c_2\big(H^2a^2\Box+2H^3a\partial_0\big)\\
+&+\Delta c_3H^4a^2+\Delta c_4H^2\nabla^2\Big]\delta^4(x-x')
+\end{split}
+\tag{A.129$'$}
+\end{equation*}
+(vertices added, T10-6; in \PA's subtraction convention $\Delta c_i\to-\Delta c_i$). There is no nonlocal term and no
+$H^3a\partial_0\delta^4$ term. The conformal--conformal part of \PA\ has no counterterm-independent content at one loop. The
+physical-frame kernel is $aa'$ times this (T01-2c).
+\end{resultbox}
+Relative to the print:
+\begin{itemize}[itemsep=1pt]
+\item the $\Delta c_1$, $\Delta c_2$ families are completed (T10-3, T10-4);
+\item ``$+$Table IV'' becomes $-4\Ttwlkt^2U\times$ (T04-1, T11-5);
+\item the content of Table~IV changes (T09-2, T07-1, T08-1) and becomes a null combination, i.e.\ a local term of
+  counterterm form (T08-1, T11);
+\item the $\frac{9i\kappa^2}{40}$ term is dropped (T11-4);
+\item the four-point term, the final line of \eqA{59}, is correct (T03) and removable.
+\end{itemize}
+All of these are inherited.
+
+\paragraph{The Discussion claims.}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \tD\ ``The fully renormalized result is given in Eq.~(129) with the finite nonlocal contributions in TABLE IV'' (p.~17):
+  wrong, inherited from T08-1. There are no finite nonlocal contributions, and the renormalized result is the arbitrary
+  $\Delta c_i$ family (A.129$'$).
+\item \tD\ ``$H^4a^2\delta^4$ can be removed by $\Delta c_3$'': confirmed. The term is of $c_3$ form; $\Delta c_3=+\frac1{8\pi^2}$ in \PA's
+  convention, $-\frac1{8\pi^2}$ with the vertices added.
+\item \tD\ ``the last check is getting zero for $\nabla^4$ in TABLE IV'', justified by the argument that de Sitter breaking from
+  the gauge fixing can occur only at the quadratically divergent level (p.~18). The claim fails, and the check is not a
+  check:
+  \begin{itemize}[itemsep=0pt]
+  \item In the paper's booking the corrected $\nabla^4$ row is $(aa')\nabla^4[-8\ln x]$ (inherited, T08-1).
+  \item The corrected table is itself a representation of the zero kernel (Sec.~\ref{T12:null}) with a nonzero $\nabla^4$ row.
+    Adding any multiple of it to a table changes its $\nabla^4$ row without changing the kernel at $x\neq x'$; the local
+    content changes only by a term of counterterm form.
+  \item Pointwise, for any $D$,
+    \begin{equation}
+    \zeta[f]=\gamma_1[P^2f]+\gamma_2[QPf]+\epsilon_2[Qf],\qquad P=4(y-2)\partial_y^2+2(D-1)\partial_y,\quad Q=4\partial_y^2,
+    \label{T12:zetared}
+    \end{equation}
+    (by hand from $\nabla^2f=aa'H^2(P+uQ)f$, and in explicit coordinates at $D=4,5$, \texttt{check\_06}~(C)).
+  \item The quoted argument constrains divergences; it is consistent with the absence of divergent powers in $f_\zeta$
+    (Table~XIX), but it says nothing about finite nonlocal terms, which contain $\nabla^2$ (de Sitter breaking) in five of the
+    eleven operators.
+  \end{itemize}
+  The value of the $\nabla^4$ row depends on the booking and tests nothing. This statement-level item is new (T12-1).
+\item \tD\ ``the finite terms we got here may give some enhancement \dots\ there is no a priori reason why they should add
+  up to zero'' (pp.~18--19): refuted, inherited from T08-1. The finite nonlocal three-point terms add up to zero
+  identically, already at the level of $-iM^2$ (Sec.~\ref{T12:null}).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{T12:verdicts}
+\begingroup\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+target & verdict & evidence\\
+\midrule
+\endhead
+\eqA{120}, \eqA{121} (and its $D=4$ line), \eqA{122} & confirmed & exact composition; \texttt{check\_04}; unaffected by the ledger\\
+Table IV \TtwlR{1}, \TtwlR{2}, \TtwlR{5}, \TtwlR{6}, \TtwlR{11}, \TtwlR{12} & confirmed (booking V5) & unchanged by the corrections; individually booking dependent\\
+Table IV \TtwlR{3}, \TtwlR{4}, \TtwlR{7}, \TtwlR{8} & substantive (inherited, T09-2) & the operator $\TtwlB$ on the last group of \eqA{114} was dropped \eqref{T12:mech}\\
+Table IV \TtwlR{9}, \TtwlR{10} & substantive (inherited, T07-1; \TtwlR{9} also T08-1) & Table XVI Total; dropped $72\ln x$\\
+Table IV \TtwlR{13} & substantive (inherited, T08-1) & dropped $-8\ln x$\\
+Table IV as a whole (``all finite nonlocal contributions'') & substantive (inherited, T08-1); decisive test passed & corrected rows null pointwise \eqref{T12:lhs}, \texttt{check\_08}; direct check \eqref{T12:direct}, \texttt{check\_09}\\
+\eqA{129}: $\Delta c_i$ terms & convention (inherited, T10-6); families incomplete (inherited, T10-3, T10-4) & needs subtracted vertices; (A.129$'$)\\
+\eqA{129}: sign and factor of ``$+$Table IV'' & typo (inherited, T11-5); substantive (inherited, T04-1) & $-4\Ttwlkt^2H^4/(4\pi)^4\times$; moot after T08-1\\
+\eqA{129}: content of Table IV & substantive (inherited, T09-2, T07-1, T08-1) & no nonlocal content; local remainder of counterterm form (T11)\\
+\eqA{129}: 4-point term & confirmed & final line of \eqA{59} (T03)\\
+\eqA{129}: $\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ & substantive (inherited, T11-4; sign T11-5; factor T04-1) & absent after the corrections\\
+\eqA{129} as a whole & substantive (inherited) & corrected: only the $\Delta c_i$ family (A.129$'$), = T11\\
+Discussion: (129) has finite nonlocal contributions (Table IV) & wrong (inherited, T08-1) & there are none\\
+Discussion: $\nabla^4$ row is zero, as a check & wrong (inherited, T08-1); not a check (new, T12-1, statement-level) & $-8\ln x$; null representation with nonzero $\nabla^4$ row; \eqref{T12:zetared}\\
+Discussion: $H^4a^2\delta^4$ removable by $\Delta c_3$ & confirmed & $\Delta c_3=\pm\frac1{8\pi^2}$ by convention\\
+Discussion: finite terms may enhance, no reason to add up to zero & refuted (inherited, T08-1) & they add up to zero identically\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% -------------------------------------------------------------------------------------
+\subsection{Inherited versus new errors}
+\label{T12:newinh}
+\textbf{New in this step.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,label=T12-\arabic*]
+\item \PA\ p.~18 (Discussion): ``the last check is getting zero for $\nabla^4$ in TABLE IV''. The zero $\nabla^4$ row is presented
+  as a correctness check, justified by a divergence argument. It is not a check. The corrected Table~IV is a
+  representation of the zero kernel with a nonzero $\nabla^4$ row ($-8\ln x$), so the $\nabla^4$ row of any table can be changed
+  without changing the kernel at $x\neq x'$; and \eqref{T12:zetared} trades $\zeta$ for $\gamma_1$, $\gamma_2$, $\epsilon_2$ pointwise in any $D$.
+  The divergence argument constrains only divergences. Statement-level; classified \emph{typo} by the ledger convention for
+  such items (T03-6, T10-1, T11-6, T14-6, T18-3). No numerical consequence. The fact that the row is nonzero with
+  the corrected inputs is T08-1's and is not counted here.
+\end{enumerate}
+No numerical error is new in this step: the printed table follows exactly from the printed Totals and the form
+$T_1+T_2+T_3$.
+
+\textbf{Inherited} (not counted again):
+\begin{itemize}[itemsep=0pt]
+\item T09-2: \TtwlR{3}, \TtwlR{4}, \TtwlR{7}, \TtwlR{8}. Refinement for the record: only the missing $\TtwlB$ propagated; the two
+  sign slips of the printed \eqA{114} are print-only \eqref{T12:mech}.
+\item T07-1: \TtwlR{9}, \TtwlR{10}. T08-1: the $\ln x$ terms of \TtwlR{9} and \TtwlR{13}; the null property of the corrected
+  table; the failure of the $\nabla^4$ ``check'' and of the ``enhancement'' claim.
+\item T04-1 and T11-5: the factor $-4$ of Table~IV in $-iM^2$. T11-4: the $\partial_0\delta^4$ term.
+\item T10-3, T10-4, T10-6: the $\Delta c_i$ part of \eqA{129}. T11: the classification of the local remainder. T03: the
+  four-point term (confirmed). T09-1, T05-3 (the operator $\delta$ without $H^2$): no numerical effect here.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags}
+\label{T12:flags}
+Read after the derivation.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Flag 7} ((114) and Table IV): confirmed and refined. The printed \eqA{114} is wrong (T09-2). Table~IV is
+  reproduced exactly by the form $T_1+T_2+T_3$, which has correct signs but no $\TtwlB$ on the last group; it is the
+  printed form with the $\Box^2/H^4$ group and the last group sign-flipped, as the flag says. Table~IV inherits only the
+  missing $\TtwlB$. The local part $\Box^2/H^2\to\Box^2/H^4$ is T09-1.
+\item \textbf{Flag 2} (signs): resolved. Table~IV lists $+$bracket. In $-iM^2$ it carries $-4\Ttwlkt^2H^4/(4\pi)^4$; the printed
+  ``$+$'' is T11-5 and the factor is T04-1. The relative sign to the four-point term, which has the definition sign (T03),
+  is therefore wrong in print. Since the corrected Table~IV has no nonlocal content (T08-1), the sign matters only for
+  the local remainder, which is absorbed.
+\item \textbf{Flag 3} (\eqA{128}--\eqA{129}): convention (T10-6), inherited; the $\Delta c_1$, $\Delta c_2$ families are completed per
+  T10-3, T10-4.
+\item \textbf{Flag 15} (dropped integration constants): the dropped non-analytic terms are T08-1's two logarithms, and
+  they matter (\texttt{check\_08} (3)). The dropped analytic terms are harmless at $D=4$: smooth, so no local content, and their
+  images sum to zero pointwise (Sec.~\ref{T12:null}).
+\item \textbf{Flag 16} (hidden local terms): now central. Since the corrected Table~IV is null pointwise, its \emph{entire}
+  content is such hidden local terms, $\TtwlL$. There is no double counting: the localization identities are exact
+  distributional identities, and Tables~I--III contain only their explicit $\delta^D$ terms. By T11's classification $\TtwlL$
+  is of counterterm form; its values are G09's.
+\item \textbf{Flag 23}: Table~IV's assembly is fully reconstructable from the Totals (all 13 rows; Sec.~\ref{T12:compare}).
+  The nonlocal part at $D=4$ has no $(D-4)/(D-4)$ pieces (Sec.~\ref{T12:comp}).
+\item \textbf{Flag 24} (notation): the $x$ clash, $\delta^D$ and $\delta^4$ mixed in \eqA{123}, ``$\order{D-4}$'' kept in \eqA{129}, and
+  $\Ttwlkt^2=\kappa^2/144$ in Table~IV are notation only; no entry.
+\item \textbf{Flag 25}: the four-point term is redundant with $\Delta c_3$ (confirmed). Neither the $\partial_0\delta^4$ term (T11-4)
+  nor Table~IV (T08-1, confirmed here) carries physics. Nothing counterterm-independent remains (A.129$'$).
+\item \textbf{Flags 1, 4, 5, 6}: T04-1, T10 and T11 own them; their corrections are used above.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Relation to the KW07 findings}
+\label{T12:kw07}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Overall sign (S1)}: settled by T04 and T11-5. Table~IV enters $-iM^2$ with $-4\Ttwlkt^2U$.
+\item \emph{Omitted term in the $\zeta$ row (S2)}: the analog is the dropped $-8\ln x$ in the $\nabla^4$ row (and $+72\ln x$ in
+  \TtwlR{9}), T08-1.
+\item \emph{Dropped analytic terms (S3)}: harmless here; their pointwise sum vanishes at $D=4$.
+\item \emph{Hidden local terms} (partially open in the prior audit): for \PA's Table~IV they are the only content; they
+  are of counterterm form (T11), and their values are G09's.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Hand-offs}
+\label{T12:handoff}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{T28--T32 (Paper C)}: C's Table~I is \PA's Table~IV. Its correct nonlocal content is zero. The 13 corrected rows
+  must not be evaluated individually, or with rows dropped (C drops the $\nabla^2$ rows and treats the $(aa')^3$ rows as
+  subleading): any partial sum of a null combination is an artifact. \PA\ contributes to \PC\ only $\Delta c$ shifts (T11).
+\item \textbf{G02}: done here. The direct kernel vanishes at $D=4$, the corrected rows match it (zero), and the printed
+  table fails.
+\item \textbf{G06}: the leading-row sum is $\frac95-2\cdot\frac9{10}=0$, as printed and in both corrected bookings.
+\item \textbf{G09}: the values of $\TtwlL$; its classification is T11's.
+\item \textbf{G11}: Table~IV enters $-i\tilde M^2$ with $-4\Ttwlkt^2H^4/(4\pi)^4$ (corrected; printed $+1$).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{T12:code}
+\begingroup\raggedright
+All scripts are in \texttt{code/T12/} (SymPy, mpmath). Each is standalone and has a docstring. \texttt{run\_all.py} runs them one
+after the other (about 75\,s) and stores the outputs in \texttt{expected\_output/}.
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \texttt{printed\_inputs.py} and \texttt{printed\_targets.py}: printed inputs and targets, with page and equation.
+  \texttt{corrected\_inputs.py}: the ledger-corrected inputs (\texttt{CORRECTED\_INPUTS}, booking V5) and \texttt{V5B\_INPUTS}.
+\item \texttt{derived.py}: \texttt{assemble(inputs, version, extras)} recomputes the 13 rows from any inputs dictionary, with
+  NL$[(1/y)^D]$ recomposed, corrected (T09-2), printed or flipped, and with the non-analytic terms of T08-1. It also provides
+  \texttt{attribution()}, which splits printed $-$ corrected into T09-2, T07-1 and T08-1, and \texttt{corrected\_outputs()}.
+\item \texttt{check\_01\_localization\_D4.py}: the $y$-form of $\Box$ in coordinates; \eqA{106}--\eqA{109}; \eqA{110}$\to$\eqA{111};
+  the lemma \eqref{T12:lemma}; the local part of (A.114$'$).
+\item \texttt{check\_02\_tableIV\_exact\_yu.py}: the exact $(y,u)$ test \eqref{T12:yu}--\eqref{T12:lhs} for eight pairs of inputs
+  and rows. \texttt{check\_02\_tableIV\_y\_identities.py}: the first draft's per-a-structure test, superseded.
+\item \texttt{check\_03\_tableIV\_coords.py}: brute-force operators in conformal coordinates with the corrected inputs; 30
+  digits, three points. Numerical, at sample points only.
+\item \texttt{check\_04\_alpha\_example.py}: \eqA{120}--\eqA{122}.
+\item \texttt{check\_05\_eq129\_assembly.py}: the counterterm sign, the Table~IV convention and factor, the printed-versus-printed
+  sign reference, the four-point term and $\Delta c_3$, the $\nabla^4$ row, the null property, and (A.129$'$) with T11's
+  absorption.
+\item \texttt{check\_06\_attribution.py}: attribution; the mechanism \eqref{T12:mech}; the $\zeta$ redundancy \eqref{T12:zetared};
+  V5b as the redundancy image of V5.
+\item \texttt{check\_07\_direct\_D4\_bracket.py}: \eqref{T12:direct} at five exact points and symbolically, the printed-\eqA{67}
+  variant, and the tensor contraction of \eqA{44}--\eqA{46} at $D=4,5$.
+\item \texttt{check\_08\_independent\_jets.py} (new in this pass, fully independent): own transcription and assembly; exact
+  coordinate jets at four points; variants with each correction removed; printed table; lemma and reproduction checks.
+\item \texttt{check\_09\_independent\_bracket\_cartesian.py} (new in this pass): the direct bracket in Cartesian coordinates with
+  $P_I$ contracted afresh; controls.
+\end{enumerate}
+\endgroup
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{T12:record}
+\begingroup\raggedright
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Re-read from renders in this pass: \eqA{105}--\eqA{114} (p.~13), \eqA{120}--\eqA{122} and Table~IV (p.~16; 400\,dpi crop
+  of the coefficient column), \eqA{123}--\eqA{129} (p.~17), the Discussion (pp.~18--19), and the Totals of Tables IX--XIX
+  (pp.~22--27).
+\item By hand, re-checked in this pass:
+  \begin{itemize}[itemsep=0pt]
+  \item the $D=4$ coefficients of all Totals (the table of Sec.~\ref{T12:comp});
+  \item the contributions of $\alpha$, $\beta_1$, $\beta_2$, $\gamma_1$, $\gamma_2$, $\gamma_3$, $\delta$, $\epsilon_1$ (printed and corrected), $\epsilon_2$,
+    $\epsilon_3$, $\zeta$;
+  \item the 13 corrected rows;
+  \item the reproduction of the printed rows \TtwlR{3}, \TtwlR{4}, \TtwlR{7}, \TtwlR{8} with $T_1+T_2+T_3$;
+  \item the $\alpha$ example;
+  \item $(L-1)h$ and the printed-table residual;
+  \item the $D=4$ forms of $A$, $B$, $C$ from the series \eqA{48}--\eqA{50};
+  \item the identity \eqref{T12:zetared};
+  \item the sign analysis of \eqA{123}, \eqA{128}, \eqA{129}.
+  \end{itemize}
+\item By code: every hand number above is reproduced, by two implementations that share no code (\texttt{derived.py}
+  with \texttt{check\_02}; \texttt{check\_08}). All scripts are exact symbolic or exact rational computations, except
+  \texttt{check\_03} (30-digit numerics at sample points). Exact pointwise tests at sample points are exact at those points;
+  the $(y,u)$ test is an identity. The scripts were run one at a time.
+\item Not checked here:
+  \begin{itemize}[itemsep=0pt]
+  \item the Totals and the $\ln y$ terms themselves (T08); they are, however, confirmed in sum by \eqref{T12:direct};
+  \item the local Tables I--III and the $d_i$ (T11);
+  \item the values of the $\delta$-content $\TtwlL$ of the corrected Table~IV (G09; its classification is T11's);
+  \item the use of Table~IV in \PC\ (T28--T32, G12).
+  \end{itemize}
+\end{itemize}
+\endgroup

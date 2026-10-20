@@ -1,0 +1,13 @@
+== explicit-coordinate test at D = 4 (literal operators (90)-(100), Box of (55)), 40 digits ==
+  point 1: eta=-101/100, eta'=-51/50, r=121/100, H=73/100, y=1.4210832847990681421, LHS/U = -12329.2866597818
+     derived V0         RHS/U = -12329.2866597818        (LHS-RHS)/|LHS| = -1.5255e-41
+     printed B Table X  RHS/U = -852.578528055428        (LHS-RHS)/|LHS| = -0.93085
+     C Table III        RHS/U = 2867.70503797965         (LHS-RHS)/|LHS| = -1.2326
+  point 2: eta=-189/100, eta'=-16/25, r=167/100, H=73/100, y=1.0138888888888888889, LHS/U = -57053.2636266847
+     derived V0         RHS/U = -57053.2636266847        (LHS-RHS)/|LHS| = 3.9559e-41
+     printed B Table X  RHS/U = -14496.6969501886        (LHS-RHS)/|LHS| = -0.74591
+     C Table III        RHS/U = -6701.83246929807        (LHS-RHS)/|LHS| = -0.88253
+  point 3: eta=-43/25, eta'=-3/5, r=5/2, H=73/100, y=4.8406976744186046512, LHS/U = -1443.59883448106
+     derived V0         RHS/U = -1443.59883448106        (LHS-RHS)/|LHS| = 1.6286e-41
+     printed B Table X  RHS/U = -577.506325041844        (LHS-RHS)/|LHS| = -0.59995
+     C Table III        RHS/U = -485.456606939721        (LHS-RHS)/|LHS| = -0.66372

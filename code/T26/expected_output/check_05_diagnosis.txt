@@ -1,0 +1,66 @@
+== (A) Table II from the printed (112) ==
+  y-calculus (paper's (84))     : {"(aa')^3 H^4": '(144)/x', "(aa')^2(a^2+a'^2) H^4": '(-48)/x', "(aa')^2 H^2 Lap": '(-96) ln(x)', "(aa')(a^2+a'^2) H^2 Lap": '(-8)/x'}  -> equals printed Table II: False
+     equals variants_inputs.TABLE_II_Y: True
+  x-calculus, explicit y kept   : {"(aa')^3 H^4": '(-144)/x', "(aa')^2(a^2+a'^2) H^4": '(-192)/x', "(aa')^2 H^2 Lap": '(-24) ln(x)', "(aa')(a^2+a'^2) H^2 Lap": '(-8)/x'}  -> equals printed Table II: True
+== (B) effective Totals implied by the printed rows, family by family ==
+  family (aa')^3            Lap^0: unknowns ['alpha_c1', 'alpha_c2', 'alpha_e', 'beta1_c1', 'beta1_c2', 'beta1_e', 'G13_c1', 'G13_c2', 'G13_e']
+     -> INCONSISTENT: no Totals of the printed form reproduce the printed rows of this family
+     printed Totals reproduce this family: False
+  family (aa')^2(a^2+a'^2)  Lap^0: unknowns ['beta2_c1', 'beta2_c2', 'beta2_e', 'G23_c1', 'G23_c2', 'G23_e']
+     -> solution: {'beta2_c1': -1/2, 'beta2_c2': -G23_c2/2 - 39/16, 'beta2_e': 0, 'G23_c1': 4*G23_c2 + 63/2, 'G23_c2': G23_c2, 'G23_e': 0}
+     printed D=4 values: {'beta2': (-1/2, -3/8, 0), 'G23': (15/2, -71/8, 0)}
+     printed Totals reproduce this family: False
+  family (aa')^2            Lap^1: unknowns ['E13_c1', 'E13_c2', 'E13_e']
+     -> INCONSISTENT: no Totals of the printed form reproduce the printed rows of this family
+     printed Totals reproduce this family: False
+  family (aa')(a^2+a'^2)    Lap^1: unknowns ['delta_c1', 'delta_c2', 'delta_e', 'E23_c1', 'E23_c2', 'E23_e']
+     -> solution: {'delta_c1': 0, 'delta_c2': -E23_c2/2 - 3/8, 'delta_e': 1/16, 'E23_c1': 4*E23_c2 + 3, 'E23_c2': E23_c2, 'E23_e': 27/32}
+     printed D=4 values: {'delta': (0, 0, -1/16), 'E23': (0, -3/4, 15/8)}
+     printed Totals reproduce this family: False
+  family (aa')              Lap^2: unknowns ['zeta_c1', 'zeta_c2', 'zeta_e']
+     -> solution: {'zeta_c1': 0, 'zeta_c2': 0, 'zeta_e': 1/16}
+     printed D=4 values: {'zeta': (0, 0, -1/16)}
+     printed Totals reproduce this family: False
+  note: in the (aa')^2(a^2+a'^2) family, with the printed beta2 Total (c2 = -3/8) the solution needs
+        gamma2+gamma3: c1 sum = 15 (printed 15/2) and c2 sum = -33/8 (printed -71/8);
+        with the Table XXV constant read as +304, c2(gamma2) = -13/4 , so c2 sum = -33/8 (= -33/8: the T25 reading)
+        +304 together with doubled c1 of gamma2 and gamma3 reproduces printed rows 5-8: True
+== (C) single-change scan (number of the 13 printed rows reproduced; baseline = derived V0) ==
+  baseline V0 reproduces 2 rows of B Table X and 3 rows of C Table III
+  105 single changes tried; best ones (rows of B Table X, rows of C Table III, change):
+     3   4  delta.e x -1
+     3   4  sign of delta flipped
+     3   4  sign of zeta flipped
+     3   4  zeta.e x -1
+     2   3  Table II (aa')(a^2+a'^2) H^2 Lap x -1
+     2   3  Table II (aa')(a^2+a'^2) H^2 Lap x 0
+     2   3  Table II (aa')(a^2+a'^2) H^2 Lap x 2
+     2   3  Table II (aa')^2 H^2 Lap x -1
+     2   3  Table II (aa')^2 H^2 Lap x 0
+     2   3  Table II (aa')^2 H^2 Lap x 2
+     2   3  Table II (aa')^2(a^2+a'^2) H^4 x -1
+     2   3  Table II (aa')^2(a^2+a'^2) H^4 x 0
+  maximum number of B Table X rows reproduced by a single change: 3
+  pairs of sign flips (delta, zeta) together: 4 rows
+  best two-operator sign flips: [(4, 'delta', 'zeta'), (3, 'alpha', 'delta'), (3, 'alpha', 'zeta'), (3, 'beta1', 'delta')]
+== (D) representation-invariant content per family (the decomposition into rows is not unique) ==
+  family (aa')              Lap^2:
+     derived  L coefficients p_n (n = Box power) = {}                                       W invariant Q = -4
+     printed  L coefficients p_n (n = Box power) = {}                                       W invariant Q = 4
+     C        L coefficients p_n (n = Box power) = {}                                       W invariant Q = 4
+  family (aa')(a^2+a'^2)    Lap^1:
+     derived  L coefficients p_n (n = Box power) = {1: 12, 0: -24}                          W invariant Q = 124
+     printed  L coefficients p_n (n = Box power) = {1: 12, 0: -24}                          W invariant Q = 74
+     C        L coefficients p_n (n = Box power) = {1: 12, 0: -24}                          W invariant Q = 74
+  family (aa')^2            Lap^1:
+     derived  L coefficients p_n (n = Box power) = {1: 76/3, 0: -152/3}                     W invariant Q = 508/3
+     printed  L coefficients p_n (n = Box power) = {1: 76/3, 0: -142/3}                     W invariant Q = 508/3
+     C        L coefficients p_n (n = Box power) = {1: 76/3, 0: -142/3}                     W invariant Q = 508/3
+  family (aa')^2(a^2+a'^2)  Lap^0:
+     derived  L coefficients p_n (n = Box power) = {3: 1, 2: -13, 1: 194, 0: -344}          W invariant Q = 154
+     printed  L coefficients p_n (n = Box power) = {3: 1, 2: -28, 1: 178, 0: -252}          W invariant Q = 78
+     C        L coefficients p_n (n = Box power) = {3: 1, 2: -28, 1: 178, 0: -252}          W invariant Q = 78
+  family (aa')^3            Lap^0:
+     derived  L coefficients p_n (n = Box power) = {2: 42, 1: -410, 0: 652}                 W invariant Q = -428
+     printed  L coefficients p_n (n = Box power) = {3: 2, 2: -27, 1: -378, 0: 608}          W invariant Q = -410
+     C        L coefficients p_n (n = Box power) = {2: -27, 1: -378, 0: 608}                W invariant Q = -410

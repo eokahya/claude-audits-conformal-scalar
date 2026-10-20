@@ -1,0 +1,22 @@
+  Box in comoving time = -d_tau^2 - (D-1) H d_tau + a^-2 Lap: True
+  a^2 Box^2      / a^2 at H = 0: plane-wave symbol (-omega**2 + q1**2 + q2**2 + q3**2)**2
+  H^2 a^2 Box    / a^2 at H = 0: plane-wave symbol 0
+  H^4 a^2        / a^2 at H = 0: plane-wave symbol 0
+  H^2 Lap        / a^2 at H = 0: plane-wave symbol 0
+  H a d0 Box     / a^2 at H = 0: plane-wave symbol 0
+  H^3 a d0       / a^2 at H = 0: plane-wave symbol 0
+  Lap Box        / a^2 at H = 0: plane-wave symbol (q1**2 + q2**2 + q3**2)*(-omega**2 + q1**2 + q2**2 + q3**2)
+  a^-2 Lap^2     / a^2 at H = 0: plane-wave symbol (q1**2 + q2**2 + q3**2)**2
+  H a^-1 d0 Lap  / a^2 at H = 0: plane-wave symbol 0
+
+  V(P1)    flat-space symbol = (-omega**2 + q1**2 + q2**2 + q3**2)**2   Poincare invariant: True
+  V(P2)    flat-space symbol = 0                                        Poincare invariant: True
+  V(P3)    flat-space symbol = 0                                        Poincare invariant: True
+  V(P4)    flat-space symbol = 0                                        Poincare invariant: True
+  V(J1)    flat-space symbol = (-omega**2 + q1**2 + q2**2 + q3**2)**2   Poincare invariant: True
+  V(I1)    flat-space symbol = (-omega**2 + q1**2 + q2**2 + q3**2)**2   Poincare invariant: True
+  V(I2)    flat-space symbol = 0                                        Poincare invariant: True
+  V(I3)    flat-space symbol = 0                                        Poincare invariant: True
+  V(N1)    flat-space symbol = (q1**2 + q2**2 + q3**2)*(-omega**2 + q1**2 + q2**2 + q3**2) Poincare invariant: False
+  V(N2)    flat-space symbol = (q1**2 + q2**2 + q3**2)**2               Poincare invariant: False
+  V(N3)    flat-space symbol = 0                                        Poincare invariant: True

@@ -1,0 +1,48 @@
+Table I  (weight (D - 2)**2/(8*D - 8)**2 -> 1/144 at D=4)
+   1. (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 9/5}
+   2. (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': 9, '1/x': -21/5}
+   3. (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': -267/5, '1/x': 51}
+   4. (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': 258/5, '1/x': -549/5}
+   5. (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': -9/10}
+   6. (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': -99/10, '1/x': -9/10}
+   7. (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': 36, '1/x': -51/2}
+   8. (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': -108/5, '1/x': 174/5}
+   9. (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx/x': 128/5, '1/x': 166/5}
+  10. (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': -64/5}
+  11. (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': -4, '1/x': -2}
+  12. (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': 2, '1/x': 2}
+  13. (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {}
+Table II  (weight 1 -> 1 at D=4)
+   1. (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {'lnx/x': 1/3}
+   2. (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': -3/2}
+   3. (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': 25, '1/x': -3/2}
+   4. (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': -44, '1/x': -26}  + ln(aa') x {'1/x': -30}
+   5. (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': -1/6}
+   6. (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': 7/6, '1/x': -1/6}
+   7. (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': 1/3, '1/x': 5/6}
+   8. (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': -4, '1/x': -7/2}
+   9. (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx/x': 4, '1/x': -14}  + ln(aa') x {'lnx': 9, '1/x': 20}
+  10. (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': 8/3, '1/x': 1/3}
+  11. (aa')^2 H^2 Lap Box^2 [dim 8]      monomials=[(2, 2)] n_box=2 n_lap=1  {'lnx/x': 1/3}
+  12. (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': 22/3, '1/x': -67/6}  + ln(aa') x {'1/x': 12}
+  13. (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': -11/3, '1/x': 2/3}
+  14. (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {'lnx': -1, '1/x': 16/3}  + ln(aa') x {'lnx': 2, '1/x': -2}
+Table III  (weight (D - 2)/(8*D - 8) -> 1/12 at D=4)
+   1. (aa')^3 Box^3/H^2                  monomials=[(3, 3)] n_box=3 n_lap=0  {}
+   2. (aa')^3 Box^2                      monomials=[(3, 3)] n_box=2 n_lap=0  {'lnx/x': -27}
+   3. (aa')^3 H^2 Box                    monomials=[(3, 3)] n_box=1 n_lap=0  {'lnx/x': -378, '1/x': -59}
+   4. (aa')^3 H^4                        monomials=[(3, 3)] n_box=0 n_lap=0  {'lnx/x': 608, '1/x': -436}
+   5. (aa')^2(a^2+a'^2) Box^3/H^2        monomials=[(4, 2), (2, 4)] n_box=3 n_lap=0  {'lnx/x': 1}
+   6. (aa')^2(a^2+a'^2) Box^2            monomials=[(4, 2), (2, 4)] n_box=2 n_lap=0  {'lnx/x': -28, '1/x': 1}
+   7. (aa')^2(a^2+a'^2) H^2 Box          monomials=[(4, 2), (2, 4)] n_box=1 n_lap=0  {'lnx/x': 178, '1/x': -26}
+   8. (aa')^2(a^2+a'^2) H^4              monomials=[(4, 2), (2, 4)] n_box=0 n_lap=0  {'lnx/x': -252, '1/x': -66}
+   9. (aa')^2 H^2 Lap                    monomials=[(2, 2)] n_box=0 n_lap=1  {'lnx': -24, 'lnx/x': -142/3, '1/x': 508/3}
+  10. (aa')^2 Lap Box                    monomials=[(2, 2)] n_box=1 n_lap=1  {'lnx/x': 76/3}
+  11. (aa')(a^2+a'^2) H^2 Lap            monomials=[(3, 1), (1, 3)] n_box=0 n_lap=1  {'lnx/x': -24, '1/x': 58}
+  12. (aa')(a^2+a'^2) Lap Box            monomials=[(3, 1), (1, 3)] n_box=1 n_lap=1  {'lnx/x': 12, '1/x': 4}
+  13. (aa') Lap^2                        monomials=[(1, 1)] n_box=0 n_lap=2  {'1/x': 4}
+Table III row 1, pre-erratum variant: {'lnx/x': 2}
+{'src': 'C (23), p. 4', 'expr': 'u0(eta,k) = exp(-i k eta)/sqrt(2k)', 'ratio_in_w': "exp(i w), w = k/(H a')"}
+{'src': 'C (47)-(48), p. 7', 'expr': 'Box/H^2 -> -[a^2 d_a^2 + 4 a d_a + k^2/(a^2 H^2)],  Lap -> -k^2', 'coeff_a2d2': 1, 'coeff_ad': 4, 'coeff_k2': 1}
+{'src': 'C (27), p. 5', 'expr': "[d_t^2 + 3 H d_t + k^2/a^2] u1 = -(1/a^2) int d eta' u0 int d^3x' M1^2 e^{ik.(x'-x)}", 'friction': 3, 'source_prefactor_power': -2}
+{'src': 'C (26), p. 4 (converted to t in T33)', 'expr': "(-d_eta^2 - k^2) u1 = int d eta' u0 int d^3x' M1^2 e^{ik.(x'-x)}", 'friction': 1, 'source_prefactor_power': -2}

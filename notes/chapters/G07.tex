@@ -1,0 +1,385 @@
+% G07 -- global test: Weyl-mode and gauge Ward identities for the three 3-point parts (and the 4-point parts)
+% Paper A = arXiv:1409.7753v2: (8) p. 3; (13)-(15) p. 3; (19)-(26) p. 4; (27)-(30), (34) p. 5.
+% Paper B = arXiv:1704.05880v3: (13)-(15) p. 3; (17)-(22) p. 4; (23)-(28) p. 5.
+% Code: code/G07/ (check_G07_formal.py, check_G07_pointwise.py, check_G07_vertices.py, check_G07_fourpoint.py;
+%       helper g07_abstract.py; run one at a time)
+\providecommand{\GsvKt}{\tilde\kappa}
+\providecommand{\GsvDcf}{i\Delta_{\rm cf}}
+\providecommand{\GsvPhi}{\tilde\phi}
+\section{G07: Weyl-mode and gauge Ward identities for the three 3-point parts}
+\label{G07:sec}
+
+\subsection{Summary}
+\label{G07:summary}
+
+\begin{resultbox}[G07 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} By Weyl and diffeomorphism invariance, the whole cubic vertex for $h_{\mu\nu}=\sigma\eta_{\mu\nu}+\partial_\mu\xi_\nu+\partial_\nu\xi_\mu$ is, up to a total derivative, $(\partial^2\GsvPhi)\,\delta\GsvPhi$ with $\delta\GsvPhi=\kappa(a\sigma-\xi^\nu\partial_\nu)\GsvPhi$, $a=\frac{D-2}4$, $c=a\kappa$. Replace the graviton two-point function in \eqA{26}$=$\eqB{20}, \eqB{22} and \eqB{28} (both orderings) by an arbitrary $(\sigma,\xi)$ two-point function. The sum must then equal the self-mass of this vertex, in the definition sign; for $x\neq x'$ it has the equation-of-motion form $-\kappa^2\partial^2\partial'^2[\dots]$. Five channels are used: WW (pure trace; the plan's $-c^2\partial^2\partial'^2[G\,\GsvDcf]$), K and L (mixed), M and E (pure gauge; E is the plan's form). The 4-point parts \eqA{21}, \eqB{17} and the complete local Weyl identity are tested too.
+\item \textbf{Ledger baseline: every identity holds exactly.} The baseline is $-4\GsvKt^2$ (T04-1), $\kappa\GsvKt$ (T18-1), \eqB{22} as printed, and the slots of T04-3/T18-4. The identities hold in symbolic $D$, off and on shell, in all channels (engine E1), and exactly in rational arithmetic at $D=4,5$ with true functions, in 36 (D, channel, $S$) combinations at 4 points each (engine E2).
+\item \textbf{Isolation and sign.} The multipliers of the printed prefactors come out unique and exact in $D$: CC $4$, 3K $=$ K3 $\frac{8(D-1)}{D-2}$, KK $1$. M fixes KK alone; K and L then fix the two cross orderings without input from T04-1; WW then fixes CC. All are positive, so every printed part has the definition sign. The five channels together fix all 16 internal coefficients of the three expressions.
+\item \textbf{Printed: fails.} The printed set, read literally, fails in every channel; at $D=4$ on shell the relative residual is 0.3--0.6 (WW), 0.08--0.4 (K) and 0.8--1.9 (L). The prefactors alone break WW, K and L. The printed slots read by the convention of \eqA{20}/\eqB{18} break K, L, M and E, even with the ledger prefactors. \eqA{29}, with one ordering, has no solution for any prefactors.
+\item \textbf{4-point parts.} \eqA{21} with T03-2's placement and \eqB{17} with $-\frac i2$ reproduce the Weyl couplings, and the complete local Weyl identity holds. The printed $-\frac i4$ fails at every $D$, including $D=4$. The printed placement of \eqA{21} and the literal $(x;x')$ argument of \eqB{17} fail for $D\neq4$.
+\item \textbf{Ledger.} Nothing is overturned, and there are no new entries. T04-1, T18-1, T14, T01, T18-3 and T13-1 are confirmed by symmetry alone; T03-2 and T13-2 are confirmed for $D\neq4$. T04-3 and T18-4 are refined (the printed slots violate the gauge Ward identity for non-pair-symmetric two-point functions); their classification as conventions stands.
+\end{enumerate}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{G07:goal}
+
+\paragraph{Goal.} The plan entry G07 asks for a conformal-invariance check of the relative normalizations of the three 3-point parts, and of their absolute sign. In the printed formal expressions \eqA{26}, \eqB{22} and \eqB{28} (both orderings), replace the graviton two-point function by $\eta_{\mu\nu}\eta_{\rho\sigma}G$. The sum must then equal $-c^2\partial^2\partial'^2[G\,\GsvDcf]$ for $x\neq x'$, with $c=\frac{(D-2)\kappa}4$ derived within the test. The test is to be repeated with the pure-gauge two-point function $\partial_{(\mu}\partial'_{(\rho}[\eta_{\nu)\sigma)}G]$, and optionally with the 4-point parts at coincidence, pointwise at $D=4,5$. The ledger is the baseline; the printed versions are reported alongside.
+
+\paragraph{Inputs \tP.} All were re-read from 220 and 400\,dpi renders.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqA{13}$=$\eqB{13}: $-iM^2_{3\rm pt}=\langle i\frac{\delta S}{\delta\phi(x)}\,i\frac{\delta S}{\delta\phi(x')}\rangle_0$. \eqA{14}: $-iM^2_{4\rm pt}=\langle i\frac{\delta^2S}{\delta\phi(x)\delta\phi(x')}\rangle_0$.
+\item \eqA{22}$=$\eqB{19}: $\mathcal L_{3\rm pt}=-\GsvKt\phi^2(-h_{,\mu}{}^{\mu}+h^{\mu\nu}{}_{,\mu\nu})$, with $\GsvKt=\frac{D-2}{8(D-1)}\kappa$. \eqA{28}$=$\eqB{21}: $\mathcal L_{K3\rm pt}=-\frac12\kappa\partial_\mu\phi\partial_\nu\phi(-h^{\mu\nu}+\frac12\eta^{\mu\nu}h)$.
+\item The variations \eqA{24}--\eqA{25}$=$\eqB{24}--\eqB{25} (coupling $\GsvKt$) and \eqB{26}--\eqB{27} (printed coupling $\GsvKt$).
+\item \eqA{26}$=$\eqB{20}: $-\GsvKt^2\GsvDcf\{\partial^2\partial'^2i[^\alpha{}_\alpha\Delta^\beta{}_\beta]-[\partial_\mu\partial_\nu\partial'^2+\partial'_\mu\partial'_\nu\partial^2]i[^\alpha{}_\alpha\Delta^{\mu\nu}]+\partial_\mu\partial_\nu\partial'_\alpha\partial'_\beta i[^{\mu\nu}\Delta^{\alpha\beta}]\}$.
+\item \eqB{22}: $\kappa^2\{\frac12\partial_\alpha\partial'^\nu[i[^{\alpha\beta}\Delta^\rho{}_\rho]\partial_\beta\partial'_\nu\GsvDcf]-\partial_\alpha\partial'_\rho[i[^{\alpha\beta}\Delta^{\rho\sigma}]\partial_\beta\partial'_\sigma\GsvDcf]-\frac14\partial^\mu\partial'^\nu[i[^\alpha{}_\alpha\Delta^\rho{}_\rho]\partial_\mu\partial'_\nu\GsvDcf]+\frac12\partial^\mu\partial'_\rho[i[^\alpha{}_\alpha\Delta^{\rho\sigma}]\partial_\mu\partial'_\sigma\GsvDcf]\}$.
+\item \eqB{28}: $\GsvKt^2\{\dots\}$ with eight terms of weights $(2,-1,-2,1)$ per ordering. In the first half (conformal vertex at $x$) the printed slots are $i[^{\mu\nu}\Delta^\gamma{}_\gamma]$, $i[^{\mu\nu}\Delta^{\rho\sigma}]$ and $i[^\alpha{}_\alpha\Delta^{\rho\sigma}]$, where $\mu\nu$ is contracted with $\partial'$ and $\rho\sigma$ with $\partial$.
+\item \eqA{21} (ten terms, prefactor $\frac{32(D-1)}{D-2}\GsvKt^2$), \eqB{17} (four terms, printed coefficients $\frac i8,-\frac i4,-\frac i4,i$), and \eqA{20}$=$\eqB{18}, $i[^{\mu\nu}\Delta_{\lambda\nu}](x;x')=\langle h^{\mu\nu}(x)h_{\lambda\nu}(x')\rangle_0$ (first pair at $x$).
+\end{itemize}
+
+\paragraph{Ledger baseline \tA.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item T04-1: the CC prefactor is $-4\GsvKt^2$.
+\item T04-3: the middle-bracket slot is $\partial_\mu\partial_\nu\partial'^2i[^{\mu\nu}\Delta^\beta{}_\beta]$.
+\item T14: \eqB{22} as printed.
+\item T18-1: the cross prefactor is $\kappa\GsvKt$.
+\item T18-4: in the first half of \eqB{28} the slots are $i[^\alpha{}_\alpha\Delta^{\mu\nu}]$, $i[^{\rho\sigma}\Delta^{\mu\nu}]$ and $i[^{\rho\sigma}\Delta^\beta{}_\beta]$.
+\item T03-2: the placement in \eqA{21}.
+\item T13-1 and T13-2: \eqB{17} with $-\frac i2$ and coincident propagators.
+\item T01-2c/T02-2: the scalar line is $\GsvDcf=(aa')^{\frac D2-1}F(y)=\Gamma(\frac D2-1)/(4\pi^{D/2}\Delta x^{D-2})$, which satisfies $\partial^2\GsvDcf=i\delta^D$.
+\end{itemize}
+We call the ledger slots the \emph{contraction reading}: each index pair belongs to the point whose derivatives it is contracted with. The \emph{\eqB{18} reading} takes the printed slot order literally, with the first pair at $x$.
+
+\paragraph{Relation to T18.} T18's Weyl check (Sec.~\ref{sec:T18-weyl}) used the pure-trace channel only, at $D=4,5$ formally and at $D=4$ pointwise. It took the KK prefactor $\kappa^2$ from T14, and, in its sequential form, the CC prefactor from T04-1; it then solved for the cross prefactor. G07 differs in four ways:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item it is exact in $D$;
+\item it adds the gauge and mixed channels, which fix KK and the cross part without T04-1;
+\item it tests the slot readings, the single-ordering \eqA{29}, all internal coefficients and the 4-point parts;
+\item it uses a second, independent engine. No T-task code is used.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{The Ward identities}
+\label{G07:ward}
+
+\paragraph{Weyl mode \tD\ (derived in code E3).} Take $\tilde g=\Omega^2\eta$ with $\Omega^2=1+\kappa\sigma$ and $\chi=\Omega^{\frac{D-2}2}\GsvPhi$. The exact Weyl identity, specialized from \eqA{8}, is
+\begin{equation}
+\mathcal L(\GsvPhi,\Omega^2\eta)=-\tfrac12(\partial\chi)^2+\partial_\mu V^\mu,\qquad V^\mu=\tfrac{D-2}4\chi^2\partial^\mu\ln\Omega .
+\label{G07:weylid}
+\end{equation}
+Here $\mathcal L=-\frac12\sqrt{-\tilde g}\tilde g^{\mu\nu}\partial\GsvPhi\partial\GsvPhi-\frac{D-2}{8(D-1)}\GsvPhi^2\sqrt{-\tilde g}\tilde R$. The identity was checked exactly in $\kappa$ and in symbolic $D$, with jet symbols. The closed form $\sqrt{-g}R=-e^{(D-2)\omega}[2(D-1)\partial^2\omega+(D-1)(D-2)(\partial\omega)^2]$ for $g=e^{2\omega}\eta$ was checked against a direct Christoffel computation at $D=3,4$. At $\mathcal O(\kappa)$,
+\begin{equation}
+\Big[\mathcal L_{3\rm pt}+\mathcal L_{K3\rm pt}\Big]_{h=\sigma\eta}=\tfrac{(D-2)\kappa}8\GsvPhi^2\partial^2\sigma-\tfrac{(D-2)\kappa}4\sigma(\partial\GsvPhi)^2
+\simeq c\,\sigma\GsvPhi\,\partial^2\GsvPhi,\qquad c=\frac{(D-2)\kappa}4 ,
+\label{G07:c}
+\end{equation}
+where $\simeq$ means up to a total derivative. This is the $\mathcal O(\kappa)$ part of $-\frac12(\partial\chi)^2$. The printed vertices \eqA{22} and \eqA{28} reproduce it only with the kinetic coupling $\kappa$. With the coupling $\GsvKt$ of \eqB{26}--\eqB{27} a term $\frac{(D-2)(7D-6)}{32(D-1)}\kappa\,\sigma(\partial\GsvPhi)^2$ is left over. That term is neither a total derivative nor proportional to $\partial^2\GsvPhi$.
+
+\paragraph{Pure gauge \tD.} For $h_{\mu\nu}=\partial_\mu\xi_\nu+\partial_\nu\xi_\mu$ we have $R^{(1)}=\partial_\mu\partial_\nu h^{\mu\nu}-\partial^2h\equiv0$, and
+\begin{equation}
+\mathcal L_{K3\rm pt}\big|_{h=2\partial_{(\mu}\xi_{\nu)}}\simeq-\kappa\,\xi^\nu\partial_\nu\GsvPhi\,\partial^2\GsvPhi .
+\label{G07:gauge}
+\end{equation}
+This is the linearized statement $S_0[\GsvPhi+\kappa\xi\cdot\partial\GsvPhi]+S_3[\kappa\mathcal L_\xi\eta]=S_0[\GsvPhi]+\mathcal O(\kappa^2)$. Its normalization is fixed by $\tilde g=\eta+\kappa h$.
+
+\paragraph{The general prediction \tD.} By linearity, for $h=\sigma\eta+2\partial_{(\mu}\xi_{\nu)}$ we have $\mathcal L_3+\mathcal L_{K3}\simeq(\partial^2\GsvPhi)\,\Phi$, with $\Phi\equiv\kappa(a\sigma-\xi^\nu\partial_\nu)\GsvPhi$. Hence
+\begin{equation}
+\frac{\delta(S_3+S_{K3})}{\delta\GsvPhi}=\partial^2\Phi+\Psi,\qquad \Psi\equiv\kappa\big[a\sigma\partial^2\GsvPhi+\partial_\nu(\xi^\nu\partial^2\GsvPhi)\big].
+\end{equation}
+The 3-point self-mass, in the sign of \eqB{13}, is $-\langle(\partial^2\Phi+\Psi)(x)\,(\partial'^2\Phi'+\Psi')(x')\rangle_0$. This holds off shell, for any scalar line $S=\langle\GsvPhi\GsvPhi'\rangle_0$. The correlators are
+\begin{equation*}
+G=\langle\sigma\sigma'\rangle,\quad K^\sigma=\langle\sigma\,\xi'^\sigma\rangle,\quad L^\nu=\langle\xi^\nu\sigma'\rangle,\quad G^{\nu\sigma}=\langle\xi^\nu\xi'^\sigma\rangle ,
+\end{equation*}
+and the graviton two-point function that is inserted is
+\begin{multline}
+\langle h^{\mu\nu}(x)h^{\rho\sigma}(x')\rangle=\eta^{\mu\nu}\eta^{\rho\sigma}G+\eta^{\mu\nu}(\partial'^\rho K^\sigma+\partial'^\sigma K^\rho)+(\partial^\mu L^\nu+\partial^\nu L^\mu)\eta^{\rho\sigma}\\
++\partial^\mu\partial'^\rho G^{\nu\sigma}+\partial^\mu\partial'^\sigma G^{\nu\rho}+\partial^\nu\partial'^\rho G^{\mu\sigma}+\partial^\nu\partial'^\sigma G^{\mu\rho}.
+\label{G07:hh}
+\end{multline}
+For $x\neq x'$ and $\partial^2S=\partial'^2S=0$, i.e.\ $S=\GsvDcf$, only $\partial^2\partial'^2\langle\Phi\Phi'\rangle$ survives:
+\begin{equation}
+\boxed{\;-iM^2_{\rm CC}-iM^2_{\rm 3K}-iM^2_{\rm K3}-iM^2_{\rm KK}
+=-\kappa^2\partial^2\partial'^2\Big[a^2G\,S-aK^\sigma\partial'_\sigma S-aL^\nu\partial_\nu S+G^{\nu\sigma}\partial_\nu\partial'_\sigma S\Big]\;}
+\label{G07:pred}
+\end{equation}
+This is the equation-of-motion form. Its WW part is the plan's $-c^2\partial^2\partial'^2[G\,\GsvDcf]$; its E part ($G^{\nu\sigma}=\eta^{\nu\sigma}G_E$) is the plan's pure-gauge remainder.
+
+\paragraph{Channels.} Five independent channels are used:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item WW ($G$);
+\item K ($K^\sigma=k^\sigma f_K$);
+\item L ($L^\nu=l^\nu f_L$);
+\item M ($G^{\nu\sigma}=m^\nu n^\sigma f_M$);
+\item E ($G^{\nu\sigma}=\eta^{\nu\sigma}f_E$).
+\end{itemize}
+Here $k,l,m,n$ are arbitrary constant vectors; by linearity this is fully general. Because $R^{(1)}$ annihilates a pure-gauge leg, the parts respond as follows (code E1(0), exact):
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+part & WW & K & L & M & E\\
+\midrule
+CC \eqA{26} & $\ne0$ & 0 & 0 & 0 & 0\\
+3K (first half of \eqB{28}) & $\ne0$ & $\ne0$ & 0 & 0 & 0\\
+K3 (second half of \eqB{28}) & $\ne0$ & 0 & $\ne0$ & 0 & 0\\
+KK \eqB{22} & $\ne0$ & $\ne0$ & $\ne0$ & $\ne0$ & $\ne0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence the pure-gauge channels see KK alone and the mixed ones see one cross ordering plus KK. The prefactors can therefore be isolated one by one.
+
+\begin{notebox}[The plan's pure-gauge channel is a null test with the true scalar line]
+$\GsvDcf$ depends on $x-x'$ only, so $\eta^{\nu\sigma}\partial_\nu\partial'_\sigma\GsvDcf=-\partial^2\GsvDcf=0$ for $x\neq x'$. In channel E, both the predicted remainder \eqref{G07:pred} and the KK part therefore vanish identically, for any normalization (code E2, 8 of 8 points). E is informative only off shell, or as a formal identity in E1. The general pure-gauge correlator of channel M ($m^\nu n^\sigma$) is nontrivial on shell, and it is what fixes $\lambda_{KK}$ pointwise.
+\end{notebox}
+
+\paragraph{4-point parts and the complete local identity \tD.} At $\mathcal O(\kappa^2)$, \eqref{G07:weylid} gives the Weyl-mode quartic couplings (code E3). The conformal and kinetic parts are, separately,
+\begin{equation*}
+\tfrac{(D-2)\kappa^2}8\GsvPhi^2\Big[\tfrac{D-4}2\sigma\partial^2\sigma+\tfrac{D-6}4(\partial\sigma)^2\Big],\qquad
+-\tfrac{(D-2)(D-4)\kappa^2}{16}\sigma^2(\partial\GsvPhi)^2 .
+\end{equation*}
+These equal the printed \eqA{15} and \eqB{14} at $h=\sigma\eta$. Hence, with $g=G(x;x)$, $G_2=\lim\partial_x^2G$ (both derivatives on one leg) and $G_{11}=\lim\partial_x\!\cdot\!\partial_{x'}G$,
+\begin{equation}
+-iM^2_{4\rm pt}\big|_{\rm W}=i\tfrac{(D-2)\kappa^2}4\Big[\tfrac{D-4}2G_2+\tfrac{D-6}4G_{11}\Big]\delta^D,\qquad
+-iM^2_{K4\rm pt}\big|_{\rm W}=i\kappa^2\tfrac{(D-2)(D-4)}8\,\partial_\mu\big[g\,\partial^\mu\delta^D\big].
+\label{G07:4pt}
+\end{equation}
+Moreover the field redefinition $\chi=\Omega^{n}\GsvPhi$, with $\Omega^{n}\equiv(1+\kappa\sigma)^{\frac{D-2}4}$, gives $\langle\GsvPhi\GsvPhi'\rangle=\langle\Omega^{-n}\Omega'^{-n}\rangle\GsvDcf$ exactly, assuming the Jacobian is trivial in dimensional regularization ($\delta^D(0)=0$). With $\Omega^{n}=1+a\kappa\sigma+b\kappa^2\sigma^2+\dots$, $b=\frac{a(a-1)}2$, and using $(\GsvDcf)^{-1}=-i\partial^2$ and $\GsvDcf+\GsvDcf(-iM^2)\GsvDcf$ for the full propagator,
+\begin{equation}
+-iM^2_{3\rm pt}-iM^2_{4\rm pt}\big|_{\rm W}=-\kappa^2\partial^2\partial'^2\big[a^2G\,\GsvDcf\big]-i\kappa^2(a^2-b)\big\{\partial^2[g\,\delta^D]+\partial'^2[g'\delta^D]\big\} .
+\label{G07:full}
+\end{equation}
+The nonlocal part is \eqref{G07:pred}. Its local part is a test of \eqA{21} and \eqB{17} together with the $\delta$ terms that the 3-point form produces through $\partial^2\GsvDcf=i\delta^D$. Acting on a test function, and with the common factor $i\kappa^2$ removed, it reads
+\begin{equation}
+-a^2(T_1+T_2+T_3)+\tfrac{D-2}{2(D-1)}\big[\text{\eqA{21} bracket}\big]\phi+\partial_\mu(Q^{\mu\nu}\partial_\nu\phi)=-(a^2-b)\big[\partial^2(g\phi)+g\,\partial^2\phi\big],
+\label{G07:local}
+\end{equation}
+with $T_1=[\partial_y^2(G(x;y)\phi(y))]_{y=x}$, $T_2=g\,\partial^2\phi$ and $T_3=\partial^2(g\phi)$.
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{G07:method}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[\tC] \textbf{E1, exact identities in symbolic $D$} (\texttt{check\_G07\_formal.py}, helper \texttt{g07\_abstract.py}).
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Every derivative is a formal commuting vector: $q$ ($q'$) on $S$ at $x$ ($x'$), and $r$ ($r'$) on the graviton correlator. An outer derivative acting on a product is $q+r$.
+  \item Indices are contracted abstractly with $\eta^\mu{}_\mu=D$.
+  \item An identity is accepted when it holds as a polynomial in the inner products of the vectors $q$, $q'$, $r$, $r'$, $k$, $l$, $m$, $n$, with coefficients rational in $D$. On shell means $q^2=q'^2=0$.
+  \item Linear systems for unknown multipliers are solved exactly. Consistency is decided by comparing the rank of the coefficient matrix with that of the augmented matrix, at several generic values of $D$. This is needed because sympy's solver silently drops equations that do not contain the unknowns. Every solution is then verified by substitution.
+  \end{itemize}
+\item[\tC] \textbf{E2, pointwise, independent engine} (\texttt{check\_G07\_pointwise.py}; no shared code).
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Explicit index sums over components at $D=4,5$.
+  \item True functions $f=a^{p_1}a'^{p_2}|\Delta x^2|^q$ with generic rational exponents, one per channel, and a generic polynomial (40 monomials of bi-degree $\le(3,3)$).
+  \item Three scalar lines: $S_{\rm on}=|\Delta x^2|^{1-D/2}$, the flat propagator up to its constant; $S_{\rm off}=a^{2/5}a'^{-1/3}|\Delta x^2|^{-4/9}$; and the control $S_F\propto F(y)$ of \eqA{34}.
+  \item Exact Taylor tables up to bi-degree $(3,3)$, with $f(P)$ factored out, so every number is an exact rational multiple of $f(P)S(P)$.
+  \item Three spacelike points and one timelike point per $D$.
+  \end{itemize}
+\item[\tC] \textbf{E3, couplings} (\texttt{check\_G07\_vertices.py}). Eq.~\eqref{G07:weylid} exactly in symbolic $D$. The cubic coupling modulo total derivatives. The printed vertices and variations at $h=\sigma\eta$ and $h=2\partial_{(\mu}\xi_{\nu)}$, checked with the Euler--Lagrange operator at $D=3$--$6$ for arbitrary functions. The quartic brackets \eqA{15}, \eqB{14} at $h=\sigma\eta$.
+\item[\tC] \textbf{E4/E5, 4-point parts} (\texttt{check\_G07\_fourpoint.py}). \eqA{21} and \eqB{17} in the Weyl mode, in symbolic $D$. Eq.~\eqref{G07:local} in a functional basis in symbolic $D$, and with explicit component sums for a random symmetric polynomial $G(x;y)$ and polynomial $\phi$ at $D=4,5$.
+\end{itemize}
+Four variants of the 3-point sum are evaluated:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item the ledger: ledger prefactors and contraction reading;
+\item printed literal: printed prefactors $(-\GsvKt^2,\GsvKt^2,\GsvKt^2,\kappa^2)$ and the \eqB{18} reading;
+\item printed prefactors with the contraction reading;
+\item ledger prefactors with the \eqB{18} reading.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Results}
+\label{G07:results}
+
+\paragraph{E3: the couplings.} Eq.~\eqref{G07:weylid} holds identically, and dropping $\partial_\mu V^\mu$ leaves a nonzero control. The cubic coupling modulo total derivatives is $c\,\sigma\GsvPhi\partial^2\GsvPhi$ with $c/\kappa=\frac{D-2}4$ exactly, and nothing else is left. The Euler--Lagrange checks at $D=3,4,5,6$ give:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqA{22}$+$\eqA{28}$-c\sigma\GsvPhi\partial^2\GsvPhi$ is a total derivative; with $\GsvKt$ in the kinetic vertex it is not.
+\item $R^{(1)}[2\partial_{(\mu}\xi_{\nu)}]=0$, and \eqA{28}$+\kappa\xi\cdot\partial\GsvPhi\,\partial^2\GsvPhi$ is a total derivative.
+\item \eqA{24}$+$\eqA{25}$+$\eqB{26}$+$\eqB{27} with coupling $\kappa$ equals $c[\partial^2(\sigma\GsvPhi)+\sigma\partial^2\GsvPhi]$; with the printed $\GsvKt$ it does not.
+\item The pure-gauge variation is $\kappa[\partial_\nu(\xi^\nu\partial^2\GsvPhi)-\partial^2(\xi\cdot\partial\GsvPhi)]$.
+\item The bracket of \eqA{15} at $h=\sigma\eta$ is $-(D-1)[\frac{D-4}2\sigma\partial^2\sigma+\frac{D-6}4(\partial\sigma)^2]=(\sqrt{-g}R)^{(2)}/\kappa^2$. The $\mathcal O(\kappa^2)$ bracket of \eqB{14} is $\frac{(D-2)(D-4)}8\sigma^2\eta^{\mu\nu}$.
+\end{itemize}
+
+\paragraph{E1: exact identities.} In the WW channel the four brackets reduce to the following forms ($q,q'$ act on $S$, $r,r'$ on $G$), which reproduce T18's reduced structures:
+\begin{gather*}
+\text{CC: }(D-1)^2\,r^2r'^2,\qquad
+\text{3K: }-(D-1)(D-2)\,r^2\,q'\!\cdot\!(q'+r'),\\
+\text{K3: }-(D-1)(D-2)\,r'^2\,q\!\cdot\!(q+r),\qquad
+\text{KK: }-\tfrac{(D-2)^2}{4}\,q\!\cdot\!(q+r)\;q'\!\cdot\!(q'+r'),\\
+\text{prediction: }-a^2\big[(q+r)^2+q^2\big]\big[(q'+r')^2+q'^2\big].
+\end{gather*}
+The status of the four variants is the same off shell and on shell:
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+variant & WW & K & L & M & E\\
+\midrule
+ledger prefactors, contraction slots & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+printed prefactors, \eqB{18} slots (printed literal) & fails & fails & fails & fails & fails\\
+printed prefactors, contraction slots & fails & fails & fails & \checkmark & \checkmark\\
+ledger prefactors, \eqB{18} slots & \checkmark & fails & fails & fails & fails\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multipliers of the printed prefactors, exact in $D$; each channel alone gives a unique solution:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+channel(s) & solution\\
+\midrule
+M, or E (formal) & $\lambda_{KK}=1$\\
+K & $\lambda_{3K}=\frac{8(D-1)}{D-2}$, $\lambda_{KK}=1$\\
+L & $\lambda_{K3}=\frac{8(D-1)}{D-2}$, $\lambda_{KK}=1$\\
+WW & $\lambda_{\rm CC}=4$, $\lambda_{3K}=\lambda_{K3}=\frac{8(D-1)}{D-2}$, $\lambda_{KK}=1$\\
+all five, off shell and on shell & the same, unique\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the \eqB{18} reading there is no solution: K is inconsistent by itself, and L and M force $\lambda_{\rm CC}=\lambda_{3K}=0$, which contradicts WW.
+
+\paragraph{The slot readings.} The \eqB{18} reading changes the following brackets:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item CC: in K, L and M;
+\item 3K: in K, L, M and E.
+\end{itemize}
+In WW it changes nothing. Two examples, both zero in the contraction reading:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The literal middle term of \eqA{26} in channel K gives $-2r'^2(D\,k\!\cdot\! r\,r\!\cdot\! r'-k\!\cdot\! r'\,r^2)$.
+\item The literal first half of \eqB{28} in the pure-gauge channel E, on shell, gives
+$-4\big(2(q'\!\cdot\! r)^2\,r\!\cdot\! r'-2\,q'\!\cdot\! r\,q'\!\cdot\! r'\,r^2-q'\!\cdot\! r\,r^2r'^2+2\,q'\!\cdot\! r\,(r\!\cdot\! r')^2-q'\!\cdot\! r'\,r^2\,r\!\cdot\! r'\big)$.
+\end{itemize}
+With the \eqB{18} reading, the $\partial_\rho\partial_\sigma$ at $x$ is contracted with the pair at $x'$. The conformal vertex then no longer acts as $R^{(1)}$ on a pure-gauge leg.
+
+\paragraph{\eqA{29}.} Keep only the 3K ordering and leave the multipliers of CC, 3K and KK free. There is no solution, off shell or on shell. Channel L alone already fails, since there K3 is the only cross part. Doubling 3K instead of adding K3 fails in WW and in L.
+
+\paragraph{All 16 internal coefficients.} Treat the 16 bracket coefficients of \eqA{26}, \eqB{22} and \eqB{28} as unknowns $c_{P,j}$, with the contraction slots. The five channels then fix all 16 uniquely, off shell and on shell, and each equals the ledger prefactor times the printed coefficient. WW alone constrains only 4 combinations; WW$+$E constrains 12. Given the tensor structures, the Ward identities therefore determine \eqA{26}, \eqB{22} and \eqB{28} completely.
+
+\paragraph{E2: pointwise, $D=4,5$.} The ledger residual is \emph{exactly} zero in all 36 (D, channel, $S$) combinations at all four points. For $S_{\rm on}$ the equation-of-motion form equals the off-shell form exactly. For the control $S_F$ the off-shell form still holds, but the equation-of-motion form fails, with relative deviation 0.18--225; this is why the rescaled $\GsvDcf$ (T01-2c, T02-2) is required. The parts that must vanish by transversality are exactly 0 in all 40 cases at each $D$. The multipliers obtained from the exact pointwise values (channel cascade, all equations of each channel consistent) are
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & $\lambda_{KK}$ (M, E) & $\lambda_{3K}$ (K) & $\lambda_{K3}$ (L) & $\lambda_{\rm CC}$ (WW)\\
+\midrule
+$D=4$ & 1 & 12 & 12 & 4\\
+$D=5$ & 1 & $\frac{32}3$ & $\frac{32}3$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Relative residuals of the printed literal variant, ranges over the four points, are given below. E with $S_{\rm on}$ is a null target; the absolute residual is given, in units of $f(P)S(P)$.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+channel & $D=4$, $S_{\rm on}$ & $D=4$, $S_{\rm off}$ & $D=5$, $S_{\rm on}$ & $D=5$, $S_{\rm off}$\\
+\midrule
+WW & 0.32--0.63 & 0.019--0.97 & 0.70--1.3 & 0.38--0.76\\
+K & 0.077--0.36 & 0.047--1.4 & 0.18--0.56 & 0.54--16\\
+L & 0.79--1.9 & 0.20--5.5 & 0.19--0.83 & 0.21--0.44\\
+M & $8\times10^{-4}$--$9\times10^{-3}$ & $3\times10^{-3}$--0.12 & $1\times10^{-4}$--$5\times10^{-3}$ & $2\times10^{-3}$--0.061\\
+E & abs.\ $5\times10^{-3}$--0.35 & $9\times10^{-4}$--0.048 & abs.\ $7\times10^{-3}$--1.5 & $1\times10^{-3}$--0.10\\
+WW (polyn.) & 0.009--0.72 & 0.31--2.9 & 0.057--1.9 & 0.041--0.26\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two features of the table:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item In M and E the printed failure comes from the slot reading alone. It is small because the literal 3K response carries $\GsvKt^2$ ($\frac1{144}$ at $D=4$). With the ledger prefactors and the \eqB{18} reading it is $3\times10^{-4}$ to $16$ (relative, or absolute for E with $S_{\rm on}$), and it is exactly zero with the contraction reading.
+\item In WW the slot reading is invisible and the failure is entirely due to the prefactors.
+\end{itemize}
+
+\paragraph{E4: 4-point parts in the Weyl mode.} The prefactor of \eqA{21} is $\frac{32(D-1)}{D-2}\GsvKt^2=\frac{D-2}{2(D-1)}\kappa^2$.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+expression & result ($\div\, i\kappa^2$) & minus Weyl prediction \eqref{G07:4pt}\\
+\midrule
+\eqA{21}, T03-2 placement & $\frac{D-2}4[\frac{D-4}2G_2+\frac{D-6}4G_{11}]\,\delta^D$ & 0\\
+\eqA{21}, printed placement & $\frac{(D-2)(3D-14)}{16}G_{11}\,\delta^D$ & $\frac{(D-2)(D-4)}8(G_{11}-G_2)$ \ (0 at $D=4$)\\
+\eqB{17}, $-\frac i2$ (T13-1) & $\frac{(D-2)(D-4)}8\,\partial_\mu[g\partial^\mu\delta^D]$ & 0\\
+\eqB{17}, printed $-\frac i4$ & $\frac{D^2-4D+8}8\,\partial_\mu[g\partial^\mu\delta^D]$ & $\frac D4$ \ (1 at $D=4$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{E5: the complete local Weyl identity \eqref{G07:local}.} In the functional basis $P_1=G_2\phi$, $P_2=G_{11}\phi$, $P_3=\partial g\cdot\partial\phi$, $P_4=g\,\partial^2\phi$ (with $\partial^2g=2G_2+2G_{11}$ for symmetric $G$), the residual coefficients are:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+4-point input & residual coefficients of $(P_1,P_2,P_3,P_4)$\\
+\midrule
+ledger: T03-2 placement, $-\frac i2$, coincident & $(0,0,0,0)$\\
+printed placement of \eqA{21} & $\frac{(D-2)(D-4)}8(-1,1,0,0)$\\
+printed $-\frac i4$ in \eqB{17} & $\frac D4(0,0,1,1)$\\
+literal $(x;x')$ argument in \eqB{17} & $\frac{(D-2)(D-4)}{16}(2,2,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The explicit polynomial computation agrees at $D=4$ and $D=5$. At $D=4$ the ledger version holds, as do the printed placement and the literal argument; the $-\frac i4$ fails. At $D=5$ only the ledger version holds.
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdict}
+\label{G07:verdict}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Ledger (baseline): passed.} With $-4\GsvKt^2$ (T04-1), $\kappa\GsvKt$ (T18-1), \eqB{22} as printed, and the contraction slots (T04-3, T18-4), the Weyl, gauge and mixed Ward identities hold exactly:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item in symbolic $D$, off and on shell;
+  \item pointwise at $D=4,5$, exactly in rational arithmetic, with true functions and the true flat $\GsvDcf$.
+  \end{itemize}
+  With T03-2's placement and T13-1/T13-2's \eqB{17}, the 4-point parts and the complete local Weyl identity also hold.
+\item \textbf{Isolation and sign.} The identities determine the three prefactors uniquely, and one at a time. Pure gauge fixes KK. The mixed channels fix each cross ordering. The pure trace then fixes CC. All three printed parts have the definition sign. The CC prefactor is too small by the factor 4, and the cross prefactor by the factor $\kappa/\GsvKt=\frac{8(D-1)}{D-2}$, exactly in $D$.
+\item \textbf{Printed: failed.} The printed set fails in every channel:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item in WW, K and L because of the prefactors (relative residuals 0.02--5.5 at $D=4$ and 0.18--16 at $D=5$);
+  \item in K, L, M and E because of the literal slot reading.
+  \end{itemize}
+  \eqA{29} cannot satisfy the identity with any prefactor. Of the printed 4-point readings, the $-\frac i4$ of \eqB{17} violates Weyl invariance already at $D=4$. The printed placement of \eqA{21} and the literal $(x;x')$ argument violate it for $D\neq4$.
+\item \textbf{What the test does not cover.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item It probes the vertex structure of the formal expressions. It does not probe the graviton propagator, the contractions with $T^{A,B,C}$, the coincidence limits or the appendix tables; those are covered by G01--G04.
+  \item The tensor structures, that is, which index is contracted with which derivative, are taken from the page in two readings.
+  \item The 4-point expressions are tested only in the Weyl mode. That mode gives two coincidence structures for the ten coefficients of \eqA{21}, and one for \eqB{17}. At $D=4$ it is blind to T03-2.
+  \item Eq.~\eqref{G07:full} assumes a trivial Jacobian in dimensional regularization.
+  \item No second-order (4-point) gauge identity was tested.
+  \end{itemize}
+\end{itemize}
+
+\begin{discbox}[Ledger status after G07]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Confirmed independently (no change).}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item T04-1 ($-4\GsvKt^2$): $\lambda_{\rm CC}=4$ follows from WW once KK and the cross parts are fixed by the other channels, so this route does not use the definition route.
+  \item T18-1 ($\kappa\GsvKt$): channels K and L fix each ordering relative to KK alone, without T04-1. In T18's pure-trace check the cross prefactor was tied to the CC prefactor.
+  \item T14 (\eqB{22} as printed): fixed absolutely, in normalization and sign, by the pure-gauge channel M.
+  \item T01: $c=\frac{(D-2)\kappa}4$ and the kinetic coupling $\kappa$, both derived from the exact Weyl and diffeomorphism identities.
+  \item T18-3: \eqA{29} has no solution, since channel L needs K3.
+  \item T13-1: the $-\frac i2$ is required by Weyl invariance at every $D$, including $D=4$.
+  \end{itemize}
+\item \textbf{Confirmed for $D\neq4$ only.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item T03-2: the placement in \eqA{21}.
+  \item T13-2: coincident arguments in \eqB{17}.
+  \end{itemize}
+  The Weyl mode is blind to both at $D=4$. The entries rest on T03 and T13 there.
+\item \textbf{Refined (classification unchanged).} T04-3 and T18-4 remain conventions without consequence for the actual propagator, whose tensor factors are pair-symmetric. The refinement: read with the convention of \eqA{20}/\eqB{18}, the printed slots violate the gauge and mixed Ward identities for every two-point function that is not pair-symmetric at fixed $(x;x')$:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the middle term of \eqA{26} in K, L and M;
+  \item the first half of \eqB{28} in K, L, M and E.
+  \end{itemize}
+  Only the contraction reading is consistent with the symmetries.
+\item \textbf{T01-2c/T02-2.} The equation-of-motion form requires the flat rescaled propagator $(aa')^{\frac D2-1}F$. The de Sitter form $F(y)$ of \eqA{34} violates it, by a relative 0.18--225.
+\item \textbf{New entries: none.} The papers' formal expressions show no error beyond those already in the ledger.
+\end{itemize}
+\end{discbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code}
+\label{G07:code}
+Directory \texttt{code/G07/}. Run with \texttt{cd code/G07 \&\& python3 <script>}, one script at a time. The scripts use sympy only; outputs are in \texttt{expected\_output/}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{g07\_abstract.py}: the helper for E1 and E4.
+\item \texttt{check\_G07\_formal.py}: E1, about 7\,s.
+\item \texttt{check\_G07\_pointwise.py}: E2, about 25\,s.
+\item \texttt{check\_G07\_vertices.py}: E3, about 7\,s.
+\item \texttt{check\_G07\_fourpoint.py}: E4 and E5, about 1\,s.
+\end{itemize}

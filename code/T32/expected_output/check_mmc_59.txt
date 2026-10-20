@@ -1,0 +1,3 @@
+1. u_MMC(eta -> 0) = sqrt(2)*H/(2*k**(3/2)) ;  equals (1/sqrt(2k)) H/k : True
+2. E1 with kappa^2 = 16 pi G:  u_MMC ->  sqrt(2)*H*(Ctilde*G*H**2 + pi)/(2*pi*k**(3/2)) ;  one-loop term = sqrt(2)*Ctilde*G*H**3/(2*pi*k**(3/2)) ;  order in G: 1
+3. (one loop)/(tree):  CC (58)-type: G*H**2*a*(c0 + c1*log(a))   -> grows like a ln a;   MMC (E1): Ctilde*G*H**2/pi   -> constant

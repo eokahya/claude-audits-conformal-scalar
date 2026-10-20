@@ -1,0 +1,900 @@
+% =====================================================================================
+% T11 (sequential pass, resumed): Paper A: local divergent terms, Tables I-III, d1-d4 and the finite d0 delta^4 term
+% Paper A = arXiv:1409.7753v2 (21 Dec 2014; PDF stamp 8 Nov 2018):
+%   (19) p. 4; (59) p. 8; (62) p. 8; (80)-(91) p. 10; (93)-(103) pp. 11-12; (104)-(119) pp. 13-14;
+%   Tables I-III pp. 14-15; Table IV p. 16; (123)-(129) p. 17; Tables IX-XIX pp. 22-27
+% Ledger items used: T04-1, T07-1 (with T08's corrected Totals), T08-1, T09-1, T10-3, T10-4, T10-5, T10-6
+% Code: code/T11/ (seq_check.py: independent re-derivation; check_bracket_D4.py: exact D=4 bracket and grading)
+% =====================================================================================
+\providecommand{\tkU}{\mathcal U}
+\providecommand{\tkN}{\mathcal N}
+\providecommand{\tkK}{\mathcal K}
+\providecommand{\tkS}[1]{\mathsf S_{#1}}
+\providecommand{\tkT}{\mathsf T}
+\providecommand{\tkC}[2]{C_{#1}^{(#2)}}
+\providecommand{\tkR}[2]{\mathcal T_{#1}^{(#2)}}
+\providecommand{\tkEc}{E_{\rm c}}
+\providecommand{\tkEp}{E_{+}}
+\providecommand{\tkok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+\providecommand{\tkno}{\textcolor{tagC}{\ensuremath{\times}}}
+\providecommand{\tkkt}{\tilde\kappa}
+\providecommand{\tkB}{\mathfrak B}
+\providecommand{\tkL}[1]{L_{\rm #1}}
+\providecommand{\tkref}[1]{``\nameref{#1}''}
+
+\section{T11: Paper A: local divergent terms, Tables I--III, \texorpdfstring{$d_1$--$d_4$}{d1-d4} and the finite \texorpdfstring{$\partial_0\delta^4$}{d0 delta4} term}
+\label{sec:T11}
+
+\begin{notebox}[Sequential pass (resumed after the usage-limit interruption)]
+This is the sequential version of T11. It re-checks the first draft, which used only printed inputs, and then
+repeats every step with the corrected inputs of the ledger:
+T04-1 (prefactor $-4\tkkt^2$ in \eqA{26}/\eqA{91});
+T07-1, with T08's corrected Totals (Table XVI);
+T08-1 (the conformal--conformal bracket vanishes for $x\neq x'$ at $D=4$; no nonlocal part);
+T09-1 ($\square^2/H^4$ in the local part of \eqA{114});
+T10-3--T10-6 (counterterm vertices, allowed local structures, insertion sign).
+Each discrepancy is marked \emph{new} (made in this step, already present with the printed inputs) or
+\emph{inherited} (caused by a ledger item and not counted again here). New in the resumed pass are
+Sec.~\tkref{T11:class} (consequences of T08-1, including an exact confirmation of its key fact and a classification
+of every local term that survives) and the re-classification of the sign item T11-5.
+\end{notebox}
+
+\begin{resultbox}[T11 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Paper's procedure, re-checked.} With the printed Totals, 35 of the 39 entries of Tables I--III and
+  4 of the 6 Totals are reproduced exactly in $D$. New errors: \eqA{119} term 5 (typo, T11-1) and term 6 with the
+  Table~I $\alpha$ entry (T11-2); Table~I $\gamma_1$, $\gamma_2$ and Total, hence \eqA{126} (T11-3); Table~III
+  $\gamma_2$ entry and column-2 Total (T11-4, which produces the paper's ``physical'' $\frac{9i\kappa^2}{40}$ term);
+  the sign bookkeeping of \eqA{123}/\eqA{129} and of the table captions (T11-5); the stated reason for $d_1=0$ (T11-6).
+\item \textbf{Corrected inputs.} Every column Total carries an exact factor $(D-4)$: the conformal--conformal 3-point
+  part of \PA\ has \emph{no $1/(D-4)$ pole in any structure}. In the convention of \eqA{123} and units
+  $1/16\pi^2$: $d_1=d_5=0$, $d_2=\frac7{20}$, $d_3=\frac{47}{20}$, $d_4=-\frac{17}{90}$, $d_6=(D-2)d_2$. These finite
+  values depend on the operator decomposition and are not the complete local content.
+\item \textbf{T08-1 (new consequences).} The fact behind T08-1 is confirmed exactly here
+  (\texttt{check\_bracket\_D4.py}). The $D=4$ kernel is therefore purely local, and \emph{every} local term it contains,
+  including those hidden in the distributional content of the corrected Table~IV, lies in
+  ${\rm span}\{H^2\partial^2\delta^4,\ H^4a^2\delta^4,\ H^2\nabla^2\delta^4\}$, i.e.\ is of counterterm form
+  (Sec.~\tkref{T11:class}). No counterterm-independent $H^3a\partial_0\delta^4$ term exists, in any representation.
+\item \textbf{Physical content.} After renormalization the conformal--conformal 3-point part of \PA\ contributes
+  nothing but finite shifts of $c_2,c_3,c_4$. With the 4-point term \eqA{59} (of $c_3$ form), \PA's whole result is
+  equivalent to the arbitrary $\Delta c_i$ family.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Goal and inputs}
+\label{T11:goal}
+
+\paragraph{Goal.}
+Localize the divergent parts of the eleven coefficient functions $f_X(y)$ of \eqA{91}, collect the local
+structures exactly in $D$, and obtain from them the regulated local part of \eqA{123} and the coefficients
+$d_1$--$d_4$. The targets are:
+\begin{itemize}[itemsep=1pt]
+\item \eqA{117}--\eqA{119} (the worked $\alpha$ example);
+\item the 39 printed entries of Tables~I--III (Table~I: 5; Table~II: $8\times3$; Table~III: $5\times2$) and their six
+  Totals;
+\item the statement after \eqA{119} that the contribution to the counterterm \eqA{94} vanishes, and the related
+  statements on p.~12 about the two columns of Table~III;
+\item in \eqA{123}: the local part, the finite term $\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4(x-x')$,
+  and the relative signs of the $d_i$ terms, the 4-point term and ``$+$Table IV'';
+\item \eqA{124}--\eqA{127} (closed forms and Laurent expansions) and \eqA{128}.
+\end{itemize}
+All printed values were read from 150--300\,dpi page renders of arXiv:1409.7753v2 (pp.~10--17 re-read in the resumed pass).
+
+\paragraph{Printed inputs.}
+\begin{itemize}[itemsep=1pt]
+\item \tP\ \eqA{80}--\eqA{90}: $\alpha=(aa')^2\square^2$, $\beta_1=(aa')^2H^2\square$, $\beta_2=aa'(a^2+a'^2)H^2\square$,
+  $\gamma_1=(aa')^2H^4$, $\gamma_2=aa'(a^2+a'^2)H^4$, $\gamma_3=aa'(a+a')^2H^4$, $\delta=(a^2+a'^2)\nabla^2\square$,
+  $\epsilon_1=aa'H^2\nabla^2$, $\epsilon_2=(a^2+a'^2)H^2\nabla^2$, $\epsilon_3=(a+a')^2H^2\nabla^2$, $\zeta=\nabla^4$.
+  As in \eqA{117}, all factors of $a=a(\eta)$ and $a'=a(\eta')$ stand to the left, and $\square$, $\nabla^2$ act on $x$.
+\item \tP\ \eqA{91}: $-iM^2_{\rm 3pt}(x;x')=-\tkkt^2(aa')^{\frac D2-1}\sum_XX f_X(y)$.
+\item \tP\ \eqA{62}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$, with $a=-1/(H\eta)$, so
+  $\partial_0a=Ha^2$.
+\item \tP\ \eqA{19}: $\tkkt=\frac{D-2}{8(D-1)}\kappa$, so $\tkkt^2/\kappa^2=\frac{(D-2)^2}{64(D-1)^2}=\frac1{144}$ at $D=4$.
+\item \tP\ The ``Total for $f_X(y)$'' of Tables IX--XIX (pp.~22--27). With $\tkN\equiv H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$,
+  \begin{equation}
+  f_X(y)\supset\tkN\Big[\tkC X0\Big(\frac1y\Big)^{D}+\tkC X1\Big(\frac1y\Big)^{D-1}+\tkC X2\Big(\frac1y\Big)^{D-2}\Big]
+  +\varphi_X\frac{H^4}{\pi^4}\frac1y .
+  \label{T11:tot}
+  \end{equation}
+  Table~\ref{T11:tab:tot} lists the nonzero coefficients. Tables XII ($(1/y)^{D-2}$) and XVIII print
+  $\Gamma(\frac D2)^2$; they were converted with $\Gamma(\frac D2)=\frac{D-2}2\Gamma(\frac D2-1)$. Tables XIV ($\gamma_3$),
+  XV ($\delta$) and XIX ($\zeta$) have no divergent part.
+\item \tP\ The local ($\delta$-function) parts of \eqA{112}--\eqA{114} (p.~13). With
+  $\tkK\equiv\frac{iH^{-D}\pi^{D/2}}{(D-4)(D-3)\Gamma(\frac D2)4^{D/2}}$:
+  \begin{equation}
+  \begin{aligned}
+  \Big(\frac1y\Big)^{D-2}&\to\tkK\,16(D-2)\,\frac{\delta^D(x-x')}{a^D},\qquad
+  \Big(\frac1y\Big)^{D-1}\to\tkK\Big[\frac8{D-2}\frac{\square}{H^2}-8\Big]\frac{\delta^D(x-x')}{a^D},\\
+  \Big(\frac1y\Big)^{D}&\to\tkK\Big[\frac4{(D-2)(D-1)D}\frac{\square^2}{H^4}-\frac4{(D-1)D}\frac{\square}{H^2}\Big]
+  \frac{\delta^D(x-x')}{a^D}.
+  \end{aligned}
+  \label{T11:loc}
+  \end{equation}
+\item \tP\ \eqA{115}--\eqA{116} (also derived below), \eqA{59} (last line), \eqA{93}--\eqA{96}, \eqA{102}--\eqA{103}.
+\item \tP\ Used only to fix the sign convention of Table~IV (Sec.~\tkref{T11:signs}): the nonlocal part of
+  \eqA{112} at $D=4$ and two printed rows of Table~IV.
+\end{itemize}
+
+\paragraph{Corrected inputs (ledger).}
+\begin{itemize}[itemsep=1pt]
+\item \tA\ T04-1: $-iM^2_{\rm 3pt}=-4\tkkt^2(aa')^{\frac D2-1}\sum_XXf_X$. The sign is as printed; the factor 4 is new.
+  The table entries are coefficients of the bracket and do not change. Every 3-point number in $-iM^2$ is
+  multiplied by 4 (code: \texttt{norm91}$=4$). $-iM^2$ here is the rescaled-frame kernel $-i\widetilde M^2$ of
+  $\tilde\phi=a^{D/2-1}\phi$, in the definition sign (T01-2c, T01 output (4)).
+\item \tA\ T07-1 and T08: the Totals of Tables IX--XV and XVII--XIX are as printed (T08 derived all of them, including
+  the literal $\Gamma(\frac D2)^2$ reading of the third term of Table~XII). Table~XVI is corrected:
+  $\tkC{\epsilon_1}2=\frac{D^4-12D^3+4D^2+24D-32}{64(D^2-1)}$ (printed $\frac{R_4}{64(D^2-1)}$) and
+  $\varphi_{\epsilon_1}=-\frac{21}{32}$ (printed $\frac{27}{32}$). This is booking ``V5''. The equivalent booking ``V5b''
+  (Table~XVI as printed, the same correction carried by $\gamma_1$, $\gamma_2$ through the exact identity
+  $\epsilon_1[g]=\gamma_1[4(y-2)g''+2(D-1)g']+\gamma_2[4g'']$ of T08) is used only as a cross-check
+  (Sec.~\tkref{T11:booking}).
+\item \tA\ T08-1: at $D=4$ the bracket of \eqA{66} vanishes identically for $x\neq x'$; $\sum_XX[\text{Total}_X]=-\Delta$
+  pointwise, with $\Delta=\epsilon_1[\frac9{32}\ln y]+\zeta[-\frac1{32}\ln y]$ (units $H^4/\pi^4$); the correct nonlocal
+  part of the conformal--conformal 3-point kernel at $D=4$ is zero. Used in Sec.~\tkref{T11:class}; its key fact is
+  re-confirmed there exactly.
+\item \tA\ T09-1: \eqA{114} prints $\square^2/H^2$; \eqref{T11:loc} uses $\square^2/H^4$. Read literally, the printed
+  Table~II $\gamma_1$, $\gamma_2$ entries of column~1 would carry a factor $H^2$ (\texttt{variants.py}, (e)).
+\item \tA\ T10-3, T10-4: the literal counterterm vertices, each multiplying $ic_k\kappa^2$:
+  \[\begin{gathered}V[P_1]=\tkS1+(D-2)\tkS2+2(D-2)\tkS5,\qquad V[P_2]=\tkS2+(D-2)\tkS6=H^2\partial^2\delta^D,\\
+  V[P_3]=\tkS3,\qquad V[P_4]=\tkS4.\end{gathered}\]
+  T10-5: a local divergence must be a symmetric kernel. T10-6: the vertices are \emph{added} to $-iM^2$, whereas
+  \eqA{128}--\eqA{129} correspond to subtraction.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$X$ & $\tkC X0$ & $\tkC X1$ & $\tkC X2$ & $\varphi_X$\\
+\midrule
+$\alpha$ & & & $-\frac{(D+2)(D+4)}{128(D-2)(D+1)}$ & $-\frac3{32}$\\
+$\beta_1$ & & & $\frac{(D-1)(D+2)(D+4)}{128(D+1)}$ & $\frac9{16}$\\
+$\beta_2$ & & & $-\frac{(D-2)(D+2)(D+4)}{256(D+1)}$ & $-\frac3{16}$\\
+$\gamma_1$ & $\frac{D(D-20)(D-2)(D-1)(D+2)}{32(D+1)}$ & $\frac{(D-2)P_5}{256(D+1)}$ & $\frac{P_7}{4096(D+1)}$ & $-\frac{27}{16}$\\
+$\gamma_2$ & $\frac{3D(D-2)(D-1)(D+2)}{8(D+1)}$ & $\frac{(D-2)Q_4}{64(D+1)}$ & $-\frac{Q_7}{1024(D-2)(D+1)}$ & $\frac3{16}$\\
+$\epsilon_1$ (printed) & & & $\frac{R_4}{64(D^2-1)}$ & $\frac{27}{32}$\\
+$\epsilon_1$ (T07-1/T08) & & & $\frac{R_4'}{64(D^2-1)}$ & $-\frac{21}{32}$\\
+$\epsilon_2$ & & & $-\frac{(D-2)(13D^2+6D-16)}{128(D^2-1)}$ & $0$\\
+$\epsilon_3$ & & & $\frac{(D-2)^2(D+2)(D+4)}{128(D^2-1)}$ & $-\frac1{16}$\\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{minipage}{0.95\textwidth}\footnotesize
+$P_5=D^5-35D^4+72D^3-100D^2-320D+256$,\quad $P_7=D^7-51D^6+240D^5+532D^4-5008D^3+7072D^2+1472D-5632$,\\
+$Q_4=D^4+18D^3-17D^2+8D+8$,\quad $Q_7=D^7-55D^6+536D^5-2424D^4+4916D^3-1840D^2-5552D+4544$,\\
+$R_4=D^4+12D^3-24D^2-20D+16$,\quad $R_4'=D^4-12D^3+4D^2+24D-32$. Blank entries are zero;
+$\varphi_{\gamma_3}=\frac3{16}$, $\varphi_\delta=\frac1{32}$. Table~XII prints $\tkN\tkC{\gamma_1}2$ as
+$P_7H^{2D-4}\pi^{-D}\Gamma(\frac D2)^2/[1024(D-2)^2(D+1)]$, and Table~XVIII prints $\tkN\tkC{\epsilon_3}2$ as
+$(D+2)(D+4)H^{2D-4}\pi^{-D}\Gamma(\frac D2)^2/[32(D^2-1)]$.
+\end{minipage}
+\caption{T11: the divergent coefficients of the Totals of Tables IX--XIX in the normalization \eqref{T11:tot}.
+The values were read from the page renders (\texttt{printed\_inputs.py}). The corrected $\epsilon_1$ row is T08's.}
+\label{T11:tab:tot}
+\end{table}
+
+\paragraph{Conventions.} \tA\ $\delta^D\equiv\delta^D(x-x')$. The local structures are
+\begin{equation}
+\begin{gathered}
+\tkS1=a^2\square^2\delta^D,\quad \tkS2=H^2a^2\square\delta^D,\quad \tkS3=H^4a^2\delta^D,\\
+\tkS4=H^2\nabla^2\delta^D,\quad \tkS5=Ha\partial_0\square\delta^D,\quad \tkS6=H^3a\partial_0\delta^D ,\\
+\tkS7=\nabla^2\square\delta^D,\qquad \tkS8=a^{-2}\nabla^4\delta^D,\qquad \tkS9=Ha^{-1}\partial_0\nabla^2\delta^D ,
+\end{gathered}
+\label{T11:S}
+\end{equation}
+so Table~I is $\tkS3$, Table~II is $(\tkS1,\tkS2,\tkS4)$ and Table~III is $(\tkS5,\tkS6)$. $\tkS7$--$\tkS9$ never occur in
+the paper's procedure (checked). The table unit is
+\begin{equation}
+\tkU\equiv\frac{iH^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(\frac D2)}{(D-4)(D-3)},\qquad\text{so that}\qquad
+\tkN\tkK=\frac{4}{(D-2)^2}\,\tkU .
+\label{T11:U}
+\end{equation}
+The row coefficients $\tkR Xc$ are defined by
+\begin{equation}
+\Big[(aa')^{\frac D2-1}X f_X\Big]_{\rm local}=\tkU\sum_{c}\tkR Xc\,\tkS c .
+\label{T11:rowdef}
+\end{equation}
+The printed table entries are these $\tkR Xc$, i.e.\ coefficients of the bracket of \eqA{91}, without its
+prefactor. This follows from the $\alpha$ example \eqA{117}--\eqA{119}, which localizes $(aa')^{\frac D2-1}\alpha f_\alpha$
+itself, and from the 35 entries that agree below. We write $\partial^2\equiv-\partial_0^2+\nabla^2=a^2\square+(D-2)Ha\partial_0$
+and $\tkT\equiv a^{-1}\partial_0$.
+
+% -------------------------------------------------------------------------------------
+\subsection{Derivation}
+\label{T11:der}
+
+\subsubsection{Moving the factors \texorpdfstring{$a'$}{a'}: the block lemma}
+\label{T11:lemma}
+\tD\ Insert \eqref{T11:loc} into $(aa')^{\frac D2-1}X$. Let $a^pa'^qH^h(\nabla^2)^l\square^j$ be a term of $X$.
+Acting on the local part $H^{-2m}\square^m[a^{-D}\delta^D]$, it gives
+\begin{equation}
+\begin{split}
+(aa')^{\frac D2-1}a^pa'^qH^h(\nabla^2)^l\square^j\,\frac{\square^m}{H^{2m}}\Big[\frac{\delta^D}{a^D}\Big]
+&=H^{h-2m}\,a^{s}(\nabla^2)^l\,\square^{j+m}\big[a^{n}\delta^D\big],\\
+s&=p+\tfrac D2-1,\qquad n=q-\tfrac D2-1 .
+\end{split}
+\label{T11:block}
+\end{equation}
+Proof: $a'$ does not depend on $x$, so it commutes with $\square=\square_x$ and $\nabla^2=\nabla^2_x$. As a distribution in
+$x$ (for each $x'$), $a'^t\delta^D=a^t\delta^D$, and this survives differentiation. Hence
+$a'^t\square^k[a^{-D}\delta^D]=\square^k[a^{t-D}\delta^D]$ with $t=q+\frac D2-1$, and $\nabla^2$ commutes with $\square$ and with
+$a(\eta)$. Since $s+n=p+q-2$, which is $2$ for $\alpha,\beta,\gamma$ and $0$ for $\delta,\epsilon$, only three exponents occur:
+\begin{equation}
+n_{\rm c}=1-\tfrac D2\ \ \big((aa')^2\big),\qquad n_-=-\tfrac D2\ \ \big(a^3a'\big),\qquad n_+=2-\tfrac D2\ \ \big(aa'^3\big).
+\label{T11:n}
+\end{equation}
+The ordering of $\square_x$ versus $\square_{x'}$ does not matter: the local part $P(\square)[\delta^D/\sqrt{-\hat g}]$ is a
+symmetric bi-distribution, because $\square$ is self-adjoint with respect to $\sqrt{-\hat g}\,d^Dx$.
+
+\subsubsection{The power rules: Eqs.~(A.115)--(A.116)}
+\label{T11:power}
+\tD\ From \eqA{62} and $\partial_0a^n=nHa^{n+1}$, for any $g$:
+$\partial_0(a^ng)=a^n(\partial_0+nHa)g$ and $\partial_0^2(a^ng)=a^n[\partial_0^2+2nHa\partial_0+n(n+1)H^2a^2]g$. Hence
+\begin{equation}
+\square\,a^n=a^n\big[\square-2nH\tkT+E_nH^2\big],\qquad E_n\equiv-n(n+D-1),
+\label{T11:p1}
+\end{equation}
+which is \eqA{115}, with $a^n\tkT=a^{n-1}\partial_0$; $E_n$ is the eigenvalue in $\square a^n=E_nH^2a^n$. Write
+$B_n\equiv\square-2nH\tkT+E_nH^2$, so $\square^2a^n=\square a^nB_n=a^nB_n^2$. Two commutation rules reduce $B_n^2$ to the
+basis $\{\square^2,\tkT\square,\square,\tkT,a^{-2}\nabla^2,1\}$. The first is
+$\tkT^2=a^{-2}\partial_0^2-H\tkT=-\square-(D-1)H\tkT+a^{-2}\nabla^2$. The second follows from \eqref{T11:p1} with $n=-1$ applied
+to $\partial_0g$ and from $\partial_0\square=\square\partial_0-2Ha\square-(D-2)H^2\partial_0$:
+\begin{equation}
+\square\tkT=\tkT\square+2Ha^{-2}\nabla^2 .
+\label{T11:comm}
+\end{equation}
+Expanding $B_n^2=\square^2-2nH(\square\tkT+\tkT\square)+4n^2H^2\tkT^2+2E_nH^2\square-4nE_nH^3\tkT+E_n^2H^4$ gives
+\begin{equation}
+\square^2a^n=a^n\Big[\square^2-4nH\tkT\square-2n(3n+D-1)H^2\square+4n^3H^3\tkT+4n(n-1)H^2a^{-2}\nabla^2+n^2(n+D-1)^2H^4\Big],
+\tag{A.116}
+\end{equation}
+using $-4n^2+2E_n=-2n(3n+D-1)$, $-4n^2(D-1)-4nE_n=4n^3$ and $E_n^2=n^2(n+D-1)^2$. This is \eqA{116} term by term.
+\tC\ The rules hold for symbolic $n$ and $D$ on a generic $f(\eta)e^{i\vec k\cdot\vec x}$ (\texttt{check\_operator\_identities.py}, (A)).
+\tC\ \texttt{seq\_check.py} (1) computes the blocks $a^{2-n}\square^k[a^n\psi]$ at $n_{\rm c},n_\pm$ directly from \eqA{62},
+without \eqA{115}--\eqA{116}, and decomposes them into $\tkS1$--$\tkS9$ by a linear solve. It agrees with \eqA{115}--\eqA{116}.
+
+\paragraph{Block coefficients.} \tD\ By \eqref{T11:block}, every localized block is $H^{h-2m}a^s\square^k[a^n\delta^D]$
+with $k=j+m\le2$. For $s+n=2$, \eqref{T11:p1} and \eqA{116} give, in the basis \eqref{T11:S},
+\begin{equation}
+\begin{aligned}
+H^4a^{s}[a^{n}\delta^D]&=\tkS3,\qquad
+H^2a^{s}\square[a^{n}\delta^D]=\tkS2+E_n\tkS3-2n\tkS6,\\
+a^{s}\square^2[a^{n}\delta^D]&=\tkS1-2n(3n+D-1)\tkS2+E_n^2\tkS3+4n(n-1)\tkS4-4n\tkS5+4n^3\tkS6 .
+\end{aligned}
+\label{T11:K}
+\end{equation}
+For the three exponents \eqref{T11:n}, $E_{n_{\rm c}}=E_{n_-}=\frac{D(D-2)}4\equiv\tkEc$ and
+$E_{n_+}=\frac{(D-4)(D+2)}4\equiv\tkEp$. (Note $\tkEc H^2=\xi\hat R$: $a^{1-D/2}$ is the conformal mode.)
+Explicitly, $a^s\square^2[a^n\delta^D]$ is
+\begin{equation*}
+\begin{aligned}
+n_{\rm c}:\ &\tkS1-\tfrac{(D-2)(D-4)}2\tkS2+\tfrac{D^2(D-2)^2}{16}\tkS3+D(D-2)\tkS4+2(D-2)\tkS5-\tfrac{(D-2)^3}2\tkS6,\\
+n_-:\ &\tkS1-\tfrac{D(D+2)}2\tkS2+\tfrac{D^2(D-2)^2}{16}\tkS3+D(D+2)\tkS4+2D\tkS5-\tfrac{D^3}2\tkS6,\\
+n_+:\ &\tkS1-\tfrac{(D-4)(D-10)}2\tkS2+\tfrac{(D-4)^2(D+2)^2}{16}\tkS3+(D-4)(D-2)\tkS4+2(D-4)\tkS5-\tfrac{(D-4)^3}2\tkS6 .
+\end{aligned}
+\end{equation*}
+With \eqref{T11:tot}, \eqref{T11:loc} and \eqref{T11:U}, each row is
+\begin{equation}
+\tkR Xc=\frac4{(D-2)^2}\sum_{\text{terms of }X}{\rm coef}\sum_{k=0}^2\tkC Xk\sum_m\ell_{k,m}\,
+\big[\text{coefficient of }\tkS c\text{ in }H^{h-2m}a^s\square^{j+m}a^n\delta^D\big],
+\label{T11:rowformula}
+\end{equation}
+where $\ell_{k,m}$ are the coefficients of $(\square/H^2)^m$ in \eqref{T11:loc}.
+
+\subsubsection{The \texorpdfstring{$\alpha$}{alpha} example: Eqs.~(A.117)--(A.119)}
+\label{T11:alpha}
+\tD\ \eqA{117} is $(aa')^{\frac D2-1}(aa')^2\square^2=(aa')^{\frac D2+1}\square^2$, and \eqA{118} inserts the local part of
+$(1/y)^{D-2}$ from \eqref{T11:loc}; both are confirmed. In \eqref{T11:block}, $s=\frac D2+1$ and $n=n_{\rm c}$, which gives
+$a^{\frac D2+1}16(D-2)\square^2a^{1-\frac D2}\delta^D$. With $n=-\frac{D-2}2$: $-2n(3n+D-1)=-\frac{(D-2)(D-4)}2$, $-4n=2(D-2)$,
+$4n^3=-\frac{(D-2)^3}2$, $4n(n-1)=D(D-2)$ and $E_n^2=\frac{D^2(D-2)^2}{16}$. The prefactor is
+$\tkN\tkC\alpha2\tkK=-\frac{(D+2)(D+4)}{32(D-2)^3(D+1)}\tkU$. Therefore
+\begin{multline*}
+(aa')^{\frac D2-1}\alpha f_\alpha\big|_{\rm local}=-\frac{(D+2)(D+4)}{2^5(D-2)^3(D+1)}\frac{iH^{D-4}}{(4\pi)^{D/2}}
+\frac{\Gamma(\frac D2)}{(D-4)(D-3)}\Big\{16(D-2)a^2\square^2\\
+-8(D-2)^2(D-4)H^2a^2\square+32(D-2)^2Ha\partial_0\square-8(D-2)^4H^3a\partial_0\\
++16D(D-2)^2H^2\nabla^2+D^2(D-2)^3H^4a^2\Big\}\delta^D .
+\tag{A.119$'$}
+\end{multline*}
+The prefactor and terms 1--4 agree with \eqA{119}. Term~5 is printed $16(D-2)DH^2\nabla^2$, with one factor $(D-2)$
+missing. The printed Table~II $\alpha$ entry (column~3) follows the correct value, so this slip does not propagate.
+Term~6 is printed $-(D-2)^2D^2H^4a^2$: the sign is wrong and one power of $(D-2)$ is missing. The printed Table~I $\alpha$
+entry follows the printed term. Term~6 can be checked without \eqA{116} by acting with the operator on the constant
+test function, which every other structure annihilates:
+$a^{\frac D2+1}\square^2a^{1-\frac D2}\cdot1=\tkEc^2H^4a^2=\frac{D^2(D-2)^2}{16}H^4a^2>0$.
+
+\subsubsection{The remaining rows}
+\label{T11:rows}
+\tD\ \textbf{$\beta_1$} ($s+n=2$, $n=n_{\rm c}$, $k=1$): $\frac4{(D-2)^2}\tkC{\beta_1}2\,16(D-2)=\frac{(D-1)(D+2)(D+4)}{2(D-2)(D+1)}$ times
+$(\tkS2+\tkEc\tkS3+(D-2)\tkS6)$.
+\textbf{$\beta_2$}: the same with the prefactor $-\frac{(D+2)(D+4)}{4(D+1)}$ and the sum over $n_-$ and $n_+$,
+$2\tkS2+(\tkEc+\tkEp)\tkS3+(-2n_--2n_+)\tkS6$, where $\tkEc+\tkEp=\frac{D^2-2D-4}2$ and $-2n_--2n_+=2(D-2)$.
+\textbf{$\epsilon_1$--$\epsilon_3$} ($s+n=0$, $k=0$): only $\tkS4$, with $\tkR{\epsilon_i}4=\frac{64}{D-2}\tkC{\epsilon_i}2\times\{1,2,4\}$
+for $\{\epsilon_1,\epsilon_2,\epsilon_3\}$; the operator weights are $aa'$, $a^2+a'^2$ and $(a+a')^2$.
+\textbf{$\gamma_1$} ($n=n_{\rm c}$, $h=4$, three powers):
+\begin{multline}
+\sum_c\tkR{\gamma_1}c\tkS c=\frac4{(D-2)^2}\Big\{\tkC{\gamma_1}0\Big[\tfrac4{(D-2)(D-1)D}\big(a^s\square^2a^n\big)
+-\tfrac4{(D-1)D}\big(H^2a^s\square a^n\big)\Big]\\
++\tkC{\gamma_1}1\Big[\tfrac8{D-2}\big(H^2a^s\square a^n\big)-8\tkS3\Big]+16(D-2)\tkC{\gamma_1}2\tkS3\Big\},
+\label{T11:g1}
+\end{multline}
+with the brackets read off from \eqref{T11:K}. For example, columns 2 and 6 (with $n=n_{\rm c}$) are
+\begin{align*}
+\tkR{\gamma_1}2&=\frac4{(D-2)^2}\Big[-\tfrac{2(D-2)}{(D-1)D}\tkC{\gamma_1}0+\tfrac8{D-2}\tkC{\gamma_1}1\Big]
+=\frac{D^5-37D^4+116D^3-172D^2-496D+576}{8(D-2)^2(D+1)},\\
+\tkR{\gamma_1}6&=\frac4{(D-2)^2}\Big[-\tfrac{2(D-2)}{D-1}\tkC{\gamma_1}0+8\tkC{\gamma_1}1\Big]
+=\frac{D^5-37D^4+112D^3-92D^2-480D+256}{8(D-2)(D+1)} .
+\end{align*}
+\textbf{$\gamma_2$}: the same, with $n_-$ and $n_+$ summed. For the disputed column~6, by hand (re-done in the
+resumed pass): $\sum_{n_\pm}4n^3=-D^3+6D^2-24D+32$ and $\sum_{n_\pm}(-2n)=2(D-2)$. Hence
+\begin{equation}
+\tkR{\gamma_2}6=\frac4{(D-2)^2}\Big[\tkC{\gamma_2}0\,\frac{-4(D^3-4D^2+16D-24)}{(D-2)(D-1)D}+16\tkC{\gamma_2}1\Big]
+=\frac{D^4+12D^3-17D^2-40D-136}{(D-2)(D+1)} .
+\label{T11:g2c6}
+\end{equation}
+All rows, with the printed Totals (by hand for $\alpha,\beta_1,\beta_2,\epsilon_i$, the quoted $\gamma_1$ columns and
+\eqref{T11:g2c6}; all entries also in \texttt{derived.py} and, independently, \texttt{seq\_check.py}):
+
+\begin{resultbox}[Derived rows $\tkR Xc$ (unit $\tkU$, bracket coefficients), exact in $D$, printed Totals]
+\small
+\begin{align*}
+\alpha:&\ \ \tkR\alpha{1,2,4,5,6}=\frac{(D+2)(D+4)}{D+1}\Big(\!-\frac1{2(D-2)^2},\ \frac{D-4}{4(D-2)},\ -\frac{D}{2(D-2)},\
+-\frac1{D-2},\ \frac{D-2}4\Big),\\
+&\ \ \tkR\alpha3=-\frac{D^2(D+2)(D+4)}{32(D+1)},\\
+\beta_1:&\ \ \tkR{\beta_1}{2,3,6}=\frac{(D-1)(D+2)(D+4)}{D+1}\Big(\frac1{2(D-2)},\ \frac D8,\ \frac12\Big),\\
+\beta_2:&\ \ \tkR{\beta_2}{2,3,6}=-\frac{(D+2)(D+4)}{D+1}\Big(\frac12,\ \frac{D^2-2D-4}8,\ \frac{D-2}2\Big),\\
+\gamma_1:&\ \ \tkR{\gamma_1}{1,4,5}=\frac{(D-20)(D+2)}{D+1}\Big(\frac1{2(D-2)^2},\ \frac{D}{2(D-2)},\ \frac1{D-2}\Big),\qquad
+\tkR{\gamma_1}3=\frac{G_1}{64(D-2)(D+1)},\\
+&\ \ \tkR{\gamma_1}2=\frac{D^5-37D^4+116D^3-172D^2-496D+576}{8(D-2)^2(D+1)},\\
+&\ \ \tkR{\gamma_1}6=\frac{D^5-37D^4+112D^3-92D^2-480D+256}{8(D-2)(D+1)},\\
+\gamma_2:&\ \ \tkR{\gamma_2}{1,4,5}=\frac{12(D+2)}{D+1}\Big(\frac1{(D-2)^2},\ \frac{D^2-2D+4}{(D-2)^2},\ \frac2{D-2}\Big),\qquad
+\tkR{\gamma_2}3=-\frac{G_2}{8(D-2)^2(D+1)},\\
+&\ \ \tkR{\gamma_2}2=\frac{D^4+12D^3-5D^2-40D-184}{(D-2)^2(D+1)},\qquad
+\tkR{\gamma_2}6=\frac{D^4+12D^3-17D^2-40D-136}{(D-2)(D+1)},\\
+\epsilon_{1,2,3}:&\ \ \tkR{\epsilon_1}4=\frac{R_4}{(D-2)(D^2-1)},\quad \tkR{\epsilon_2}4=-\frac{13D^2+6D-16}{D^2-1},\quad
+\tkR{\epsilon_3}4=\frac{2(D-2)(D+2)(D+4)}{D^2-1};\\
+\gamma_3,\delta,\zeta:&\ \ 0 .
+\end{align*}
+$G_1=D^7-49D^6+164D^5+908D^4-5632D^3+7424D^2+3904D-7680$,\quad
+$G_2=D^7-57D^6+506D^5-2146D^4+4576D^3-1864D^2-5712D+4480$. Entries not listed are zero, and
+$\tkS7$--$\tkS9$ never occur. With the corrected Table~XVI only $\tkR{\epsilon_1}4$ changes, to
+$\frac{R_4'}{(D-2)(D^2-1)}$ (Sec.~\tkref{T11:xvi}).
+\end{resultbox}
+
+\subsubsection{Table I from the constant mode}
+\label{T11:tabI}
+\tD\ On the constant test function every structure except $\tkS3$ vanishes, and $\square^ka^n\cdot1=E_n^kH^{2k}a^n$.
+The Table~I column therefore needs only eigenvalues:
+\begin{equation}
+\tkR X3=\frac4{(D-2)^2}\sum_{\text{terms}}{\rm coef}\,\Big[\tkC X0\Big(\tfrac{4E_n^2}{(D-2)(D-1)D}-\tfrac{4E_n}{(D-1)D}\Big)
++\tkC X1\Big(\tfrac{8E_n}{D-2}-8\Big)+16(D-2)\tkC X2\Big]E_n^{j}.
+\label{T11:tabIgen}
+\end{equation}
+At $E_n=\tkEc$ the two brackets equal $\frac{(D-2)(D-4)}{4(D-1)}$ and $2(D-4)$. At $E_n=\tkEp$ they equal
+$\frac{(D-4)(D+2)(D-6)}{4(D-1)(D-2)}$ and $\frac{2D(D-6)}{D-2}$. At $D=4$ we have $\frac4{(D-2)^2}=1$, $\tkEc=2$ and
+$\tkEp=0$, so only the $(1/y)^{D-2}$ terms and the $aa'^3$ part of the $(1/y)^{D-1}$ term of $\gamma_2$ survive:
+\begin{equation}
+\sum_X\tkR X3\Big|_{D=4}=128\tkC\alpha2+64\tkC{\beta_1}2+64\tkC{\beta_2}2+32\tkC{\gamma_1}2+64\tkC{\gamma_2}2-8\tkC{\gamma_2}1
+=\tfrac{-24+72-24-138+408-294}{5}=0 .
+\label{T11:zero}
+\end{equation}
+Here the printed values at $D=4$ are $\tkC\alpha2=-\frac3{80}$, $\tkC{\beta_1}2=\frac9{40}$, $\tkC{\beta_2}2=-\frac3{40}$,
+$\tkC{\gamma_1}2=-\frac{69}{80}$, $\tkC{\gamma_2}2=\frac{51}{40}$ and $\tkC{\gamma_2}1=\frac{147}{20}$ (re-computed by hand in
+the resumed pass from the polynomials of Table~\ref{T11:tab:tot}). All are confirmed by T08.
+The per-row values are $\tkR X3|_{D=4}=-\frac{24}5,\frac{72}5,-\frac{24}5,-\frac{138}5,\frac{114}5$ for
+$\alpha,\beta_1,\beta_2,\gamma_1,\gamma_2$. The printed ones are $\frac{12}5,\frac{72}5,-\frac{24}5,-60,\frac{294}5$, which sum
+to $\frac{54}5$. Exactly in $D$ the derived Total carries a factor $(D-4)$ (result box in Sec.~\tkref{T11:finite}).
+\tC\ \texttt{seq\_check.py} (4) recomputes Table~I this way for the printed, corrected and V5b Totals; it agrees
+with the block route.
+
+\subsubsection{Symmetry under \texorpdfstring{$x\leftrightarrow x'$}{x <-> x'}: the row test}
+\label{T11:sym}
+\tD\ $M^2(x;x')$ is symmetric, and so is each localized block. The operators \eqA{80}--\eqA{90} are symmetric under
+$a\leftrightarrow a'$, with $\square_xf(y)=\square_{x'}f(y)$ and $\nabla^2_xf(y)=\nabla^2_{x'}f(y)$, and the local part of each
+power is a symmetric bi-scalar (Sec.~\tkref{T11:lemma}). A kernel $\mathcal O_x\delta^D(x-x')$ is symmetric iff $\mathcal O$ equals
+its formal transpose with respect to $d^Dx$ ($\partial_0^{\sf T}=-\partial_0$, $f^{\sf T}=f$). Write
+$\mathcal H\equiv Ha\partial_0$; then $a^2\square=\partial^2-(D-2)\mathcal H$ and $\mathcal H^{\sf T}=-\mathcal H-H^2a^2$, so
+\begin{equation}
+(\tkS2)^{\sf T}-\tkS2=(D-2)\big[2\tkS6+\tkS3\big],\qquad (\tkS6)^{\sf T}-\tkS6=-\big[2\tkS6+\tkS3\big]
+\label{T11:adj}
+\end{equation}
+as operators. Hence $\tkS2+(D-2)\tkS6=H^2\partial^2\delta^D$ is symmetric, while $\tkS2$ and $\tkS6$ separately are not.
+\tC\ \texttt{seq\_check.py} (2) solves $\mathcal O^{\sf T}=\mathcal O$ for $\mathcal O=\sum_{c=1}^9x_c\tkS c$. The general solution has
+\begin{equation}
+x_5=2(D-2)x_1,\qquad x_6=(D-2)x_2-(D-2)^2x_1,\qquad x_9=Dx_7,
+\label{T11:symspace}
+\end{equation}
+with $x_{1,2,3,4,7,8}$ free. This is the six-dimensional symmetric space of T10-5, re-derived here independently.
+Every row and every Total must therefore satisfy
+\begin{equation}
+\tkR X5=2(D-2)\,\tkR X1,\qquad \tkR X6=(D-2)\,\tkR X2-(D-2)^2\,\tkR X1 .
+\label{T11:symc}
+\end{equation}
+All derived rows satisfy \eqref{T11:symc}, for the printed, the corrected and the V5b Totals. So do the printed rows
+$\alpha,\beta_1,\beta_2,\gamma_1$. The printed $\gamma_2$ row does not. With its own Table~II entries,
+$(D-2)\tkR{\gamma_2}2-(D-2)^2\tkR{\gamma_2}1=\frac{D^4+12D^3-17D^2-40D-136}{(D-2)(D+1)}$ (re-checked by hand), which equals
+\eqref{T11:g2c6}, while the printed Table~III entry is larger by $\frac{12(D-4)(D+2)}{(D-2)(D+1)}$. This conclusion depends
+neither on the Totals of Tables IX--XIX nor on \eqA{115}--\eqA{116}. Two consequences follow:
+(i) the cancellation in Table~III, column~1, which p.~12 calls ``amazing'', is forced by \eqref{T11:symc} once the
+$a^2\square^2$ Total vanishes;
+(ii) the $H^2$ sector of every row and of the Total is $\tkR{}2\,[\tkS2+(D-2)\tkS6]=\tkR{}2\,H^2\partial^2\delta^D$, which is
+exactly the corrected $c_2$ vertex $V[P_2]$ of T10-4.
+
+\subsubsection{Corrected input I: the Table~XVI Total (inherited from T07-1)}
+\label{T11:xvi}
+\tD\ Only the $\tkS4$ entry of $\epsilon_1$ uses $\tkC{\epsilon_1}2$:
+$\tkR{\epsilon_1}4=\frac{64}{D-2}\tkC{\epsilon_1}2$. The T07-1 shift
+$\Delta\tkC{\epsilon_1}2=\frac{R_4'-R_4}{64(D^2-1)}=-\frac{(2D-3)(3D+4)}{16(D+1)}$ gives
+\begin{equation}
+\tkR{\epsilon_1}4=\frac{D^4-12D^3+4D^2+24D-32}{(D-2)(D^2-1)},\qquad
+\Delta\tkR{\epsilon_1}4=-\frac{4(2D-3)(3D+4)}{(D-2)(D+1)}\ \ (=-32\text{ at }D=4).
+\label{T11:eps1}
+\end{equation}
+At $D=4$, column~3 consists of $\alpha:-\frac{48}5$, $\gamma_1:-\frac{96}5$, $\gamma_2:\frac{216}5$, $\epsilon_1:-\frac{64}5$
+(printed $\frac{96}5$), $\epsilon_2:-\frac{72}5$ and $\epsilon_3:\frac{64}5$. These sum to $0$; the printed column sums to
+$32$. Exactly in $D$ (by hand, and \texttt{derived.py}):
+\begin{equation}
+\sum_X\tkR X4=\frac{Z_5-4(D-1)(D-2)(2D-3)(3D+4)}{(D-2)^2(D^2-1)}=\frac{3(D-4)(D^4-5D^3-6D^2+4D+8)}{(D-2)^2(D^2-1)} ,
+\label{T11:c3tot}
+\end{equation}
+with $Z_5=3D^5-3D^4-34D^3+96D^2+112D-192$, the numerator of the printed Total. The $H^2\nabla^2$ ($c_4$-type) column
+therefore has no pole either. The printed $\epsilon_1$ entry and column-3 Total are what the printed Table~XVI Total
+gives, so this step did not err; the discrepancy is inherited from T07-1.
+
+\subsubsection{Corrected input II: the normalization; no pole remains}
+\label{T11:finite}
+\tD\ By \eqA{91} with T04-1 and \eqref{T11:rowdef}, $-iM^2_{\rm 3pt}|_{\rm local}=-4\tkkt^2\tkU\sum_c(\sum_X\tkR Xc)\tkS c$.
+Matching to the format of \eqA{123}, $-i\kappa^2\sum_jd_j\tkS j$:
+\begin{equation}
+d_j=4\,\frac{\tkkt^2}{\kappa^2}\,\frac{H^{D-4}}{(4\pi)^{D/2}}\,\frac{\Gamma(\frac D2)}{(D-4)(D-3)}\sum_X\tkR X{j},\qquad j=1,\dots,6 .
+\label{T11:dgen}
+\end{equation}
+The printed closed forms of $d_3$ and $d_4$ are this formula without the 4 and with the printed Totals.
+
+\begin{resultbox}[Corrected Totals (unit $\tkU$) and $d_j$ (units $H^{D-4}/(4\pi)^{D/2}$, convention of \eqA{123}, factor 4 of T04-1)]
+\small
+\begin{gather*}
+\sum_X\tkR X1=\sum_X\tkR X5=0,\qquad \sum_X\tkR X3=\frac{(D-4)\,Z_7}{64(D-2)^2(D+1)},\qquad
+\sum_X\tkR X2=\frac{(D-4)\,Z_4}{8(D-2)^2(D+1)},\\
+\sum_X\tkR X4=\frac{3(D-4)\,Y_4}{(D-2)^2(D^2-1)},\qquad
+\sum_X\tkR X6=(D-2)\sum_X\tkR X2 ,\qquad \sum_X\tkR X{7,8,9}=0,\\[3pt]
+d_1=d_5=0,\qquad d_2=\frac{Z_4\,\Gamma(\frac D2)}{128(D-3)(D-1)^2(D+1)}=\frac7{20},\qquad
+d_6=(D-2)\,d_2=\frac7{10},\\
+d_3=\frac{Z_7\,\Gamma(\frac D2)}{1024(D-3)(D-1)^2(D+1)}=\frac{47}{20},\qquad
+d_4=\frac{3\,Y_4\,\Gamma(\frac D2)}{16(D-3)(D-1)^3(D+1)}=-\frac{17}{90},
+\end{gather*}
+where the numbers are the values at $D=4$ (no $\order{(D-4)^{-1}}$ term exists) and
+$Z_7=D^7-55D^6+496D^5-1480D^4+3872D^3-2448D^2-6336D+4864$, $Z_4=D^4-23D^3+124D^2+260D+208$,
+$Y_4=D^4-5D^3-6D^2+4D+8$. At $D=4$: $\sum\tkR X{2,3,4,6}/(D-4)=\frac{63}5,\frac{423}5,-\frac{34}5,\frac{126}5$, with
+$\tkkt^2/\kappa^2=\frac1{144}$ (re-checked by hand: $Z_4(4)=2016$, $Z_7(4)=108288$, $Y_4(4)=-136$). In the convention
+$-iM^2_{\rm reg}=+i\kappa^2\sum_jd_j\tkS j$ of T10, B and C the signs flip:
+$(d_2,d_3,d_4,d_6)=(-\frac7{20},-\frac{47}{20},+\frac{17}{90},-\frac7{10})$.
+\end{resultbox}
+
+\textbf{Every column is finite.} With the corrected inputs the local part of the conformal--conformal 3-point
+contribution of \PA\ has no $1/(D-4)$ pole in any structure. $d_1=d_5=0$ exactly. $d_2$ and $d_6$ were already finite
+in the print. The pole of $d_3$ disappears because of the new Table~I entries (T11-3; first draft, re-confirmed). The
+pole of $d_4$ disappears because of the T07-1 correction of Table~XVI, which shifts the column-3 sum at $D=4$ by
+$-32$, exactly cancelling the printed $+32$. This is what T08-1 leads one to expect: the poles are residues fixed by the
+$D=4$ coefficients of the non-integrable powers, and at $D=4$ the whole bracket vanishes for $x\neq x'$
+(Sec.~\tkref{T11:class}). We do not use that argument; the result rests on the explicit, exact-in-$D$ computation. So
+\PA\ needs no divergent counterterm for this part: every $c_i$ in \eqA{128} is finite, and \PA\ contributes no pole to
+the $d_i$ that \PC\ (35)--(39) combines.
+
+\subsubsection{T08-1: the \texorpdfstring{$D=4$}{D=4} kernel is local; classification of its local terms}
+\label{T11:class}
+
+\paragraph{The key fact, confirmed exactly.} \tC\ \texttt{check\_bracket\_D4.py} (A) builds the bracket of \eqA{66} at
+$D=4$, $\tkB_4=\sum_sC_s\,\mathcal O_s\,\{A,B,C\}$, with the seven coefficients implied by \eqA{60} (T04 output (4); T04-2),
+$(C_{1a},C_{2a},C_{3a},C_b,C_{1c},C_{2c},C_{3c})=(-12,-4,8,4,9,1,-3)$, and the $D=4$ propagators $A=N(\frac4y-2\ln y)$,
+$B=C=F=\frac{4N}y$ (the masses $(D-2)H^2$ and $2(D-3)H^2$ both equal $\xi\hat R=2H^2$ at $D=4$; the constant and the
+$k\ln(aa')$ of $i\Delta_A$ are annihilated, T04 (5)). In conformal coordinates SymPy simplifies $\tkB_4$ to $0$
+identically. The $\ln y$ part (from $A$ only) and the $1/y$ parts are each nonzero and cancel each other. Controls are
+nonzero: the printed \eqA{67} values of $C_{1c},C_{3c}$, and each propagator type alone. This is an exact, independent
+confirmation of the fact that T08 established numerically (50--60 digits) and on which T08-1 rests.
+
+\paragraph{The limit is local.} \tD\ Write $K_D\equiv-i\widetilde M^2_{\rm 3pt}=-4\tkkt^2(aa')^{\frac D2-1}F(y)\,\tkB_D(x;x')$.
+For $x\neq x'$, $K_D\to K_4=0$ as $D\to4$. The local part of the subsections \tkref{T11:rows} to \tkref{T11:finite} has no pole, and
+the remaining pieces (the nonlocal parts of \eqA{112}--\eqA{114}, the $1/y$ terms and the logarithms of T08-1) are
+finite four-dimensional distributions: derivatives of the locally integrable functions $\frac4y\ln\frac y4$, $\frac4y$,
+$\ln y$. Hence $K_4\equiv\lim_{D\to4}K_D$ exists and is supported at $x=x'$:
+\begin{equation}
+K_4=\tkL{T11}+\tkL{hid},\qquad \tkL{hid}\equiv\sum_XX\big[f_X^{\rm rem}\big]\Big|_{D=4},
+\label{T11:K4}
+\end{equation}
+where $\tkL{T11}$ is the $D\to4$ limit of the local part computed above ($-4\tkkt^2\tkU\sum_c(\sum_X\tkR Xc)\tkS c$), and
+$f_X^{\rm rem}$ is everything else in $f_X$ at $D=4$. $\tkL{hid}$ vanishes pointwise, so it is a finite sum of
+derivatives of $\delta^4(x-x')$: it is the local content hidden in the distributional definition of the corrected
+Table~IV and of $\Delta$ (reader flag 16; G09). Only the sum \eqref{T11:K4} is independent of how the bracket is split
+into operators (Sec.~\tkref{T11:booking}).
+
+\begin{resultbox}[Classification of every local term of the conformal--conformal 3-point part at $D=4$]
+\tD\ $K_4=x_2\,H^2\partial^2\delta^4+x_3\,H^4a^2\delta^4+x_4\,H^2\nabla^2\delta^4=x_2V[P_2]+x_3V[P_3]+x_4V[P_4]$
+(times $i\kappa^2/16\pi^2$), with finite $x_2,x_3,x_4$. All terms are of counterterm form and are absorbed by finite
+parts of $c_2,c_3,c_4$.
+\end{resultbox}
+\emph{Proof.}
+(i) \emph{Basis.} $K_D$ is invariant under spatial translations and rotations and covariant under the dilatation
+$(\eta,\vec x)\to\lambda(\eta,\vec x)$ (\eqA{97}--\eqA{99}): the propagators are functions of $y$ (the $k\ln(aa')$ of
+$i\Delta_A$ is annihilated), the tensor factors and $\partial_0^2,\partial_0'^2,\partial_0\partial_0',\nabla^2$ are covariant, and
+$(aa')^{\frac D2-1}F$ is the flat propagator. Every term of $K_D$ carries a non-negative power $H^p$: $y=aa'H^2\Delta x^2$,
+$\partial_0a=Ha^2$, and the analytic terms of the propagators carry $H^{D-2+2m}$. A covariant local term with $H^p$ has
+$4-p$ derivatives, so $K_4\in{\rm span}\{\tkS1,\dots,\tkS9\}$. At fixed $a$, the $H^0$ part of $\sum_cx_c\tkS c$ is
+$a^{-2}[x_1(\partial^2)^2+x_7\nabla^2\partial^2+x_8\nabla^4]\delta^4$; the three structures are independent
+(\texttt{check\_bracket\_D4.py} (B)).
+(ii) \emph{No $H^0$ part.} The $H^0$ part of $K_D$ is its flat short-distance part $K^{(0)}$, homogeneous of degree
+$-2D$; at $D=4$ no other family reaches degree $-8$ (the terms with $H^p$ have degree $-2D+p$, the half-power family
+degree $-D-2+p'$ with $H^{D-2+p'}$). Now $(aa')^{\frac D2-1}F=\Gamma(\frac D2-1)/(4\pi^{D/2}\Delta x^{D-2})$ exactly, the
+leading terms of $i\Delta_{A,B,C}$ are all $(aa')^{1-\frac D2}$ times this flat propagator (T02), and $T^A+T^B+T^C$ is the
+flat de Donder tensor (\eqA{134}, T02, T04 (6)). So $K^{(0)}=-4\tkkt^2\,(\text{flat propagator})\,a'^{2-D}\,
+\big(-\frac{2(D-1)}{D-2}\big)\partial^4(\text{flat propagator})$, the flat propagator times a contact term
+(\texttt{check\_flat\_limit.py}), which vanishes in dimensional regularization. Hence $x_1=x_7=x_8=0$.
+(iii) \emph{Symmetry.} $K_4$ is symmetric under $x\leftrightarrow x'$. By \eqref{T11:symspace} and (ii), $x_5=x_9=0$ and
+$x_6=(D-2)x_2$. The general symmetric kernel without $H^0$ part is $x_2V[P_2]+x_3\tkS3+x_4\tkS4$
+(\texttt{check\_bracket\_D4.py} (B)). $\square$
+
+\noindent\textbf{Consequences.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{No physical term survives renormalization.} The conformal--conformal 3-point part of \PA\ has no divergence
+  (Sec.~\tkref{T11:finite}), no nonlocal part (T08-1), and its local part is absorbed by finite parts of $c_2,c_3,c_4$.
+  With the 4-point term \eqA{59}, which is $\tkS3$, \PA's whole result is equivalent to the arbitrary $\Delta c_i$ family.
+\item \emph{No counterterm-independent $H^3a\partial_0\delta^4$ term}, in any representation and whatever the values of
+  $x_2$: the $H^3a\partial_0$ content is tied to $H^2a^2\square$ as $V[P_2]$ by symmetry. The paper's
+  $\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ is an artifact of T11-4 (Sec.~\tkref{T11:d0}).
+\item $\tkL{T11}$ satisfies (i)--(iii) explicitly ($d_1=d_5=0$, $\tkS7$--$\tkS9$ absent, $d_6=(D-2)d_2$), hence so does
+  $\tkL{hid}=K_4-\tkL{T11}$. The values of $\tkL{hid}$ (G09) are not needed for any physical statement; they were
+  not computed here.
+\item For \PC: \PA\ contributes no pole to the $d_i$ of (35)--(39), no $H^3a\partial_0\delta^4$ term to (11)/(43), and
+  no nonlocal source (its Table~I, which is \PA's Table~IV, is zero; T08-1). Owners T28, T29.
+\end{itemize}
+
+\subsubsection{Decomposition dependence of the finite local parts}
+\label{T11:booking}
+\tD\ The rows of Tables V--VIII, and therefore the individual Totals, are not unique; an example is
+$\epsilon_1[g]=\gamma_1[4(y-2)g''+2(D-1)g']+\gamma_2[4g'']$ (T07, output (2); T08). Localizing a power with
+\eqref{T11:loc} gives exact $D$-dependent local coefficients times $\tkK\propto(D-4)^{-1}$. If two bookings are related
+by an identity that holds exactly in $D$, their local parts can differ only by terms whose coefficient is $\order{D-4}$
+times $\tkK$. Such terms are finite and local, and they are compensated by the local pieces $\tkL{hid}$ hidden in the
+remainders. For example, $\square y^{3-D}=H^2[2(D-3)(D-4)y^{2-D}+2(D-3)y^{3-D}]$, and $(D-4)y^{2-D}$ localizes to a finite
+$\delta$ term.
+
+\emph{Example (by hand).} Rebook $g=y^{2-D}$:
+$\epsilon_1[g]=\gamma_1[2(D-2)(D-1)y^{1-D}-8(D-2)(D-1)y^{-D}]+\gamma_2[4(D-2)(D-1)y^{-D}]$. The $\epsilon_1$ side gives
+$16(D-2)\tkK\,\tkS4$. The $\gamma$ side gives $\tkS4$: $\frac{128}D$, $\tkS2$: $\frac{16(D-4)(D+3)}D$,
+$\tkS6$: $\frac{16(D-4)(D+3)(D-2)}D$, $\tkS5$: $0$, $\tkS1$: $0$, and an $\tkS3$ coefficient proportional to $(D-4)$, all times
+$\tkK$. The difference $16(D-2)-\frac{128}D=\frac{16(D-4)(D+2)}D$ is $\order{D-4}$, so the poles agree and the finite
+parts differ.
+
+\tC\ \texttt{seq\_check.py} (7) and \texttt{derived.booking\_comparison()} give, for all six columns, V5$-$V5b
+$\propto(D-4)$; for example the column-2 difference is $\frac{4(D-4)(D+3)(2D-3)(3D+4)}{D(D-2)^2(D+1)}$, and V5b also satisfies
+\eqref{T11:symc}. With norm 4, V5b gives $d_2=-\frac{77}{180}$, $d_3=-\frac{337}{180}$, $d_4=\frac{43}{90}$ and $d_6=(D-2)d_2$,
+all finite, against $\frac7{20},\frac{47}{20},-\frac{17}{90}$ for V5.
+\emph{Conclusion:} only the pole parts of Tables I--III are independent of the representation, and they are all zero.
+The finite parts ($d_2$, $d_3$, $d_4$, and the $\partial_0\delta^4$ coefficient) depend on the decomposition and on the
+localization convention, and they omit $\tkL{hid}$. By Sec.~\tkref{T11:class} all of them, and the complete local
+content, lie in the span of the counterterm vertices. We quote the V5 values, i.e.\ the printed decomposition with the
+minimal T07-1 correction.
+
+\subsubsection{The \texorpdfstring{$H^2$}{H2} sector, the counterterms and the finite \texorpdfstring{$\partial_0\delta^4$}{d0 delta4} term}
+\label{T11:d0}
+\tD\ Since $\sum_X\tkR X6=(D-2)\sum_X\tkR X2$ exactly in $D$, the $H^2$ sector of the regulated result is
+\begin{equation}
+-i\kappa^2d_2H^2\big[a^2\square+(D-2)Ha\partial_0\big]\delta^D=-i\kappa^2d_2H^2\partial^2\delta^D
+\ \xrightarrow{D\to4}\ -\frac{7i\kappa^2}{20}\frac{H^2a^2}{16\pi^2}\square\delta^4-\frac{7i\kappa^2}{10}\frac{H^3a}{16\pi^2}\partial_0\delta^4 .
+\label{T11:H2}
+\end{equation}
+With the corrected vertices of T10 and the insertion rule of T10-6, choose $c_1=d_1=0$, $c_2=d_2$, $c_3=d_3$ and $c_4=d_4$
+(plus arbitrary finite parts). The remainder of the local part then vanishes identically in $D$
+(\texttt{derived.counterterm\_remainder}). Hence \textbf{no counterterm-independent $H^3a\partial_0\delta^4$ term survives}:
+the would-be term is part of the arbitrary $\Delta c_2H^2\partial^2\delta^4$, and by Sec.~\tkref{T11:class} this holds for the
+complete local content, not only for $\tkL{T11}$. Only with the printed vertex \eqA{95} ($\tkS2$ alone) would the remainder
+$-\frac{7i\kappa^2}{10}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ be left, and \eqA{95} is not symmetric (T10-4).
+
+The printed $+\frac{9i\kappa^2}{40}$ combines three things. The printed Table~III column-2 Total gives
+$\frac{162}5\cdot\frac1{144}=\frac9{40}$, against the derived $\frac{126}5\cdot\frac1{144}=\frac7{40}$; the difference is the
+$\gamma_2$ entry (new, T11-4). The ``$+$'' is the sign of the table captions, opposite to \eqA{91} (new, T11-5,
+Sec.~\tkref{T11:signs}). The factor 4 is missing (T04-1). With the printed $\gamma_2$ entry, the corrected vertex and the sign
+of \eqA{91}, a non-symmetric residue $-\frac1{20}\,i\kappa^2\frac{H^3a}{16\pi^2}\partial_0\delta^4$ (printed normalization;
+$-\frac15$ with norm 4) would survive. This residue is exactly the excess of the printed $\gamma_2$ entry
+(T10-4 hand-off, T04-1 downstream). With the corrected entry it is zero.
+
+\subsubsection{The signs in Eq.~(A.123) and in the captions of Tables I--III}
+\label{T11:signs}
+\tD\ \textbf{What the tables list.} The local tables list bracket coefficients
+(Sec.~\ref{T11:goal}). Table~IV does too. Two of its rows receive contributions only from $\epsilon_1$ and from the $2aa'$
+part of $\epsilon_3$. Insert the printed $\tkC{\epsilon_1}2|_{4}=\frac35$, $\varphi_{\epsilon_1}=\frac{27}{32}$,
+$\tkC{\epsilon_3}2|_4=\frac1{10}$, $\varphi_{\epsilon_3}=-\frac1{16}$ and the nonlocal part of \eqA{112} at $D=4$,
+$-\frac1{16}\frac{\square}{H^2}\frac{\ln x}x+\frac18\frac{\ln x}x-\frac1{16}\frac1x$. In units $\tkkt^2H^4/(4\pi)^4$,
+$+(aa')Xf_X$ then gives $\frac{128}5\frac{\ln x}x+\frac{166}5\frac1x$ for $(aa')^2H^2\nabla^2$ and $-\frac{64}5\frac{\ln x}x$ for
+$(aa')^2\nabla^2\square$. These are exactly the printed rows, with sign $+1$ (\tC\ \texttt{check\_table\_IV\_sign.py},
+\texttt{seq\_check.py} (9)). The same holds for the $\alpha$ example \eqA{120}--\eqA{122}. So all four tables list
+$+\tkkt^2(aa')^{\frac D2-1}\sum_XXf_X$ coefficients.
+
+\textbf{The captions.} Tables I--III say ``All terms are multiplied by
+$\frac{i\tkkt^2H^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(D/2)}{(D-4)(D-3)}$''. Read as the contribution to $-iM^2$, this has the
+wrong sign: by \eqA{91} (definition sign confirmed by T04) and T04-1, each entry enters $-i\widetilde M^2$ with
+$-4\times$ the caption factor. (Read as ``contribution to the counterterm'', i.e.\ minus the divergence, the sign would be
+right, but \eqA{123} does not use it that way consistently.)
+
+\textbf{What \eqA{123} must be.} The $d_i$ terms of \eqA{123}, $-i\kappa^2a^2d_i(\dots)$ with the printed closed forms
+$d_i=+\frac{\tkkt^2}{\kappa^2}\frac{H^{D-4}\Gamma(D/2)}{(4\pi)^{D/2}(D-4)(D-3)}\sum_X\tkR X{i}$, follow \eqA{91} (apart from the
+4). This answers the question of T10-6: the minus sign of the $d_i$ terms is the true one in the definition sign. The
+4-point term is \eqA{59} with its definition sign (T03). But ``$+$Table IV'' and the Table~III column-2 term
+``$+\frac{9i\kappa^2}{40}$'' carry the caption sign, opposite to \eqA{91} (new, T11-5). As printed, this reverses the
+nonlocal 3-point part relative to the local terms and the 4-point term. With the corrected inputs the item has no
+consequence: the correct Table~IV is zero pointwise (T08-1), and the $\partial_0\delta^4$ term is absorbed (T11-4,
+Sec.~\tkref{T11:class}). We therefore classify T11-5 as a typo (sign bookkeeping).
+
+\begin{discbox}[Eqs.~(A.123) and (A.129) with the corrected inputs and one consistent sign convention]
+\begin{equation*}
+\begin{split}
+-i\widetilde M^2_{\rm reg}(x;x')=&-i\kappa^2\Big[d_2H^2\partial^2+d_3H^4a^2+d_4H^2\nabla^2\Big]\delta^D(x-x')+\tkL{hid}\\
+&+2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4(x-x')+\order{D-4},
+\end{split}\tag{A.123$'$}
+\end{equation*}
+with $\partial^2=a^2\square+(D-2)Ha\partial_0$, $d_1=d_5=0$, $d_2=\frac7{20}$, $d_3=\frac{47}{20}$, $d_4=-\frac{17}{90}$ (units
+$H^{D-4}/(4\pi)^{D/2}\to\frac1{16\pi^2}$, booking V5), all finite. The $\partial_0\delta^4$ term is the $(D-2)Ha\partial_0$ part of
+$d_2H^2\partial^2$ and is not separate. There is no nonlocal term (T08-1); $\tkL{hid}$, the distributional content of the
+corrected Table~IV, is a finite local term in ${\rm span}\{H^2\partial^2,H^4a^2,H^2\nabla^2\}\delta^4$
+(Sec.~\tkref{T11:class}). With the vertices added (definition \eqA{14}, T10-6):
+\begin{equation*}
+-i\widetilde M^2_{\rm ren}=i\kappa^2\Big[\Delta c_1\big(a^2\square^2+2H^2a^2\square+4Ha\partial_0\square\big)+\Delta c_2H^2\partial^2
++\Delta c_3H^4a^2+\Delta c_4H^2\nabla^2\Big]\delta^4 ,
+\tag{A.129$'$}
+\end{equation*}
+where all finite local terms of \eqref{T11:K4} and the 4-point term have been absorbed into the arbitrary
+$\Delta c_2,\Delta c_3,\Delta c_4$ (\PA's subtraction convention: $\Delta c_i\to-\Delta c_i$). The $\Delta c_1$ and $\Delta c_2$
+families are those of the literal vertices (T10-3, T10-4). Relative to the printed \eqA{123}, \eqA{129}: the pole of $d_3$
+is removed (new, T11-3); the pole of $d_4$ is removed (inherited, T07-1); the 3-point numbers are multiplied by 4
+(inherited, T04-1); the separate $\frac{9i\kappa^2}{40}\partial_0\delta^4$ term disappears (new, T11-4; its sign T11-5;
+vertex from T10-4); Table~IV disappears (inherited, T08-1).
+\end{discbox}
+
+\subsubsection{The argument after Eq.~(A.119): \texorpdfstring{$d_1=0$}{d1 = 0}}
+\label{T11:d1}
+\tD\ The column-1 entries of Table~II sum to
+$\frac{D+2}{2(D-2)^2(D+1)}[-(D+4)+(D-20)+24]=0$, both printed and derived, and in every booking. So $d_1=0$ is confirmed
+exactly in $D$. The reason the paper gives (``otherwise this counterterm would not be zero in flat space and break
+Poincar\'e invariance'') is wrong as stated: as $H\to0$, $a^2\square^2\delta^D\to\partial^4\delta^D$, and $V[P_1]\to(\partial^2)^2$,
+which is Poincar\'e invariant. The correct reason is step (ii) of Sec.~\tkref{T11:class}: there is no $H$-independent local
+term, because the flat short-distance part of the integrand is the flat propagator times
+$\langle R_1R_1'\rangle_{\rm flat}=-\frac{2(D-1)}{D-2}(\partial^2)^2i\Delta=-\frac{2(D-1)}{D-2}\,i\partial^2\delta^D$, a contact term;
+multiplied by $i\Delta_{\rm cf}(x-x')$ it involves only coincident derivatives of the massless propagator, which vanish in
+dimensional regularization (\tC\ \texttt{check\_flat\_limit.py}, $D=4,5,6$). The same step also forces $x_7=x_8=0$.
+
+\subsubsection{The counterterm relation Eq.~(A.128)}
+\label{T11:128}
+\tD\ With the vertices added (definition \eqA{14}; T10-6), $-iM^2_{\rm reg}+\sum(\text{vertices})=i\kappa^2\sum(c_iV_i-d_i\tkS i)$,
+and cancellation needs $c_i=+d_i+\Delta c_i$ (with $c_2$ multiplying $V[P_2]$). The printed $c_i=-d_i+\Delta c_i$, together
+with $-i\kappa^2a^2\Delta c_i(\dots)$ in \eqA{129}, holds if the vertices are \emph{subtracted}, as Sec.~IV says
+(``subtracting counterterms''). This is a convention inherited from T10-6, with no physical consequence. With the
+corrected inputs every $d_i$ of this part is finite, so the $c_i$ needed here are finite.
+
+\subsubsection{How the faulty entries probably arose (hypotheses, not evidence)}
+\label{T11:mech}
+\tC\ (H1) Using $\frac n2(n+D-1)^2$ instead of the printed $n^2(n+D-1)^2$ for the $H^4$ coefficient of \eqA{116}
+reproduces term~6 of \eqA{119} and the printed Table~I $\alpha$ entry exactly. (H1), together with dropping the ``$-8$''
+of \eqA{113} and the $(1/y)^{D-2}$ term, reproduces the printed Table~I $\gamma_1$ entry exactly. Re-checked by hand:
+the numerator is $D[P_5-(5D-8)(D-20)(D+2)]=D(D^5-35D^4+67D^3-2D^2-264D-64)$.
+(H4) Flipping the sign of $-2nHa^{n-1}\partial_0$ in \eqA{115} for the $aa'^3$ piece of the $(1/y)^D$ $\square/H^2$ block of
+$\gamma_2$ shifts the column-6 entry by
+$\frac{32(D-4)}{(D-2)^2(D-1)D}\tkC{\gamma_2}0=\frac{12(D-4)(D+2)}{(D-2)(D+1)}$, which is exactly the printed excess. For the
+Table~I $\gamma_2$ entry no mechanism was found (2976 combinations searched). Its degree and leading coefficient fit the
+$\gamma_1$ pattern: the $(1/y)^{D-2}$ term and the ``$-8$'' are absent, and the $\tkC{\gamma_2}1$ part gives the numerator
+$2Q_4(D^2-2D-4)$ over $8(D-2)^2(D+1)$. The remainder of the printed numerator, $3(D-4)(D+2)^2(D^2+2D-16)$, would have to
+come from the $\tkC{\gamma_2}0$ part, and (H1) does not reproduce it. Since T08 confirmed the Totals of Tables XII--XIII,
+including their third terms, the errors are in Tables I and III, not in the Totals.
+(Script: \texttt{check\_error\_mechanism.py}.)
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{T11:cmp}
+Columns: printed; derived with the printed inputs (first draft, re-checked); derived with the corrected inputs; status
+(new~= made in this step, inh.~= inherited).
+\begingroup
+\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+item & printed & derived (printed inputs) & derived (corrected) & status\\
+\midrule
+\endhead
+\eqA{119} prefactor, terms 1--4 & as (A.119$'$) & identical & identical & \tkok\\
+\eqA{119} term 5 & $16(D-2)DH^2\nabla^2$ & $16D(D-2)^2H^2\nabla^2$ & same & \tkno\ new (T11-1)\\
+\eqA{119} term 6 & $-(D-2)^2D^2H^4a^2$ & $+D^2(D-2)^3H^4a^2$ & same & \tkno\ new (T11-2)\\
+Table I, $\alpha$ & $\frac{D^2(D+2)(D+4)}{32(D-2)(D+1)}$ & $-\frac{D^2(D+2)(D+4)}{32(D+1)}$ & same & \tkno\ new (T11-2)\\
+Table I, $\beta_1$, $\beta_2$ & as in the result box & identical & identical & \tkok\\
+Table I, $\gamma_1$ & $\frac{N_{\gamma_1}}{32(D-2)(D+1)}$ & $\frac{G_1}{64(D-2)(D+1)}$ & same & \tkno\ new (T11-3)\\
+Table I, $\gamma_2$ & $\frac{N_{\gamma_2}}{8(D-2)^2(D+1)}$ & $-\frac{G_2}{8(D-2)^2(D+1)}$ & same & \tkno\ new (T11-3)\\
+Table I, Total & $\frac{P_{\rm I}}{32(D-2)^2(D+1)}$ ($\frac{54}5$ at $D=4$) & $\frac{(D-4)Z_7}{64(D-2)^2(D+1)}$ & same & \tkno\ new (T11-3)\\
+Table II cols.\ 1--2 (16 entries, 2 Totals) & as in the result box & identical & identical & \tkok\\
+Table II col.~3: $\alpha,\gamma_1,\gamma_2,\epsilon_2,\epsilon_3$ & as in the result box & identical & identical & \tkok\\
+Table II col.~3, $\epsilon_1$ & $\frac{R_4}{(D-2)(D^2-1)}$ & identical & $\frac{R_4'}{(D-2)(D^2-1)}$ & inh.\ (T07-1)\\
+Table II col.~3, Total & $\frac{Z_5}{(D-2)^2(D^2-1)}$ ($32$ at $D=4$) & identical & $\frac{3(D-4)Y_4}{(D-2)^2(D^2-1)}$ & inh.\ (T07-1)\\
+Table III col.~1 (5 entries, Total 0) & as in the result box & identical & identical & \tkok\\
+Table III col.~2: $\alpha,\beta_1,\beta_2,\gamma_1$ & as in the result box & identical & identical & \tkok\\
+Table III col.~2, $\gamma_2$ & $\frac{N_{\rm III}}{(D-2)(D+1)}$ & $\frac{D^4+12D^3-17D^2-40D-136}{(D-2)(D+1)}$ & same & \tkno\ new (T11-4)\\
+Table III col.~2, Total & $\frac{(D-4)N'_{\rm III}}{8(D-2)(D+1)}$ & $\frac{(D-4)Z_4}{8(D-2)(D+1)}$ & same & \tkno\ new (T11-4)\\
+Captions of Tables I--III & ``$\times\,i\tkkt^2\frac{H^{D-4}}{(4\pi)^{D/2}}\frac{\Gamma(D/2)}{(D-4)(D-3)}$'' & entries enter $-iM^2$ with $-1\times$ caption & $-4\times$ caption & \tkno\ new (T11-5); $\times4$ inh.\\
+\eqA{124} $d_1$ & $0$ & $0$ & $0$ & \tkok\\
+\eqA{125} $d_2$ & $\frac7{80}+\order{D-4}$ & $\frac7{80}$ & $\frac7{20}$ & inh.\ (T04-1)\\
+\eqA{126} $d_3$ & $\frac{3}{40(D-4)}+\frac{1021}{3600}-\frac{3\gamma}{80}$ & $\frac{47}{80}$, no pole & $\frac{47}{20}$, no pole & \tkno\ new (T11-3); $\times4$ inh.\\
+\eqA{127} $d_4$ & $\frac2{9(D-4)}-\frac{59}{540}-\frac\gamma9$ & identical (closed form too) & $-\frac{17}{90}$, no pole & inh.\ (T07-1, T04-1)\\
+\eqA{123}, $d_i$ terms & $-i\kappa^2a^2(\dots)\delta^D$ & sign of \eqA{91} & same sign & \tkok\\
+\eqA{123}, $\partial_0\delta^4$ term & $+\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ & $-\frac{7i\kappa^2}{40}$ (before $c_2$) & $-\frac{7i\kappa^2}{10}$ before $c_2$; none after $c_2$ with $V[P_2]$, in any representation & \tkno\ new (T11-4; sign T11-5); inh.\ (T04-1, T10-4)\\
+\eqA{123}, Table IV & $+$Table IV & $-\tkkt^2\frac{H^4}{(4\pi)^4}$Table IV & zero pointwise (T08-1); only local content, of counterterm form & \tkno\ new (T11-5, sign); inh.\ (T08-1, T04-1)\\
+\eqA{123}, 4-point & $+2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4$ & as \eqA{59} & as \eqA{59}; $\tkS3$ form & \tkok\\
+Local terms at $D=4$ & ``non-permitted'' structures; $\partial_0\delta^4$ physical & --- & all in ${\rm span}\{V[P_2],\tkS3,\tkS4\}$ & derived (resumed pass)\\
+\eqA{128} & $c_i=-d_i+\Delta c_i$ & subtraction & $c_i=d_i+\Delta c_i$ (added), all finite & inh.\ (T10-6)\\
+\bottomrule
+\end{longtable}
+\endgroup
+Here $P_{\rm I}=D^7-29D^6+282D^5-540D^4-856D^3+224D^2+1664D+3328$ is the numerator of the printed $d_3$, and the
+printed numerators are $N_{\gamma_1}=D(D^5-35D^4+67D^3-2D^2-264D-64)$, $N_{\gamma_2}=2D^6+35D^5-108D^4-144D^3+384D+704$,
+$N_{\rm III}=D^4+12D^3-5D^2-64D-232$ and $N'_{\rm III}=D^4-23D^3+124D^2+356D+400$.
+Printed versus printed: every Total of Tables I--III is the sum of its printed column. The printed $d_3$ and $d_4$
+closed forms follow from the printed Totals via \eqref{T11:dgen} without the 4, and the printed Laurent expansions are
+the correct expansions of those closed forms (checked by hand for $d_3$: $P_{\rm I}(4)=6912$,
+$P_{\rm I}'(4)/P_{\rm I}(4)=\frac{139}{27}$). The bookkeeping inside the paper is consistent; the errors sit in individual
+entries and in the assembly of \eqA{123}.
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{T11:verdicts}
+\begingroup
+\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+target & verdict & evidence\\
+\midrule
+\endhead
+\eqA{117}, \eqA{118} & confirmed & block lemma \eqref{T11:block}\\
+\eqA{119}: prefactor, terms 1--4 & confirmed & (A.119$'$); direct blocks (\texttt{seq\_check}), numerical pairing\\
+\eqA{119}: term 5 & typo (new) & $16(D-2)D\to16D(D-2)^2$; Table~II uses the correct value\\
+\eqA{119}: term 6; Table~I $\alpha$ & absorbable (new) & $-(D-2)^2D^2\to+D^2(D-2)^3$ (constant mode: $\tkEc^2>0$); only $d_3$ changes\\
+Table I: $\beta_1$, $\beta_2$ & confirmed & hand, two code routes\\
+Table I: $\gamma_1$, $\gamma_2$; Total; \eqA{126} & absorbable (new) & derived values above; the Total has a factor $(D-4)$; $d_3=\frac{47}{20}$ ($\times4$ inherited), no pole; nothing changes after renormalization\\
+Table II: cols.\ 1--2, col.~3 except $\epsilon_1$ & confirmed & hand and two code routes\\
+Table II: col.~3 $\epsilon_1$, Total; \eqA{127} & inherited (T07-1) & correct for the printed Table~XVI Total; corrected: \eqref{T11:eps1}, \eqref{T11:c3tot}, $d_4=-\frac{17}{90}$, no pole\\
+Table III: col.~1, col.~2 except $\gamma_2$ & confirmed & also forced by \eqref{T11:symc} and $d_1=0$\\
+Table III: col.~2 $\gamma_2$; Total & substantive (new) & violates \eqref{T11:symc} by $\frac{12(D-4)(D+2)}{(D-2)(D+1)}$, independently of the Totals; direct value \eqref{T11:g2c6}; its excess is the paper's ``surviving'' $\partial_0\delta^4$ term, which \PC\ copies\\
+Captions of Tables I--III & typo (new) & sign as contribution to $-iM^2$ opposite to \eqA{91}; part of T11-5\\
+Argument after \eqA{119} ($d_1=0$) & typo (new) & conclusion correct (exact in $D$); stated Poincar\'e reason wrong; correct reason: no $H^0$ local term (Sec.~\tkref{T11:class} (ii))\\
+p.~12: Table III col.~1 sums to 0, col.~2 finite & confirmed & forced by \eqref{T11:symc}, $d_1=0$ and finite $d_2$; ``non-permitted'' inherited from T10-5\\
+\eqA{123}: $d_i$ terms (structures, sign) & confirmed & follow \eqA{91}; values as above\\
+\eqA{123}: $\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ & substantive (new) & value T11-4; sign T11-5; inherited: factor 4 (T04-1), vertex (T10-4). No counterterm-independent term exists in any representation (Sec.~\tkref{T11:class})\\
+\eqA{123}: ``$+$Table IV'' & typo (new) & sign opposite to \eqA{91} (T11-5); moot, the correct Table~IV is zero (T08-1)\\
+\eqA{123}: 4-point term & confirmed & copy of \eqA{59}, last line (T03); of $c_3$ form\\
+\eqA{124} $d_1=0$ & confirmed & exact in $D$\\
+\eqA{125} $d_2=\frac7{80}$ & confirmed (printed normalization) & closed form $\frac{Z_4\Gamma(D/2)}{512(D-3)(D-1)^2(D+1)}$; $\times4$ inherited (T04-1); finite part decomposition dependent\\
+\eqA{128} & convention (inherited, T10-6) & requires subtracted vertices\\
+\eqA{129} & inherits & T11-4, T11-5; T10-3, T10-4 (families); T04-1; T08-1 (Table~IV); corrected: only the $\Delta c_i$ family\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% -------------------------------------------------------------------------------------
+\subsection{Inherited versus new errors}
+\label{T11:newinh}
+\textbf{New errors of this step} (present already with the printed inputs):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,label=T11-\arabic*]
+\item \eqA{119} term 5: $16(D-2)D\to16D(D-2)^2$ (typo).
+\item \eqA{119} term 6 and Table~I $\alpha$: $-(D-2)^2D^2\to+D^2(D-2)^3$, and $\alpha$: $-\frac{D^2(D+2)(D+4)}{32(D+1)}$ (absorbable).
+\item Table~I $\gamma_1$, $\gamma_2$, Total and \eqA{126}: $d_3$ has no pole (absorbable; includes T11-2 in the Total).
+\item Table~III col.~2 $\gamma_2$ and its Total: symmetric value \eqref{T11:g2c6} (substantive: the printed value creates
+  the spurious ``physical'' $\partial_0\delta^4$ term of \eqA{123}/\eqA{129}, copied into \PC).
+\item Sign bookkeeping: the captions of Tables I--III and the terms ``$+$Table IV'' and ``$+\frac{9i\kappa^2}{40}$'' of
+  \eqA{123}/\eqA{129} carry the sign opposite to \eqA{91} (typo; no consequence after T08-1 and T11-4).
+\item The reason given after \eqA{119} for $d_1=0$ (typo; statement level).
+\end{enumerate}
+\textbf{Inherited} (not counted again):
+T04-1, the factor 4 of $d_2$--$d_4$, of the $\partial_0$ term and of Table~IV;
+T07-1, the Table~II $\epsilon_1$ entry, the column-3 Total and the removal of the pole of $d_4$;
+T08-1, Table~IV and the nonlocal part of \eqA{123}/\eqA{129} (zero);
+T09-1, $\square^2/H^4$ in \eqA{114} (no numerical effect: the tables already use it);
+T10-3 and T10-4, the $\Delta c_1$ and $\Delta c_2$ families of \eqA{129} and the absorption of the $\partial_0\delta^4$ term;
+T10-5, ``non-permitted'' on p.~12;
+T10-6, \eqA{128}.
+Upstream items with no effect on T11: T04-2, T05-1--T05-4, T06-1--T06-3, T08-2 (the Totals were computed with the
+correct values; T08), T09-2 (finite nonlocal; Table~IV, T12), and all Paper~B items (T13--T17).
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags}
+\label{T11:flags}
+Read after the derivation and the hand checks.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Flag 1} (factor 4): established as T04-1 and propagated here (inherited).
+\item \textbf{Flag 2} (signs): ruled. The $d_i$ terms and the 4-point term of \eqA{123} have the definition sign; the
+  captions, Table~IV and the $\partial_0\delta^4$ term have the opposite one (T11-5). The tables consistently list
+  $+\tkkt^2\times$bracket. Since the correct Table~IV is zero (T08-1), the relative sign of the nonlocal part has no
+  consequence.
+\item \textbf{Flag 3} (\eqA{128}--\eqA{129}): convention, inherited from T10-6.
+\item \textbf{Flag 4} (counterterm basis): T10-3--T10-5 established the vertices. Consequence here: the $H^2$ sector is
+  exactly $-i\kappa^2d_2H^2\partial^2\delta^D$ and is removed by $V[P_2]$; by Sec.~\tkref{T11:class} the same holds for the
+  complete local content, so the $\partial_0\delta^4$ term is not physical.
+\item \textbf{Flag 5} (re-assembly): confirmed in full. The errors sit in Tables I/III and not in the third terms of the
+  Table XII/XIII Totals (T08 re-derived those Totals). Moreover, the $\alpha$ entry of Table~I and the $\gamma_2$ entry of
+  Table~III are fixed by relations that do not involve the Totals: \eqA{116} relative to the $\alpha$ entries of
+  Table~II, and the symmetry \eqref{T11:symc}.
+\item \textbf{Flag 6} (\eqA{119}): confirmed (T11-1, T11-2).
+\item \textbf{Flag 7} (nonlocal part of \eqA{114}): T09-2; no effect on the local terms (T12). The local part needs
+  $\square^2/H^4$ (T09-1).
+\item \textbf{Flags 8, 9}: T04-2, T06-1; no effect here (T08).
+\item \textbf{Flag 14} (dropped $k\ln(aa')$, contact terms): T04 (5); at the level used here the $k\ln(aa')$ term is
+  annihilated, and it enters Sec.~\tkref{T11:class} only through that fact.
+\item \textbf{Flag 15} (integration constants): T08; none for generic $D$.
+\item \textbf{Flag 16} (local terms hidden in Table~IV's operators): resolved in classification, not in value. Such terms
+  exist; by T08-1 they are the entire $D=4$ content of the corrected Table~IV ($\tkL{hid}$ in \eqref{T11:K4}), and by
+  Sec.~\tkref{T11:class} they lie in ${\rm span}\{H^2\partial^2,H^4a^2,H^2\nabla^2\}\delta^4$: they are of counterterm form.
+  Their values (G09) were not computed and are not needed.
+\item \textbf{Flag 22} ($d_1=0$ reasoning): confirmed (T11-6); the correct reason is the absence of $H^0$ local terms.
+\item \textbf{Flag 23}, last item (finite $(D-4)/(D-4)$ remainders): handled exactly in $D$ here. They depend on the
+  convention, and all of them, together with $\tkL{hid}$, lie in the span of the counterterm vertices.
+\item \textbf{Flag 24} (notation: $\delta^D$ and $\delta^4$ mixed in \eqA{123}, ``$\order{D-4}$'' in \eqA{129}, $\tkkt^2$ in
+  Table~IV): notation only; no entry.
+\item \textbf{Flag 25}: the 4-point term is indeed redundant with $\Delta c_3$. Contrary to the flag, neither the
+  $\partial_0\delta^4$ term (T11-4, Sec.~\tkref{T11:class}) nor Table~IV (T08-1) is physical. After renormalization the
+  conformal--conformal sector of \PA\ has no physical content at all.
+\item \textbf{Flag 26} (\eqA{92}): T10-1; no effect.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{T11:code}
+\begingroup\raggedright
+All scripts are in \texttt{code/T11/} (SymPy, mpmath). Each is standalone and has a docstring. \texttt{run\_all.py}
+runs them one after the other and stores the outputs in \texttt{expected\_output/}.
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \texttt{printed\_inputs.py}: every printed input as a SymPy object with its source, and, in a separate section,
+  the ledger-corrected inputs: \texttt{CORRECTED\_INPUTS} (V5 Totals, \texttt{norm91}$=4$), \texttt{V5B\_INPUTS} and
+  \texttt{CORRECTED\_VERTICES}; T08-1 is recorded there as documentation (it changes no number of
+  \texttt{assemble()}). \texttt{printed\_targets.py}: the printed targets, used only for comparison.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} recomputes all targets from an inputs dictionary; \texttt{d\_all},
+  \texttt{counterterm\_remainder} (corrected vertices added; remainder identically zero), \texttt{booking\_comparison}
+  (V5 vs V5b) and \texttt{corrected\_outputs()}, which in the resumed pass also carries the T08-1 consequences and the
+  classification of the local terms.
+\item \texttt{seq\_check.py} (independent): it does not import \texttt{derived.py} and does not use \eqA{115}--\eqA{116}.
+  It computes the blocks directly from \eqA{62}, derives the symmetric space, assembles the rows for the V4, V5 and V5b
+  Totals, recomputes Table~I by the constant mode, applies the row test, tests booking independence of the poles,
+  computes $d_1$--$d_6$ with norm 4 and checks the Table~IV sign. Exact symbolic results.
+\item \texttt{check\_bracket\_D4.py} (new in the resumed pass): (A) the bracket of \eqA{66} at $D=4$ vanishes identically
+  for $x\neq x'$ (exact; controls nonzero); (B) the $H^0$ parts of $\tkS1$--$\tkS9$ and the reduction of the symmetric space
+  to ${\rm span}\{V[P_2],V[P_3],V[P_4]\}$ when the $H^0$ part vanishes. About 10\,s.
+\item Unchanged and re-run in the sequential passes, one at a time, with identical outputs:
+  \texttt{check\_operator\_identities.py}, \texttt{check\_symmetry.py}, \texttt{check\_localization\_inputs.py},
+  \texttt{check\_flat\_limit.py}, \texttt{check\_table\_IV\_sign.py}, \texttt{check\_numeric\_distribution.py} (numerical
+  pairing at $D=4,\frac{37}{10},\frac{53}{10}$; numerical, at sample points) and \texttt{check\_error\_mechanism.py}.
+\item \texttt{variants.py}: (a) printed inputs, (b) \texttt{norm91}$=4$, (c) corrected inputs (V5, norm 4), (d) V5b, and
+  (e) the literal $\square^2/H^2$. \texttt{compare\_tables.py}: printed-versus-printed and derived-versus-printed
+  comparisons, the NEW/INHERITED classification, and \texttt{verdicts.json}.
+\end{enumerate}
+\endgroup
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{T11:record}
+\begingroup\raggedright
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Re-read from renders: \eqA{91}, \eqA{93}--\eqA{103}, \eqA{104}--\eqA{119}, Tables I--IV, \eqA{123}--\eqA{129} (resumed
+  pass: pp.~10--17 at 150\,dpi), and the Totals of Tables IX--XIX (earlier pass; Table~XII at 300\,dpi: the third term
+  carries $\Gamma(\frac D2)^2$ and $1/(D-2)^2$).
+\item By hand (first draft, re-checked): the block lemma; \eqA{115}--\eqA{116} via \eqref{T11:comm}; the block coefficients;
+  the $\alpha$ row and (A.119$'$); the $\beta_1$, $\beta_2$, $\epsilon_i$ rows; the $\gamma_1$ entries of Tables II--III; the
+  Table~I column at $D=4$, including \eqref{T11:zero}; the self-transpose relations \eqref{T11:adj}; the Table~IV sign
+  from two rows; the flat $\langle R_1R_1'\rangle$ contraction.
+\item By hand (sequential pass): the three explicit $\square^2$ blocks; the general-$D$ values of $\tkR\alpha3$, $\tkR{\beta_1}3$,
+  $\tkR{\beta_2}3$, and of $\tkR{\gamma_1}3$, $\tkR{\gamma_2}3$ at $D=4$; the direct $\gamma_2$ column-6 value \eqref{T11:g2c6};
+  the (H1) reproduction of the printed $\gamma_1$ entry; the $\epsilon_1$ shift \eqref{T11:eps1}; the corrected column-3 sum at
+  $D=4$ (zero) and its closed form \eqref{T11:c3tot}; $d_2,d_3,d_4,d_6$ with norm 4; the rebooking examples; the residue
+  $-\frac1{20}$ of the printed $\gamma_2$ entry.
+\item By hand (resumed pass): the $D=4$ values $\tkC{\gamma_1}2=-\frac{69}{80}$, $\tkC{\gamma_2}2=\frac{51}{40}$,
+  $\tkC{\gamma_2}1=\frac{147}{20}$ and the Table~I column at $D=4$ again; the $\gamma_2$ column-6 entry \eqref{T11:g2c6} and its
+  symmetric value from the printed Table~II entries again; $Z_4(4)$, $Z_7(4)$, $Y_4(4)$ and $d_2,d_3,d_4$; the classification
+  argument of Sec.~\tkref{T11:class} (basis, $H^0$ part, symmetry).
+\item By code: \texttt{derived.py} and \texttt{seq\_check.py} were re-run in the resumed pass and reproduce their stored
+  outputs exactly; \texttt{check\_bracket\_D4.py} is new; \texttt{compare\_tables.py} (new verdict texts) and
+  \texttt{derived.py} (extended \texttt{corrected\_outputs}) were updated and re-run. Apart from
+  \texttt{check\_numeric\_distribution.py}, all are exact symbolic computations; every script was run on its own,
+  one at a time.
+\item Not checked here: the Totals of Tables IX--XIX themselves (T05--T08); the localization \eqA{105}--\eqA{114} beyond
+  consistency (T09); the counterterm vertices (T10); the content of Table~IV (T12); \eqA{59} (T03); the values of the
+  hidden local terms $\tkL{hid}$ (G09); the $\order{D-4}$ behaviour of the bracket away from $D=4$ (T08, numerical).
+\end{itemize}
+\endgroup

@@ -1,0 +1,25 @@
+== D = 4: brute force vs derived (G form and F basis) vs printed, term by term ==
+ point 0: eta=-13/10, eta'=-7/10, x=(9/10, -1/2, 7/5)
+   T1: brute=-0.00047227685078253  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (68))=0.0e+00
+   T2: brute=0.0017191251386202  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (69))=1.0e+00
+   T3: brute=-0.00069060071864608  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (70))=6.7e-01
+   T4: brute=-0.00035471784500985  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (71))=1.0e+00
+   sum: brute=0.00020152972418174  rel(derived 2B3 - B5)=4.2e-31  rel(printed (72))=1.0e+00
+   Table I: rel(derived, y-calculus)=4.2e-31  rel(derived, x-calculus)=1.0e-01  rel(printed Table I)=1.0e+00
+ point 1: eta=-21/10, eta'=-3/2, x=(2, 3/10, -4/5)
+   T1: brute=0.000041151302592995  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (68))=0.0e+00
+   T2: brute=-0.00010540033800443  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (69))=4.6e-01
+   T3: brute=0.000020088804522676  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (70))=3.2e-01
+   T4: brute=0.000056195944071795  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (71))=1.0e+00
+   sum: brute=0.000012035713183040  rel(derived 2B3 - B5)=2.5e-31  rel(printed (72))=5.7e-02
+   Table I: rel(derived, y-calculus)=2.5e-31  rel(derived, x-calculus)=5.5e-02  rel(printed Table I)=1.0e+00
+ point 2: eta=-2/5, eta'=-9/10, x=(-1/5, 11/10, 3/5)
+   T1: brute=-0.0097492507490630  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (68))=0.0e+00
+   T2: brute=0.033521155989587  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (69))=1.0e+00
+   T3: brute=-0.0086096764177570  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (70))=1.0e+00
+   T4: brute=-0.012313292994502  rel(derived G)=0.0e+00  rel(derived F-basis)=0.0e+00  rel(printed (71))=3.2e-01
+   sum: brute=0.0028489358282650  rel(derived 2B3 - B5)=2.7e-31  rel(printed (72))=1.0e+00
+   Table I: rel(derived, y-calculus)=2.7e-31  rel(derived, x-calculus)=1.9e-01  rel(printed Table I)=1.0e+00
+== D = 5: brute-force sum vs the general-D formula ==
+ point 0: brute=-0.000091097578805681  rel(general-D formula)=0.0e+00  rel(formula without the O(D-4) L Lap^2 G term)=1.0e+00
+ point 1: brute=0.0000092411192770357  rel(general-D formula)=0.0e+00  rel(formula without the O(D-4) L Lap^2 G term)=7.8e-01

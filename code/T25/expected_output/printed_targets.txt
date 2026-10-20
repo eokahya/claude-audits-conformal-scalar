@@ -1,0 +1,32 @@
+Printed targets of T25 (comparison only)
+H4a2
+   beta1   -8*D*(D - 1)
+   beta2   (-D**5 + 6*D**4 - 2*D**3 - 16*D**2 - 8*D)/(2*D - 4)
+   gamma1  -D**4 - 6*D**3 + 58*D**2 + 173*D - 344
+   gamma2  (D**5 - 4*D**4 + 10*D**3 - 254*D**2 + 764*D - 616)/(2*D - 4)
+   gamma3  (D**5 + 24*D**4 - 253*D**3 + 752*D**2 - 852*D + 324)/(D - 2)
+   Total   (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(D - 2)
+a2Box2
+   beta2   -8/(D - 2)
+   Total   -8/(D - 2)
+H2a2Box
+   beta1   -32/(D - 2)
+   beta2   (-2*D**3 + 6*D**2 + 36*D - 96)/(D - 2)
+   gamma1  (-4*D**2 - 12*D - 4)/(D - 2)
+   gamma2  (2*D**2 + 8*D + 4)/(D - 2)
+   gamma3  (4*D**2 + 16*D - 40)/(D - 2)
+   Total   (2*D**3 - 8*D**2 - 48*D + 168)/(D - 2)
+H2Lap
+   beta2   (-8*D*(D - 2) - 32)/(D - 2)
+   eps1    24 - 4*D
+   eps2    -2*D*(D - 8)/(D - 1)
+   eps3    (-4*D**3 + 12*D**2 - 88*D + 64)/((D - 3)*(D - 1))
+   Total   (2 - D)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 1)*(2*D - 6))
+Ha_d0Box
+   beta2   -16
+   Total   -16
+d1 bracket (2 - D)/(8*(D - 1)**2) ; pole numerator -(D - 2)**2/((D - 1)**2*(16*D - 48)) ; gamma coefficient 1/72
+d2 bracket (D - 2)*(D**3 - 4*D**2 - 24*D + 84)/(32*(D - 1)**2) ; pole numerator (D - 2)**2*(D**3 - 4*D**2 - 24*D + 84)/((D - 1)**2*(64*D - 192)) ; gamma coefficient 1/24
+d3 bracket (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(64*(D - 1)**2) ; pole numerator (D - 2)**2*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/((D - 1)**2*(128*D - 384)) ; gamma coefficient -17/9
+d4 bracket -(D - 2)**3*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(128*(D - 1)**2) ; pole numerator -(D - 2)**4*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 1)**2*(256*D - 768)) ; gamma coefficient 55/108
+d5 bracket -(D - 2)**2/(4*(D - 1)**2) ; pole numerator -(D - 2)**3/((D - 1)**2*(8*D - 24)) ; gamma coefficient 1/18

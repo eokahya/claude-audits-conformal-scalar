@@ -1,0 +1,456 @@
+% G12 -- global test: propagation to Paper C's late-time mode function, and classification of the Erratum
+% Paper C = arXiv:1708.01831v3 (= PRD 96, 105003): abstract p. 1; (23), (26)-(33) pp. 4-5; (34)-(44) pp. 5-6;
+%   (45)-(55) pp. 6-7; (56)-(59) and Discussion p. 8; Tables VIII-X pp. 14-15.  Erratum = PRD 98, 029903(E), p. 1-2.
+% Code: code/G12/ (check_G12a_chain_local.py, check_G12b_fullk_source.py, check_G12c_endtoend.py,
+%   check_G12d_printed_erratum.py; run one at a time)
+\providecommand{\GtwS}{S_{\rm tot}}
+\providecommand{\GtwR}{\mathcal R}
+\providecommand{\Gtwu}{\tilde u}
+\providecommand{\GtwL}{\Lambda}
+\providecommand{\GtwJ}{\mathcal J}
+\section{G12: Propagation to Paper~C's late-time mode function, and classification of the Erratum}
+\label{G12:sec}
+
+\subsection{Summary}
+\label{G12:summary}
+
+\begin{resultbox}[G12 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Task.} Insert the corrected self-mass into the Schwinger--Keldysh mode equation with the corrected operator and obtain the late-time $\Gtwu$ and $u_{\rm CC}$:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item nonlocal part: A Table IV$'$, B Table VI$'$, B Table X$'$ with the G11 weights;
+  \item local part: counterterms, the 4-point term, \PA's hidden terms (G09) and the finite non-counterterm terms (G05, G09);
+  \item both within \eqC{54} and with the full $k$ dependence.
+  \end{itemize}
+  Then compare with \eqC{44}, \eqC{56}, \eqC{58} and \eqE{6}--\eqE{7}, decide whether the late-time conclusion survives, and classify Erratum items 1--5.
+\item \textbf{New in G12.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item An independent derivation of the exact-in-$k$ nonlocal source (the ``E-route'', a convolution form). The retarded Fourier transform is checked by Bessel-function continuation, and the formulas by numerical differentiation of quadrature-defined integrals ($10^{-25}$).
+  \item Under \eqC{54} each of the seven corrected tables equals the flat-representation source of its sector plus a constant $C_T$, exactly for \emph{all} $a>1$. The complete nonlocal source is therefore $\sum C_T-\frac{21a^2-34a+19}{3(a-1)^4}$, and the representation rule of T33 holds to all orders in $1/a$.
+  \item An end-to-end solution of the full mode equation at $k=0.3,1,3$.
+  \item The printed chain is re-derived from the printed inputs.
+  \end{itemize}
+\item \textbf{Corrected result (ledger baseline): passed.} Within \eqC{54} and at every $k$:
+  \begin{equation*}
+  \Gtwu\to\frac{1}{\sqrt{2k}}\Big\{1+\frac{\kap^2H^2}{2^4\pi^2}\Big(16\pi^2c_3+\frac23\Big)\ln a\Big\},\qquad
+  u_{\rm CC}\to\frac{1}{\sqrt{2k}}\Big\{\frac1a+\frac{GH^2}{\pi}\Big(16\pi^2c_3+\frac23\Big)\frac{\ln a}a\Big\},
+  \end{equation*}
+  up to a constant $C(k)$ and falling terms.
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item There is no $a\ln a$, $a$ or $\ln^2a$ term. The nonlocal part gives only falling terms and a constant.
+  \item $c_3$ is the arbitrary finite $H^4a^2\delta^4$ counterterm; $d_3$ has no pole.
+  \item The effect is a de Sitter mass shift, $\Gtwu\propto a^{\nu-1/2}$.
+  \item The constant $C(k)$ depends on the initial surface and is not defined for data at $\eta_i$.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}[G12 in brief (continued)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,start=4]
+\item \textbf{Printed results fail.} \eqC{56} = \eqE{6} follows from its own inputs only with the outer sign reversed (T32-1, G11). Its coefficients carry, on top of that:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item rule \eqC{31} and the printed operator (T29-1, T29-2);
+  \item the new errors of Tables VIII--X, which make the $a\ln a$ coefficient $1201$ times its step value from the printed inputs;
+  \item the inherited input errors (T08-1/T12, T24, T26).
+  \end{itemize}
+  After correction the coefficients are $0$. Further:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \eqC{44} is $-1$ times its own input chain; it uses $\Delta c_4$ for $16\pi^2\Delta c_3$ and drops a fixed $-6\ln^2a$ (T29-3, G11).
+  \item \eqC{58} = \eqE{7} inherits both, and its local term lacks $1/\pi$ (T32-2).
+  \end{itemize}
+\item \textbf{The late-time conclusion does not survive.} \PC\ claims an $a\ln a$ growth of $\Gtwu$, i.e.\ a $\ln a$ in $u_{\rm CC}$ that does not redshift against the tree $1/a$. The printed sign of the claim is $+$ in \eqC{56}; its own inputs give $-$. After correction the $a\ln a$ coefficient is zero in every representation and at every $k$. What remains is a relative $\ln a$, i.e.\ a mass shift:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item its coefficient is counterterm dependent;
+  \item it is $+\frac{2GH^2}{3\pi}$ for $c_3=0$, i.e.\ growth of $\Gtwu$ relative to the tree mode;
+  \item it is zero for the condition of no induced mass.
+  \end{itemize}
+  The paper's statement that the counterterm arbitrariness is negligible at late times is reversed: that arbitrariness is the whole effect (new entry G12-1).
+\item \textbf{Erratum.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Item 1: fixed-by-erratum for $d_1$, $d_5$; erratum-wrong for $d_2$--$d_4$; without consequence.
+  \item Item 2: erratum-wrong.
+  \item Items 3, 4, 5: fixed-by-erratum.
+  \end{itemize}
+  The Erratum's opening claim that the conclusion is unaffected holds for its own changes only.
+\item \textbf{Ledger.} No entry is overturned. T31 (3), T33 (2), (3), (5), T32 (5) and T29-3 are refined (Sec.~\ref{G12:ledger}). One new entry, G12-1.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Baseline and inputs}
+\label{G12:inputs}
+
+\tP\ Paper C: \eqC{23} $\Gtwu_0=e^{-ik\eta}/\sqrt{2k}$; \eqC{26}--\eqC{27}; \eqC{43}--\eqC{44}; \eqC{54}--\eqC{58}; Tables VIII--X; \eqE{6}--\eqE{7}. All printed items used were read for G12 from 150\,dpi renders of C v3 pp.~5--8, 14--15 and Erratum p.~1. \eqE{6}, \eqE{7} are identical to v3 \eqC{56}, \eqC{58}, and v3 already contains the acknowledgment of item 5.
+
+\tA\ Ledger baseline. The frame is the rescaled field $\tilde\phi=a\phi$ at $D=4$, with the definition sign of $-i\tilde M^2$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Nonlocal kernel} at $x\neq x'$:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item CC--CC part $0$ (G02, T08-1);
+  \item kinetic part (G03, T24 (1));
+  \item cross part with weight $\kap\tilde\kap\to\frac1{12}$ (G04, T26 (1), G11);
+  \item the sum, T28 (8):
+  \end{itemize}
+\begin{equation}
+\begin{aligned}
+[-i\tilde M^2]_{\rm nl}&=-\frac{\kap^2H^8}{(4\pi)^4}\Big[\frac{512(aa')^3}{y^3}+\frac{512(aa')^3}{y^4}+\frac{1920(aa')^2(a-a')^2}{y^4}\Big]\\
+&=-\frac{\kap^2H^2}{(4\pi)^4}\Big[\frac{c_3}{s^3}+\frac{c_{4p}\,\eta\eta'}{s^4}+\frac{c_{4d}\,\Dl\eta^2}{s^4}\Big],
+\end{aligned}
+\label{G12:kernel}
+\end{equation}
+  with $s=\Dx^2$, $y=aa'H^2s$, and $(c_3,c_{4p},c_{4d})=(384,0,1920)_{\rm K}+(128,512,0)_{\rm X}$. The second form uses $aa'=1/(H^2\eta\eta')$ and $a-a'=aa'H\Dl\eta$ (T33 (1); \tC\ B0).
+\item \emph{Tables entering C.} Weights $\nu=(-\frac1{36},1,\frac1{12})$ (G11); Table I$'$ has zero kernel, so its weight is moot.
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Table I$'$: the null combinations V5, V5b (T12);
+  \item Table II$'$: T24, representations R and canonical;
+  \item Table III$'$: T26, canonical, R3, R2.
+  \end{itemize}
+\item \emph{Local terms.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the counterterm family of (C.43$'$) with $V[P_2]=H^2\partial^2$ (T10-4, T28 (6));
+  \item the 4-point term $2H^4a^2\delta^4/(4\pi)^2$ (T03);
+  \item the finite $d_i$ of T28 (2);
+  \item \PA's hidden terms $L_{\rm hid}$ (G09);
+  \item the finite non-counterterm $d_7S_7+d_9S_9$ of the R2 bookkeeping (G05), compensated by the R2 table (G09).
+  \end{itemize}
+  The pairing of each table with its local $d_3$ is T31 (4), G09 and G10.
+\item \emph{Schwinger--Keldysh rule and operator.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item $\tilde M^2_{\rm ret}=i[T_{++}-T_{+-}]$, where $T$ is the nonlocal part, with no local terms in $\tilde M^2_{+-}$ (T29-4);
+  \item the operator $\partial_t^2+H\partial_t+k^2/a^2$ (T29-1).
+  \end{itemize}
+\end{itemize}
+Units: $H=1$, $\eta=-1/a$, $\eta_i=-1$ (so $a(\eta_i)=1$). Sources are the right side of (C.27$'$) in units $\kap^2\Gtwu_0(0,k)H^4/(4\pi)^2$; $\Gtwu_1$ is in units $\kap^2\Gtwu_0(0,k)H^2/(4\pi)^2$.
+
+\subsection{Method}
+\label{G12:method}
+
+\paragraph{(A) Mode equation and local terms.} \tD\ With $\partial_\eta=a\partial_t$, the operator of \eqC{26} is $-\partial_\eta^2-k^2=-a^2[\partial_t^2+H\partial_t+k^2/a^2]$, so
+\begin{equation}
+\big[\partial_t^2+H\partial_t+\tfrac{k^2}{a^2}\big]\Gtwu_1=\GtwR\equiv-\frac1{a^2}\int d\eta'\,\Gtwu_0(\eta')\!\int d^3x'\,\tilde M^2_{\rm ret}(x;x')e^{i\vec k\cdot(\vec x'-\vec x)} .
+\tag{C.27$'$}
+\end{equation}
+A local kernel $w(x,x')\mathcal O_x\delta^4(x-x')$ acts on the tree mode as $\mathcal O_x[w(x,x)\,g]$, with $g=e^{-ik\eta}e^{i\vec k\cdot\vec x}$.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item For $w=\ln(aa')$ it acts as $\ln a\,\mathcal Og+\mathcal O(\ln a\,g)$.
+\item A term $+i\kap^2c\,w\mathcal O\delta^4$ in $-i\tilde M^2$ gives $\GtwR=+\kap^2c\,a^{-2}(\cdot)$, because $\tilde M^2=i(-i\tilde M^2)$.
+\item The operators are those of T10, $S_1,\dots,S_9$, with the covariant $\Box f=a^{-2}\partial^2f-2Ha^{-1}\partial_0f$.
+\end{itemize}
+The late-time solution of $(\theta^2+c\,\theta)P=\text{src}$, with $\theta=a\partial_a$, is an exact particular solution: $c=1$ for the derived operator, $c=3$ for the printed one. Independently of the operator algebra, the coefficient of $\ln a$ for a constant source follows from the exact massive mode $\Gtwu_\nu\propto\sqrt{-\eta}\,H^{(1)}_\nu(-k\eta)$, $\nu=\sqrt{\frac14-m^2/H^2}$, evaluated with Hankel functions.
+
+\paragraph{(B) Exact-in-$k$ nonlocal source: flat representation and E-route.} \tD\ We use the flat representation, i.e.\ one definite distributional extension of \eqref{G12:kernel}; any other representation differs by local terms. It is defined by $F=\ln(\mu^2s)/s$, $\frac1{s^3}=-\frac1{32}\partial^4F$ and $\frac1{s^4}=-\frac1{768}\partial^6F$. Away from $s=0$ these follow from $\partial^2F=-4/s^2$, $\partial^2s^{-2}=8s^{-3}$ and $\partial^2s^{-3}=24s^{-4}$.
+
+Inside the past light cone $s_{++}=s+i0$ and $s_{+-}=s-i0$, so
+\begin{equation}
+F_{++}-F_{+-}=2\pi i\,\theta(\Dl\eta)\,\partial_s\big[\theta(-s)\ln|\mu^2s|\big].
+\end{equation}
+With $\partial_s=(2r)^{-1}\partial_r$ and one integration by parts this gives
+\begin{equation}
+\begin{gathered}
+\int\! d^3r\,e^{i\vec k\cdot\vec r}\,i[F_{++}-F_{+-}]=4\pi^2\theta(D)\,\GtwL(D,k),\\
+\GtwL=\int_0^D\!dr\cos(kr)\ln\!\big(\mu^2(D^2-r^2)\big)=\frac{\sin kD\,[\ln\frac{2\mu^2D}{k}-\gamma+\mathrm{Ci}(2kD)]-\cos kD\,\mathrm{Si}(2kD)}{k},
+\end{gathered}
+\label{G12:Lam}
+\end{equation}
+with $(\partial_D^2+k^2)\GtwL=2\cos(kD)/D$.
+
+\tC\ This was checked by an independent route. The retarded jump of $s^\lambda$ is $2i\sin(\pi\lambda)\theta\,(D^2-r^2)^\lambda$. With Sonine's integral its transform is the entire function
+\begin{equation}
+B(\lambda)=\frac{8\pi^2}{\Gamma(-\lambda)}\,2^\lambda\sqrt{\tfrac\pi2}\,D^{3+2\lambda}\,\frac{J_{\lambda+3/2}(kD)}{(kD)^{\lambda+3/2}},
+\end{equation}
+and $B(-1)=4\pi^2\sin(kD)/k$, $\partial_\lambda[\mu^{2\lambda+2}B]_{\lambda=-1}=4\pi^2\GtwL$, $B(-2)=2\pi^2\cos(kD)/D$ all hold to $10^{-29}$.
+
+\tD\ Under the Fourier transform, $\partial^2\to-P$ with $P=\partial_\eta^2+k^2$. Then
+\begin{equation}
+\begin{aligned}
+\GtwR_{\rm nl}&=\frac{\eta^2}{4}\Big[-\frac{c_3}{32}P^2\GtwJ[U]+\frac{c_{4p}}{768}\eta P^3\GtwJ[\eta'U]\\
+&\qquad\quad+\frac{c_{4d}}{768}\big(\eta^2P^3\GtwJ[U]-2\eta P^3\GtwJ[\eta'U]+P^3\GtwJ[\eta'^2U]\big)\Big]\equiv\frac{\eta^2}{16}S(\eta,k),
+\end{aligned}
+\label{G12:Rnl}
+\end{equation}
+with $\GtwJ[g](\eta)=\int_{\eta_i}^\eta d\eta'\,\GtwL(\eta-\eta')g(\eta')$, $U=e^{-ik\eta'}$, and $\eta^2=a^{-2}$ from the $-a^{-2}$ of (C.27$'$). The \emph{E-route} (new; T33 used a boundary-term formula instead) substitutes $u=\eta-\eta'$, $T=\eta-\eta_i$:
+\begin{equation}
+\begin{gathered}
+\GtwJ[\eta'^jU]=e^{-ik\eta}\sum_{m}\tbinom jm\eta^{j-m}(-1)^mE_m(T),\qquad E_m=\int_0^T\!u^m\GtwL(u)e^{iku}du,\\
+P[e^{-ik\eta}h]=e^{-ik\eta}(h''-2ikh'),
+\end{gathered}
+\end{equation}
+together with the rules $E_m'=T^m\GtwL\,e^{ikT}$ and $\GtwL''=-k^2\GtwL+2\cos(kT)/T$. The $E_m$ must drop out of $P^2\GtwJ[U]$, $P^3\GtwJ[\eta'U]$ and $P^3\GtwJ[\eta'^2U]$, because $PU=P^2(\eta U)=P^3(\eta^2U)=0$. For example,
+\begin{equation}
+P\GtwJ[U]=e^{-ik\eta_i}\big(\GtwL'-ik\GtwL\big)(T),\qquad P^2\GtwJ[U]=e^{-ik\eta_i}(\partial_T-ik)\frac{2\cos kT}{T}.
+\end{equation}
+\tC\ Every $P^n\GtwJ$ was compared with a direct quadrature of $\GtwJ$ followed by numerical differentiation, up to six derivatives, at $(\eta,k)=(-0.5,1)$ and $(-0.2,3)$. The relative differences are $\le2\times10^{-25}$; this check uses neither the E-route nor the identity for $P\GtwL$.
+
+\paragraph{(B5) Comparison with the tables for all $a$.} \tC\ The seven corrected tables were evaluated under \eqC{54} in exact closed form, to all orders in $1/a$, with G10's route-L engine (copied unchanged). Each was compared with the $k\to0$ limit of \eqref{G12:Rnl}, which equals the \eqC{54} source of the flat representation.
+
+\paragraph{(C) End to end.} \tD\ The retarded solution of \eqC{26} with data at $\eta_0>\eta_i$ is
+\begin{equation}
+\frac{\Gtwu_1(\eta)}{\Gtwu_0(0,k)}=\int_{\eta_0}^{\eta}\!d\eta'\,\frac{\sin k(\eta-\eta')}{k}\,\frac{\GtwR(\eta')}{\eta'^2},\qquad
+\GtwR=\GtwR_{\rm nl}(\eta',k)+\GtwS\,e^{-ik\eta'} .
+\label{G12:green}
+\end{equation}
+Here $\GtwS e^{-ik\eta'}$ is the $S_3$ local term paired with the flat representation (Sec.~\ref{G12:results}). The other local terms of that pairing give only $(k/a)^n$ terms, which fall (part A). For \eqC{54} the source is evaluated at $k=0$. The ODE is then solved in closed form for $c=1$ and $c=3$.
+
+\paragraph{(D) Printed chain.} \tD\ The printed chain is re-derived from the printed inputs:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \eqC{56} from the printed Totals of Tables VIII--X, with $\GtwR=\frac{\Gtwu_0H^4}{(4\pi)^2}[A\,a\ln a+B\,a]$ (ratio $+1$ to the captions: T32-1, G11 (c6));
+\item \eqC{44} from the printed local terms of \eqC{43}, with the operator algebra of part A;
+\item \eqC{58} from both, with $\kap^2=16\pi G$.
+\end{itemize}
+
+\subsection{Results}
+\label{G12:results}
+
+\paragraph{(A) Local terms.} \tD\tC\ For a unit coefficient, the only non-falling sources are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $S_3=H^4a^2$, giving $1$;
+\item $\ln(aa')S_3$, giving $2\ln a$;
+\item $\ln(aa')S_2$, giving $-3$;
+\item $\ln(aa')S_6$, giving $+1$.
+\end{itemize}
+All other $S_j$, with or without $\ln(aa')$, fall like $(k/a)^n$, $n\ge1$. This equals T29 (5).
+
+In the counterterm family $\Delta c_2$ drops out ($V[P_2]=H^2\partial^2$ annihilates $g$), and
+\begin{equation}
+\GtwR_{\rm ct}=\big[\Delta c_3+(8\Delta c_1-\Delta c_4)k^2/a^2\big]e^{-ik\eta}\qquad\text{(exact in $k$ and $a$).}
+\end{equation}
+The remaining local terms:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \PA's hidden terms contribute $h_3=\frac{161}{60}$ (V5) or $-\frac{277}{180}$ (V5b), plus falling terms.
+\item R2's $d_7S_7+d_9S_9$ give $\frac{25}{108}ik^3a^{-3}e^{-ik\eta}$, which falls.
+\item The printed artifacts ($\frac9{40}S_6$ of \PA; B VI row~11's $-\frac{37}{36}(S_7+4S_9)$, G09) fall.
+\end{itemize}
+
+The exact massive mode gives $d\ln|\Gtwu|/d(m^2/H^2)=-0.99955$ per unit $\ln a$ ($a=10^3\to10^6$) and $-0.999995$ ($10^5\to10^8$). A source $+\kap^2dH^4$ therefore gives $\Gtwu_1=dH^2\ln a$ with coefficient $1$. The characteristic exponent of the printed operator gives $\frac13$ (T29-1).
+
+\paragraph{(B) The exact-in-$k$ nonlocal source.} \tD\tC\ The E-route gives $S(\eta,k)$ as a function of $\eta$, $\GtwL(1+\eta)$, $\GtwL'(1+\eta)$ and elementary functions of $1+\eta$, with no $E_m$. It is regular at $\eta=0$ and singular only at the initial time. Hence $\GtwR_{\rm nl}=c_2(k)/a^2+\mathcal O(a^{-3})$ for every $k$, with
+\begin{align}
+c_2^{\rm X}&=2e^{ik}(\cos k+k\sin k+ik\cos k),\nonumber\\
+c_2^{\rm K}&=\tfrac12e^{ik}\big[10ik^3\GtwL-10k^2\GtwL'+15k^2(\cos k-i\sin k)-18(\cos k+k\sin k+ik\cos k)\big],
+\end{align}
+where $\GtwL=\GtwL(1,k)$ and $\GtwL'=\GtwL'(1,k)$. These equal T33's closed forms symbolically, and its numbers at $k=0.3,1,3,10$ to all 15 printed digits. As $k\to0$, $c_2\to-9$ (kinetic) and $+2$ (cross). These are T31's and G10's falling terms of the tables under \eqC{54}, an off-diagonal and hence representation-independent coefficient. At $k=0$, which is \eqC{54}, the source is elementary for all $a$, and $\mu$ drops out:
+\begin{equation}
+\GtwR^{(54)}_{\rm nl,K}=-\frac{9}{(a-1)^2},\qquad \GtwR^{(54)}_{\rm nl,X}=\frac{2(3a^2-10a+4)}{3(a-1)^4},\qquad
+\GtwR^{(54)}_{\rm nl}=-\frac{21a^2-34a+19}{3(a-1)^4}.
+\label{G12:R54}
+\end{equation}
+This equals T33's $k=0$ formula. It is singular like $(a-1)^{-4}$ at the initial time.
+
+\begin{resultbox}[(B5) The representation rule holds for all $a$]
+For every corrected table, the exact \eqC{54} source (G10 engine) minus the flat source of its sector, \eqref{G12:R54} (zero for Table I$'$), is a constant for all $a$ from $1.1$ to $10^5$, to $\le5\times10^{-33}$ relative, including the region of the initial-time singularity:
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+table & I$'$ V5 & I$'$ V5b & II$'$ R & II$'$ can. & III$'$ can. & III$'$ R3 & III$'$ R2\\
+constant $C_T$ & $\frac{161}{60}$ & $-\frac{277}{180}$ & $-\frac{265}6$ & $\frac52$ & $0$ & $0$ & $\frac{797}{72}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference between any representation and the flat one is therefore a pure contact constant, as T33 (3) found through $a^{-3}$. Under \eqC{54} each table therefore contributes $C_T$ plus its sector's flat source, which falls exactly; the complete nonlocal source is $\sum C_T+\GtwR^{(54)}_{\rm nl}(a)$. Pairing $C_T$ with the table's local $d_3$ (T31 (4)) gives:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item kinetic $\frac{265}6-\frac{265}6=-\frac52+\frac52=0$, as shift symmetry of the rescaled kinetic vertex requires;
+\item cross $-\frac53$ (R3, canonical, R2);
+\item \PA\ $\frac13$ (V5, V5b);
+\item plus the 4-point term $2$.
+\end{itemize}
+The total is $\GtwS=(4\pi)^2c_3+\frac23=(4\pi)^2\Delta c_3-\frac{2369}{60}$, independent of the booking.
+\end{resultbox}
+
+\paragraph{(C) The corrected late-time mode function.} \tD\tC\ \emph{Within \eqC{54}.} The source $\GtwS+\GtwR^{(54)}_{\rm nl}$ gives exactly
+\begin{equation}
+P=\frac{\GtwS}{c}\Big[\ln\frac a{a_0}-\frac{1-(a_0/a)^c}{c}\Big]+P_{\rm nl}(a),\qquad
+P_{\rm nl}(\infty)=\frac{19b^3\ln\frac{1+b}{b}-19b^2-b-2}{3c\,b^3},\quad b=a_0-1 .
+\end{equation}
+The nonlocal part has no growing term, and $P_{\rm nl}(\infty)\simeq-\frac{2}{3c}(a_0-1)^{-3}$: the constant is not defined for data at $\eta_i$. Hence $\Gtwu_1\to\GtwS\ln a+C$ ($c=1$) or $\frac13\GtwS\ln a+C$ ($c=3$).
+
+\emph{Full $k$.} The integral \eqref{G12:green} was evaluated at $a=10^2,\dots,10^6$ for $k=0.3,1,3$ and $a_0=1.25$, $1.67$.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item The decade differences of the nonlocal part shrink by a factor 10 per decade, which is a $1/a$ approach.
+\item Exact five-point fits $g\ln a+C+(c_1+c_2\ln a)/a+c_3'/a^2$ give $|g|\le8\times10^{-9}$ for the nonlocal part and $g=1\pm5\times10^{-8}$ for the unit local constant.
+\item The constant depends on $k$ and on $a_0$; for example, at $k=1$, $C(1.25)-C(1.67)=-20.01-46.24i$.
+\item At $k=10^{-3}$ and $10^{-4}$ the full-$k$ nonlocal part tends to the \eqC{54} solution linearly in $k$.
+\end{itemize}
+So keeping the full $k$ dependence changes only the constant and falling terms (T33 (5)), and \eqC{54} is exact for the secular term:
+\begin{equation*}
+\boxed{\begin{aligned}
+\Gtwu&\to\frac1{\sqrt{2k}}\Big\{1+\frac{\kap^2H^2}{2^4\pi^2}\Big(16\pi^2c_3+\frac23\Big)\ln a+\mathcal O(\kap^2H^2)\Big\}+\text{falling},\\
+u_{\rm CC}&=\frac{\Gtwu}a\to\frac1{\sqrt{2k}}\Big\{\frac1a+\frac{GH^2}{\pi}\Big(16\pi^2c_3+\frac23\Big)\frac{\ln a}{a}+\mathcal O\Big(\frac{GH^2}{a}\Big)\Big\}.
+\end{aligned}}
+\tag{C.56$''$, C.58$''$}
+\end{equation*}
+Resummed, $\Gtwu\propto a^{\nu-1/2}$ with $\nu=\sqrt{\frac14+\kap^2H^2[c_3+\frac2{3(4\pi)^2}]}$, i.e.\ $\delta m^2=-\kap^2H^4[c_3+\frac{2}{3(4\pi)^2}]$. Special cases:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $c_3=0$ (allowed, since $d_3$ has no pole): $\Gtwu/\Gtwu_0=1+\frac{2GH^2}{3\pi}\ln a$ and $\delta m^2=-\frac{2GH^4}{3\pi}$;
+\item no induced mass: $c_3=-\frac1{24\pi^2}$, and there is no $\ln a$ at all;
+\item in T28's booking: local $(16\pi^2\Delta c_3+2)\ln a$ plus nonlocal $-\frac{2489}{60}\ln a$; this split is representation dependent.
+\end{itemize}
+
+\paragraph{(D) How the printed versions fare.} \tD\tC\ The printed Totals with weights $(1,1,\frac1{12})$ give $A=-\frac{1201}{40}$ and $B=\frac{42827}{240}$. Rules \eqC{28}, \eqC{31} then reproduce the bracket of \eqC{56} exactly, but with outer sign $+$; \eqC{56} = \eqE{6} prints $-$ (T32-1). Of the rules \eqC{28}--\eqC{33}, only \eqC{31} fails for its own operator ($-\frac5{16}$, not $-\frac14$; T29-2). In the table, $\Gtwu=\Gtwu_0\{1+s\frac{\kap^2H^2}{\pi^2}[b_1a\ln a+b_2a]\}$:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.47\textwidth}rrr@{}}
+\toprule
+variant & $s$ & $b_1$ ($a\ln a$) & $b_2$ ($a$)\\
+\midrule
+\eqC{56} = \eqE{6} as printed & $-1$ & $-\frac{3603}{2^9\cdot15}$ & $\frac{50033}{2^{10}\cdot15}$\\
+printed Totals, rules (28)+(31) [the paper's step] & $+1$ & $-\frac{3603}{2^9\cdot15}$ & $\frac{50033}{2^{10}\cdot15}$\\
+printed Totals, 2017 weight $\frac1{144}$ & $+1$ & $-\frac{1129}{23040}$ & $\frac{29869}{46080}$\\
+printed Totals, exact rule for $c=3$ & $+1$ & $-\frac{3603}{2^9\cdot15}$ & $\frac{103669}{30720}$\\
+printed Totals, derived operator & $+1$ & $-\frac{3603}{2^8\cdot15}$ & $\frac{13409}{2^7\cdot15}$\\
+step Totals from the printed inputs (T31/G10), (28)+(31) & $+1$ & $-\frac1{2560}$ & $\frac{1731}{5120}$\\
+step Totals from the printed inputs, derived operator & $+1$ & $-\frac1{1280}$ & $\frac{433}{640}$\\
+\textbf{corrected inputs}, any representation, any $k$ & & $\mathbf0$ & $\mathbf0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item The printed $a\ln a$ coefficient is $1201$ times its step value from the printed inputs (T31-2 to T31-6).
+\item \eqC{58} = \eqE{7} is \eqC{56}/$a$ correctly transcribed, $GH^2[\frac{3603}{2^5\cdot15\pi}\ln a-\frac{50033}{2^6\cdot15\pi}]$, but its local term lacks the $1/\pi$ of \eqC{44}/$a$ (T32-2).
+\item \eqC{44} from its own inputs: with the derived operator, the printed local terms of \eqC{43} give non-falling sources $16\pi^2\Delta c_3$, $-\frac{33}4$, $\frac{11}2$, $2$ and $-12\ln a$, hence $\Gtwu_1=(16\pi^2\Delta c_3+\frac{45}4)\ln a-6\ln^2a$. Without the $-6\ln(aa')H^4$ term, which C drops, the result is $(16\pi^2\Delta c_3-\frac34)\ln a$. C prints $-(\Delta c_4-\frac34)\ln a$, i.e.\ the reversed sign (G11) and $\Delta c_4$ for $16\pi^2\Delta c_3$ (T29-3).
+\end{itemize}
+Summary of late-time behaviors:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{0.25\textwidth}p{0.25\textwidth}p{0.24\textwidth}@{}}
+\toprule
+& printed C v3 = Erratum & from its own inputs & corrected\\
+\midrule
+$\Gtwu_1$: $a\ln a$ & $+0.469\,\kap^2H^2/\pi^2$ & $-0.469\,\kap^2H^2/\pi^2$ & $0$\\
+$\Gtwu_1$: $a$ & $-3.257\,\kap^2H^2/\pi^2$ & $+3.257\,\kap^2H^2/\pi^2$ & $0$\\
+$\Gtwu_1$: $\ln a$ $[\frac{\kap^2H^2}{16\pi^2}]$ & $-(\Delta c_4-\frac34)$ & $16\pi^2\Delta c_3+\frac{45}4$ (local) & $16\pi^2c_3+\frac23$ (total)\\
+$\Gtwu_1$: $\ln^2a$ $[\frac{\kap^2H^2}{16\pi^2}]$ & $0$ & $-6$ & $0$\\
+$u_{\rm CC}$, leading & $+2.389\,GH^2\ln a$ & $-2.389\,GH^2\ln a$ & $\frac{GH^2}\pi(16\pi^2c_3+\frac23)\frac{\ln a}a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Does the late-time conclusion survive?}
+\label{G12:conclusion}
+
+\begin{discbox}[Verdict on the physics claim]
+\PC\ makes four claims:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item the abstract: a ``secular growth effect, proportional to a logarithm'';
+\item after \eqC{56}: $\Gtwu_{1}$ grows like $a\ln a$, dominates the local $\ln a$, and so the counterterm arbitrariness is negligible;
+\item after \eqC{58}: unlike the tree $1/a$, the corrected mode gains a secular growth;
+\item the Discussion: perturbation theory breaks down, and a stochastic resummation is needed.
+\end{itemize}
+\textbf{With the corrected inputs these do not survive.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The $a\ln a$ and $a$ coefficients of $\Gtwu_1$ are zero, in all seven representations, within \eqC{54} and at every $k$ (B5, C; T30--T33, G10). $u_{\rm CC}$ keeps redshifting: $u_{\rm CC}\propto a^{\nu-3/2}$ with $\nu-\frac12=\mathcal O(GH^2)$.
+\item The only secular term is the relative $\ln a$ of a de Sitter mass shift. Its coefficient $\frac{GH^2}\pi(16\pi^2c_3+\frac23)$ is set by the arbitrary finite counterterm $c_3$. The arbitrariness that C calls negligible is therefore the entire late-time effect.
+\item The \emph{sign} of the claim:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item printed \eqC{56}: $+$, i.e.\ growth;
+  \item from its own inputs: $-$ (T32-1);
+  \item corrected: no $a\ln a$ term. The surviving $\ln a$ has the sign of $16\pi^2c_3+\frac23$: $+$, an enhancement relative to the tree mode, in the minimal scheme $c_3=0$, and $0$ under the no-induced-mass condition.
+  \end{itemize}
+\item The relative correction $\frac{2}{3\pi}GH^2\ln a$ at $c_3=0$ resums into a power law, so no breakdown follows. The printed result itself breaks down after $N_*=19.6$ ($GH^2=10^{-10}$) or $23.9$ ($10^{-12}$) e-folds, not at $N\sim1/(GH^2)$ (T32-5, reproduced).
+\item The MMC comparison \eqC{59} stands (T32): the CC result differs from the MMC result only by the allowed mass counterterm.
+\end{itemize}
+The cause is entirely inherited. The printed $a\ln a$, $a$ come from:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item the $1/y$ and $\ln y/y$ tails of the printed kernels (T08-1/T12, T24, T26; T31-3, T31-6);
+\item the new errors in Tables VIII--X (T31-2 to T31-6);
+\item the operator and rules (T29-1, T29-2).
+\end{itemize}
+The corrected kernel \eqref{G12:kernel} is a polynomial in $(\eta,\eta')$ times $s^{-3}$, $s^{-4}$. Its retarded action on the on-shell tree mode reduces to initial-time boundary terms (B), which fall like $a^{-2}$ because of the $-a^{-2}$ in (C.27$'$).
+\end{discbox}
+
+\subsection{Erratum items 1--5}
+\label{G12:erratum}
+
+\tC\ With \eqC{40}--\eqC{42}, the renormalized coefficients of \eqC{43} are $\Delta c_1$, $\Delta c_2+(D-2)\Delta c_1$, $\Delta c_3$, $\Delta c_4$ and $2(D-2)\Delta c_1$. They contain no $d_i$, so item 1 cannot affect \eqC{44}, \eqC{56}, \eqC{58}. \eqE{6} is reproduced only with the Table III weight $\frac1{12}$ of item 3; $\frac1{144}$ gives a different bracket (Sec.~\ref{G12:results}, D).
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.06\textwidth}p{0.27\textwidth}p{0.20\textwidth}p{0.39\textwidth}@{}}
+\toprule
+item & content (\PE) & classification & evidence and remarks\\
+\midrule
+1 & $d_1$--$d_5$, \eqE{1}--\eqE{5} (= v3 \eqC{35}--\eqC{39}) & $d_1$, $d_5$ fixed-by-erratum; $d_2$, $d_3$, $d_4$ erratum-wrong & T28-1 to T28-4. No downstream effect: absorbed by $c_i=-d_i+\Delta c_i$ (shown above).\\
+2 & \eqC{56}, \eqC{58} $\to$ \eqE{6}, \eqE{7} (= v3) & erratum-wrong & The stated reason (item 1) is wrong: the change follows from item 3's weight (T32-3). Outer sign opposite to its own inputs (T32-1); the same $-1$ multiplies \eqC{44} (G11). Coefficients carry T29-1, T29-2, T31-2..6 and the inherited input errors; corrected value $[0,0]$ (G12). \eqE{7}: $\Delta c_4$ for $c_3$, constant $-\frac34$, no $1/\pi$ (T29-3, T32-2).\\
+3 & Appendix-A sentence; Table III header $\tilde{\tilde\kap}{}^2=\kap\tilde\kap$; Table III row 1 $\to0$ & fixed-by-erratum & T28-5 (weight $\frac1{12}$, G11); row 1: T26-3, T31-7. Not repaired: Table III's inherited content errors (T26-1, T26-2; G04, G06). The Table I half keeps $+\tilde\kap^2$, where the correct multiplier is $-4\tilde\kap^2$ (T04-1, T11-5); moot, since Table I$'=0$.\\
+4 & captions of Tables VIII, X: $(4\pi)^4$ & fixed-by-erratum & T31-11.\\
+5 & acknowledgment (ITU-BAP 39955) & fixed-by-erratum (non-technical) & Present in v3 (p.~8, read for G12).\\
+\midrule
+pre-amble & opening statement: the corrections leave the conclusion unaffected & true for the Erratum's own changes; false after complete correction & With item 3 the $a\ln a$ term keeps its printed sign. After correction it vanishes (G12-1).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Verdict}
+\label{G12:verdict}
+
+\begin{discbox}[G12 verdict]
+\textbf{Passed (ledger baseline).} The corrected self-mass, inserted into the corrected Schwinger--Keldysh mode equation, gives a late-time $\Gtwu$ and $u_{\rm CC}$ that are consistent end to end:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item the operator, the local responses and the coefficient $1$ of a constant source, the last confirmed by the exact massive mode;
+\item an independent exact-in-$k$ derivation of the nonlocal source;
+\item an all-$a$ identity between the flat representation and all seven table representations;
+\item the end-to-end solution at three values of $k$.
+\end{itemize}
+Within \eqC{54} and with the full $k$ dependence, the result is (C.56$''$, C.58$''$): no $a\ln a$, no $a$, and a counterterm-dependent mass-shift $\ln a$.
+
+\textbf{Printed.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \eqC{56} = \eqE{6} and \eqC{58} = \eqE{7} fail on every count: sign, rules, operator, Totals, inherited inputs. \eqC{44} fails in sign and counterterm, though it is absorbable.
+\item The late-time conclusion of \PC\ does not survive.
+\item Erratum item 2 is erratum-wrong; items 3--5 are fixed-by-erratum; item 1 is mixed and without consequence.
+\end{itemize}
+\textbf{Ledger.} Nothing is overturned. There are six refinements and one new entry (G12-1).
+\end{discbox}
+
+\subsection{Ledger: refinements and new entry}
+\label{G12:ledger}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{T31 (3), T30 (4) (refined; values unchanged).} The complete \eqC{54} sources of the corrected tables are exact for \emph{all} $a$, not only through $\mathcal O(a^{-2})$:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item kinetic $C_T-9/(a-1)^2$;
+  \item cross $C_T+2(3a^2-10a+4)/(3(a-1)^4)$;
+  \item \PA\ $C_T$;
+  \end{itemize}
+  with $C_T$ as in the table of Sec.~\ref{G12:results}.
+\item \textbf{T33 (2), (3) (confirmed by an independent route; extended).}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The E-route, the Bessel-continued Fourier transform and the numerical differentiation reproduce $S(\eta,k)$ and $c_2(k)$.
+  \item At $k=0$ the representation rule holds to all orders in $1/a$, including the initial-time singular terms, for all seven representations.
+  \end{itemize}
+\item \textbf{T33 (5), T32 (5), G10 remark (refined).} The constant $C(k)$ accompanying $\GtwS\ln a$ is not defined for data at $\eta_i$:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item under \eqC{54} it diverges like $-\frac23(a_0-1)^{-3}$;
+  \item at finite $k$ it depends on $a_0$, for example by $-20.0-46.2i$ between $a_0=1.25$ and $1.67$ at $k=1$;
+  \item the secular coefficient does not depend on $a_0$.
+  \end{itemize}
+  An initial-state correction is needed to fix $C(k)$, as \PC\ itself notes before \eqC{27}. The secular term is unaffected.
+\item \textbf{T32 (5) (confirmed end to end).} (C.56$''$) and (C.58$''$) follow from a direct solution of \eqC{26} at $k=0.3$, $1$, $3$ with the exact nonlocal source: growth coefficient $1\pm5\times10^{-8}$ per unit local constant, and $\le10^{-8}$ for the nonlocal part.
+\item \textbf{T29-3 with G11 (refined; classification absorbable unchanged).} From its own printed inputs the local chain is $(16\pi^2\Delta c_3+\frac{45}4)\ln a-6\ln^2a$, a fixed $\ln^2a$ that comes from the printed $-6\ln(aa')H^4$. C drops that term; G11's chain omits it. This is moot: the corrected local part has no $\ln(aa')$ (G08).
+\item \textbf{T29-1 (confirmed by a new route).} The exact massive mode fixes the coefficient $1$ (derived) against $\frac13$ (printed) independently of the particular-solution rules.
+\item \textbf{New entry G12-1} (owner G12; kind substantive, inherited).
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Item: \PC's late-time conclusion (abstract; text after \eqC{56}; Discussion after \eqC{58}), and the Erratum's opening statement that the conclusion is unaffected.
+  \item Corrected: there is no $a\ln a$ growth of $\Gtwu$ and no non-redshifting $\ln a$ in $u_{\rm CC}$. The only late-time effect is $\frac{GH^2}{\pi}(16\pi^2c_3+\frac23)\frac{\ln a}a$, an exactly resummable, counterterm-dependent mass shift. The counterterm arbitrariness is the whole effect, not negligible.
+  \item Cause: inherited (T08-1/T12, T24, T26, T29-1, T29-2, T31-2..6, T32-1). The statement adds no independent error.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Limits}
+\label{G12:limits}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The pairing of each table with its local $d_3$ is a ledger input; it uses the finite parts of the localized Totals of T11, T23 and T25, and G09. For the kinetic sector it is protected by shift symmetry, and G12 confirms the zero. The cross ($-\frac53$) and CC--CC ($\frac13$) values have no comparable symmetry check and were not re-derived by an independent dimensional-regularization computation. They fix only the $c_3=0$ value $\frac23$ of an arbitrary coefficient, and do not affect the absence of $a\ln a$, $a$ and $\ln^2a$.
+\item In the full-$k$ end-to-end check, only the $S_3$ part of the flat representation's local pairing is included. The omitted local terms are $(k/a)^n$ with $n\ge1$ (part A) and can change only the constant and falling terms.
+\item The numerical checks are at sample values: $(\eta,k)$ for B3, $k\in\{0.3,1,3,10\}$, and $a\le10^6$, or $10^8$ for the Hankel check. The all-$a$ identity of B5 was verified numerically, from the exact closed forms of both sides at 40 digits, at nine values of $a$ between $1.1$ and $10^5$ ($\le5\times10^{-33}$); it was not simplified symbolically.
+\item The physics conclusion is internal to the gauge and the dimensional-regularization scheme of Papers A--C. Gauge dependence of the late-time mass shift was not addressed.
+\end{itemize}
+
+\subsection{Code}
+\label{G12:code}
+\texttt{code/G12/} (run one at a time; outputs in \texttt{expected\_output/}):
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Helpers:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \texttt{g12\_flat.py}: E-route, $\GtwL$ closed form, Bessel transform, quadrature;
+  \item \texttt{g12\_local.py}: local structures and late-time rules;
+  \item unchanged copies of G10's engine and table transcription.
+  \end{itemize}
+\item \texttt{check\_G12a\_chain\_local.py} (part A, $\sim$2\,s).
+\item \texttt{check\_G12b\_fullk\_source.py} (part B, $\sim$45\,s).
+\item \texttt{check\_G12c\_endtoend.py} (part C, $\sim$12\,s).
+\item \texttt{check\_G12d\_printed\_erratum.py} (part D, $\sim$1\,s).
+\end{itemize}
+Each script ends with \texttt{ALL CHECKS PASSED}.

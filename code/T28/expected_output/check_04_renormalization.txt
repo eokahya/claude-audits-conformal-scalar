@@ -1,0 +1,29 @@
+--- (0) background identities ---
+  d_eta a = H a^2 : True
+  d^2 g = a^2 Box g + (D-2) H a d0 g : True
+  f Box^T h - (Box f) h = d0 J0 + dx J1 (transpose property): True
+--- (1) vertices of C (10) (coefficient of i kappa^2 delta^D, operator acting on delta) ---
+  c1:  Box^T a^2 Box  -  [a^2 Box^2 + (D-2) H^2 a^2 Box + 2(D-2) H a d0 Box]  = 0 : True
+  c2:  flat contraction gives H^2 d^2;  H^2 d^2 - B(133) H^2 a^2 Box = H**2*(2 - D)*Derivative(g(eta, x), eta)/eta
+  c3:  1/2 c3 kappa^2 H^4 a^2 phi^2 -> c3 H^4 a^2 (= B (134))
+  c4:  -1/2 c4 kappa^2 H^2 (grad phi)^2 -> c4 H^2 Lap (= B (136))
+--- (2) renormalized local structure with B (132)-(136) ---
+  Box2             general D: Delta_c1                          D=4: Delta_c1               printed (43): Delta_c1
+  H2Box            general D: D*Delta_c1 - 2*Delta_c1 + Delta_c2  D=4: 2*Delta_c1 + Delta_c2  printed (43): Delta_c2
+  H4               general D: Delta_c3                          D=4: Delta_c3               printed (43): Delta_c3
+  H2Lap_over_a2    general D: Delta_c4                          D=4: Delta_c4               printed (43): Delta_c4
+  H_over_a_d0Box   general D: 2*Delta_c1*(D - 2)                D=4: 4*Delta_c1             printed (43): 4*Delta_c1
+  vertices SUBTRACTED instead (c_i as in (40)-(41)):
+    Box2             -Delta_c1 + 2*d1
+    H2Box            -D*Delta_c1 + 2*Delta_c1 - Delta_c2 + 2*d2
+    H4               -Delta_c3 + 2*d3
+    H2Lap_over_a2    -Delta_c4 + 2*d4
+    H_over_a_d0Box   2*(D - 2)*(-Delta_c1 + 2*d1)
+--- (2b) literal C (10) c2 vertex (flat d^2): extra term i kappa^2 a^2 (D-2) c2 (H^3/a) d0 delta^D ---
+  Laurent of (D-2)(-d2 + (D-2) d1), printed C d_i: (128/9, 65909/1080, 202/9)
+  same with derived (closed-form) d_i:             (128/9, 47549/1080, -64/9)
+--- (3) relation (42) d5 = 2(D-2) d1 ---
+  derived (closed): d5 - 2(D-2) d1 = 0 ; Laurent (0, 0, 0)
+  derived (expansions): d5 - 2(D-2) d1 = 2*EulerGamma*(-D**2 + 5*D - 4)/(9*(D - 2)) ; Laurent (0, 0, 0)
+  printed C (35),(39): Laurent of d5 - 2(D-2) d1 = (0, 0, 0) ; exact difference = -EulerGamma*(D - 4)/3
+  printed B (166),(170) closed forms: d5 - 2(D-2) d1 = 0

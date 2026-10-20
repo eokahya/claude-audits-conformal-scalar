@@ -1,0 +1,55 @@
+Check 5(ii-a): adjoint rules for E7, E8 on test functions
+  adj(E7_LapBox) = {'E4_H2Lap': -D, 'E7_LapBox': 1, 'E8_Hainv_Lapd0': 2*D}
+  adj(E8_Hainv_Lapd0) = {'E4_H2Lap': 1, 'E8_Hainv_Lapd0': -1}
+Check 5(i)-(ii): images of the external operators on the local parts L0, L1, L2
+  alpha  on L0: {'E1': 1, 'E2': -(D - 4)*(D - 2)/2, 'E3': D**2*(D - 2)**2/16, 'E4': D*(D - 2), 'E5': 2*(D - 2), 'E6': -(D - 2)**3/2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  beta1  on L0: {'E2': 1, 'E3': D*(D - 2)/4, 'E6': D - 2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  beta1  on L1: {'E1': 1, 'E2': -(D - 4)*(D - 2)/2, 'E3': D**2*(D - 2)**2/16, 'E4': D*(D - 2), 'E5': 2*(D - 2), 'E6': -(D - 2)**3/2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  beta2  on L0: {'E2': 2, 'E3': (D**2 - 2*D - 4)/2, 'E6': 2*(D - 2)}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  beta2  on L1: {'E1': 2, 'E2': -D**2 + 6*D - 20, 'E3': (D**4 - 4*D**3 - 4*D**2 + 16*D + 32)/8, 'E4': 2*(D**2 - 2*D + 4), 'E5': 4*(D - 2), 'E6': -(D - 2)*(D**2 - 4*D + 16)}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma1 on L0: {'E3': 1}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma1 on L1: {'E2': 1, 'E3': D*(D - 2)/4, 'E6': D - 2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma1 on L2: {'E1': 1, 'E2': -(D - 4)*(D - 2)/2, 'E3': D**2*(D - 2)**2/16, 'E4': D*(D - 2), 'E5': 2*(D - 2), 'E6': -(D - 2)**3/2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma2 on L0: {'E3': 2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma2 on L1: {'E2': 2, 'E3': (D**2 - 2*D - 4)/2, 'E6': 2*(D - 2)}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma2 on L2: {'E1': 2, 'E2': -D**2 + 6*D - 20, 'E3': (D**4 - 4*D**3 - 4*D**2 + 16*D + 32)/8, 'E4': 2*(D**2 - 2*D + 4), 'E5': 4*(D - 2), 'E6': -(D - 2)*(D**2 - 4*D + 16)}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma3 on L0: {'E3': 4}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma3 on L1: {'E2': 4, 'E3': D**2 - 2*D - 2, 'E6': 4*(D - 2)}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  gamma3 on L2: {'E1': 4, 'E2': -2*(D**2 - 6*D + 14), 'E3': (D**4 - 4*D**3 + 8*D + 16)/4, 'E4': 4*(D**2 - 2*D + 2), 'E5': 8*(D - 2), 'E6': -2*(D - 2)*(D**2 - 4*D + 10)}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  delta  on L0: {'E4': (D**2 - 2*D - 4)/2, 'E7': 2, 'E8': 2*D}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  eps1   on L0: {'E4': 1}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  eps1   on L1: {'E4': D*(D - 2)/4, 'E7': 1, 'E8': D}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  eps2   on L0: {'E4': 2}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  eps2   on L1: {'E4': (D**2 - 2*D - 4)/2, 'E7': 2, 'E8': 2*D}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  eps3   on L0: {'E4': 4}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  eps3   on L1: {'E4': D**2 - 2*D - 2, 'E7': 4, 'E8': 4*D}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  zeta   on L0: {'E9': 1}
+           E5-2(D-2)E1=0  E6-(D-2)[E2-(D-2)E1]=0  E8-D*E7=0  -> symmetric
+  all images symmetric and obey (173) identically: True
+Check 5(iii): printed rows
+  V_Had0Box / IV_a2Box2 row alpha: Had0Box / a2Box2 = 2*(D - 2) ; 2(D-2) -> True
+  V_Had0Box / IV_a2Box2 row beta2: Had0Box / a2Box2 = 2*(D - 2) ; 2(D-2) -> True
+  IX_Had0Box / VIII_a2Box2 row beta2: Had0Box / a2Box2 = 2*(D - 2) ; 2(D-2) -> True
+  Table V row delta: (H a^-1 Lap d0)/(Lap Box) = -D ; required by symmetry: D
+  Table V row eps1: (H a^-1 Lap d0)/(Lap Box) = -D ; required by symmetry: D

@@ -1,0 +1,11 @@
+d_0 a == H a^2: True
+(115)/(148) printed, generic f, symbolic n, D: True
+(116)/(149) printed, generic f, symbolic n, D: True
+(150) printed, generic f, symbolic n, D: True
+lemma Box d0 f = d0 Box f + 2 H a Box f + (D-2) H^2 d0 f: True
+derived (115) coefficients equal printed: True
+derived (116) coefficients equal printed: True
+derived (150) coefficients equal printed: True
+numerical (115) at n=2.7, D=3.6: lhs = 1.27417323364680, rhs = 1.27417323364680, |diff| < 1e-25: True
+numerical (116) at n=2.7, D=3.6: lhs = -45.2327153568762, rhs = -45.2327153568762, |diff| < 1e-25: True
+numerical (150) at n=2.7, D=3.6: lhs = 0.382251970094040, rhs = 0.382251970094040, |diff| < 1e-25: True

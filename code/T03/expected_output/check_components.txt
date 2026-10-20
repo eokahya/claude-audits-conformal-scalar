@@ -1,0 +1,17 @@
+== (52)-(54): [^{mu nu} T^I_{lambda nu}] component by component ==
+  D=4: (52) True; (53) True; (54) True
+  D=5: (52) True; (53) True; (54) True
+  D=6: (52) True; (53) True; (54) True
+  D=7: (52) True; (53) True; (54) True
+== the ten terms: explicit components vs exact-D formulas of derived.py (units K H^2 a^2) ==
+  D=4: values [8, 20, -16, -32, 16, -8, -8, 64, -40, -16]
+        == derived.py exact-D formulas: True
+        == printed (59) values [8, 20, -16, -32, 16, -8, -8, 64, -40, -16]: True
+        literal primes of (21): [-8, -32, 16, -32, 16, -8, -8, 64, 64, 16]
+        bracket (59): placement of (15) -> 6;  literal primes -> 18
+  D=5: values [832/(9*sqrt(pi)), 3008/(9*sqrt(pi)), -448/(9*sqrt(pi)), -4160/(9*sqrt(pi)), 448/(9*sqrt(pi)), -832/(9*sqrt(pi)), -832/(9*sqrt(pi)), 2240/(9*sqrt(pi)), -1664/(9*sqrt(pi)), -448/(9*sqrt(pi))]
+        == derived.py exact-D formulas: True
+  D=6: values [249, 1174, -66, -1494, 66, -249, -249, 396, -316, -66]
+        == derived.py exact-D formulas: True
+  D=7: values [50944/(25*sqrt(pi)), 294208/(25*sqrt(pi)), -8192/(25*sqrt(pi)), -356608/(25*sqrt(pi)), 8192/(25*sqrt(pi)), -50944/(25*sqrt(pi)), -50944/(25*sqrt(pi)), 57344/(25*sqrt(pi)), -47744/(25*sqrt(pi)), -8192/(25*sqrt(pi))]
+        == derived.py exact-D formulas: True

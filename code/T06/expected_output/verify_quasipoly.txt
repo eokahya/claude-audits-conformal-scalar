@@ -1,0 +1,39 @@
+points: y0 = [47851/27300, 41779/8712, -8/75] (last one timelike)
+
+F = (y**2/3 + y + 1) exp(1/3 y),  A = (2 - y) exp(-5/7 y)
+  derived table                              residual == 0 (all D): True  expected True  OK
+  printed as printed                         residual == 0 (all D): False expected False OK
+  printed, primes restored only              residual == 0 (all D): False expected False OK
+  printed, beta1<->beta2 only                residual == 0 (all D): False expected False OK
+  printed, both corrections                  residual == 0 (all D): True  expected True  OK
+  both corrections, eps1 read 1/2(D-2)^2 D   residual == 0 (all D): False expected False OK   [point 1 residual = D*(D - 4)*(D - 2)*(2414709630280371325*D - 3628085758604681314)/234412738560000]
+  residual(primes only) == stated closed form       : True
+  residual(swap only) == stated closed form         : True
+  kernel element K[f] sums to zero                  : True
+  printed(corrected) - derived == K[f], row by row  : True  (rows that differ: ['gamma1', 'gamma2', 'eps1'])
+
+F = (1) exp(2/5 y),  A = (1) exp(3/4 y)
+  derived table                              residual == 0 (all D): True  expected True  OK
+  printed as printed                         residual == 0 (all D): False expected False OK
+  printed, primes restored only              residual == 0 (all D): False expected False OK
+  printed, beta1<->beta2 only                residual == 0 (all D): False expected False OK
+  printed, both corrections                  residual == 0 (all D): True  expected True  OK
+  both corrections, eps1 read 1/2(D-2)^2 D   residual == 0 (all D): False expected False OK   [point 1 residual = 74529*D*(D - 4)*(D - 2)*(11000*D + 45511)/518216864]
+  residual(primes only) == stated closed form       : True
+  residual(swap only) == stated closed form         : True
+  kernel element K[f] sums to zero                  : True
+  printed(corrected) - derived == K[f], row by row  : True  (rows that differ: ['gamma1', 'gamma2', 'eps1'])
+
+F = (y**3 - y/2) exp(-7/6 y),  A = (3*y**2 + 1) exp(1/9 y)
+  derived table                              residual == 0 (all D): True  expected True  OK
+  printed as printed                         residual == 0 (all D): False expected False OK
+  printed, primes restored only              residual == 0 (all D): False expected False OK
+  printed, beta1<->beta2 only                residual == 0 (all D): False expected False OK
+  printed, both corrections                  residual == 0 (all D): True  expected True  OK
+  both corrections, eps1 read 1/2(D-2)^2 D   residual == 0 (all D): False expected False OK   [point 1 residual = -D*(D - 4)*(D - 2)*(8466662373043551053724697616581973900*D - 27491497339992695042046150837719695463)/13970472372779687014375125000000000]
+  residual(primes only) == stated closed form       : True
+  residual(swap only) == stated closed form         : True
+  kernel element K[f] sums to zero                  : True
+  printed(corrected) - derived == K[f], row by row  : True  (rows that differ: ['gamma1', 'gamma2', 'eps1'])
+
+ALL AS EXPECTED: True

@@ -1,0 +1,31 @@
+W1. a0-dependence of the late-time constant C(k) (post-audit write-up check)
+    units: H = 1; u~1/u~0 in kappa^2 H^2/(4 pi)^2 = G H^2/pi; S_tot = 0; memory from a = 1; data at a0
+    complete source (task E, check_E3 part D): R_hat = -(19i/3) x + (-10 ln a + c) x^2 on top of the flat source
+
+  [ok]   stored G12c differences read for k = 0.3, 1, 3
+   k/H = 0.3:
+     flat representation + paired constant (G12c):  C(1.25) - C(1.667) = (-52.6196755 - 18.7122314j)
+  [ok]   k = 0.3: reproduces the stored G12c value (-52.61967549 - 18.71223143j)
+     complete source, c = 0:                         C(1.25) - C(1.667) = (-52.584303 - 19.0901833j)
+     complete source, c = -65/6:                     C(1.25) - C(1.667) = (-52.7167456 - 19.1186074j)
+     contact terms change the difference by (0.0353725 - 0.377952j) (c = 0) and (-0.0970701 - 0.406376j) (c = -65/6)
+   k/H = 1.0:
+     flat representation + paired constant (G12c):  C(1.25) - C(1.667) = (-20.0111133 - 46.240384j)
+  [ok]   k = 1.0: reproduces the stored G12c value (-20.01111328 - 46.24038395j)
+     complete source, c = 0:                         C(1.25) - C(1.667) = (-19.6133456 - 47.4205561j)
+     complete source, c = -65/6:                     C(1.25) - C(1.667) = (-20.6738132 - 48.3209834j)
+     contact terms change the difference by (0.397768 - 1.18017j) (c = 0) and (-0.6627 - 2.0806j) (c = -65/6)
+   k/H = 3.0:
+     flat representation + paired constant (G12c):  C(1.25) - C(1.667) = (21.4217756 + 17.0148373j)
+  [ok]   k = 3.0: reproduces the stored G12c value (21.42177566 + 17.01483732j)
+     complete source, c = 0:                         C(1.25) - C(1.667) = (23.619885 + 16.0986015j)
+     complete source, c = -65/6:                     C(1.25) - C(1.667) = (26.2855822 + 11.3491486j)
+     contact terms change the difference by (2.19811 - 0.916236j) (c = 0) and (4.86381 - 5.66569j) (c = -65/6)
+  [ok]   k = 1, a0 = 1.25, c = -65/6: complete constant (-22.145642 - 60.19833j) = stored make_figure value (-22.1456 - 60.1983j)
+
+   => The example of the findings list (Sec. 8.4; G12c), -20.0 - 46.2i at k = H, is the a0-dependence of the
+      flat-representation part with the paired constant.  With the falling contact terms of the complete source it is
+      (-19.6 - 47.4j) (c = 0) or (-20.7 - 48.3j) (c = -65/6).  The statement that C(k) depends on a0,
+      and every secular coefficient, are unchanged.
+
+W1: ALL CHECKS PASSED

@@ -1,0 +1,63 @@
+== Contact content of the null combinations (units i kappa^2 S_j/16pi^2, B/C sign) ==
+  A Table IV, V5             h = {S2: 31/60, S3: 161/60, S4: -37/90, S6: 31/30}
+                             symmetric: True; counterterm coordinates (c1 V[P1] + c2 V[P2] + c3 S3 + c4 S4): (0, 31/60, 161/60, -37/90)
+  A Table IV, V5b            h = {S2: -47/180, S3: -277/180, S4: 23/90, S6: -47/90}
+                             symmetric: True; counterterm coordinates (c1 V[P1] + c2 V[P2] + c3 S3 + c4 S4): (0, -47/180, -277/180, 23/90)
+  B VI: R - canonical        h = {S2: -277/12, S3: -140/3, S4: 151/6, S6: -277/6}
+                             symmetric: True; counterterm coordinates (c1 V[P1] + c2 V[P2] + c3 S3 + c4 S4): (0, -277/12, -140/3, 151/6)
+  B X: R3 - canonical        h = {}
+                             symmetric: True; counterterm coordinates (c1 V[P1] + c2 V[P2] + c3 S3 + c4 S4): (0, 0, 0, 0)
+  B X: R2 - R3               h = {S1: 55/432, S2: -185/432, S3: 797/72, S4: 217/216, S5: 55/108, S6: -295/216, S7: -25/216, S9: -25/54}
+                             symmetric: True; counterterm coordinates (c1 V[P1] + c2 V[P2] + c3 S3 + c4 S4): None
+
+(C1) A: S3 parts against T31 (4) (late-time constants of the null rows, independent SK engine)
+   h3(V5)  = 161/60   [T31: 161/60]                                                                     OK
+   h3(V5b) = -277/180 [T31: -277/180]                                                                   OK
+
+(C2) A: booking independence of L_T11 + L_hid (T11 local parts, B/C sign, finite, no poles)
+   S2: L_T11 + L_hid = 1/6 (V5) and 1/6 (V5b)                                                           OK
+   S3: L_T11 + L_hid = 1/3 (V5) and 1/3 (V5b)                                                           OK
+   S4: L_T11 + L_hid = -2/9 (V5) and -2/9 (V5b)                                                         OK
+   S6: L_T11 + L_hid = 1/3 (V5) and 1/3 (V5b)                                                           OK
+   K4 (CC-CC 3-point local kernel of Paper A at D = 4) = {S2: 1/6, S3: 1/3, S4: -2/9, S6: 1/3}
+   K4 = (1/6) V[P2] + (1/3) S3 - (2/9) S4, i.e. counterterm form (T11 classification)                   OK
+   no H^3 a d0 delta^4 independent of V[P2] (S6 = 2 S2), no S1, S5, S7, S8, S9                          OK
+
+(C3) B VI: R - canonical
+   S3 = -140/3 [T31 (4): canonical pairs with local d3 = -5/2, contact +140/3 relative to R]            OK
+   local part paired with the canonical Table VI (finite parts; poles and gamma terms as in T23 (5)): {S2: 3/4, S3: -5/2, S4: 3/2, S6: 21/2}
+   canonical pairing: d2 = 3/4, d3 = -5/2, d4 = 3/2, d6 = 21/2 (= 2 d2 + 9, the pole of d2 times (D-4)/(D-4)) OK
+   [R - canonical] is of counterterm form (symmetric, no S1, S5, S7, S8, S9)                            OK
+
+(C4) B X: representation differences against T25 local parts
+   R3 - canonical = 0 in all nine structures (T26 (2): canonical = R3 as distributions)                 OK
+   S1: [R2 - R3] = 55/432 ; T25: L_R3 - L_R2 = 55/432                                                   OK
+   S2: [R2 - R3] = -185/432 ; T25: L_R3 - L_R2 = -185/432                                               OK
+   S3: [R2 - R3] = 797/72 ; T25: L_R3 - L_R2 = 797/72                                                   OK
+   S4: [R2 - R3] = 217/216 ; T25: L_R3 - L_R2 = 217/216                                                 OK
+   S5: [R2 - R3] = 55/108 ; T25: L_R3 - L_R2 = 55/108                                                   OK
+   S6: [R2 - R3] = -295/216 ; T25: L_R3 - L_R2 = -295/216                                               OK
+   S7: [R2 - R3] = -25/216 ; T25: L_R3 - L_R2 = -25/216                                                 OK
+   S8: [R2 - R3] = 0 ; T25: L_R3 - L_R2 = 0                                                             OK
+   S9: [R2 - R3] = -25/54 ; T25: L_R3 - L_R2 = -25/54                                                   OK
+   S3 of [R2 - R3] = 797/72 [T31 (3): R2 constant 797/72, R3 0]                                         OK
+   R2 table carries -(25/216)(S7 + 4 S9): exactly cancels the R2 local d7 = 25/216, d9 = 25/54          OK
+   T25 (6): beta1 Box slot of R2 carries h3 = 8 = 4 units k/H^2 (canonical Box-on-1/x content)          OK
+
+(C5) Classification of the canonical contents
+   A V5         counterterm form: True  ln(aa') delta: none (no logarithm in any canonical coefficient; residues are log-free)
+   A V5b        counterterm form: True  ln(aa') delta: none (no logarithm in any canonical coefficient; residues are log-free)
+   VI R - can   counterterm form: True  ln(aa') delta: none (no logarithm in any canonical coefficient; residues are log-free)
+   X R3 - can   counterterm form: True  ln(aa') delta: none (no logarithm in any canonical coefficient; residues are log-free)
+   X R2 - R3    counterterm form: False ln(aa') delta: none (no logarithm in any canonical coefficient; residues are log-free)
+
+(C6) Totals for Paper C
+   Paper A complete local part (CC-CC 3-point K4 + 4-point): {S2: 1/6, S3: 7/3, S4: -2/9, S6: 1/3} -> counterterm coords (0, 1/6, 7/3, -2/9)
+   T28 (2) completed by A's L_hid (V5): [residue; finite] = {'S1': '[-1/3; 5/18]', 'S2': '[23/3; 229/9]', 'S3': '[0; 257/6]', 'S4': '[-38/3; -235/9]', 'S5': '[-4/3; 4/9]', 'S6': '[50/3; 529/9]'}
+   completed finite d6 = 2(f2 - 2 f1 - r1) + (r2 - 2 r1), i.e. d6 = (D-2)[d2 - (D-2) d1] still holds    OK
+   constant source of C (27) under (54), local d3 + late-time table constant (T31 values for the full tables):
+     A    : V5  -47/20 + 161/60 = 1/3 ; V5b 337/180 + -277/180 = 1/3
+   kinetic: rep R 265/6 + (-265/6) = 0 ; canonical (-5/2) + 5/2 = 0 ; difference of table constants = -140/3 = G09 S3 of [R - can] OK
+   cross: R2 (-917/72) + 797/72 = R3 (-5/3) + 0 ; difference of table constants = G09 S3 of [R2 - R3]   OK
+
+ALL CONTENT CHECKS PASSED: True

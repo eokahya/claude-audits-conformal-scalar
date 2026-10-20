@@ -1,0 +1,38 @@
+== commutation rules derived in explicit coordinates: (148)-type rule True, [d0, Box] rule True ==
+  alpha f_alpha local part (units U), cf. printed (151):
+      a^(2) Box^2                 : -D/((D - 2)*(D - 1))
+      a^(2) Box^1                 : D*H**2*(D - 4)/(2*(D - 1))
+      a^(1) d0 Box^1              : -2*D*H/(D - 1)
+      a^(2)                       : -D**3*H**4*(D - 2)/(16*(D - 1))
+      a^(0) Lap^1                 : -D**2*H**2/(D - 1)
+      a^(1) d0                    : D*H**3*(D - 2)**2/(2*(D - 1))
+  alpha vs printed (151) local part (with a^2 Box^2 without the misprinted H^2): diffs {(2, 0, 2, 0): 0, (2, 0, 1, 0): 0, (1, 1, 1, 0): 0, (0, 0, 0, 1): D*H**2*(-D - 1)/(D - 1), (1, 1, 0, 0): D**2*H**3*(D - 2)/(2*(D - 1)), (2, 0, 0, 0): H**4*(D**3*(2 - D)/16 - D + 1)/(D - 1)}; extra keys []
+  alpha vs printed Table III H^4 a^2     : derived - printed = 0
+  alpha vs printed Table IV a^2 Box^2    : derived - printed = 0
+  alpha vs printed Table IV H^2 a^2 Box  : derived - printed = 0
+  alpha vs printed Table V H^2 Lap       : derived - printed = -D*H**2*(D + 1)/(D - 1)
+  alpha vs printed Table V H a d0 Box    : derived - printed = 0
+  beta2 f_beta2 local part, printed Table XII: c2 = -(D-2)(D(D-4)-4)/512:
+      a^(2) Box^2                 : D/((D - 2)*(D - 1))
+      a^(2) Box^1                 : -H**2*(D**4 - 5*D**3 + 2*D**2 + 36*D - 8)/(4*(D - 2)*(D - 1))
+      a^(1) d0 Box^1              : 2*D*H/(D - 1)
+      a^(2)                       : -H**4*(D**2 - 4*D - 4)*(D**4 - 6*D**3 + 8*D**2 + 8*D - 8)/(16*(D - 2)*(D - 1))
+      a^(0) Lap^1                 : D*H**2*(D**2 - 2*D + 4)/((D - 2)*(D - 1))
+      a^(1) d0                    : -H**3*(D**4 - 5*D**3 + 6*D**2 + 28*D - 8)/(4*(D - 1))
+      vs printed Tables III-V entry for key (2, 0, 2, 0): derived - printed = 0
+      vs printed Tables III-V entry for key (2, 0, 1, 0): derived - printed = -H**2*(D**5 - 6*D**4 + 6*D**3 + 34*D**2 - 28*D + 8)/(2*(D - 2)*(D - 1)**2)
+      vs printed Tables III-V entry for key (2, 0, 0, 0): derived - printed = -H**4*(2*D**6 - 19*D**5 + 44*D**4 + 36*D**3 - 144*D**2 + 16*D + 64)/(16*(D - 2)*(D - 1))
+      vs printed Tables III-V entry for key (0, 0, 0, 1): derived - printed = 0
+      vs printed Tables III-V entry for key (1, 1, 1, 0): derived - printed = 0
+  beta2 f_beta2 local part, sign-flipped: c2 = +(D-2)(D(D-4)-4)/512:
+      a^(2) Box^2                 : D/((D - 2)*(D - 1))
+      a^(2) Box^1                 : H**2*(D**4 - 9*D**3 + 18*D**2 - 28*D - 8)/(4*(D - 2)*(D - 1))
+      a^(1) d0 Box^1              : 2*D*H/(D - 1)
+      a^(2)                       : H**4*(D**2 - 4*D - 4)*(D**4 - 4*D**3 + 8*D - 8)/(16*(D - 2)*(D - 1))
+      a^(0) Lap^1                 : D*H**2*(D**2 - 2*D + 4)/((D - 2)*(D - 1))
+      a^(1) d0                    : H**3*(D**4 - 9*D**3 + 14*D**2 - 20*D - 8)/(4*(D - 1))
+      vs printed Tables III-V entry for key (2, 0, 2, 0): derived - printed = 0
+      vs printed Tables III-V entry for key (2, 0, 1, 0): derived - printed = -D*H**2*(2*D**3 - 11*D**2 + 40*D - 16)/(2*(D - 2)*(D - 1)**2)
+      vs printed Tables III-V entry for key (2, 0, 0, 0): derived - printed = D*H**4*(D**2 - 6*D + 4)*(D**2 + 2*D - 4)/(16*(D - 2)*(D - 1))
+      vs printed Tables III-V entry for key (0, 0, 0, 1): derived - printed = 0
+      vs printed Tables III-V entry for key (1, 1, 1, 0): derived - printed = 0

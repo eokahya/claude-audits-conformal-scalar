@@ -1,0 +1,12 @@
+point eta = -13/10, eta' = -9/10, r = 1, H = 7/10: y = 28/39, direct kernel K = -34754.98209835093276516493
+   R2 (corrected, primary)              sum of rows - K = 0                                  exact zero: True
+   R3 (corrected)                       sum of rows - K = 0                                  exact zero: True
+   canonical (corrected)                sum of rows - K = 0                                  exact zero: True
+   R2 without the dropped f_zeta log    sum of rows - K = -147.090534914                     exact zero: False
+   printed B Table X                    sum of rows - K = -17086.5526611                     exact zero: False
+point eta = -7/10, eta' = -8/5, r = 3/2, H = 13/10: y = 9/7, direct kernel K = -1251.342656850729025467867
+   R2 (corrected, primary)              sum of rows - K = 0                                  exact zero: True
+   R3 (corrected)                       sum of rows - K = 0                                  exact zero: True
+   canonical (corrected)                sum of rows - K = 0                                  exact zero: True
+   R2 without the dropped f_zeta log    sum of rows - K = -120.597242659                     exact zero: False
+   printed B Table X                    sum of rows - K = -130.285390232                     exact zero: False

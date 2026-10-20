@@ -1,0 +1,35 @@
+K2b. GMPW local divergences versus the audit (T27)
+
+(i) Rebuild the local part of GMPW (99) from (41), (43), (46), (60), (81), (98)
+   X1 = d.d'[..]   : pole 0 A0 + -19/12 A1,  finite coefficient -85/12
+   X2 = grad.grad'  : pole 1 A0 + 3/2 A1,  finite coefficient 9/4
+  [ok]   (99) X1 pole: 0 A0 - 19/12 A1
+  [ok]   (99) X2 pole: A0 + 3/2 A1
+   finite local part (units kappa^2 H^2/(12 pi^2)): d^2: 139/24, Lap: -17/4, H^2 a^2: 1/2
+  [ok]   (99) finite part 139/24 d^2 - 17/4 Lap + 1/2 H^2 a^2 reproduced
+   by diagram, H^2 a^2 i delta^4 coefficient (units kappa^2 H^2/(16 pi^2)):
+      4-point (43)+(46)            2
+      kinetic aa (60) + MA (41)    0
+      cross ab+ba (81)             -5/3
+      CC-CC bb (98)                1/3
+
+(ii) Pole residues mapped to the audit basis S1..S6 (exactly in D, then D -> 4)
+   GMPW poles: alpha -> -1/3, beta -> 19/3, gamma -> 10, delta -> 0   (units kappa^2 K/(D-4))
+   d_j  GMPW         audit T27   
+   d1   -1/3         -1/3        
+   d2   23/3         23/3        
+   d3   0            0           
+   d4   -38/3        -38/3       
+   d5   -4/3         -4/3        
+   d6   50/3         50/3        
+  [ok]   GMPW pole residues equal the audit's corrected residues (T27) for all six structures
+  [ok]   symmetry relations d5 = 2(D-2) d1, d6 = (D-2)[d2 - (D-2) d1] hold for the GMPW residues (D = 4)
+  [ok]   no pole in the H^4 a^2 structure (GMPW delta = 0 + finite; audit d3 = (0; ...))
+
+   For reference, printed residues that are NOT reproduced by GMPW (audit ledger values; docs/12, Tables B and E):
+      B (167)-(169), first forms           d2, d3, d4 = -247/36, -211/9, 437/18   -> disagree with GMPW
+  [ok]   B (167)-(169), first forms differs from GMPW (as the audit found)
+      Erratum (2)-(4) = C v3 (36)-(38)     d2, d3, d4 = -70/9, -563/80, 4120/9   -> disagree with GMPW
+  [ok]   Erratum (2)-(4) = C v3 (36)-(38) differs from GMPW (as the audit found)
+
+K2b: ALL CHECKS PASSED

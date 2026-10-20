@@ -1,0 +1,25 @@
+== (1) recursions of the two towers ==
+  A: n=0 member of the z^(n-D/2+2) family equals the printed 2nd coefficient G(D/2+1)/(D/2-2): True
+  A non-analytic tower, all m>=1 (symbolic n): True
+  A analytic tower, all n>=1 (symbolic n):     True
+  A non-analytic, m=0 link c0 -> c1: True
+  A indicial: A_{1-D/2} = 0
+  A source: L0 acting on the z^1 term gives the constant 2**D*gamma(D/2 + 1/2)/(2*sqrt(pi)) ; (D-1)G(D-1)/G(D/2) - that = 0
+  A explicit orders m=0..6 (non-analytic), n=1..6 (analytic): True True
+  B: m=0 member of the family = F(y) coefficient G(D/2-1): True
+  B non-analytic, all m>=0 (symbolic): True
+  B analytic, all n>=0 (symbolic):     True
+  negative control (B series with the wrong mass D-3): recursion holds? False
+  B explicit orders 0..6: True True
+  C: m=0 member of the family -(2-D/2)G(D/2-2)/G(1) equals G(D/2-1): True
+  C non-analytic, all m (symbolic): True
+  C analytic, all n>=0 (symbolic):  True
+  C explicit orders 0..6: True True
+  F(y) alone in the B and C equations: (B_s - mu) for s=1-D/2: (D - 4)*(D - 2)/4  and  (D - 6)*(D - 4)/4  (nonzero for D != 4: the n=0 series terms are needed)
+== (2) first coefficient c0 of A(y) fixed by the recursion with the printed c1 ==
+  required c0 = gamma(D/2 - 1) ; equals A (48) Gamma(D/2-1): True ; equals KW07 printed Gamma(D/2-1)/(D/2-1): False
+== (3) numerical ODE residuals of the summed series (mpmath) ==
+  D=4.6, z=0.07:  A: -1.69e-28   B: -1.01e-28   C: -1.26e-29
+  D=4.6, z=0.21:  A: -4.73e-30   B: 6.31e-30   C: -9.47e-30
+  D=3.3, z=0.07:  A: -7.1e-30   B: -1.58e-29   C: -1.26e-29
+  D=3.3, z=0.21:  A: -7.89e-31   B: -2.37e-30   C: -2.37e-30

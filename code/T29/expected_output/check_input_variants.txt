@@ -1,0 +1,14 @@
+printed C (44) bracket: (Delta c4 - 3/4) ln a
+V0  printed inputs, c=1, L : 6*L**2 + L*(-Delta_c3hat - 45/4)
+V1  printed operator c=3, L: 2*L**2 + L*(-Delta_c3hat/3 - 13/12)
+V2  reading S, c=1          : 6*L**2 + L*(-Delta_c3hat - 14)
+V2  reading S, c=3          : 2*L**2 + L*(-Delta_c3hat/3 - 2)
+V2  reading R, c=1          : 6*L**2 + L*(-Delta_c3hat - 17/2)
+V2  reading R, c=3          : 2*L**2 + L*(-Delta_c3hat/3 - 1/6)
+V3  no -6 ln(aa') H^4, c=1  : L*(3/4 - Delta_c3hat)
+V3  no -6 ln(aa') H^4, c=3  : L*(1/4 - Delta_c3hat/3)
+V4  V3 + opposite sign, c=1: L*(Delta_c3hat - 3/4)   (printed structure with Delta c4 -> Delta_c3hat: True )
+V4  V3 + opposite sign, c=3: L*(Delta_c3hat/3 - 1/4)
+V5  ln(aa') terms via extra_local (general literal rule) = V0: True
+V5  example extra term eps ln^2(aa') H^4, c=1: -4*L**3/3 + 10*L**2 + L*(-Delta_c3hat - 77/4)
+runtime 1.9 s

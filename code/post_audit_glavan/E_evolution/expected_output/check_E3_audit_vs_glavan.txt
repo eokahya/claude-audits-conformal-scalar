@@ -1,0 +1,73 @@
+E3. The audit's corrected result in the corrected mode equation, and the comparison with GMPW (115)
+    units: R in kappa^2 u0(0,k) H^4/(4pi)^2, u~1/u~0 in kappa^2 H^2/(4pi)^2; H = 1; R = U Rhat, U = e^{ik/a}
+
+A. Input (3): the audit's corrected kernel (T27 (5)) with its local part
+   pairing of the constant source (ledger, c3 = 0): 4-point 2, kinetic 0, cross -5/3, CC-CC 1/3  ->  S_tot = (4 pi)^2 c3 + 2/3
+  [ok]   booking-independent regulated constant 2/3 (T31, T32, G10b, G12a)
+  [ok]   flat-representation nonlocal source: no a^0, a^-1 term through k^4 (falls like c2(k)/a^2 at every k; T33, G12b)
+  [ok]   c2(0) = -7 (T33, G12b)
+   corrected operator: (theta^2 + theta) P = S_tot  ->  u~1/u~0 -> 16*pi**2*La*c3 + 2*La/3
+   rescaled frame:  u~ -> (1/sqrt(2k)) e^{-ik eta} {1 + kappa^2 H^2 [c3 + 1/(24 pi^2)] ln a + kappa^2 C(k)}
+   physical frame:  u_CC -> (1/sqrt(2k)) {(1 + kappa^2 C(k))/a + (G H^2/pi)(16 pi^2 c3 + 2/3) ln(a)/a + ...}
+   resummed: nu = sqrt(1/4 + kappa^2 H^2 [c3 + 1/(24 pi^2)]), delta m^2 = -kappa^2 H^4 [c3 + 1/(24 pi^2)]
+  [ok]   no secular growth iff c3 = -1/(24 pi^2) (the no-induced-mass condition); Dc1, Dc2, Dc4 enter only C(k) and falling terms
+
+B. The audit's corrected tables minus the flat representation (T33 engine, imported read-only from code/T33)
+   T33 engine: all seven corrected representations through k^4, a^-4
+   Table I' [V5       ] Rhat(table - flat), n = 0..4: [161/60, 0, 37/90, 0, 0]
+   Table I' [V5b      ] Rhat(table - flat), n = 0..4: [-277/180, 0, -23/90, 0, 0]
+   Table II' [R        ] Rhat(table - flat), n = 0..4: [-265/6, -9*I, -10*La - 151/6, 0, 0]
+   Table II' [canonical] Rhat(table - flat), n = 0..4: [5/2, -9*I, -10*La, 0, 0]
+   Table III' [canonical] Rhat(table - flat), n = 0..4: [0, 8*I/3, 2/3, 0, 0]
+   Table III' [R3       ] Rhat(table - flat), n = 0..4: [0, 8*I/3, 2/3, 0, 0]
+   Table III' [R2       ] Rhat(table - flat), n = 0..4: [797/72, 8*I/3, 49/72, -25*I/108, 0]
+  [ok]   Table II' [R]: no (k/a)^3, (k/a)^4 contact term
+  [ok]   Table II' [canonical]: no (k/a)^3, (k/a)^4 contact term
+  [ok]   Table III' [canonical]: no (k/a)^3, (k/a)^4 contact term
+  [ok]   Table III' [R3]: no (k/a)^3, (k/a)^4 contact term
+  [ok]   Table I' [V5]: no (k/a)^3, (k/a)^4 contact term
+  [ok]   Table I' [V5b]: no (k/a)^3, (k/a)^4 contact term
+  [ok]   Table III' [R2]: (k/a)^3 term -25*I/108 = on-shell value of its non-counterterm content -(25/216)(S7 + 4 S9) (G09), which its paired local part (T25 d7, d9) cancels
+  [ok]   kinetic: (k/a) coefficient -9i in both representations
+  [ok]   cross: (k/a) coefficient 8i/3 in all three
+  [ok]   CC-CC: (k/a) coefficient 0 in both bookings
+  [ok]   (k/a)^2 ln a coefficient: -10 (kinetic), 0 (cross, CC-CC)
+  [ok]   kinetic R - canonical at (k/a)^2: -151/6 = on-shell value of G09's [R - canonical] S4 content 151/6
+
+C. GMPW's nonlocal terms minus the flat representation (same mu = H/2 reference)
+  [ok]   all off-diagonal coefficients a^-m k^n (m != n) through k^6, a^-6 are equal: the nonlocal parts agree
+   Rhat(GMPW nonlocal - flat), n = 0..6: [0, 0, 2*ell - 65/6, 0, 0, 0, 0]
+  [ok]   Rhat(GMPW nonlocal - flat) = (2 ell - 65/6) (k/a)^2 exactly: a single H^2 Lap-type contact term
+   numerically, max |Sigma_GMPW,nl - Sigma_flat + (65/6) k^2 U| over eta = -0.7..-0.001, k = 0.3, 1, 3: 4.15e-16
+  [ok]   the identity holds pointwise at these sample points, not only in the late-time series
+
+D. Complete sources, order by order in x = k/a (Rhat; audit in the representation II' canonical + III' canonical
+   + I' V5, whose renormalized local part is of counterterm form: on the tree mode S3 acts at x^0, S4 and V[P1]
+   at x^2, V[P2] not at all)
+   x^0: table constants {'II': 5/2, 'III': 0, 'I': 161/60}; paired local d3 {'II': -5/2, 'III': -5/3, 'I': -47/20}; 4-point 2; plus (4 pi)^2 c3
+  [ok]   table constant + paired local d3 per sector = kinetic 0, cross -5/3, CC-CC 1/3 (T31 (4), G09): x^0 total = S_tot
+   order  audit (3)                             GMPW (2)                          status
+   x^0    16*pi**2*c3 + 2/3                     -deltahat                         H^4 a^2 counterterm (c3 <-> delta_fin)
+   x^1    -19*I/3                               -19*I/3                           counterterm independent
+   x^2    -10*La - s4 + 97/90                   -10*La - gammahat - 65/6          ln a: counterterm independent; constant: H^2 Lap counterterm
+   x^3    0                                     0                                 counterterm independent
+   x^4    0                                     0                                 counterterm independent
+  [ok]   x^1: audit -9i + 8i/3 + 0 = -19i/3 = GMPW -19i/3 (from its beta ln(aa') term alone)
+  [ok]   x^2 ln a: audit -10 (kinetic table) = GMPW -10 (from its gamma ln(aa') term alone)
+  [ok]   x^3, x^4: 0 = 0
+   x^0: S_tot = -16 pi^2 delta_fin  <=>  c3 = -delta_fin - 1/(24*pi**2)   (bare: kappa^2 c3 = -delta, GMPW (114), K2a)
+  [ok]   identification c3 = -delta_fin - 1/(24 pi^2)
+   x^2 constant: matched by the free S4 constant, s4 = gammahat + 536/45 (mu = H/2; in general gh + 3 ell)
+   => the complete one-loop sources of (115) and of the audit differ only by the two counterterm structures that
+      act on the tree mode; the ln(aa') terms of (115) carry exactly the counterterm-independent contact content
+      of the audit's covariant tables relative to the flat representation.
+
+E. End-to-end: u~1/u~0 from the two complete sources with corresponding constants (k/H = 1, a0 = 1.25)
+   delta_fin = 0, gamma_fin = 0:  audit S_tot = 0, x^2 constant = -65/6;  max |F_GMPW - F_audit| = 1.24e-21;  growth coefficient (-1.27036e-8 - 3.296e-9j)
+  [ok]   delta_fin = 0, gamma_fin = 0: identical one-loop mode functions at a = 1e2..1e6
+  [ok]   delta_fin = 0, gamma_fin = 0: growth coefficient = S_tot = -16 pi^2 delta_fin = 0
+   delta_fin = -1/(24 pi^2), gamma_fin = 1/(16 pi^2):  audit S_tot = 2/3, x^2 constant = -71/6;  max |F_GMPW - F_audit| = 1.24e-21;  growth coefficient (0.666667 - 3.09623e-9j)
+  [ok]   delta_fin = -1/(24 pi^2), gamma_fin = 1/(16 pi^2): identical one-loop mode functions at a = 1e2..1e6
+  [ok]   delta_fin = -1/(24 pi^2), gamma_fin = 1/(16 pi^2): growth coefficient = S_tot = -16 pi^2 delta_fin = 2/3
+
+E3: ALL CHECKS PASSED

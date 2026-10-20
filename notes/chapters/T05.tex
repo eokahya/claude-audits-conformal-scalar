@@ -1,0 +1,516 @@
+% T05: Paper A -- derivative-extraction identities, Table V and the external operators
+\providecommand{\Tfiv}{\mathcal{T}}
+\providecommand{\TfivI}[2]{I^{#1}\!\left[#2\right]}
+\providecommand{\TfivDx}{\|\Delta\vec x\|}
+
+\section{T05: Paper A: derivative-extraction identities, Table V and the external operators}
+\label{sec:T05}
+
+\begin{resultbox}[Summary of findings (T05, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Sequential pass.} Two ledger entries change T05 inputs: T04-1 (the overall factor of \eqA{66} is $-4\tilde\kappa^2$, not $-\tilde\kappa^2$) and T04-2 ($C_{1c}$, $C_{3c}$ of \eqA{67}). With these inputs everything below was redone (Section~\ref{sec:T05:seq}).
+The only target that changes is the prefactor of \eqA{91}, which becomes $-4\tilde\kappa^2=-\xi^2\kappa^2$. That discrepancy is \emph{inherited from T04-1} and is not counted again here.
+The $f_X$ of \eqA{91} carry the corrected $C_{1c}$, $C_{3c}$. With them, the printed Totals of Tables IX, X, XI, XV and XIX are reproduced at their two leading orders. The $\nabla^4$ sector uses only $C_{2a}$ and $C_{2c}$, so it does not change.
+\item \textbf{Re-check against the full ledger (second sequential run).} The ledger now also contains T01--T03, T09, T10 and T13 entries. None of them touches an input of T05: the identities use only \eqA{33}, \eqA{61}, \eqA{62}, and \eqA{91} uses only \eqA{66}, \eqA{67}. T04-3 (trace placement in the middle bracket of \eqA{26}) is a convention with no effect on \eqA{66}. The printed items were re-read from pages rendered again, all scripts were re-run one at a time with byte-identical output, and no new error was found (Section~\ref{sec:T05:record}, items 12--14).
+\item \textbf{New in this pass: \eqA{74} holds as a distributional identity in dimensional regularization} (argued by hand, with the exponent bookkeeping checked in code; Section~\ref{sec:T05:distr}). The only contact terms are those of $\partial^4A$, $\partial^4B$, $\partial^4C$ on the left-hand side. They have at most two derivatives on $\delta^D$, they multiply $F(y)$, and so they vanish in dimensional regularization. The right-hand side has no contact terms for generic $D$. Tables~VI--VIII (T06--T08) therefore need no contact terms at the level of the identity.
+\end{itemize}
+\end{resultbox}
+
+\begin{resultbox}[Summary of findings (T05): identities and tables]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{\eqA{74}}, the new four-derivative extraction identity, was derived from the chain rule and repeated integration by parts in $y$. It is correct for all index choices, including the two symmetrized brackets with weights $2,2,1,2$ and $4,1,1$. The integration constants must be chosen consistently with integration by parts; an inconsistent choice does \emph{not} drop out.
+The verification pass re-proved its chain-rule content for an abstract $y(x,x')$ and re-checked it with exponential test functions at $D=3,6$, at spacelike and timelike points (Section~\ref{sec:T05:verify}).
+\item \textbf{\eqA{75}, \eqA{76}, \eqA{78}, \eqA{79}} are correct. The first two lines of \eqA{77} are correct.
+\item \textbf{\eqA{77}, last line: typo.} The coefficient printed as $8(D^2-1)$ must be $4(D^2-1)$. It contradicts the first line of \eqA{77}. The next step \eqA{78} and Table~V use the correct $4(D^2-1)$, so nothing downstream is affected.
+\item \textbf{Table V: label typo.} The row $I^4[FA^{(4)}]$ is labelled $\delta$. By \eqA{78} and \eqA{90} it belongs to $\zeta=\nabla^4$. Table~XIX, with $f_{\zeta(2a)}=I^4[FA^{(4)}]$, uses the correct operator. The printed Totals of Tables~XV and XIX are reproduced at their two leading orders only with the $\zeta$ assignment (Section~\ref{sec:T05:totals}). The other two rows ($\gamma_1$, $\epsilon_1$) are correct.
+\item \textbf{\eqA{80}--\eqA{90}} are consistent. Each operator has mass dimension $4$ and conformal weight $\lambda^{-4}$, and the redundancies $\gamma_3=2\gamma_1+\gamma_2$ and $\epsilon_3=2\epsilon_1+\epsilon_2$ hold.
+\item \textbf{Table XV, header.} The caption $\delta\equiv(a^2+a'^2)H^2\nabla^2\square$ has an extra $H^2$ compared with \eqA{86}. It would give mass dimension $6$. Typo. In the same header, $C_{1a}$ multiplies $f_{\delta(1c)}$, but by \eqA{66} the multiplier must be $C_{1c}$. This is also a typo: the printed Total has no $(1/y)^{D-2}$ term, which requires $C_{1c}$ in this slot (Section~\ref{sec:T05:totals}). The ledger already records this item inside T04-2 (owner T08); it is confirmed here and not counted again.
+\item \textbf{Table XIV, caption} (found in the verification pass). It prints $\gamma_3\equiv aa'(a+a)^2H^4$; by \eqA{85} it must be $(a+a')^2$. Typo.
+\item \textbf{\eqA{91}} has the same structure as \eqA{66}, and its prefactor is the one printed in \eqA{66}. With the corrected input, that prefactor is $-4\tilde\kappa^2$ (inherited, T04-1). The $\nabla^4$ sector ($C_{2a}$, $C_{2c}$ terms) maps exactly onto the $(2a)$, $(2c)$ entries of Tables~XII, XVI and XIX, and Table~XV correctly has no $(2a)$ entry. \textbf{Footnote 1} is correct.
+\item \textbf{New errors found in T05} (four typos, none with a numerical downstream effect): the last line of \eqA{77}, the Table~V row label, the Table~XV caption and the Table~XIV caption.
+\item None of the KW07 errors found by the prior audit enters here: KW07 \textup{(I.68)}, \textup{(I.70)}, \textup{(I.74)}--\textup{(I.78)} were confirmed there, and they are quoted correctly in \PA.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and scope}
+\label{sec:T05:goal}
+
+\paragraph{Targets \tP.}
+The targets are \eqA{68}--\eqA{73} and \eqA{79}, checked by citing the prior audit plus spot checks. Derived in full: \eqA{74}, \eqA{75}--\eqA{78} (including $8(D^2-1)$ versus $4(D^2-1)$ in \eqA{77}), Table~V with its row labels, and the definitions \eqA{80}--\eqA{90}, including the redundancies \eqA{85} and \eqA{89} and the caption of Table~XV. Also derived: the symbolic result \eqA{91} and footnote~1. The source is arXiv:1409.7753v2, pp.~9--10, 20, 23, 25 and 27.
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(I1)] \eqA{33}: $y(x;x')=aa'H^2\big[\|\vec x-\vec x'\|^2-(|\eta-\eta'|-i\delta)^2\big]$, with $a=-1/(H\eta)$ and $\partial_0a=Ha^2$.
+\item[(I2)] \eqA{61}: $\partial'_i=-\partial_i$ on functions of $\Delta\vec x$, $\nabla'^2=\nabla^2$. \eqA{62}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$.
+\item[(I3)] \eqA{63}--\eqA{66}: $i\Delta_{cf}=(aa')^{D/2-1}F(y)$; $i\Delta_{A,B,C}\to A,B,C(y)$; the seven structures of \eqA{66} with their overall factor and the coefficients \eqA{67}. \emph{Corrected inputs (sequential pass):} the overall factor is $-4\tilde\kappa^2$ (ledger T04-1), and $C_{1c}=2(D-1)^2/((D-3)(D-2))$, $C_{3c}=-2(D-1)/((D-3)(D-2))$ (ledger T04-2). $C_{1a}$, $C_{2a}$, $C_{3a}$, $C_b$, $C_{2c}$ are as printed. Following T02-2, the factor $(aa')^{D/2-1}$ sits on the scalar line only, and $F$, $A$, $B$, $C$ are functions of $y$.
+\item[(I4)] Prior audit (claude-audits-quantum-gravity, ch05, Task~11): KW07 \textup{(I.68)}, \textup{(I.70)} and \textup{(I.74)}--\textup{(I.78)} are verified. In \PA\ they are \eqA{68}, \eqA{69}, \eqA{79} and \eqA{70}--\eqA{73}.
+\end{itemize}
+\eqA{74}--\eqA{78}, Table~V and \eqA{91} were \emph{not} used as inputs.
+
+\paragraph{Conventions \tA.}
+(i) $y_\rho\equiv\partial y/\partial x^\rho$ and $y_{\alpha'}\equiv\partial y/\partial x'^\alpha$; several indices mean several derivatives, e.g.\ $y_{\rho\sigma\alpha'}$.
+(ii) Symmetrization has unit weight: $X_{(\rho\sigma)}=\frac12(X_{\rho\sigma}+X_{\sigma\rho})$. Only with this weight do the printed integer prefactors of \eqA{74} count each term once. \PA\ does not state the convention.
+(iii) All derivatives in this section are pointwise (naive); see Section~\ref{sec:T05:distr}.
+(iv) $I^n$ is an $n$-fold antiderivative in $y$, with constants chosen so that integration by parts, $I[fg']=fg-I[f'g]$, holds without boundary terms; see Section~\ref{sec:T05:const}.
+(v) Frame and sign (ledger T01-2c, T04): $-iM^2_{\rm 3pt}$ in \eqA{66} and \eqA{91} is the rescaled-frame kernel $-i\tilde M^2$ of $\tilde\phi=a^{D/2-1}\phi$, in the definition sign.
+
+% ===================================================================
+\subsection{Sequential pass: which inputs change, and what follows}
+\label{sec:T05:seq}
+\paragraph{Ledger entries that touch T05 \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item T04-1: the overall factor of \eqA{26}, repeated in \eqA{60}, \eqA{66} and \eqA{91}, is $-4\tilde\kappa^2=i\cdot i\cdot(2\tilde\kappa)^2=-\xi^2\kappa^2$, with $\xi=(D-2)/(4(D-1))$. This changes the input (I3).
+\item T04-2: $C_{1c}$ and $C_{3c}$ (values in (I3)). This changes the $C$-list that multiplies the $f_{X(s)}$ in \eqA{91}.
+\item T04-3 (trace placement), T02-2 (meaning of $i\Delta_{cf}$), T01-2c (frame): conventions only. No value used here changes.
+\end{itemize}
+None of the identities \eqA{68}--\eqA{79} has a ledger-affected input: they hold for arbitrary $f$, $F$, $A$, and they use only \eqA{33} and \eqA{61}.
+
+\paragraph{Redone with the corrected inputs \tD.}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item \eqA{68}--\eqA{79}, Table~V and \eqA{80}--\eqA{90} do not depend on the corrected items. Their derivations below are unchanged, and the four new typos found in them are new errors of this task.
+\item \eqA{91}. Summing the seven structures of \eqA{66}, with each rewritten as $\sum_XXf_{X(s)}$, gives
+\begin{equation*}
+-i\tilde M^2_{\rm 3pt}(x;x')=-4\tilde\kappa^2(aa')^{\frac D2-1}\Big\{\sum_{X\in\{\alpha,\beta_1,\beta_2,\gamma_1,\gamma_2,\gamma_3,\delta,\epsilon_1,\epsilon_2,\epsilon_3,\zeta\}}X\,f_X(y)\Big\},\qquad f_X=\sum_sC_sf_{X(s)},
+\tag{A.91$'$}
+\end{equation*}
+with $s\in\{1a,2a,3a,b,1c,2c,3c\}$ and the corrected $C_s$. The printed \eqA{91} has $-\tilde\kappa^2$. This is \textbf{inherited from T04-1}: \eqA{91} copies the factor of \eqA{66} correctly, and the step \eqA{66}$\to$\eqA{91} introduces no new error. Equivalently, one may keep $-\tilde\kappa^2$ and use $4C_s$.
+\item The $\nabla^4$ sector of \eqA{91} (Section~\ref{sec:T05:91}) contains only $C_{2a}$ and $C_{2c}$, so it is unchanged (\texttt{derived.py}, sequential block).
+\item The printed Tables IX--XIX list the $f_{X(s)}$ and Totals $f_X$ \emph{without} the overall factor. They are therefore not affected by T04-1. Their leading orders are reproduced with the corrected $C_{1c}$, $C_{3c}$ and not with the printed ones (Section~\ref{sec:T05:totals}, reading (i) $=$ corrected inputs). This independently supports T04-2: the appendix was computed with the correct coefficients.
+\item With the corrected $C$'s the flat relations $C_{1a}+C_{1c}=C_{2a}+C_{2c}=-[2(C_{3a}+C_{3c})-C_b]/2=-2(D-1)/(D-2)$ hold. With the printed ones the three sums are $-2D/(D-3)$, $-2(D-1)/(D-2)$ and $-(D-1)(2D-3)/((D-3)(D-2))$.
+\end{enumerate}
+
+% ===================================================================
+\subsection{The reused identities \eqA{68}--\eqA{73}, \eqA{79}}
+\label{sec:T05:reused}
+
+These are KW07's identities, verified in the prior audit (I4); they are not re-derived here. Two of them are rederived briefly below, because the spatial specialization depends on them.
+
+\paragraph{Mixed second derivatives of $y$ \tD.}
+From (I1), at spacelike separation and dropping $i\delta$:
+$\partial_0y=Ha\,y-2aa'H^2\Delta\eta$, $\partial'_0y=Ha'\,y+2aa'H^2\Delta\eta$, $\partial_iy=2aa'H^2\Delta x_i=-\partial'_iy$, with $\Delta x=x-x'$.
+Hence $\partial_i\partial'_jy=-2H^2aa'\eta_{ij}$, $\partial_0\partial'_jy=Ha\,\partial'_jy$ and $\partial_i\partial'_0y=Ha'\,\partial_iy$.
+For the last component, $\partial_0\partial'_0y=H^2aa'\big[2+y+2H(a-a')\Delta\eta\big]$. Using $H(a-a')\Delta\eta=H^2aa'\Delta\eta^2$ and $aa'H^2\Delta\eta^2=aa'H^2\TfivDx^2-y$, this becomes
+\begin{equation}
+\partial_0\partial'_0y=H^2aa'\big[2-y+2aa'H^2\TfivDx^2\big].
+\label{eq:T05:d00y}
+\end{equation}
+Inserting these into \eqA{69} gives \eqA{71}--\eqA{73} directly. \eqA{70} also needs \eqA{79}, which is derived next.
+
+\paragraph{\eqA{79} \tD.}
+By the chain rule, $\nabla\!\cdot\!\nabla'I^2[f]=f\,\partial_ky\,\partial'_ky+I[f]\,\partial_k\partial'_ky=-4H^4(aa')^2\TfivDx^2f-2(D-1)H^2aa'\,I[f]$. Dividing by $-4aa'H^2$:
+\begin{equation*}
+aa'H^2\TfivDx^2f(y)=-\tfrac12(D-1)I[f](y)-\frac{\nabla\!\cdot\!\nabla'}{4aa'H^2}I^2[f](y).
+\tag{A.79}
+\end{equation*}
+This agrees with the printed \eqA{79} and with KW07 \textup{(I.74)}. For later use, $\nabla\!\cdot\!\nabla'=-\nabla^2$ on functions of $\Delta\vec x$, by (I2).
+Applying \eqA{79} to $I[f'A']$ in the $2aa'H^2\TfivDx^2$ part of \eqref{eq:T05:d00y} reproduces \eqA{70} term by term.
+
+\paragraph{Status.}
+\eqA{68}--\eqA{73} and \eqA{79} are identical to KW07 \textup{(I.68)}, \textup{(I.70)}, \textup{(I.75)}--\textup{(I.78)} and \textup{(I.74)}. All seven were verified in the prior audit and spot-checked again here (Section~\ref{sec:T05:code}).
+
+% ===================================================================
+\subsection{Derivation of the four-derivative identity \eqA{74}}
+\label{sec:T05:74}
+
+\paragraph{Chain rule \tD.}
+For a function $G(y)$, apply $\partial'_\beta$, $\partial'_\alpha$, $\partial_\sigma$ and $\partial_\rho$ in turn:
+\begin{align*}
+\partial'_\alpha\partial'_\beta G&=G''y_{\alpha'}y_{\beta'}+G'y_{\alpha'\beta'},\\
+\partial_\sigma\partial'_\alpha\partial'_\beta G&=G'''y_\sigma y_{\alpha'}y_{\beta'}+G''\big(y_{\sigma\alpha'}y_{\beta'}+y_{\alpha'}y_{\sigma\beta'}+y_\sigma y_{\alpha'\beta'}\big)+G'y_{\sigma\alpha'\beta'},
+\end{align*}
+and finally
+\begin{equation}
+\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta G=G''''\,S_4+G'''\,S_3+G''\,S_2+G'\,S_1,
+\label{eq:T05:chain}
+\end{equation}
+with the four $y$-structures
+\begin{align*}
+S_4&=y_\rho y_\sigma y_{\alpha'}y_{\beta'},\qquad S_1=y_{\rho\sigma\alpha'\beta'},\\
+S_3&=y_{\rho\sigma}y_{\alpha'}y_{\beta'}+y_\rho y_\sigma y_{\alpha'\beta'}
+ +y_\rho y_{\sigma\alpha'}y_{\beta'}+y_\rho y_{\sigma\beta'}y_{\alpha'}+y_\sigma y_{\rho\alpha'}y_{\beta'}+y_\sigma y_{\rho\beta'}y_{\alpha'}\\
+&=4\,y_{(\rho}y_{\sigma)(\alpha'}y_{\beta')}+y_\rho y_\sigma y_{\alpha'\beta'}+y_{\alpha'}y_{\beta'}y_{\rho\sigma},\\
+S_2&=y_\rho y_{\sigma\alpha'\beta'}+y_\sigma y_{\rho\alpha'\beta'}+y_{\alpha'}y_{\beta'\rho\sigma}+y_{\beta'}y_{\alpha'\rho\sigma}
+ +y_{\rho\sigma}y_{\alpha'\beta'}+y_{\rho\alpha'}y_{\sigma\beta'}+y_{\rho\beta'}y_{\sigma\alpha'}\\
+&=2y_{(\rho}y_{\sigma)\alpha'\beta'}+2y_{(\alpha'}y_{\beta')\rho\sigma}+y_{\rho\sigma}y_{\alpha'\beta'}+2y_{\rho(\alpha'}y_{\beta')\sigma}.
+\end{align*}
+The term counts are $1$, $6$, $7$ and $1$. Since $\partial_\rho$ and $\partial_\sigma$ commute, the derivation order does not matter, and $S_2$, $S_3$ are symmetric in $\rho\sigma$ and in $\alpha\beta$.
+
+\paragraph{Integration by parts \tD.}
+The left-hand side of \eqA{74} is $F\,\partial^4A$, i.e.\ \eqref{eq:T05:chain} with $G=A$, multiplied by $F$. Take $G=I^4[FA'''']$ in \eqref{eq:T05:chain}. Its derivatives are $G^{(k)}=I^{4-k}[FA'''']$.
+Repeated integration by parts gives
+\begin{align*}
+I[FA'''']&=FA'''-I[F'A'''],\\
+I^2[FA'''']&=FA''-I[F'A'']-I^2[F'A'''],\\
+I^3[FA'''']&=FA'-I[F'A']-I^2[F'A'']-I^3[F'A'''].
+\end{align*}
+Subtracting \eqref{eq:T05:chain} for $G=I^4[FA'''']$ from $F\times$\eqref{eq:T05:chain} for $G=A$, the $S_4$ terms cancel. What remains is
+\begin{resultbox}
+\begin{multline*}
+F\,\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta A=\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta I^4[FA'''']
++S_1\big\{I[F'A']+I^2[F'A'']+I^3[F'A''']\big\}\\
++S_2\big\{I[F'A'']+I^2[F'A''']\big\}+S_3\,I[F'A'''] .\tag{A.74}
+\end{multline*}
+\end{resultbox}
+\noindent With $S_1$, $S_2$, $S_3$ written out, this is \eqA{74} exactly as printed, coefficient by coefficient: $\partial^4y\{\cdots\}$, then $(2,2,1,2)$ in the second line and $(4,1,1)$ in the third.
+
+\subsubsection{Integration constants}
+\label{sec:T05:const}
+In general, $\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta\,P_3(y)\neq0$ for a cubic polynomial $P_3$, because $y$ is not linear in $x$. So the freedom $I^4[FA'''']\to I^4[FA'''']+P_3$ is \emph{not} harmless by itself.
+By \eqref{eq:T05:chain}, applied to $P_3$ (where $P_3''''=0$), the identity survives the shift if the brackets shift by
+\begin{equation*}
+I[F'A''']\to I[F'A''']-P_3''',\quad
+\{I[F'A'']+I^2[F'A''']\}\to\{\cdots\}-P_3'',\quad
+\{I[F'A']+\dots\}\to\{\cdots\}-P_3'.
+\end{equation*}
+This is the same as requiring the three integration-by-parts relations above to hold exactly. Without the compensating shifts, a cubic shift makes the identity fail (\texttt{check\_74\_constants.py}).
+\eqA{68} leaves the constants implicit, as does KW07 \textup{(I.68)}; the prior audit noted the same requirement for KW07's identities. The convention under which \eqA{74} is valid is therefore (iv) of Section~\ref{sec:T05:goal}.
+For the power functions that occur in practice ($y^s$ with $D$-dependent, non-integer $s$), the natural antiderivative $I[y^s]=y^{s+1}/(s+1)$ satisfies (iv) automatically. Since $F\propto y^{1-D/2}$ by \eqA{63}, every integrand $F^{(j)}A^{(k)}$ that occurs is such a power for generic $D$, even though $A$, $B$, $C$ contain integer powers of $y$. The code checks use this choice (Section~\ref{sec:T05:code}).
+
+\subsubsection{Naive versus distributional derivatives (revised in the sequential pass)}
+\label{sec:T05:distr}
+The first draft verified \eqA{74} only as a naive (pointwise) identity and left the time components open. The sequential pass settles the question within dimensional regularization. The argument is analytic, by hand; its exponent bookkeeping is checked by \texttt{check\_seq\_distributional.py}. No numerical test of contact terms was made.
+
+\paragraph{Setting \tA.}
+Near coincidence, $y=aa'H^2\Delta x^2$ with the Feynman prescription $\Delta x^2+i0$, and $a$, $a'$ are smooth. Every function in \eqA{74} is a sum of terms $(\text{smooth})\times(\Delta x^2+i0)^\lambda$:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $F$: $\lambda=1-\frac D2$ (\eqA{63});
+\item $A$, $B$, $C$: a $D$-tower with $\lambda=1-\frac D2+n$, $n\ge0$, and an analytic tower with $\lambda=m\in\mathbb N$ (\eqA{48}--\eqA{50}). The $k\ln(aa')$ term of $i\Delta_A$ is annihilated by every structure of \eqA{66} (T04);
+\item $I^4[FX'''']$: $\lambda=2-D+n$ (from the $D$-tower) or $\lambda=1-\frac D2+m$ with $m\ge4$ (from the analytic tower; $m<4$ gives zero).
+\end{itemize}
+\paragraph{Fact used \tP.}
+(Gel'fand--Shilov.) $(\Delta x^2+i0)^\lambda$ is an analytic family of distributions whose only poles are at $\lambda=-\frac D2-k$, $k=0,1,2,\ldots$. Its distributional derivatives are the analytic continuation of the naive ones. A contact term ($\delta^D$ or a derivative of it) can arise in $\partial^j$ only if an intermediate exponent $\lambda-j$ lies on this pole set identically in $D$.
+
+\paragraph{Argument \tD.}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item \emph{Right-hand side.} For $\lambda=2-D+n$ or $1-\frac D2+m$ ($m\ge4$) and $j\le4$, $\lambda-j+\frac D2$ depends on $D$ or is a positive integer. So for generic $D$ the outer derivatives in $\partial_\rho\partial_\sigma\partial'_\alpha\partial'_\beta I^4[FA'''']$ produce no contact term. The remaining terms are products of $y$-derivatives with functions; no derivative acts on them.
+\item \emph{Left-hand side.} For the $D$-tower of $X$, the exponent $\lambda-j$ lies on the pole set when $j\ge n+1$. Counting dimensions, a contact term at step $j$ carries $j-2-2n$ derivatives of $\delta^D$. The possible cases are $(n,j)=(0,2)$, $(0,3)$, $(0,4)$ and $(1,4)$, with at most two derivatives on $\delta^D$. The case $(0,2)$ is the propagator equation. These contact terms multiply $F$.
+\item \emph{$F\times$ contact terms.} $F\propto|\Delta x|^{2-D}$ is $C^2$ at coincidence, with vanishing value and vanishing first two derivatives, when $\mathrm{Re}\,D<0$. There, $F\,\partial^{\le2}\delta^D=0$. Both sides are meromorphic in $D$, so the left-hand side equals $F$ times the naive $\partial^4X$ for all $D$, as a dimensionally regulated distribution.
+\item Both sides of \eqA{74} are analytic families of distributions in $D$ that coincide for $x\neq x'$ (the naive identity) and contain no contact terms. Hence they coincide as distributions in dimensional regularization, for every index choice, including time components.
+\end{enumerate}
+\paragraph{Consequences.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item For the spatial case of Table~V, spatial derivatives never act on the $|\Delta\eta|$ of the $i\delta$ term, so naive and distributional readings coincide anyway.
+\item For Tables~VI--VIII (T06--T08) no contact terms have to be added at the level of \eqA{74}, provided the outer derivatives are later applied by analytic continuation in $D$, which is what \eqA{105}--\eqA{114} do.
+\item This agrees with T04 (corrected output (4)): the contact terms of the structures acting on $A$, $B$, $C$ multiply $F$ and vanish.
+\item Whether the paper's $D\to4$ evaluation of the $f_X$ (integration constants, logarithms) is consistent is not decided by this argument. That belongs to T06--T12.
+\end{itemize}
+
+% ===================================================================
+\subsection{Spatial specialization: \eqA{75}--\eqA{78}}
+\label{sec:T05:spatial}
+
+\paragraph{\eqA{75} \tD.}
+Set $\rho=\sigma=i$ and $\alpha=\beta=j$ and sum. Then $\partial_i\partial_i\partial'_j\partial'_j=\nabla^2\nabla'^2=\nabla^4$ by (I2). The result is \eqA{75}, i.e.\ \eqA{74} with these indices.
+
+\paragraph{\eqA{76} \tD.}
+From (I1), with $a$, $a'$ and $\Delta\eta$ independent of $\vec x$ and $\vec x'$:
+\begin{equation*}
+y_i=2H^2aa'\Delta x_i,\quad y_{j'}=-2H^2aa'\Delta x_j,\quad y_{ij}=y_{i'j'}=2H^2aa'\eta_{ij},\quad y_{ij'}=-2H^2aa'\eta_{ij},
+\end{equation*}
+so $y_{ii}=y_{j'j'}=2H^2aa'(D-1)$. All third and fourth spatial derivatives vanish. This agrees with \eqA{76}.
+
+\paragraph{Contractions \tD.}
+$S_1=0$, and the first two terms of the compact form of $S_2$ vanish (they contain third derivatives). For the remaining terms:
+\begin{align*}
+S_2&\to y_{ii}\,y_{j'j'}+2\,y_{ij'}y_{j'i}=\big[2H^2aa'(D-1)\big]^2+2\big[2H^2aa'\big]^2(D-1)\\
+&=4(D-1)(D+1)\,(H^2aa')^2,\\
+S_3&\to 4\,y_iy_{ij'}y_{j'}+y_iy_i\,y_{j'j'}+y_{j'}y_{j'}\,y_{ii}\\
+&=\big[2H^2aa'\big]^3\TfivDx^2\big\{4+2(D-1)\big\}=16(D+1)(H^2aa')^3\TfivDx^2 .
+\end{align*}
+The sign of the first term of $S_3$ is $(+)(-)(-)=+$. Therefore
+\begin{multline*}
+F\nabla^4A=\nabla^4I^4[FA'''']+4(D^2-1)H^4(aa')^2\big\{I[F'A'']+I^2[F'A''']\big\}\\
++16(D+1)(H^2aa')^3\TfivDx^2\,I[F'A'''] .
+\tag{A.77$'$}
+\end{multline*}
+
+\begin{discbox}[\eqA{77}: coefficient of the last line]
+The first line of the printed \eqA{77}, $\big[2H^2aa'(D-1)\big]^2+2\big[2H^2aa'\big]^2(D-1)$, equals our $S_2$ and evaluates to $4(D^2-1)(H^2aa')^2$. The last line prints $8(D^2-1)\big[H^2aa'\big]^2$, which is twice that.
+The second line and its value $16(D+1)$ agree with ours.
+\eqA{78} can be obtained only from $4(D^2-1)$. If $8(D^2-1)$ were used, the $\gamma_1$ row would be $8(D^2-1)I[F'A'']$, not the printed $4(D^2-1)(I[F'A'']-I^2[F'A'''])$.
+\textbf{Classification: typo}, confined to the last line of \eqA{77}. No downstream effect.
+\end{discbox}
+
+\paragraph{\eqA{78} \tD.}
+Apply \eqA{79} to $f=I[F'A''']$, using $\nabla\!\cdot\!\nabla'=-\nabla^2$:
+\begin{align*}
+&16(D+1)(H^2aa')^2\big[aa'H^2\TfivDx^2\,I[F'A''']\big]\\
+&\quad=16(D+1)(H^2aa')^2\Big[-\tfrac12(D-1)I^2[F'A''']+\frac{\nabla^2}{4aa'H^2}I^3[F'A''']\Big]\\
+&\quad=-8(D^2-1)H^4(aa')^2I^2[F'A''']+4(D+1)H^2aa'\nabla^2I^3[F'A'''] .
+\end{align*}
+The spatial $\nabla^2$ commutes with $aa'$. Adding the middle term of \eqA{77$'$}:
+\begin{resultbox}
+\begin{multline*}
+F\nabla^4A=\nabla^4I^4[FA'''']+4(D^2-1)H^4(aa')^2\big\{I[F'A'']-I^2[F'A''']\big\}\\
++4(D+1)H^2aa'\,\nabla^2I^3[F'A'''] .
+\tag{A.78}
+\end{multline*}
+\end{resultbox}
+\noindent This is identical to the printed \eqA{78}.
+
+% ===================================================================
+\subsection{Table V and the external operators \eqA{80}--\eqA{90}}
+\label{sec:T05:ops}
+
+\paragraph{Operator form \tD.}
+\eqA{78} reads $F\nabla^4A=\zeta\,f_\zeta+\gamma_1f_{\gamma_1}+\epsilon_1f_{\epsilon_1}$, with $\zeta=\nabla^4$ \eqA{90}, $\gamma_1=(aa')^2H^4$ \eqA{83} and $\epsilon_1=aa'H^2\nabla^2$ \eqA{87}, and
+\begin{equation*}
+f_\zeta=I^4[FA^{(4)}],\qquad f_{\gamma_1}=4(D^2-1)\big(I[F'A'']-I^2[F'A^{(3)}]\big),\qquad f_{\epsilon_1}=4(D+1)I^3[F'A^{(3)}].
+\tag{Table V$'$}
+\end{equation*}
+The printed Table~V has the same three functions. Its rows are labelled $\gamma_1$, $\epsilon_1$ and $\delta$.
+
+\begin{discbox}[Table V: the $\delta$ row]
+By \eqA{86}, $\delta\equiv(a^2+a'^2)\nabla^2\square$. This operator contains $\square$ and the factor $a^2+a'^2$, and neither occurs in \eqA{78}.
+The function $I^4[FA^{(4)}]$ multiplies $\nabla^4=\zeta$.
+Table~XIX lists $f_{\zeta(2a)}=I^4[FA^{(4)}]$ and $f_{\zeta(2c)}=I^4[FC^{(4)}]$. Table~XV ($\delta$) has no $(2a)$ or $(2c)$ entry. The coefficient tables were therefore assembled with the correct operator.
+The printed Totals confirm this quantitatively (Section~\ref{sec:T05:totals}). With the $(2a)$, $(2c)$ terms under $\zeta$, the $(1/y)^{D-2}$ and $1/y$ orders of $f_\zeta$ and $f_\delta$ match the printed Totals $0$ and $H^4/(32\pi^4y)$. Placed under $\delta$, as the label says, they spoil both.
+\textbf{Classification: typo} (row label). No downstream effect.
+\end{discbox}
+
+\paragraph{The operators \tD.}
+$\square$ in \eqA{62} follows from \eqA{31}: with $\sqrt{-\hat g}=a^D$ and $\hat g^{\mu\nu}=a^{-2}\eta^{\mu\nu}$,
+$a^{-D}\partial_0(-a^{D-2}\partial_0)=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0$ (checked symbolically).
+Under $\eta\to\lambda\eta$, $\vec x\to\lambda\vec x$ (so $a\to a/\lambda$), $\square$ is invariant, and $y$ is invariant.
+Count mass dimension as $[H]=[\nabla]=1$, $[\square]=2$, $[a]=0$. Count conformal weight as $a\sim\nabla\sim\lambda^{-1}$, $H,\square\sim\lambda^0$.
+\begin{center}
+\small
+\begin{tabular}{lcccccccccccc}
+\toprule
+ & $\alpha$ & $\beta_1$ & $\beta_2$ & $\gamma_1$ & $\gamma_2$ & $\gamma_3$ & $\delta$ & $\epsilon_1$ & $\epsilon_2$ & $\epsilon_3$ & $\zeta$ & Table XV caption\\
+\midrule
+mass dim. & 4&4&4&4&4&4&4&4&4&4&4& \textbf{6}\\
+weight & $-4$&$-4$&$-4$&$-4$&$-4$&$-4$&$-4$&$-4$&$-4$&$-4$&$-4$&$-4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$F\nabla^4A$ itself has dimension $4+[F]+[A]$ and weight $\lambda^{-4}$, since $F$ and $A$ depend on $y$ only. All eleven operators \eqA{80}--\eqA{90} are therefore admissible, and the $f_X$ all carry the dimension of $FA$.
+Expanding $(a+a')^2=a^2+a'^2+2aa'$ gives
+\begin{equation*}
+\gamma_3=aa'(a+a')^2H^4=2\gamma_1+\gamma_2,\qquad \epsilon_3=(a+a')^2H^2\nabla^2=2\epsilon_1+\epsilon_2,
+\tag{A.85, A.89}
+\end{equation*}
+as printed. Only nine of the eleven operators are independent, so the $f_X$ in \eqA{91} are not unique. Rows of Tables~X--XVIII can be compared only modulo $(\gamma_3,\epsilon_3)\to(2\gamma_1+\gamma_2,\,2\epsilon_1+\epsilon_2)$.
+
+\begin{discbox}[Caption of Table XV]
+The caption reads $\delta\equiv(a^2+a'^2)H^2\nabla^2\square$. Compared with \eqA{86} it has an extra $H^2$, which gives mass dimension $6$ instead of $4$.
+The printed total $f_\delta=H^4/(32\pi^4y)$ has the dimension of $FA$ (each factor $\propto H^{D-2}=H^2$ at $D=4$), which matches \eqA{86} and not the caption.
+\textbf{Classification: typo.}
+The first row of the same table also writes $C_{1a}f_{\delta(1c)}$. By the definition \eqA{66}, the $(1c)$ structure carries $C_{1c}$ (Tables XVII, XVIII and XIX use $C_{1c}$).
+The verification pass checked which coefficient the printed Total used (Section~\ref{sec:T05:totals}). The Total has no $(1/y)^{D-2}$ term. The derived $(1/y)^{D-2}$ coefficient vanishes identically in $D$ with $C_{1c}$ in this slot, using the $C_{1c}$, $C_{3c}$ with which the Totals of Tables IX--XI were computed. With $C_{1a}$ it is $(D+2)(D+4)(3D-5)/[128(D-3)(D-2)(D+1)]$ in units of $H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$. It is nonzero also with the printed \eqA{67} values, whichever coefficient fills the slot.
+\textbf{Classification: typo} (header only; the printed Total is consistent with $C_{1c}$).
+\end{discbox}
+
+\begin{discbox}[Caption of Table XIV (verification pass)]
+The caption reads $\gamma_3\equiv aa'(a+a)^2H^4$. By \eqA{85}, $\gamma_3=aa'(a+a')^2H^4$; the printed caption differs from it by $H^4aa'(a-a')(3a+a')$.
+The caption is the only place where $(a+a)^2$ appears; the entries of the table are labelled $f_{\gamma_3(\cdot)}$ and do not depend on how $\gamma_3$ is written. \textbf{Classification: typo} (missing prime; no effect on the entries).
+\end{discbox}
+
+% ===================================================================
+\subsection{The symbolic result \eqA{91} and footnote 1}
+\label{sec:T05:91}
+
+\paragraph{\eqA{91} \tD\ (partial).}
+\eqA{66} has the prefactor $-\tilde\kappa^2(aa')^{D/2-1}$ as printed, and $-4\tilde\kappa^2(aa')^{D/2-1}$ with the corrected input (T04-1). Each of its seven structures is rewritten as $\sum_X X\,f_{X(\cdot)}$, with the eleven operators of \eqA{80}--\eqA{90} acting on functions of $y$. This gives \eqA{91} with the same prefactor as \eqA{66} and $f_X=\sum_{s}C_sf_{X(s)}$. The corrected form is \eqA{91$'$} of Section~\ref{sec:T05:seq}.
+In this task the $\nabla^4$ sector ($s=2a$, $2c$) was derived:
+\begin{multline*}
+F\nabla^4(C_{2a}A+C_{2c}C)=\zeta\big(C_{2a}I^4[FA^{(4)}]+C_{2c}I^4[FC^{(4)}]\big)
++\gamma_1\,4(D^2-1)\big(C_{2a}\{\cdots\}_A+C_{2c}\{\cdots\}_C\big)\\
++\epsilon_1\,4(D+1)\big(C_{2a}I^3[F'A^{(3)}]+C_{2c}I^3[F'C^{(3)}]\big),
+\end{multline*}
+\noindent with $\{\cdots\}_A=I[F'A'']-I^2[F'A^{(3)}]$. It agrees with the $(2a)$ and $(2c)$ entries of Tables~XII ($\gamma_1$), XVI ($\epsilon_1$) and XIX ($\zeta$). No other table has a $(2a)$ or $(2c)$ entry, consistent with \eqA{78}.
+For the operators $\alpha$, $\beta_{1,2}$ and $\delta$, which contain $\square$, \eqA{80}--\eqA{86} are read as the $a$-factor multiplying \emph{after} $\square$ has acted on $f(y)$ \tA. \PA\ does not state this ordering. It is irrelevant for the $\nabla^4$ sector. The other six structures of \eqA{66} (Tables VI--VIII) are not covered by this task.
+
+\paragraph{Footnote 1 \tD.}
+At coincidence, $y\simeq a^2H^2(x-x')^2$. With Euclidean power counting (the $i\delta$ prescription), $\int d^4x'\,y^{-n}$ near $x'=x$ behaves as $\int_\epsilon r^{3-2n}dr$. This is logarithmic for $n=2$, convergent for $n<2$ and power-divergent for $n>2$. In $D$ dimensions the logarithmic power is $y^{-D/2}$. The footnote is correct, and so is the accompanying statement that $D$ need be kept only in terms at least as singular as $1/y^2$ at $D=4$.
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T05:comp}
+\begin{center}
+\small
+\begin{longtable}{p{3.0cm}p{5.0cm}p{4.2cm}p{2.2cm}}
+\toprule
+Item & Derived here & Printed & Status\\
+\midrule
+\endhead
+\eqA{68}--\eqA{73}, \eqA{79} & as KW07 (I.68), (I.70), (I.75)--(I.78), (I.74) & same & agree\\
+\eqA{74} & structures $S_1,S_2,S_3$ with weights $1;\,2,2,1,2;\,4,1,1$ & same & agree\\
+\eqA{75} & \eqA{74} at $\rho\sigma=ii$, $\alpha\beta=jj$ & same & agree\\
+\eqA{76} & $\pm2H^2aa'\Delta x$, $\pm2H^2aa'\eta_{ij}$, traces $2H^2aa'(D-1)$, $0$ & same & agree\\
+\eqA{77} line 1 & $[2H^2aa'(D-1)]^2+2[2H^2aa']^2(D-1)$ & same & agree\\
+\eqA{77} line 2 & $[2H^2aa']^3\TfivDx^2(4+2(D-1))$ & same & agree\\
+\eqA{77} last line & $4(D^2-1)[H^2aa']^2$; $16(D+1)[H^2aa']^3$ & $8(D^2-1)$; $16(D+1)$ & \textbf{typo} ($8\to4$)\\
+\eqA{78} & $\zeta$: $I^4[FA'''']$; $\gamma_1$: $4(D^2-1)(I[F'A'']-I^2[F'A'''])$; $\epsilon_1$: $4(D+1)I^3[F'A''']$ & same & agree\\
+Table V, entries & as \eqA{78} & same & agree\\
+Table V, label & $\zeta$ & $\delta$ & \textbf{typo}\\
+\eqA{80}--\eqA{90} & dimension 4, weight $-4$; $\gamma_3=2\gamma_1+\gamma_2$, $\epsilon_3=2\epsilon_1+\epsilon_2$ & same & agree\\
+Table XIV caption & $\gamma_3=aa'(a+a')^2H^4$ & $aa'(a+a)^2H^4$ & \textbf{typo}\\
+Table XV caption & $\delta=(a^2+a'^2)\nabla^2\square$ & extra $H^2$ & \textbf{typo}\\
+Table XV formula & $C_{1c}f_{\delta(1c)}$ & $C_{1a}f_{\delta(1c)}$ & \textbf{typo} (Total uses $C_{1c}$; in ledger T04-2)\\
+\eqA{91}, $\nabla^4$ sector & $(2a)$, $(2c)$ entries of Tables XII, XVI, XIX & same & agree\\
+\eqA{91}, prefactor & $-4\tilde\kappa^2(aa')^{D/2-1}$ (corrected input) & $-\tilde\kappa^2(aa')^{D/2-1}$ & inherited (T04-1)\\
+\eqA{91}, $C$-list & $C_{1c}$, $C_{3c}$ as in T04-2 & via \eqA{67} & inherited (T04-2)\\
+\eqA{74}, time components & distributional identity in dim.\ reg.\ (no contact terms survive) & not discussed & new result\\
+Footnote 1 & log divergence of $\int d^4x'/y^2$ & same & agree\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ===================================================================
+\subsection{Code checks \tC}
+\label{sec:T05:code}
+The scripts are in \texttt{code/T05/}, and their outputs are in \texttt{expected\_output/}. They are independent of the analytic derivation above. They differentiate composite functions directly and do not use the hand-contracted structures.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \texttt{check\_74\_pointwise.py}: \eqA{74} for \emph{all} $D^4$ index choices ($256$ at $D=4$, $625$ at $D=5$), with $F=y^p$ and $A=y^q$ for generic rational $p,q$, in explicit conformal coordinates, at three random spacelike points with 40 working digits.
+The left-hand side and $\partial^4I^4[FA'''']$ are differentiated directly by sympy; the products of $y$-derivatives are built separately.
+Maximum relative residual: $1.3\times10^{-40}$ ($D=4$) and $1.9\times10^{-40}$ ($D=5$). Scaling any one structure by $1.1$ gives residuals $\geq2.5\times10^{-6}$, so the test can fail.
+\item \texttt{check\_74\_constants.py}: a cubic shift of $I^4[FA'''']$ is harmless only with the compensating bracket shifts of Section~\ref{sec:T05:const}: residual $3\times10^{-38}$ with them, $\geq0.16$ without.
+\item \texttt{check\_75\_78\_symbolicD.py}: symbolic $D$, $p$, $q$. For a function of $y$ the spatial Laplacian is $\nabla^2g=4aa'H^2(y+aa'H^2\Delta\eta^2)g''+2aa'H^2(D-1)g'$, analytic in $D$, and is cross-checked against explicit Cartesian coordinates at $D=4,5,6$.
+Residuals vanish identically for line 1 of \eqA{77}, \eqA{78}, \eqA{79} and Table~V$'$. With the printed $8(D^2-1)$ the residual is exactly $-4(D^2-1)(H^2aa')^2\{I[F'A'']+I^2[F'A''']\}$.
+\item \texttt{check\_reused\_identities.py}: \eqA{69} (all $\rho,\sigma$), \eqA{70}--\eqA{73}, \eqA{79}, the table \eqA{76}, \eqA{78} with an explicit Cartesian $\nabla^4$, and \eqA{77} printed versus corrected, at $D=4,5$ and three points. All residuals are $<2\times10^{-39}$. The printed last line of \eqA{77} gives relative residuals $0.64$ ($D=4$) and $1.04$ ($D=5$).
+\item \texttt{check\_box\_footnote.py}: \eqA{62} from \eqA{31} in general $D$; invariance of $\square$ under the conformal rescaling; the power counting of footnote~1.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} recomputes \eqA{76} from \eqA{33}, the coefficients of \eqA{77}, \eqA{78} (= Table~V), the $\nabla^4$ sector of \eqA{91}, the $(2a)$ and $(2c)$ entries of Tables XII, XVI and XIX, the redundancies, the operator dimensions, and the Table XIV caption. \texttt{compare()} lists agreement and disagreement with \texttt{printed\_inputs.py}. A corrected input (e.g.\ a different $y$-derivative table or (79) coefficients) can be propagated by calling \texttt{assemble} again.
+\item Verification pass (Section~\ref{sec:T05:verify}): \texttt{verify\_74\_abstract.py}, \texttt{verify\_exponential\_numdiff.py} and \texttt{check\_totals\_leading.py}.
+\item Sequential pass: \texttt{printed\_inputs.py} now also holds the printed prefactor of \eqA{66}, all seven $C$'s, and \texttt{CORRECTED\_INPUTS} (ledger T04-1, T04-2). \texttt{derived.py} runs \texttt{assemble} with both input sets. Only the \eqA{91} prefactor, the $C$-list and the flat relations change, and the $\nabla^4$ sector is identical; \texttt{corrected\_outputs()} returns the results below. \texttt{check\_seq\_distributional.py} does the exponent bookkeeping of Section~\ref{sec:T05:distr}. All earlier scripts were re-run one at a time; their outputs are byte-identical to \texttt{expected\_output/}.
+\end{itemize}
+\emph{Scope of the checks.} The identities are checked pointwise at sample points (\eqA{74} at $D=3,4,5,6$), symbolically in $D$ for the spatial case, and, for the chain-rule content of \eqA{74}, symbolically for an abstract $y$. Generic power laws and exponentials stand in for $F$, $A$, $B$ and $C$. Since the identities are bilinear in $(F,A)$, they then hold term by term for the propagator functions in dimensional regularization, which are convergent sums of powers $y^{s}$. Logarithms arise only after $D\to4$, and there the integration constants of Section~\ref{sec:T05:const} must be tracked.
+
+% ===================================================================
+\subsection{Verification pass \tC}
+\label{sec:T05:verify}
+An adversarial verifier re-checked this section by other routes. The verifier rendered pp.~5, 6, 8--10 and 20--27 of \PA\ at 200--600\,dpi and re-read every printed item used above; the transcriptions in this section were found exact. All seven original scripts were re-run, and their outputs coincide with \texttt{expected\_output/}. The hand derivations of \eqA{74}, \eqref{eq:T05:d00y}, \eqA{70}--\eqA{73}, \eqA{77}, \eqA{78} and \eqA{79} were redone independently and agree. Three new scripts share no code with the original ones:
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \texttt{verify\_74\_abstract.py}: sympy differentiates $G(y(x,x'))$ four times for an \emph{undefined} $y$; the printed brackets of \eqA{74} are built by an explicit weight-$\frac12$ symmetrization operator, not by hand-expanded terms. All $81$ index choices, which cover every coincidence pattern and hence every $D$, agree identically. Changing the prefactor $2$ of the last term of line~2 to $1$ fails. The three integration-by-parts relations hold identically for $y^p$, $y^q$ with symbolic $p,q$. This proves \eqA{74} as a naive identity for arbitrary $y$, $F$, $A$.
+\item \texttt{verify\_exponential\_numdiff.py}: $F=e^{-\mu y}$, $A=e^{-\lambda y}$ with $I[e^{-\kappa y}]=-e^{-\kappa y}/\kappa$, which satisfies convention (iv). All derivatives, including those of $y$, are computed by mpmath numerical differentiation at 60 digits. The checks run at $D=3$ and $D=6$, at two spacelike and two timelike points. Residuals are $<2\times10^{-60}$ for \eqA{74} (all $81$ and all $1296$ index choices), \eqA{69} (all index pairs), \eqA{70}--\eqA{73}, \eqA{79}, \eqA{78} and \eqA{77} with $4(D^2-1)$. The printed $8(D^2-1)$ gives $2.4$ ($D=3$) and $1.2$ ($D=6$). Scaling any structure of \eqA{74} by $1.01$ gives $\approx10^{-2}$.
+\item \texttt{check\_totals\_leading.py}: Section~\ref{sec:T05:totals}.
+\end{itemize}
+Changes made in the verification pass: the wording on distributional derivatives (Section~\ref{sec:T05:distr}), which overstated what was checked; the ``if and only if'' of Section~\ref{sec:T05:const}, of which only ``if'' and one failing counter-example were checked; the Table~XV $C_{1a}$ verdict, now decided; a new finding, the Table~XIV caption; the dimension notation $4+[F]+[A]$; the docstring of \texttt{check\_74\_pointwise.py} (40, not 30, digits); and the verdict of \eqA{68}, now consistent with the summary.
+
+\subsubsection{Leading orders of the printed Totals of Tables IX, X, XI, XV, XIX}
+\label{sec:T05:totals}
+The entries of these five tables are combinations of $I^4[FX^{(4)}]$ and $I^5[FX^{(4)}]$, $X=A,B,C$. Inputs \tP: \eqA{48}--\eqA{50} and \eqA{63} give $F=K\Gamma(\frac D2-1)(4/y)^{D/2-1}$, $K=H^{D-2}/(4\pi)^{D/2}$, and $X=F+X_{\rm sub}+\dots$, where
+\begin{equation*}
+A_{\rm sub}=\frac{K\,\Gamma(\frac D2+1)}{\frac D2-2}\Big(\frac4y\Big)^{\frac D2-2},\qquad
+B_{\rm sub}=K\,\Gamma(\tfrac D2)\Big(\frac4y\Big)^{\frac D2-2},\qquad
+C_{\rm sub}=-K\,(3-\tfrac D2)\,\Gamma(\tfrac D2-1)\Big(\frac4y\Big)^{\frac D2-2}.
+\end{equation*}
+Hence \tD\ the $(1/y)^{D-2}$ term of a Total comes only from $F\times X_{\rm lead}$, which is the same for $A$, $B$ and $C$. Its coefficient is a linear combination of the $C$'s, times $I^4[F F^{(4)}]=\frac{(D+2)(D+4)}{256(D+1)(D-1)}H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2y^{2-D}$.
+The $1/y$ term at $D=4$ comes from $F\times A_{\rm sub}$, where the pole $1/(\frac D2-2)$ cancels in the fourth derivative and gives $I^4[FA_{\rm sub}^{(4)}]\to H^4/(128\pi^4y)$, and from $I^5[FF^{(4)}]$. $B_{\rm sub}$ and $C_{\rm sub}$ carry a factor $(2-\frac D2)$ in their fourth derivative. Integer powers of $y$ and constants cannot reach these two orders.
+The script compares both orders with the printed Totals, for five readings of the coefficients:
+\begin{center}
+\small
+\begin{tabular}{p{7.2cm}ccccc}
+\toprule
+Reading & IX ($\alpha$) & X ($\beta_1$) & XI ($\beta_2$) & XV ($\delta$) & XIX ($\zeta$)\\
+\midrule
+(i) $C_{1c},C_{3c}$ re-expanded from \eqA{60} ($=$ corrected inputs, T04-2); $C_{1c}$ in the $(1c)$ slot of XV; $(2a),(2c)$ under $\zeta$ & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+(ii) printed \eqA{67} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$\\
+(iii) as (i), but $C_{1a}$ in the $(1c)$ slot of XV (header as printed) & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark\\
+(iv) as (i), but $(2a),(2c)$ under $\delta$ (Table V label as printed) & \checkmark & \checkmark & \checkmark & $\times$ & $\times$\\
+(v) printed \eqA{67} and $C_{1a}$ in the $(1c)$ slot of XV & $\times$ & $\times$ & $\times$ & $\times$ & $\times$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(\checkmark: $(1/y)^{D-2}$ coefficient equal for symbolic $D$ and $1/y$ coefficient equal at $D=4$; $\times$: at least one differs.) Reading (i) reproduces, e.g., the printed $-\frac{(D+2)(D+4)}{128(D-2)(D+1)}$, $\frac{(D-1)(D+2)(D+4)}{128(D+1)}$ and $-\frac{(D-2)(D+2)(D+4)}{256(D+1)}$ of Tables IX--XI. It also gives the vanishing $(1/y)^{D-2}$ coefficients and the $1/y$ coefficients $-\frac3{32},\frac9{16},-\frac3{16},\frac1{32},0$ (in units of $H^4/\pi^4$).
+Conclusions for this task: the $I^4[FA^{(4)}]$ row of Table~V was assembled under $\zeta$, and Table~XV's $(1c)$ entry under $C_{1c}$. Both printed discrepancies are therefore typos with no effect on the Totals. This is a check of two orders of the Totals, not of the full Totals.
+
+\emph{Cross-reference (T04 scope, not a verdict of this task).} Re-expanding the printed \eqA{60} with \eqA{61} reproduces $C_{1a}$, $C_{2a}$, $C_{3a}$, $C_b$ and $C_{2c}$ of \eqA{67}. It gives $C_{1c}=2(D-1)^2/((D-3)(D-2))$ and $C_{3c}=-2(D-1)/((D-3)(D-2))$ instead of the printed $2(D-2)^2/((D-3)(D-2))$ and $(D-1)/((D-3)(D-2))$. The printed Totals were computed with the \eqA{60} values (reading (i) versus (ii)). Only these values satisfy the flat-space relation $C_{1a}+C_{1c}=C_{2a}+C_{2c}=-[2(C_{3a}+C_{3c})-C_b]/2=-2(D-1)/(D-2)$. $C_{2a}$ and $C_{2c}$, the only coefficients in the $\nabla^4$ sector of this task, are unaffected.
+
+\subsubsection{Reader flags (sequential pass)}
+\label{sec:T05:flags}
+The reader flags were read only after the checks above. The rulings on the flags that concern this task are as follows.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item Flag 17 (\eqA{77}, $8(D^2-1)$): \textbf{confirmed, typo}, new in T05 (Section~\ref{sec:T05:spatial}).
+\item Flag 18 (Table V label $\delta$): \textbf{confirmed, typo}, new in T05, with no downstream effect (Section~\ref{sec:T05:totals}).
+\item Flag 19, items within T05's scope:
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item Table XV caption with the extra $H^2$: \textbf{confirmed, typo}, new in T05.
+\item Table XV header, $C_{1a}$ in front of $f_{\delta(1c)}$: \textbf{confirmed, typo}. It is header-only (Section~\ref{sec:T05:totals}). It is already recorded in ledger T04-2 (owner T08) and is not counted again.
+\item Table XIV caption $(a+a)^2$: not in the flag list as such; it was found by the verification pass and is \textbf{confirmed, typo}, new in T05.
+\end{itemize}
+The other items of flag 19 concern Tables VI, VIII, XII, XIII, XVIII and XIX outside the $\nabla^4$ sector, and are left to T06--T08. The stray parentheses in Table XIX rows $(1a)$, $(1c)$ are cosmetic.
+\item Flag 1 (missing factor 4 in \eqA{26}, inherited by \eqA{91}): \textbf{confirmed}, but already established as ledger T04-1. \eqA{91} inherits it, and the step \eqA{66}$\to$\eqA{91} adds no error. Corrected form: \eqA{91$'$}.
+\item Flag 2 (signs of Tables I--IV relative to \eqA{91}): outside T05's scope. T05 only confirms that the table entries $f_X$ are bracket coefficients without the overall factor, consistent with the T04 hand-off (Section~\ref{sec:T05:seq}). The ruling belongs to T11 and T12.
+\item Flag 8 ($C_{1c}$, $C_{3c}$ versus \eqA{60}): already in ledger T04-2. T05 independently supports it: the leading orders of the printed Totals of Tables IX, X, XI, XV and XIX are reproduced only with the corrected values.
+\item Flag 14:
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item The dropped $k\ln(aa')$ is \textbf{not an error}: it is annihilated by every structure of \eqA{66} (also T04).
+\item Naive versus distributional reading of \eqA{69}--\eqA{74}: \textbf{not an error} within dimensional regularization (Section~\ref{sec:T05:distr}; by-hand argument plus exponent bookkeeping). The contact terms of $\partial^4A$, $\partial^4B$, $\partial^4C$ multiply $F$ and vanish, and the right-hand side has none for generic $D$.
+\end{itemize}
+\item Flag 15 (integration constants dropped): for the identities of this task, \textbf{not an error}. They hold with integration-by-parts-consistent antiderivatives, which the dimensionally regulated power antiderivative $I[y^s]=y^{s+1}/(s+1)$ provides (Section~\ref{sec:T05:const}). For the $D\to4$ evaluation of the $f_X$, where logarithms appear, it is \textbf{undetermined} here (T06--T12).
+\item Flags 16 (finite local terms from the external operators acting on Table IV functions) and 22 (reason for $d_1=0$): outside T05; owners T12 and T10/T11 (T10 corrected output (6) already addresses flag 22).
+\item Flag 23 (only Table V is derived in the paper): a correct observation, not an error. Tables VI--VIII are T06--T08.
+\item Flag 24, first item ($i\Delta_{cf}$ for both the de Sitter and the flat form): already in ledger T02-2 as a convention. In \eqA{66} and \eqA{91}, $(aa')^{D/2-1}$ is written outside and $F(y)$ sits inside the $f_X$, which is consistent. The flag's $\gamma$ and Appendix-heading items are notational.
+\end{itemize}
+
+\subsection{Inherited versus new errors}
+\label{sec:T05:inhnew}
+\begin{center}
+\small
+\begin{tabular}{p{4.0cm}p{3.6cm}p{6.6cm}}
+\toprule
+Item & Status & Effect\\
+\midrule
+\eqA{91} prefactor $-\tilde\kappa^2$ & inherited from T04-1 & corrected to $-4\tilde\kappa^2$ in \eqA{91$'$}; not counted again\\
+$C_{1c}$, $C_{3c}$ entering the $f_X$ of \eqA{91} & inherited from T04-2 & the appendix used the correct values; the printed Totals are unaffected\\
+Table XV header $C_{1a}f_{\delta(1c)}$ & recorded in T04-2 (owner T08) & header only; confirmed here; not counted again\\
+\eqA{77} last line, $8(D^2-1)$ & \textbf{new} (typo) & none: \eqA{78} and Table V use $4(D^2-1)$\\
+Table V row label $\delta$ & \textbf{new} (typo) & none: Tables XV, XIX were built under $\zeta$\\
+Table XV caption, extra $H^2$ & \textbf{new} (typo) & none\\
+Table XIV caption $(a+a)^2$ & \textbf{new} (typo) & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T05:verdicts}
+\begin{center}
+\small
+\begin{tabular}{p{4.2cm}p{2.4cm}p{7.6cm}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+\eqA{68} & confirmed & definition; constants by convention (iv)\\
+\eqA{69}--\eqA{73} & confirmed & prior audit (KW07 (I.70), (I.75)--(I.78)) + spot checks $D=4,5$\\
+\eqA{79} & confirmed & derived here; prior audit (I.74); symbolic $D$\\
+\eqA{74} & confirmed & derived; all index choices at $D=4,5$, $10^{-40}$; distributional in dim.\ reg.\ (by hand)\\
+\eqA{75}, \eqA{76} & confirmed & derived; code\\
+\eqA{77} lines 1--2 & confirmed & derived; symbolic $D$\\
+\eqA{77} last line & typo & $8(D^2-1)\to4(D^2-1)$; \eqA{78} uses $4(D^2-1)$\\
+\eqA{78} & confirmed & derived; symbolic $D$ and Cartesian $D=4,5$\\
+Table V entries & confirmed & $=$ \eqA{78}\\
+Table V row label & typo & $\delta\to\zeta$; Table XIX uses $\zeta$\\
+\eqA{80}--\eqA{90} & confirmed & dimensions, weights, redundancies \eqA{85}, \eqA{89}\\
+Table XV caption & typo & extra $H^2$ (dimension 6)\\
+Table XIV caption & typo & $(a+a)^2\to(a+a')^2$ by \eqA{85}\\
+Table XV, $C_{1a}f_{\delta(1c)}$ & typo (in T04-2) & \eqA{66} requires $C_{1c}$; the printed Total uses $C_{1c}$\\
+\eqA{91} prefactor & inherited (T04-1) & $-\tilde\kappa^2\to-4\tilde\kappa^2$; the step \eqA{66}$\to$\eqA{91} is correct\\
+\eqA{91} structure & confirmed (partial) & $\nabla^4$ sector; the Tables VI--VIII sectors belong to T06--T08\\
+Footnote 1 & confirmed & power counting\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T05:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item Read \PA\ pp.~5, 8--10, 20, 21, 23, 25--27 from page images rendered at 200 dpi: equations \eqA{33}, \eqA{61}--\eqA{91}, footnote 1, and Tables V, XII, XV, XVI, XIX.
+\item Derived \eqA{74} by hand: chain rule \eqref{eq:T05:chain}, three integration-by-parts relations, term counting with weight-$\frac12$ symmetrization.
+\item Derived the mixed $y$-derivatives, \eqref{eq:T05:d00y} and \eqA{79}. Compared \eqA{69}--\eqA{73} and \eqA{79} with the prior audit's Task~11.
+\item Derived \eqA{76}, the contractions $S_2\to4(D^2-1)(H^2aa')^2$ and $S_3\to16(D+1)(H^2aa')^3\TfivDx^2$, then \eqA{78}. Compared with the printed values: found the $8(D^2-1)$ in \eqA{77}.
+\item Identified the Table V label typo from \eqA{86} and \eqA{90}, and confirmed it with Tables XV and XIX.
+\item Checked the operator dimensions and weights, the redundancies, and the Table XV caption and formula.
+\item Wrote and ran the code checks (total runtime about 1.5\,min); all passed as described.
+\item Only after the derivation: compared with the plan's risk list and the reader flags. The \eqA{77}, Table V and Table XV items were raised there too, and agree with the independent findings above.
+\item Sequential pass: re-rendered pp.~9, 10, 20, 24, 25, 27 at 150\,dpi and re-read \eqA{66}, \eqA{67}, \eqA{74}--\eqA{91}, footnote~1 and Tables V, XIV, XV, XIX; all transcriptions are exact. Re-derived the spatial contractions and \eqA{78}, \eqA{79} by hand.
+\item Applied ledger T04-1 and T04-2 to the inputs: \eqA{91$'$}, and the corrected $C$-list. Classified the \eqA{91} prefactor as inherited. Added the corrected input set to \texttt{printed\_inputs.py} and \texttt{derived.py}.
+\item Settled the distributional reading of \eqA{74} in dimensional regularization (Section~\ref{sec:T05:distr}) and wrote \texttt{check\_seq\_distributional.py}.
+\item Re-ran all scripts sequentially, one at a time (about 2\,min in total); outputs are unchanged apart from the new sequential block of \texttt{derived.txt}. Ruled on the reader flags again.
+\item Second sequential run (after an interruption), against the full ledger (T01--T04, T09, T10, T13). Checked every entry for an effect on a T05 input: only T04-1 and T04-2 change values; T04-3, T02-2 and T01-2c are conventions; the T03, T09, T10 and T13 entries concern \eqA{12}--\eqA{59}, \eqA{92}--\eqA{129} and Paper~B, which T05 does not use. Re-rendered \PA\ pp.~9, 10, 20, 24, 25, 27 (110--130\,dpi) and re-read \eqA{66}--\eqA{91}, footnote~1 and Tables V, XIII, XIV, XV, XVI, XIX: transcriptions exact. Cosmetic only: the Table~XVI header writes $f_{\epsilon_1(1C)}$ with a capital C.
+\item Re-examined the distributional argument of Section~\ref{sec:T05:distr} adversarially. A tempting shortcut, continuing from $\mathrm{Re}\,D\ll0$ where all functions are $C^4$, is \emph{not} valid on its own: the exponent $\lambda-1=-\frac D2$ reached by $\partial^2(\Delta x^2)^{1-D/2}$ lies on the pole set identically in $D$ (this is the propagator equation), so the contact terms of the left-hand side must be handled as in item~2 of the argument, and their removal rests on the dim-reg rule $F\,\partial^{\le2}\delta^D=0$ (item~3). The argument stands with that stated status, consistent with T04 corrected output~(5).
+\item Re-ran all eleven scripts one at a time (about 2\,min in total; the longest, the pointwise check of \eqA{74}, takes 81\,s). All outputs are byte-identical to \texttt{expected\_output/}. Ruled again on the reader flags (Section~\ref{sec:T05:flags}); flags 16 and 22 are outside T05 (owners T12 and T10/T11).
+\end{enumerate}

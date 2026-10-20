@@ -1,0 +1,15 @@
+== (R) prefactors at D = 4 in units of k(4) = H^2/(8 pi^2) ==
+  H^2/(4 pi^{D/2}) at D=4 : 2  k(4)
+  H^2/(4 pi)^{D/2} at D=4 : 1/2  k(4)
+  ratio                   : 1/4
+== (F) finite part: printed (53) ln-term through printed (54), times 1/4, (1/4) d_0^2 omitted ==
+  H^2 a^2 Box : ln(aa') coeff hypothesis -1/4   printed -1/4   [agree] ; constant hypothesis 0      printed 0      [agree]
+  H^3 a d_0   : ln(aa') coeff hypothesis -1/2   printed -1/2   [agree] ; constant hypothesis -1/2   printed -1/2   [agree]
+  H^2 lap     : ln(aa') coeff hypothesis 1/2    printed -1/2   [DIFFER] ; constant hypothesis 0      printed 0      [agree]
+  H^4 a^2     : ln(aa') coeff hypothesis 0      printed 0      [agree] ; constant hypothesis 0      printed 0      [agree]
+  with the (1/4) d_0^2 term kept, constants (a2Box, Had0, lap): [1/8, -1/4, -1/8]  printed: [0, -1/2, 0]
+  reference (printed prefactor 2k, no factor 1/4): ln coefficients [-1, -2, 2]
+== (P) pole part: printed (53) pole with d^mu d_mu -> a^2 Box + (D-2) H a d_0 - lap ==
+  H^2 a^2 Box : hypothesis D*(D - 5)/4            printed D*(D - 5)/4    [agree] ; correct d^2 of (53): D*(D - 5)/4
+  H^3 a d_0   : hypothesis D*(D - 5)*(D - 2)/4    printed D - 2          [DIFFER] ; correct d^2 of (53): D*(D - 5)*(D - 2)/4
+  H^2 lap     : hypothesis -D*(D - 5)/4           printed -D*(D - 5)/4   [agree] ; correct d^2 of (53): 0

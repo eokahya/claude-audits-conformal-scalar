@@ -1,0 +1,138 @@
+==============================================================================================================
+(I) STEP CHECK WITH THE PRINTED INPUTS (first draft re-checked)
+  (165): Table X weight, kappa^2 units
+     printed factor (8(D-1)/(D-2))^2 = 64*(D - 1)**2/(D - 2)**2 -> 144
+     header conversion kappa~^2 -> kappa^2: ((D-2)/(8(D-1)))^2 -> 1/144 ; with kappa kappa~ (T18-1): (D-2)/(8(D-1)) -> 1/12
+     literal reading (Table X keeps its kappa~^2 header): printed / step = 144 ; common-unit reading: printed / step = 20736
+     relative to the corrected weight (T18-1): literal 12 ; common unit 1728
+  (166)-(170): brackets of the totals (printed first form vs kinetic + cross)
+     d1: printed - (rK + rX) = 0 ;  pi cot parts equal: True
+     d2: printed - (rK + rX) = 0 ;  pi cot parts equal: True
+     d3: printed - (rK + rX) = (D - 3)*(D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(64*(D - 1)**2) ;  pi cot parts equal: True
+     d4: printed - (rK + rX) = 0 ;  pi cot parts equal: True
+     d5: printed - (rK + rX) = 0 ;  pi cot parts equal: True
+     d3: printed bracket = rK + (D-2) rX : True
+  Laurent data (units K; d = A/eps + B + C gamma):
+     d1  P-step A=-1/36     B=1/54         C=1/72 | printed 1st A=-1/36     B=1/54         C=1/72 | printed 2nd A=-1/36     B=1/54         C=1/72
+     d2  P-step A=-247/36   B=-989/54      C=247/72 | printed 1st A=-247/36   B=-989/54      C=247/72 | printed 2nd A=329/36    B=-719/54      C=823/72
+     d3  P-step A=-439/18   B=-10765/216   C=439/36 | printed 1st A=-211/9    B=-5149/108    C=211/18 | printed 2nd A=-427/9    B=-9253/108    C=1159/36
+     d4  P-step A=437/18    B=-29/27       C=-437/36 | printed 1st A=437/18    B=-29/27       C=-437/36 | printed 2nd A=149/18    B=-164/27      C=-2285/108
+     d5  P-step A=-1/9      B=1/54         C=1/18 | printed 1st A=-1/9      B=1/54         C=1/18 | printed 2nd A=-1/9      B=1/54         C=1/18
+     d6  P-step A=-245/18   B=-4693/108    C=245/36
+  pi cot contributions R (q + p Pc) of the kinetic part:
+     d2: A=-16       B=-9           C=8 ;  G-part of the printed total: A=329/36    B=-503/54      C=-329/72
+     d3: A=24        B=29           C=-12 ;  G-part of the printed total: A=-427/9    B=-8281/108    C=427/18
+     d4: A=16        B=10           C=-8 ;  G-part of the printed total: A=149/18    B=-299/27      C=-149/36
+  gamma coefficients: printed total = sum of the printed parts' second-form gammas?
+     d1: C(K,2nd) + C(X,2nd) = 1/72 ; C(K,2nd) + C(X,1st) = 1/72 ; printed total C = 1/72
+     d2: C(K,2nd) + C(X,2nd) = 823/72 ; C(K,2nd) + C(X,1st) = 823/72 ; printed total C = 823/72
+     d3: C(K,2nd) + C(X,2nd) = 277/9 ; C(K,2nd) + C(X,1st) = 1159/36 ; printed total C = 1159/36
+     d4: C(K,2nd) + C(X,2nd) = -2285/108 ; C(K,2nd) + C(X,1st) = -725/36 ; printed total C = -2285/108
+     d5: C(K,2nd) + C(X,2nd) = 1/18 ; C(K,2nd) + C(X,1st) = 1/18 ; printed total C = 1/18
+  (173) P-step: d5 = 2(D-2) d1 exactly: True ; d6 (not printed) from symmetry: A=-245/18   B=-4693/108    C=245/36
+  variants of the P-step: V1 (163) rebuilt from Table IX; V2 kappa kappa~ (T18-1); V1+V2
+     V1     d1 (-1/36, 1/54); d2 (-247/36, -989/54); d3 (-439/18, -10765/216); d4 (1421/54, 94/27); d5 (-1/9, 1/54); d6 (-245/18, -4693/108)
+     V2     d1 (-1/3, 5/18); d2 (-70/9, -490/27); d3 (-14, -115/3); d4 (-28/3, -859/18); d5 (-4/3, 4/9); d6 (-128/9, -1184/27)
+     V1+V2  d1 (-1/3, 5/18); d2 (-70/9, -490/27); d3 (-14, -115/3); d4 (136/9, 155/54); d5 (-4/3, 4/9); d6 (-128/9, -1184/27)
+  (171)-(172) with the printed vertices: left poles {'S6': -245/18} ; with V[P2] = H^2 d^2: none
+  (174) local part at D = 4 from (171)-(172): {'S1': Dc1, 'S2': 2*Dc1 + Dc2, 'S3': Dc3, 'S4': Dc4, 'S5': 4*Dc1, 'S6': 2*Dc2}
+        printed (174): Dc1 S1 + Dc2 S2 + Dc3 S3 + Dc4 S4 + 4 Dc1 S5  (S2 lacks 2 Dc1; S6 lacks 2 Dc2)
+==============================================================================================================
+(II) SEQUENTIAL PASS: CORRECTED INPUTS
+  cross representation R3 (kinetic: T23, bookkeeping (L))
+     S1  a^2 Box^2      K: A=0         B=0            C=0 | X: A=-1/3      B=5/18         C=1/6 | total: A=-1/3      B=5/18         C=1/6
+     S2  H^2 a^2 Box    K: A=9         B=143/6        C=-9/2 | X: A=-4/3      B=13/9         C=2/3 | total: A=23/3      B=455/18       C=-23/6
+     S3  H^4 a^2        K: A=0         B=265/6        C=0 | X: A=0         B=-5/3         C=0 | total: A=0         B=85/2         C=0
+     S4  H^2 Lap        K: A=-10       B=-71/3        C=5 | X: A=-8/3      B=-20/9        C=4/3 | total: A=-38/3     B=-233/9       C=19/3
+     S5  H a d0 Box     K: A=0         B=0            C=0 | X: A=-4/3      B=4/9          C=2/3 | total: A=-4/3      B=4/9          C=2/3
+     S6  H^3 a d0       K: A=18        B=170/3        C=-9 | X: A=-4/3      B=16/9         C=2/3 | total: A=50/3      B=526/9        C=-25/3
+     gamma rule C = -A/2 for all parts: True
+     relations d5 = 2(D-2)d1, d6 = (D-2)[d2-(D-2)d1] exact in D: total (True, True) ; kinetic (True, True) ; cross (True, True)
+     counterterms: {'c1': Dc1 - d1, 'c2': D*d1 + Dc2 - 2*d1 - d2, 'c3': Dc3 - d3, 'c4': Dc4 - d4}
+     residual after renormalization (V[P2] = H^2 d^2):
+        S1  pole 0 ; finite (non-Dc) 0 ; Dc part Dc1 -> D=4: Dc1
+        S2  pole 0 ; finite (non-Dc) 0 ; Dc part D*Dc1 - 2*Dc1 + Dc2 -> D=4: 2*Dc1 + Dc2
+        S3  pole 0 ; finite (non-Dc) 0 ; Dc part Dc3 -> D=4: Dc3
+        S4  pole 0 ; finite (non-Dc) 0 ; Dc part Dc4 -> D=4: Dc4
+        S5  pole 0 ; finite (non-Dc) 0 ; Dc part 2*Dc1*(D - 2) -> D=4: 4*Dc1
+        S6  pole 0 ; finite (non-Dc) 0 ; Dc part Dc2*(D - 2) -> D=4: 2*Dc2
+     with the printed (133): left poles {'S6': 50/3}
+     Table X weight (kappa^2 units): (D - 2)/(8*D - 8) -> 1/12 ; local ln(aa') line: none
+  cross representation R2 (kinetic: T23, bookkeeping (L))
+     S1  a^2 Box^2      K: A=0         B=0            C=0 | X: A=-1/3      B=65/432       C=1/6 | total: A=-1/3      B=65/432       C=1/6
+     S2  H^2 a^2 Box    K: A=9         B=143/6        C=-9/2 | X: A=-4/3      B=809/432      C=2/3 | total: A=23/3      B=11105/432    C=-23/6
+     S3  H^4 a^2        K: A=0         B=265/6        C=0 | X: A=0         B=-917/72      C=0 | total: A=0         B=2263/72      C=0
+     S4  H^2 Lap        K: A=-10       B=-71/3        C=5 | X: A=-8/3      B=-697/216     C=4/3 | total: A=-38/3     B=-5809/216    C=19/3
+     S5  H a d0 Box     K: A=0         B=0            C=0 | X: A=-4/3      B=-7/108       C=2/3 | total: A=-4/3      B=-7/108       C=2/3
+     S6  H^3 a d0       K: A=18        B=170/3        C=-9 | X: A=-4/3      B=679/216      C=2/3 | total: A=50/3      B=12919/216    C=-25/3
+     S7  Lap Box        K: A=0         B=0            C=0 | X: A=0         B=25/216       C=0 | total: A=0         B=25/216       C=0
+     S9  H a^-1 Lap d0  K: A=0         B=0            C=0 | X: A=0         B=25/54        C=0 | total: A=0         B=25/54        C=0
+     gamma rule C = -A/2 for all parts: True
+     relations d5 = 2(D-2)d1, d6 = (D-2)[d2-(D-2)d1] exact in D: total (True, True) ; kinetic (True, True) ; cross (True, True)
+     counterterms: {'c1': Dc1 - d1, 'c2': D*d1 + Dc2 - 2*d1 - d2, 'c3': Dc3 - d3, 'c4': Dc4 - d4}
+     residual after renormalization (V[P2] = H^2 d^2):
+        S1  pole 0 ; finite (non-Dc) 0 ; Dc part Dc1 -> D=4: Dc1
+        S2  pole 0 ; finite (non-Dc) 0 ; Dc part D*Dc1 - 2*Dc1 + Dc2 -> D=4: 2*Dc1 + Dc2
+        S3  pole 0 ; finite (non-Dc) 0 ; Dc part Dc3 -> D=4: Dc3
+        S4  pole 0 ; finite (non-Dc) 0 ; Dc part Dc4 -> D=4: Dc4
+        S5  pole 0 ; finite (non-Dc) 0 ; Dc part 2*Dc1*(D - 2) -> D=4: 4*Dc1
+        S6  pole 0 ; finite (non-Dc) 0 ; Dc part Dc2*(D - 2) -> D=4: 2*Dc2
+        S7  pole 0 ; finite (non-Dc) 25/216 ; Dc part 0 -> D=4: 0
+        S9  pole 0 ; finite (non-Dc) 25/54 ; Dc part 0 -> D=4: 0
+     with the printed (133): left poles {'S6': 50/3}
+     Table X weight (kappa^2 units): (D - 2)/(8*D - 8) -> 1/12 ; local ln(aa') line: none
+==============================================================================================================
+(III) CLASSIFICATION  (A, B, C) per d_i: printed 1st | printed 2nd | P-step | corrected (R3 finite parts)
+  d1
+     printed 1st A=-1/36     B=1/54         C=1/72
+     printed 2nd A=-1/36     B=1/54         C=1/72
+     NEW (printed 1st - P-step): (0, 0, 0) ; NEW+ (printed 2nd - P-step): (0, 0, 0)
+     P-step      A=-1/36     B=1/54         C=1/72
+     corrected   A=-1/3      B=5/18         C=1/6
+     INHERITED (P-step - corrected): (11/36, -7/27, -11/72)
+  d2
+     printed 1st A=-247/36   B=-989/54      C=247/72
+     printed 2nd A=329/36    B=-719/54      C=823/72
+     NEW (printed 1st - P-step): (0, 0, 0) ; NEW+ (printed 2nd - P-step): (16, 5, 8)
+     P-step      A=-247/36   B=-989/54      C=247/72
+     corrected   A=23/3      B=455/18       C=-23/6
+     INHERITED (P-step - corrected): (-523/36, -1177/27, 523/72)
+  d3
+     printed 1st A=-211/9    B=-5149/108    C=211/18
+     printed 2nd A=-427/9    B=-9253/108    C=1159/36
+     NEW (printed 1st - P-step): (17/18, 467/216, -17/36) ; NEW+ (printed 2nd - P-step): (-415/18, -7741/216, 20)
+     P-step      A=-439/18   B=-10765/216   C=439/36
+     corrected   A=0         B=85/2         C=0
+     INHERITED (P-step - corrected): (-439/18, -19945/216, 439/36)
+  d4
+     printed 1st A=437/18    B=-29/27       C=-437/36
+     printed 2nd A=149/18    B=-164/27      C=-2285/108
+     NEW (printed 1st - P-step): (0, 0, 0) ; NEW+ (printed 2nd - P-step): (-16, -5, -487/54)
+     P-step      A=437/18    B=-29/27       C=-437/36
+     corrected   A=-38/3     B=-233/9       C=19/3
+     INHERITED (P-step - corrected): (665/18, 670/27, -665/36)
+  d5
+     printed 1st A=-1/9      B=1/54         C=1/18
+     printed 2nd A=-1/9      B=1/54         C=1/18
+     NEW (printed 1st - P-step): (0, 0, 0) ; NEW+ (printed 2nd - P-step): (0, 0, 0)
+     P-step      A=-1/9      B=1/54         C=1/18
+     corrected   A=-4/3      B=4/9          C=2/3
+     INHERITED (P-step - corrected): (11/9, -23/54, -11/18)
+  d6
+     printed: absent (not tabulated; omission inherited from T10-4/T10-5)
+     P-step      A=-245/18   B=-4693/108    C=245/36
+     corrected   A=50/3      B=526/9        C=-25/3
+     INHERITED (P-step - corrected): (-545/18, -11005/108, 545/36)
+==============================================================================================================
+corrected_outputs():
+  d_total_R3: {'S1': (-1/3, 5/18, 1/6), 'S2': (23/3, 455/18, -23/6), 'S3': (0, 85/2, 0), 'S4': (-38/3, -233/9, 19/3), 'S5': (-4/3, 4/9, 2/3), 'S6': (50/3, 526/9, -25/3), 'S7': (0, 0, 0), 'S8': (0, 0, 0), 'S9': (0, 0, 0)}
+  d_total_R2: {'S1': (-1/3, 65/432, 1/6), 'S2': (23/3, 11105/432, -23/6), 'S3': (0, 2263/72, 0), 'S4': (-38/3, -5809/216, 19/3), 'S5': (-4/3, -7/108, 2/3), 'S6': (50/3, 12919/216, -25/3), 'S7': (0, 25/216, 0), 'S8': (0, 0, 0), 'S9': (0, 25/54, 0)}
+  d_brackets_R3: {'S1': (-1/(D - 1), 0, 0), 'S2': ((9*D**3 - 68*D**2 + 124*D - 88)/(4*(D - 2)*(D - 1)), -D*(D - 4)/(2*(D - 3)*(D - 2)), D*(D - 1)/4), 'S3': (-(D**7 - 29*D**6 + 388*D**5 - 2268*D**4 + 7072*D**3 - 12464*D**2 + 11488*D - 4224)/(32*(D - 2)*(D - 1)), -(D**5 - 11*D**4 + 39*D**3 - 73*D**2 + 96*D - 72)/(4*D*(D - 3)**2), D*(D - 2)*(D - 1)/(2*(D - 3))), 'S4': (-(D**5 + 5*D**4 - 91*D**3 + 280*D**2 - 336*D + 144)/(4*(D - 2)*(D - 1)**2), (D**2 - 4*D + 1)/((D - 3)*(D - 2)), -D), 'S5': (-2*(D - 2)/(D - 1), 0, 0), 'S6': ((9*D**3 - 64*D**2 + 108*D - 72)/(4*(D - 1)), -D*(D - 4)/(2*(D - 3)), D*(D - 2)*(D - 1)/4), 'S7': (0, 0, 0), 'S8': (0, 0, 0), 'S9': (0, 0, 0)}
+  counterterms: {'c1': Dc1 - d1, 'c2': D*d1 + Dc2 - 2*d1 - d2, 'c3': Dc3 - d3, 'c4': Dc4 - d4}
+  renormalized_local_D4_R3: {'S1': Dc1, 'S2': 2*Dc1 + Dc2, 'S3': Dc3, 'S4': Dc4, 'S5': 4*Dc1, 'S6': 2*Dc2, 'S7': 0, 'S8': 0, 'S9': 0}
+  renormalized_local_D4_R2: {'S1': Dc1, 'S2': 2*Dc1 + Dc2, 'S3': Dc3, 'S4': Dc4, 'S5': 4*Dc1, 'S6': 2*Dc2, 'S7': 25/216, 'S8': 0, 'S9': 25/54}
+  left_pole_with_printed_133: {'S1': 0, 'S2': 0, 'S3': 0, 'S4': 0, 'S5': 0, 'S6': 50/3, 'S7': 0, 'S8': 0, 'S9': 0}
+  ln_line: none (0 at D = 4)
+  tableX_weight_kappa2_units: (D - 2)/(8*D - 8)
+  nonlocal_closed_form: -(kappa^2 H^8/(4pi)^4)[512 (aa')^3/y^3 + 512 (aa')^3/y^4 + 1920 (aa')^2(a-a')^2/y^4] = -(kappa^2/(4pi)^4)[512 H^2/Dx^6 + 512/(aa' Dx^8) + 1920 H^2 Deta^2/Dx^8]
+  nonlocal_canonical: {'pp': '3328/y^4 - 512/y^3', 'ps': '-1920/y^4', 'ss': '0'}

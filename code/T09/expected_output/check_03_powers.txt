@@ -1,0 +1,14 @@
+(110) == (108) - 2/((D-4)(D-3)) (109): True
+(111) delta coefficient exact match: True
+(111) nonlocal derived = -B*Lg + 2*Lg - Z   printed match: True
+(112) local P = 16*(D - 2)  match: True ; nonlocal Q = -16*B*Lg + 32*Lg - 16*Z  match: True
+(113) local P = 8*B/(D - 2) - 8*D/(D - 2) + 16/(D - 2)  match: True ; nonlocal Q = -2*B**2*Lg + 8*B*Lg - 2*B*Z - 8*Lg + 4*Z  match: True
+(113) in (4/y) units equals prior-verified KW07 (I.153): True
+(114) local P derived = 4*B**2/(D*(D - 2)*(D - 1)) - 4*B/(D*(D - 1))
+  printed 114A: local match: False   (B^1 terms agree: True; printed/derived B^2 coefficient = H**2, i.e. Box^2/H^2 printed where Box^2/H^4 is required)
+  printed 114A: nonlocal match: False   (derived - printed = 2*B**2*Lg/3 - B**2*Z/6 - B*Lg/3 + B*Z/6 - Lg/3 + Z/6)
+  printed 147B: local match: True
+  printed 147B: nonlocal match: False   (derived - printed = 2*B**2*Lg/3 - B**2*Z/6 - B*Lg/3 + B*Z/6 - Lg/3 + Z/6)
+(114) nonlocal Q derived = -B**3*Lg/12 + B**2*Lg/3 - B**2*Z/12 - B*Lg/3 + B*Z/6
+      i.e. -(1/4^D){ (1/12) B^3 Lg - B^2[Lg/3 - Z/12] + B[Lg/3 - Z/6] } : True
+derived.assemble agrees: True True

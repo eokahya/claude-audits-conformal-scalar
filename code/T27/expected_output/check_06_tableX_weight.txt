@@ -1,0 +1,15 @@
+Check 6(a): multiplier m in d_i^X = G * m * Total (printed (160)-(164) vs printed Totals)
+  d1X: m = (D - 2)**2/(64*(D - 1)**2)   == (kt/k)^2 : True
+  d2X: m = (D - 2)**2/(64*(D - 1)**2)   == (kt/k)^2 : True
+  d3X: m = (D - 2)**2/(64*(D - 1)**2)   == (kt/k)^2 : True
+  d4X: m = (D - 3)*(D - 2)**2/(64*(D - 1))   == (kt/k)^2 : False
+  d5X: m = (D - 2)**2/(64*(D - 1)**2)   == (kt/k)^2 : True
+Check 6(b): consistent Table X weight in kappa^2 units
+  kappa_tilde^2 normalization (as in (26)-(28), (159)): w_X = (D - 2)**2/(64*(D - 1)**2) -> D=4: 1/144
+  kappa*kappa_tilde normalization (vertex couplings (19) and (21)): w_X = (D - 2)/(8*(D - 1)) -> D=4: 1/12
+  printed (165)/(174):  (8*D - 8)**2/(D - 2)**2 -> D=4: 144
+  printed factor * (kt/k)^2 = 1  (=1 means exactly inverted)
+Check 6(c): ratios printed/correct at D=4
+  literal reading (Table X with its kappa~^2 header; correct factor 1):  paper normalization 144 ; relative to the kappa kappa~ weight (T18-1): 12
+  common-unit reading (entries in kappa^2 H^4/(4pi)^4): paper normalization 20736 ; relative to the kappa kappa~ weight (T18-1): 1728
+  internal consistency of (165): local cross weight / nonlocal cross weight = (D - 2)**4/(4096*(D - 1)**4) -> D=4: 1/20736

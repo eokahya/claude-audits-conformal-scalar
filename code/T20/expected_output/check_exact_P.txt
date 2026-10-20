@@ -1,0 +1,48 @@
+1. exact_P versus brute force (ratio brute / (pref * exact_P))
+   D=4 pt=(-7/10,-3/10) 1A ratio = 1.0
+   D=4 pt=(-7/10,-3/10) 2A ratio = 1.0
+   D=4 pt=(-7/10,-3/10) B  ratio = 1.0
+   D=4 pt=(-1/2,-6/5) 1A ratio = 1.0
+   D=4 pt=(-1/2,-6/5) 2A ratio = 1.0
+   D=4 pt=(-1/2,-6/5) B  ratio = 1.0
+   D=5 pt=(-7/10,-3/10) 1A ratio = 1.0
+   D=5 pt=(-7/10,-3/10) 2A ratio = 1.0
+   D=5 pt=(-7/10,-3/10) B  ratio = 1.0
+   D=5 pt=(-1/2,-6/5) 1A ratio = 1.0
+   D=5 pt=(-1/2,-6/5) 2A ratio = 1.0
+   D=5 pt=(-1/2,-6/5) B  ratio = 1.0
+   D=6 pt=(-7/10,-3/10) 1A ratio = 1.0
+   D=6 pt=(-7/10,-3/10) 2A ratio = 1.0
+   D=6 pt=(-7/10,-3/10) B  ratio = 1.0
+   D=6 pt=(-1/2,-6/5) 1A ratio = 1.0
+   D=6 pt=(-1/2,-6/5) 2A ratio = 1.0
+   D=6 pt=(-1/2,-6/5) B  ratio = 1.0
+
+2. exact normal-form residuals  canon(sum head*op[f] - pref*P)  (general D, arbitrary F, A, B)
+   printed 1A                           P0 residual: 0
+   printed 1A                           P1 residual: 0
+   printed 1A                           P2 residual: 0
+   derived 1A                           P0 residual: 0
+   derived 1A                           P1 residual: 0
+   derived 1A                           P2 residual: 0
+   printed 2A                           P0 residual: (-16*(D - 1)*(D + 1)/(D - 3)) [F A'] + (-32*(D**2 - 30*D + 77)/(D - 3)) [F A''] + (32*(3*D + 5)/(D - 3)) [F' A'] + (-128/(D - 3)) [F'' A'] + (16*(D**2 - 27*D + 74)/(D - 3)) [y F A''] + (-128/(D - 3)) [y F' A''] + (-64*(D + 1)/(D - 3)) [y F' A'] + (192/(D - 3)) [y F'' A'] + (64/(D - 3)) [y^2 F' A''] + (-64/(D - 3)) [y^2 F'' A'] + (8*(D - 1)*(D**2 + 3*D - 24)/(D - 3)) I[F A''] + (32*(D**2 - 30*D + 77)/(D - 3)) I[F A^(3)] + (-16*(D**2 - 27*D + 74)/(D - 3)) I[y F A^(3)] + (-8*(D**3 + 2*D**2 - 81*D + 174)/(D - 3)) I^2[F A^(3)]
+   printed 2A                           P1 residual: (16*(D**2 - 31*D + 78)/(D - 3)) [F A''] + (-32*(D + 3)/(D - 3)) [F' A'] + (64/(D - 3)) [F'' A'] + (64/(D - 3)) [y F' A''] + (-64/(D - 3)) [y F'' A'] + (-16*(D**2 - 31*D + 78)/(D - 3)) I[F A^(3)]
+   printed 2A                           P2 residual: 0
+   printed 2A, eps1 header -C1          P0 residual: (1024) [F A''] + (-512) [y F A''] + (-1024) I[F A^(3)] + (512) I[y F A^(3)] + (512) I^2[F A^(3)]
+   printed 2A, eps1 header -C1          P1 residual: (-512) [F A''] + (512) I[F A^(3)]
+   printed 2A, eps1 header -C1          P2 residual: 0
+   derived 2A                           P0 residual: 0
+   derived 2A                           P1 residual: 0
+   derived 2A                           P2 residual: 0
+   printed 2A + compact correction      P0 residual: 0
+   printed 2A + compact correction      P1 residual: 0
+   printed 2A + compact correction      P2 residual: 0
+   printed B                            P0 residual: (16*(D - 2)*(D - 1)) [F B'] + (128*(D - 14)) [F B''] + (-64*(D - 2)) [F' B'] + (16*(D**2 - 4*D + 55)) [y F B''] + (32*(D - 2)) [y F' B'] + (-16*(D - 2)*(D - 1)) I[F B''] + (-128*(D - 14)) I[F B^(3)] + (-16*(D**2 - 4*D + 55)) I[y F B^(3)] + (-16*(D**2 - 4*D + 55)) I^2[F B^(3)]
+   printed B                            P1 residual: (-64*(D - 14)) [F B''] + (32*(D - 2)) [F' B'] + (64*(D - 14)) I[F B^(3)]
+   printed B                            P2 residual: 0
+   derived B (canonical)                P0 residual: 0
+   derived B (canonical)                P1 residual: 0
+   derived B (canonical)                P2 residual: 0
+   printed B + compact correction       P0 residual: 0
+   printed B + compact correction       P1 residual: 0
+   printed B + compact correction       P2 residual: 0

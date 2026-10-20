@@ -1,0 +1,60 @@
+derived y-derivatives from (33): {'g1': 2, 'g2': -2, 'h1': 2, 'h2': -2, 'h3': 2, 'h_offdiag': 0, 'third': 0}
+nabla^4 sector of (91):
+   zeta    -2*(D**2*I4 - 4*D*I4 + 4*I4 - I4c)/((D - 3)*(D - 2))
+   gamma1  -8*(D - 1)*(D + 1)*(D**2*J12 - D**2*J23 - 4*D*J12 + 4*D*J23 + 4*J12 - J12c - 4*J23 + J23c)/((D - 3)*(D - 2))
+   eps1    -8*(D + 1)*(D**2*J33 - 4*D*J33 + 4*J33 - J33c)/((D - 3)*(D - 2))
+
+(76) dy_dxi                                          derived: 2                                  printed: 2                                  agree
+(76) dy_dxpj                                         derived: -2                                 printed: -2                                 agree
+(76) d2y_dxidxj                                      derived: 2                                  printed: 2                                  agree
+(76) d2y_dxidxpj                                     derived: -2                                 printed: -2                                 agree
+(76) trace_unprimed                                  derived: 2*D - 2                            printed: 2*D - 2                            agree
+(76) trace_primed                                    derived: 2*D - 2                            printed: 2*D - 2                            agree
+(77) line 1, T2 coefficient                          derived: 4*(D - 1)*(D + 1)                  printed: 8*D + (2*D - 2)**2 - 8             agree
+(77) line 2, T3 coefficient                          derived: 16*(D + 1)                         printed: 16*D + 16                          agree
+(77) last line, T2 coefficient                       derived: 4*(D - 1)*(D + 1)                  printed: 8*D**2 - 8                         DIFFER
+(77) last line, T3 coefficient                       derived: 16*(D + 1)                         printed: 16*D + 16                          agree
+(78) zeta                                            derived: I4                                 printed: I4                                 agree
+(78) gamma1                                          derived: 4*(D - 1)*(D + 1)*(J12 - J23)      printed: (4*D**2 - 4)*(J12 - J23)           agree
+(78) eps1                                            derived: 4*J33*(D + 1)                      printed: J33*(4*D + 4)                      agree
+Table V row gamma1                                   derived: 4*(D - 1)*(D + 1)*(J12 - J23)      printed: (4*D**2 - 4)*(J12 - J23)           agree
+Table V row eps1                                     derived: 4*J33*(D + 1)                      printed: J33*(4*D + 4)                      agree
+Table V entry I4[FA4] (printed under label delta)    derived: I4                                 printed: I4                                 agree
+Table V label of the I4[FA4] row                     derived: zeta (= nabla^4, (90))             printed: delta                              DIFFER (label)
+TableXII_2a_2c 2a                                    derived: 4*(D - 1)*(D + 1)*(J12 - J23)      printed: (4*D**2 - 4)*(J12 - J23)           agree
+TableXII_2a_2c 2c                                    derived: 4*(D - 1)*(D + 1)*(J12c - J23c)    printed: (4*D**2 - 4)*(J12c - J23c)         agree
+TableXVI_2a_2c 2a                                    derived: 4*J33*(D + 1)                      printed: J33*(4*D + 4)                      agree
+TableXVI_2a_2c 2c                                    derived: 4*J33c*(D + 1)                     printed: J33c*(4*D + 4)                     agree
+TableXIX_2a_2c 2a                                    derived: I4                                 printed: I4                                 agree
+TableXIX_2a_2c 2c                                    derived: I4c                                printed: I4c                                agree
+(91) overall prefactor                               derived: -kappa_t**2                        printed: -kappa_t**2                        agree
+(85) gamma3 - 2gamma1 - gamma2                       derived: 0                                  printed: 0                                  agree
+(89) eps3 - 2eps1 - eps2                             derived: 0                                  printed: 0                                  agree
+Table XIV caption aa'(a+a)^2H^4 minus (85)           derived: H**4*a*ap*(a - ap)*(3*a + ap)      printed: 0                                  DIFFER
+dims (mass, weight) alpha                            derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) beta1                            derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) beta2                            derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) gamma1                           derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) gamma2                           derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) gamma3                           derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) delta                            derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) eps1                             derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) eps2                             derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) eps3                             derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) zeta                             derived: (4, -4)                            printed: required (4, -4)                   agree
+dims (mass, weight) delta_TableXV_caption            derived: (6, -4)                            printed: required (4, -4)                   DIFFER
+dims (mass, weight) LHS_nabla4_on_FA                 derived: (4, -4)                            printed: required (4, -4)                   agree
+
+SEQUENTIAL PASS: assemble with CORRECTED_INPUTS (ledger T04-1, T04-2)
+   entries that change relative to the printed-input run: ['91_prefactor', '91_C', 'flat_relations']
+   (77) last line, T2 coefficient                       derived: 4*(D - 1)*(D + 1)                  printed: 8*D**2 - 8                         DIFFER
+   Table V label of the I4[FA4] row                     derived: zeta (= nabla^4, (90))             printed: delta                              DIFFER (label)
+   (91) overall prefactor                               derived: -4*kappa_t**2                      printed: -kappa_t**2                        DIFFER
+   Table XIV caption aa'(a+a)^2H^4 minus (85)           derived: H**4*a*ap*(a - ap)*(3*a + ap)      printed: 0                                  DIFFER
+   dims (mass, weight) delta_TableXV_caption            derived: (6, -4)                            printed: required (4, -4)                   DIFFER
+   (91) prefactor: printed-input run -kappa_t**2, corrected run -4*kappa_t**2  -> inherited from ledger T04-1
+   flat relations, printed C: {'C1a+C1c': -2*D/(D - 3), 'C2a+C2c': -2*(D - 1)/(D - 2), '-[2(C3a+C3c)-Cb]/2': -(D - 1)*(2*D - 3)/((D - 3)*(D - 2))}
+   flat relations, corrected C: {'C1a+C1c': -2*(D - 1)/(D - 2), 'C2a+C2c': -2*(D - 1)/(D - 2), '-[2(C3a+C3c)-Cb]/2': -2*(D - 1)/(D - 2)}
+   nabla^4 sector of (91) unchanged by the corrections: True
+
+Variant: if the printed 8(D^2-1) of (77) were used, gamma1 row would be 8*J12*(D - 1)*(D + 1) (differs from printed (78))

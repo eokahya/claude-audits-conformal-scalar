@@ -1,0 +1,98 @@
+=== (1) blocks a^s Box^k [a^n delta] from (62), decomposed into S1..S9 (no use of (115)-(116))
+  n_c  k=1 : {'S2': 1, 'S3': D*(D - 2)/4, 'S6': D - 2}
+  n_c  k=2 : {'S1': 1, 'S2': -(D - 4)*(D - 2)/2, 'S3': D**2*(D - 2)**2/16, 'S4': D*(D - 2), 'S5': 2*(D - 2), 'S6': -(D - 2)**3/2}
+  n_-  k=1 : {'S2': 1, 'S3': D*(D - 2)/4, 'S6': D}
+  n_-  k=2 : {'S1': 1, 'S2': -D*(D + 2)/2, 'S3': D**2*(D - 2)**2/16, 'S4': D*(D + 2), 'S5': 2*D, 'S6': -D**3/2}
+  n_+  k=1 : {'S2': 1, 'S3': (D - 4)*(D + 2)/4, 'S6': D - 4}
+  n_+  k=2 : {'S1': 1, 'S2': -(D - 10)*(D - 4)/2, 'S3': (D - 4)**2*(D + 2)**2/16, 'S4': (D - 4)*(D - 2), 'S5': 2*(D - 4), 'S6': -(D - 4)**3/2}
+  (115), (116) as printed agree with the direct blocks at n_c, n_-, n_+: True
+
+=== (2) symmetric local kernels (O = O^T), general solution over S1..S9
+   {'S1': x5/(2*(D - 2)), 'S2': (D*x5 - 2*x5 + 2*x6)/(2*(D - 2)), 'S3': x3, 'S4': x4, 'S5': x5, 'S6': x6, 'S7': x9/D, 'S8': x8, 'S9': x9}
+
+=== (3) rows from the PRINTED Totals (V4) versus the printed Tables I-III  [new errors of this step]
+  MISMATCH alpha  H4a2      printed D**2*(D + 2)*(D + 4)/(32*(D - 2)*(D + 1))   derived -D**2*(D + 2)*(D + 4)/(32*(D + 1))   printed-derived D**2*(D - 1)*(D + 2)*(D + 4)/(32*(D - 2)*(D + 1))
+  MISMATCH gamma1 H4a2      printed D*(D**5 - 35*D**4 + 67*D**3 - 2*D**2 - 264*D - 64)/(32*(D - 2)*(D + 1))   derived (D**7 - 49*D**6 + 164*D**5 + 908*D**4 - 5632*D**3 + 7424*D**2 + 3904*D - 7680)/(64*(D - 2)*(D + 1))   printed-derived -(D**7 - 51*D**6 + 234*D**5 + 774*D**4 - 5628*D**3 + 7952*D**2 + 4032*D - 7680)/(64*(D - 2)*(D + 1))
+  MISMATCH gamma2 H4a2      printed (2*D**6 + 35*D**5 - 108*D**4 - 144*D**3 + 384*D + 704)/(8*(D - 2)**2*(D + 1))   derived -(D**7 - 57*D**6 + 506*D**5 - 2146*D**4 + 4576*D**3 - 1864*D**2 - 5712*D + 4480)/(8*(D - 2)**2*(D + 1))   printed-derived (D**7 - 55*D**6 + 541*D**5 - 2254*D**4 + 4432*D**3 - 1864*D**2 - 5328*D + 5184)/(8*(D - 2)**2*(D + 1))
+  MISMATCH gamma2 H3a_d0    printed (D**4 + 12*D**3 - 5*D**2 - 64*D - 232)/((D - 2)*(D + 1))   derived (D**4 + 12*D**3 - 17*D**2 - 40*D - 136)/((D - 2)*(D + 1))   printed-derived 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+  entries with a mismatch: 4
+  gamma3, delta, zeta rows: 0 (no divergent part);  S7, S8, S9 in every row: True
+  Total H4a2      printed (D**7 - 29*D**6 + 282*D**5 - 540*D**4 - 856*D**3 + 224*D**2 + 1664*D + 3328)/(32*(D - 2)**2*(D + 1)) derived (D - 4)*(D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)/(64*(D - 2)**2*(D + 1))
+  Total a2Box2    printed 0                                                                      derived 0
+  Total H2a2Box   printed (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)**2*(D + 1)) derived (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)**2*(D + 1))
+  Total H2Lap     printed (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)/((D - 2)**2*(D - 1)*(D + 1)) derived (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)/((D - 2)**2*(D - 1)*(D + 1))
+  Total Ha_d0Box  printed 0                                                                      derived 0
+  Total H3a_d0    printed (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 356*D + 400)/(8*(D - 2)*(D + 1))  derived (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)*(D + 1))
+
+=== (4) Table I from the constant mode (independent of the blocks)
+  V4 printed Totals            constant mode = block route for every row: True
+  V5 corrected (T07-1/T08)     constant mode = block route for every row: True
+  V5b T08 equivalent booking   constant mode = block route for every row: True
+
+=== (5) row test (T10-5): T5 = 2(D-2) T1 and T6 = (D-2) T2 - (D-2)^2 T1, every row and Total
+  V4 printed Totals            rows failing: none
+  V5 corrected (T07-1/T08)     rows failing: none
+  V5b T08 equivalent booking   rows failing: none
+  printed gamma2 row (Tables II, III): T6 - (D-2)T2 + (D-2)^2 T1 = 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+
+=== (6) corrected rows/Totals (V5) that differ from V4  [inherited from T07-1]
+  row eps1   S4: V5 (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/((D - 2)*(D - 1)*(D + 1))   (V4 (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/((D - 2)*(D - 1)*(D + 1)))
+  Total S4: V5 3*(D - 4)*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)/((D - 2)**2*(D - 1)*(D + 1))   (V4 (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)/((D - 2)**2*(D - 1)*(D + 1)))
+  V5 Totals:
+    S1: 0   value/(D-4) at D=4: 0
+    S2: (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)**2*(D + 1))   value/(D-4) at D=4: 63/5
+    S3: (D - 4)*(D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)/(64*(D - 2)**2*(D + 1))   value/(D-4) at D=4: 423/5
+    S4: 3*(D - 4)*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)/((D - 2)**2*(D - 1)*(D + 1))   value/(D-4) at D=4: -34/5
+    S5: 0   value/(D-4) at D=4: 0
+    S6: (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)*(D + 1))   value/(D-4) at D=4: 126/5
+    S7: 0   value/(D-4) at D=4: 0
+    S8: 0   value/(D-4) at D=4: 0
+    S9: 0   value/(D-4) at D=4: 0
+
+=== (7) booking independence: V5 versus V5b (Table XVI correction carried by gamma1, gamma2)
+  S1: V5-V5b = 0 ; equal at D=4 (same pole): True
+  S2: V5-V5b = 4*(D - 4)*(D + 3)*(2*D - 3)*(3*D + 4)/(D*(D - 2)**2*(D + 1)) ; equal at D=4 (same pole): True
+  S3: V5-V5b = (D - 4)*(6*D**5 - 15*D**4 + 17*D**3 - 24*D**2 - 4*D + 48)/((D - 2)**2*(D + 1)) ; equal at D=4 (same pole): True
+  S4: V5-V5b = -4*(D - 4)*(D + 2)*(2*D - 3)*(3*D + 4)/(D*(D - 2)**2*(D + 1)) ; equal at D=4 (same pole): True
+  S5: V5-V5b = 0 ; equal at D=4 (same pole): True
+  S6: V5-V5b = 4*(D - 4)*(D + 3)*(2*D - 3)*(3*D + 4)/(D*(D - 2)*(D + 1)) ; equal at D=4 (same pole): True
+  S7: V5-V5b = 0 ; equal at D=4 (same pole): True
+  S8: V5-V5b = 0 ; equal at D=4 (same pole): True
+  S9: V5-V5b = 0 ; equal at D=4 (same pole): True
+
+=== (8) d_i of (123), units H^(D-4)/(4 pi)^(D/2), -iM^2_reg = -i kappa^2 sum d_i S_i
+  V4, printed normalization (norm 1)
+     d1 (S1): closed 0 ; Laurent {-1: 0, 0: 0}
+     d2 (S2): closed (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 7/80}
+     d3 (S3): closed (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(4096*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 47/80}
+     d4 (S4): closed (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)*gamma(D/2)/(64*(D - 4)*(D - 3)*(D - 1)**3*(D + 1)) ; Laurent {-1: 2/9, 0: -59/540 - EulerGamma/9}
+     d5 (S5): closed 0 ; Laurent {-1: 0, 0: 0}
+     d6 (S6): closed (D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 7/40}
+  V5, norm 1
+     d1 (S1): closed 0 ; Laurent {-1: 0, 0: 0}
+     d2 (S2): closed (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 7/80}
+     d3 (S3): closed (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(4096*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 47/80}
+     d4 (S4): closed 3*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)*gamma(D/2)/(64*(D - 3)*(D - 1)**3*(D + 1)) ; Laurent {-1: 0, 0: -17/360}
+     d5 (S5): closed 0 ; Laurent {-1: 0, 0: 0}
+     d6 (S6): closed (D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 7/40}
+  V5, corrected norm 4 (T04-1)
+     d1 (S1): closed 0 ; Laurent {-1: 0, 0: 0}
+     d2 (S2): closed (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 7/20}
+     d3 (S3): closed (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(1024*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 47/20}
+     d4 (S4): closed 3*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)*gamma(D/2)/(16*(D - 3)*(D - 1)**3*(D + 1)) ; Laurent {-1: 0, 0: -17/90}
+     d5 (S5): closed 0 ; Laurent {-1: 0, 0: 0}
+     d6 (S6): closed (D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: 7/10}
+  V5b, norm 4
+     d1 (S1): closed 0 ; Laurent {-1: 0, 0: 0}
+     d2 (S2): closed (D**5 - 23*D**4 - 68*D**3 - 284*D**2 + 688*D + 1152)*gamma(D/2)/(128*D*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: -77/180}
+     d3 (S3): closed (D**7 - 55*D**6 + 112*D**5 - 520*D**4 + 2784*D**3 - 912*D**2 - 6080*D + 1792)*gamma(D/2)/(1024*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: -337/180}
+     d4 (S4): closed (3*D**5 + 9*D**4 + 2*D**3 - 88*D**2 - 16*D + 96)*gamma(D/2)/(16*D*(D - 3)*(D - 1)**3*(D + 1)) ; Laurent {-1: 0, 0: 43/90}
+     d5 (S5): closed 0 ; Laurent {-1: 0, 0: 0}
+     d6 (S6): closed (D - 2)*(D**5 - 23*D**4 - 68*D**3 - 284*D**2 + 688*D + 1152)*gamma(D/2)/(128*D*(D - 3)*(D - 1)**2*(D + 1)) ; Laurent {-1: 0, 0: -77/90}
+  H^2 sector (V5): d6 - (D-2) d2 = 0  -> -i kappa^2 d2 H^2 [a^2 Box + (D-2) H a d0] delta = -i kappa^2 d2 H^2 d^2 delta
+  coefficient of i kappa^2 (H^3 a/16 pi^2) d0 delta^4 in -iM^2_reg (before counterterms): -7/10   printed (123): +9/40
+  with the printed Table III gamma2 entry instead (norm 4): d6 - (D-2) d2 at D=4 = 1/5
+
+=== (9) Table IV sign convention (printed items only, D = 4, x = y/4)
+  +(aa')X f_X gives (aa')^2 H^2 nabla^2: 128*lnx_over_x/5 + 166*one_over_x/5   printed: 128/5 ln x/x + 166/(5x)
+  +(aa')X f_X gives (aa')^2 nabla^2 Box: -64*lnx_over_x/5   printed: -64/5 ln x/x

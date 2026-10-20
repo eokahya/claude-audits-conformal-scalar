@@ -1,0 +1,95 @@
+T29 derived targets (inputs: printed_inputs.INPUTS, log_reading = L)
+----------------------------------------------------------------------------------------------------
+C (23) tree mode u~0 = sqrt(2)*exp(-I*eta*k)/(2*sqrt(k))    Wronskian u u*' - u' u* = I
+footnote 1: R~_0 = 0
+C (27) derived operator on u~1:  1 d_t^2 + (1) H d_t + (k**2/a**2);  source prefactor -1/a**2
+general D: rescaled bracket = H**2*eta**2*k**2 + H*lambda + lambda**2
+           original bracket = D**2*H**2/4 - D*H**2/2 + H**2*eta**2*k**2 + lambda**2 + lambda*(D*H - H)
+           identity a^p: True ; xi R = p(p+1)H^2: True ; friction (D-1) = D - 1 ; mass = D*H**2*(D - 2)/4
+conformal identity ratio [orig op on a^{-(D-2)/2} F]/[flat op on F] = (-H*eta)**(1 - D/2)
+particular solutions, operator d_t^2 + 1 H d_t:
+   a        (28)  ->  u~1 = Constant + a/(2*H**2)
+   1        (29)  ->  u~1 = Constant + L/H**2
+   1/a      (30)  ->  u~1 = Constant + -L/(H**2*a)
+   a ln a   (31)  ->  u~1 = Constant + L*a/(2*H**2) - 3*a/(4*H**2)
+   ln a     (32)  ->  u~1 = Constant + L**2/(2*H**2) - L/H**2
+   ln(a)/a  (33)  ->  u~1 = Constant + -L**2/(2*H**2*a) - L/(H**2*a)
+particular solutions, operator d_t^2 + 3 H d_t:
+   a        (28)  ->  u~1 = Constant + a/(4*H**2)
+   1        (29)  ->  u~1 = Constant + L/(3*H**2)
+   1/a      (30)  ->  u~1 = Constant + -1/(2*H**2*a)
+   a ln a   (31)  ->  u~1 = Constant + L*a/(4*H**2) - 5*a/(16*H**2)
+   ln a     (32)  ->  u~1 = Constant + L**2/(6*H**2) - L/(9*H**2)
+   ln(a)/a  (33)  ->  u~1 = Constant + -L/(2*H**2*a) - 1/(4*H**2*a)
+local source Q(eta) per u~0 (reading L):
+    Delta_c3*H**4 - 12*H**4*L*epsilon - 3*H**4*epsilon/4 + (-4*I*Delta_c1*H**3*k + 2*I*Delta_c2*H**3*k + 211*I*H**3*epsilon*k/40)/a + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2 + 3*H**2*L*epsilon*k**2)/a**2
+late-time powers: {0: H**4*(4*Delta_c3 - 48*L*epsilon - 3*epsilon)/4, -2: H**2*k**2*(8*Delta_c1 - Delta_c4 + 3*L*epsilon), -1: -I*H**3*k*(160*Delta_c1 - 80*Delta_c2 - 211*epsilon)/40}
+u~1 non-falling (x 1/sqrt(2k)), operator c = 1 : -6*H**2*L**2*epsilon + L*(Delta_c3*H**2 + 45*H**2*epsilon/4)
+   reading L, c=1 : u~1 -> (1/sqrt(2k)) [-6*H**2*L**2*epsilon + L*(Delta_c3*H**2 + 45*H**2*epsilon/4)]
+   reading L, c=3 : u~1 -> (1/sqrt(2k)) [-2*H**2*L**2*epsilon + L*(Delta_c3*H**2/3 + 13*H**2*epsilon/12)]
+   reading S, c=1 : u~1 -> (1/sqrt(2k)) [-6*H**2*L**2*epsilon + L*(Delta_c3*H**2 + 14*H**2*epsilon)]
+   reading S, c=3 : u~1 -> (1/sqrt(2k)) [-2*H**2*L**2*epsilon + L*(Delta_c3*H**2/3 + 2*H**2*epsilon)]
+   reading R, c=1 : u~1 -> (1/sqrt(2k)) [-6*H**2*L**2*epsilon + L*(Delta_c3*H**2 + 17*H**2*epsilon/2)]
+   reading R, c=3 : u~1 -> (1/sqrt(2k)) [-2*H**2*L**2*epsilon + L*(Delta_c3*H**2/3 + H**2*epsilon/6)]
+u~_local ~ (1/sqrt(2k)) {1 - kappa^2 H^2/(2^4 pi^2) [6*L**2 + L*(-Delta_c3hat - 45/4)]},  Delta c3 = Delta_c3hat/(16 pi^2)
+growing sources A a ln a + B a, operator c=1:  u~1 -> a*(A_src*L/(2*H**2) - 3*A_src/(4*H**2) + B_src/(2*H**2))
+growing sources A a ln a + B a, operator c=3:  u~1 -> a*(A_src*L/(4*H**2) - 5*A_src/(16*H**2) + B_src/(4*H**2))
+literal rule (normal-ordered) = L formula for ln(aa'): {'box2': True, 'H2box': True, 'H4': True, 'lap': True, 'd0box': True, 'd0': True}
+SK y polarities: {'++': H**2*a*ap*(-Delta_eta**2 + delta**2 + 2*I*delta*Abs(Delta_eta) + r**2), '+-': H**2*a*ap*(-Delta_eta - I*delta + r)*(Delta_eta + I*delta + r), '-+': H**2*a*ap*(-Delta_eta + I*delta + r)*(Delta_eta - I*delta + r), '--': H**2*a*ap*(-Delta_eta**2 + delta**2 - 2*I*delta*Abs(Delta_eta) + r**2)}
+   y+- - y++ (eta<eta') = 0
+   y+- - conj(y++) (eta>eta') = 0
+   y-- - conj(y++) = 0
+   y-+ - conj(y+-) = 0
+SK +- rule: sign -1 , local terms 0
+
+====================================================================================================
+SEQUENTIAL PASS
+====================================================================================================
+(I) printed-input step (reference for NEW errors); paper form  u~_local ~ (1/sqrt(2k)){1 - kappa^2 H^2/(2^4 pi^2) [bracket]}:
+   V0 printed inputs, c=1                           bracket = 6*L**2 + L*(-Delta_c3hat - 45/4)
+   V0 printed inputs, c=3                           bracket = 2*L**2 + L*(-Delta_c3hat/3 - 13/12)
+   V3 V0 without -6 ln(aa') H^4, c=1                bracket = L*(3/4 - Delta_c3hat)
+   V3 V0 without -6 ln(aa') H^4, c=3                bracket = L*(1/4 - Delta_c3hat/3)
+   V4 V3 with reversed sign, c=1                    bracket = L*(Delta_c3hat - 3/4)
+   V4 V3 with reversed sign, c=3                    bracket = L*(Delta_c3hat/3 - 1/4)
+   V4 with reading S, c=1                           bracket = L*(Delta_c3hat + 2)
+   V4 with reading R, c=1                           bracket = L*(Delta_c3hat - 7/2)
+   V6 V0 without any ln(aa') term, c=1              bracket = L*(-Delta_c3hat - 2)
+   printed C (44)                                   bracket = (Delta c4 - 3/4)*L
+(II) corrected inputs (corrected_inputs.VARIANTS):
+   operator:  [d_t^2 + 1 H d_t + k^2/a^2] u~1 = -1/a**2 int deta' u~0 int d^3x' M~^2_1 e^{ik.(x'-x)}
+   physical:  [d_t^2 + 3H d_t + 2H^2 + k^2/a^2] u1 = -a^-4 int deta' u0 int d^3x' M^2_1 e^{ik.(x'-x)}, u = u~/a, M^2 = aa' M~^2 (D = 4); general D: friction (D-1)H, mass xi R = D(D-2)H^2/4
+   local source Q (per u~0): Delta_c3*H**4 + 2*H**4*epsilon + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+   late-time powers of Q   : {0: H**4*(Delta_c3 + 2*epsilon), -2: H**2*k**2*(8*Delta_c1 - Delta_c4)}
+   sqrt(2k) u~1 non-falling: c=1: Delta_c3*H**2*L + 2*H**2*L*epsilon ;  c=3 (printed operator): Delta_c3*H**2*L/3 + 2*H**2*L*epsilon/3
+   paper-form bracket      : c=1: L*(-Delta_c3hat - 2) ;  c=3: L*(-Delta_c3hat/3 - 2/3)
+   variant corrected_R2_bookkeeping         Q = Delta_c3*H**4 + 2*H**4*epsilon + 25*I*H*epsilon*k**3/(108*a**3) + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+                                            bracket(c=1) = L*(-Delta_c3hat - 2)
+   variant corrected_with_A_Lhidden         Q = Delta_c3*H**4 + H**4*epsilon*h3 + 2*H**4*epsilon + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2 - H**2*epsilon*h4*k**2)/a**2
+                                            bracket(c=1) = L*(-Delta_c3hat - h3 - 2)
+   variant corrected_4pt_absorbed           Q = Delta_c3*H**4 + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+                                            bracket(c=1) = -Delta_c3hat*L
+   variant corrected_printed_Dc_structure   Q = Delta_c3*H**4 + 2*H**4*epsilon + (-4*I*Delta_c1*H**3*k + 2*I*Delta_c2*H**3*k)/a + (8*Delta_c1*H**2*k**2 - Delta_c4*H**2*k**2)/a**2
+                                            bracket(c=1) = L*(-Delta_c3hat - 2)
+   exact exponent: u~ ~ a^(nu - 1/2), nu = sqrt(1/4 + mu), mu = kappa^2 H^2 (Delta c3 + 2/(4 pi)^2) [+ h3/(4 pi)^2]: first order mu ln a (coefficient 1 = derived operator) ; nu - 1/2 = -mu**2 + mu
+   u~_local (rescaled): (1/sqrt(2k)) {1 + kappa^2 H^2/(2^4 pi^2) (Delta_c3hat + 2) ln a},  Delta_c3hat = 16 pi^2 Delta c3 (arbitrary)
+   u_local (physical)  : (1/(a sqrt(2k))) {1 + (G H^2/pi) (Delta_c3hat + 2) ln a}  (u = u~/a, kappa^2 = 16 pi G)
+   mass shift          : delta m^2 = -kappa^2 H^4 (Delta c3 + 2/(4 pi)^2 [+ h3/(4 pi)^2]) (de Sitter invariant)
+(III) late-time effect of a unit coefficient of each local structure (reading L for ln(aa')):
+   Box^2 [S1]                         Q_late = {-1: 4*I*H**3*k}                                             | sqrt(2k) u~1: c=1 0 ; c=3 0
+   Box^2 [S1]               ln(aa')x  Q_late = {-2: -4*H**2*k**2, -1: 4*I*H**3*k*(2*L - 1)}                 | sqrt(2k) u~1: c=1 0 ; c=3 0
+   H^2 Box [S2]                       Q_late = {-1: 2*I*H**3*k}                                             | sqrt(2k) u~1: c=1 0 ; c=3 0
+   H^2 Box [S2]             ln(aa')x  Q_late = {0: -3*H**4, -1: 2*I*H**3*k*(2*L + 1)}                       | sqrt(2k) u~1: c=1 -3*H**2*L ; c=3 -H**2*L
+   H^4 [S3]                           Q_late = {0: H**4}                                                    | sqrt(2k) u~1: c=1 H**2*L ; c=3 H**2*L/3
+   H^4 [S3]                 ln(aa')x  Q_late = {0: 2*H**4*L}                                                | sqrt(2k) u~1: c=1 H**2*L**2 - 2*H**2*L ; c=3 H**2*L**2/3 - 2*H**2*L/9
+   (H^2/a^2) Lap [S4]                 Q_late = {-2: -H**2*k**2}                                             | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H^2/a^2) Lap [S4]       ln(aa')x  Q_late = {-2: -2*H**2*L*k**2}                                         | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H/a) d0 Box [S5]                  Q_late = {-2: 2*H**2*k**2, -1: -2*I*H**3*k}                           | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H/a) d0 Box [S5]        ln(aa')x  Q_late = {-2: 2*H**2*k**2*(2*L + 1), -1: -I*H**3*k*(4*L - 3)}         | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H^3/a) d0 [S6]                    Q_late = {-1: -I*H**3*k}                                              | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H^3/a) d0 [S6]          ln(aa')x  Q_late = {0: H**4, -1: -2*I*H**3*L*k}                                 | sqrt(2k) u~1: c=1 H**2*L ; c=3 H**2*L/3
+   a^-2 Lap Box [S7]                  Q_late = {-3: -2*I*H*k**3}                                            | sqrt(2k) u~1: c=1 0 ; c=3 0
+   a^-2 Lap Box [S7]        ln(aa')x  Q_late = {-2: 3*H**2*k**2, -3: -2*I*H*k**3*(2*L + 1)}                 | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H/a^3) Lap d0 [S9]                Q_late = {-3: I*H*k**3}                                               | sqrt(2k) u~1: c=1 0 ; c=3 0
+   (H/a^3) Lap d0 [S9]      ln(aa')x  Q_late = {-2: -H**2*k**2, -3: 2*I*H*L*k**3}                           | sqrt(2k) u~1: c=1 0 ; c=3 0
+runtime 6.3 s

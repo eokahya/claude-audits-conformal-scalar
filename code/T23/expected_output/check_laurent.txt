@@ -1,0 +1,22 @@
+== basic expansions ==
+  pi cot(pi D/2)          = -pi**2*epsilon/6 + 2/epsilon + O(eps^2)
+  Gamma(D-1)/Gamma(D/2)   = -EulerGamma*epsilon + 2*epsilon + 2 + O(eps^2)
+  Gamma(D-1)/Gamma(D/2) pi cot = -2*EulerGamma + 4 + 4/epsilon + O(eps)
+  Gamma(D/2)/(D-3)        = -epsilon/2 - EulerGamma*epsilon/2 + 1 + O(eps^2)
+  step d2                  symbolic r = -55/3    f = -65/9 + 55*EulerGamma/6            | numeric r = -18.3333333333333333   f = -1.93107862729150433   | ok True
+  step d3                  symbolic r = -74/3    f = -292/9 + 37*EulerGamma/3           | numeric r = -24.6666666666666667   f = -25.3254512439922058   | ok True
+  step d4                  symbolic r = 95/6     f = 67/18 - 95*EulerGamma/12           | numeric r = 15.8333333333333333    f = -0.847401791581579591  | ok True
+  step d6(H3d)             symbolic r = -62/3    f = -142/9 + 31*EulerGamma/3           | numeric r = -20.6666666666666667   f = -9.81321590712860488   | ok True
+  step LapBox              symbolic r = -1       f = EulerGamma/2 + 1                   | numeric r = -1.0                   f = 1.28860783245076643    | ok True
+  step HLapd0              symbolic r = -4       f = 2*EulerGamma + 3                   | numeric r = -4.0                   f = 4.15443132980306572    | ok True
+  corrected d2             symbolic r = 9        f = 143/6 - 9*EulerGamma/2             | numeric r = 9.0                    f = 21.2358628412764355    | ok True
+  corrected d3             symbolic r = 0        f = 265/6                              | numeric r = 2.25636200780319104e-22 f = 44.1666666666666667    | ok True
+  corrected d4             symbolic r = -10      f = -71/3 + 5*EulerGamma               | numeric r = -10.0                  f = -20.7805883421590024   | ok True
+  corrected d6(H3d)        symbolic r = 18       f = 170/3 - 9*EulerGamma               | numeric r = 18.0                   f = 51.4717256825528709    | ok True
+  printed 1st d2           symbolic r = -61/9    f = -989/54 + 61*EulerGamma/18         | numeric r = -6.77777777777777778   f = -16.3586950615373979   | ok True
+  printed 2nd d2           symbolic r = -61/9    f = -1421/54 + 205*EulerGamma/18       | numeric r = -6.77777777777777778   f = -19.740969742325135    | ok True
+  printed 1st d3           symbolic r = -76/3    f = -919/18 + 38*EulerGamma/3          | numeric r = -25.3333333333333333   f = -43.7441571334694727   | ok True
+  printed 2nd d3           symbolic r = -248/3   f = 98*EulerGamma/3 + 673/18           | numeric r = -82.6666666666666667   f = 56.244600609005629     | ok True
+  printed 1st d4           symbolic r = 82/3     f = 67/18 - 41*EulerGamma/3            | numeric r = 27.3333333333333333    f = -4.16639186476539354   | ok True
+  printed 2nd d4           symbolic r = 82/3     f = 211/18 - 65*EulerGamma/3           | numeric r = 27.3333333333333333    f = -0.784117183977656424  | ok True
+ALL OK: True

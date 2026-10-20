@@ -1,0 +1,186 @@
+% G01 -- global pointwise test of the operator decomposition of Paper A's appendix
+\providecommand{\GzOneRel}{\varrho}
+\section{G01: Global pointwise test of the operator decomposition (Paper A appendix)}
+\label{G01:sec}
+
+\subsection{Summary}
+\label{G01:summary}
+
+\begin{resultbox}[G01 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} The whole chain from the conformal--conformal 3-point expression \eqA{26} to the coefficient functions $f_X$ of Tables IX--XIX, in one pointwise identity at $x\neq x'$:
+  \begin{equation*}
+  F(y)\times\{\text{bracket of }\eqA{26}\}\;=\;\sum_{X}X\big[f_X\big],\qquad f_X=\sum_{\rm slots}C_{\rm slot}\,f_{X(\rm slot)} .
+  \end{equation*}
+  The left side is a numerical tensor contraction with $T^A,T^B,T^C$; it uses neither \eqA{60} nor \eqA{66} nor \eqA{67}. $F,A,B,C$ are generic non-integer powers. The test runs at $D=4$ and $D=5$, with three random spacelike pairs each and 30 digits.
+\item \textbf{Our corrected rows pass.} The printed rows with the ledger corrections (T04-2, T05-2, T06-1, T06-2, T07-1, T08-2) give a relative residual $\le7\times10^{-29}$, i.e.\ zero at working precision. So does the audit's own decomposition (T06's derived Table VI with T05 and T07): $\le1.2\times10^{-28}$.
+\item \textbf{The printed rows fail.} With the printed rows, slots and \eqA{67}, the relative residual is $8$ to $4\times10^{3}$. With the \eqA{60} coefficients it is still $7$ to $5\times10^2$.
+\item \textbf{Every correction is necessary.} Undoing any single one of the eight ledger corrections that touch the rows or coefficients breaks the identity (residual $2\times10^{-3}$ to $5\times10^{2}$). No further error exists in the rows of Tables IX--XIX.
+\item \textbf{Side check S2 (independent of the decomposition).} At $D=4$, with the closed-form propagators, the bracket of \eqA{26} is computed from the tensor propagator without \eqA{60}. It vanishes for $x\neq x'$ to $8\times10^{-31}$ of its largest term; a $1\%$ perturbed control gives $4$--$8\times10^{-3}$. This is a third independent confirmation of the key premise of T08-1.
+\item \textbf{Ledger.} Nothing is overturned. There are two refinements: the T08-2 Table XIII slot is a genuine row error, even though it cannot be seen in the Total; and the T08-1 premise is now confirmed by three methods. The overall factor (T04-1) multiplies both sides equally, so G01 cannot test it.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Goal, inputs and conventions}
+\label{G01:goal}
+
+\paragraph{Goal.} The plan entry for G01 asks for a global pointwise test of the operator decomposition of \PA's appendix, adapting the prior \texttt{code/06\_tables\_IV\_V/check\_global.py}. Its pass criterion is a residual of zero at working precision. The test uses our corrected results (the ledger) as baseline and also reports how the printed versions fare.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ \eqA{26} (p.\ 4); the tensor factors \eqA{32}, \eqA{44}--\eqA{46} (pp.\ 5--6); the operators \eqA{80}--\eqA{90} with $\Box$ of \eqA{62} (pp.\ 8, 10); \eqA{67} (p.\ 9); the bracket of \eqA{60} (p.\ 8); Tables V--VIII (pp.\ 20--21); the rows and header slots of Tables IX--XIX (pp.\ 22--27). All were read again from 200-dpi renders for this test.
+\item \tD\ Ledger corrections used for version (iii): T04-2 ($C_{1c},C_{3c}$ from \eqA{60}); T05-2 (Table V, row 3 $=\zeta$); T06-1 ($\beta$ rows); T06-2 (primes); T07-1 ($\epsilon_1$ sign of Table VII); T08-2 (Table XV slot $C_{1c}$; Table XIII $(1c)$ row $FC^{(4)}$). Also T06's derived Table VI (the result box ``Derived Table VI'' of T06).
+\item Not used: \eqA{60}, \eqA{66}, \eqA{67} and \eqA{61} on the left side; the Totals of Tables IX--XIX (G01 tests rows only); the series \eqA{48}--\eqA{50} (except in side check S2).
+\end{itemize}
+
+\paragraph{Conventions.} \tA\ $\eta={\rm diag}(-1,1,\dots,1)$ and $\bar\eta_{\mu\nu}=\eta_{\mu\nu}+\delta^0_\mu\delta^0_\nu$. The scale factors are $a=-1/(H\eta)$ and $a'=-1/(H\eta')$, with $y=aa'H^2\big(\|\vec x-\vec x'\|^2-(\eta-\eta')^2\big)$ \eqA{33}. Derivatives are naive (pointwise, $x\neq x'$ spacelike), and $I[y^s]=y^{s+1}/(s+1)$ has no integration constant. The common factor $-\tilde\kappa^2(aa')^{D/2-1}$ of \eqA{26} and \eqA{91} is dropped from both sides.
+
+\subsection{Method}
+\label{G01:method}
+
+\paragraph{Why generic powers.} \tA\ We take $F=y^{p}$, $A=y^{q_A}$, $B=y^{q_B}$, $C=y^{q_C}$ with $p=-\tfrac7{10}$, $q_A=-\tfrac{11}7$, $q_B=-\tfrac9{13}$ and $q_C=-\tfrac{13}9$. These are pairwise generic: no sum $p+q_X$ minus an integer is an integer. Every term of every row, $y^kI^n[F^{(a)}X^{(b)}]$, is then a single pure power, and every $I$ acts on a power $y^s$ with $s\neq-1$. So the canonical antiderivative is unique without an integration constant, and each integration by parts used to build Tables V--VIII holds exactly, pointwise. Nothing in the identities depends on the special form of the propagators; the actual $A,B,C$ enter only through linearity. The test therefore checks the operator algebra itself. It is blind to integration constants and to logarithms at $D=4$ (T08-1), which is why S2 is added.
+
+\paragraph{Left side.} \tD\ The graviton two-point function is $\sum_I[{}_{\mu\nu}T^I_{\rho\sigma}]\,f_I(y)$, with $T^I$ from \eqA{44}--\eqA{46} as constant component arrays. We evaluate the four terms of \eqA{26},
+\begin{equation*}
+\partial^2\partial'^2\,i[{}^\alpha{}_\alpha\Delta^\beta{}_\beta]
+-\big[\partial_\mu\partial_\nu\partial'^2+\partial'_\mu\partial'_\nu\partial^2\big]\,i[{}^\alpha{}_\alpha\Delta^{\mu\nu}]
++\partial_\mu\partial_\nu\partial'_\alpha\partial'_\beta\,i[{}^{\mu\nu}\Delta^{\alpha\beta}],
+\end{equation*}
+summing explicitly over all indices. The mixed derivatives $\partial_m\partial_n\partial'_r\partial'_s f_I(y(x,x'))$ come from the multivariate Fa\`a di Bruno formula over set partitions, with the derivatives of $y$ in all $2D$ coordinates computed exactly (rational points). The middle term is evaluated both as printed (trace on the $x$ pair in both members) and as \eqA{24}--\eqA{25} give it (ledger T04-3).
+
+\paragraph{Right side.} \tD\ The operators \eqA{80}--\eqA{90} act on each $f_X$. Here $\Box=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$ \eqA{62} is applied twice for $\alpha$, and once (followed by $\nabla^2$) for $\delta$. The $\eta$-dependent coefficients are differentiated explicitly by the product rule, and the $x$-derivatives of $f_X(y)$ are again naive. By linearity, $X[y^s]$ is computed once per exponent.
+
+\paragraph{Versions of the rows.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item[(i)] Printed rows of IX--XIX, printed header slots (including $C_{1a}f_{\delta(1c)}$ in XV), printed \eqA{67}.
+\item[(ii)] As (i), but with the coefficients implied by \eqA{60}. These are obtained by expanding the transcribed bracket of \eqA{60} in $\partial_0,\partial'_0,\nabla^2$, which gives $C_{1c}=2(D-1)^2/((D-3)(D-2))$ and $C_{3c}=-2(D-1)/((D-3)(D-2))$; the other five agree with \eqA{67}.
+\item[(ii.$n$)] A ladder from (ii) to (iii-a) that adds one correction at a time.
+\item[(iii-a)] The ledger-corrected rows. These are assembled once from the printed IX--XIX rows with all switches set, and once directly from the corrected identity Tables V--VIII via \eqA{66}. The two $f_X$ are identical as exact functions.
+\item[(iii-b)] The audit's own decompositions. Table V is as derived in T05 (the printed rows with row 3 $=\zeta$); Table VI as derived in T06, which differs from the printed one by a kernel element; Tables VII and VIII as derived in T07 (the printed rows with the $\epsilon_1$ sign corrected).
+\item[LOO] Leave-one-out: starting from (iii-a), undo one correction at a time.
+\end{itemize}
+
+\paragraph{Reading of the printed rows.} \tP\ We compared each row of Tables IX--XIX term by term with the identity table it copies. The rows reproduce Tables V--VIII exactly, including the unprimed $F$ in XII and XIII $(1a),(1c)$, the stray brackets, and the $+4(D-1)$ of XVI $(3a),(3c)$. There are only three deviations: (a) X and XI carry $-(D-2)(D-1)$ and $\tfrac12(D-2)^2$, which are the correct $\beta$ rows (unlike Table VI); (b) the first term of XIII $(1c)$ reads $\tfrac12(D-2)^2yI^3[FB^{(4)}]$; (c) the XV header has $C_{1a}$ in the $(1c)$ slot. The rows $(2a),(2c)$ of XIX and the absence of $(2a),(2c)$ in XV follow the $\zeta$ reading of Table V's third row. The code encodes the printed rows by reusing the Table V--VIII row functions, with (a)--(c) as switches (\texttt{printed\_tables.py}).
+
+\paragraph{Diagnostics.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Level 0: \eqA{26} against the bracket of \eqA{60}, evaluated monomial by monomial; and against the seven structures of \eqA{66} with \eqA{67} and with the \eqA{60} coefficients.
+\item Level 1: structure by structure. For each structure of \eqA{66}, $F\times(\text{structure})X$ is compared with $\sum_XX[\text{row}]$ from Tables V--VIII (literal, corrected, and T06-derived).
+\item S1: the operator engine against the closed form $\Box f(y)=H^2[(4y-y^2)f''+D(2-y)f']$, for $\Box$ and $\Box^2$.
+\item S2: the bracket of \eqA{26} at $D=4$ with $F=B=C=4N/y$ and $A=4N/y-2N\ln y$, $N=H^2/(16\pi^2)$. These are the $D=4$ limits of \eqA{48}--\eqA{50}, \eqA{63}: the positive-power series vanish term by term, and the poles of $A$ combine to $-2N\ln y$. Constants and $k\ln(aa')$ drop out of \eqA{26}, since every term has two primed and two unprimed derivatives. The result is compared with the largest of the 12 terms, and a control uses $C\to1.01\,C$.
+\end{itemize}
+
+\paragraph{Engine checks.} \tC\ \texttt{check\_engine.py} tests the Fa\`a di Bruno derivatives against direct sympy differentiation (8 random multisets of order 1--4, $D=4,5$; $\le2\times10^{-30}$). It tests $\nabla^2$, $\nabla^4$, $\Box$, $\Box^2$ and $\nabla^2\Box$ of \texttt{OpNum} against sympy ($D=4$; $\le5\times10^{-30}$). It checks the pair-exchange symmetry of $T^A,T^B,T^C$ and $T^A+T^B+T^C=2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\tfrac{2}{D-2}\eta_{\mu\nu}\eta_{\rho\sigma}$ ($D=4,5,6$; exact), and that $I$ inverts $d/dy$ without a constant.
+
+\subsection{Results}
+\label{G01:results}
+
+\paragraph{Level 0.} \tC\ At all six points:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqA{26} against \eqA{60}: relative residual $\le1.3\times10^{-29}$.
+\item \eqA{26} against \eqA{66} with the \eqA{60} coefficients: $\le8.1\times10^{-29}$.
+\item \eqA{26} against \eqA{66} with the printed \eqA{67}: $0.6$ to $19$.
+\item The two placements of the middle term of \eqA{26} differ by exactly $0$, because $T^I_{\mu\nu\rho\sigma}=T^I_{\rho\sigma\mu\nu}$.
+\end{itemize}
+
+\paragraph{Level 1 (structure by structure).} \tC\ With the literal Tables V--VIII:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Table VI fails for both $A$ and $C$, with residuals of $29$ to $4\times10^2$.
+\item Table V fails if its third row acts with $\delta$ as labelled ($0.2$--$4.4$).
+\item Table VII fails ($0.5$--$4$).
+\item Table VIII passes ($\le3\times10^{-28}$).
+\end{itemize}
+The ledger-corrected Tables V--VII and T06's derived Table VI pass ($\le4.2\times10^{-29}$). This is a fully independent re-run of the T05--T07 identity tests, with a different derivative engine and different points.
+
+\paragraph{Level 2 (the global test).} \tC\ Table~\ref{G01:tab:main} lists the results.
+\begin{table}[ht]
+\centering\small
+\caption{G01: $\GzOneRel=|\mathrm{RHS}-\mathrm{LHS}|/|\mathrm{LHS}|$, minimum and maximum over the three points at each $D$ (30-digit arithmetic). LOO = leave one correction out of (iii-a).}
+\label{G01:tab:main}
+\begin{tabular}{@{}p{0.52\textwidth}rr@{}}
+\toprule
+Version of the rows of Tables IX--XIX & $\GzOneRel$, $D=4$ & $\GzOneRel$, $D=5$\\
+\midrule
+(i) printed rows, printed slots, printed \eqA{67} & $33$--$4.0\times10^3$ & $8.0$--$76$\\
+(ii) printed rows and slots, \eqA{60} coefficients & $18$--$509$ & $6.7$--$30$\\
+(ii.1) + XV $(1c)$ slot $C_{1a}\to C_{1c}$ [T08-2] & $1.3$--$691$ & $1.5$--$21$\\
+(ii.2) + XII prime [T06-2] & $2.4$--$217$ & $0.4$--$6.5$\\
+(ii.3) + XIII prime [T06-2] & $0.05$--$134$ & $1.0$--$1.9$\\
+(ii.4) + XIII $(1c)$ $FB^{(4)}\to FC^{(4)}$ [T08-2] & $2.0$--$23$ & $1.0$--$2.7$\\
+\textbf{(ii.5) + XVI $(3a),(3c)$ sign [T07-1] $=$ (iii-a)} & $\mathbf{\le6.8\times10^{-29}}$ & $\mathbf{\le2.1\times10^{-29}}$\\
+\textbf{(iii-b) T05/T06/T07 derived tables, \eqA{60}} & $\mathbf{\le1.2\times10^{-28}}$ & $\mathbf{\le2.2\times10^{-29}}$\\
+\midrule
+LOO: $C_{1c}$ as printed [T04-2] & $0.26$--$12$ & $0.07$--$0.31$\\
+LOO: $C_{3c}$ as printed [T04-2] & $1.5$--$7.0$ & $0.5$--$0.8$\\
+LOO: both as printed $=$ \eqA{67} [T04-2] & $1.8$--$19$ & $0.6$--$0.8$\\
+LOO: XV $(1c)$ slot $C_{1a}$ [T08-2] & $16$--$182$ & $5.1$--$8.9$\\
+LOO: XII unprimed [T06-2] & $5.9$--$473$ & $2.0$--$27$\\
+LOO: XIII unprimed [T06-2] & $4.4$--$83$ & $1.5$--$8.1$\\
+LOO: XIII $(1c)$ $FB^{(4)}$ [T08-2] & $0.002$--$157$ & $0.07$--$1.1$\\
+LOO: XVI $(3a),(3c)$ sign as printed [T07-1] & $2.0$--$23$ & $1.0$--$2.7$\\
+LOO: X, XI rows from literal Table VI [T06-1] & $0.9$--$6.5$ & $1.1$--$3.8$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest values at $D=4$ come from the third point ($y\approx14$). There the left side is only $4.5\%$ of the largest single term of \eqA{26}, which inflates $\GzOneRel$. This is not a precision problem: at the same point the passing versions sit at $10^{-29}$. The ladder is not monotonic, because the contributions of different misprints partly cancel at some points; only the end point of the ladder matters.
+
+\paragraph{Side checks.} \tC\ S1: the operator engine and the closed form for $\Box$ and $\Box^2$ agree to $\le1.5\times10^{-29}$. S2: at $D=4$ with the closed-form propagators, $|\text{bracket}(26)|/(\text{largest term})=0$, $5\times10^{-31}$ and $8\times10^{-31}$ at three points ($y=2.9,\,5.0,\,0.49$). The control $C\to1.01\,C$ gives $4.1$, $5.7$ and $8.1\times10^{-3}$.
+
+\subsection{Analysis: the printed versions and the ledger}
+\label{G01:analysis}
+
+\paragraph{How the printed versions fare.} \tD\ The printed appendix does not satisfy its own identity at any level. The chain fails at three independent places:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item at \eqA{67}, already at level 0;
+\item at the identity tables VI, VII and the label of V;
+\item at the rows of IX--XIX, which copy the misprints of VI and VII and add the two slot errors of T08-2.
+\end{enumerate}
+With the \eqA{60} coefficients alone (version (ii)), the printed rows still fail by factors of $10$ to $500$. Exactly five row-level changes (the ladder) make the residual vanish, and each is individually necessary (LOO). This is consistent with T08's finding that the printed Totals were computed from rows that are correct except for the XVI sign. The Totals use $C_{1c},C_{3c}$ from \eqA{60}, the primed terms, $C_{1c}$ in XV, and the correct $\beta$ rows; only the misprinted $+4(D-1)$ of Table VII is carried into the Total of XVI.
+
+\paragraph{Ledger entries confirmed (no change).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{T04-2} ($C_{1c},C_{3c}$). \eqA{26}$\to$\eqA{66} holds only with the \eqA{60} values. In the global test, each of the two printed coefficients alone breaks the identity.
+\item \textbf{T04-3} (index placement). The two placements give identical results, by pair symmetry. Convention.
+\item \textbf{T05-2, T06-1, T06-2, T07-1} confirmed by an independent engine at level 1, and globally by the LOO tests.
+\item \textbf{T07-1} is the one misprint in the decomposition that also enters a Total. With the printed sign the residual is $1$--$23$; with the flipped sign it is $10^{-29}$. Its \emph{substantive} classification rests on T08's Total analysis, which G01 does not repeat; G01 confirms that the printed row is wrong as an identity.
+\item \textbf{T08-2} (XV slot): the residual is $5$--$182$ if the slot is left as $C_{1a}$.
+\end{itemize}
+
+\paragraph{Refinements.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{T08-2, Table XIII $(1c)$ $FB^{(4)}$.} T08 recorded it as a typo ``not visible in the Total'', because with the actual propagators $B^{(4)}-C^{(4)}$ enters only beyond the kept orders. With generic $B\neq C$ the printed row is a genuine identity error: LOO residual $2\times10^{-3}$ to $1.6\times10^2$. The classification \emph{typo} stands, since the Total is unaffected; but the row as printed is wrong, not merely mislabelled.
+\item \textbf{T08-1, the premise.} T08-1 states that the bracket of \eqA{66} (that is, of \eqA{26}) vanishes identically for $x\neq x'$ at $D=4$. S2 confirms this with a third independent code path: a full tensor contraction of \eqA{26} with a different derivative engine, different points, and a $1\%$ control. The claim is therefore established to $10^{-30}$ at three more points. G01 does \emph{not} test T08-1's other parts: the dropped logarithms and the statement that Table IV is an artifact. Generic powers have no logarithms.
+\end{itemize}
+
+\paragraph{Not tested by G01.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The overall factor $-\tilde\kappa^2$ versus $-4\tilde\kappa^2$ (T04-1), which is common to both sides.
+\item The Totals and the dropped orders (T08). The rows were tested, not their evaluation with the series \eqA{48}--\eqA{50}.
+\item Contact ($\delta$-function) terms. All points have $x\neq x'$.
+\item The $k\ln(aa')$ term. It is absent from the generic-power test; T04 showed it is annihilated, and it drops out of \eqA{26} identically.
+\item General non-integer $D$. Only $D=4$ and $D=5$ were tested; T05--T08 tested symbolic $D$ for the identity tables.
+\end{itemize}
+
+\subsection{Verdict}
+\label{G01:verdict}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+Item & Finding & Verdict\\
+\midrule\endhead
+Corrected chain \eqA{26}$\to$Tables IX--XIX & zero at working precision ($\le1.2\times10^{-28}$), $D=4,5$, six points, two decompositions & \textbf{pass}\\
+Printed chain, \eqA{67} & residual $8$--$4\times10^3$ & fails\\
+Printed rows with \eqA{60} & residual $7$--$5\times10^2$ & fails\\
+Further errors in IX--XIX rows & none beyond the ledger & none found\\
+Each ledger correction & individually necessary (LOO) & confirmed\\
+T08-2 XIII $(1c)$ & a genuine row error with generic $B\ne C$; invisible in the Total & typo (refined)\\
+T08-1 premise & bracket of \eqA{26} $=0$ at $D=4$, $x\ne x'$ (third method) & confirmed\\
+T04-1 & not testable by G01 & ---\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\paragraph{Code.} \tC\ \texttt{code/G01/}: \texttt{check\_G01.py} ($\sim5$\,s), \texttt{check\_engine.py} ($\sim3$\,s), \texttt{g01lib.py}, \texttt{printed\_tables.py}, \texttt{derived\_rows.py}; outputs in \texttt{expected\_output/}. Both scripts were run one at a time.

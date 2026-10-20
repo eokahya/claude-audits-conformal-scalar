@@ -1,0 +1,25 @@
+== (A) Paper A (115) and (116) for symbolic n and D, acting on a generic f(eta) e^{ik.x} ==
+  (115): True
+  (116): True
+== (B) every (operator, divergent power) block of Tables I-III, directly from (62) ==
+  alpha   (1/y)^(D-2): True
+  beta1   (1/y)^(D-2): True
+  beta2   (1/y)^(D-2): True
+  gamma1  (1/y)^(D): True
+  gamma1  (1/y)^(D-1): True
+  gamma1  (1/y)^(D-2): True
+  gamma2  (1/y)^(D): True
+  gamma2  (1/y)^(D-1): True
+  gamma2  (1/y)^(D-2): True
+  eps1    (1/y)^(D-2): True
+  eps2    (1/y)^(D-2): True
+  eps3    (1/y)^(D-2): True
+  all blocks: True
+== (C) constant-mode recomputation of Table I (no (115)-(116)) ==
+  alpha   Table I via constant mode - derived.py: 0
+  beta1   Table I via constant mode - derived.py: 0
+  beta2   Table I via constant mode - derived.py: 0
+  gamma1  Table I via constant mode - derived.py: 0
+  gamma2  Table I via constant mode - derived.py: 0
+  eigenvalue check: Box a^m = -m(m+D-1) H^2 a^m : True
+  alpha block: a^(D/2+1) Box^2 a^(1-D/2) on psi=1 gives D**2*(D - 2)**2/16  * H^4 a^2   [(119) would need -(D-2)D^2/16 for its 6th term]

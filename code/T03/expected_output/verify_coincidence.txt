@@ -1,0 +1,25 @@
+== (a) explicit coordinates ==
+  D=4: same-leg limit OK = True; one-per-leg limit OK = True
+  D=5: same-leg limit OK = True; one-per-leg limit OK = True
+== (b) y^1 coefficients ==
+  c1_A(printed n=1) / (s_A k/2) = 1
+  c1_B(printed n=1) / (s_B k/2) = 1
+  c1_C(printed n=1) / (s_C k/2) = 1
+  c1_A(printed) / c1_A(ODE: (D/2) a_1 = (D-1) k) = 1
+  D=3.3   y=0.37 : |(49)/closed - 1| = 3.0e-31 ; |(50)/closed - 1| = 0.0e+00
+  D=3.3   y=1.9  : |(49)/closed - 1| = 2.0e-31 ; |(50)/closed - 1| = 0.0e+00
+  D=3.3   y=3.1  : |(49)/closed - 1| = 2.0e-31 ; |(50)/closed - 1| = 0.0e+00
+  D=4.7   y=0.37 : |(49)/closed - 1| = 9.9e-32 ; |(50)/closed - 1| = 3.0e-31
+  D=4.7   y=1.9  : |(49)/closed - 1| = 0.0e+00 ; |(50)/closed - 1| = 2.0e-31
+  D=4.7   y=3.1  : |(49)/closed - 1| = 0.0e+00 ; |(50)/closed - 1| = 3.9e-31
+  D=-1.3  y=0.37 : |(49)/closed - 1| = 9.9e-31 ; |(50)/closed - 1| = 7.9e-31
+  D=-1.3  y=1.9  : |(49)/closed - 1| = 7.9e-31 ; |(50)/closed - 1| = 4.9e-31
+  D=-1.3  y=3.1  : |(49)/closed - 1| = 1.9e-30 ; |(50)/closed - 1| = 6.5e-30
+  A-series ODE, D=3.3   u=0.1  : |lhs/rhs - 1| = 1.8e-30
+  A-series ODE, D=3.3   u=0.45 : |lhs/rhs - 1| = 0.0e+00
+  A-series ODE, D=-1.3  u=0.1  : |lhs/rhs - 1| = 3.9e-31
+  A-series ODE, D=-1.3  u=0.45 : |lhs/rhs - 1| = 3.9e-31
+== (c) numerical coincidence limit of i Delta_B at D = -1.3 (a = 1, H = 1; sample points) ==
+  eps=0.01  : (d0 d0 iDelta_B)/(k/D) = 1.006601039 ; (d0 d'0 iDelta_B)/(-k/D) = 1.006752469
+  eps=0.001 : (d0 d0 iDelta_B)/(k/D) = 1.000348096 ; (d0 d'0 iDelta_B)/(-k/D) = 1.000349596
+  eps=0.0001: (d0 d0 iDelta_B)/(k/D) = 1.000017618 ; (d0 d'0 iDelta_B)/(-k/D) = 1.000017633

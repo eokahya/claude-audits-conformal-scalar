@@ -1,0 +1,588 @@
+% =====================================================================================================================
+% T28 (sequential pass): Paper C: renormalized one-loop input, d1-d5 and Appendix A (Erratum items 1 and 3)
+% Paper C = arXiv:1708.01831v3 (stamp 10 Jul 2018): (9)-(11) p. 2, (34)-(37) p. 5, (38)-(43) p. 6, (56)-(58) p. 8,
+%           Appendix A and Table I p. 10, Tables II-III p. 11, Tables VIII and X pp. 14-15.
+% Erratum E = Phys. Rev. D 98, 029903(E): items 1-5, pp. 1-2.
+% Paper A = arXiv:1409.7753v2: (59) p. 8, (120)-(122) and Table IV p. 16, (123)-(129) p. 17.
+% Paper B = arXiv:1704.05880v3: (19), (21) p. 4, (26)-(28) p. 5, (132)-(136) p. 19, (152) and Table VI p. 23,
+%           (153)-(157) p. 24, (159) and Table X p. 26, (160)-(165) p. 27, (166)-(173) p. 28, (174) p. 29.
+% Ledger items used: T01-2c, T03-5, T04-1, T07-1, T08-1, T10-2..T10-6, T11-3..T11-5, T12 (outputs), T13-7b, T15-3, T15-4,
+%   T16-6, T18-1, T18-6, T19-3, T20-1, T23-4..T23-6, T24-1..T24-6, T25-3..T25-7, T26-1..T26-3, T27-1..T27-4.
+% Code: code/T28/ (scripts run one at a time).
+% =====================================================================================================================
+\providecommand{\Ttekt}{\tilde\kappa}
+\providecommand{\Ttektt}{\tilde{\tilde\kappa}}
+\providecommand{\Ttew}{w_8}
+\providecommand{\TteL}{\mathcal{L}}
+\providecommand{\Ttecode}[1]{\texttt{code/T28/#1}}
+\providecommand{\TteO}[1]{\mathcal{O}_{#1}}
+\providecommand{\Ttepf}{\frac{H^{D-4}}{(4\pi)^{D/2}}}
+\providecommand{\TteK}{\mathcal K}
+\providecommand{\TteG}{\mathcal G}
+\providecommand{\TteR}{\mathcal R}
+\providecommand{\TtePc}{\mathcal P}
+\providecommand{\Ttelam}{\lambda}
+
+\section{T28: Paper C: renormalized one-loop input, \texorpdfstring{$d_1$--$d_5$}{d1-d5} and Appendix A (Erratum items 1 and 3)}
+\label{sec:T28}
+
+\begin{notebox}[Sequential pass]
+This is the sequential version of T28. The first draft rebuilt \PC's combination of \PA\ and \PB\ from the \emph{printed} inputs.
+That step check is re-done here (it is the reference for \emph{new} errors), and every target is then recomputed from our corrected
+inputs: \PA's corrected local part (T11, T12, T03), the kinetic and cross local parts of \PB\ (T23, T25), the corrected Tables~VI and
+X (T24, T26), the vertices (T10), the absent $\ln(aa')$ terms (T13, T15, T19) and the cross normalization $\kappa\Ttekt$ (T18-1).
+Every discrepancy is marked \emph{new} (made in \PC's step) or \emph{inherited} (ledger item named).
+
+Results.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Erratum item 1, $d_1$ and $d_5$: fixed by the Erratum, confirmed exactly} (T28-1). \eqC{35} and \eqC{39} are the
+  Laurent expansions of $\Ttew=8(D-1)/(D-2)$ times \eqB{160}, \eqB{164}, and they equal our corrected values, since \PA\ and the
+  kinetic part contribute nothing to $d_1$ and $d_5$. (The 2017 values are not quoted; that they lacked $\Ttew$ is inferred from
+  the quoted 2017 header $\Ttekt^2$ of Table~III.)
+\item \textbf{Erratum item 1, $d_2$, $d_3$, $d_4$: the Erratum's values are wrong} (T28-2 to T28-4, kind erratum-wrong, no
+  downstream effect). Corrected residues are $\frac{23}3$, $0$, $-\frac{38}3$ against the printed $-\frac{70}9$, $-\frac{563}{80}$,
+  $\frac{4120}9$. Part of the difference is inherited from \PA's and \PB's printed $d_i$. \PC's own step adds exactly identified
+  slips in each: in $d_2$, a cross weight $4(D-1)$ instead of $8(D-1)/(D-2)$ and a kinetic $\gamma$ term with the wrong sign;
+  in $d_3$, a rational part halved; in $d_4$, a wrong cross part (pole $\frac{1292}3$ instead of $-\frac{110}3$). The printed $d_2$,
+  $d_3$, $d_4$ also violate the rule $\gamma\text{-coefficient}=-\frac12\,$residue, which every expression of the papers'
+  closed-form type obeys.
+\item \textbf{Erratum item 3: fixed by the Erratum, confirmed} (T28-5). $\Ttektt^2=\kappa\Ttekt=\frac{D-2}{8(D-1)}\kappa^2$ is the
+  coupling of the cross diagram, so the v3 header and Appendix-A sentence are right; the 2017 header $\Ttekt^2$ gave $\frac1{12}$ of
+  the correct weight. Row~1 of Table~III is T26-3.
+\item \textbf{Minor new typo} (T28-6): the text after \eqC{10} gives every $c_i$ ``a divergent part $-d_i$''; for $c_2$ it is
+  $-d_2+(D-2)d_1$, as \eqC{41} itself says.
+\item \textbf{Corrected \eqC{34}, \eqC{43}$=$\eqC{11}} (all differences inherited). The $d_i$ have the residues above and
+  $d_6$ (residue $\frac{50}3$) must be added (T10-4). The $\frac9{40}$ term and all $\ln(aa')$ terms are absent; the 4-point
+  constant $2$ is right but of $\Delta c_3$ form. Table~I$'=0$, Table~II$'=$ T24, Table~III$'=$ T26 with the correct weight
+  $\Ttektt^2$. The renormalized local part is the $\Delta c$ family with $2\Delta c_1H^2\Box$ and $2\Delta c_2(H^3/a)\partial_0$ added.
+  At $x\neq x'$ the nonlocal part is
+  $-(\kappa^2H^8/(4\pi)^4)[512(aa')^3/y^3+512(aa')^3/y^4+1920(aa')^2(a-a')^2/y^4]$; \PC's printed tables give a kernel with
+  $\ln(aa')$ and $\ln y$ terms and a nonzero $\Phi_{ss}$ instead.
+\end{itemize}
+\end{notebox}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{sec:T28:goal}
+
+\paragraph{Targets \tP\ (derived first, compared afterwards).} \PC\ (arXiv:1708.01831v3): \eqC{34} (regulated self-mass),
+\eqC{35}--\eqC{39} (the $d_i$; identical to Erratum (1)--(5)), \eqC{40}--\eqC{42} (counterterm choice, $d_5=2(D-2)d_1$),
+\eqC{43}$=$\eqC{11} (renormalized result, including the constants $9/40$ and $2$ and the $\ln(aa')$ coefficients),
+the Appendix-A sentence defining $\Ttekt^2$ and $\Ttektt^2$, and Tables I--III (entries, headers, row~1 of Table~III).
+Also the version bookkeeping between arXiv v3 and the Erratum.
+
+\paragraph{Printed inputs \tP.} Read from 200 and 400\,dpi renders, never from pdftotext, and transcribed in
+\Ttecode{printed\_inputs.py}. In this pass the targets \eqC{11}, \eqC{34}--\eqC{43}, the Appendix-A sentence, the headers of Tables
+I--III, Erratum (1)--(7) and the inputs \eqA{124}--\eqA{127}, \eqB{153}--\eqB{164} were re-read from the 400\,dpi crops; the
+first-draft transcriptions are confirmed. The second forms used in the forensic identities were re-typed independently from the
+images in \texttt{check\_08}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \PA: \eqA{19} ($\Ttekt\equiv(D-2)\kappa/(8(D-1))$), \eqA{59} (4-point term), \eqA{91}, \eqA{123}--\eqA{129}, Table IV.
+\item \PB: \eqB{19}, \eqB{152}--\eqB{174} (kinetic and cross $d_i$, closed forms and expansions; \eqB{165}, \eqB{171}--\eqB{174}),
+  Tables VI and X; used in addition and said so: \eqB{21}, \eqB{26}--\eqB{27} and the vertex rules \eqB{132}--\eqB{136}.
+\item \PC: \eqC{6}, \eqC{8}, \eqC{10}; rendered pages of v3; the Erratum text.
+\end{itemize}
+
+\paragraph{Corrected inputs \tP\ (ledger and corrected outputs of earlier tasks).} Transcribed in \Ttecode{corrected\_inputs.py};
+\texttt{check\_09} confirms every transcription against the stored outputs of T03, T11, T23--T27 (read only).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \PA, conformal--conformal 3-point (T11 (4), (7)): closed forms $d^A_j$ in \PA's convention, booking V5, factor 4 of T04-1;
+  no poles; the local remainder $L_{\rm hidden}^A\in{\rm span}\{V[P_2],S_3,S_4\}$ (finite, values open, G09); no $H^3a\partial_0$ term
+  beyond $(D-2)d_2$ (T11-4); no nonlocal part at $D=4$ (T08-1, T12): Table~I$'=0$.
+\item \PA, 4-point (T03 (2), T03-5): in $-iM^2_{\rm 4pt}$ the coefficient of $i\kappa^2H^Da^2(4\pi)^{-D/2}\delta^D$ is
+  $f_4(D)=-\tfrac1{16}D(D^2-9D+16)\,\Gamma(D-1)/\Gamma(\tfrac D2)$, which is $2$ at $D=4$. So the constant $2$ of \eqA{123} is
+  right.
+\item \PB, kinetic (T23 (5)): brackets $T^K_j$, shares $s^K_j$, bookkeeping (L); no local $\ln(aa')$ term at $D=4$
+  (T13-7b, T15-3, T23-4). Table~II$'$ = corrected Table~VI, representation R (T24 (2)).
+\item \PB, cross (T25 (3)--(4)): brackets $T^X_j$ (weight $w=\kappa\Ttekt/\kappa^2$ included, T18-1; sign $+$, T20-1), shares
+  $s^X_j$, representations R3 and R2. Table~III$'$ = corrected Table~X (T26: canonical $=$ R3 as a distribution; R2), per $\kappa\Ttekt$.
+\item Vertices (T10 (2)): $V[P_1]=S_1+(D-2)S_2+2(D-2)S_5$ $(=$\eqB{132}$)$, $V[P_2]=S_2+(D-2)S_6=H^2\partial^2$ (replaces \eqB{133},
+  T10-4), $V[P_3]=S_3$, $V[P_4]=S_4$; vertices added to $-iM^2$ (T10 (1)).
+\item Closed forms of the nonlocal kernels at $x\neq x'$ (T24 (1), T26 (1), T27 (5)).
+\end{itemize}
+
+\paragraph{Conventions \tA.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Rescaled frame, definition sign (T01 (4)); physical frame $M^2=aa'\tilde M^2$ at $D=4$ (T01-2c).
+\item Structures acting on $\delta^D(x-x')$ (T10): $S_1=a^2\Box^2$, $S_2=H^2a^2\Box$, $S_3=H^4a^2$, $S_4=H^2\nabla^2$,
+  $S_5=Ha\partial_0\Box$, $S_6=H^3a\partial_0$ (and $S_7=\nabla^2\Box$, $S_8=a^{-2}\nabla^4$, $S_9=Ha^{-1}\nabla^2\partial_0$).
+  Inside $i\kappa^2a^2(\dots)\delta^D$ they are \PC's $\TteO1=\Box^2$, $\TteO2=H^2\Box$, $\TteO3=H^4$, $\TteO4=(H^2/a^2)\nabla^2$,
+  $\TteO5=(H/a)\partial_0\Box$, and $\TteO6=(H^3/a)\partial_0$, which \eqC{34} lacks.
+\item \PC/\PB/T10 convention: $-iM^2_{\rm reg}\supset+i\kappa^2\sum_jd_jS_j\delta^D$,
+  $d_j=\TteK\{\TteG\,T_j+\TteR\,(q_j+p_j\TtePc)\}$, with $\TteK=H^{D-4}/(4\pi)^{D/2}$ (dropped below),
+  $\TteG=\Gamma(\frac D2)/((D-4)(D-3))$, $\TteR=\Gamma(D-1)/\Gamma(\frac D2)$, $\TtePc=\pi\cot\frac{\pi D}{2}$.
+\item Laurent data: $d=\frac{P}{D-4}+F+G\gamma+O(D-4)$, written $[P;F;G]$. $L\equiv\ln(aa')$.
+  $\Ttew\equiv8(D-1)/(D-2)=12-2(D-4)+O((D-4)^2)$.
+\item ``Closed form'' = the first printed form of a \PB\ coefficient; ``expansion'' = the second printed form.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 1: the combination rule (re-checked)}
+\label{sec:T28:signs}
+\tP\ \PC\ writes $-iM^2_{\rm reg}=-iM^2_{\rm reg\,conf}+-iM^2_{\rm regK}+-iM^2_{\rm reg\,cross}$ (first line of \eqC{34}). The three
+parts are quoted from \PA\ and \PB\ in different conventions:
+\begin{align}
+-iM^2_{\rm reg\,conf}&=-i\kappa^2a^2\Big(d^A_1\Box^2+d^A_2H^2\Box+d^A_3H^4+d^A_4\tfrac{H^2}{a^2}\nabla^2\Big)\delta^D+\text{Table IV}
+\notag\\
+&\quad+2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4+\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4,
+\label{eq:T28:A123}\\
+-iM^2_{\rm regK}&=+i\kappa^2a^2\sum_{i=1}^5d^K_i\TteO{i}\,\delta^D+\text{Table VI}\notag\\
+&\quad+\frac{i\kappa^2a^2}{(4\pi)^2}\Big(\tfrac{11}{4}LH^2\Box+\tfrac{11}{2}L\tfrac{H^3}{a}\partial_0-6LH^4-\tfrac32L\tfrac{H^2}{a^2}\nabla^2\Big)\delta^4,
+\label{eq:T28:B152}\\
+-iM^2_{\rm reg\,cross}&=+i\kappa^2a^2\sum_{i=1}^5d^X_i\TteO{i}\,\delta^D+\text{Table X},
+\label{eq:T28:B159}
+\end{align}
+each $+O(D-4)$: \eqA{123}, \eqB{152}, \eqB{159} as printed. \tD\ Three conversions are needed.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Sign of \PA's $d_i$.} \PA\ writes $-i\kappa^2a^2(\dots)$, \PB\ and \PC\ $+i\kappa^2a^2(\dots)$, so \PA's $d_i$ enter \PC's
+  coefficient with $s_A=-1$. T11-5 established that the sign of the $d_i$ terms of \eqA{123} is the definition sign (it is ``$+$Table IV''
+  and ``$+\frac{9}{40}$'' that carry the wrong sign), so $s_A=-1$ is correct, not only conventional.
+\item \emph{Cross weight.} The kinetic vertex carries $\kappa$, the conformal one $\Ttekt$ (\eqB{21}, \eqB{19}; T01 (3), T18-1;
+  re-verified symbolically by \texttt{check\_07}). \PB\ computed its cross part with $\Ttekt$ at both vertices and inserted
+  $(\Ttekt/\kappa)^2$ into its cross $d_i$. The true cross local part is therefore $\Ttew\,d_i^X$ with $\Ttew=\kappa/\Ttekt=8(D-1)/(D-2)$,
+  exact in $D$, and the true nonlocal cross part is $\Ttektt^2\,T_X\,H^4/(4\pi)^4$ with $\Ttektt^2\equiv\kappa\Ttekt$.
+\item \emph{Finite local terms.} With $16\pi^2=(4\pi)^2$ and $a^2\cdot(H^3/a)=H^3a$, \PA's two finite terms are
+  $\frac{i\kappa^2a^2}{(4\pi)^2}\big(2H^4+\frac9{40}\frac{H^3}{a}\partial_0\big)\delta^4$.
+\end{itemize}
+Hence the step that \PC\ had to perform is
+\begin{equation}
+d_i^C=-d_i^A+d_i^K+\Ttew\,d_i^X\quad(i=1,\dots,5),\qquad
+\text{Tab.\,I}\equiv\text{A IV},\ \text{Tab.\,II}\equiv\text{B VI},\ \text{Tab.\,III}\equiv\text{B X with }\Ttektt^2,
+\label{eq:T28:rule}
+\end{equation}
+together with the finite bracket of \eqA{123} and the $L$ terms of \eqB{152}. In $\kappa^2$ units the table weights of \eqref{eq:T28:rule}
+are I: $(\frac{D-2}{8(D-1)})^2\to\frac1{144}$, II: $1$, III: $\frac{D-2}{8(D-1)}\to\frac1{12}$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 2: the printed-input step (re-checked)}
+\label{sec:T28:34}
+
+\paragraph{Laurent data of the printed inputs.} \tD\ \tC\ Table~\ref{tab:T28:inputs} (SymPy series, 60-digit mpmath extraction in
+\texttt{check\_01}; the expansions also in exact rational arithmetic in \texttt{check\_08}). The inconsistencies of \PB's
+expansions are ledger items T23-6, T25-6, T25-7, T27-3; those of \PA's $d_3$, $d_4$ are T11-3 and T07-1.
+\begin{table}[h]
+\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+coefficient & source & closed form $[P;F;G]$ & printed expansion $[P;F;G]$\\
+\midrule
+$d_2^A$ & \eqA{125} & --- & $[0;\,\tfrac{7}{80};\,0]$\\
+$d_3^A$ & \eqA{126} & $[\tfrac3{40};\,\tfrac{1021}{3600};\,-\tfrac3{80}]$ & same\\
+$d_4^A$ & \eqA{127} & $[\tfrac29;\,-\tfrac{59}{540};\,-\tfrac19]$ & same\\
+$d_2^K$ & \eqB{154} & $[-\tfrac{61}9;\,-\tfrac{989}{54};\,\tfrac{61}{18}]$ & $[-\tfrac{61}9;\,-\tfrac{1421}{54};\,\tfrac{205}{18}]$\\
+$d_3^K$ & \eqB{155} & $[-\tfrac{76}3;\,-\tfrac{919}{18};\,\tfrac{38}3]$ & $[-\tfrac{248}3;\,\tfrac{673}{18};\,\tfrac{98}3]$\\
+$d_4^K$ & \eqB{156} & $[\tfrac{82}3;\,\tfrac{67}{18};\,-\tfrac{41}3]$ & $[\tfrac{82}3;\,\tfrac{211}{18};\,-\tfrac{65}3]$\\
+$d_1^X$ & \eqB{160} & $[-\tfrac1{36};\,\tfrac1{54};\,\tfrac1{72}]$ & same\\
+$d_2^X$ & \eqB{161} & $[-\tfrac1{12};\,0;\,\tfrac1{24}]$ & same\\
+$d_3^X$ & \eqB{162} & $[\tfrac{17}{18};\,\tfrac{263}{216};\,-\tfrac{17}{36}]$ & $[\tfrac{17}{18};\,\tfrac{263}{216};\,-\tfrac{17}{9}]$\\
+$d_4^X$ & \eqB{163} & $[-\tfrac{55}{18};\,-\tfrac{259}{54};\,\tfrac{55}{36}]$ & $[-\tfrac{55}{18};\,-\tfrac{259}{54};\,\tfrac{55}{108}]$\\
+$d_5^X$ & \eqB{164} & $[-\tfrac19;\,\tfrac1{54};\,\tfrac1{18}]$ & same\\
+\bottomrule
+\end{tabular}
+\caption{T28: Laurent data of the printed inputs ($d_1^A=d_1^K=d_5^K=0$; \PA\ has no $d_5$).}
+\label{tab:T28:inputs}
+\end{table}
+
+\paragraph{The step with the printed inputs.} \tD\ $\Ttew$ acts as $\Ttew[P;F;G]=[12P;\,12F-2P;\,12G]$. For $d_1$ and $d_5$ only the
+cross part contributes and its two printed forms agree:
+\begin{align*}
+d_1&=\Ttew d_1^X=\Ttepf\Big\{-\frac{D-2}{2(D-4)(D-3)(D-1)}+\frac16\gamma+O(D-4)\Big\}\notag\\
+&=\Ttepf\Big[-\frac{1/3}{D-4}+\frac5{18}+\frac\gamma6\Big],\tag{C.35}\\
+d_5&=\Ttew d_5^X=\Ttepf\Big\{-\frac{(D-2)^2}{(D-4)(D-3)(D-1)}+\frac23\gamma+O(D-4)\Big\}\notag\\
+&=\Ttepf\Big[-\frac{4/3}{D-4}+\frac49+\frac{2\gamma}3\Big],\tag{C.39}
+\end{align*}
+exactly the printed \eqC{35}, \eqC{39} (rational parts exactly $\Ttew\times$\eqB{166}, \eqB{170}). For $d_2$--$d_4$ the two readings of
+\PB\ give V1 (closed forms) and V2 (expansions):
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & V1 (closed forms) & V2 (expansions) & printed (v3 $=$ E)\\
+\midrule
+$d_2$ & $[-\frac{70}{9};-\frac{39389}{2160};\frac{35}{9}]$ & $[-\frac{70}{9};-\frac{56669}{2160};\frac{107}{9}]$ & $[-\frac{70}9;-\frac{57749}{2160};-\frac{98}9]$\\
+$d_3$ & $[-\frac{563}{40};-\frac{139021}{3600};\frac{563}{80}]$ & $[-\frac{8569}{120};\frac{19931}{400};\frac{803}{80}]$ & $[-\frac{563}{80};-\frac{64621}{3600};\frac{2163}{80}]$\\
+$d_4$ & $[-\frac{86}{9};-\frac{25711}{540};\frac{43}{9}]$ & $[-\frac{86}{9};-\frac{21391}{540};-\frac{139}{9}]$ & $[\frac{4120}9;-\frac{42091}{540};-\frac{2327}9]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scan of \texttt{check\_02} ($s_A\in\{-1,0,1\}$, $w\in\{1,\Ttew,\Ttew^2,12,144,4(D-1),\Ttew^{-1}\}$, all form combinations,
+\PB's totals in place of kinetic $+$ cross) reproduces all three components of $d_1$ and $d_5$ only with $w=\Ttew$, and no component
+of $d_4$, only the pole of $d_2$ and only the $\gamma$ term of $d_3$.
+
+\paragraph{How the printed $d_2$, $d_3$, $d_4$ were assembled.} \tC\ Write each printed expansion as $R(D)+c+g\gamma$. The following
+identities hold exactly: \texttt{check\_03} (SymPy) and, independently, \texttt{check\_08} (Python fractions at 12 rational values of
+$D$, with the second forms re-typed from the page images).
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Constants:} $c_C=c_K-c_A$ for $d_2,d_3,d_4$ ($-\frac{327}{80}=-4-\frac7{80}$, $-\frac{33421}{3600}=-9-\frac{1021}{3600}$,
+  $\frac{2759}{540}=5+\frac{59}{540}$): \PC\ used $s_A=-1$ and \PB's \emph{expansions}, so V2 is its reference.
+\item $d_2$: $R_{C2}=R_{K2}+4(D-1)R_{X2}$ instead of $R_{K2}+\Ttew R_{X2}$ (finite shift $-\frac12$), and $g_{C2}=-g_{K2}+12g_{X2}$:
+  the kinetic $\gamma$ term enters with the wrong sign (shift $-\frac{205}9$).
+\item $d_3$: $2R_{C3}=-R_{A3}+R'_{K3}+\Ttew R_{X3}$, where $R'_{K3}$ is \eqB{155} with $-1376\to+1376$, and
+  $g_{C3}=-g_{A3}+g_{K3}+12(-\frac{17}{36})$ with the $\gamma$ of \eqB{162}'s closed form. \PC\ silently corrected these two \PB\
+  misprints (T23-6, T25-7) and then halved its whole rational part: with the factor restored (variant CL),
+  $d_3=[-\frac{563}{40};-\frac{95821}{3600};\frac{2163}{80}]$, and printed $-$ CL $=(\frac{563}{80},\frac{26}3,0)$.
+\item $d_4$: $R_{C4}=-R_{A4}+R_{K4}+Y_4$ with $Y_4=-\frac{(D-2)^2(9D^4-71D^3-256D^2-400D+184)}{8(D-4)(D-3)(D-1)^2}$, where
+  $\Ttew R_{X4}=-\frac{(D-2)^3(9D^4-71D^3+256D^2-400D+184)}{32(D-4)(D-3)(D-1)}$ is needed: the sign of the $256D^2$ term is flipped
+  and the prefactor differs; the pole of the cross part is $\frac{1292}3$ instead of $-\frac{110}3$. No rule
+  $\pm g_A\pm g_K+w\,g_X$ gives $g_{C4}=-\frac{2327}9$.
+\item \PC\ did \emph{not} use \PB's totals \eqB{167}--\eqB{169}: $R_C+R_A-R_T-(\Ttew-1)R_X$ has no simple structure for any $i$,
+  whereas the identities above hold exactly. So \PC\ did not copy T27-2 (the extra $(D-2)$ of \eqB{168}) or T27-3 (the expanded forms
+  of \eqB{167}--\eqB{169}), which answers T27's hand-off.
+\end{itemize}
+\emph{Gamma rule.} \tD\ Every term of the closed-form type, $\TteK\,\Gamma(\frac D2)P(D)/((D-4)(D-3))$,
+$\TteK\,\TteR\,(q+p\TtePc)$ or regular rational, has $\gamma$ coefficient $=-\frac12$ residue at $D=4$, because
+$\Gamma(\frac D2)=1+\frac{D-4}2(1-\gamma)+\dots$ and $\TteR=2[1+(D-4)(1-\frac\gamma2)]+\dots$. \tC\ The printed $d_1$, $d_5$ obey it;
+the printed $d_2$ ($G=-\frac{98}9$ vs $\frac{35}9$), $d_3$ ($\frac{2163}{80}$ vs $\frac{563}{160}$), $d_4$ ($-\frac{2327}9$ vs
+$-\frac{2060}9$) violate it. This is a representation-independent statement that the printed $d_2$--$d_4$ are not expansions of any
+expression of the papers' type. Part of the violation is inherited from \PB's expansions (T23-6, T25-6, T25-7).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 3: counterterms \texorpdfstring{\eqC{40}--\eqC{42}}{(C.40)-(C.42)} and the \texorpdfstring{$\Delta c$}{Delta c} structure of \texorpdfstring{\eqC{43}}{(C.43)}}
+\label{sec:T28:ren}
+\tP\ \PC\ prints no vertex rules for \eqC{10}; \eqC{40}--\eqC{42} coincide with \eqB{171}--\eqB{173}. \tD\ \tC\ The flat-measure second
+variations of \eqC{10} are $V[P_1]=$\eqB{132}, $V[P_3]=$\eqB{134}, $V[P_4]=$\eqB{136} and $V[P_2]=H^2\partial^2=S_2+(D-2)S_6$, not
+\eqB{133} (\texttt{check\_04}; owner T10-4). Adding the vertices to $-iM^2$ (T10 (1)), the local part becomes
+\[
+d_1+c_1,\quad d_2+c_2+(D-2)c_1,\quad d_3+c_3,\quad d_4+c_4,\quad d_5+2(D-2)c_1,\quad d_6+(D-2)c_2
+\]
+on $S_1,\dots,S_6$. With \eqC{40}, \eqC{41} and the exact relations $d_5=2(D-2)d_1$, $d_6=(D-2)[d_2-(D-2)d_1]$ (T10-5), every
+divergence cancels, \emph{including} $d_6$, and what remains is
+\begin{equation}
+i\kappa^2a^2\Big[\Delta c_1\big(\Box^2+(D-2)H^2\Box+2(D-2)\tfrac Ha\partial_0\Box\big)+\Delta c_2\big(H^2\Box+(D-2)\tfrac{H^3}{a}\partial_0\big)
++\Delta c_3H^4+\Delta c_4\tfrac{H^2}{a^2}\nabla^2\Big]\delta^D .
+\label{eq:T28:renD}
+\end{equation}
+\tC\ \texttt{derived.py} (II) confirms this with the corrected $d_j$, exactly in $D$; with the printed \eqB{133} the pole
+$\frac{50/3}{D-4}\TteK$ on $S_6$ survives. At $D=4$, \eqref{eq:T28:renD} differs from the $\Delta c$ part of \eqC{43}$=$\eqC{11} in two
+places, both inherited: the $H^2\Box$ coefficient is $\Delta c_2+2\Delta c_1$ (relabelling, T27-4) and $2\Delta c_2(H^3/a)\partial_0$ is
+missing (T10-4). The values of the $d_i$ drop out of \eqC{43} entirely.
+
+\paragraph{The sentence after \eqC{10}.} \tP\ ``Each coefficient $c_i$ has two parts: a divergent part $-d_i$ which is chosen to exactly
+cancel the divergences occurring in the self-mass-squared, and a finite part $\Delta c_i$.'' \tD\ For $c_2$ this is wrong: the $c_1$
+vertex contributes $(D-2)c_1$ to the $H^2\Box$ coefficient, so the divergent part of $c_2$ is $-d_2+(D-2)d_1$, which is \eqC{41}
+(with $V[P_2]$ the same choice also removes $d_6$). New, typo-level (T28-6); no effect.
+
+\paragraph{Relation \eqC{42}.} \tD\ \tC\ $d_5=2(D-2)d_1$ holds exactly in $D$ for the printed-input step and for the corrected $d_j$
+(each part separately). For the printed \eqC{35}, \eqC{39}: $d_5-2(D-2)d_1=-\frac{\gamma}{3}(D-4)=O(D-4)$. It is a symmetry identity
+(T10-5), which \PC\ correctly ``exploits'' and does not call a check.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 4: the regulated self-mass \texorpdfstring{\eqC{34}}{(C.34)} with our corrected inputs}
+\label{sec:T28:seq34}
+\tD\ With the corrected inputs the combination is
+\begin{equation}
+d_j^C=-d_j^A[\text{T11}]+\TteG\big(T^K_j+T^X_j\big)+\TteR\big(s^K_j+s^X_j\big)\qquad(j=1,\dots,9),
+\label{eq:T28:rulecorr}
+\end{equation}
+in units $\TteK$. $T^X_j$, $s^X_j$ already contain the weight $\kappa\Ttekt$, so no further conversion is needed. The \PB\ part is
+T27's total; T28 adds \PA's $-d_j^A$:
+\begin{gather*}
+d_2^A=\frac{Z_4\,\Gamma(\frac D2)}{128(D-3)(D-1)^2(D+1)},\qquad d_3^A=\frac{Z_7\,\Gamma(\frac D2)}{1024(D-3)(D-1)^2(D+1)},\\
+d_4^A=\frac{3Y_4\,\Gamma(\frac D2)}{16(D-3)(D-1)^3(D+1)},\qquad d_6^A=(D-2)d_2^A,
+\end{gather*}
+$d_1^A=d_5^A=0$, with $Z_4,Z_7,Y_4$ of T11 (3), at $D=4$: $\frac7{20},\frac{47}{20},-\frac{17}{90},\frac7{10}$. The Laurent data are
+in Table~\ref{tab:T28:corr}.
+\begin{table}[h]
+\centering\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& \PA\ ($-d^A$, V5) & \PB\ kinetic (T23) & \PB\ cross R3 (T25) & total R3 $[P;F;G]$\\
+\midrule
+$d_1$: $\Box^2$ & $0$ & $0$ & $[-\frac13;\frac5{18};\frac16]$ & $[-\frac13;\frac5{18};\frac16]$\\
+$d_2$: $H^2\Box$ & $[0;-\frac7{20};0]$ & $[9;\frac{143}6;-\frac92]$ & $[-\frac43;\frac{13}9;\frac23]$ & $[\frac{23}3;\frac{4487}{180};-\frac{23}6]$\\
+$d_3$: $H^4$ & $[0;-\frac{47}{20};0]$ & $[0;\frac{265}6;0]$ & $[0;-\frac53;0]$ & $[0;\frac{803}{20};0]$\\
+$d_4$: $\frac{H^2}{a^2}\nabla^2$ & $[0;\frac{17}{90};0]$ & $[-10;-\frac{71}3;5]$ & $[-\frac83;-\frac{20}9;\frac43]$ & $[-\frac{38}3;-\frac{257}{10};\frac{19}3]$\\
+$d_5$: $\frac Ha\partial_0\Box$ & $0$ & $0$ & $[-\frac43;\frac49;\frac23]$ & $[-\frac43;\frac49;\frac23]$\\
+$d_6$: $\frac{H^3}a\partial_0$ & $[0;-\frac7{10};0]$ & $[18;\frac{170}3;-9]$ & $[-\frac43;\frac{16}9;\frac23]$ & $[\frac{50}3;\frac{5197}{90};-\frac{25}3]$\\
+\bottomrule
+\end{tabular}
+\caption{T28: corrected $d_j$ of \PC's \eqC{34} (units $\TteK$). With the cross part in R2 the finite parts become
+$\frac{65}{432},\frac{54769}{2160},\frac{10469}{360},-\frac{28841}{1080},-\frac7{108},\frac{63839}{1080}$, plus finite $d_7=\frac{25}{216}$,
+$d_9=\frac{25}{54}$; the residues and $\gamma$ terms are the same.}
+\label{tab:T28:corr}
+\end{table}
+
+\tC\ \texttt{derived.py} (II): the exact relations hold for every part, the $\gamma$ rule holds for every part, and a 120-digit mpmath
+extraction at $D=4\pm10^{-20}$ (\texttt{check\_08}) reproduces every pole and finite part (deviation $<10^{-30}$; 70 digits are not
+enough, because $\pi\cot\frac{\pi D}2$ loses about 20 digits near its pole).
+
+\emph{Status of the numbers.} The residues
+$(d_1,\dots,d_6)\colon(-\frac13,\frac{23}3,0,-\frac{38}3,-\frac43,\frac{50}3)$ are representation independent, and every $\gamma$
+coefficient is $-\frac12$ residue. The finite parts depend on the bookkeeping (R3 vs R2 for the cross part; \PA's booking V5 vs V5b)
+and do not include \PA's $L^A_{\rm hidden}$ (values open, G09). All finite parts are absorbed by the $\Delta c_i$.
+
+\paragraph{Corrected \eqC{34}.} \tD\ Hence
+\begin{equation*}
+\begin{aligned}
+-i\tilde M^2_{\rm reg}={}&i\kappa^2a^2\Big(d_1\Box^2+d_2H^2\Box+d_3H^4+d_4\frac{H^2}{a^2}\nabla^2+d_5\frac Ha\partial_0\Box
++d_6\frac{H^3}{a}\partial_0\Big)\delta^D(x-x')\\
+&+L^A_{\rm hidden}
++\text{Tab.\,I}'+\text{Tab.\,II}'+\text{Tab.\,III}'+\frac{i\kappa^2a^2}{(4\pi)^2}\,2H^4\,\delta^4(x-x')+O(D-4),
+\end{aligned}
+\tag{C.34$'$}
+\end{equation*}
+with the $d_j$ of Table~\ref{tab:T28:corr}; Table~I$'=0$ (the corrected A Table~IV is a representation of the zero kernel, T12 (4), and
+must not be used row by row, T12 (8)); Table~II$'$ = corrected B Table~VI (T24, representation R, per $\kappa^2$); Table~III$'$ =
+corrected B Table~X (T26, canonical, per $\Ttektt^2=\kappa\Ttekt$). The weights in $\kappa^2$ units are I: $-4\Ttekt^2/\kappa^2$
+(T04-1, T11-5; moot), II: $1$, III: $\frac{D-2}{8(D-1)}\to\frac1{12}$. Differences from the printed \eqC{34}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $d_2$, $d_3$, $d_4$: inherited parts plus the new slips of Step~2 (T28-2 to T28-4); $d_1$, $d_5$ agree.
+\item $d_6$: missing in \eqC{34}; inherited (T10-4 (ii) lists \PC). Its residue is $\frac{50}3$; T10's estimate $-\frac{128}9$ came from
+  the printed $d_1$, $d_2$.
+\item Finite bracket: $\frac9{40}\to0$ (T11-4); $2\to2$ (T03-5; $\Delta c_3$ form); every $\ln(aa')$ coefficient $\to0$ (T13-7b, T15-3,
+  T23-4; the cross part has none, T19). \PC\ copied \eqA{123} and \eqB{152} faithfully. The cross finite local terms (T18-6, T19-3) are
+  inside $d_3$.
+\item Tables: \PC's Tables I--III are faithful copies of A IV, B VI and B X (Step~6); their content is inherited (T08-1/T12; T15-4, T16,
+  T17, T24-1 to T24-6; T19-4, T20 to T22, T26-1, T26-2). The weight of Table~I is wrong in sign and factor (T04-1, T11-5; moot).
+  Table~III carries the correct weight.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 5: the renormalized result \texorpdfstring{\eqC{43}$=$\eqC{11}}{(C.43)=(C.11)} with our corrected inputs}
+\label{sec:T28:seq43}
+\tD\ From \eqref{eq:T28:renD} at $D=4$ and (C.34$'$):
+\begin{equation*}
+\begin{aligned}
+-i\tilde M^2_{\rm ren}={}&i\kappa^2a^2\Big(\Delta c_1\big[\Box^2+2H^2\Box+4\tfrac Ha\partial_0\Box\big]+\Delta c_2\big[H^2\Box+2\tfrac{H^3}a\partial_0\big]\\
+&\qquad\quad+\Delta c_3H^4+\Delta c_4\frac{H^2}{a^2}\nabla^2\Big)\delta^4(x-x')\\
+&+\text{Tab.\,I}'+\text{Tab.\,II}'+\text{Tab.\,III}'+\frac{i\kappa^2a^2}{(4\pi)^2}\,2H^4\,\delta^4(x-x'),
+\end{aligned}
+\tag{C.43$'$}
+\end{equation*}
+the same as \eqC{11}$'$. The $2H^4$ term can be absorbed by $\Delta c_3\to\Delta c_3+2/(4\pi)^2$; $L^A_{\rm hidden}$ and all finite parts of
+the $d_j$ are already absorbed. There is no $\frac9{40}$ term and no $\ln(aa')$ term, local or nonlocal: the local part of the
+renormalized self-mass is the four-parameter $\Delta c$ family. This is T27's (B.174$'$) plus \PA's pure $\Delta c$ family (T11 (7)).
+
+\paragraph{Nonlocal part.} \tD\ At $x\neq x'$, $D=4$ (T27 (5); \PA\ contributes nothing, T08-1),
+\begin{equation}
+\text{Tab.\,I}'+\text{Tab.\,II}'+\text{Tab.\,III}'=-\frac{\kappa^2H^8}{(4\pi)^4}\Big[\frac{512(aa')^3}{y^3}+\frac{512(aa')^3}{y^4}
++\frac{1920(aa')^2(a-a')^2}{y^4}\Big],
+\label{eq:T28:closed}
+\end{equation}
+i.e.\ in the canonical form $(aa')H^8[p^2\Phi_{pp}+ps\Phi_{ps}+s^2\Phi_{ss}]$ ($p=aa'$, $s=a^2+a'^2$; units $\kappa^2/(4\pi)^4$):
+$\Phi_{pp}=\frac{3328}{y^4}-\frac{512}{y^3}$, $\Phi_{ps}=-\frac{1920}{y^4}$, $\Phi_{ss}=0$. The physical-frame kernel is $aa'$ times this.
+\tC\ \texttt{check\_10} (exact, \texttt{canon.py} from T27): the corrected Table~II$'$ and Table~III$'$ (canonical, R3, R2) reproduce the
+kinetic and cross closed forms, and their sum with weight $\frac1{12}$ is \eqref{eq:T28:closed}.
+
+\paragraph{The printed nonlocal input, compared in the canonical form.} \tC\ \PC's printed tables with its own weights,
+$\frac1{144}\,$Table~I $+$ Table~II $+\frac1{12}\,$Table~III, give a kernel that contains $\ln(aa')$ and $\ln y$ terms and a nonzero
+\[
+\Phi_{ss}^{\rm printed}=\frac{16}{3y^5}\big[(72y^2-36y-576)\ln(aa')-10y^2+209y+1632\big],
+\]
+against $\Phi_{ss}=0$ for \eqref{eq:T28:closed}. Its pieces are Table~I ($\Phi_{ss}=-\frac{16}{3y^4}$, from a table whose correct
+content is zero), Table~II minus corrected ($\ln(aa')$ terms of T15-4/T24), and Table~III minus corrected ($\frac{16(9y^2-24y+32)}{y^5}$,
+T26-1). The full $\Phi_{pp}$, $\Phi_{ps}$ are in the stored output of \texttt{check\_10}. All of it is inherited.
+\PC's step itself (copying and weighting) adds no error to the nonlocal input, apart from the inherited weight of Table~I.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 6: Appendix A, Tables I--III and the version bookkeeping}
+\label{sec:T28:tables}
+\paragraph{Appendix-A sentence and headers.} \tP\ v3 (p.~10): ``Table I uses $\Ttekt^2\equiv(\frac{D-2}{8(D-1)})^2\kappa^2$ and Table III
+uses $\Ttektt^2\equiv\frac{D-2}{8(D-1)}\kappa^2$''; headers ``Coeff.\ of $\Ttekt^2H^4/(4\pi)^4$'' (I), ``Coeff.\ of $\kappa^2H^4/(4\pi)^4$''
+(II), ``Coeff.\ of $\Ttektt^2H^4/(4\pi)^4$'' (III). \tD\ $\Ttektt^2=\kappa\Ttekt$ is the coupling of the cross diagram (T18-1), so the
+Table~III half of the sentence and the header are correct. The 2017 header $\Ttekt^2$ (quoted in the Erratum) gave the weight
+$\frac1{144}$ instead of $\frac1{12}$ (T28-5, fixed by the Erratum). The Table~I half keeps \PA's $+\Ttekt^2$; the correct factor is
+$-4\Ttekt^2$ (T04-1, T11-5), which is moot because Table~I$'=0$. \PC\ does not inherit \PB's wrong factor
+$(\frac{8(D-1)}{D-2})^2$ of \eqB{165} (T27-1).
+
+\paragraph{Entries.} \tC\ The first draft compared the 400\,dpi renders at character level (transcriptions, \texttt{check\_06}) and at
+pixel level (scratch tool; mismatch $0.000$ on all 39 matching rows, $0.43$--$0.69$ on different rows). Results: C Table I $=$ A Table IV
+(13/13 rows); C Table II $=$ B Table VI (14/14 rows, including the dimension-8 label of row 11, T24-5); C Table III rows 2--13 $=$
+B Table X rows 2--13. Row~1 of Table~III is $0$ against B's $2\ln x/x$. T26-3 owns this entry: $0$ is what \PB's own printed Totals
+give and it restores the flat-space part; with corrected inputs the entry is representation dependent ($2\ln x/x$ in the canonical
+form). Not counted again here.
+
+\paragraph{Version bookkeeping.} \tC\ Each Erratum item was compared with v3 from the 400\,dpi renders (re-checked in this pass for
+items 1, 2, 3 and the Table~VIII caption).
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Erratum item & in arXiv v3? & what the 2017 print must have had (inferred)\\
+\midrule
+1: $d_1$--$d_5$ & yes, \eqC{35}--\eqC{39} $=$ (1)--(5) character by character & values not quoted; for $d_1$, $d_5$ most plausibly \eqB{166}, \eqB{170} (weight $1$ instead of $\Ttew$), consistent with the quoted 2017 header $\Ttekt^2$\\
+2: \eqC{56}, \eqC{58} & yes, $=$ (6), (7) character by character & different numbers (not quoted)\\
+3: App.~A, Table~III & yes: sentence, header $\Ttektt^2$, row~1 $=0$ & header $\Ttekt^2H^4/(4\pi)^4$ (quoted); row~1 $\neq0$; old sentence not quoted\\
+4: captions VIII, X & yes, $(4\pi)^4$ & $(4\pi)^2$ (quoted)\\
+5: acknowledgment & yes (``Project Number: 39955'') & no ITU-BAP sentence\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Erratum item~2} (owner T32). \tD\ Established here: by \eqref{eq:T28:renD} the $d_i$ cancel exactly against
+$c_i=-d_i+\Delta c_i$, so \eqC{43}, \eqC{44} and therefore \eqC{56}, \eqC{58} cannot depend on them. The Erratum's stated reason for
+item~2 (``affected by these changes in Eqs.~(35--39)'') is therefore not possible. The only Erratum change that enters the nonlocal
+input of \eqC{56} is item~3: the Table~III weight goes from $\frac1{144}$ to $\frac1{12}$; row~1 enters only an $(aa')^3$ row, which
+\PC\ sets to zero. Items 1 ($d_1$, $d_5$) and 3 share one root cause, the cross normalization $\Ttekt^2\to\kappa\Ttekt$ (T18-1).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{sec:T28:compare}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+coefficient & printed (v3 $=$ E) & step from printed inputs (V2) & corrected (R3 $+$ A V5)\\
+\midrule
+$d_1$ & $[-\frac13;\frac5{18};\frac16]$ & $[-\frac13;\frac5{18};\frac16]$ & $[-\frac13;\frac5{18};\frac16]$\\
+$d_2$ & $[-\frac{70}9;-\frac{57749}{2160};-\frac{98}9]$ & $[-\frac{70}9;-\frac{56669}{2160};\frac{107}9]$ & $[\frac{23}3;\frac{4487}{180};-\frac{23}6]$\\
+$d_3$ & $[-\frac{563}{80};-\frac{64621}{3600};\frac{2163}{80}]$ & $[-\frac{8569}{120};\frac{19931}{400};\frac{803}{80}]$ (CL: $[-\frac{563}{40};-\frac{95821}{3600};\frac{2163}{80}]$) & $[0;\frac{803}{20};0]$\\
+$d_4$ & $[\frac{4120}9;-\frac{42091}{540};-\frac{2327}9]$ & $[-\frac{86}9;-\frac{21391}{540};-\frac{139}9]$ & $[-\frac{38}3;-\frac{257}{10};\frac{19}3]$\\
+$d_5$ & $[-\frac43;\frac49;\frac23]$ & $[-\frac43;\frac49;\frac23]$ & $[-\frac43;\frac49;\frac23]$\\
+$d_6$ & --- & $[-\frac{128}9;\dots]$ (T10-4 estimate) & $[\frac{50}3;\frac{5197}{90};-\frac{25}3]$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+item & printed & corrected\\
+\midrule
+bracket of \eqC{34} $=$ \eqC{43} $=$ \eqC{11}: $L\,H^2\Box$, $\frac{H^3}a\partial_0$, $L\frac{H^3}a\partial_0$, $H^4$, $LH^4$, $L\frac{H^2}{a^2}\nabla^2$ & $\frac{11}4,\ \frac9{40},\ \frac{11}2,\ 2,\ -6,\ -\frac32$ & $0,\ 0,\ 0,\ 2,\ 0,\ 0$\\
+\eqC{43}, $\Delta c$ part on $H^2\Box$ and $\frac{H^3}{a}\partial_0$ & $\Delta c_2$, $0$ & $\Delta c_2+2\Delta c_1$, $2\Delta c_2$\\
+\eqC{43}, other $\Delta c$ terms & $\Delta c_1,\ \Delta c_3,\ \Delta c_4,\ 4\Delta c_1$ & same\\
+\eqC{40}--\eqC{42} & as printed & same (with $V[P_2]$ also removing $d_6$)\\
+App.~A: $\Ttekt^2/\kappa^2$ (Table I), $\Ttektt^2/\kappa^2$ (Table III) & $(\frac{D-2}{8(D-1)})^2$, $\frac{D-2}{8(D-1)}$ & $-4(\frac{D-2}{8(D-1)})^2$ (moot), $\frac{D-2}{8(D-1)}$\\
+Tables I, II, III & copies of A IV, B VI, B X & $0$, T24 (R), T26 (canonical)\\
+nonlocal $\Phi_{ss}$ (canonical form) & $\frac{16}{3y^5}[(72y^2-36y-576)L$\newline $-10y^2+209y+1632]$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T28:verdicts}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+target & verdict & evidence / consequence\\
+\midrule
+\eqC{35} $d_1$, \eqC{39} $d_5$ & fixed-by-erratum (T28-1) & $=\Ttew\times$\eqB{166}, \eqB{170} exactly $=$ corrected values (R3); v3 $=$ Erratum (1), (5)\\
+\eqC{36} $d_2$ & erratum-wrong (T28-2) & corrected $[\frac{23}3;\frac{4487}{180};-\frac{23}6]$; new: weight $4(D-1)$, kinetic $\gamma$ sign; no effect downstream\\
+\eqC{37} $d_3$ & erratum-wrong (T28-3) & corrected $[0;\frac{803}{20};0]$; new: rational part halved; no effect downstream\\
+\eqC{38} $d_4$ & erratum-wrong (T28-4) & corrected $[-\frac{38}3;-\frac{257}{10};\frac{19}3]$; new: cross part wrong, $\gamma$ unexplained; no effect downstream\\
+\eqC{34}: structure & confirmed (step) & combination \eqref{eq:T28:rule} correct; $s_A=-1$ (T11-5), $\Ttektt^2$ (T18-1)\\
+\eqC{34}: missing $d_6$ & inherited (T10-4) & residue $\frac{50}3$; removed by $c_2$ with $V[P_2]$\\
+\eqC{34}$=$\eqC{43}: $\frac9{40}$ & inherited (T11-4) & corrected $0$\\
+\eqC{34}$=$\eqC{43}: $2$ & confirmed & 4-point term (T03-5); $\Delta c_3$ form\\
+\eqC{34}$=$\eqC{43}: $\ln(aa')$ coefficients & inherited (T13-7b, T15-3, T23-4) & corrected $0$\\
+\eqC{40}, \eqC{41}, \eqC{42} & confirmed & with $V[P_2]$ (T10-4) all poles incl.\ $d_6$ cancel; \eqC{42} exact in $D$\\
+text after \eqC{10} & typo (T28-6) & divergent part of $c_2$ is $-d_2+(D-2)d_1$\\
+\eqC{43}$=$\eqC{11}: $\Delta c$ part & inherited (T27-4, T10-4) & $\Delta c_2\to\Delta c_2+2\Delta c_1$; $2\Delta c_2(H^3/a)\partial_0$ missing\\
+\eqC{43}$=$\eqC{11}: nonlocal part & inherited (T08-1, T12, T24, T26) & corrected \eqref{eq:T28:closed}\\
+App.~A sentence, Table III header & fixed-by-erratum (T28-5) & $\Ttektt^2=\kappa\Ttekt$; 2017 $\Ttekt^2$ was $\frac1{12}$ of it; Table~I half inherited (T04-1, T11-5), moot\\
+Tables I, II; III rows 2--13 & confirmed as copies & content inherited (see Step~4)\\
+Table III row 1 $=0$ & fixed-by-erratum (T26-3) & owner T26; not counted again\\
+version bookkeeping & confirmed & v3 contains all five Erratum items\\
+Erratum item 2 attribution & owner T32 & established: $d_i$ cannot affect \eqC{56}, \eqC{58}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Inherited versus new errors}
+\label{sec:T28:inhnew}
+\begin{itemize}[itemsep=1pt]
+\item \emph{New in T28's step.} T28-1 (Erratum item 1 for $d_1$, $d_5$: fixed by the Erratum), T28-2/3/4 ($d_2$, $d_3$, $d_4$:
+  erratum-wrong, no downstream effect), T28-5 (Erratum item 3: fixed by the Erratum), T28-6 (text after \eqC{10}, typo). The new parts
+  of $d_2$--$d_4$ are exactly printed $-$ V2: $d_2$ $(0,-\frac12,-\frac{205}9)$; $d_3$ $(\frac{15449}{240},-\frac{610}9,17)$, of which
+  printed $-$ CL $=(\frac{563}{80},\frac{26}3,0)$ is the halving and the rest the silent corrections of \PB's misprints; $d_4$
+  $(\frac{1402}3,-\frac{115}3,-\frac{2188}9)$.
+\item \emph{Inherited, not counted again.} The remaining differences of the $d_i$ (V2 $-$ corrected): \PA\ (T07-1, T11-3, T04-1),
+  \PB\ kinetic (T13-7a/b/c, T14-1, T16-10 to T16-14, T17-1 to T17-5, T23-1 to T23-6), \PB\ cross (T18-1, T18-6, T19-3, T20-3/4, T21-1/2,
+  T22-1 to T22-3, T25-1 to T25-7). The missing $d_6$ and $2\Delta c_2(H^3/a)\partial_0$ (T10-4). The $\Delta c_2$ relabelling (T27-4). The
+  $\frac9{40}$ term (T11-4). The $\ln(aa')$ terms (T13-7b, T15-3, T23-4). Table~I's content and weight (T08-1, T12, T04-1, T11-5).
+  Tables II, III (T15-4, T24-1 to T24-6, T19-4, T26-1, T26-2) and Table~III row~1 (T26-3). The basis of \eqC{10} ($P_1$ not de Sitter invariant;
+  T10-2, convention).
+\item \emph{First draft superseded.} Its ``confirmed'' verdicts on the bracket of \eqC{34} and on $9/40$, $\ln(aa')$ become ``step
+  confirmed, values inherited''. Its suspected input errors are all settled by their owners: \eqA{59} (T03-5: the constant $2$ is
+  right, the prefactor $i\Ttekt^2/3$ is a typo), the relative sign in \eqA{123} (T11-5), the closed forms versus expansions of \PB\
+  (T23-6, T25-6, T25-7, T27-3), \eqB{165} (T27-1), \eqB{26}--\eqB{27} (T18-1), \eqB{133} (T10-4). Its verdict ``undetermined'' on
+  Table~III row~1 is now T26-3. Its verdict on Erratum item~2 is handed to T32.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Reader flags}
+\label{sec:T28:flags}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{C: Table~X row~1 $2\ln x/x$ vs Table~III row~1 $=0$.} Table~III row~1 $=0$: fixed by the Erratum relative to \PB's printed
+  Totals (T26-3). The Table~X label is T31's. No numerical effect in \PC's procedure, which sets every $(aa')^3$ row to zero.
+\item \emph{C: Table~III versus its source, B Table~X; normalization not uniform across B and C.} \textbf{Upheld, and resolved in \PC's
+  favour.} \PC's $\Ttektt^2=\kappa\Ttekt$ is correct (T18-1). \PB's header $\Ttekt^2$ and \eqB{165}'s $(\frac{8(D-1)}{D-2})^2$ are wrong
+  (T18-1, T27-1).
+\item \emph{C: weight of Table~X in \eqC{56}.} For T31/T32. T28 supplies the correct weights in $\kappa^2$ units: Table~III
+  $\frac{D-2}{8(D-1)}\to\frac1{12}$; Table~I $-4(\frac{D-2}{8(D-1)})^2$, but its correct content is zero, so Table~VIII must vanish.
+\item \emph{C/E: Erratum attribution.} \textbf{Upheld} (owner T32): the $d_i$ cancel against the counterterms. For $d_1$, $d_5$ the flag's
+  root cause (the cross multiplier) is confirmed exactly. $d_2$--$d_4$ are \emph{not} explained by it alone: they contain \PC's own
+  slips (T28-2 to T28-4).
+\item \emph{C: sign and normalization bookkeeping across A, B, C; ``\PC\ never shows the combination''.} \textbf{Reconstructed}
+  \eqref{eq:T28:rule}, \eqref{eq:T28:rulecorr}. \PC's constants prove $s_A=-1$, which is the correct sign (T11-5). ``$+$Table~I'' inherits
+  \PA's wrong sign and factor (T11-5, T04-1); this is moot.
+\item \emph{C: \eqC{40}--\eqC{42}, vertices of \eqC{10} not given.} \textbf{Resolved.} With the flat-measure second variations of
+  \eqC{10} ($V[P_2]=H^2\partial^2$, T10-4), \eqC{40}--\eqC{42} cancel every divergence, including $d_6$. The $+(D-2)d_1$ in $c_2$ comes from
+  $V[P_1]\supset(D-2)S_2$, and the $4\Delta c_1$ from $V[P_1]\supset2(D-2)S_5$. \eqC{43} misses $2\Delta c_1H^2\Box$ (relabelling, T27-4)
+  and $2\Delta c_2(H^3/a)\partial_0$ (T10-4). The basis question (de Sitter $\Box$ on $\tilde\phi$) is T10-2 (convention).
+\item \emph{B: Table~X conversion factor; $\kappa$ vs $\Ttekt$ in the kinetic vertex.} T27-1 and T18-1 (owners). \PC\ inherits neither
+  in v3: the Erratum's items 1 ($d_1$, $d_5$) and 3 apply the conversion correctly.
+\item \emph{B: factor 2 in the $\ln(aa')$ coefficients of \eqB{152}/\eqB{174}; $\ln(aa')$ terms do not cancel.} T23-4 and T15-3
+  (owners). \PC\ copies \eqB{152}'s line faithfully; corrected, the line is zero.
+\item \emph{B: divergent $H^3a\partial_0$ terms not collected.} Inherited by \PC\ (T10-4): corrected $d_6$ residue $\frac{50}3$.
+\item \emph{B: bookkeeping of the $d_i$.} Owners T23, T25, T27. \PC\ used the kinetic and cross expansions separately (not the totals)
+  and corrected two of their misprints, but added its own slips (T28-2 to T28-4).
+\item \emph{A: sign bookkeeping (flag 2), renormalization signs (flag 3), counterterm basis and $\frac9{40}$ (flags 4, 5).} T11-5,
+  T10-6, T10-5 and T11-4 (owners). \PC\ inherits the $\frac9{40}$ term and the ``$+$Table~I''.
+\item \emph{A: the 4-point term is redundant with $\Delta c_3$ (flag 25).} \textbf{Upheld}, also for \PC: the $2H^4$ of
+  \eqC{43}$=$\eqC{11} is correct (T03-5) but of $\Delta c_3$ form and carries no physical content.
+\item \emph{C: \eqC{44}, \eqC{58}, \eqC{54}, (27), (31), (56) sign, Tables VIII--X}: T29--T33. For them: with corrected inputs the local
+  source of \eqC{27} is the $\Delta c$ family only (no $\ln(aa')$, no $\frac9{40}$).
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Hand-offs}
+\label{sec:T28:handoff}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{T29} (\eqC{27}, \eqC{44}): use (C.43$'$). The local source is $\Delta c_1[\Box^2+2H^2\Box+4\frac Ha\partial_0\Box]+\Delta c_2
+  [H^2\Box+2\frac{H^3}a\partial_0]+\Delta c_3H^4+\Delta c_4\frac{H^2}{a^2}\nabla^2$, plus the $2H^4/(4\pi)^2$ of $\Delta c_3$ form. All
+  coefficients are arbitrary, and there is no $\ln(aa')$ or $\frac9{40}$ source. Physical frame: $M^2=aa'\tilde M^2$.
+\item \textbf{T31} (Tables VIII--X): Table~I$'=0$, so Table~VIII must vanish; Table~II$'$ (T24, R); Table~III$'$ (T26 canonical, or R3/R2
+  with the matching local part) with weight $\frac1{12}$ in $\kappa^2$ units. Use the tables whole; truncation is T33's question.
+\item \textbf{T32}: Erratum item~2. The $d_i$ drop out; item~3 (Table~III weight $\frac1{144}\to\frac1{12}$) is the only Erratum change in
+  the nonlocal input.
+\item \textbf{T33}: the corrected kernel has $\Phi_{ss}=0$; \PC's printed tables have $\Phi_{ss}\neq0$ (Step~5).
+\item \textbf{G05}: $d_6$ residue $\frac{50}3$, symmetric, removed by $V[P_2]$. \textbf{G11}: $s_A=-1$; Table~I factor $-4\Ttekt^2$;
+  Table~III $\kappa\Ttekt$. \textbf{G12}: Erratum item 1 ($d_1$, $d_5$ fixed; $d_2$--$d_4$ erratum-wrong), item 3 fixed; item 2: T32.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:T28:code}
+All scripts are in \Ttecode{} (SymPy and mpmath; \texttt{README.md} lists them), with outputs in \Ttecode{expected\_output/}. In this
+pass they were run one at a time; all exit with status 0, and the first-draft scripts reproduce their stored outputs exactly.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tC\ \texttt{derived.py} (35\,s): (I) the printed-input step (V1, V2, CL, propagation variants); (II) the corrected $d_j$ in R3
+  and R2 with \PA's V5 part, exact relations, $\gamma$ rule, renormalization with corrected and printed vertices, comparison and
+  inherited/new split; \texttt{corrected\_outputs()}.
+\item \tC\ \texttt{corrected\_inputs.py}: the corrected inputs with sources; \texttt{check\_09\_transcription.py}: all of them equal the
+  stored outputs of T03, T11, T23, T24, T25, T26, T27 (read only).
+\item \tC\ \texttt{check\_08\_sequential.py} (25\,s): exact rational arithmetic (\texttt{fractions}, re-typed second forms) for the
+  Laurent data, the new parts and the forensic identities at 12 values of $D$; the $\gamma$ rule; 120-digit mpmath Laurent extraction of
+  the corrected $d_j$; \eqC{35}, \eqC{39} $=\Ttew\times$\eqB{160}, \eqB{164} numerically.
+\item \tC\ \texttt{check\_10\_nonlocal\_canonical.py} (6\,s): \texttt{canon.py} self-tests; corrected tables $\to$ closed forms; canonical
+  forms of \PC's printed nonlocal input and of the differences.
+\item \tC\ First draft, re-run: \texttt{check\_01} (Laurent data of the inputs, 60-digit check), \texttt{check\_02} (rule scan),
+  \texttt{check\_03} (forensic identities), \texttt{check\_04} (vertices of \eqC{10}, renormalized structure, \eqC{42}),
+  \texttt{check\_05} (finite bracket), \texttt{check\_06} (tables, normalizations), \texttt{check\_07} (vertex couplings, $D=3,4$).
+\end{itemize}
+Limits: the pixel comparison of the tables used scratch tools (PIL/numpy) not in the folder. The canonical forms are exact at $D=4$
+for all $x\neq x'$ at once. Everything else is exact symbolic algebra in general $D$ or high-precision numerics at $D=4\pm10^{-20}$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T28:record}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Renders: pdftoppm at 200\,dpi (reading) and 400\,dpi (comparison). \PC\ v3 pp.~2, 5, 6, 8, 10, 11, 14, 15; Erratum pp.~1--2;
+  \PA\ pp.~8, 16, 17; \PB\ pp.~4, 5, 19, 23, 24, 26--29. Re-read in this pass: \eqC{11}, \eqC{34}--\eqC{43}, the Appendix-A sentence, all
+  table headers, Tables I--III, \eqC{56}, \eqC{58}, the Table~VIII caption, Erratum (1)--(7), \eqA{124}--\eqA{127}, \eqB{153}--\eqB{164}.
+\item By hand: the conversions of Step~1; the residues of the corrected $d_j$ (sums of the T11, T23, T25 parts); the $\gamma$ rule;
+  the decomposition of $\Phi_{ss}^{\rm printed}$ into its three table contributions.
+\item Assumptions (\tA): vertices added (T10 (1)); $-i\tilde M^2$ symmetric under $x\leftrightarrow x'$; the corrected upstream outputs
+  as transcribed (\texttt{check\_09}); the 2017 print's contents only as quoted by the Erratum.
+\item Not done here: the late-time consequences (T29, T31--T33, G12); the values of \PA's $L^A_{\rm hidden}$ (G09); a mechanism for
+  \PC's $d_4$ $\gamma$ coefficient $-\frac{2327}9$.
+\end{itemize}

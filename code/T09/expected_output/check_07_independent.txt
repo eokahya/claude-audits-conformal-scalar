@@ -1,0 +1,24 @@
+(a) A (105) pointwise part, Cartesian coordinates, integer D, generic f
+    D = 3: 4 points, max relative difference = 0
+    D = 4: 4 points, max relative difference = 0
+    D = 5: 4 points, max relative difference = 0
+    D = 6: 4 points, max relative difference = 0
+(b) (Box - xi R)(a^(1-D/2) phi) == a^(-1-D/2) d^2 phi (generic phi, symbolic D): True
+    A (34) F(y) == (aa')^(1-D/2) x flat propagator (A (63)): True
+    => coefficient of i delta/a^D in (Box/H^2)(4/y)^(D/2-1) = (2*sqrt(pi)/H)**D/gamma(D/2 - 1)  equals printed A (109): True
+    => (105) delta coefficient 4^(1-D/2) H^2 cdelta = 4*pi**(D/2)*H**(2 - D)/gamma(D/2 - 1)  equals printed: True
+(c) D = 4 pole residues of the full local parts (pairing with a^D chi d^Dx)
+    flat residues c0, c1, c2 = 2*I*pi**2, I*pi**2/4, I*pi**2/96;  Res K = I*pi**2/(16*H**4)
+    (112)=(145) printed local, K 16(D-2)          : residues agree: True
+    (113)=(146) printed local, K{8/(D-2)B - 8}    : residues agree: True
+    (147) printed local = derived (114') local    : residues agree: True
+    (114) printed A local (Box^2/H^2)             : residues agree: False
+    control: (113) without the -8                 : residues agree: False
+    control: (147) without the B^1 term           : residues agree: False
+(d) pointwise D = 4 test by rational algebra in the basis z^q, z^q ln z
+    4^4 x [printed (112)=(145) ] - 4^4 (1/y)^2 = 0
+    4^4 x [printed (113)=(146) ] - 4^4 (1/y)^3 = 0
+    4^4 x [derived (114')      ] - 4^4 (1/y)^4 = 0
+    4^4 x [printed (114)=(147) ] - 4^4 (1/y)^4 = (5/2) z^1 + (5/3) z^1 ln z + (7/3) z^2 + (4/3) z^3
+    general solution, nonlocal part = -4^-D{sum_k a_k B^k Lg + b_k B^k Z}: [{a0: 0, a1: 1/3, a2: -1/3, a3: 1/12, b0: -2*b1 - 4*b2 - 8*b3}]
+    derived (114') in the solution set: True ;  printed (114)=(147) in the solution set: False

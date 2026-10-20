@@ -1,0 +1,41 @@
+corrected inputs; non-falling source per representation, units kappa^2 u0(0,k) H^4/(4pi)^2, nu included; orders k^0..k^6
+=== (54) [nothing kept]
+   I' [V5       ]: k^0: [1] 161/60
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== time piece: u0(eta') exact only
+   I' [V5       ]: k^0: [1] 161/60
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== spatial piece: phase + k^2 of (47) + nabla^2 rows
+   I' [V5       ]: k^0: [1] 161/60
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== full (all kept)
+   I' [V5       ]: k^0: [1] 161/60
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== formal: only sin(kr)/(kr)
+   I' [V5       ]: k^0: [1] 161/60; k^2: [1] -1/12; k^4: [1] 1/240; k^6: [1] -1/10080
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== formal: only -k^2/a^2 of (47)
+   I' [V5       ]: k^0: [1] 161/60; k^2: [1] -1/12
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== formal: only nabla^2 rows
+   I' [V5       ]: k^0: [1] 161/60; k^2: [1] 1/6
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0
+=== formal: phase + k^2 of (47), no nabla^2 rows
+   I' [V5       ]: k^0: [1] 161/60; k^2: [1] -1/6; k^4: [1] 1/120; k^6: [1] -1/5040
+   II' [R        ]: k^0: [1] -265/6
+   II' [canonical]: k^0: [1] 5/2
+   III' [canonical]: 0

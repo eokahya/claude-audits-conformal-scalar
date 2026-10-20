@@ -1,0 +1,40 @@
+check_10: finite nonlocal part of the total kinetic + cross result (D = 4, x != x')
+(0) calculus self-tests: Box = Bop: True ; Lap = pP + sQ: True
+(1) direct kinetic kernel (per kappa^2, units N^2): Phi_pp = -384*(Y - 10)/Y**4;  Phi_ps = -1920/Y**4;  Phi_ss = 0
+    = T24 closed form: True ; antisymmetric remainder: (0, 0)
+(2) direct cross kernel (per kappa kappa~, units N^2): Phi_pp = -1536*(Y + 4)/Y**4;  Phi_ps = 0;  Phi_ss = 0
+    = T26 closed form: True ; antisymmetric remainder: (0, 0)
+(3) corrected Table VI (R) = direct kinetic kernel: True
+    corrected Table X (canonical) = direct cross kernel: True
+    corrected Table X (R3) = direct cross kernel: True
+    corrected Table X (R2) = direct cross kernel: True
+(4) combined corrected table, units kappa^2 H^4/(4pi)^4 (kinetic R rows + (1/12) x cross canonical rows):
+      (aa')^3 Box^3/H^2            log(x)/(2*x)
+      (aa')^3 Box^2                -9*log(x)/x - 23/(2*x)
+      (aa')^3 H^2 Box              63*log(x)/(2*x) - 2/x
+      (aa')^3 H^4                  -31*log(x)/x + 103/(2*x)
+      (aa')^2 s Box^3/H^2          -log(x)/(6*x)
+      (aa')^2 s Box^2              17*log(x)/(12*x) - 1/(6*x)
+      (aa')^2 s H^2 Box            -11*log(x)/(3*x) - 23/(12*x)
+      (aa')^2 s H^4                3*log(x)/x + 9/(2*x)
+      (aa')^2 H^2 Lap              16*log(x)/(3*x) + 25/(3*x)
+      (aa')^2 Lap Box              -10*log(x)/(3*x) + 1/(3*x)
+      (aa')^2 Lap Box^2/H^2        log(x)/(3*x)
+      (aa') s H^2 Lap              -26*log(x)/(3*x) - 55/(3*x)
+      (aa') s Lap Box              (6 + 14/(3*x))*log(x) + 49/(6*x)
+      (aa') s Lap Box^2/H^2        -log(x)/(6*x)
+      (aa') Lap^2                  -16*log(x) - 2/(3*x)
+    canonical form of the combined table: Phi_pp = -256*(2*Y - 13)/Y**4;  Phi_ps = -1920/Y**4;  Phi_ss = 0
+    = direct kinetic + (1/12) direct cross: True
+    total closed form: -(kappa^2 H^8/(4pi)^4)[512 (aa')^3/y^3 + 512 (aa')^3/y^4 + 1920 (aa')^2 (a-a')^2/y^4]
+      (Phi_pp, Phi_ps, Phi_ss) = (3328/y^4 - 512/y^3, -1920/y^4, 0): True
+    = -(kappa^2/(4pi)^4)[512 H^2/Dx^6 + 512/(aa' Dx^8) + 1920 H^2 Deta^2/Dx^8]: True
+(5) printed tables (canonical forms; Lu, Lv = ln a, ln a'; LYs = ln y):
+    printed Table VI: Phi_pp = 2*(16*LYs*Y**4 + 128*LYs*Y**3 - 1024*LYs*Y**2 - 153*Lu*Y**4 + 360*Lu*Y**3 - 2016*Lu*Y**2 + 5760*Lu*Y - 18432*Lu - 153*Lv*Y**4 + 360*Lv*Y**3 - 2016*Lv*Y**2 + 5760*Lv*Y - 18432*Lv - 312*Y**4 - 32*Y**4*log(2) - 1150*Y**3 - 256*Y**3*log(2) + 2048*Y**2*log(2) + 2752*Y**2 - 16704*Y + 55296)/(3*Y**5);  Phi_ps = 2*(512*LYs*Y**2 + 90*Lu*Y**3 - 288*Lu*Y**2 - 2304*Lu*Y + 18432*Lu + 90*Lv*Y**3 - 288*Lv*Y**2 - 2304*Lv*Y + 18432*Lv - 33*Y**4 - 146*Y**3 - 1024*Y**2*log(2) + 2880*Y - 52224)/(3*Y**5);  Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv - 37*Y**2 + 282*Y + 1536)/(3*Y**5)
+    printed Table X : Phi_pp = -16*(180*LYs*Y**4 - 5*LYs*Y**3 + 40*LYs*Y**2 - 360*Y**4*log(2) + 78*Y**4 - 1551*Y**3 + 10*Y**3*log(2) - 80*Y**2*log(2) + 2052*Y**2 - 768*Y - 4608)/(3*Y**5);  Phi_ps = 16*(20*LYs*Y**2 - 144*Y**4 - 135*Y**3 - 40*Y**2*log(2) + 330*Y**2 + 192*Y - 4608)/(3*Y**5);  Phi_ss = 192*(9*Y**2 - 24*Y + 32)/Y**5
+    printed VI + w_X printed X, w_X = 1/144 (paper-consistent conversion)        equals corrected total: False
+        printed - corrected: Phi_pp = (108*LYs*Y**4 + 2309*LYs*Y**3 - 18472*LYs*Y**2 - 2754*Lu*Y**4 + 6480*Lu*Y**3 - 36288*Lu*Y**2 + 103680*Lu*Y - 331776*Lu - 2754*Lv*Y**4 + 6480*Lv*Y**3 - 36288*Lv*Y**2 + 103680*Lv*Y - 331776*Lv - 5694*Y**4 - 216*Y**4*log(2) - 19149*Y**3 - 4618*Y**3*log(2) + 36944*Y**2*log(2) + 61308*Y**2 - 389760*Y + 999936)/(27*Y**5);  Phi_ps = (9236*LYs*Y**2 + 1620*Lu*Y**3 - 5184*Lu*Y**2 - 41472*Lu*Y + 331776*Lu + 1620*Lv*Y**3 - 5184*Lv*Y**2 - 41472*Lv*Y + 331776*Lv - 738*Y**4 - 2763*Y**3 - 18472*Y**2*log(2) + 330*Y**2 + 103872*Y - 944640)/(27*Y**5);  Phi_ss = 4*(288*Lu*Y**2 - 144*Lu*Y - 2304*Lu + 288*Lv*Y**2 - 144*Lv*Y - 2304*Lv - 139*Y**2 + 1104*Y + 6176)/(3*Y**5)
+    printed VI + w_X printed X, w_X = 1 (literal reading of the printed factor)  equals corrected total: False
+        printed - corrected: Phi_pp = -2*(1424*LYs*Y**4 - 168*LYs*Y**3 + 1344*LYs*Y**2 + 153*Lu*Y**4 - 360*Lu*Y**3 + 2016*Lu*Y**2 - 5760*Lu*Y + 18432*Lu + 153*Lv*Y**4 - 360*Lv*Y**3 + 2016*Lv*Y**2 - 5760*Lv*Y + 18432*Lv - 2848*Y**4*log(2) + 936*Y**4 - 11258*Y**3 + 336*Y**3*log(2) - 2688*Y**2*log(2) + 12896*Y**2 + 15552*Y - 92160)/(3*Y**5);  Phi_ps = 2*(672*LYs*Y**2 + 90*Lu*Y**3 - 288*Lu*Y**2 - 2304*Lu*Y + 18432*Lu + 90*Lv*Y**3 - 288*Lv*Y**2 - 2304*Lv*Y + 18432*Lv - 1185*Y**4 - 1226*Y**3 - 1344*Y**2*log(2) + 2640*Y**2 + 7296*Y - 89088)/(3*Y**5);  Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv + 287*Y**2 - 582*Y + 2688)/(3*Y**5)
+    printed VI + w_X printed X, w_X = 144 (common-unit reading)                  equals corrected total: False
+        printed - corrected: Phi_pp = -2*(207344*LYs*Y**4 - 5888*LYs*Y**3 + 47104*LYs*Y**2 + 153*Lu*Y**4 - 360*Lu*Y**3 + 2016*Lu*Y**2 - 5760*Lu*Y + 18432*Lu + 153*Lv*Y**4 - 360*Lv*Y**3 + 2016*Lv*Y**2 - 5760*Lv*Y + 18432*Lv - 414688*Y**4*log(2) + 90168*Y**4 - 1785602*Y**3 + 11776*Y**3*log(2) - 94208*Y**2*log(2) + 2360384*Y**2 - 863040*Y - 5363712)/(3*Y**5);  Phi_ps = 2*(23552*LYs*Y**2 + 90*Lu*Y**3 - 288*Lu*Y**2 - 2304*Lu*Y + 18432*Lu + 90*Lv*Y**3 - 288*Lv*Y**2 - 2304*Lv*Y + 18432*Lv - 165921*Y**4 - 155666*Y**3 - 47104*Y**2*log(2) + 380160*Y**2 + 226944*Y - 5360640)/(3*Y**5);  Phi_ss = 16*(72*Lu*Y**2 - 36*Lu*Y - 576*Lu + 72*Lv*Y**2 - 36*Lv*Y - 576*Lv + 46619*Y**2 - 124134*Y + 167424)/(3*Y**5)

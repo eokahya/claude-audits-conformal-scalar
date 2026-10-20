@@ -1,0 +1,19 @@
+== (a) pointwise part of (105) ==
+  Box f(y) = H^2[(4y-y^2) f'' + D(2-y) f'] pointwise: True
+== (b) pointwise (106)-(109) ==
+  (106): True
+  (107): True
+  (108): True
+  (109) pointwise part: True
+  (4/y)^(D-1), (4/y)^(D-2), (4/y)^(D-3) have no y^(1-D/2) component for generic D -> no delta in (106)-(108)
+== (c) delta normalization ==
+  <nabla^2 r^(2-D), e^{-r^2}> = -(D-2) Omega_D : True
+  Gamma(D/2-1)/(4 pi^(D/2)) (D-2) Omega_D = 1: True
+  => Box (4/y)^(D/2-1)/H^2 contains  (4pi)^(D/2) H^-D/Gamma(D/2-1) * i delta/a^D  [= (109)]: True
+== (d) local parts of (110)-(114) ==
+  (111): 2 c109/((D-4)(D-3)) = (4pi)^(D/2) H^-D (D-2)/((D-4)(D-3)Gamma(D/2)) : True
+  (112) = 4^(2-D) (111) local part = LOCAL_FACTOR*16(D-2): True
+  (113) local part from (107) o (112): True
+  (114) local part from (106) o (113): coefficient of B^2 = 4/(D*(D - 2)*(D - 1)) , of B = -4/(D*(D - 1))
+  agrees with Box^2/H^4 reading: True
+  printed (114) writes the B^2 term as Box^2/H^2 = H^2 B^2 (mass dimension 2 relative to Box/H^2): typo; printed coefficients {'Box2/H2': 4/(D*(D - 2)*(D - 1)), 'Box/H2': -4/(D*(D - 1))}

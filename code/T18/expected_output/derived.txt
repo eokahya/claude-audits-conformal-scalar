@@ -1,0 +1,97 @@
+=== T18 derived.py: assemble(default printed inputs) ===
+kappa~ = kappa*(D - 2)/(8*D - 8)
+
+(24)-(27) variation coefficients (derived): {'24': 'kappa*(D - 2)/(4*(D - 1))', '25': 'kappa*(2 - D)/(4*(D - 1))', '26': '-kappa', '27': 'kappa/2'}
+(23)/(13): 3K products [('3a', 'K3c'), ('3a', 'K3d'), ('3b', 'K3c'), ('3b', 'K3d')] ; K3 products [('K3c', '3a'), ('K3d', '3a'), ('K3c', '3b'), ('K3d', '3b')]
+(28) prefactor (derived) = kappa**2*(D - 2)/(8*(D - 1))  = kappa*kappa~;  printed: kappa~^2;  ratio derived/printed = 8*(D - 1)/(D - 2)
+
+Per-term contractions (per prefactor kappa*kappa~, bracket weights included):
+  term 1 (113)/(117): {'I1,A': '-8/(D - 3)', 'I1,C': '8/((D - 3)*(D - 2))', 'I2,A': '8/(D - 3)', 'I2,C': '-8/((D - 3)*(D - 2))', 'I3,C': '8/(D - 2)', 'I4,C': '-8/(D - 2)'}
+  term 2 (114)/(118): {'I1,A': '4*(D - 1)/(D - 3)', 'I1,C': '-8/((D - 3)*(D - 2))', 'I2,A': '-4*(D - 1)/(D - 3)', 'I2,C': '8/((D - 3)*(D - 2))', 'I3,A': '-4*(D - 1)/(D - 3)', 'I3,C': '8/((D - 3)*(D - 2))', 'I4,A': '4*(D - 1)/(D - 3)', 'I4,C': '-8/((D - 3)*(D - 2))'}
+  term 3 (115)/(119): {'I1,A': '4/(D - 3)', 'I1,C': '-4/((D - 3)*(D - 2))', 'I2,C': '-4/(D - 2)', 'I3,C': '-4/(D - 2)', 'I4,C': '-4*(D - 3)/(D - 2)', 'I5,B': '4', 'I6,B': '4', 'I7,A': '-4'}
+  term 4 (116)/(120): {'I1,A': '-4/(D - 3)', 'I1,C': '4/((D - 3)*(D - 2))', 'I2,C': '4/(D - 2)', 'I3,A': '4/(D - 3)', 'I3,C': '-4/((D - 3)*(D - 2))', 'I4,C': '-4/(D - 2)'}
+
+Total 3K table (per kappa*kappa~): {'I1,A': '4', 'I2,A': '-4', 'I3,A': '-4*(D - 2)/(D - 3)', 'I3,C': '4/(D - 3)', 'I4,A': '4*(D - 1)/(D - 3)', 'I4,C': '-4*(D - 1)/(D - 3)', 'I5,B': '4', 'I6,B': '4', 'I7,A': '-4'}
+C1..C4 = ['4', '4*(D - 2)/(D - 3)', '4/(D - 3)', '4*(D - 1)/(D - 3)']  twelve-term pattern holds: True
+
+Local part:
+  unmixed delta coefficient per propagator (from (60) and (46)-(48)): {'A': '-I*a**(2 - D)', 'B': '-I*a**(2 - D)', 'C': '-I*a**(2 - D)'}
+  I4 terms (6th/5th of (104)): sum_I coeff*delta = 0  (A-C cancellation)
+  I2 terms (2nd of (104)): sum_I coeff*delta = 4*I*a**(2 - D) -> multiplies [d'_i i Delta_cf]_{x'=x} = 0 (odd in Delta x; zero in dim reg)
+  terms without d0 d0 on one propagator: 6 (no inner delta)
+  expanded-convention delta term (outer d'_0 x inner d'_0 on i Delta_cf, terms 3-6), both orderings:
+     S = 4(D-1)H^2 a^2/(D-3) * H^(D-2)/(4pi)^(D/2) * Gamma(D-2)/Gamma(1+D/2) * (-D^3+5D^2-7D+6): True (numerical check at D = 4.3, 5.7, 6.1)
+     at D=4: S = -9*H**4*a**2/(4*pi**2) ;  local term = -i*pref28*S*delta^D -> at D=4: 3*I*H**4*a**2*kappa**2/(16*pi**2)
+
+Weyl (pure-trace) test: coefficients (CC, cross per ordering, KK)
+  derived : ['-kappa**2*(D - 2)**2/16', '-kappa**2*(D - 2)**2/8', '-kappa**2*(D - 2)**2/4']  ratios cross/CC, KK/CC = ['2', '4']  required (2, 4)
+  printed : ['-kappa**2*(D - 2)**2/64', '-kappa**2*(D - 2)**3/(64*(D - 1))', '-kappa**2*(D - 2)**2/4']  ratios = ['(D - 2)/(D - 1)', '16']
+  -c^2 with c=(D-2)kappa/4: -kappa**2*(D - 2)**2/16 ; derived CC = -c^2: True
+
+=== comparison with the printed targets ===
+item                               | derived                                      | printed                                      | agree
+B (24)                             | kappa*(D - 2)/(4*(D - 1))                    | kappa*(D - 2)/(4*(D - 1))                    | True
+B (25)                             | -kappa*(D - 2)/(4*(D - 1))                   | -kappa*(D - 2)/(4*(D - 1))                   | True
+B (26)                             | -kappa                                       | -kappa*(D - 2)/(8*(D - 1))                   | False
+B (27)                             | kappa/2                                      | kappa*(D - 2)/(16*(D - 1))                   | False
+B (28) prefactor                   | kappa**2*(D - 2)/(8*(D - 1))                 | kappa**2*(D - 2)**2/(64*(D - 1)**2)          | False
+B (28) bracket weights             | (2, -1, -2, 1)                               | (2, -1, -2, 1)                               | True
+B (113) per prefactor              | 6 entries                                    | 6 entries                                    | True
+B (117) per prefactor              | 6 entries                                    | 6 entries                                    | True
+B (114) per prefactor              | 8 entries                                    | 8 entries                                    | True
+B (118) per prefactor              | 8 entries                                    | 8 entries                                    | True
+B (115) per prefactor              | 8 entries                                    | 8 entries                                    | True
+B (119) per prefactor              | 8 entries                                    | 8 entries                                    | True
+B (116) per prefactor              | 6 entries                                    | 6 entries                                    | True
+B (120) per prefactor              | 6 entries                                    | 6 entries                                    | True
+B (104) 12-term table              | pattern holds: True                          | printed                                      | True
+B (104) prefactor                  | kappa**2*(D - 2)/(8*(D - 1))                 | kappa**2*(D - 2)**2/(8*D - 8)**2             | False
+B (105) C1                         | 4                                            | 4                                            | True
+B (105) C2                         | 4*(D - 2)/(D - 3)                            | (4*D - 8)/(D - 3)                            | True
+B (105) C3                         | 4/(D - 3)                                    | 4/(D - 3)                                    | True
+B (105) C4                         | 4*(D - 1)/(D - 3)                            | (4*D - 4)/(D - 3)                            | True
+B (106)/(107) inner delta (I4)     | 0                                            | 0                                            | True
+B (108) local part                 | 0 (see notes)                                | 0                                            | True
+B (23) line 1                      | [('3a', 'K3c'), ('3a', 'K3d'), ('3b', 'K3c') | [('3a', 'K3c'), ('3a', 'K3d'), ('3b', 'K3c') | True
+B (23) line 2 labels               | [('K3c', '3a'), ('K3d', '3a'), ('K3c', '3b') | [('K3a', '3c'), ('K3a', '3d'), ('K3b', '3c') | False
+A (29) term set                    | 8 products (3K + K3)                         | 4 products (3K only)                         | False
+
+Propagation demo: assemble({cK: -kappa~/2}) (= printed (26)-(27)) gives prefactor kappa**2*(D - 2)**2/(64*(D - 1)**2) ; printed (28): kappa**2*(D - 2)**2/(8*D - 8)**2 ; equal: True
+Input variant (literal B (47)-(48), leading term (a a')^(D/2-1) F -> a^(D-2) F at coincidence):
+   I4 inner-delta sum = -4*I*(D - 1)*(a**2/a**D - 1)/(D - 3) (no A-C cancellation; it multiplies [d'_0 i Delta_cf]_{x'=x} = 0 in dim reg, so (108) still holds); all other outputs unchanged: True
+
+=== SEQUENTIAL PASS: assemble(corrected_inputs()) ===
+derivation outputs identical to the printed-input run: True (the ledger entries touching T18 inputs are readings: T01-2c, T02-1..T02-4; T02-2 is already used in "lead")
+Weyl check with the corrected CC-CC prefactor -4 kappa~^2 (T04-1) and KK kappa^2 (T14):
+   coefficient CC = -kappa**2*(D - 2)**2/16 ; KK/CC = 4 (required 4)
+   cross prefactor required by the Weyl identity = kappa**2*(D - 2)/(8*(D - 1)) ; equals kappa*kappa~: True ; equals the printed kappa~^2: False
+
+Hidden delta content (kink convention of (60); NOT part of the local part (108)); both orderings;
+each piece enters -iM~^2 as -i kappa kappa~ X delta^D, X in units P = k H^2 a^2;
+d3 in T10 units: -iM~^2 = i kappa^2 (k/H^2) d3 H^4 a^2 delta^D:
+   terms 3+4, normal (A, C)   X/P = -8*(D - 1)*(D**2 - 2*D + 2)/(D*(D - 2))                    d3 = (D**2 - 2*D + 2)/D                       d3(D=4) = 5/2
+   terms 5+6, normal (A, C)   X/P = -8*(D - 1)/(D - 2)                                         d3 = 1                                        d3(D=4) = 1
+   terms 5+6, log (k ln aa')  X/P = 8*(D - 1)/(D - 3)                                          d3 = -(D - 2)/(D - 3)                         d3(D=4) = -2
+   total                      X/P = -8*(D - 1)*(D**3 - 5*D**2 + 7*D - 6)/(D*(D - 3)*(D - 2))   d3 = (D**3 - 5*D**2 + 7*D - 6)/(D*(D - 3))    d3(D=4) = 3/2
+   total equals S(D) above: True
+
+Corroboration (not an input): Erratum items (1), (5) vs Paper B (166), (170), second forms:
+   d1: pole ratio = 8*(D - 1)/(D - 2) (= 8(D-1)/(D-2): True); gamma ratio = 12 (= 12: True)
+   d5: pole ratio = 8*(D - 1)/(D - 2) (= 8(D-1)/(D-2): True); gamma ratio = 12 (= 12: True)
+
+corrected_outputs():
+   frame_sign                     rescaled kernel M~^2 of phi~ (T01-2c); definition sign of B (13)
+   vertices                       {'conformal': '-2 kappa~ phi~ R1, R1 = -d^2 h + d_mu d_nu h^{mu nu}  (B (24)+(25), as printed)', 'kinetic': "-kappa d'_mu[d'_nu phi~ (h^{mu nu} - eta^{mu nu} h/2)]  (B (26')+(27'); printed kappa~)"}
+   prefactor                      kappa**2*(D - 2)/(8*(D - 1))
+   printed_prefactor              kappa**2*(D - 2)**2/(8*D - 8)**2
+   conversion_printed_to_true     8*(D - 1)/(D - 2)
+   conversion_near_D4             eps**2 - 2*eps + 12
+   weight_relative_to_kappa2      (D - 2)/(8*(D - 1))
+   weights_28_each_ordering       (2, -1, -2, 1)
+   C1_C4                          (4, 4*(D - 2)/(D - 3), 4/(D - 3), 4*(D - 1)/(D - 3))
+   local_inner_delta              0
+   hidden_delta_D4_units_i_kappa2_over_16pi2 {'terms 3+4, normal (A, C)': 5, 'terms 5+6, normal (A, C)': 2, "terms 5+6, log (k ln aa')": -4, 'total': 3}
+   hidden_delta_total_d3_near_D4  15*eps/8 + 3/2
+   delta_sources                  {'class S (scalar-line kink x [Z i Delta_I](x;x); survives; = hidden delta)': 'terms 3, 4, 5, 6', 'class G (graviton-line kink x scalar line at coincidence; 0 in dim reg)': 'terms 2, 5, 6 (inner d0 d0, B local part) and 7, 8 (outer d0 with inner d0 on i Delta_B)', "classes SG, d' (delta^D(0), outer derivative of an inner delta; 0 in dim reg)": 'terms 5, 6', 'no delta': 'terms 1, 9, 10, 11, 12', 'consequence': 'B (108) = 0 term by term; the A-C cancellation of (106)-(107) is true (T02-2) but not needed'}
+   weyl_cross_prefactor_required  kappa**2*(D - 2)/(8*(D - 1))
+   weyl_prefactors                {'CC': -4*kappa**2*(D - 2)**2/(8*D - 8)**2, 'cross': kappa**2*(D - 2)/(8*D - 8), 'KK': kappa**2}

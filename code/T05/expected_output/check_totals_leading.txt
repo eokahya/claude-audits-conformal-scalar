@@ -1,0 +1,48 @@
+from (60):  C1a=-4*(D - 1)/(D - 3)  C2a=-2*(D - 2)/(D - 3)  C3a=4*(D - 2)/(D - 3)
+            C1c=2*(D - 1)**2/((D - 3)*(D - 2))  C2c=2/((D - 3)*(D - 2))  C3c=-2*(D - 1)/((D - 3)*(D - 2))
+   C1a: (60) vs printed (67): same
+   C2a: (60) vs printed (67): same
+   C3a: (60) vs printed (67): same
+   C1c: (60) vs printed (67): DIFFERENT (printed 2*(D - 2)/(D - 3))
+   C2c: (60) vs printed (67): same
+   C3c: (60) vs printed (67): DIFFERENT (printed (D - 1)/((D - 3)*(D - 2)))
+flat relation C1a+C1c = C2a+C2c = -[2(C3a+C3c)-Cb]/2 with (60) values: -2*(D - 1)/(D - 2) | -2*(D - 1)/(D - 2) | -2*(D - 1)/(D - 2) -> holds
+flat relation C1a+C1c = C2a+C2c = -[2(C3a+C3c)-Cb]/2 with printed (67): -2*D/(D - 3) | -2*(D - 1)/(D - 2) | -(D - 1)*(2*D - 3)/((D - 3)*(D - 2)) -> fails
+
+(i) C1c, C3c from (60); (1c) slot of Table XV = C1c; (2a),(2c) under zeta
+  alpha (IX)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1))]
+  beta1 (X)   y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D - 1)*(D + 2)*(D + 4)/(128*(D + 1))]
+  beta2 (XI)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1))]
+  delta (XV)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = 0]
+  zeta (XIX)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = 0]
+
+(ii) printed (67) coefficients; (1c) slot = C1c; (2a),(2c) under zeta
+  alpha (IX)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 1)*(D + 1))]
+  beta1 (X)   y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = D*(D - 2)*(D + 2)*(D + 4)/(128*(D - 3)*(D + 1))]
+  beta2 (XI)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -D*(D - 2)**2*(D + 2)*(D + 4)/(256*(D - 3)*(D - 1)*(D + 1))]
+  delta (XV)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D + 2)*(D + 4)/(256*(D - 2)*(D - 1)*(D + 1))]
+  zeta (XIX)  y^(2-D): DIFF   1/y at D=4: DIFF   [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))]
+
+(iii) C from (60) but Table XV header as printed: C1a in the (1c) slot
+  alpha (IX)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1))]
+  beta1 (X)   y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D - 1)*(D + 2)*(D + 4)/(128*(D + 1))]
+  beta2 (XI)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1))]
+  delta (XV)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D + 2)*(D + 4)*(3*D - 5)/(128*(D - 3)*(D - 2)*(D + 1))]
+  zeta (XIX)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = 0]
+
+(iv) C from (60) but Table V row label taken literally: (2a),(2c) under delta
+  alpha (IX)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1))]
+  beta1 (X)   y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D - 1)*(D + 2)*(D + 4)/(128*(D + 1))]
+  beta2 (XI)  y^(2-D): agree  1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D - 2)*(D + 2)*(D + 4)/(256*(D + 1))]
+  delta (XV)  y^(2-D): DIFF   1/y at D=4: DIFF   [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -(D + 2)*(D + 4)/(128*(D - 2)*(D + 1))]
+  zeta (XIX)  y^(2-D): DIFF   1/y at D=4: DIFF   [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D + 2)*(D + 4)/(128*(D - 2)*(D + 1))]
+
+(v) printed (67) coefficients and C1a in the (1c) slot of Table XV
+  alpha (IX)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 1)*(D + 1))]
+  beta1 (X)   y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = D*(D - 2)*(D + 2)*(D + 4)/(128*(D - 3)*(D + 1))]
+  beta2 (XI)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = -D*(D - 2)**2*(D + 2)*(D + 4)/(256*(D - 3)*(D - 1)*(D + 1))]
+  delta (XV)  y^(2-D): DIFF   1/y at D=4: agree  [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = (D + 2)*(D + 4)*(6*D - 13)/(256*(D - 3)*(D - 2)*(D + 1))]
+  zeta (XIX)  y^(2-D): DIFF   1/y at D=4: DIFF   [derived y^(2-D) coeff / (H^(2D-4) pi^-D G(D/2-1)^2) = D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))]
+
+SUMMARY: all five printed Totals reproduced at both orders? (i) True; (ii) False; (iii) False; (iv) False; (v) False
+PASS

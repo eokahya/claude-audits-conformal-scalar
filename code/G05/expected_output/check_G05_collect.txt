@@ -1,0 +1,208 @@
+==============================================================================================================
+G05 part (c): global collection of local terms; units: residue of K/(D-4), finite part of K, K -> 1/(16 pi^2)
+convention: -i M~^2 contains + i kappa^2 sum_j d_j S_j delta^D (Paper B/C sign)
+==============================================================================================================
+
+[c1] x<->x' symmetry row tests (exact in D): sym5 = S5-2(D-2)S1, sym6 = S6-(D-2)S2+(D-2)^2 S1, sym9 = S9-D S7
+  A Tables I-III printed       alpha    symmetric
+  A Tables I-III printed       beta1    symmetric
+  A Tables I-III printed       beta2    symmetric
+  A Tables I-III printed       gamma1   symmetric
+  A Tables I-III printed       gamma2   sym6 = 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+  A Tables I-III printed       eps1     symmetric
+  A Tables I-III printed       eps2     symmetric
+  A Tables I-III printed       eps3     symmetric
+  A Tables I-III corrected     alpha    symmetric
+  A Tables I-III corrected     beta1    symmetric
+  A Tables I-III corrected     beta2    symmetric
+  A Tables I-III corrected     gamma1   symmetric
+  A Tables I-III corrected     gamma2   symmetric
+  A Tables I-III corrected     eps1     symmetric
+  A Tables I-III corrected     eps2     symmetric
+  A Tables I-III corrected     eps3     symmetric
+  A Table III gamma2: printed S6 - symmetric S6 = 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+  A printed                    row sums - Totals: 0
+  A corrected                  row sums - Totals: 0
+  B Tables IV-V printed        alpha    sym6 = -D**2*(D - 2)/(2*(D - 1))
+  B Tables IV-V printed        beta2    sym6: S6 not printed (symmetric value (D**5 - 6*D**4 + D**3 + 46*D**2 - 20*D + 8)/(4*(D - 1)**2))
+  B Tables IV-V printed        gamma1   sym6: S6 not printed (symmetric value (D**3 + 4*D - 8)/(4*(D - 1)))
+  B Tables IV-V printed        gamma2   sym6: S6 not printed (symmetric value 2 - D)
+  B Tables IV-V printed        delta    sym9 = 2*D**2/((D - 2)*(D - 1))
+  B Tables IV-V printed        eps1     sym9 = -2*D**2/((D - 2)*(D - 1))
+  B Tables IV-V printed        eps2     symmetric
+  B Tables corrected (T23)     alpha    symmetric
+  B Tables corrected (T23)     beta2    symmetric
+  B Tables corrected (T23)     gamma1   symmetric
+  B Tables corrected (T23)     gamma2   symmetric
+  B Tables corrected (T23)     gamma3   symmetric
+  B Tables corrected (T23)     delta    symmetric
+  B Tables corrected (T23)     eps1     symmetric
+  B Tables corrected (T23)     eps2     symmetric
+  B Tables corrected (T23)     eps3     symmetric
+  B kinetic corrected          row sums - Totals: 0
+  B kinetic printed            row sums - Totals: {'S3': '(15*D**5 - 104*D**4 + 284*D**3 - 320*D**2 - 32*D + 160)/(8*(D - 1))', 'S4': '(D - 4)*(D**2 - 7*D + 4)/(4*(D - 1))'}
+  B Tables VII-IX printed      beta1    sym6: S6 not printed (symmetric value -32)
+  B Tables VII-IX printed      beta2    sym6: S6 not printed (symmetric value -2*(D**3 - 3*D**2 - 22*D + 56))
+  B Tables VII-IX printed      gamma1   sym6: S6 not printed (symmetric value -4*(D**2 + 3*D + 1))
+  B Tables VII-IX printed      gamma2   sym6: S6 not printed (symmetric value 2*(D**2 + 4*D + 2))
+  B Tables VII-IX printed      gamma3   sym6: S6 not printed (symmetric value 4*(D**2 + 4*D - 10))
+  B Tables VII-IX printed      eps1     symmetric
+  B Tables VII-IX printed      eps2     symmetric
+  B Tables VII-IX printed      eps3     symmetric
+  beta1 with (158) S6 and Table VIII S2: sym6 = -32*(D - 2) ; with (158) S2 [-32(D-1)/(D-2)]: sym6 = 0
+  B cross printed              row sums - Totals: {'S2': '-4*(D**3 - 4*D**2 - 24*D + 84)/(D - 2)', 'S3': 'D**2*(D**2 + 2)/(D - 2)', 'S4': 'D*(D - 4)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(2*(D - 3)*(D - 2)*(D - 1))'}
+  B cross corrected Totals R3: {'sym5': '0', 'sym6': '0', 'sym9': '0'} ; S7, S8 = 0, 0
+  B cross corrected Totals R2: {'sym5': '0', 'sym6': '0', 'sym9': '0'} ; S7, S8 = (D - 4)*(D + 1)*(D + 6)/(2*D*(D - 1)**2*(D + 2)), 0
+
+[c2] Source-by-source local terms (pole residue, finite part; ln(aa') coefficients at D = 4):
+ PRINTED
+  A4pt (59) [A (59) p.8]                       S3: res 0, fin 2
+  A3pt Tables I-III [caption sign] [A Tables I-III p.14-15] S2: res 0, fin 7/80; S3: res 3/40, fin 1021/3600 - 3/80 gE; S4: res 2/9, fin -59/540 - 1/9 gE; S6: res 0, fin 9/40
+  A3pt Tables I-III [A(123)/C(34) signs] [A (123)-(127) p.17, C (34) p.5] S2: res 0, fin -7/80; S3: res -3/40, fin -1021/3600 + 3/80 gE; S4: res -2/9, fin 59/540 + 1/9 gE; S6: res 0, fin 9/40
+  B K4pt (57) [B (57) p.8]                     S2: res -4, fin -1 + 2 gE; S4: res 4, fin 1 - 2 gE; S6: res 8, fin 11 - 4 gE
+                                               ln(aa') x {S2: -1/2, S4: -1, S6: -1} (D=4)
+  B K3loc (64)-(67) [B (64)-(67) p.9]          S2: res -12, fin -8 + 6 gE; S3: res 24, fin 46 - 12 gE; S4: res 12, fin 9 - 6 gE; S6: res -24, fin -28 + 12 gE
+  B K3log (72) [B (72) p.10]                   0
+                                               ln(aa') x {S2: 6, S3: -12, S4: -2, S6: 12} (D=4)
+  B Ktab Tables III-V [B Tables III-V p.21-22 (no S6 column)] S2: res 19/3, fin -9/2 - 19/6 gE; S3: res -148/3, fin -1441/18 + 74/3 gE; S4: res 34/3, fin -113/18 - 17/3 gE
+  B Ktab (151) alpha S6 [B (151) p.21]         S6: res -8/3, fin 2/9 + 4/3 gE
+  B Xtab Tables VII-IX [B Tables VII-IX p.25 (no S6 column)] S1: res -1/36, fin 1/54 + 1/72 gE; S2: res -1/12, fin 0 + 1/24 gE; S3: res 17/18, fin 263/216 - 17/36 gE; S4: res -55/54, fin -13/54 + 55/108 gE; S5: res -1/9, fin 1/54 + 1/18 gE
+  B Xtab (158) beta1 S6 [B (158) p.24]         S6: res -2/3, fin -1/9 + 1/3 gE
+  B final (165) first forms [B (165)-(170) p.27-28] S1: res -1/36, fin 1/54 + 1/72 gE; S2: res -247/36, fin -989/54 + 247/72 gE; S3: res -211/9, fin -5149/108 + 211/18 gE; S4: res 437/18, fin -29/27 - 437/36 gE; S5: res -1/9, fin 1/54 + 1/18 gE
+                                               ln(aa') x {S2: 11/4, S3: -6, S4: -3/2, S6: 11/2} (D=4)
+  B final (165) second forms [B (166)-(170) p.28] S1: res -1/36, fin 1/54 + 1/72 gE; S2: res 329/36, fin -719/54 + 823/72 gE; S3: res -427/9, fin -9253/108 + 1159/36 gE; S4: res 149/18, fin -164/27 - 2285/108 gE; S5: res -1/9, fin 1/54 + 1/18 gE
+                                               ln(aa') x {S2: 11/4, S3: -6, S4: -3/2, S6: 11/2} (D=4)
+  B kinetic (152)-(157) [B (152)-(157) p.23-24] S2: res -61/9, fin -989/54 + 61/18 gE; S3: res -76/3, fin -919/18 + 38/3 gE; S4: res 82/3, fin 67/18 - 41/3 gE
+                                               ln(aa') x {S2: 11/4, S3: -6, S4: -3/2, S6: 11/2} (D=4)
+  B cross (159)-(164) [B (159)-(164) p.26-27]  S1: res -1/36, fin 1/54 + 1/72 gE; S2: res -1/12, fin 0 + 1/24 gE; S3: res 17/18, fin 263/216 - 17/36 gE; S4: res -55/18, fin -259/54 + 55/36 gE; S5: res -1/9, fin 1/54 + 1/18 gE
+  C final (34) [C (34)-(39) p.5-6 = E (1)-(5)] S1: res -1/3, fin 5/18 + 1/6 gE; S2: res -70/9, fin -57749/2160 - 98/9 gE; S3: res -563/80, fin -64621/3600 + 2163/80 gE; S4: res 4120/9, fin -42091/540 - 2327/9 gE; S5: res -4/3, fin 4/9 + 2/3 gE
+                                               ln(aa') x {S2: 11/4, S3: -6, S4: -3/2, S6: 11/2} (D=4)
+ CORRECTED
+  A4pt (T03) [T03 (2)]                         S3: res 0, fin 2
+  A3pt (T11) [T11 (2)-(4); L_hidden (G09) not included: counterterm form, finite] S2: res 0, fin -7/20; S3: res 0, fin -47/20; S4: res 0, fin 17/90; S6: res 0, fin -7/10
+  B K4pt (T13) [T13 (4)-(5)]                   S2: res 12, fin 19 - 6 gE; S3: res 0, fin -6; S4: res -16, fin -20 + 8 gE; S6: res 24, fin 50 - 12 gE
+                                               ln(aa') x {S2: -6, S4: 8, S6: -12} (D=4)
+  B K3add (T16-14) [T16-14]                    S3: res 48, fin 68 - 24 gE; S4: res 0, fin 1
+  B K3log (T15) [T15 (1)]                      S3: res 0, fin 6
+                                               ln(aa') x {S2: 6, S4: -8, S6: 12} (D=4)
+  B Ktab (T23) [T23 (3)]                       S2: res -3, fin 29/6 + 3/2 gE; S3: res -48, fin -143/6 + 24 gE; S4: res 6, fin -14/3 - 3 gE; S6: res -6, fin 20/3 + 3 gE
+  B Xtab (T25 R3) [T25 (4)]                    S1: res -1/3, fin 5/18 + 1/6 gE; S2: res -4/3, fin 13/9 + 2/3 gE; S3: res 0, fin -14/3; S4: res -8/3, fin -20/9 + 4/3 gE; S5: res -4/3, fin 4/9 + 2/3 gE; S6: res -4/3, fin 16/9 + 2/3 gE
+  B Xloc (T19-3+T18, R3) [T19-3, T18-6/T25 (6)] S3: res 0, fin 3
+  B Xtab (T25 R2) [T25 (3)]                    S1: res -1/3, fin 65/432 + 1/6 gE; S2: res -4/3, fin 809/432 + 2/3 gE; S3: res 0, fin -629/72; S4: res -8/3, fin -697/216 + 4/3 gE; S5: res -4/3, fin -7/108 + 2/3 gE; S6: res -4/3, fin 679/216 + 2/3 gE; S7: res 0, fin 25/216; S9: res 0, fin 25/54
+  B Xloc (T19-3, R2) [T19-3]                   S3: res 0, fin -4
+
+  per-source symmetry of the pole part (Phi5, Phi6 residues) and exact-D sym6:
+  A3pt Tables I-III [caption sign]             Res sym5 = 0     sym6: res 0        fin 1/20                   exact sym6 == 0: False
+  A3pt Tables I-III [A(123)/C(34) signs]       Res sym5 = 0     sym6: res 0        fin 2/5                    exact sym6 == 0: False
+  B K4pt (57)                                  Res sym5 = 0     sym6: res 16       fin 17 - 8 gE              exact sym6 == 0: False
+  B K3loc (64)-(67)                            Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: False
+  B Ktab Tables III-V                          Res sym5 = 0     sym6: res -38/3    fin 8/3 + 19/3 gE          exact sym6 == 0: False [no S6 printed]
+  B Ktab (151) alpha S6                        Res sym5 = 0     sym6: res -8/3     fin 2/9 + 4/3 gE           exact sym6 == 0: False
+  B Xtab Tables VII-IX                         Res sym5 = 0     sym6: res 1/18     fin 5/108 - 1/36 gE        exact sym6 == 0: False [no S6 printed]
+  B Xtab (158) beta1 S6                        Res sym5 = 0     sym6: res -2/3     fin -1/9 + 1/3 gE          exact sym6 == 0: False
+  B final (165) first forms                    Res sym5 = 0     sym6: res 245/18   fin 4693/108 - 245/36 gE   exact sym6 == 0: False [no S6 printed]
+  B final (165) second forms                   Res sym5 = 0     sym6: res -331/18  fin 1885/108 - 821/36 gE   exact sym6 == 0: False [no S6 printed]
+  B kinetic (152)-(157)                        Res sym5 = 0     sym6: res 122/9    fin 1172/27 - 61/9 gE      exact sym6 == 0: False [no S6 printed]
+  B cross (159)-(164)                          Res sym5 = 0     sym6: res 1/18     fin 5/108 - 1/36 gE        exact sym6 == 0: False [no S6 printed]
+  C final (34)                                 Res sym5 = 0     sym6: res 128/9    fin 65909/1080 + 202/9 gE  exact sym6 == 0: False [no S6 printed]
+  A4pt (T03)                                   Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  A3pt (T11)                                   Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B K4pt (T13)                                 Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B K3add (T16-14)                             Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B K3log (T15)                                Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B Ktab (T23)                                 Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B Xtab (T25 R3)                              Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B Xloc (T19-3+T18, R3)                       Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B Xtab (T25 R2)                              Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+  B Xloc (T19-3, R2)                           Res sym5 = 0     sym6: res 0        fin 0                      exact sym6 == 0: True 
+
+[c3] Totals
+  --- PRINTED B final (165) first forms
+  d_j                                          S1: res -1/36, fin 1/54 + 1/72 gE; S2: res -247/36, fin -989/54 + 247/72 gE; S3: res -211/9, fin -5149/108 + 211/18 gE; S4: res 437/18, fin -29/27 - 437/36 gE; S5: res -1/9, fin 1/54 + 1/18 gE
+    Phi5..Phi9 (residue, finite, gE): {'Phi5': (0, 0, 0), 'Phi6': (245/18, 4693/108, -245/36), 'Phi7': (0, 0, 0), 'Phi8': (0, 0, 0), 'Phi9': (0, 0, 0)}
+    Phi5..Phi9 vanish identically in D: {'Phi5': True, 'Phi6': False, 'Phi7': True, 'Phi8': True, 'Phi9': True}
+    local ln(aa') at D=4: {'S2': 11/4, 'S3': -6, 'S4': -3/2, 'S6': 11/2} ; exact-D: {'S2': '11/4', 'S3': '-6', 'S4': '-3/2', 'S6': '11/2'}
+  --- PRINTED B final (165) second forms
+  d_j                                          S1: res -1/36, fin 1/54 + 1/72 gE; S2: res 329/36, fin -719/54 + 823/72 gE; S3: res -427/9, fin -9253/108 + 1159/36 gE; S4: res 149/18, fin -164/27 - 2285/108 gE; S5: res -1/9, fin 1/54 + 1/18 gE
+    Phi5..Phi9 (residue, finite, gE): {'Phi5': (0, 0, 0), 'Phi6': (-331/18, 1885/108, -821/36), 'Phi7': (0, 0, 0), 'Phi8': (0, 0, 0), 'Phi9': (0, 0, 0)}
+    Phi5..Phi9 vanish identically in D: {'Phi5': False, 'Phi6': False, 'Phi7': True, 'Phi8': True, 'Phi9': True}
+    local ln(aa') at D=4: {'S2': 11/4, 'S3': -6, 'S4': -3/2, 'S6': 11/2} ; exact-D: {'S2': '11/4', 'S3': '-6', 'S4': '-3/2', 'S6': '11/2'}
+  --- PRINTED C final (34)
+  d_j                                          S1: res -1/3, fin 5/18 + 1/6 gE; S2: res -70/9, fin -57749/2160 - 98/9 gE; S3: res -563/80, fin -64621/3600 + 2163/80 gE; S4: res 4120/9, fin -42091/540 - 2327/9 gE; S5: res -4/3, fin 4/9 + 2/3 gE
+    Phi5..Phi9 (residue, finite, gE): {'Phi5': (0, 0, 0), 'Phi6': (128/9, 65909/1080, 202/9), 'Phi7': (0, 0, 0), 'Phi8': (0, 0, 0), 'Phi9': (0, 0, 0)}
+    Phi5..Phi9 vanish identically in D: {'Phi5': False, 'Phi6': False, 'Phi7': True, 'Phi8': True, 'Phi9': True}
+    local ln(aa') at D=4: {'S2': 11/4, 'S3': -6, 'S4': -3/2, 'S6': 11/2} ; exact-D: {'S2': '11/4', 'S3': '-6', 'S4': '-3/2', 'S6': '11/2'}
+    (B, C print no H^3 a d0 = S6 term at all; Phi6 is then -(D-2)[d2-(D-2)d1].)
+    printed S6 pole in (57)         residue 8
+    printed S6 pole in (67)         residue -24
+    printed S6 pole in (151) alpha  residue -8/3
+    printed S6 pole in (158) beta1  residue -2/3
+    sum of the printed, uncollected S6 poles: -58/3 (other table rows: S6 not printed)
+    S6 that symmetry implies for the printed Tables III-V / VII-IX Totals: residues 38/3 -1/18
+    printed B with every S6 restored (tables completed by symmetry): Res Phi6 = 16 (from (57): 16)
+  --- CORRECTED total (A + kinetic + cross R3), incl. the 4-point constant of T03
+  d_j                                          S1: res -1/3, fin 5/18 + 1/6 gE; S2: res 23/3, fin 4487/180 - 23/6 gE; S3: res 0, fin 843/20; S4: res -38/3, fin -257/10 + 19/3 gE; S5: res -4/3, fin 4/9 + 2/3 gE; S6: res 50/3, fin 5197/90 - 25/3 gE
+    Phi5..Phi9 (residue, finite, gE): {'Phi5': (0, 0, 0), 'Phi6': (0, 0, 0), 'Phi7': (0, 0, 0), 'Phi8': (0, 0, 0), 'Phi9': (0, 0, 0)}
+    Phi5..Phi9 vanish identically in D: {'Phi5': True, 'Phi6': True, 'Phi7': True, 'Phi8': True, 'Phi9': True}
+    pole part = (K/(D-4)) x [-1/3 V[I1], 23/3 V[I2], -14 V[I3], -10 V[N3]]
+    local ln(aa') at D=4: {'S2': 0, 'S4': 0, 'S6': 0} ; exact-D: {'S2': '-2**D*(D - 4)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3))', 'S4': '2**D*(D - 4)*gamma(D/2 + 3/2)/(sqrt(pi)*(D - 3)*(D - 1))', 'S6': '-2**D*(D - 4)*(D - 2)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3))'}
+    comparison with T27 (1) residues (-1/3, 23/3, 0, -38/3, -4/3, 50/3); T28 (2) finite (R3+A V5, without 4-point)
+     S1: residue -1/3    (ledger -1/3) finite w/o 4-pt 5/18       (T28 5/18) gE 1/6 (= -res/2: True)
+     S2: residue 23/3    (ledger 23/3) finite w/o 4-pt 4487/180   (T28 4487/180) gE -23/6 (= -res/2: True)
+     S3: residue 0       (ledger 0) finite w/o 4-pt 803/20     (T28 803/20) gE 0 (= -res/2: True)
+     S4: residue -38/3   (ledger -38/3) finite w/o 4-pt -257/10    (T28 -257/10) gE 19/3 (= -res/2: True)
+     S5: residue -4/3    (ledger -4/3) finite w/o 4-pt 4/9        (T28 4/9) gE 2/3 (= -res/2: True)
+     S6: residue 50/3    (ledger 50/3) finite w/o 4-pt 5197/90    (T28 5197/90) gE -25/3 (= -res/2: True)
+  --- CORRECTED total, cross in R2 bookkeeping
+  d_j                                          S1: res -1/3, fin 65/432 + 1/6 gE; S2: res 23/3, fin 54769/2160 - 23/6 gE; S3: res 0, fin 11189/360; S4: res -38/3, fin -28841/1080 + 19/3 gE; S5: res -4/3, fin -7/108 + 2/3 gE; S6: res 50/3, fin 63839/1080 - 25/3 gE; S7: res 0, fin 25/216; S9: res 0, fin 25/54
+    Phi5..Phi9 (residue, finite, gE): {'Phi5': (0, 0, 0), 'Phi6': (0, 0, 0), 'Phi7': (0, 25/216, 0), 'Phi8': (0, 0, 0), 'Phi9': (0, 25/54, 0)}
+    Phi5..Phi9 vanish identically in D: {'Phi5': True, 'Phi6': True, 'Phi7': False, 'Phi8': True, 'Phi9': False}
+    pole part = (K/(D-4)) x [-1/3 V[I1], 23/3 V[I2], -14 V[I3], -10 V[N3]]
+    local ln(aa') at D=4: {'S2': 0, 'S4': 0, 'S6': 0} ; exact-D: {'S2': '-2**D*(D - 4)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3))', 'S4': '2**D*(D - 4)*gamma(D/2 + 3/2)/(sqrt(pi)*(D - 3)*(D - 1))', 'S6': '-2**D*(D - 4)*(D - 2)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3))'}
+
+  kinetic sector (shift symmetric: no S3 pole allowed): corrected Res d3 = 0 ; printed B (155) first form Res d3 = -76/3
+     kinetic corrected S2: residue 9, finite 143/6 - 9/2 gE
+     kinetic corrected S3: residue 0, finite 265/6
+     kinetic corrected S4: residue -10, finite -71/3 + 5 gE
+     kinetic corrected S6: residue 18, finite 170/3 - 9 gE
+     (T23 (5): d2 = 9/eps + 143/6 - 9gE/2; d3 = 265/6; d4 = -10/eps - 71/3 + 5gE; d6 = 18/eps + 170/3 - 9gE)
+
+[c4] d5 = 2(D-2) d1  (B (173), C (42)):
+  B (166),(170) first forms          d5 - 2(D-2) d1 = 0 identically in D
+  B (166),(170) second forms         d5 - 2(D-2) d1: residue 0, finite 0; O(eps) remainder 0
+  C (35),(39) = E (1),(5)            d5 - 2(D-2) d1: residue 0, finite 0; O(eps) remainder 0
+  printed A (Tables II, III)         d5 - 2(D-2) d1 = 0 identically in D
+  printed kinetic (Tables IV, V)     d5 - 2(D-2) d1 = 0 identically in D
+  printed cross (Tables VIII, IX)    d5 - 2(D-2) d1 = 0 identically in D
+  corrected total (R3)               d5 - 2(D-2) d1 = 0 identically in D
+  corrected total (R2)               d5 - 2(D-2) d1 = 0 identically in D
+
+[c5] Finite remainders that are not of counterterm form
+  A printed: X2 = w^2 G T2 -> 7/80, X6 = w^2 G T6 -> 9/40 (units K, caption sign)
+    X6 = (D-2) X2 + excess; (D-2) X2 -> 7/40 ; excess = w^2 G * 12(D-4)(D+2)/((D-2)(D+1)) -> 1/20
+    counterterm-independent Phi6 (finite) with caption sign            : 1/20
+    counterterm-independent Phi6 (finite) with A(123)/C(34) signs      : 2/5
+    ... with A's printed entries in the corrected normalization -4 w^2 G (T04-1, T11-5): -1/5
+    ... corrected (T11 entries, -4 w^2 G): Phi6 == 0 identically: True
+    printed c2 vertex A (95) (S2 only): the non-removable S6 coefficient is X6 itself = 9/40
+  B/C local ln(aa') line (units K, D = 4): printed (152)/(165)/(174), C (34)/(43): {'S2': 11/4, 'S3': -6, 'S4': -3/2, 'S6': 11/2}
+    printed inputs (57) + (72): {'S2': 11/2, 'S3': -12, 'S4': -3, 'S6': 11} (= 2 x the printed line, T23-4)
+    corrected (T13 + T15, re-derived in part b), exact in D: {'S2': -2**D*(D - 4)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3)), 'S4': 2**D*(D - 4)*gamma(D/2 + 3/2)/(sqrt(pi)*(D - 3)*(D - 1)), 'S6': -2**D*(D - 4)*(D - 2)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3))} -> D = 4: {'S2': 0, 'S4': 0, 'S6': 0}
+    tied non-log S3 (T13 + T15): -2**D*(D - 4)*gamma(D/2 + 3/2)/(4*sqrt(pi)*(D - 3)) -> D = 4: 0
+  cross R2 bookkeeping: d7 -> (0, 25/216), d9 -> (0, 25/54) (finite; S9 = D S7 symmetric; flat-Lorentz violating; compensated by the R2 Table X, absent in R3)
+  4-point constant (A (59) = T03): S3 = 2 (units K), absorbed by Delta c3 in both columns.
+
+  With the PRINTED c2 vertex B (133) = S2 (no S6 image): every S6 pole is left over.
+    corrected total d6 residue 50/3 -> leftover 50/3 (T27 (2): 50/3); printed explicit S6 poles -58/3
+
+[summary] two columns (residues in K/(D-4); ln coefficients in K at D = 4)
+       printed C    printed B    corrected   
+  S1   -1/3         -1/36        -1/3        
+  S2   -70/9        -247/36      23/3        
+  S3   -563/80      -211/9       0           
+  S4   4120/9       437/18       -38/3       
+  S5   -4/3         -1/9         -4/3        
+  S6   0            0            50/3        
+  Phi6 128/9        245/18       0           
+
+runtime 70.3 s

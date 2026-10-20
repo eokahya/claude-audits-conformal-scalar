@@ -1,0 +1,12 @@
+ point 0: brute T5 = 0.0016772612728374
+   V0 printed                  : rel = 4.3e-01
+   V1 a->a' in 2nd term        : rel = 1.0e+00
+   V2 3rd term corrected only  : rel = 2.7e-01
+   V3 both corrected           : rel = 0.0e+00
+   R vs printed (112): rel = 0.0e+00;   R vs brute total: rel = 1.0e+00
+ point 1: brute T5 = 0.00011673663114080
+   V0 printed                  : rel = 1.5e-01
+   V1 a->a' in 2nd term        : rel = 4.2e-01
+   V2 3rd term corrected only  : rel = 1.4e-01
+   V3 both corrected           : rel = 0.0e+00
+   R vs printed (112): rel = 0.0e+00;   R vs brute total: rel = 1.0e+00

@@ -1,0 +1,37 @@
+D=4: route (22) == route (13)+(21)                       : True
+       route (22) == derived nine terms + crossed pair       : True
+       crossed pair vanishes under homogeneity               : True
+       == printed (62)      (after homogeneity)              : True
+       == -(printed (62))   (after homogeneity)              : False
+D=5: route (22) == route (13)+(21)                       : True
+       route (22) == derived nine terms + crossed pair       : True
+       crossed pair vanishes under homogeneity               : True
+       == printed (62)      (after homogeneity)              : True
+       == -(printed (62))   (after homogeneity)              : False
+D=6: route (22) == route (13)+(21)                       : True
+       route (22) == derived nine terms + crossed pair       : True
+       crossed pair vanishes under homogeneity               : True
+       == printed (62)      (after homogeneity)              : True
+       == -(printed (62))   (after homogeneity)              : False
+D=7: route (22) == route (13)+(21)                       : True
+       route (22) == derived nine terms + crossed pair       : True
+       crossed pair vanishes under homogeneity               : True
+       == printed (62)      (after homogeneity)              : True
+       == -(printed (62))   (after homogeneity)              : False
+D=8: route (22) == route (13)+(21)                       : True
+       route (22) == derived nine terms + crossed pair       : True
+       crossed pair vanishes under homogeneity               : True
+       == printed (62)      (after homogeneity)              : True
+       == -(printed (62))   (after homogeneity)              : False
+D=9: route (22) == route (13)+(21)                       : True
+       route (22) == derived nine terms + crossed pair       : True
+       crossed pair vanishes under homogeneity               : True
+       == printed (62)      (after homogeneity)              : True
+       == -(printed (62))   (after homogeneity)              : False
+== D-dependence of the coefficients of d_0 d'_0[iDA d_0 d'_0 iDcf] and -d_0 d'_0[iDC ...] ==
+  (D-3) * C_A interpolated from D=4..9 : D - 1   == D-1      : True
+  (D-3) * C_C interpolated from D=4..9 : 2*D - 4   == 2(D-2)   : True
+  (63) C_A = (D-1)/(D-3), C_C = 2(D-2)/(D-3) reproduced          : True
+== homogeneity on explicit functions (D = 4 coordinates) ==
+  A(y) + k ln(aa')  : d'_i F + d_i F = 0 : True    d_i d'_j F symmetric in i,j : True
+  iDcf = G(Dx^2)    : d'_i F + d_i F = 0 : True    d_i d'_j F symmetric in i,j : True

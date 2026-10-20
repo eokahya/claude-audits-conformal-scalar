@@ -1,0 +1,25 @@
+== (A) general self-adjoint combination of the six structures ==
+  equations: 6  solution: {c5: 2*c2*(D - 2), c6: -(D - 2)*(D*c2 - 2*c2 - c3)}
+  i.e. T3a = 2(D-2) T2a,  T3b = (D-2) T2b - (D-2)^2 T2a;  H^4a^2 and H^2 nabla^2 are free
+  check: H^2 [a^2 Box + (D-2) H a d0] equals the flat H^2 d^2 (d^2 = -d0^2 + nabla^2): True
+  H^3 a d0 alone symmetric? False    H^2 a^2 Box alone symmetric? False
+== (B) printed Tables II-III rows: (T3a - 2(D-2)T2a, T3b - (D-2)T2b + (D-2)^2 T2a) ==
+  alpha   (0, 0)
+  beta1   (0, 0)
+  beta2   (0, 0)
+  gamma1  (0, 0)
+  gamma2  (0, 12*(D - 4)*(D + 2)/((D - 2)*(D + 1)))
+  Total   (0, 12*(D - 4)*(D + 2)/((D - 2)*(D + 1)))
+  direct self-adjointness test, printed gamma2 row (cols II-III): False
+  direct self-adjointness test, printed Total (cols II-III): False
+== (C) derived rows ==
+  alpha   (0, 0)  direct: True
+  beta1   (0, 0)  direct: True
+  beta2   (0, 0)  direct: True
+  gamma1  (0, 0)  direct: True
+  gamma2  (0, 0)  direct: True
+  Total   (0, 0)  direct: True
+== (D) (123) at D=4: H^2 sector  -i kappa^2 d2 H^2 a^2 Box + c_d0 i kappa^2 H^3 a d0  (units 1/16pi^2) ==
+  printed (123): +9/40                     symmetric: False
+  printed magnitude, (91) sign: -9/40      symmetric: False
+  derived: -7/40                           symmetric: True

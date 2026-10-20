@@ -1,0 +1,405 @@
+% T32: Paper C -- nonlocal late-time correction (56), physical mode function (58), MMC comparison (59),
+%      Erratum items 2 and 5.  Sequential pass (corrected inputs from the ledger).
+\providecommand{\Ttwth}{\vartheta}
+\providecommand{\TtwQ}{\mathcal{Q}}
+\providecommand{\TtwR}{\mathcal{R}}
+\providecommand{\Ttwu}{\tilde u}
+\providecommand{\TtwS}{S_{\rm tot}}
+
+\section{T32: Paper C: nonlocal late-time correction (56), physical mode function (58), MMC comparison (59) (Erratum items 2 and 5)}
+\label{sec:T32}
+
+\begin{resultbox}[Summary of findings (T32, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item \textbf{Step check with the printed inputs} \tD\tC. With $M^2=i(-iM^2)$, the Schwinger--Keldysh (SK) sign reversal and \eqC{54}, the right-hand side of \eqC{27} is the weighted sum of the caption quantities of Tables VIII--X, i.e.\ of the paper's own \eqC{55} (ratio $+1$): $\TtwR=\frac{\Ttwu_0H^4}{(4\pi)^2}[A\,a\ln a+B\,a]$, $A=-\frac{1201}{40}$, $B=\frac{42827}{240}$. With \eqC{28} and \eqC{31} the bracket of \eqC{56} is reproduced exactly, but the outer sign is $+$, not the printed $-$. Of 108 convention combinations only one reproduces (56), and it needs the reversed sign. \textbf{New error T32-1} (\eqE{6} repeats it: erratum-wrong).
+\item \textbf{\eqC{58}} is a correct transcription of (56) ($u=\Ttwu/a$, $\kappa^2=16\pi G$) and inherits T32-1. Its local term lacks the factor $1/\pi$ (\textbf{new typo T32-2}, repeated in \eqE{7}).
+\item \textbf{Inherited in this step} (not counted again): the operator of (27) (T29-1) and the rule (31) (T29-2); the Totals of Tables VIII--X (T31-2 to T31-6, and the input-table errors T09-2/T08-1/T12, T24, T26); the undocumented weights (T31-8); the local term of (44) (T29-3).
+\item \textbf{Corrected inputs} \tD\tC. The corrected Totals of VIII$'$--X$'$ vanish in the paper's format (T31). Recomputed here from T30's key integrals: the complete late-time source of the corrected nonlocal tables has no $a\ln a$, $a$, $\ln^2a$ or $\ln a$ term. It is a representation-dependent constant plus $\order{a^{-2}}$. Paired with the local $d_3$, Paper~A's hidden term and the 4-point term, the regulated constant source is $\frac23$ (units $\Ttwu_0H^4/(4\pi)^2$, $c_3=0$), independent of the bookkeeping.
+\item \textbf{Corrected result} (within \eqC{54}, derived operator):
+$\Ttwu\to\frac1{\sqrt{2k}}\{1+\kappa^2H^2[c_3+\frac{2}{3(4\pi)^2}]\ln a+\order{\kappa^2H^2}\}$ and
+$u_{\rm CC}\to\frac1{\sqrt{2k}}\{\frac1a+\frac{GH^2}\pi(16\pi^2c_3+\frac23)\frac{\ln a}a+\order{\frac{GH^2}a}\}$.
+Here $c_3$ is the finite coefficient of $\Delta\mathcal L_3$ in \eqC{10} ($d_3$ has no pole). This is a de Sitter-invariant mass shift $\delta m^2=-\kappa^2H^4[c_3+\frac2{3(4\pi)^2}]$. For $c_3=0$ it gives $\frac{2GH^2}{3\pi}\ln a$ in $\Ttwu/\Ttwu_0$; under the condition of no induced mass it vanishes. The nonlocal $a\ln a$ and $a$ terms of (56), (58) do not exist, and $u_{\rm CC}$ has no secular growth.
+\item \textbf{\eqC{59}}: the leading $H/k$ is confirmed. By the prior result E1 the remainder is a non-growing $\frac Hk\order{GH^2}$, not $\order{G^2H^4}$ (\textbf{new typo T32-4}).
+\item \textbf{Erratum.} (E6) and (E7) are identical to v3 (56) and (58). The reason given for item~2 (the new $d_i$) is wrong, since the $d_i$ cancel against $c_i=-d_i+\Delta c_i$ (\textbf{T32-3}, erratum-wrong); the change is consistent with item~3. Item~5 is present in v3.
+\item \textbf{Claims.} With the printed inputs, dominance of the nonlocal term and growth are consistent with (56), (58). The Discussion's breakdown criterion ``$\ln a$ overcomes $GH^2$'' contradicts the paper's own (58), where one loop/tree $\propto GH^2a\ln a$ (\textbf{T32-5}, statement level). With the corrected inputs the claims of secular growth and of a breakdown of perturbation theory are refuted (inherited). The MMC claim is confirmed.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and notation}
+\label{sec:T32:goal}
+
+\paragraph{Goal.} Go from the Totals of the result Tables VIII--X to the late-time mode function, in the rescaled frame \eqC{56} and in the physical frame \eqC{57}--\eqC{58}. Compare with the MMC statement \eqC{59}, with Erratum items 2 and 5, and with the claims of the abstract, the Introduction and the Discussion. In this sequential pass the step is first checked with the printed inputs, then redone with our corrected inputs.
+
+\paragraph{Targets \tP{} (never used as input).} Read from 150--400\,dpi renders of arXiv:1708.01831v3 (stamp 10~Jul~2018), pp.~1, 8, and of Erratum PRD~98, 029903(E), pp.~1--2:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \eqC{56}: $\displaystyle\Ttwu_{\rm nonlocal}=\Ttwu_0+\kappa^2\Ttwu_{\rm 1nonlocal}+\order{\kappa^4}\sim\frac1{\sqrt{2k}}\Big\{1-\frac{\kappa^2H^2}{\pi^2}\Big[-\frac{3603}{2^9\cdot15}a\ln a+\frac{50033}{2^{10}\cdot15}a\Big]\Big\}$.
+\item \eqC{57}: $\phi=\tilde\phi/a$, $u=\Ttwu/a$.
+\item \eqC{58}: $\displaystyle u_{\rm CC}\sim\frac1{\sqrt{2k}}\Big\{\frac1a+GH^2\Big[\frac{3603}{2^5\cdot15\pi}\ln a-\frac{50033}{2^6\cdot15\pi}-\big(\Delta c_4-\tfrac34\big)\frac{\ln a}{a}\Big]+\order{G^2H^4}\Big\}$.
+\item \eqC{59}: $u_{\rm MMC}\sim\frac1{\sqrt{2k}}\big\{\frac Hk+\order{G^2H^4}\big\}$.
+\item \eqE{6}, \eqE{7}; the reason given for Erratum item~2; Erratum item~5.
+\item The claims: abstract (p.~1); after (56) and after (58) (p.~8); Discussion (p.~8).
+\end{itemize}
+
+\paragraph{Printed inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item The Totals of Tables VIII, IX and X (pp.~14--15), in units of $\Ttwu(0,k)\,H^4/(4\pi)^2$: $a[-\frac{\ln a}{40}+\frac9{80}]$, $a[-\frac23\ln a+\frac{51}2]$, $a[-352\ln a+1834]$. Common caption ($(4\pi)^4$, Erratum item~4):
+\[
+-\frac{\Ttwu(0,k)}{a^2}\,\frac{iH^8}{(4\pi)^4}\int d^4x'\,(\text{Ext.\ opr})\times\Big[f\big(\tfrac{y_{++}}4\big)-f\big(\tfrac{y_{+-}}4\big)\Big].
+\]
+\item \eqC{26}, \eqC{27} with the operator $\partial_t^2+3H\partial_t+k^2/a^2$ and the right-hand side
+\[
+-\frac1{a^2}\int_{\eta_i}^0d\eta'\,\Ttwu_0(\eta',k)\int d^3x'\,\mathcal M_1^2(x;x')\,e^{i\vec k\cdot(\vec x\,'-\vec x)};
+\]
+the rules \eqC{28}--\eqC{33}.
+\item \eqC{44}: $\Ttwu_{\rm local}\sim\frac1{\sqrt{2k}}\{1-\frac{\kappa^2H^2}{2^4\pi^2}(\Delta c_4-\frac34)\ln a\}$; \eqC{57}; \eqC{3}: $\kappa^2=16\pi G$; \eqC{7} with $\Omega=a$.
+\item \eqC{9}, \eqC{19}--\eqC{21}, \eqC{43}, \eqC{49}, \eqC{54}, \eqC{55}, \eqC{E2} (structure of the source); the Appendix-A sentence (= Erratum item~3).
+\item The prior result E1 of the audit of KW07/KW08 (\texttt{claude-audits-quantum-gravity}, Ch.~9): for the MMC scalar, with the corrected self-mass and without (II.44),
+\begin{equation}
+\Phi=u+\kappa^2\Phi_1\ \xrightarrow{a\to\infty}\ u(0,k)\Big\{1+\frac{\kappa^2H^2}{16\pi^2}\Big[\tilde C+\order{\frac{\ln a}{a^2}}\Big]\Big\},\qquad u=\frac{H(1+ik\eta)}{\sqrt{2k^3}}\,e^{-ik\eta},
+\label{eq:T32:E1}
+\end{equation}
+with $\tilde C$ a constant not fixed by the late-time analysis (field-strength term).
+\end{itemize}
+For consistency checks only: the printed rows 5--8 of Tables VIII--X and Tables V, VII (owners T31, T30).
+
+\paragraph{Corrected inputs (sequential pass) \tP\tD.} The ledger entries that change T32's inputs, and the corrected outputs used:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{Operator and rules} (T29-1, T29-2; T29 outputs (2), (3)): $[\partial_t^2+H\partial_t+k^2/a^2]\Ttwu_1=-a^{-2}\int\cdots$ (friction $c=1$); $a\to\frac a{2H^2}$, $1\to\frac{\ln a}{H^2}$, $a\ln a\to\frac{a\ln a}{2H^2}-\frac{3a}{4H^2}$.
+\item \textbf{Local source} (T29-3; T29 output (4); T28 (43$'$)): per $\Ttwu_0$, $Q=H^4(\Delta c_3+\frac2{(4\pi)^2})+\frac{k^2H^2}{a^2}(8\Delta c_1-\Delta c_4)$; $\Delta c_2$ drops out. There is no $9/40$ term and no $\ln(aa')$ term (T11-4, T13-7b, T15-3, T23-4).
+\item \textbf{Key integrals and entry rule} (T30 outputs (1)--(3); T30-5, T30-6): $S_K[f]$ exact through $a^{-2}$; entry $=\nu\,c\,a^{p-2}\Dop^NS_K[f]$, $\Dop=-(a^2\partial_a^2+4a\partial_a)$; the $1/x^2$ pair rule; $\nabla^2$ rows vanish under \eqC{54}.
+\item \textbf{Corrected nonlocal tables}: C Table I$'=0$ (T08-1, T12); C Table II$'$ = T24's Table VI$'$ (rep.~R and canonical); C Table III$'$ = T26's Table X$'$ (canonical, R3, R2), weight $\nu=\frac1{12}$ ($\kappa\tilde\kappa$, T18-1, T28-5).
+\item \textbf{Corrected Totals, late-time constants, pairing} (T31 outputs (2)--(5)): VIII$'$ = IX$'$ = X$'$ = 0 in the paper's format; constants $-\frac{265}6$, $\frac52$, $0$, $0$, $\frac{797}{72}$; local $d_3$ shares (T23, T25, T11) and Paper~A's hidden $h_3$.
+\item $d_3$ has no pole (T28 output (2): $[0;\frac{803}{20};0]$); the conformal 4-point term is $2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4$ (T03).
+\end{itemize}
+
+\paragraph{Assumption \tA.} \eqC{54} is taken as given; its validity is T33's subject. T30 (4) showed that the first $k/H$ correction to (54) also gives no growing term for the corrected source.
+
+\paragraph{Notation.} $L\equiv\ln a$; $\Ttwth\equiv a\partial_a$, so $\partial_t=H\Ttwth$; $c$ = friction coefficient in $\partial_t^2+cH\partial_t$; $\Ttwu_0\equiv\Ttwu_0(0,k)=1/\sqrt{2k}$; $\lambda=\frac{\ln x}x$, $\omega=\frac1x$; $\nu_T$ = weight of a table in $\kappa^2$ units. For the growing terms we write
+\begin{equation}
+\kappa^2\Ttwu_1=s\,\frac{\kappa^2H^2}{\pi^2}\,\big[b_1\,aL+b_2\,a\big]\Ttwu_0 ,
+\label{eq:T32:bdef}
+\end{equation}
+so the printed (56) is $s=-1$, $b_1=-\frac{3603}{2^9\cdot15}$, $b_2=\frac{50033}{2^{10}\cdot15}$.
+
+% ===================================================================
+\subsection{Step check with the printed inputs}
+\label{sec:T32:step}
+
+\paragraph{From $-iM^2$ to the source of (27)} \tD\tC. By \eqC{9} and \eqC{19}, $M^2$ enters the effective equation with a minus sign, and $-iM^2_{++}$ is the in-out $-iM^2$ of \eqC{43}. Its nonlocal part is
+\begin{equation}
+-iM^2_{++}\big|_{\rm nl}=\Tab(y_{++}),\qquad
+\Tab(y)=\sum_{T={\rm I,II,III}}\kappa_T^2\frac{H^4}{(4\pi)^4}\sum_{\rm rows}c_{\rm row}\,a^pa'^KH^4\Big(\frac\square{H^2}\Big)^Nf_{\rm row}\big(\tfrac y4\big),
+\label{eq:T32:T}
+\end{equation}
+with $\kappa_{\rm I}^2=\tilde\kappa^2$, $\kappa_{\rm II}^2=\kappa^2$, $\kappa_{\rm III}^2=\tilde{\tilde\kappa}^2$ and $p+K=6$. A vertex on the minus branch carries the opposite sign, and the $+-$ diagram has no $\delta$ terms (T29-4). Hence
+\begin{equation}
+M^2_{\rm ret}\big|_{\rm nl}=M^2_{++}+M^2_{+-}=i\big[\Tab(y_{++})-\Tab(y_{+-})\big].
+\label{eq:T32:Mret}
+\end{equation}
+Only this combination makes the kernel real: inside the past light cone $\ln x_{++}-\ln x_{+-}=2\pi i$ by \eqC{49}, so $i[\ln x_{++}-\ln x_{+-}]=-2\pi$, whereas $i[\ln x_{++}+\ln x_{+-}]$ is imaginary (\texttt{check\_sign\_chain.py} (c)). Stripping $\kappa^2$ by \eqC{21} and using \eqC{54},
+\begin{equation}
+\TtwR\equiv-\frac{\Ttwu_0}{a^2}\int_{\eta_i}^0\!d\eta'\!\int\!d^3x'\,\mathcal M_1^2
+=-\Ttwu_0\,\frac{iH^8a^{4-K}}{(4\pi)^4}\sum_T\nu_T\,c_{\rm row}\Big(\frac\square{H^2}\Big)^N\!\int d\eta'a'^K\!\!\int d^3x'\Big[f\big(\tfrac{y_{++}}4\big)-f\big(\tfrac{y_{+-}}4\big)\Big],
+\label{eq:T32:RQ}
+\end{equation}
+$\nu_T=\kappa_T^2/\kappa^2$. Per row this is exactly the paper's \eqC{55} and the caption quantity $\TtwQ$ of Tables VIII--X (ratio $+1$, \texttt{check\_sign\_chain.py} (a)). With the header of Tables IV--VII, $\int d^4x'\,a'^K\Delta f=\frac{16\pi^2i}{H^4}S_K[f]$, so
+\begin{equation}
+\TtwQ=+\frac{\Ttwu_0H^4}{(4\pi)^2}\,a^{p-2}\Dop^NS_K[f],\qquad \Dop=\frac\square{H^2}\Big|_{k=0}=-(a^2\partial_a^2+4a\partial_a).
+\label{eq:T32:QS}
+\end{equation}
+The paper's worked example \eqC{E2} computes the entry in exactly this way and gives the printed Table~IX row~5, $a[\frac43\ln a-6]$ (\texttt{check\_sign\_chain.py} (d)). T31 reproduced the printed rows 5, 6, 8 of VIII and IX and rows 5, 6 of X with the same rule. So the printed entries and Totals carry the sign of the right-hand side of (27).
+
+\paragraph{Weights} \tD. The ratios of rows 5 (same operator) show that the Table~VIII entries contain $\frac1{144}$ and the Table~X entries do not contain $\frac1{12}$ (\texttt{check\_totals\_inputs.py} (ii)). The weights to apply to the printed Totals are $(w_{\rm VIII},w_{\rm IX},w_{\rm X})=(1,1,\frac1{12})$. This undocumented convention is T31-8 (inherited). The correct weights are $\nu=(-\frac1{36},1,\frac1{12})$ (T04-1, T11-5, T28-5); the Table~I weight is moot because Table~I$'=0$.
+
+\paragraph{Combined source} \tD.
+\begin{equation}
+\TtwR=\frac{\Ttwu_0H^4}{(4\pi)^2}\big[A\,aL+B\,a\big],\qquad
+A=-\frac1{40}-\frac23-\frac{352}{12}=-\frac{1201}{40},\qquad
+B=\frac9{80}+\frac{51}2+\frac{1834}{12}=\frac{42827}{240}.
+\label{eq:T32:AB}
+\end{equation}
+
+\paragraph{Operator and rules (inherited)} \tD\tC. With $\partial_\eta=a\partial_t$, $(-\partial_\eta^2-k^2)=-a^2[\partial_t^2+H\partial_t+k^2/a^2]$, so the friction of (27) is $H$, not $3H$ (T29-1). The printed operator is KW08's (II.29) MMC operator; it does not annihilate $\Ttwu_0$, and it fails the exactly solvable mass-shift test (\texttt{check\_operator.py}). With $\partial_t^2+cH\partial_t=H^2(\Ttwth^2+c\Ttwth)$ the source $a(p_1L+p_0)$ has the particular solution $\frac a{H^2}(q_1L+q_0)$ with
+\begin{equation}
+q_1=\frac{p_1}{1+c},\qquad q_0=\frac1{1+c}\Big[p_0-\frac{2+c}{1+c}\,p_1\Big].
+\label{eq:T32:q}
+\end{equation}
+For $c=3$, \eqC{28} is right and \eqC{31} misses its source by $+\frac a4$; the correct rule is $aL\to\frac{aL}{4H^2}-\frac{5a}{16H^2}$ (T29-2; \texttt{check\_rules.py}, \texttt{check\_ode\_numeric.py}).
+
+\paragraph{\eqC{56} from the printed inputs} \tD. Insert \eqref{eq:T32:AB} into (27) and use the paper's \eqC{28} and \eqC{31}:
+\[
+\Ttwu_1=\frac{H^4\Ttwu_0}{16\pi^2}\cdot\frac1{4H^2}\big[A(aL-a)+B\,a\big]=\frac{H^2\Ttwu_0}{64\pi^2}\big[A\,aL+(B-A)\,a\big],\qquad B-A=\frac{50033}{240}.
+\]
+With $\frac A{64}=-\frac{1201}{2560}=-\frac{3603}{2^9\cdot15}$ and $\frac{B-A}{64}=\frac{50033}{2^{10}\cdot15}$, the printed inputs and the paper's rules give
+\begin{equation*}
+\Ttwu_{\rm nonlocal}=\Ttwu_0+\kappa^2\Ttwu_{\rm 1nonlocal}\sim\frac1{\sqrt{2k}}\Big\{1\;\boldsymbol{+}\;\frac{\kappa^2H^2}{\pi^2}\Big[-\frac{3603}{2^9\cdot15}\,a\ln a+\frac{50033}{2^{10}\cdot15}\,a\Big]\Big\}.
+\tag{C.56$'$}
+\end{equation*}
+The bracket is exactly the printed one; the outer sign is $+$, whereas \eqC{56} and \eqE{6} print $-$. \texttt{check\_56\_58.py} scans 108 combinations (input Totals P/R/D, six weight sets, three operator/rule schemes, $s=\pm1$). Exactly one reproduces (56), and also the nonlocal part of (58): printed Totals, weights $(1,1,\frac1{12})$, $c=3$ with the printed (31), and $s=-1$. Since \eqC{27}, \eqC{54}, \eqC{55}, the captions and \eqC{E2} all carry the sign of the right-hand side, the sign is lost in the last step, ``summing the results of Tables VIII, IX and X \ldots and using (28) and (31)''. This is \textbf{T32-1}.
+
+\begin{notebox}[KW07's sign issue S1 and the sign of (56)]
+The sequential pass computed every kernel in the definition sign (T01 (4)). The printed Tables VI and X of Paper~B, copied as C Tables II and III, follow the table conventions $+\kappa^2$ and $+\kappa\tilde\kappa$, i.e.\ the definition sign, apart from content errors (T16-6, T20-1, T24, T26). C Table~I carries $+\tilde\kappa^2$ instead of $-4\tilde\kappa^2$ (T04-1, T11-5), but its correct content is zero. So KW07's overall-sign issue did not propagate into C's printed Tables II and III, and T32-1 is a sign error relative to definition-sign inputs. With the corrected inputs the bracket vanishes (Sec.~\ref{sec:T32:corr}), so the sign multiplies nothing.
+\end{notebox}
+
+\paragraph{Inherited changes of the coefficients} \tD\tC. With the exact solution of the printed operator the $a$ coefficient would be $\frac{103669}{2^{11}\cdot15}$ (T29-2). With the derived operator ($c=1$), the printed Totals give $[-\frac{3603}{2^8\cdot15}aL+\frac{13409}{2^7\cdot15}a]$ (T29-1, T29-2). With T31's Totals recomputed from the printed tables (IX $\frac{11}2a$, X $192a$ raw, VIII unchanged) and $c=1$: $b_1=-\frac1{1280}$, $b_2=\frac{433}{640}$. Table~\ref{tab:T32:decomp} gives the complete decomposition.
+
+\paragraph{\eqC{57} and \eqC{58}} \tD. \eqC{7} with $\Omega=a$ at $D=4$ gives $\tilde\phi=a\phi$, hence $\phi=\tilde\phi/a$ and $u=\Ttwu/a$: (57) is confirmed. Dividing (C.56$'$) by $a$ and using $\frac{\kappa^2H^2}{\pi^2}=\frac{16GH^2}\pi$ gives $16\cdot\frac{3603}{2^9\cdot15}=\frac{3603}{2^5\cdot15}$ and $16\cdot\frac{50033}{2^{10}\cdot15}=\frac{50033}{2^6\cdot15}$. Starting from the printed (56), the same steps give exactly the printed nonlocal coefficients of (58) (\texttt{check\_56\_58.py}): (58) is a correct transcription and inherits T32-1. The local term follows from \eqC{44}$/a$:
+\[
+-\frac{\kappa^2H^2}{16\pi^2}\Big(\Delta c_4-\frac34\Big)\frac{\ln a}{a}=-\frac{GH^2}{\pi}\Big(\Delta c_4-\frac34\Big)\frac{\ln a}{a}.
+\]
+\eqC{58} and \eqE{7} print it without the $1/\pi$ (\textbf{T32-2}). From the printed inputs, with the paper's rules,
+\begin{equation*}
+u_{\rm CC}\sim\frac1{\sqrt{2k}}\Big\{\frac1a+GH^2\Big[-\frac{3603}{2^5\cdot15\pi}\ln a+\frac{50033}{2^6\cdot15\pi}-\frac1\pi\Big(\Delta c_4-\frac34\Big)\frac{\ln a}a\Big]+\order{G^2H^4}\Big\}.
+\tag{C.58$'$}
+\end{equation*}
+The content of (44) itself ($\Delta c_4$ instead of $\Delta c_3$, the constant $-\frac34$) is T29-3 and is not counted here.
+
+\paragraph{\eqC{59}} \tD\tC. The MMC tree mode of \eqref{eq:T32:E1} tends to $u(0,k)=\frac H{\sqrt{2k^3}}=\frac1{\sqrt{2k}}\frac Hk$, which confirms the leading term. With $\kappa^2=16\pi G$, E1 gives
+\[
+u_{\rm MMC}\ \xrightarrow{a\to\infty}\ \frac1{\sqrt{2k}}\,\frac Hk\Big\{1+\frac{GH^2}{\pi}\,\tilde C+\order{\frac{GH^2\ln a}{a^2}}\Big\}.
+\]
+The one-loop correction is a constant of order $GH^2$ plus falling terms: there is no secular growth, which confirms the statement that the MMC mode receives no significant correction. The printed remainder $\order{G^2H^4}$ omits the non-growing $\order{GH^2}$ constant (\textbf{T32-4}, wording; \texttt{check\_mmc\_59.py}).
+
+\paragraph{Claims relative to the printed result} \tD\tC (\texttt{check\_claims.py}).
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt,label=(\alph*)]
+\item \emph{After (56): $\Ttwu_{\rm 1nonlocal}\propto a\ln a$ dominates the local $\ln a$ of (44), so $\Delta c_4$ is negligible.} Consistent with (56): the ratio grows like $a$ ($5.5\times10^3$ at 10 e-folds for $\Delta c_4=10$).
+\item \emph{Abstract and after (58): secular growth $\propto\ln a$ in $u_{\rm CC}$, while the tree mode redshifts.} Consistent with (58).
+\item \emph{Discussion: ``even though the loop counting parameter $GH^2$ is extremely small, the secular factor $\ln(a)$ would grow and eventually overcome it, then perturbation theory would break down''.} By the paper's own (58), the ratio of the one-loop term to the tree term $1/a$ is $GH^2a(c_1\ln a-c_2)$, not $GH^2\ln a$. It reaches 1 after $N_*=19.6$ ($GH^2=10^{-10}$) or $23.9$ ($10^{-12}$) e-folds, not after $N\sim1/(GH^2)$. This is \textbf{T32-5} (statement level).
+\item \emph{Introduction and Discussion: gravitons induce no significant one-loop correction to the MMC mode functions [22,23].} Confirmed by E1.
+\end{enumerate}
+
+% ===================================================================
+\subsection{Derivation with the corrected inputs}
+\label{sec:T32:corr}
+
+\paragraph{Nonlocal source} \tD\tC. The corrected Totals of VIII$'$--X$'$ vanish in the paper's format (T31 (2)): within \eqC{54} the corrected nonlocal kernel has no $a\ln a$ or $a$ source. Since the paper sets every term below $a$ to zero, we need the complete late-time source. It was recomputed here, independently of T31's engine, from T30's $S_K$ and the entry rule \eqref{eq:T32:QS} (\texttt{check\_corrected.py}, part 1). The $\order{a^0}$ part is exact with $S_K$ through $a^{-2}$. Results, $\nu$ included, in units $\Ttwu_0H^4/(4\pi)^2$:
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+corrected table (representation) & growing terms ($a\ln a$, $a$, $\ln^2a$, $\ln a$) & constant & T31 (3)\\
+\midrule
+C Table II$'$ (kinetic), rep.~R & none & $-\frac{265}6$ & $-\frac{265}6$\\
+C Table II$'$ (kinetic), canonical & none & $\frac52$ & $\frac52$\\
+C Table III$'$ (cross), canonical & none & $0$ & $0$\\
+C Table III$'$ (cross), R3 & none & $0$ & $0$\\
+C Table III$'$ (cross), R2 & none & $\frac{797}{72}$ & $\frac{797}{72}$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The rows 5--8 reproduce T31's corrected rows; e.g.\ rep.~R gives $a[\frac43L-6]$, $a[-\frac{17}3L+\frac{70}3]$, $a[\frac{22}3L-\frac{131}6]$, $a[-3L+\frac92]$, whose $a\ln a$ and $a$ parts sum to zero. The constants depend on the representation, because contact terms under (54) can only shift the $H^4a^2\delta^4$ direction (T31). Only the combination with the local terms is meaningful.
+
+\paragraph{Pairing with the local terms} \tD\tC. Under \eqC{54} only $H^4a^2\delta^4$ acts on the constant $\Ttwu_0(0,k)$; a local $+i\kappa^2d_3\frac{H^4a^2}{16\pi^2}\delta^4$ (B/C sign) gives the source $+d_3$. With the local $d_3$ shares of T23, T25, T11 and Paper~A's hidden term (T31 (4)):
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+sector & bookkeeping & local $d_3$ & table constant & sum\\
+\midrule
+kinetic & (L) with rep.~R & $\frac{265}6$ & $-\frac{265}6$ (recomputed) & $0$\\
+cross & R2 & $-\frac{917}{72}$ & $\frac{797}{72}$ (recomputed) & $-\frac53$\\
+cross & R3 = canonical & $-\frac53$ & $0$ (recomputed) & $-\frac53$\\
+Paper A & V5 & $-\frac{47}{20}$ & $h_3=\frac{161}{60}$ & $\frac13$\\
+Paper A & V5b & $\frac{337}{180}$ & $h_3=-\frac{277}{180}$ & $\frac13$\\
+4-point & -- & $2$ & -- & $2$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The sums do not depend on the bookkeeping. Without a finite $c_3$ the regulated constant source is
+\begin{equation}
+\TtwS\big|_{c_3=0}=0-\frac53+\frac13+2=\frac23\qquad\Big(\text{units }\frac{\Ttwu_0H^4}{(4\pi)^2}\Big).
+\label{eq:T32:reg}
+\end{equation}
+The kinetic sum vanishes exactly by the shift symmetry of the kinetic vertices (T23 (6)); the nonzero contributions come from the undifferentiated (conformal) couplings. The counterterm vertex adds $+i\kappa^2c_3H^4a^2\delta^4$ (vertices added, T10 (1)), so
+\begin{equation}
+\TtwS=(4\pi)^2c_3+\frac23=(4\pi)^2\Delta c_3-\frac{2369}{60},
+\label{eq:T32:Stot}
+\end{equation}
+where the second form uses T28's bookkeeping, $c_3=-d_3+\Delta c_3$ with $d_3=\frac{803}{20}$ ($=\frac{265}6-\frac53-\frac{47}{20}$). Since $d_3$ has no pole, $c_3$ itself is a finite, freely chosen coefficient. The other local structures give only falling sources: $\frac{k^2H^2}{a^2}(8\Delta c_1-\Delta c_4)$ (T29 (4)), and $\Delta c_2$ drops out.
+
+\paragraph{Corrected late-time solution} \tD\tC. With the derived operator a constant source $S$ gives $S\ln a/H^2$, and $a^{-2}$ sources fall. Hence $\Ttwu_1\to\Ttwu_0\frac{H^2}{(4\pi)^2}\TtwS\ln a+\text{const}+\order{a^{-2}}$. The mpmath integration of $u''+u'+\khat^2e^{-2N}u=S_0+s_2e^{-2N}$ confirms that $u-S_0N$ tends to a constant for $\khat=0,1$ (\texttt{check\_corrected.py}, part 4).
+
+\begin{resultbox}[Corrected (56$'$), (44$'$)+(56$'$), (58$'$), within \eqC{54}]
+Nonlocal part alone: no $a\ln a$ and no $a$ term. Its constant source $c_{\rm kin}+c_{\rm cross}$ is representation dependent ($-\frac{265}6$ with T28's pairing, $\frac52$ for canonical/canonical), so the split into (44) and (56) has no meaning. Only the sum does:
+\begin{equation*}
+\Ttwu=\Ttwu_0+\kappa^2\Ttwu_1\ \longrightarrow\ \frac1{\sqrt{2k}}\Big\{1+\frac{\kappa^2H^2}{2^4\pi^2}\Big(16\pi^2c_3+\frac23\Big)\ln a+\order{\kappa^2H^2}\Big\}+\text{falling terms},
+\tag{C.56$''$}
+\end{equation*}
+\begin{equation*}
+u_{\rm CC}\ \longrightarrow\ \frac1{\sqrt{2k}}\Big\{\frac1a+\frac{GH^2}{\pi}\Big(16\pi^2c_3+\frac23\Big)\frac{\ln a}{a}+\order{\frac{GH^2}a}\Big\}.
+\tag{C.58$''$}
+\end{equation*}
+In T28's bookkeeping, $16\pi^2c_3+\frac23=16\pi^2\Delta c_3-\frac{2369}{60}$. The $\ln a$ is exactly the expansion of a de Sitter-invariant mass shift,
+$\delta m^2=-\kappa^2H^4[c_3+\frac2{3(4\pi)^2}]$: $\Ttwu\propto a^{\nu-1/2}$, $\nu=\sqrt{\frac14+\kappa^2H^2[c_3+\frac2{3(4\pi)^2}]}$.
+\begin{itemize}[leftmargin=12pt,itemsep=0pt]
+\item $c_3=0$ (no mass counterterm; allowed, since $d_3$ has no pole): $\Ttwu/\Ttwu_0=1+\frac{2GH^2}{3\pi}\ln a$, $\delta m^2=-\frac{2GH^4}{3\pi}$.
+\item Condition of no induced mass, $c_3=-\frac1{24\pi^2}$: no $\ln a$ at all.
+\end{itemize}
+The one-loop $u_{\rm CC}$ redshifts with the tree mode (up to the logarithm): there is no secular growth of $u_{\rm CC}$.
+\end{resultbox}
+
+\paragraph{Comparison with the MMC scalar, corrected} \tD. E1 gives $u_{\rm MMC}\to\frac1{\sqrt{2k}}\frac Hk\{1+\order{GH^2}\}$ with a constant $\order{GH^2}$ term. For the CC scalar the only additional late-time effect is the $\ln a$ of the mass shift. It is allowed because the CC scalar admits the counterterm $H^4\sqrt{-g}\,\phi^2$, which shift symmetry forbids for the MMC scalar. The contrast drawn in the paper (``the one corrected mode functions gain a secular growth effect'', unlike the MMC case) reduces to this counterterm-dependent mass renormalization.
+
+\paragraph{Claims with the corrected inputs} \tD.
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt,label=(\alph*)]
+\item \emph{After (56).} Refuted: $\Ttwu_{\rm 1nonlocal}$ has no $a\ln a$ term. The nonlocal constant source has the same form as the local $\Delta c_3$ term and cannot be separated from it. The arbitrariness (in $\Delta c_3$, not $\Delta c_4$; T29-3) is not negligible: it fixes the whole late-time correction. Inherited (T31, T29-3).
+\item \emph{Abstract and after (58).} Refuted as stated: the one-loop $u_{\rm CC}$ falls like $\ln a/a$. What remains is a relative correction $\frac{GH^2}\pi(16\pi^2c_3+\frac23)\ln a$, i.e.\ a mass shift ($\frac{2GH^2}{3\pi}\ln a$ for $c_3=0$, zero without induced mass). Inherited (Totals: T31-2 to T31-6 and the input-table errors).
+\item \emph{Discussion, physical interpretation} (``significant because the scalar is not differentiated''). The undifferentiated couplings are indeed the source of the remaining effect (the kinetic sector gives exactly 0), but the effect is a finite, counterterm-dependent mass renormalization, not a significant secular effect. Inherited.
+\item \emph{Discussion, breakdown and nonperturbative resummation.} With the corrected inputs the relative correction is $\propto GH^2\ln a$. It is the expansion of a power law $a^{\nu-1/2}$, which resums exactly; no stochastic resummation is needed. For $c_3=0$ and $GH^2=10^{-10}$ the relative correction reaches 1 only at $\ln a\approx4.7\times10^{10}$. Inherited (the growing terms that would require resummation do not exist).
+\item \emph{MMC claim.} Confirmed (E1).
+\end{enumerate}
+
+% ===================================================================
+\subsection{Erratum items 2 and 5; arXiv v3 versus the Erratum}
+\label{sec:T32:erratum}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{Versions} \tP. The arXiv v3 stamp (10~Jul~2018) coincides with the Erratum's ``received'' date. Character by character, v3 (56) $\equiv$ \eqE{6} and v3 (58) $\equiv$ \eqE{7}, including the missing $1/\pi$. The 2017 PRD print was not available; the Erratum does not quote the old (56), (58).
+\item \textbf{Item 2, the stated reason} \tD. The Erratum says that ``some numerical factors in Eqs.~(56) and (58) are affected by these changes in Eqs.~(35--39)''. This cannot be: by \eqC{40}--\eqC{41} the counterterms cancel the $d_i$ completely, finite parts included. (43) and (44) contain only $\Delta c_i$, the finite local terms and Tables I--III, and (56) is built from Tables I--III alone, through VIII--X (T28 (9)). \textbf{T32-3}. The printed (56) is reproduced only with the Table~III/X weight $\frac1{12}$ of item~3; the pre-Erratum header weight $\frac1{144}$ would give $[-\frac{1129}{23040}aL+\frac{29869}{46080}a]$ (\texttt{check\_56\_58.py}). Items~1 and 3 share one root cause, the cross multiplier $\kappa\tilde\kappa$ (T18-1, T28-1, T28-5), which plausibly explains the attribution. Without the 2017 print this cannot be confirmed.
+\item \textbf{Item 2, the values.} \eqE{6} and \eqE{7} carry T32-1 (and, in (7), T32-2). With the corrected inputs their nonlocal coefficients vanish: erratum-wrong.
+\item \textbf{Item 5} \tP. The acknowledgment of ITU-BAP project 39955 (S.B.\ and E.O.K.) is present in v3 (p.~8), with stylistic differences only. Confirmed; no physics content.
+\end{itemize}
+
+% ===================================================================
+\subsection{Comparison: printed, step from the printed inputs, corrected inputs}
+\label{sec:T32:comp}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth} r r@{}}
+\caption{Decomposition of the growing terms of \eqC{56} in the notation \eqref{eq:T32:bdef} (\texttt{derived.decomposition()}).}\label{tab:T32:decomp}\\
+\toprule
+stage & $s\cdot b_1$ & $s\cdot b_2$\\
+\midrule
+printed (56) $=$ \eqE{6} ($s=-1$) & $+\frac{1201}{2560}$ & $-\frac{50033}{15360}$\\
+step from the printed inputs, paper's rules (T32-1) & $-\frac{1201}{2560}$ & $+\frac{50033}{15360}$\\
+\quad + T31 step Totals (T31-2 to T31-6) & $-\frac1{2560}$ & $+\frac{1731}{5120}$\\
+\quad + T29 operator and rules ($c=1$; T29-1, T29-2) & $-\frac1{1280}$ & $+\frac{433}{640}$\\
+\quad + corrected input tables (T09-2/T08-1/T12, T24, T26): fully corrected & $0$ & $0$\\
+\bottomrule
+\end{longtable}}
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\caption{Printed values (v3 = Erratum) versus this task.}\label{tab:T32:comp}\\
+\toprule
+item & printed & step, printed inputs \tD & corrected inputs \tD & status\\
+\midrule
+\endfirsthead
+\toprule
+item & printed & step, printed inputs & corrected inputs & status\\
+\midrule
+\endhead
+(56) outer sign & $1-\frac{\kappa^2H^2}{\pi^2}[\ldots]$ & $1+\frac{\kappa^2H^2}{\pi^2}[\ldots]$ & bracket $=0$ & new: T32-1\\
+(56) $a\ln a$ & $-\frac{3603}{2^9\cdot15}$ & $-\frac{3603}{2^9\cdot15}$ & $0$ & inherited (T31, T29-1, input tables)\\
+(56) $a$ & $\frac{50033}{2^{10}\cdot15}$ & $\frac{50033}{2^{10}\cdot15}$ & $0$ & inherited (same, T29-2)\\
+(56) weights & implicit & $(1,1,\frac1{12})$ & $\nu=(-\frac1{36},1,\frac1{12})$ & convention T31-8; I: T04-1, T11-5 (moot)\\
+(44)+(56), $\ln a$ & $-\frac{\kappa^2H^2}{2^4\pi^2}(\Delta c_4-\frac34)$ & -- & $+\frac{\kappa^2H^2}{2^4\pi^2}(16\pi^2c_3+\frac23)$ & inherited (T29-3, T31)\\
+(57) & $\phi=\tilde\phi/a$ & same & same & confirmed\\
+(58) $\ln a$ & $+\frac{3603}{2^5\cdot15\pi}$ & $-\frac{3603}{2^5\cdot15\pi}$ & $0$ & sign T32-1; rest inherited\\
+(58) constant & $-\frac{50033}{2^6\cdot15\pi}$ & $+\frac{50033}{2^6\cdot15\pi}$ & $0$ & sign T32-1; rest inherited\\
+(58) local & $-(\Delta c_4-\frac34)\frac{\ln a}a$ & $-\frac1\pi(\Delta c_4-\frac34)\frac{\ln a}a$ & $+\frac1\pi(16\pi^2c_3+\frac23)\frac{\ln a}a$ & $1/\pi$: T32-2; rest inherited\\
+(58) vs (56) & -- & (58) $=$ (56)$/a$ & same & confirmed\\
+(59) leading & $\frac Hk$ & $\frac Hk$ & $\frac Hk$ & confirmed\\
+(59) remainder & $\order{G^2H^4}$ & $\frac Hk\order{GH^2}$, constant & same & new: T32-4\\
+(E6), (E7) & $=$ v3 (56), (58) & sign; $1/\pi$ & see (C.56$''$), (C.58$''$) & erratum-wrong (T32-1, T32-2)\\
+item 2 reason & $d_i$ affect (56), (58) & $d_i$ cancel & -- & new: T32-3\\
+item 5 & acknowledgment & in v3 & -- & confirmed\\
+claim after (56) & $a\ln a$ dominates & consistent & refuted & inherited\\
+claim: growth & secular $\ln a$ in $u_{\rm CC}$ & consistent & refuted (mass shift only) & inherited\\
+claim: breakdown & $GH^2\ln a\sim1$ & $GH^2a\ln a\sim1$, $N_*\approx20$--$24$ & resummable mass shift & new: T32-5\\
+claim: MMC & no significant correction & confirmed & confirmed & confirmed\\
+\bottomrule
+\end{longtable}}
+
+% ===================================================================
+\subsection{Inherited versus new errors}
+\label{sec:T32:newinh}
+\textbf{New in this step} (made in going from the Totals and the printed rules to (56)--(59) and to the statements):
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{T32-1}: overall sign of (56) $=$ \eqE{6}; (58) $=$ \eqE{7} inherits it. Erratum-wrong (substantive in nature); superseded after correction.
+\item \textbf{T32-2}: missing $1/\pi$ in the local term of (58) $=$ \eqE{7}. Typo.
+\item \textbf{T32-3}: Erratum item~2, the stated reason. Erratum-wrong; no numerical effect.
+\item \textbf{T32-4}: remainder $\order{G^2H^4}$ of (59). Typo (wording).
+\item \textbf{T32-5}: the Discussion's breakdown criterion contradicts the paper's own (58). Statement level, classified as a typo following the ledger convention for such items (T03-6, T10-1, T11-6, T12-1, T14-6, T18-3).
+\end{itemize}
+\textbf{Inherited} (already in the ledger; not counted again): the operator of (27) and the rule (31) (T29-1, T29-2); the local term of (44) (T29-3); the Totals of VIII--X (T31-2 to T31-6) and, through them, the input tables (VIII: the T09-2 artifact and T08-1/T12; IX: T24-1 to T24-6 and their inputs; X: T26-1, T26-2 and their inputs); the weights (T31-8; Table~I weight T04-1, T11-5); the SK rule wording (T29-4); the conventions of (55) (T30-5). With the corrected inputs all growing terms vanish, so the inherited errors account for the whole bracket of (56), and the new sign error multiplies nothing.
+
+% ===================================================================
+\subsection{Reader flags concerning T32: rulings}
+\label{sec:T32:flags}
+\begin{enumerate}[leftmargin=16pt,itemsep=2pt]
+\item \emph{(27): $3H\partial_t$ is KW08's MMC operator; (26) gives $H\partial_t$.} Confirmed (Sec.~\ref{sec:T32:step}); recorded as T29-1, inherited here.
+\item \emph{(31): residual $\propto a$.} Confirmed: the residual is $\frac a4$; T29-2, inherited.
+\item \emph{(56), overall sign.} Confirmed with the full factor chain ($M^2\to$ source, SK rule, \eqC{55}, captions, \eqC{E2}) and the unique-match scan: new error T32-1.
+\item \emph{Weight of Table X in (56).} Confirmed: VIII entries contain $\frac1{144}$, X entries lack $\frac1{12}$, and (56) needs $(1,1,\frac1{12})$. Recorded as T31-8 (convention); $\frac1{12}$ is the correct cross weight (T28-5).
+\item \emph{Totals of VIII--X versus their rows; rows versus the (E2) procedure; Table X row~1.} Confirmed by T31 (T31-1 to T31-7); inherited here. They change (56) only through the Totals (Table~\ref{tab:T32:decomp}).
+\item \emph{Table III normalization versus Paper~B.} Settled by T26-3, T27-1, T28-5: C's $\tilde{\tilde\kappa}^2$ is right; it sets the weight $\frac1{12}$ used in (56).
+\item \emph{Erratum attribution.} Confirmed: T32-3. The observation that v3's $d_1$, $d_5$ are $\frac{8(D-1)}{D-2}$ times B (166), (170) is confirmed by T28-1; the common root is T18-1.
+\item \emph{(44) not derivable.} Ruled by T29-3 (absorbable); it enters (58) only through the local term, superseded by (C.58$''$).
+\item \emph{(58), local term $1/\pi$.} Confirmed: new typo T32-2.
+\item \emph{(54) inherited from KW08; dropped pieces.} Owner T33. T30 (4) found that the first $k/H$ correction to (54) gives no growing term for the corrected source. All corrected statements here are made within (54).
+\item \emph{SK rule wording after (20); (55) conventions.} T29-4, T30-5; not T32's.
+\item \emph{(59): $\order{G^2H^4}$ omits the $\order{GH^2}$ constant.} Confirmed: T32-4 (wording).
+\item \emph{KW07 sign issue S1; physical sign of the growing term open.} Ruled: S1 did not propagate into C's printed Tables II and III (definition sign; T16-6, T20-1, T24, T26), so T32-1 is an error relative to definition-sign inputs. With the corrected inputs no growing term exists. The sign of the remaining $\ln a$ is set by $c_3$ plus the regulated $+\frac23$, computed in the definition sign.
+\end{enumerate}
+
+% ===================================================================
+\subsection{Code checks}
+\label{sec:T32:code}
+Folder \texttt{code/T32/}, \texttt{sympy} and \texttt{mpmath} only; \texttt{python3 run\_all.py} runs all scripts one after another (about 2 minutes, dominated by \texttt{check\_ode\_numeric.py}). The checks are separate from the analytic derivation.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \texttt{printed\_inputs.py}, \texttt{corrected\_inputs.py}: every printed input and target, and every corrected input with its ledger source.
+\item \texttt{derived.py}: \texttt{assemble()} (printed-type inputs), \texttt{assemble\_corrected()}, \texttt{corrected\_outputs()}, \texttt{decomposition()}.
+\item \texttt{check\_sign\_chain.py} \tC: ratio RHS(27)$/$caption $=1$; (49) and reality of the SK kernel (numerical, principal branch); (E2) reproduced.
+\item \texttt{check\_operator.py}, \texttt{check\_rules.py} and \texttt{check\_ode\_}\allowbreak\texttt{numeric.py} \tC: the operator (chain rule, tree-mode annihilation, mass-shift test), the rules (residual $\frac a4$ of (31)), and mpmath integration of the printed-input source for $c=3,1$ and of (26) in $\eta$ (relative agreement with $c=1$ to $10^{-30}$).
+\item \texttt{check\_totals\_inputs.py}, \texttt{check\_56\_58.py} \tC: weights inside the entries; the 108-combination scan (one match, $s=-1$); (E6), (E7) identical to (56), (58).
+\item \texttt{check\_mmc\_59.py}, \texttt{check\_claims.py} \tC: (59) versus E1; dominance ratios and $N_*$ for the printed inputs.
+\item \texttt{check\_corrected.py} \tC: (1) the late-time source of the corrected Tables II$'$, III$'$ in five representations from T30's $S_K$: no growing term; constants as T31. (2) The pairing sums and the regulated $\frac23$. (3) (C.56$''$), (C.58$''$) and the decomposition. (4) An ODE check of the corrected source. (5) The claims with the corrected inputs.
+\end{itemize}
+Limits: the pairing uses the local $d_3$ shares of T23, T25, T11 and $h_3$ of T31, which are not recomputed here. The constants are exact at $\order{a^0}$; lower orders are not complete with T30's expansions. Nothing here tests \eqC{54} (T33).
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T32:verdicts}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\caption{Verdicts of T32 (sequential pass).}\label{tab:T32:verd}\\
+\toprule
+target & verdict & evidence\\
+\midrule
+\endfirsthead
+\toprule
+target & verdict & evidence\\
+\midrule
+\endhead
+(56) overall sign $=$ (E6) & erratum-wrong (T32-1) & Chain (27)+(54)+(55)+captions+(E2) gives $+$; unique match needs $s=-1$; superseded after correction.\\
+(56) $a\ln a$, $a$ coefficients & inherited & Step reproduces them; corrected value 0 (T31, T29-1, T29-2, input tables).\\
+(56) weights & convention (inherited) & $(1,1,\frac1{12})$ on the printed Totals; T31-8.\\
+(57) & confirmed & (7) with $\Omega=a$, $D=4$.\\
+(58) nonlocal & inherited & Correct transcription (56)$/a$, $\kappa^2=16\pi G$; carries T32-1; corrected value 0.\\
+(58) local term & typo (T32-2) & $(44)/a$ has $GH^2/\pi$; content of (44) is T29-3.\\
+(59) leading & confirmed & $u(0,k)=\frac1{\sqrt{2k}}\frac Hk$.\\
+(59) remainder & typo (T32-4) & E1: non-growing $\order{GH^2}$ constant.\\
+(E6), (E7) & erratum-wrong & Identical to v3 (56), (58); T32-1, T32-2 and inherited errors.\\
+Erratum item 2, reason & erratum-wrong (T32-3) & $d_i$ cancel in (40)--(43); change consistent with item 3.\\
+Erratum item 5 & confirmed & Present in v3.\\
+v3 versus Erratum & confirmed & v3 contains (E6), (E7), items 3--5.\\
+Claim after (56) & consistent (printed); refuted (corrected) & Ratio $\propto a$ with printed inputs; no $a\ln a$ after correction.\\
+Claim: secular growth of $u_{\rm CC}$ & consistent (printed); refuted (corrected) & Corrected one-loop $u_{\rm CC}\propto\ln a/a$; only a counterterm-dependent mass shift.\\
+Claim: breakdown when $\ln a$ overcomes $GH^2$ & typo (T32-5, statement level) & Printed (58) implies $GH^2a\ln a\sim1$; corrected: resummable mass shift.\\
+Claim: no significant MMC correction & confirmed & E1.\\
+\bottomrule
+\end{longtable}}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T32:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item First draft (printed inputs): sign chain, operator, rules, (56), (58), (59), Erratum and claims; scripts \texttt{check\_*.py}.
+\item Sequential pass: re-rendered v3 pp.~1--8, 12--15 and the Erratum at 150\,dpi; re-read (9), (19)--(27), (34), (43)--(44), (54)--(59), (C1), (E1), (E2), the captions and Totals of VIII--X and (E6), (E7) from the images.
+\item Re-derived the factor chain from $-iM^2$ to the source by hand: $M^2=i(-iM^2)$, SK sign reversal, (54); it equals the paper's (55) and the captions. Re-checked that the printed bracket of (56) follows with the paper's rules and that the sign is lost in the last step (T32-1).
+\item Read the ledger: T29 (operator, rules, local source), T30 (key integrals, entry rule), T31 (corrected Totals, constants, pairing), T28 ($d_3$), T24 and T26 (corrected tables), T03, T08-1/T12, T04-1/T11-5, T18-1.
+\item Recomputed the late-time constants of the corrected tables independently from T30's $S_K$ (\texttt{check\_corrected.py}): agreement with T31 in all five representations.
+\item Assembled the pairing (regulated $\frac23$), the corrected (C.56$''$) and (C.58$''$), the mass-shift form, the two schemes ($c_3=0$; no induced mass) and the decomposition of the printed (56).
+\item Re-evaluated the claims with both input sets; ruled on the reader flags; classified the new errors T32-1 to T32-5.
+\end{enumerate}

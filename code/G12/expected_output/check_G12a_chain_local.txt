@@ -1,0 +1,92 @@
+A1. Mode operator (C (26) -> physical time), printed operator of C (27), physical frame
+  [ok]   -d_eta^2 - k^2 = -a^2 [d_t^2 + H d_t + k^2/a^2]  (test function)
+  [ok]   -d_eta^2 - k^2 = -a^2 [d_t^2 + H d_t + k^2/a^2]  (test function)
+  [ok]   derived operator annihilates the tree mode u0 = e^{-ik eta}/sqrt(2k)
+  [ok]   printed operator on u0: -2*I*H*k*exp(-H*t) * u0  (= -2ikH/a, ledger T29-1)
+  [ok]   [d_t^2 + H d_t + k^2/a^2](a u) = a [d_t^2 + 3H d_t + 2H^2 + k^2/a^2] u  (u = u~/a)
+
+A2. Late-time response of the local structures (unit coefficient of +i kappa^2 w S_j delta^4 in -iM~^2)
+    RHS(27) in units kappa^2 u0(0,k) H^4 (H = 1, eps = 1/a, La = ln a); u~1 in units kappa^2 u0(0,k) H^2
+    structure              w      non-falling RHS    u~1 (c=1)              u~1 (c=3)             
+    S1 = a^2 Box^2         1      0                  0                      0                     
+  [ok]   S1, w=1: non-falling part 0 (T29 (5): 0)
+    S1 = a^2 Box^2         ln(aa) 0                  0                      0                     
+  [ok]   S1, w=ln: non-falling part 0 (T29 (5): 0)
+    S2 = H^2 a^2 Box       1      0                  0                      0                     
+  [ok]   S2, w=1: non-falling part 0 (T29 (5): 0)
+    S2 = H^2 a^2 Box       ln(aa) -3                 -3*La                  -La                   
+  [ok]   S2, w=ln: non-falling part -3 (T29 (5): -3)
+    S3 = H^4 a^2           1      1                  La                     La/3                  
+  [ok]   S3, w=1: non-falling part 1 (T29 (5): 1)
+    S3 = H^4 a^2           ln(aa) 2*La               La**2 - 2*La           La**2/3 - 2*La/9      
+  [ok]   S3, w=ln: non-falling part 2*La (T29 (5): 2*La)
+    S4 = H^2 Lap           1      0                  0                      0                     
+  [ok]   S4, w=1: non-falling part 0 (T29 (5): 0)
+    S4 = H^2 Lap           ln(aa) 0                  0                      0                     
+  [ok]   S4, w=ln: non-falling part 0 (T29 (5): 0)
+    S5 = H a d0 Box        1      0                  0                      0                     
+  [ok]   S5, w=1: non-falling part 0 (T29 (5): 0)
+    S5 = H a d0 Box        ln(aa) 0                  0                      0                     
+  [ok]   S5, w=ln: non-falling part 0 (T29 (5): 0)
+    S6 = H^3 a d0          1      0                  0                      0                     
+  [ok]   S6, w=1: non-falling part 0 (T29 (5): 0)
+    S6 = H^3 a d0          ln(aa) 1                  La                     La/3                  
+  [ok]   S6, w=ln: non-falling part 1 (T29 (5): 1)
+    S7 = Lap Box           1      0                  0                      0                     
+  [ok]   S7, w=1: non-falling part 0 (T29 (5): 0)
+    S7 = Lap Box           ln(aa) 0                  0                      0                     
+  [ok]   S7, w=ln: non-falling part 0 (T29 (5): 0)
+    S8 = a^-2 Lap^2        1      0                  0                      0                     
+  [ok]   S8, w=1: non-falling part 0 (T29 (5): 0)
+    S8 = a^-2 Lap^2        ln(aa) 0                  0                      0                     
+  [ok]   S8, w=ln: non-falling part 0 (T29 (5): 0)
+    S9 = H a^-1 d0 Lap     1      0                  0                      0                     
+  [ok]   S9, w=1: non-falling part 0 (T29 (5): 0)
+    S9 = H a^-1 d0 Lap     ln(aa) 0                  0                      0                     
+  [ok]   S9, w=ln: non-falling part 0 (T29 (5): 0)
+
+A3. Corrected local source
+  [ok]   counterterm family (C (43'), V[P2] = H^2 d^2): RHS = [Dc3 + (8 Dc1 - Dc4) k^2/a^2] e^{-ik eta}  (Dc2 drops out)
+  [ok]     non-falling part: Dc3 only (ledger T29 (4))
+  [ok]   Paper A hidden local terms (V5): non-falling part h3 = 161/60; rest falls
+  [ok]   Paper A hidden local terms (V5b): non-falling part h3 = -277/180; rest falls
+  [ok]   R2 finite d7 S7 + d9 S9 (25/216, 25/54): RHS = (25/108) i k^3/a^3 e^{-ik eta} -> falls (T29 (4))
+  [ok]   printed B VI row 11 x-scheme remainder -(37/36)(S7 + 4 S9) (G09): falls
+  [ok]   printed A 9/40 S6 artifact (T11-4): falls
+  [ok]   conformal 4-point term 2 S3 (T03): constant source 2
+
+A4. Exact massive mode: coefficient of ln a for a constant source (derived operator) 
+  [ok]   nu = 1/2 reproduces u0 = e^{-ik eta}/sqrt(2k) (C (23))
+    a1 = 1.0e+3, a2 = 1.0e+6: d ln|u~|/d(m^2/H^2) per unit ln a = -0.999547729459
+  [ok]     -> -1: a source +kappa^2 d H^4 (m^2 = -kappa^2 d H^4) gives u~1 = d H^2 ln a, coefficient 1
+    a1 = 1.0e+5, a2 = 1.0e+8: d ln|u~|/d(m^2/H^2) per unit ln a = -0.999995456967
+  [ok]     -> -1: a source +kappa^2 d H^4 (m^2 = -kappa^2 d H^4) gives u~1 = d H^2 ln a, coefficient 1
+  [ok]   exponent of the non-decaying mode for operator d_t^2 + 1H d_t + m^2: -m2
+  [ok]   exponent of the non-decaying mode for operator d_t^2 + 3H d_t + m^2: -m2/3
+
+A5. Final corrected late-time result (ledger pairings; units u~0 H^4/(4pi)^2 for the source)
+    sector    booking      local d3  table (54) const     sum
+    kinetic   rep R           265/6            -265/6       0
+    kinetic   canonical        -5/2               5/2       0
+    cross     canonical        -5/3                 0    -5/3
+    cross     R3               -5/3                 0    -5/3
+    cross     R2            -917/72            797/72    -5/3
+    Paper A   V5             -47/20            161/60     1/3
+    Paper A   V5b           337/180          -277/180     1/3
+  [ok]   kinetic: booking independent sum {0}
+  [ok]   cross: booking independent sum {-5/3}
+  [ok]   Paper A: booking independent sum {1/3}
+  [ok]   kinetic sum 0 (rescaled kinetic vertex is shift symmetric in phi~)
+  [ok]   regulated constant source (c3 = 0): 0 + (-5/3) + 1/3 + 2 = 2/3
+  [ok]   T28 finite d3 (R3 + A V5 + kinetic R) = 803/20 = 803/20
+  [ok]   T28 bookkeeping: S_tot = (4pi)^2 Dc3 - 2369/60
+    u~ -> u~0(0,k) [1 + (H**2*kappa2*(16*pi**2*c3 + 2/3)/(16*pi**2)) ln a] + const + falling      (derived operator)
+       = u~0(0,k) [1 + (2*G*H**2*(24*pi**2*c3 + 1)/(3*pi)) ln a]   with kappa^2 = 16 pi G
+  [ok]   u_CC = u~/a -> (1/sqrt(2k)) {1/a + (G H^2/pi)(16 pi^2 c3 + 2/3) ln(a)/a + O(G H^2/a)}  (C.58'')
+  [ok]   c3 = 0: u~/u~0 = 1 + (2*G*H**2/(3*pi)) ln a; delta m^2 = -2*G*H**4/(3*pi)
+  [ok]   no induced mass: c3 = -1/(24*pi**2); then no ln a at all
+    printed operator (c = 3) would give 1/3 of the ln a coefficient (A2, A4); C (44) uses coefficient 1.
+    There is no a ln a or a term from any local structure (A2) and none from the corrected nonlocal
+    source in any representation (check_G12b B5, check_G12c).
+
+G12a: ALL CHECKS PASSED

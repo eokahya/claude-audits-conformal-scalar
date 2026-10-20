@@ -1,0 +1,77 @@
+1. Canonical form: R1 = R2 = R3 ?
+   Phi_pp  R1 - R2 (orders j<=4): 0
+   Phi_ps  R1 - R2 (orders j<=4): 0
+   Phi_ss  R1 - R2 (orders j<=4): 0
+   Phi_pp  R3 - R2 (orders j<=4): 0
+   Phi_ps  R3 - R2 (orders j<=4): 0
+   Phi_ss  R3 - R2 (orders j<=4): 0
+   ALL EQUAL: True
+
+2. Corrected canonical form, leading coefficients (exact in D).  (-2, j): y^{j-D} [unit U]; (-1, j): y^{j-D/2} [unit U G1/g]
+   Phi_pp
+      (-2, 0) : -D*(D - 2)**2*(D - 1)/2
+      (-2, 1) : -(D - 2)**2*(D - 1)*(D**2 - 8*D + 24)/16
+      (-2, 2) : -(D - 2)*(D - 1)*(D**4 - 16*D**3 + 140*D**2 - 544*D + 768)/256
+      (-1, 0) : D - 2
+      (-1, 1) : (D**2 - 4*D + 12)/(D*(D + 2))
+      pi cot(pi D/2) present at orders j<=4: False
+   Phi_ps
+      (-2, 0) : (D - 4)*(D - 2)*(11*D**2 - 26*D + 16)/8
+      (-2, 1) : (D - 2)*(11*D**4 - 160*D**3 + 724*D**2 - 1232*D + 704)/64
+      (-2, 2) : (D - 10)*(D - 4)*(D - 2)**2*(11*D**2 - 52*D + 48)/1024
+      (-1, -1) : 2*D
+      (-1, 0) : (3*D**3 - 23*D**2 + 48*D - 32)/(2*D*(D - 1))
+      (-1, 1) : (D - 2)*(D**3 - 10*D**2 + 28*D - 22)/(D*(D - 1)*(D + 2))
+      pi cot(pi D/2) present at orders j<=4: False
+   Phi_ss
+      (-2, 0) : -(D - 4)*(D - 2)*(11*D**2 - 26*D + 16)/16
+      (-2, 1) : -(D - 6)*(D - 2)**2*(11*D**2 - 52*D + 48)/128
+      (-2, 2) : -(D - 8)*(D - 2)**2*(11*D**3 - 78*D**2 + 176*D - 96)/2048
+      (-1, -1) : -D
+      (-1, 0) : -(D - 2)**3/(D*(D - 1))
+      (-1, 1) : -3*(D - 2)*(D**2 - 6*D + 12)/(4*D*(D + 2))
+      pi cot(pi D/2) present at orders j<=4: False
+
+3. General D: canonical form of the printed Totals (unknown u3, u4 for the unprinted y^{3-D}, y^{4-D})
+   Phi_pp:
+      y^(-4-D): printed 0 | corrected 0 | =
+      y^(-3-D): printed 0 | corrected 0 | =
+      y^(-2-D): printed 0 | corrected 0 | =
+      y^(-1-D): printed (involves unknowns) | corrected 0 | not testable
+      y^(0-D): printed (involves unknowns) | corrected -D*(D - 2)**2*(D - 1)/2 | not testable
+   Phi_ps:
+      y^(-4-D): printed 0 | corrected 0 | =
+      y^(-3-D): printed 0 | corrected 0 | =
+      y^(-2-D): printed 0 | corrected 0 | =
+      y^(-1-D): printed (involves unknowns) | corrected 0 | not testable
+      y^(0-D): printed (involves unknowns) | corrected (D - 4)*(D - 2)*(11*D**2 - 26*D + 16)/8 | not testable
+   Phi_ss:
+      y^(-4-D): printed 0 | corrected 0 | =
+      y^(-3-D): printed 0 | corrected 0 | =
+      y^(-2-D): printed 0 | corrected 0 | =
+      y^(-1-D): printed (involves unknowns) | corrected 0 | not testable
+      y^(0-D): printed (involves unknowns) | corrected -(D - 4)*(D - 2)*(11*D**2 - 26*D + 16)/16 | not testable
+
+4. D = 4: orders y^-7, y^-6, y^-5, y^-5 ln y (unit H^4/pi^4; U -> 1, G1/g -> 3/4)
+   Phi_pp y^-7: printed 0 (ln y: 0) | corrected 0 | =
+   Phi_pp y^-6: printed 0 (ln y: 0) | corrected 0 | =
+   Phi_pp y^-5: printed -96 (ln y: 0) | corrected 0 | DIFF
+   Phi_ps y^-7: printed 0 (ln y: 0) | corrected 0 | =
+   Phi_ps y^-6: printed 0 (ln y: 0) | corrected 0 | =
+   Phi_ps y^-5: printed 96 (ln y: 0) | corrected 0 | DIFF
+   Phi_ss y^-7: printed 0 (ln y: 0) | corrected 0 | =
+   Phi_ss y^-6: printed 0 (ln y: 0) | corrected 0 | =
+   Phi_ss y^-5: printed -24 (ln y: 0) | corrected 0 | DIFF
+   PRINTED = CORRECTED at these orders: False
+
+   Free-finite-part test: unknown c_X, l_X for all eleven Totals, printed divergent coefficients kept.
+      1536*c_zeta - 3200*l_zeta - 3072*l_zeta*log(2) = 0
+      1536*l_zeta = 0
+      -1536*c_zeta + 3072*l_zeta*log(2) + 3200*l_zeta = 0
+      -1536*l_zeta = 0
+      384*c_zeta - 800*l_zeta - 768*l_zeta*log(2) = 0
+      384*l_zeta = 0
+      unknowns entering: [c_zeta, l_zeta]  solution: [{c_zeta: 0, l_zeta: 0}]
+      printed c_zeta = -1/16 , printed l_zeta = 0
+
+runtime 28 s

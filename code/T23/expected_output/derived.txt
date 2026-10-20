@@ -1,0 +1,131 @@
+====================================================================================================
+INPUTS: PRINTED (step check: printed Totals, printed (57), (67), (72))
+-- local part of X f_X, units U (rows of Tables III-V, ten operators, unfolded):
+   alpha   {'B2': -D/((D - 2)*(D - 1)), 'HB': D*(D - 4)/(2*(D - 1)), 'H4': -D**3*(D - 2)/(16*(D - 1)), 'L': -D**2/(D - 1), 'dB': -2*D/(D - 1), 'H3d': D*(D - 2)**2/(2*(D - 1))} 
+           D=4: {'B2': -2/3, 'HB': 0, 'H4': -8/3, 'L': -16/3, 'dB': -8/3, 'H3d': 8/3}
+   beta2   {'B2': D/((D - 2)*(D - 1)), 'HB': -(D**4 - 5*D**3 + 2*D**2 + 36*D - 8)/(4*(D - 2)*(D - 1)), 'H4': -(D**2 - 4*D - 4)*(D**4 - 6*D**3 + 8*D**2 + 8*D - 8)/(16*(D - 2)*(D - 1)), 'L': D*(D**2 - 2*D + 4)/((D - 2)*(D - 1)), 'dB': 2*D/(D - 1), 'H3d': -(D**4 - 5*D**3 + 6*D**2 + 28*D - 8)/(4*(D - 1))} 
+           D=4: {'B2': 2/3, 'HB': -13/3, 'H4': 1, 'L': 8, 'dB': 8/3, 'H3d': -34/3}
+   gamma1  {'HB': 4*(D - 4)/((D - 2)**3*(D - 1)), 'H4': (D**7 - 13*D**6 + 56*D**5 - 16*D**4 - 408*D**3 + 928*D**2 - 800*D + 384)/(16*(D - 2)**2*(D - 1)), 'H3d': 4*(D - 4)/((D - 2)**2*(D - 1))} 
+           D=4: {'HB': 0, 'H4': 12, 'H3d': 0}
+   gamma2  {'HB': -2*D/(D - 2), 'H4': -(D**4 - 20*D**3 + 78*D**2 - 112*D + 48)/(2*(D - 2)), 'H3d': -2*D} 
+           D=4: {'HB': -4, 'H4': 44, 'H3d': -8}
+   gamma3  {'HB': 2*(D + 2)/(D - 2), 'H4': -(4*D**5 - 32*D**4 + 97*D**3 - 104*D**2 - 34*D + 100)/(2*(D - 2)), 'H3d': 2*(D + 2)} 
+           D=4: {'HB': 6, 'H4': -103, 'H3d': 12}
+   delta   {'L': D*(D**2 - 2*D - 4)/(4*(D - 2)*(D - 1)), 'LB': D/((D - 2)*(D - 1)), 'Ld': D**2/((D - 2)*(D - 1))} 
+           D=4: {'L': 2/3, 'LB': 2/3, 'Ld': 8/3}
+   eps1    {'L': -(D**3 + D**2 - 20*D + 16)/(4*(D - 1)), 'LB': -D/((D - 2)*(D - 1)), 'Ld': -D**2/((D - 2)*(D - 1))} 
+           D=4: {'L': -4/3, 'LB': -2/3, 'Ld': -8/3}
+   eps2    {'L': -(2*D**2 - 7*D + 4)/(D - 1)} 
+           D=4: {'L': -8/3}
+   eps3    {'L': -(D**2 - 6*D + 6)/(2*(D - 2)), 'LB': -2/(D - 2), 'Ld': -2*D/(D - 2)} 
+           D=4: {'L': 1/2, 'LB': -1, 'Ld': -4}
+-- folded rows (gamma3 -> gamma1, gamma2), layout of the printed tables:
+   gamma1  {'H4': -(15*D**7 - 163*D**6 + 748*D**5 - 1820*D**4 + 2288*D**3 - 944*D**2 - 640*D + 384)/(16*(D - 2)**2*(D - 1)), 'HB': (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/((D - 2)**3*(D - 1)), 'H3d': (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/((D - 2)**2*(D - 1))}
+           D=4: {'H4': -38, 'HB': 3, 'H3d': 6}
+   gamma2  {'H4': -(4*D**4 - 22*D**3 + 13*D**2 + 78*D - 100)/4, 'HB': -1, 'H3d': 2 - D}
+           D=4: {'H4': -9, 'HB': -1, 'H3d': -2}
+-- column totals (units U):
+   B2   0    [D=4: 0]
+   HB   -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**3*(D - 1))    [D=4: -7/3]
+   H4   -(16*D**7 - 171*D**6 + 705*D**5 - 1290*D**4 + 508*D**3 + 1744*D**2 - 2528*D + 960)/(8*(D - 2)**2*(D - 1))    [D=4: -146/3]
+   L    -(D**4 + 8*D**3 - 78*D**2 + 140*D - 76)/(4*(D - 2)*(D - 1))    [D=4: -1/6]
+   dB   0    [D=4: 0]
+   H3d  -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**2*(D - 1))    [D=4: -14/3]
+   LB   -2/(D - 2)    [D=4: -1]
+   Ld   -2*D/(D - 2)    [D=4: -4]
+-- d_k = H^{D-4}/(4pi)^{D/2} { Gamma(D/2)/((D-4)(D-3)) T_k + Gamma(D-1)/Gamma(D/2) s_k }:
+   d1 (a^2 Box^2)                 T = 0;  s = 0
+                                  Laurent: pole 0/(D-4) ; finite 0 ; gamma coefficient 0
+   d2 (H^2 a^2 Box)               T = -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**3*(D - 1));  s = (pi*D**3*cot(pi*D/2) - 8*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 8*D + 4*pi*cot(pi*D/2) + 24)/(4*(D - 3))
+                                  Laurent: pole -55/3/(D-4) ; finite -65/9 + 55*EulerGamma/6 ; gamma coefficient 55/6
+   d3 (H^4 a^2)                   T = -(16*D**7 - 171*D**6 + 705*D**5 - 1290*D**4 + 508*D**3 + 1744*D**2 - 2528*D + 960)/(8*(D - 2)**2*(D - 1));  s = (3*pi*D**3*cot(pi*D/2) - 17*pi*D**2*cot(pi*D/2) + 30*pi*D*cot(pi*D/2) + 16*D - 16*pi*cot(pi*D/2) - 48)/(4*(D - 3))
+                                  Laurent: pole -74/3/(D-4) ; finite -292/9 + 37*EulerGamma/3 ; gamma coefficient 37/3
+   d4 (H^2 Lap)                   T = -(D**4 + 8*D**3 - 78*D**2 + 140*D - 76)/(4*(D - 2)*(D - 1));  s = -(pi*D**3*cot(pi*D/2) - 8*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 10*D + 4*pi*cot(pi*D/2) + 30)/(4*(D - 3))
+                                  Laurent: pole 95/6/(D-4) ; finite 67/18 - 95*EulerGamma/12 ; gamma coefficient -95/12
+   d5 (H a d0 Box)                T = 0;  s = 0
+                                  Laurent: pole 0/(D-4) ; finite 0 ; gamma coefficient 0
+   d6 (H^3 a d0, not in (152))    T = -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**2*(D - 1));  s = -(4*pi*D*cot(pi*D/2) + 9*D - 8*pi*cot(pi*D/2) - 27)/(2*(D - 3))
+                                  Laurent: pole -62/3/(D-4) ; finite -142/9 + 31*EulerGamma/3 ; gamma coefficient 31/3
+   Lap Box (not ct form)          T = -2/(D - 2);  s = 0
+                                  Laurent: pole -1/(D-4) ; finite EulerGamma/2 + 1 ; gamma coefficient 1/2
+   H a^-1 Lap d0 (not ct form)    T = -2*D/(D - 2);  s = 0
+                                  Laurent: pole -4/(D-4) ; finite 2*EulerGamma + 3 ; gamma coefficient 2
+-- finite local ln(aa') terms at D=4, units i kappa^2/(8 pi^2) [= 2 x units i kappa^2/(4pi)^2]:
+    {'HB': 11/4, 'H3d': 11/2, 'L': -3/2, 'H4': -6}
+-- row test (T10): {'tables_S5': 0, 'tables_S6': 0, 'shares_S5': 0, 'shares_S6': -(pi*D**3*cot(pi*D/2) - 7*pi*D**2*cot(pi*D/2) + 6*pi*D*cot(pi*D/2) - 8*D + 8*pi*cot(pi*D/2) + 34)/4}
+-- shift symmetry: pole of d3 = -74/3
+-- left after the corrected counterterm vertices (Laurent): {'S6 (H^3 a d0) left by c1, c2': (16, 17 - 8*EulerGamma), 'S5 (H a d0 Box) left by c1': (0, 0), 'LB': (-1, EulerGamma/2 + 1), 'Ld': (-4, 2*EulerGamma + 3)}
+(151) local part (alpha on the Table XI Total), units U: {'B2': -D/((D - 2)*(D - 1)), 'HB': D*(D - 4)/(2*(D - 1)), 'dB': -2*D/(D - 1), 'H3d': D*(D - 2)**2/(2*(D - 1)), 'L': -D**2/(D - 1), 'H4': -D**3*(D - 2)/(16*(D - 1))}
+Laurent formula = sympy series (printed inputs): True
+====================================================================================================
+INPUTS: CORRECTED (sequential pass: T17 Totals, T13, T16-14, T15)
+-- local part of X f_X, units U (rows of Tables III-V, ten operators, unfolded):
+   alpha   {'B2': -D/((D - 2)*(D - 1)), 'HB': D*(D - 4)/(2*(D - 1)), 'H4': -D**3*(D - 2)/(16*(D - 1)), 'L': -D**2/(D - 1), 'dB': -2*D/(D - 1), 'H3d': D*(D - 2)**2/(2*(D - 1))} 
+           D=4: {'B2': -2/3, 'HB': 0, 'H4': -8/3, 'L': -16/3, 'dB': -8/3, 'H3d': 8/3}
+   beta2   {'B2': D/((D - 2)*(D - 1)), 'HB': (D**4 - 10*D**3 + 16*D**2 - 12*D - 24)/(4*(D - 2)*(D - 1)), 'H4': (D + 2)*(D**5 - 11*D**4 + 34*D**3 - 20*D**2 - 40*D + 48)/(16*(D - 2)*(D - 1)), 'L': D*(D**2 - 2*D + 4)/((D - 2)*(D - 1)), 'dB': 2*D/(D - 1), 'H3d': (D**4 - 10*D**3 + 12*D**2 - 4*D - 24)/(4*(D - 1))} 
+           D=4: {'B2': 2/3, 'HB': -25/3, 'H4': -3, 'L': 8, 'dB': 8/3, 'H3d': -58/3}
+   gamma1  {'HB': D*(3*D - 2)/(4*(D - 1)), 'H4': (D - 2)*(3*D**4 - 40*D**3 + 34*D**2 + 28*D - 24)/(16*(D - 1)), 'H3d': D*(D - 2)*(3*D - 2)/(4*(D - 1))} 
+           D=4: {'HB': 10/3, 'H4': -145/3, 'H3d': 20/3}
+   gamma2  {'HB': -D/(D - 2), 'H4': -(D**5 - 9*D**4 + 17*D**3 + 14*D**2 - 68*D + 48)/(4*(D - 2)*(D - 1)), 'H3d': -D} 
+           D=4: {'HB': -2, 'H4': 8, 'H3d': -4}
+   gamma3  {'HB': 2*D/(D - 2), 'H4': D*(D**2 - 6*D + 6)/(2*(D - 2)), 'H3d': 2*D} 
+           D=4: {'HB': 4, 'H4': -2, 'H3d': 8}
+   delta   {'L': D*(D**2 - 2*D - 4)/(4*(D - 2)*(D - 1)), 'LB': D/((D - 2)*(D - 1)), 'Ld': D**2/((D - 2)*(D - 1))} 
+           D=4: {'L': 2/3, 'LB': 2/3, 'Ld': 8/3}
+   eps1    {'L': -(D**3 - 18*D + 16)/(4*(D - 1)), 'LB': -D/((D - 2)*(D - 1)), 'Ld': -D**2/((D - 2)*(D - 1))} 
+           D=4: {'L': -2/3, 'LB': -2/3, 'Ld': -8/3}
+   eps2    {'L': -(D - 2)*(5*D - 2)/(2*(D - 1))} 
+           D=4: {'L': -6}
+   eps3    {'L': 2*(D - 2)*(2*D - 1)/(D - 1)} 
+           D=4: {'L': 28/3}
+-- folded rows (gamma3 -> gamma1, gamma2), layout of the printed tables:
+   gamma1  {'H4': (3*D**5 - 46*D**4 + 118*D**3 - 60*D**2 - 64*D + 48)/(16*(D - 1)), 'HB': D**2*(3*D - 4)/(4*(D - 2)*(D - 1)), 'H3d': D**2*(3*D - 4)/(4*(D - 1))}
+           D=4: {'H4': -145/3, 'HB': 16/3, 'H3d': 32/3}
+   gamma2  {'H4': -(D - 2)*(D**3 - 6*D**2 - 4*D + 12)/(4*(D - 1))}
+           D=4: {'H4': 6}
+-- column totals (units U):
+   B2   0    [D=4: 0]
+   HB   (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1))    [D=4: -3]
+   H4   (2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1))    [D=4: -48]
+   L    -(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1))    [D=4: 6]
+   dB   0    [D=4: 0]
+   H3d  (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 1))    [D=4: -6]
+   LB   0    [D=4: 0]
+   Ld   0    [D=4: 0]
+-- d_k = H^{D-4}/(4pi)^{D/2} { Gamma(D/2)/((D-4)(D-3)) T_k + Gamma(D-1)/Gamma(D/2) s_k }:
+   d1 (a^2 Box^2)                 T = 0;  s = 0
+                                  Laurent: pole 0/(D-4) ; finite 0 ; gamma coefficient 0
+   d2 (H^2 a^2 Box)               T = (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1));  s = D*(pi*D**3*cot(pi*D/2) - 6*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 2*D - 6*pi*cot(pi*D/2) + 8)/(4*(D - 3)*(D - 2))
+                                  Laurent: pole 9/(D-4) ; finite 143/6 - 9*EulerGamma/2 ; gamma coefficient -9/2
+   d3 (H^4 a^2)                   T = (2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1));  s = (2*pi*D**4*cot(pi*D/2) - D**4 - 12*pi*D**3*cot(pi*D/2) + 7*D**3 + 22*pi*D**2*cot(pi*D/2) - 7*D**2 - 12*pi*D*cot(pi*D/2) - 15*D + 12)/(4*(D - 3)**2)
+                                  Laurent: pole 0/(D-4) ; finite 265/6 ; gamma coefficient 0
+   d4 (H^2 Lap)                   T = -(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1));  s = -(pi*D**3*cot(pi*D/2) - 5*pi*D**2*cot(pi*D/2) - D**2 + 6*pi*D*cot(pi*D/2) + 4*D - 1)/((D - 3)*(D - 2))
+                                  Laurent: pole -10/(D-4) ; finite -71/3 + 5*EulerGamma ; gamma coefficient 5
+   d5 (H a d0 Box)                T = 0;  s = 0
+                                  Laurent: pole 0/(D-4) ; finite 0 ; gamma coefficient 0
+   d6 (H^3 a d0, not in (152))    T = (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 1));  s = D*(pi*D**3*cot(pi*D/2) - 6*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 2*D - 6*pi*cot(pi*D/2) + 8)/(4*(D - 3))
+                                  Laurent: pole 18/(D-4) ; finite 170/3 - 9*EulerGamma ; gamma coefficient -9
+   Lap Box (not ct form)          T = 0;  s = 0
+                                  Laurent: pole 0/(D-4) ; finite 0 ; gamma coefficient 0
+   H a^-1 Lap d0 (not ct form)    T = 0;  s = 0
+                                  Laurent: pole 0/(D-4) ; finite 0 ; gamma coefficient 0
+-- finite local ln(aa') terms at D=4, units i kappa^2/(8 pi^2) [= 2 x units i kappa^2/(4pi)^2]:
+    none
+   exact in D (units i kappa^2 k'): {'HB': -(D - 4)*(D - 1)*(D + 1)/(4*(D - 3)), 'H3d': -(D - 4)*(D - 2)*(D - 1)*(D + 1)/(4*(D - 3)), 'L': (D - 4)*(D + 1)/(D - 3)}
+-- row test (T10): {'tables_S5': 0, 'tables_S6': 0, 'shares_S5': 0, 'shares_S6': 0}
+-- shift symmetry: pole of d3 = 0
+-- left after the corrected counterterm vertices (Laurent): {'S6 (H^3 a d0) left by c1, c2': (0, 0), 'S5 (H a d0 Box) left by c1': (0, 0), 'LB': (0, 0), 'Ld': (0, 0)}
+Laurent formula = sympy series (corrected inputs): True
+====================================================================================================
+corrected_outputs():
+  rows_units_U: {'alpha': {'B2': -D/((D - 2)*(D - 1)), 'HB': D*(D - 4)/(2*(D - 1)), 'dB': -2*D/(D - 1), 'H3d': D*(D - 2)**2/(2*(D - 1)), 'L': -D**2/(D - 1), 'H4': -D**3*(D - 2)/(16*(D - 1))}, 'beta2': {'HB': (D**4 - 10*D**3 + 16*D**2 - 12*D - 24)/(4*(D - 2)*(D - 1)), 'H4': (D + 2)*(D**5 - 11*D**4 + 34*D**3 - 20*D**2 - 40*D + 48)/(16*(D - 2)*(D - 1)), 'H3d': (D**4 - 10*D**3 + 12*D**2 - 4*D - 24)/(4*(D - 1)), 'B2': D/((D - 2)*(D - 1)), 'dB': 2*D/(D - 1), 'L': D*(D**2 - 2*D + 4)/((D - 2)*(D - 1))}, 'gamma1': {'H4': (D - 2)*(3*D**4 - 40*D**3 + 34*D**2 + 28*D - 24)/(16*(D - 1)), 'HB': D*(3*D - 2)/(4*(D - 1)), 'H3d': D*(D - 2)*(3*D - 2)/(4*(D - 1))}, 'gamma2': {'H4': -(D**5 - 9*D**4 + 17*D**3 + 14*D**2 - 68*D + 48)/(4*(D - 2)*(D - 1)), 'HB': -D/(D - 2), 'H3d': -D}, 'gamma3': {'H4': D*(D**2 - 6*D + 6)/(2*(D - 2)), 'HB': 2*D/(D - 2), 'H3d': 2*D}, 'delta': {'LB': D/((D - 2)*(D - 1)), 'L': D*(D**2 - 2*D - 4)/(4*(D - 2)*(D - 1)), 'Ld': D**2/((D - 2)*(D - 1))}, 'eps1': {'L': -(D**3 - 18*D + 16)/(4*(D - 1)), 'LB': -D/((D - 2)*(D - 1)), 'Ld': -D**2/((D - 2)*(D - 1))}, 'eps2': {'L': -(D - 2)*(5*D - 2)/(2*(D - 1))}, 'eps3': {'L': 2*(D - 2)*(2*D - 1)/(D - 1)}, 'zeta': {}}
+  rows_D4: {'alpha': {'B2': -2/3, 'HB': 0, 'dB': -8/3, 'H3d': 8/3, 'L': -16/3, 'H4': -8/3}, 'beta2': {'HB': -25/3, 'H4': -3, 'H3d': -58/3, 'B2': 2/3, 'dB': 8/3, 'L': 8}, 'gamma1': {'H4': -145/3, 'HB': 10/3, 'H3d': 20/3}, 'gamma2': {'H4': 8, 'HB': -2, 'H3d': -4}, 'gamma3': {'H4': -2, 'HB': 4, 'H3d': 8}, 'delta': {'LB': 2/3, 'L': 2/3, 'Ld': 8/3}, 'eps1': {'L': -2/3, 'LB': -2/3, 'Ld': -8/3}, 'eps2': {'L': -6}, 'eps3': {'L': 28/3}, 'zeta': {}}
+  totals_units_U: {'B2': 0, 'HB': (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1)), 'H4': (2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1)), 'L': -(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1)), 'dB': 0, 'H3d': (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 1)), 'LB': 0, 'Ld': 0}
+  totals_D4: {'B2': 0, 'HB': -3, 'H4': -48, 'L': 6, 'dB': 0, 'H3d': -6, 'LB': 0, 'Ld': 0}
+  d_brace_exact: {'B2': (0, 0), 'HB': ((D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1)), D*(-2*D + pi*(D - 3)*(D - 2)*(D - 1)*cot(pi*D/2) + 8)/(4*(D - 3)*(D - 2))), 'H4': ((2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1)), (-D*(D - 3)**3*(D - 1) + 2*D*(D - 2)*(2*D + pi*(D - 3)**2*(D - 1)*cot(pi*D/2) - 6) + 4*(D - 3)**2*(D - 1))/(4*(D - 3)**3)), 'L': (-(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1)), (-pi*D*(D - 3)*(D - 2)*cot(pi*D/2) + D + (D - 4)*(D - 1) - 3)/((D - 3)*(D - 2))), 'dB': (0, 0), 'H3d': ((D**4 - 5*D**3 + 4*D - 24)/(4*(D - 1)), D*(-2*D + pi*(D - 3)*(D - 2)*(D - 1)*cot(pi*D/2) + 8)/(4*D - 12)), 'LB': (0, 0), 'Ld': (0, 0)}
+  d_laurent: {'B2': (0, 0), 'HB': (9, 143/6 - 9*EulerGamma/2), 'H4': (0, 265/6), 'L': (-10, -71/3 + 5*EulerGamma), 'dB': (0, 0), 'H3d': (18, 170/3 - 9*EulerGamma), 'LB': (0, 0), 'Ld': (0, 0)}
+  ln_coefficients_D4_units_ikappa2_over_8pi2: {'HB': 0, 'H3d': 0, 'L': 0}
+  ln_coefficients_exact_units_ikappa2_kprime: {'HB': -(D - 4)*(D - 1)*(D + 1)/(4*(D - 3)), 'H3d': -(D - 4)*(D - 2)*(D - 1)*(D + 1)/(4*(D - 3)), 'L': (D - 4)*(D + 1)/(D - 3)}
+  rowtest: {'tables_S5': 0, 'tables_S6': 0, 'shares_S5': 0, 'shares_S6': 0}
+  d3_pole: 0
+  residual_after_ct: {'S6 (H^3 a d0) left by c1, c2': (0, 0), 'S5 (H a d0 Box) left by c1': (0, 0), 'LB': (0, 0), 'Ld': (0, 0)}

@@ -1,0 +1,9 @@
+eps1: c(D=4) = 3/5 H^4/pi^4,  finite part phi = 27/32 H^4/pi^4 (1/y)
+eps3: c(D=4) = 1/10 H^4/pi^4,  finite part phi = -1/16 H^4/pi^4 (1/y)
+
+row (aa')^2 H^2 nabla^2    +(aa')X f_X gives 128*lnx_over_x/5 + 166*one_over_x/5 printed 128*lnx_over_x/5 + 166*one_over_x/5  equal with sign +1: True, with sign -1: False
+row (aa')^2 nabla^2 Box    +(aa')X f_X gives -64*lnx_over_x/5               printed -64*lnx_over_x/5                equal with sign +1: True, with sign -1: False
+
+=> Table IV entries are the nonlocal parts of +(aa')^(D/2-1) X f_X (units kappa-tilde^2 H^4/(4pi)^4).
+   Given (91), -iM^2_3pt = -kappa-tilde^2 (aa')^(D/2-1) sum_X X f_X, Table IV enters -iM^2 with a minus sign;
+   the "+Table IV" of (123) follows the sign of the table headers, not that of (91).

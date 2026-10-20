@@ -1,0 +1,27 @@
+K2f. Covariant symmetric local kernels of weight lambda^-6 (D = 4)
+
+1. Dilatation covariance of the coefficient functions
+   c(eta) = (-eta)^p for (m,n) = (0,0): c(lambda eta) lambda^{-m-2n-4}/c(eta) = lambda**(p - 4)
+   c(eta) = (-eta)^p for (m,n) = (0,2): c(lambda eta) lambda^{-m-2n-4}/c(eta) = lambda**(p - 8)
+  [ok]   weight -6 fixes c_mn(eta) = C_mn (-eta)^{m+2n-2}, i.e. C_mn H^{4-m-2n} a^{2-m-2n} up to a constant
+  [ok]   a ln(-eta) (i.e. ln a) dressing is not covariant: extra term log(lambda)
+
+2. Symmetry under x <-> x' (flat-measure adjoint)
+   relations: {'C10': 0, 'C11': -2*C21, 'C30': -4*C40}
+   free parameters: [C00, C01, C02, C20, C21, C40]
+  [ok]   symmetric covariant kernels form a six-dimensional space (= T10 Step 6)
+
+3. Flat limit: the H^0 part a^-2 (C40 d_0^4 + C21 d_0^2 Lap + C02 Lap^2) must be proportional to (d^2)^2
+   free parameters after the flat limit: [C00, C01, C20, C40]
+  [ok]   four-dimensional space remains
+
+4. Comparison with the counterterm vertices (D = 4)
+  [ok]   all eight vertices are covariant kernels of the form of part 1
+   ranks: audit vertices 4, GMPW vertices 4, allowed space 4; joint ranks 4, 4
+  [ok]   span{V[P1], V[P2], S3, S4} equals the allowed space
+  [ok]   span{V[J1], V[P2], S3, S4} (GMPW (107)-(110)) equals the allowed space
+
+=> E = (GMPW (115)) - (audit (B.174')) is a finite combination of the four counterterm vertices.
+   The local ln(aa') terms of (115) are therefore not a physical difference between the two results.
+
+K2f: ALL CHECKS PASSED

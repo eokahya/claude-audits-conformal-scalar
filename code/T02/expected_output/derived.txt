@@ -1,0 +1,25 @@
+A48_c0          gamma(D/2 - 1)
+A_source_ok     True
+A_nonan_ok      True
+B_series_ok     True
+C_series_ok     True
+xiRhat          D*H**2*(D - 2)/4
+F_mass_ok       True
+box_d0          H*(2 - D)
+flat_norm_req   gamma(D/2 - 1)/(4*pi**(D/2))
+A63_prefactor   gamma(D/2 - 1)/(4*pi**(D/2))
+local_F         I*a**(2 - D)
+local_A         I*a**(2 - D)
+local_cf        I
+T_algebra_ok    True
+T_sum_flat_ok   True
+-- comparison with printed targets --
+A (48) first coefficient: printed gamma(D/2 - 1)  derived gamma(D/2 - 1)  agree: True
+A (62)/B (55) a^-1 d0 coefficient: printed H*(2 - D)  derived H*(2 - D)
+C (12) (D=4): -2*H  derived at D=4: -2*H
+A (63) prefactor: printed 4**(D/2 - 1)*gamma(D/2 - 1)/(4*pi)**(D/2)  = flat_norm (B 175)? True ; = flat_norm_req? True
+B (60) local coefficient: printed i a^(2-D); derived I*a**(2 - D) (A), I*a**(2 - D) (F), I ((aa')^(D/2-1)F)
+-- propagation example: leading coefficient of A = KW07 printed Gamma(D/2-1)/(D/2-1) --
+   local coefficient would be 2*I*a**(2 - D)/(D - 2)
+-- sequential pass: ledger applied ['T01-1', 'T01-2a', 'T01-2b', 'T01-2c'] --
+   corrected inputs differ from printed inputs: False ; corrected results identical to printed-input results: True

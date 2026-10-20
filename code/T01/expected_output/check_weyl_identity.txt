@@ -1,0 +1,22 @@
+== (a) conformally flat g = e^{2w} eta, arbitrary w(x), phi~(x) ==
+  D=3: residual = 0   [0.1 s]
+  D=4: residual = 0   [0.2 s]
+  D=5: residual = 0   [0.4 s]
+  D=6: residual = 0   [0.7 s]
+   sensitivity controls (conformally flat, D=4 and D=5):
+     D=4: total derivative dropped -> residual is zero: False  (expected False)
+     D=4: coupling 1/12 instead of (D-2)/(8(D-1)) -> residual is zero: True  (expected True: 1/12 is the conformal value at D=4)
+     D=5: total derivative dropped -> residual is zero: False  (expected False)
+     D=5: coupling 1/12 instead of (D-2)/(8(D-1)) -> residual is zero: False  (expected False)
+== (b) diagonal g~ with arbitrary functions, arbitrary w, phi~ ==
+  D=3: residual = 0   [2.0 s]
+  D=4: residual = 0   [3.6 s]
+== (c) non-diagonal g~ = eta + h(x)/5 (random quadratic polynomial), D=3, exact at two points ==
+  point (1/10, -1/7, 1/9): residual = 0   [6.9 s]
+  point (-1/8, 1/11, 1/6): residual = 0   [7.2 s]
+== (e) negative control: total derivative dropped, same point: residual = -0.199993910806
+== (d) de Sitter specialization at symbolic D ==
+  time-derivative part: residual = 0
+  spatial part: a^{D-2} (grad phi)^2 = a^{D-2} a^{2-D} (grad phi~)^2 identically (no total derivative needed)
+  V^0 in terms of g~ = eta: (D-2)/4 * phi~^2 * eta^{00} * d_0 ln a = 0 (difference from V0)
+total runtime 8.2 s

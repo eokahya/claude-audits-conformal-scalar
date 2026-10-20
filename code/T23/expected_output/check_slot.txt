@@ -1,0 +1,17 @@
+N K / U                = 4/(D - 2)**2   (expected 4/(D-2)^2)
+N (i/c_F) / (H^2 U)    = 2**(D + 3)*(D - 4)*(D - 3)/(D - 2)   (expected 2^(D+3)(D-4)(D-3)/(D-2)): True
+--- alpha: slot a = -D*(D - 16)*(D - 2)/(512*(D - 4)*(D - 3)), b = -(D**2*P - 4*D*P + 3*P + 2)/(8*(D - 3)**2*(D - 1))
+   H3d  pole: a-part 24, b-part -24, total 0 | finite shift (B)-(L): -24   ok: True
+   H4   pole: a-part 48, b-part -48, total 0 | finite shift (B)-(L): -42   ok: True
+   HB   pole: a-part 12, b-part -12, total 0 | finite shift (B)-(L): -12   ok: True
+--- beta2: slot a = (D - 2)*(D**4 - 10*D**3 + 32*D**2 - 80*D - 128)/(8192*(D - 3)), b = 1/(8*(D - 1))
+   H4   pole: a-part 0, b-part 0, total 0 | finite shift (B)-(L): -6   ok: True
+--- delta: slot a = D*(D - 2)*(D**2 - 19*D + 12)/(1024*(D - 4)*(D - 3)*(D - 1)), b = (4*D**2*P + 3*D**2 - 20*D*P - 14*D + 24*P + 19)/(16*(D - 3)**2*(D - 2)*(D - 1))
+   L    pole: a-part -16, b-part 16, total 0 | finite shift (B)-(L): 50/3   ok: True
+--- summed finite shift (B)-(L) per structure, units H^{D-4}/(4pi)^{D/2} (bracket of d_k):
+   H3d  -24
+   H4   -48
+   HB   -12
+   L    50/3
+   symmetric (row test d6 = (D-2) d2 at D = 4 level, d1 = 0): True
+ALL SLOT POLES CANCEL: True

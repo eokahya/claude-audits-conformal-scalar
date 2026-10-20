@@ -1,0 +1,8 @@
+Table II, column H^2 nabla^2 delta^D (header units)
+  printed column sum - printed Total            : 0
+  printed eps1 - 64/(D-2) x printed XVI coeff.  : 0
+  corrected eps1 entry                          : (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/((D - 2)*(D - 1)*(D + 1))  at D=4: -64/5  (printed at D=4: 96/5 )
+  corrected - printed eps1 entry                : -4*(2*D - 3)*(3*D + 4)/((D - 2)*(D + 1))  at D=4: -32
+  printed Total                                 : (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)/((D - 2)**2*(D - 1)*(D + 1))  at D=4: 32
+  corrected Total                               : 3*(D - 4)*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)/((D - 2)**2*(D - 1)*(D + 1))  at D=4: 0
+  corrected Total/(D-4) at D=4 (finite part)    : -34/5

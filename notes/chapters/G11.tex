@@ -1,0 +1,428 @@
+% G11 -- global test: sign and normalization ledger of every printed object that carries the self-mass
+% Paper A = arXiv:1409.7753v2: (13)-(14) p. 3; (26) p. 4; (59) p. 8; (60), (66) pp. 8-9; (91) p. 10;
+%           Tables I-III pp. 14-15 (captions); Table IV p. 16; (123)-(129) p. 17.
+% Paper B = arXiv:1704.05880v3: (13), (17), (22) pp. 3-4; (28) p. 5; (57), (62), (67), (72) pp. 8-11;
+%           (103), (104), (130) pp. 12-17; Tables I-X pp. 11-26; (152) p. 23; (159) p. 26; (165) p. 27; (174) p. 29.
+% Paper C = arXiv:1708.01831v3: (9), (11) p. 2; (27)-(34) p. 5; (43), (44) p. 6; (54), (55) p. 7; (56), (58) p. 8;
+%           Tables I-III pp. 10-11; Tables VIII-X pp. 14-15.  Erratum PRD 98, 029903(E), items 1-4.
+% Code: code/G11/ (check_G11_direct.py, check_G11_assemblies.py, check_G11_ledger.py; helper g11lib.py;
+%       run one at a time)
+\providecommand{\GelKt}{\tilde\kappa}
+\providecommand{\GelKtt}{\tilde{\tilde\kappa}}
+\providecommand{\GelPhi}{\tilde\phi}
+\providecommand{\GelM}{\tilde M^2}
+\providecommand{\GelU}{\mathcal U}
+\section{G11: Sign and normalization ledger of the self-mass}
+\label{G11:sec}
+
+\subsection{Summary}
+\label{G11:summary}
+
+{\tcbset{breakable}%
+\begin{resultbox}[G11 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} The test covers every printed object of Papers A, B and C that carries the self-mass. These are 59 objects: formal expressions, intermediate results, localized and nonlocal tables, regulated and renormalized totals, and the late-time results. For each, G11 gives the factor (sign and normalization) that relates it to the definition-sign kernel $-i\GelM=\delta^2(i\Gamma)/\delta\GelPhi\,\delta\GelPhi'$ of the rescaled field. The factors are taken from the ledger and confirmed by three independent checks:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item (a) a new engine, which computes the definition directly;
+\item (b) the nonlocal tables tested against the complete direct $D=4$ kernel, in the sums the papers actually form;
+\item (c) exact chains that connect the objects.
+\end{itemize}
+\item \textbf{Formal prefactors (a).} The definition equals $4\times$\eqA{26}, $1\times$\eqB{22} and $(\kappa/\GelKt)\times$\eqB{28} exactly, off shell, at three points. All three printed parts therefore have the definition sign. On shell at $D=4$, CC $=0$, and KK and cross equal the T24 and T26 closed forms with the weights $\kappa^2$ and $\kappa\GelKt$, exactly at four points.
+\item \textbf{Ledger, Paper A.} Every CC--CC object carries $\frac14$ of its definition value: \eqA{26}, \eqA{60}, \eqA{66}, \eqA{91}, and the $d_i$ of \eqA{123}. Two objects carry $-\frac14$: the Table I--III caption and ``$+$Table IV''. The 4-point term is exact.
+\item \textbf{Ledger, Paper B.} The kinetic objects carry 1, except \eqB{103}, which carries $-1$. Every cross object normalized with $\GelKt^2$ carries $\GelKt/\kappa=\frac{D-2}{8(D-1)}\to\frac1{12}$: \eqB{28}, \eqB{104}, Tables II, VII--X, and the cross $d_i$. \eqB{130} carries $-\frac1{12}$. The Table X term of \eqB{165}/\eqB{174} carries $12$ (literal reading) or $1728$ (common-unit reading). The $\ln(aa')$ line carries $\frac12$ of its own inputs.
+\item \textbf{Ledger, Paper C.} In the $d_i$ of \eqC{34}, the relative signs of the A, kinetic and cross shares are right; the A share is $\frac14$ of its true size (absorbed). Table I carries $-\frac14$, which is moot because Table I$'=0$. Tables II and III carry $1$ in v3; in the 2017 print Table III carried $\frac1{12}$ (fixed by Erratum item 3). The late-time results \eqC{44}, \eqC{56} and \eqC{58} carry $-1$ relative to their own inputs.
+\item \textbf{Corrected factors of the tables that enter C.} In units of $\kappa^2H^4/(4\pi)^4$ the factors are $-\frac{(D-2)^2}{16(D-1)^2}\to-\frac1{36}$ for Table I (moot), $1$ for Table II and $\frac{D-2}{8(D-1)}\to\frac1{12}$ for Table III. With these weights, the corrected tables reproduce the complete direct kernel exactly. The kernel fixes the weights of Tables II$'$ and III$'$ \emph{uniquely}; the weight of Table I$'$ is left free, since its content is zero.
+\item \textbf{Printed versions fail.} No overall factor or set of weights can turn any printed set of tables into the kernel. Ratios of direct to printed: \eqC{34}/\eqC{43} $0.376,\,0.655,\,0.0824$; \eqB{165}/\eqB{174} $0.440,\,0.0713,\,0.0189$ (literal reading).
+\item \textbf{Relative signs.} The 4-point and 3-point parts have the same (definition) sign in every printed total. Only this relative sign cancels the non-de Sitter-invariant $\ln(aa')$ terms to $\mathcal O(D-4)$, as the Ward identity requires. Inside \eqC{34}/\eqC{43}, the kinetic and cross parts are consistent; the A part is not (nonlocal sign and factor 4), which is moot after correction.
+\item \textbf{Ledger.} Nothing is overturned, and there are no new entries. T29-3 is refined: the whole local late-time response \eqC{44} is reversed, not only its counterterm, which is the same factor $-1$ as T32-1 for \eqC{56}. T04-1, T18-1, T16-6, T20-1, T27-1, T28-5, T31-8 and T32-1 are confirmed by new routes.
+\end{enumerate}
+\end{resultbox}}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, reference convention and inputs}
+\label{G11:goal}
+
+\paragraph{Goal.} The plan entry asks for one table covering the printed objects listed above. For each object, the table gives the factor that relates it to the definition-sign $-i\GelM$ of the rescaled field. The factors are to be taken from the tasks and confirmed with the direct-sum ratios of G02--G04 and the absolute sign of G07. The test must also check two relative signs: between the 4-point and 3-point parts, and among the A, B-kinetic and B-cross contributions inside \eqC{34}/\eqC{43}. Finally, it must output the corrected overall factor of each nonlocal table that enters Paper C. The ledger is the baseline; the printed versions are reported alongside.
+
+\paragraph{Reference convention \tA\ (T01 (4)).} The field is $\GelPhi=a^{D/2-1}\phi$ on $\tilde g=\eta+\kappa h$, and $\Gamma=S-\frac12\int\!\!\int\GelPhi\,\GelM\,\GelPhi'$. At one loop,
+\begin{equation}
+-i\GelM(x;x')=\Big\langle i\frac{\delta S}{\delta\GelPhi(x)}\,i\frac{\delta S}{\delta\GelPhi(x')}\Big\rangle_0+\Big\langle i\frac{\delta^2S}{\delta\GelPhi(x)\delta\GelPhi(x')}\Big\rangle_0 ,
+\label{G11:def}
+\end{equation}
+which is \eqA{13}--\eqA{14} $=$ \eqB{13}. Then $\GelM=i(-i\GelM)$ enters $\partial^2\GelPhi-\int d^Dx'\,\GelM\GelPhi'=0$ \eqC{9} like $+m^2$. As a check: a mass term $-\frac12\delta m^2a^2\GelPhi^2$ in $S$ gives $-i\GelM=-i\delta m^2a^2\delta^D$, hence $\GelM=+\delta m^2a^2\delta^D$. For an object $\mathcal O$ with printed multiplier $p$ in front of its content (a formal bracket, table entries, $d_i$, \dots), and multiplier $q$ required by \eqref{G11:def} in front of the same content, the factor is
+\begin{equation}
+r(\mathcal O)=p/q .
+\label{G11:r}
+\end{equation}
+Errors in the content itself (wrong rows, wrong Totals, dropped logarithms) are separate; they are listed in the last column of the tables.
+
+\paragraph{Couplings \tP/\tD.} $\GelKt=\frac{(D-2)\kappa}{8(D-1)}=\frac{\xi\kappa}2$ with $\xi=\frac{D-2}{4(D-1)}$. Then
+\begin{equation}
+-4\GelKt^2=-\xi^2\kappa^2,\qquad \kappa\GelKt=\frac{D-2}{8(D-1)}\kappa^2=\GelKtt^{\,2}\ \text{(C, Erratum item 3)},\qquad \frac\kappa{\GelKt}=\frac{8(D-1)}{D-2}\to12 .
+\label{G11:couplings}
+\end{equation}
+These are checked exactly in $D$ in (c1) of \texttt{check\_G11\_ledger.py}. In units of $\kappa^2$ the three weights are $-\frac1{36}$, $\frac1{12}$ and $1$ at $D=4$ for $-4\GelKt^2$, $\kappa\GelKt$ and $\kappa^2$.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The factors are taken from the ledger entries named in the tables (sequential pass, 169 entries) and from the corrected outputs of T01--T33.
+\item The confirmations come from G01--G08 and from parts (a)--(c) below.
+\item Every printed prefactor in the tables was re-read for G11 from 150--300\,dpi renders: \eqA{123}, \eqA{129} and the captions of Tables I and IV; Table X, \eqB{159}, \eqB{165} and \eqB{174}; \eqC{11}, \eqC{34}, \eqC{43}, \eqC{44} and \eqC{54}--\eqC{56}; Tables I--III and VIII--X with their Totals. The rest was taken from the equation maps and the task chapters.
+\item C Tables I--III were transcribed anew for part (b), from 300\,dpi renders. C Table I equals the printed A Table IV row by row: the printed-minus-corrected differences of T12 are reproduced in every row. C Table II equals B Table VI, and C Table III equals B Table X except row 1, which is 0 by Erratum item 3.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Method}
+\label{G11:method}
+
+\paragraph{(a) An independent engine for the definition \tC.} \texttt{g11lib.py} was written for G11 and shares no code with the T or G folders. It evaluates \eqref{G11:def} at $D=4$ and $x\neq x'$, where the 4-point parts, being proportional to $\delta^4(x-x')$, drop out.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Vertices} \tA\ (textbook linearization, confirmed by T01 (3)). They follow from $\sqrt{-\tilde g}\tilde g^{\mu\nu}=\eta^{\mu\nu}-\kappa P^{\mu\nu}$ with $P^{\mu\nu}=h^{\mu\nu}-\frac12\eta^{\mu\nu}h$, and $\sqrt{-\tilde g}\tilde R=\kappa R_1$ with $R_1=\partial_\mu\partial_\nu h^{\mu\nu}-\partial^2h$:
+\begin{equation}
+\frac{\delta S_3}{\delta\GelPhi}=-2\GelKt\,\GelPhi R_1,\qquad \frac{\delta S_{K3}}{\delta\GelPhi}=-\kappa\,\partial_\mu\big[P^{\mu\nu}\partial_\nu\GelPhi\big].
+\label{G11:vertices}
+\end{equation}
+\item \emph{Kernels.} Contracting with the propagators gives four pieces: CC $=-4\GelKt^2G\langle R_1R_1'\rangle$; $(3K)=-2\kappa\GelKt\,\partial'_\rho\{\partial'_\sigma G\,\langle R_1P'^{\rho\sigma}\rangle\}$; $(K3)$, its mirror; and KK $=-\kappa^2\partial_\mu\partial'_\rho[\langle P^{\mu\nu}P'^{\rho\sigma}\rangle\partial_\nu\partial'_\sigma G]$.
+\item \emph{Graviton propagator} \tP: \eqB{40} with $T^{A,B,C}$ of \eqB{42}--\eqB{44}.
+\item \emph{Functions} at $D=4$, in units $N=H^2/16\pi^2$: $i\Delta_A=4/y-2\ln y+2\ln(aa')+c$, $i\Delta_B=i\Delta_C=4/y$ and $G=i\Delta_{\rm cf}=4aa'/y$ (\eqB{45}--\eqB{48}, \eqB{58}; T02).
+\item \emph{Derivatives.} sympy differentiates in $(\eta,\eta',\vec x-\vec x')$. The logarithms are kept as unevaluated placeholders with $d\,{\rm Lg}(z)=dz/z$, so every value is exact: a rational number plus rational multiples of the placeholders and of $c$.
+\item \emph{Points.} The points are those of G03/G04: $H=\frac32$, $\vec x'=(\frac17,-\frac25,\frac3{11})$, $a'=\frac65$, and P1 $(a=2)$, P2 $(1)$, P3 $(\frac13)$. A timelike point P4 $(a=3$, $\Delta\vec x=(\frac1{10},\frac1{12},-\frac18))$ is added for E2.
+\end{itemize}
+The same machinery also evaluates the printed formal expressions \eqA{26}, \eqB{22} and \eqB{28} literally, with their printed prefactors and slots. E1 compares them with the definition at three off-shell points, after the deformation $A\to A+y$, $C\to1.01\,C$, which removes every on-shell zero.
+
+\paragraph{(b) Tables against the direct kernel \tC.} A table row $c\,(aa')^p(a^2+a'^2)^qH^{4-2n-2m}\nabla^{2m}\Box^n$ acting on $f(x)$, with $x=y/4$, is evaluated from the one-variable forms
+\begin{equation}
+\Box f=H^2\big[(4y-y^2)f''+4(2-y)f'\big],\qquad \nabla^2f=aa'H^2\big[(4(y-2)+4u)f''+6f'\big],\quad u=\tfrac{a^2+a'^2}{aa'} .
+\label{G11:ops}
+\end{equation}
+Scale factors and $\ln(aa')$ stand to the left (C conventions; T30-5, T31). The direct kernel is the sum KK $+(\GelKt/\kappa)$X $+$ CC. Its closed forms are those of T24 (1) and T26 (1); E2 re-derives them exactly at the same points. An assembly $\sum_jw_j\Tab_j$ is compared with it point by point, and the coefficients of $\ln(y/4)$ and $\ln(aa')$ are recorded. The direct kernel is a rational function, so these coefficients must vanish.
+
+\emph{Exact weight fit.} As functions, the tables give $r_0+r_1\ln\frac y4+r_2\ln(aa')+r_3\ln\frac y4\ln(aa')$ with rational functions $r_i$. The logarithms of the multiplicatively independent rational functions $y/4$ and $aa'$ are algebraically independent over the rational functions. An identity $\sum_jw_j\Tab_j=K$ therefore forces $r_1=r_2=r_3=0$ and $r_0=K$ identically. The resulting twelve equations at P1--P3 are \emph{necessary} conditions on the weights $w_j$, and they are solved exactly.
+
+\paragraph{(c) Symbolic ledger and chains \tD/\tC.} \texttt{check\_G11\_ledger.py} records the printed and required multipliers of each object exactly in $D$ and writes them to \texttt{g11\_factor\_table.json}. It also checks eight chains:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item (c1) the couplings;
+\item (c2) the Weyl-mode relation of the prefactors;
+\item (c3) the $d_i$ combination of \eqC{34};
+\item (c4) the two readings of \eqB{165};
+\item (c5) the implicit late-time weights;
+\item (c6) the \eqC{56} sign chain;
+\item (c7) the \eqC{44} sign chain;
+\item (c8) the relative sign of the 4-point and 3-point parts in the local $\ln(aa')$ sector.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{The ledger}
+\label{G11:ledger}
+
+In Tables~\ref{G11:tabA}--\ref{G11:tabC}, ``printed'' is the multiplier as printed and ``definition'' is the multiplier that \eqref{G11:def} requires in front of the same content; $r$ is their ratio \eqref{G11:r}, exact in $D$, followed by its value at $D=4$. $\GelU=iH^{D-4}\Gamma(\frac D2)/((4\pi)^{D/2}(D-4)(D-3))$ is the unit of the localized tables, and $\mathcal N=H^4/(4\pi)^4$. Source entries are ledger ids, and confirmations name the global tests (``E1'', ``E2'', ``(b)'' and ``(c$n$)'' are parts of G11). All rows are in \texttt{expected\_output/g11\_factor\_table.json}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\caption{Paper A (conformal--conformal part).}\label{G11:tabA}\\
+\toprule
+object & carries & printed & definition & $r$ & content; source; confirmed by\\
+\midrule\endfirsthead
+\toprule
+object & carries & printed & definition & $r$ & content; source; confirmed by\\
+\midrule\endhead
+\eqA{13}, \eqA{14} & definition & \eqref{G11:def} & \eqref{G11:def} & $1$ & T01 (4); G07\\
+\eqA{59} & conformal 4-pt & $2i\kappa^2\frac{H^4a^2}{16\pi^2}\delta^4$ & same & $1$ & value right; displayed prefactor $\frac{i\GelKt^2}3$ for $\frac{i\kappa^2}3$ (T03-5), placement in \eqA{21} (T03-2); T03; G07 E4, G08\\
+\eqA{26}$=$\eqB{20} & CC--CC formal & $-\GelKt^2$ & $-4\GelKt^2$ & $\frac14$ & slots (T04-3); T04-1; G02 ($\times4$ off shell), G07 ($\lambda_{\rm CC}=4$), E1\\
+\eqA{60} & CC--CC, propagator inserted & $-\GelKt^2$ & $-4\GelKt^2$ & $\frac14$ & bracket right; T04-1; G01\\
+\eqA{66} & seven structures & $-\GelKt^2(aa')^{\frac D2-1}$ & $-4\GelKt^2(aa')^{\frac D2-1}$ & $\frac14$ & $C_{1c}$, $C_{3c}$ (T04-2); T04-1; G01\\
+\eqA{91} & eleven operators & $-\GelKt^2(aa')^{\frac D2-1}$ & $-4\GelKt^2(aa')^{\frac D2-1}$ & $\frac14$ & rows, Totals (T06--T08); T04-1; G01\\
+Tables I--III, caption & local & $+\GelKt^2\GelU$ & $-4\GelKt^2\GelU$ & $-\frac14$ & entries are $+$bracket coefficients (T04 (7), T11 (1)); entries T11-2..4; T04-1, T11-5; G05\\
+Tables I--III via $d_i$ in \eqA{123} & local & $-\GelKt^2\GelU$ & $-4\GelKt^2\GelU$ & $\frac14$ & $d_i=+\frac{\GelKt^2}{\kappa^2}\times$Totals; T11-5; G05\\
+Table IV & nonlocal & $+\GelKt^2\mathcal N$ & $-4\GelKt^2\mathcal N$ & $-\frac14$ & content zero (T08-1, T12): moot; T04-1, T11-5; G02, (b)\\
+\eqA{123}: $d_i$ terms & local & $-i\kappa^2a^2d_i$, $d_i\propto+\GelKt^2$ & $\propto-4\GelKt^2$ & $\frac14$ & absorbed; $d_3$, $d_4$ entries (T11-3, T07-1); T04-1, T11-5; G05\\
+\eqA{123}: 4-pt term & conformal 4-pt & $+2i\kappa^2\frac{H^4a^2}{16\pi^2}$ & same & $1$ & T03, T11-5; G07, G08\\
+\eqA{123}: ``$+$Table IV'' & nonlocal & $+$ & $-4$ & $-\frac14$ & moot; T11-5; G02, (b)\\
+\eqA{123}: $\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0$ & local finite & $+1$ & $-4$ & $-\frac14$ & the term does not exist (T11-4); T11-5; G05\\
+\eqA{129}: $\Delta c$ family & counterterms & $-i\kappa^2a^2\Delta c_i$ (subtracted) & $+i\kappa^2a^2\Delta c_i$ (added) & $-1$ & convention $\Delta c\to-\Delta c$; $c_1$ vertex (T10-3); T10-6; --\\
+\bottomrule
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\caption{Paper B (kinetic--kinetic and kinetic--conformal parts). $k=H^{D-2}\Gamma(D-1)/((4\pi)^{D/2}\Gamma(\frac D2))$, $k'=k/H^2$.}\label{G11:tabB}\\
+\toprule
+object & carries & printed & definition & $r$ & content; source; confirmed by\\
+\midrule\endfirsthead
+\toprule
+object & carries & printed & definition & $r$ & content; source; confirmed by\\
+\midrule\endhead
+\eqB{13} & definition & \eqref{G11:def} & \eqref{G11:def} & $1$ & T01 (4); G07\\
+\eqB{17} & kinetic 4-pt formal & $(\frac i8,-\frac i4,$ $-\frac i4,i)\kappa^2$ & $(\frac i8,-\frac i4,$ $-\frac i2,i)\kappa^2$ & $1$ & third coefficient (T13-1), arguments (T13-2); T13; G07 E4\\
+\eqB{22} & KK formal & $\kappa^2$ & $\kappa^2$ & $1$ & T14; G03, G07 ($\lambda_{\rm KK}=1$), E1\\
+\eqB{28} & cross formal & $\GelKt^2$ & $\kappa\GelKt$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & slots (T18-4); T18-1; G04, G06, G07, E1\\
+\eqB{57} & kinetic 4-pt local & $i\kappa^2k'$ & $i\kappa^2k'$ & $1$ & coefficients wrong (T13-7a,b,c); T13; G05, G08\\
+\eqB{62} & KK, nine terms & $\kappa^2$ & $\kappa^2$ & $1$ & T14; G03, E2\\
+\eqB{67} & KK inner-$\delta$ local & $-i\kappa^2k'$ & $-i\kappa^2k'$ & $1$ & spurious $H^4a^2$ (T14-1); T14; G05\\
+\eqB{72} & KK log part & $\kappa^2k$ & $\kappa^2k$ & $1$ & content wrong (T15-1..3); T15; G03, G08\\
+\eqB{103} & KK normal part & $-\kappa^2$ & $+\kappa^2$ & $-1$ & tables use $+\kappa^2$; T16-6; G03, (b)\\
+\eqB{104} & cross, twelve terms & $\GelKt^2$ & $\kappa\GelKt$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & coefficients right; T18-1; G04\\
+\eqB{130} & cross normal part & $-\GelKt^2$ & $+\kappa\GelKt$ & $-\frac{D-2}{8(D-1)}$ $[-\frac1{12}]$ & T20-1, T18-1; G04\\
+Table I & KK log, nonlocal & $\kappa^2\mathcal N$ & $\kappa^2\mathcal N$ & $1$ & content (T15-4); G03, G08\\
+Table II & cross log, nonlocal & $\GelKt^2\mathcal N$ & $\kappa\GelKt\mathcal N$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & content (T19-2, T19-4); G04, G08\\
+Tables III--V & KK local & $\kappa^2\GelU$ & $\kappa^2\GelU$ & $1$ & entries (T23-1..3), absorbable; T23; G05\\
+Table VI & KK nonlocal & $\kappa^2\mathcal N$ & $\kappa^2\mathcal N$ & $1$ & content (T24-1..6); T24; G03, (b)\\
+Tables VII--IX & cross local & $\GelKt^2\GelU$ & $\kappa\GelKt\GelU$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & entries (T25), absorbable; T25, T18-1; G05\\
+Table X & cross nonlocal & $\GelKt^2\mathcal N$ & $\kappa\GelKt\mathcal N$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & content (T26-1, T26-2), row 1 (T26-3); G04, G06, (b)\\
+\eqB{152}: $d_i$, Table VI & KK regulated & $+i\kappa^2a^2d_i$, $+$VI & same & $1$ & $d_i$ values (T23-4..6); T23; G05\\
+\eqB{152}: $\ln(aa')$ line & local finite & $\frac{i\kappa^2}{(4\pi)^2}$ & inputs: $\frac{2i\kappa^2}{(4\pi)^2}$ & $\frac12$ & corrected line $=0$; T23-4; G08\\
+\eqB{159}: cross $d_i$, Table X & cross regulated & $\propto\GelKt^2$ & $\propto\kappa\GelKt$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & T25, T26, T18-1; G05, G06, (b)\\
+\eqB{165}, \eqB{174}: $d_i$ & total local & $d^K+d^X$ & $d^K+\frac\kappa{\GelKt}d^X$ & $1$; $\frac1{12}$ & T27, T18-1; G05\\
+\eqB{165}, \eqB{174}: $(\frac{8(D-1)}{D-2})^2$Table X, literal & cross nonlocal & $\kappa^2\mathcal N$ & $\kappa\GelKt\mathcal N$ & $\frac{8(D-1)}{D-2}$ $[12]$ & T27-1; G06, (b), (c4)\\
+\quad same, common-unit reading & cross nonlocal & $\frac{\kappa^4}{\GelKt^2}\mathcal N$ & $\kappa\GelKt\mathcal N$ & $(\frac{8(D-1)}{D-2})^3$ $[1728]$ & T27-1; G06, (b), (c4)\\
+\eqB{165}, \eqB{174}: Table VI, $\ln$ line & total & $+$VI; line as \eqB{152} & & $1$; $\frac12$ & T27, T23-4\\
+\eqB{174}: $\Delta c$ family & counterterms & $+i\kappa^2a^2\Delta c_i$ & same & $1$ & $S_2$ relabelling (T27-4), missing $2\Delta c_2H^3a\partial_0$ (T10-4)\\
+\bottomrule
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\caption{Paper C (v3 $=$ PRD 96, 105003 with the Erratum). $\nu$ is the implicit weight of a late-time table in units of $\kappa^2$; $X=\kappa^2H^2/(2^4\pi^2)$.}\label{G11:tabC}\\
+\toprule
+object & carries & printed & definition & $r$ & content; source; confirmed by\\
+\midrule\endfirsthead
+\toprule
+object & carries & printed & definition & $r$ & content; source; confirmed by\\
+\midrule\endhead
+\eqC{9} & equation & $\GelM=i(-i\GelM)$ & same & $1$ & T01, T29\\
+\eqC{34}: $d_i$ & local, A share & $-d^A$ & $-4d^A$ & $\frac14$ & absorbed; T28 (1), T04-1; G05, (c3)\\
+\quad kinetic share & local & $+d^K$ & $+d^K$ & $1$ & C-step slips in $d_2$--$d_4$ (T28-2..4)\\
+\quad cross share & local & $+\frac\kappa{\GelKt}d^X$ & $+\frac\kappa{\GelKt}d^X$ & $1$ & $d_1$, $d_5$ fixed by Erratum (T28-1); G06\\
+\eqC{11}$=$\eqC{43}, \eqC{34}: Table I & CC--CC nonlocal & $+\GelKt^2\mathcal N$ & $-4\GelKt^2\mathcal N$ & $-\frac14$ & content zero: moot; T04-1, T11-5, T28-5; G02, (b)\\
+\quad Table II & KK nonlocal & $+\kappa^2\mathcal N$ & $+\kappa^2\mathcal N$ & $1$ & content inherited (B VI); T28; G03, (b)\\
+\quad Table III (v3) & cross nonlocal & $+\kappa\GelKt\mathcal N$ & $+\kappa\GelKt\mathcal N$ & $1$ & content inherited (B X); T28-5; G04, G06, (b)\\
+\quad Table III (2017) & cross nonlocal & $+\GelKt^2\mathcal N$ & $+\kappa\GelKt\mathcal N$ & $\frac{D-2}{8(D-1)}$ $[\frac1{12}]$ & fixed by Erratum item 3; T28-5; (b)\\
+\quad local $2H^4$ & 4-pt & $+$ & $+$ & $1$ & T03\\
+\quad local $\frac9{40}$ & local finite & $+$ (from A) & $-4$ (if it existed) & $-\frac14$ & spurious (T11-4)\\
+\quad $\ln(aa')$ line & local finite & as \eqB{152} & & $\frac12$ & corrected line $0$ (T23-4)\\
+\eqC{55} & generic source & \eqC{55} as printed & $\nu c\times$\eqC{55} & $1$ & $\nu$ and $c$ implicit; SK reversal implicit and right; T30-5, T29-4\\
+Table VIII & late time, CC & $\nu=+\frac1{144}$ & $\nu=-\frac1{36}$ & $-\frac14$ & content zero: moot; T30-5, T31-8; (c5)\\
+Table IX & late time, KK & $\nu=1$ & $\nu=1$ & $1$ & T31-8; (c5)\\
+Table X & late time, cross & raw ($\nu=1$) & $\nu=\frac1{12}$ & $12$; with \eqC{56}: $1$ & \eqC{56} applies $\frac1{12}$; T31-8; (c5), (c6)\\
+captions VIII, X (2017) & late time & $(4\pi)^2$ & $(4\pi)^4$ & $16\pi^2$ & fixed by Erratum item 4 (T31-11)\\
+\eqC{44} & late-time local & $1-X(\Delta c_4-\frac34)\ln a$ & $1+X(16\pi^2\Delta c_3-\frac34)\ln a$ & $-1$ & whole response reversed; $\Delta c_4$ for $\Delta c_3$; T29-3 (refined); (c7)\\
+\eqC{56} & late-time nonlocal & $1-16X[\dots]$ & $1+16X[\dots]$ & $-1$ & bracket $0$ after correction; T32-1; (c6)\\
+\eqC{58} & physical mode & $\frac{\eqC{44}+\eqC{56}}{a}$ & & $-1$ & local term lacks $\frac1\pi$ (T32-2); T32-1, T29-3\\
+\bottomrule
+\end{longtable}
+}
+
+% -------------------------------------------------------------------------------------
+\subsection{Confirmation by direct computation}
+\label{G11:direct}
+
+\paragraph{E0, E1: formal prefactors \tC.} The de Donder sum $T^A+T^B+T^C=2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\eta_{\mu\nu}\eta_{\rho\sigma}$ holds in every component. At P1--P3 off shell, the differences
+\begin{equation}
+\text{CC}_{\rm def}-4\,\eqA{26},\qquad \text{KK}_{\rm def}-\eqB{22},\qquad \text{X}_{\rm def}-12\,\eqB{28}\quad(\GelKt=\kappa/12)
+\label{G11:E1}
+\end{equation}
+vanish identically, with the logarithm placeholders and the constant of $i\Delta_A$ included. The values themselves are nonzero, for example $\text{CC}_{\rm def}=-251.04$, $\text{KK}_{\rm def}=-354.81$ and $\text{X}_{\rm def}=-1156.93$ at P1 (units $N^2$, $\kappa=1$). This is a fourth independent engine for the factors $4$ (T04, G02, G07), $1$ (T14, G03, G07) and $\kappa/\GelKt$ (T18, G04, G07). Since every multiplier is positive, it also confirms the absolute sign of G07 for \eqA{26}, \eqB{22} and \eqB{28}.
+
+\paragraph{E2, E3: the on-shell kernel \tC.} At P1--P4 (P4 timelike) the following hold exactly:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item CC $=0$;
+\item KK $=-\kappa^2\mathcal NH^4[384(aa')^3/y^3+1920(aa')^2(a-a')^2/y^4]$;
+\item X $=-1536\,\kappa\GelKt\,\mathcal NH^4(aa')^3(y+4)/y^4$;
+\item $(3K)=(K3)$;
+\item the coefficients of $\ln y$, $\ln(aa')$ and $c$ vanish.
+\end{itemize}
+The total, in units of $\kappa^2N^2$ with $\GelKt=\kappa/12$, is $-3869.745450$ at P1, $-85694.20188$ at P2 and $-3.103338713$ at P3. This reproduces G03's KK values ($-2476.81296$, $-27353.7896$, $-2.56514$) and the closed forms of T24, T26 and T27 (5).
+
+\paragraph{(b): tables against the kernel \tC.} Table~\ref{G11:tabfare} lists the ratio of the direct kernel to each assembly. My evaluator and transcription reproduce G03's ratios for the printed kinetic table ($0.1964$, $0.2800$, $0.0924$, version b2) and G04's for C Table III ($-0.644$, $1.68$, $0.0533$) and B Table X ($-4.37$, $0.634$, $0.0475$). They are therefore consistent with two earlier, independent evaluations.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{p{7.6cm}lp{4.6cm}}
+\toprule
+assembly (weights in $\kappa^2\mathcal N$ units) & sector & direct/assembly at P1, P2, P3\\
+\midrule
+Table IV$'$ (T12, V5) alone & CC (=0) & exact (both are 0)\\
+corrected \eqC{34}$'$: $-\frac1{36}$I$'$ + II$'$(R) + $\frac1{12}$III$'$(canonical) & total & \textbf{exact}, no logarithm\\
+\quad same with II$'$ canonical and III$'$ R3; with II$'$ R and III$'$ R2 & total & \textbf{exact}\\
+II$'$(R) alone; III$'$(canonical) alone per $\kappa\GelKt$ & KK; X & exact; exact\\
+\midrule
+A \eqA{129} ``$+$Table IV'' ($+\frac1{144}$) & CC (=0) & assembly $159.85$, $1478.80$, $0.18396$\\
+C \eqC{34}/\eqC{43}, v3: $\frac1{144}$I + II + $\frac1{12}$III & total & $0.3761$, $0.6547$, $0.08241$\\
+C tables with the corrected weights $-\frac1{36}$, $1$, $\frac1{12}$ & total & $0.3490$, $0.6197$, $0.08045$\\
+C, 2017 weights $\frac1{144}$, $1$, $\frac1{144}$ (row 1 $=2\ln x/x$) & total & $0.3115$, $0.8251$, $0.1089$\\
+B \eqB{152}+\eqB{159}, each table with its own header & KK+X & $0.3075$, $0.8135$, $0.1082$\\
+B \eqB{165}/\eqB{174}, literal ($1\times$X) & KK+X & $0.4402$, $0.07134$, $0.01895$\\
+B \eqB{165}/\eqB{174}, common unit ($144\times$X) & KK+X & $-0.00720$, $5.39\times10^{-4}$, $1.58\times10^{-4}$\\
+C Table II $=$ B Table VI alone & KK & $0.1964$, $0.2800$, $0.09244$\\
+C Table III (v3) alone, per $\kappa\GelKt$ & X & $-0.6444$, $1.6815$, $0.05333$\\
+\bottomrule
+\end{tabular}
+\caption{Direct kernel versus the table sums formed in the papers. Every printed assembly also has nonzero coefficients of $\ln(y/4)$, and every assembly containing Table II has nonzero coefficients of $\ln(aa')$ (\texttt{check\_G11\_assemblies.txt}).}
+\label{G11:tabfare}
+\end{table}
+
+\paragraph{Exact weight fit \tC.} The fit gives the following:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item corrected $\{$II$'$(R), III$'$(canonical)$\}$: the unique solution $(w_{\rm II},w_{\rm III})=(1,\frac1{12})$. The same holds with II$'$ canonical and III$'$ R2;
+\item corrected $\{$I$'$, II$'$, III$'\}$: $(w_{\rm I},1,\frac1{12})$ with $w_{\rm I}$ free, because Table I$'$ vanishes identically;
+\item printed $\{$C I, II, III$\}$, $\{$C II, III$\}$ and $\{$B VI, X$\}$: no solution;
+\item C II alone against KK, and C III alone against X: no solution;
+\item A Table IV alone: it vanishes for no nonzero weight.
+\end{itemize}
+The direct kernel, computed from \eqref{G11:def}, therefore fixes the relative and absolute weights of the kinetic and cross tables independently of the ledger's derivation. These weights are $+\kappa^2$ and $+\kappa\GelKt$, i.e.\ $1:\frac1{12}$ at $D=4$. No overall factor or set of weights can repair any printed set of tables.
+
+% -------------------------------------------------------------------------------------
+\subsection{Relative signs}
+\label{G11:relsigns}
+
+\paragraph{4-point versus 3-point parts.} Every printed total combines the two with the same sign, and that sign is the definition sign:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item In \eqA{123}/\eqA{129} the 4-point term $+2i\kappa^2\frac{H^4a^2}{16\pi^2}$ (exact) sits next to the $d_i$ terms $-i\kappa^2a^2d_i$. The latter have the definition sign and $\frac14$ of their magnitude.
+\item In \eqB{152} the brackets of \eqB{57} (4-point) and \eqB{72} (3-point) are added with the same sign. Their coefficient sums are exactly the printed $\ln(aa')$ line $(\frac{11}4,\frac{11}2,-6,-\frac32)$; the prefactor is $\frac12$ of the inputs (T23-4).
+\item In \eqC{11}/\eqC{34}/\eqC{43} the constant $2H^4$ (A's 4-point) enters with the same sign as B's line and the $d_i$.
+\end{itemize}
+The independent test is the local $\ln(aa')$ sector (c8). It uses the corrected values, exact in $D$, in units $i\kappa^2k\,\delta^D$, with $L=\ln(aa')$:
+\begin{align}
+\text{kinetic 4-pt (T13 (4))}&=-\tfrac{D(D-1)}4L\partial^2+DL\nabla^2-\tfrac{D(D-1)}4H^2a^2,\nonumber\\
+\text{kinetic 3-pt (T15 (1))}&=\tfrac{D-1}{D-3}L\partial^2-\tfrac4{D-3}L\nabla^2+\tfrac{D-1}{D-3}H^2a^2,\nonumber\\
+\text{conformal 4-pt (T03)}+\text{cross 3-pt (T19-3)}&=\tfrac{D(D-2)}4H^2a^2-\tfrac{D-2}{D-3}H^2a^2,\nonumber\\
+\text{sum}&=-\tfrac{(D-4)(D+1)}{4(D-3)}\big[(D-1)L\partial^2+H^2a^2-4L\nabla^2\big]\to0 .
+\label{G11:lnsector}
+\end{align}
+The sum agrees exactly with G08's direct computation. Reverse the sign of both 4-point parts and $6L\partial^2-8L\nabla^2+2H^2a^2$ is left at $D=4$. These $\ln(aa')$ terms are neither de Sitter invariant nor of counterterm form. The constant-metric Ward identity (G05) and G08 exclude them. So only relative sign $+1$ is consistent. This is a third confirmation, after G07 E5 (the complete local Weyl identity) and G05/G08.
+
+\paragraph{A, B-kinetic and B-cross inside \eqC{34}/\eqC{43}.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Local $d_i$} (c3). C combines the printed parts as $d^C=-d^A+d^K+\frac{8(D-1)}{D-2}d^X$. The definition requires $(-4,1,\frac\kappa{\GelKt})$ for the printed $d^A$, $d^K$ and $d^X$. A writes $-i\kappa^2a^2d^A$ where C writes $+i\kappa^2a^2d$; its $d^A$ are $\frac14$ of the true ones; B's $d^X$ carry $(\GelKt/\kappa)^2\kappa^2$. Hence the relative signs are right and the cross weight is right; the A share is $\frac14$ of its true size. Everything is absorbed by $c_i=-d_i+\Delta c_i$. The C-step slips in $d_2$--$d_4$ are T28-2..4.
+\item \emph{Nonlocal.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Table II ($+\kappa^2$) and Table III ($+\kappa\GelKt$, v3) have the right relative sign and the right relative weight, $12:1$. This is forced uniquely by the direct kernel (exact weight fit). The 2017 weight $\GelKt^2$ was $\frac1{12}$ of the correct one.
+  \item Table I enters with $+\GelKt^2$ instead of $-4\GelKt^2$: wrong sign and $\frac14$. This is moot, since Table I$'=0$.
+  \end{itemize}
+\item \emph{Finite local constants.} The ``$2$'' (A's 4-point) is right. The ``$\frac9{40}$'' is copied with A's caption sign and does not exist (T11-4). The $\ln(aa')$ line is copied from \eqB{152} with the right sign; its corrected value is $0$.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{The late-time chain of Paper C}
+\label{G11:late}
+
+\paragraph{(c5) Implicit weights.} T31's rule for the $(aa')^2(a^2+a'^2)$ rows is entry $=\nu2^Na[-\alpha\ln a+(3+\frac N2)\alpha-\beta]$. Row 5 ($N=3$) of each table gives $\nu=\frac1{144}$ for VIII, $1$ for IX and $1$ for X (raw), from the $\ln a$ and the constant term alike. The definition weights are $-\frac1{36}$, $1$ and $\frac1{12}$. VIII therefore carries $-\frac14$ (moot), and X is raw; \eqC{56} applies the $\frac1{12}$ correctly (T31-8).
+
+\paragraph{(c6) \eqC{56}.} The chain is as follows.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \eqC{27} has the source $-a^{-2}\int d\eta'\tilde u_0\int d^3x'\GelM_1e^{i\vec k\cdot(\vec x'-\vec x)}$, with $\GelM=i(-i\GelM)$ and $\GelM_{\rm ret}=i[T(y_{++})-T(y_{+-})]$ (T29-4).
+\item The table entries are $+$RHS(27) (T32-1, (E2)).
+\item The printed Totals with the weights $(1,1,\frac1{12})$ give RHS(27) $=+\tilde u_0\frac{H^4}{(4\pi)^2}[A\,a\ln a+B\,a]$, with $A=-\frac{1201}{40}$ and $B=\frac{42827}{240}$.
+\item The printed rules \eqC{28} and \eqC{31} then give
+\begin{equation}
+\tilde u=\tilde u_0\Big\{1+\frac{\kappa^2H^2}{\pi^2}\Big[-\frac{3603}{2^9\cdot15}a\ln a+\frac{50033}{2^{10}\cdot15}a\Big]\Big\}.
+\label{G11:c6}
+\end{equation}
+\end{itemize}
+The bracket is reproduced exactly, but \eqC{56} prints the outer sign $-$. The factor is $r=-1$ (T32-1). With corrected inputs $A=B=0$ (T31), so the sign multiplies nothing.
+
+\paragraph{(c7) \eqC{44}.} Take the local term $+i\kappa^2a^2\Delta c_3H^4\delta^4$ of \eqC{43}. It gives $\GelM_1=-\Delta c_3H^4a^2\delta^4$, hence RHS(27) $=+\Delta c_3H^4\tilde u_0$. The late-time solution of $(\partial_t^2+H\partial_t)\tilde u_1=S$ is $S\ln a/H^2$ (checked with \texttt{dsolve}); \eqC{44} uses this coefficient 1, not the $\frac13$ of the printed \eqC{29}. The finite local terms of the printed \eqC{43} add $2-\frac{33}4+\frac{11}2=-\frac34$ in units $\tilde u_0H^4/(4\pi)^2$, using the responses of T29 (5). The chain therefore gives
+\begin{equation}
+\tilde u=\tilde u_0\Big\{1+\frac{\kappa^2H^2}{2^4\pi^2}\big(16\pi^2\Delta c_3-\tfrac34\big)\ln a\Big\},\qquad\text{printed: }\ \tilde u_0\Big\{1-\frac{\kappa^2H^2}{2^4\pi^2}\big(\Delta c_4-\tfrac34\big)\ln a\Big\}.
+\label{G11:c7}
+\end{equation}
+The whole response is reversed, the counterterm and the finite constant alike; $r=-1$. This is the same factor as for \eqC{56}. C's late-time step thus reverses the sign of the entire first-order solution relative to \eqC{27} with $\GelM=i(-i\GelM)$, and \eqC{58} $=[\eqC{44}+\eqC{56}]/a$ inherits it in both terms.
+
+Which step introduces the reversal cannot be decided from the print. It matters wherever a renormalization condition is imposed. With the corrected source (T32 (5)) and $c_3=0$, the correct chain gives $\tilde u/\tilde u_0=1+\frac{2GH^2}{3\pi}\ln a$ (growth); C's sign would turn it into a decay.
+
+% -------------------------------------------------------------------------------------
+\subsection{Corrected overall factors of the nonlocal tables that enter Paper C}
+\label{G11:factors}
+
+\begin{resultbox}[Corrected weights (definition sign, rescaled frame)]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item C Table I ($=$ A Table IV, $+$bracket coefficients): $-4\GelKt^2\frac{H^4}{(4\pi)^4}=-\frac{(D-2)^2}{16(D-1)^2}\kappa^2\frac{H^4}{(4\pi)^4}\to-\frac1{36}\kappa^2\frac{H^4}{(4\pi)^4}$ (printed $+\frac1{144}$). The corrected content is zero (T08-1, T12), so it contributes nothing.
+\item C Table II ($=$ B Table VI): $+\kappa^2\frac{H^4}{(4\pi)^4}$, as printed. The content is T24's Table VI$'$ (representation R, or canonical).
+\item C Table III ($=$ B Table X): $+\kappa\GelKt\frac{H^4}{(4\pi)^4}=+\frac{D-2}{8(D-1)}\kappa^2\frac{H^4}{(4\pi)^4}\to\frac1{12}\kappa^2\frac{H^4}{(4\pi)^4}$, as printed in v3/Erratum item 3. The 2017 weight was $\frac1{144}$. The content is T26's Table X$'$ (canonical, R3 or R2).
+\item With these weights, the nonlocal part of the corrected \eqC{34}$'$/\eqC{43}$'$ equals the direct kernel exactly (part (b)):
+\begin{equation}
+-i\GelM_{\rm nl}=-\frac{\kappa^2H^8}{(4\pi)^4}\Big[\frac{512(aa')^3}{y^3}+\frac{512(aa')^3}{y^4}+\frac{1920(aa')^2(a-a')^2}{y^4}\Big]\qquad(x\neq x',\ D=4).
+\label{G11:kernel}
+\end{equation}
+\item Late time (C (55), Tables VIII--X): entry $=\nu\,c\,a^{p-2}\Dop^NS_K[f]$ in units $\tilde u_0(0,k)H^4/(4\pi)^2$, with $\nu_{\rm VIII}=-\frac1{36}$ (moot), $\nu_{\rm IX}=1$ and $\nu_{\rm X}=\frac1{12}$; $\GelM_{\rm ret}=i[T(y_{++})-T(y_{+-})]$ and no $\delta$ terms in $\GelM_{+-}$. RHS(27) maps to $\tilde u_1$ with the corrected operator $\partial_t^2+H\partial_t$ and the outer sign $+$ (T29-1; (c6), (c7)).
+\item In B's final result (174$'$): Table VI$'$ with weight $1$ and Table X$'$ with weight $\frac{D-2}{8(D-1)}\to\frac1{12}$ (T27-1).
+\end{itemize}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{How the printed versions fare}
+\label{G11:printed}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Formal expressions:}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \eqA{26} (and \eqA{60}, \eqA{66}, \eqA{91}) carry $\frac14$;
+  \item \eqB{28} and \eqB{104} carry $\frac1{12}$, and \eqB{130} carries $-\frac1{12}$;
+  \item \eqB{103} carries $-1$;
+  \item \eqB{22}, \eqB{62}, \eqB{17} (with its coefficient typo) and \eqA{59} (final value) are right.
+  \end{itemize}
+\item \emph{Nonlocal tables against the kernel} (Table~\ref{G11:tabfare}). Every printed assembly fails: the ratios depend on the point and the logarithm coefficients do not vanish, so no weights exist. The two papers' own final sums give $0.376$, $0.655$, $0.0824$ (\eqC{34}/\eqC{43}) and $0.440$, $0.0713$, $0.0189$ (\eqB{165}/\eqB{174}, literal reading). Correcting the weights alone does not help ($0.349$, $0.620$, $0.0804$), since the content errors dominate. These are inherited from T15--T26 and T08.
+\item \emph{Local parts:}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item A's $d_i$ carry $\frac14$;
+  \item A's $\frac9{40}$ term carries $-\frac14$ and does not exist;
+  \item B's cross $d_i$ carry $\frac1{12}$ in \eqB{159} and \eqB{165}--\eqB{170}, whereas C's \eqC{35}, \eqC{39} carry the factor right;
+  \item the $\ln(aa')$ line carries $\frac12$ of its inputs (corrected: $0$).
+  \end{itemize}
+  All of these are absorbable or moot.
+\item \emph{Late time:} \eqC{44}, \eqC{56} and \eqC{58} carry $-1$ relative to their own inputs; Table X is raw, and \eqC{56} applies $\frac1{12}$ correctly.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdict}
+\label{G11:verdict}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Passed (ledger baseline).}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Every factor of Tables~\ref{G11:tabA}--\ref{G11:tabC} follows from the ledger.
+  \item The independent engine confirms the three formal prefactors exactly (E1), and the on-shell kernel exactly at four points (E2).
+  \item The direct kernel fixes the weights of the corrected kinetic and cross tables uniquely, to $+\kappa^2$ and $+\kappa\GelKt$ (exact weight fit).
+  \item With the weights $(-\frac1{36},1,\frac1{12})$ the corrected Tables I$'$--III$'$ of C reproduce the complete kernel exactly, in three representations.
+  \item The relative sign of the 4-point and 3-point parts is $+1$ in every printed total, and it is forced by the $\ln(aa')$ Ward identity.
+  \item Inside \eqC{34}/\eqC{43} the kinetic and cross parts are consistent in sign and in weight (v3). The A part has the wrong nonlocal sign and lacks the factor 4 in both the local and the nonlocal pieces. This has no consequence after correction: its local part is absorbed and its nonlocal part is zero.
+  \end{itemize}
+\item \textbf{Printed: failed.} No printed assembly of nonlocal tables equals the kernel for any choice of weights. The final late-time results carry the factor $-1$.
+\item \textbf{Limits.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The direct checks are pointwise at $D=4$, at $x\neq x'$, at four points. They see neither contact terms nor finite local parts; those are covered by G05 and G09.
+  \item The weight of Table I$'$ cannot be fixed on shell, because its content is zero. It rests on the off-shell E1, G02 and G07, and on the identification of Table I--IV entries as $+$bracket coefficients (T04, T11-5, G02).
+  \item The 4-point factors are taken from T03, T13 and G07 (Weyl mode); they are not recomputed here.
+  \item The late-time chains (c6) and (c7) use T29's responses and T31's rule as given.
+  \item Which step of C produces the common factor $-1$ of \eqC{44} and \eqC{56} cannot be decided from the print.
+  \end{itemize}
+\end{itemize}
+
+\begin{discbox}[Ledger status after G11]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Refined (classification unchanged): T29-3, together with T32-1.} The factor $-1$ that T32-1 found for \eqC{56} also multiplies the \emph{whole} local response \eqC{44}. It applies to the counterterm and to the finite constant ($-\frac34$ from the printed \eqC{43}) alike, not only, as T29-3 states, to the counterterm. It is therefore a property of C's late-time step and not of the nonlocal tables. \eqC{58} inherits it in both of its terms. T29-3 stays absorbable and T32-1 erratum-wrong.
+\item \textbf{Confirmed by new routes (no change).}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item T04-1, T14 and T18-1: definition $=4\times$\eqA{26}, $1\times$\eqB{22} and $12\times$\eqB{28}, exactly, with a fourth independent engine.
+  \item T18-1, T28-5, T27-1 and T31-8: the direct kernel fixes the weights of the corrected kinetic and cross tables uniquely to $1:\frac{D-2}{8(D-1)}$. So C v3's Table III weight is right, the 2017 weight was $\frac1{12}$ of it, and \eqB{165}/\eqB{174} is too large by 12 (literal) or 1728 (common unit).
+  \item T16-6 and T20-1: the corrected tables enter with positive weights.
+  \item T11-5 and T30-5 ($\nu_{\rm I}=-\frac1{36}$): confirmed off shell (E1) and by (c5), which reads the printed $+\frac1{144}$; moot.
+  \item T28 (1): C's $d_i$ combination has the right relative signs.
+  \item T23-4: \eqB{57} and \eqB{72} are added with the right relative sign.
+  \item T32-1: the \eqC{56} bracket is reproduced exactly with the opposite outer sign.
+  \item T13, T14 and T04: KW07's overall sign finding is not inherited by A--C.
+  \end{itemize}
+\item \textbf{Overturned: none. New entries: none.}
+\end{itemize}
+\end{discbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code}
+\label{G11:code}
+Directory \texttt{code/G11/}. Run with \texttt{cd code/G11 \&\& python3 <script>}, one script at a time. The scripts use sympy and mpmath; outputs are in \texttt{expected\_output/}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{g11lib.py}: the helper, which contains the engine, the literal printed expressions and the table evaluator.
+\item \texttt{check\_G11\_direct.py}: E0--E3, about 1\,s.
+\item \texttt{check\_G11\_assemblies.py}: part (b), with the exact weight fit, about 1\,s.
+\item \texttt{check\_G11\_ledger.py}: part (c), the 59-row table and the chains (c1)--(c8), about 2\,s. It writes \texttt{g11\_factor\_table.json}.
+\end{itemize}

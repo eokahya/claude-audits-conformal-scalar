@@ -1,0 +1,26 @@
+===== AS PRINTED =====
+  alpha  : identical
+  beta1  : differs (1 powers of y)
+  beta2  : differs (1 powers of y)
+  gamma1 : differs (5 powers of y);  printed - derived == K[f]_gamma1: False
+  gamma2 : differs (4 powers of y);  printed - derived == K[f]_gamma2: False
+  gamma3 : identical
+  delta  : identical
+  eps1   : differs (3 powers of y);  printed - derived == K[f]_eps1: True
+  eps2   : identical
+  eps3   : identical
+  zeta   : identical
+===== CORRECTED (primes + beta swap) =====
+  alpha  : identical
+  beta1  : identical
+  beta2  : identical
+  gamma1 : differs (4 powers of y);  printed - derived == K[f]_gamma1: True
+  gamma2 : differs (3 powers of y);  printed - derived == K[f]_gamma2: True
+  gamma3 : identical
+  delta  : identical
+  eps1   : differs (3 powers of y);  printed - derived == K[f]_eps1: True
+  eps2   : identical
+  eps3   : identical
+  zeta   : identical
+===== hand-simplified derived table (notes) vs assemble() =====
+  all entries identical: True

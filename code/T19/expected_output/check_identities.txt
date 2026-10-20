@@ -1,0 +1,18 @@
+== (a) (B.73), (B.74);  (b) (B.83) printed / with H^2;  Box on f(y) ==
+  D=3 f=Y^(-7/3)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 1e+00 H2 0e+00; n=1: pr 1e+00 H2 0e+00; n=1/2: pr 1e+00 H2 0e+00;
+  D=3 f=exp(Y/5)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 4e-01 H2 0e+00; n=1: pr 2e-01 H2 0e+00; n=1/2: pr 3e-01 H2 0e+00;
+  D=3 f=Y^2 ln Y  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 9e-01 H2 0e+00; n=1: pr 7e-01 H2 0e+00; n=1/2: pr 8e-01 H2 0e+00;
+  D=4 f=Y^(-7/3)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 4e-01 H2 0e+00; n=1: pr 1e+00 H2 0e+00; n=1: pr 1e+00 H2 0e+00;
+  D=4 f=exp(Y/5)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 6e-01 H2 0e+00; n=1: pr 4e-01 H2 0e+00; n=1: pr 4e-01 H2 0e+00;
+  D=4 f=Y^2 ln Y  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 6e-01 H2 0e+00; n=1: pr 5e-01 H2 0e+00; n=1: pr 5e-01 H2 0e+00;
+  D=5 f=Y^(-7/3)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 1e+00 H2 0e+00; n=1: pr 9e-01 H2 0e+00; n=3/2: pr 5e-01 H2 0e+00;
+  D=5 f=exp(Y/5)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 7e-01 H2 0e+00; n=1: pr 4e-01 H2 0e+00; n=3/2: pr 4e-01 H2 0e+00;
+  D=5 f=Y^2 ln Y  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 6e-01 H2 0e+00; n=1: pr 5e-01 H2 0e+00; n=3/2: pr 5e-01 H2 0e+00;
+  D=6 f=Y^(-7/3)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 1e+00 H2 0e+00; n=1: pr 1e+00 H2 0e+00; n=2: pr 6e-01 H2 0e+00;
+  D=6 f=exp(Y/5)  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 7e-01 H2 0e+00; n=1: pr 5e-01 H2 0e+00; n=2: pr 3e-01 H2 0e+00;
+  D=6 f=Y^2 ln Y  (73): 0.0e+00  (74): 0.0e+00  Box: 0.0e+00  (83) n=0: pr 7e-01 H2 0e+00; n=1: pr 5e-01 H2 0e+00; n=2: pr 4e-01 H2 0e+00;
+== (c) a'^2 d0^2 + a^2 d0'^2 = P^2 - 2aa' d0 d0' - H aa' P  (generic g) ==
+   True
+== (d) paper route at D = 4, F = H^2/(4 pi^2 y) ==
+  point 0: Leibniz 0.0e+00  route 2 0.0e+00  route 1 0.0e+00  intermediate 0.0e+00
+  point 1: Leibniz 0.0e+00  route 2 0.0e+00  route 1 0.0e+00  intermediate 0.0e+00

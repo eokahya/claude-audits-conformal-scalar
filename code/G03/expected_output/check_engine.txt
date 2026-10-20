@@ -1,0 +1,29 @@
+E1  jet derivatives vs sympy
+    D = 4, bi-jet: 7 derivative tests, max |jet - sympy| = 0
+    D = 5, bi-jet: 7 derivative tests, max |jet - sympy| = 0
+E2  operators
+    D = 4: Box y^(-3/7) jet - H^2[(4y-y^2)f''+D(2-y)f'] = 0
+    D = 5: Box y^(-3/7) jet - H^2[(4y-y^2)f''+D(2-y)f'] = 0
+    D = 4: Box^2    jet - sympy = 0
+    D = 4: Lap^2    jet - sympy = 0
+    D = 4: Lap Box  jet - sympy = 0
+    D = 4: Box^3    jet - sympy = 0
+E3  tensors
+    D = 4: pair symmetries True; components violating the flat de Donder sum: 0
+    D = 5: pair symmetries True; components violating the flat de Donder sum: 0
+    D = 6: pair symmetries True; components violating the flat de Donder sum: 0
+E4  vertex from B (21)
+    D = 4: 50 vertex terms; reconstruction residual 0; vertex - kappa d_mu[H^{mu nu} d_nu phi] = 0
+    D = 5: 80 vertex terms; reconstruction residual 0; vertex - kappa d_mu[H^{mu nu} d_nu phi] = 0
+E5  PS calculus
+    d(I(f)) - f = {}, I(d(f)) - f = {}
+E6  definition (13)+(21) vs the nine terms of (62), generic powers, off shell
+    D = 4, a = 4, a' = 9/4, y0 = 499743689/17640000: T^A: (13)+(21) = 6.579603e+02, (62) terms 1-4 = 6.579603e+02, diff = 0
+        T^B: (13)+(21) = 1.736954e+02, (62) terms 5-8 = 1.736954e+02, diff = 0;  T^C: -1.880528e+03 vs term 9 -1.880528e+03, diff = 0
+    D = 4, a = 1/4, a' = 9, y0 = -3852559/360000: T^A: (13)+(21) = 5.492841e+02, (62) terms 1-4 = 5.492841e+02, diff = 0
+        T^B: (13)+(21) = 1.628528e+03, (62) terms 5-8 = 1.628528e+03, diff = 0;  T^C: -2.000565e+03 vs term 9 -2.000565e+03, diff = 0
+    D = 5, a = 4, a' = 9/4, y0 = 618990089/17640000: T^A: (13)+(21) = 1.791182e+04, (62) terms 1-4 = 1.791182e+04, diff = 0
+        T^B: (13)+(21) = 2.672155e+02, (62) terms 5-8 = 2.672155e+02, diff = 0;  T^C: -4.689016e+04 vs term 9 -4.689016e+04, diff = 0
+    D = 5, a = 1/4, a' = 9, y0 = -386267/180000: T^A: (13)+(21) = -7.630618e+05, (62) terms 1-4 = -7.630618e+05, diff = 0
+        T^B: (13)+(21) = 1.970853e+06, (62) terms 5-8 = 1.970853e+06, diff = 0;  T^C: -8.595340e+05 vs term 9 -8.595340e+05, diff = 0
+runtime 9.5 s

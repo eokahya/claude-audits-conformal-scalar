@@ -1,0 +1,61 @@
+C1. Within C (54): (theta^2 + c theta) P = S_tot + r(a), theta = a d/da, zero data at a = a0
+    c = 1: unit constant source -> P = log(a/(b + 1)) - 1 + (b + 1)/a;  d P/d ln a -> 1
+           nonlocal r(a): d P_r/d ln a -> 0;  P_r(a -> oo) = (-19*b**2 - b + log((b + 1)**(19*b**3)/b**(19*b**3)) - 2)/(3*b**3)
+  [ok]     c = 1: constant source S -> (S/1) ln a
+  [ok]     c = 1: the corrected nonlocal source gives no growing term (P_r -> constant)
+  [ok]     P_r(oo) ~ (-2/3)/(a0-1)^3 as a0 -> 1: the constant is not defined for data at eta_i
+    c = 3: unit constant source -> P = log(a/(b + 1))/3 - 1/9 + (b + 1)**3/(9*a**3);  d P/d ln a -> 1/3
+           nonlocal r(a): d P_r/d ln a -> 0;  P_r(a -> oo) = (-19*b**2 - b + log((b + 1)**(19*b**3)/b**(19*b**3)) - 2)/(9*b**3)
+  [ok]     c = 3: constant source S -> (S/3) ln a
+  [ok]     c = 3: the corrected nonlocal source gives no growing term (P_r -> constant)
+    Hence within (54):  u~1 -> S_tot ln a + C(a0) + O(1/a)  (derived),  (S_tot/3) ln a + C (printed operator);
+    S_tot = (4pi)^2 c3 + 2/3; no a ln a, no a. With c3 = -1/(24 pi^2) there is no growth at all.
+
+C2. Full k dependence: u~1(eta)/u0(0,k) = int_{eta0}^{eta} d eta' [sin(k(eta-eta'))/k] R(eta')/eta'^2
+    R = R_nl(eta',k) [flat representation, exact] + S_tot e^{-ik eta'} [paired local constant]
+    k = 0.3, a0 = 1.25: nonlocal N(a = 1e2..1e6) = (-57.761701 - 21.164891j), (-58.514884 - 21.450609j), (-58.590204 - 21.479192j), (-58.597736 - 21.48205j), (-58.59849 - 21.482336j)
+         decade differences of N: 0.806, 0.0806, 0.00806, 0.000806  (shrink x10 per decade: 1/a approach)
+         fit g ln a + C + (c1 + c2 ln a)/a + c3/a^2:  nonlocal g = (-1.75e-10 - 7.86e-11j), C = (-58.59857339 - 21.4823678j);  unit local constant g = (1.00000000045 + 1.22953478381e-12j)
+  [ok]     nonlocal part -> constant + O(1/a): no a ln a, a, ln^2 a or ln a at finite k
+  [ok]     unit local constant -> exactly 1 x ln a, k independent: u~1 -> S_tot ln a + C(k, a0)
+    k = 0.3, a0 = 1.667: nonlocal N(a = 1e2..1e6) = (-5.841047 - 2.7020112j), (-5.9650894 - 2.7633053j), (-5.9775168 - 2.7694531j), (-5.9787598 - 2.770068j), (-5.9788841 - 2.7701295j)
+         decade differences of N: 0.138, 0.0139, 0.00139, 0.000139  (shrink x10 per decade: 1/a approach)
+         fit g ln a + C + (c1 + c2 ln a)/a + c3/a^2:  nonlocal g = (-1.25e-10 - 6.07e-11j), C = (-5.978897905 - 2.770136372j);  unit local constant g = (1.00000000045 + 1.16952913523e-12j)
+  [ok]     nonlocal part -> constant + O(1/a): no a ln a, a, ln^2 a or ln a at finite k
+  [ok]     unit local constant -> exactly 1 x ln a, k independent: u~1 -> S_tot ln a + C(k, a0)
+    k = 0.3: constant C(a0 = 1.25) - C(a0 = 1.67) = (-52.61967549 - 18.71223143j)  (growth coefficient 0 in both)
+    k = 1.0, a0 = 1.25: nonlocal N(a = 1e2..1e6) = (-18.994053 - 52.626092j), (-19.150498 - 53.242758j), (-19.166014 - 53.304269j), (-19.167564 - 53.310419j), (-19.167719 - 53.311034j)
+         decade differences of N: 0.636, 0.0634, 0.00634, 0.000634  (shrink x10 per decade: 1/a approach)
+         fit g ln a + C + (c1 + c2 ln a)/a + c3/a^2:  nonlocal g = (-5.36e-11 - 5.89e-10j), C = (-19.16773663 - 53.31110214j);  unit local constant g = (1.00000000498 + 4.4112373741e-11j)
+  [ok]     nonlocal part -> constant + O(1/a): no a ln a, a, ln^2 a or ln a at finite k
+  [ok]     unit local constant -> exactly 1 x ln a, k independent: u~1 -> S_tot ln a + C(k, a0)
+    k = 1.0, a0 = 1.667: nonlocal N(a = 1e2..1e6) = (0.80079357 - 6.8950288j), (0.83907827 - 7.0530988j), (0.84294641 - 7.0689557j), (0.84333362 - 7.0705419j), (0.84337235 - 7.0707006j)
+         decade differences of N: 0.163, 0.0163, 0.00163, 0.000163  (shrink x10 per decade: 1/a approach)
+         fit g ln a + C + (c1 + c2 ln a)/a + c3/a^2:  nonlocal g = (1.18e-10 - 1.85e-10j), C = (0.8433766468 - 7.070718193j);  unit local constant g = (1.00000000498 + 4.24920251275e-11j)
+  [ok]     nonlocal part -> constant + O(1/a): no a ln a, a, ln^2 a or ln a at finite k
+  [ok]     unit local constant -> exactly 1 x ln a, k independent: u~1 -> S_tot ln a + C(k, a0)
+    k = 1.0: constant C(a0 = 1.25) - C(a0 = 1.67) = (-20.01111328 - 46.24038395j)  (growth coefficient 0 in both)
+    k = 3.0, a0 = 1.25: nonlocal N(a = 1e2..1e6) = (47.081896 + 35.385248j), (47.252199 + 35.181647j), (47.268101 + 35.159507j), (47.26968 + 35.157275j), (47.269838 + 35.157052j)
+         decade differences of N: 0.265, 0.0273, 0.00273, 0.000273  (shrink x10 per decade: 1/a approach)
+         fit g ln a + C + (c1 + c2 ln a)/a + c3/a^2:  nonlocal g = (4.0e-9 + 2.27e-9j), C = (47.26985537 + 35.1570271j);  unit local constant g = (1.00000004462 + 9.92114784598e-10j)
+  [ok]     nonlocal part -> constant + O(1/a): no a ln a, a, ln^2 a or ln a at finite k
+  [ok]     unit local constant -> exactly 1 x ln a, k independent: u~1 -> S_tot ln a + C(k, a0)
+    k = 3.0, a0 = 1.667: nonlocal N(a = 1e2..1e6) = (25.198775 + 18.066759j), (25.783415 + 18.135751j), (25.841616 + 18.141557j), (25.847433 + 18.142127j), (25.848015 + 18.142184j)
+         decade differences of N: 0.589, 0.0585, 0.00585, 0.000584  (shrink x10 per decade: 1/a approach)
+         fit g ln a + C + (c1 + c2 ln a)/a + c3/a^2:  nonlocal g = (7.34e-9 + 4.47e-9j), C = (25.84807971 + 18.14218978j);  unit local constant g = (1.00000004461 + 1.00374050541e-9j)
+  [ok]     nonlocal part -> constant + O(1/a): no a ln a, a, ln^2 a or ln a at finite k
+  [ok]     unit local constant -> exactly 1 x ln a, k independent: u~1 -> S_tot ln a + C(k, a0)
+    k = 3.0: constant C(a0 = 1.25) - C(a0 = 1.67) = (21.42177566 + 17.01483732j)  (growth coefficient 0 in both)
+
+    k -> 0 consistency: full-k nonlocal part against the exact (54) solution of C1 (c = 1), a0 = 5/4
+    a = 10.0, k = 0.001: N = (-53.9782496131 - 0.0626552187997j),  P_r^(54) = -53.9782917134,  |diff| = 0.0627
+    a = 10.0, k = 0.0001: N = (-53.9782912924 - 0.0062655236401j),  P_r^(54) = -53.9782917134,  |diff| = 0.00627
+  [ok]     full-k result -> (54) result linearly in k
+    a = 1000.0, k = 0.001: N = (-63.0481790041 - 0.0734897916207j),  P_r^(54) = -63.0482300574,  |diff| = 0.0735
+    a = 1000.0, k = 0.0001: N = (-63.0482295468 - 0.00734898136746j),  P_r^(54) = -63.0482300574,  |diff| = 0.00735
+  [ok]     full-k result -> (54) result linearly in k
+
+    => with the full k dependence the late-time u~1 has the same secular term S_tot ln a as under (54);
+       the nonlocal part contributes only a k- and a0-dependent constant and falling terms.
+
+G12c: ALL CHECKS PASSED

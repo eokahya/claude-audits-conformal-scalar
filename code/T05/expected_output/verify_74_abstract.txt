@@ -1,0 +1,4 @@
+(74) chain-rule brackets, abstract y: 81/81 index choices agree identically
+negative control (prefactor 2 -> 1 in the last term of line 2): fails at 3/3 index choices
+IBP relations for F=y^p, A=y^q (symbolic p, q), residuals: [0, 0, 0]
+PASS

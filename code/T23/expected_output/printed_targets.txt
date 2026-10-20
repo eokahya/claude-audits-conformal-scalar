@@ -1,0 +1,19 @@
+(151) local part (units U): {'B2': -D/(D**2 - 3*D + 2), 'HB': D*(D - 4)/(2*D - 2), 'dB': -2*D/(D - 1), 'L': D/(D - 1), 'H3d': -D*(D - 2)/(D - 1), 'H4': 1}  [B2 printed with an extra H^2]
+Table III column H4  : {'alpha': -D**3*(D - 2)/(16*D - 16), 'beta2': (D**6 - 9*D**5 + 16*D**4 + 36*D**3 - 72*D**2 + 16*D + 32)/(16*D**2 - 48*D + 32), 'gamma1': (15*D**5 - 104*D**4 + 284*D**3 - 320*D**2 - 32*D + 160)/(16*D - 16), 'gamma2': -D**4 + 11*D**3/2 - 11*D**2/4 - 45*D/2 + 27}  Total: (-15*D**6 + 130*D**5 - 406*D**4 + 434*D**3 + 372*D**2 - 1112*D + 608)/(8*D**2 - 24*D + 16)
+Table IV  column B2  : {'alpha': -D/(D**2 - 3*D + 2), 'beta2': D/(D**2 - 3*D + 2)}  Total: 0
+Table IV  column HB  : {'alpha': D*(D - 4)/(2*D - 2), 'beta2': (D**5 - 6*D**4 + 5*D**3 + 34*D**2 - 12*D + 8)/((D - 1)**2*(4*D - 8)), 'gamma1': (D**3 + 4*D - 8)/((D - 1)*(4*D - 8)), 'gamma2': -1}  Total: (D**5 - 3*D**4 - 14*D**3 + 82*D**2 - 60*D + 24)/((D - 1)**2*(4*D - 8))
+Table V   column L   : {'alpha': D/(D - 1), 'beta2': D*(D**2 - 2*D + 4)/(D**2 - 3*D + 2), 'delta': D*(D**2 - 2*D - 4)/(4*D**2 - 12*D + 8), 'eps1': (-4*D**2 + 28*D - 16)/(4*D - 4), 'eps2': -D/(D - 1)}  Total: -D*(D**3 - 14*D**2 + 28*D - 20)/(4*D**2 - 12*D + 8)
+Table V   column dB  : {'alpha': -2*D/(D - 1), 'beta2': 2*D/(D - 1)}  Total: 0
+Table V   column LB  : {'delta': -D/(D**2 - 3*D + 2), 'eps1': D/(D**2 - 3*D + 2)}  Total: 0
+Table V   column Ld  : {'delta': D**2/(D**2 - 3*D + 2), 'eps1': -D**2/(D**2 - 3*D + 2)}  Total: 0
+(152) ln(aa') coefficients: {'HB': 11/4, 'H3d': 11/2, 'H4': -6, 'L': -3/2}  prefactor i kappa^2 x 1/(16*pi**2)
+B2: first form (B, a, c) = (0, 0, 0)
+    second form = 0
+HB: first form (B, a, c) = ((D**5 + 3*D**4 - 14*D**3 + 82*D**2 - 60*D + 24)/((D - 1)**3*(4*D - 8)), -2, D*(D - 5)/4 - (D - 1)/(D - 3))
+    second form = -4 + 205*EulerGamma/18 + (4*D**8 - 64*D**7 + 396*D**6 - 1239*D**5 + 2111*D**4 - 1886*D**3 + 742*D**2 + 44*D - 72)/((D - 3)*(D - 1)**3*(8*D - 32))
+H4: first form (B, a, c) = ((-15*D**6 + 130*D**5 - 406*D**4 + 434*D**3 + 372*D**2 - 1112*D + 608)/((D - 1)*(8*D - 16)), -9/2, (D - 2)*(D - 1)*(3*D - 8)/(4*(D - 3)))
+    second form = -9 + 98*EulerGamma/3 + (9*D**6 - 150*D**5 + 914*D**4 - 2774*D**3 + 4596*D**2 - 3960*D - 1376)/((D - 3)*(D - 1)*(16*D - 64))
+L: first form (B, a, c) = (-D*(D**3 - 14*D**2 + 28*D - 20)/((D - 1)*(4*D - 8)), 5/2, -D*(D - 5)/4 + (D - 1)/(D - 3))
+    second form = -65*EulerGamma/3 + 5 + (-4*D**6 + 56*D**5 - 281*D**4 + 638*D**3 - 608*D**2 + 108*D + 96)/((D - 3)*(D - 1)*(8*D - 32))
+dB: first form (B, a, c) = (0, 0, 0)
+    second form = 0

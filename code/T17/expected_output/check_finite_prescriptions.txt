@@ -1,0 +1,24 @@
+=== s_C = -1 ===
+  alpha  1/y: 3*kap/32 + 9*lam/64          ln(y)/y: 3*lam/32   printed 1/y: 0
+  beta2  1/y: -3*kap/64 - 9*lam/256        ln(y)/y: -3*lam/64  printed 1/y: 0
+  gamma1 1/y: -3*kap/8 - 63*lam/128        ln(y)/y: -3*lam/8   printed 1/y: -3/128
+  gamma2 1/y: 3*kap/64 - 3*lam/64          ln(y)/y: 3*lam/64   printed 1/y: 3/256
+  gamma3 1/y: 3*kap/64 + 9*lam/256         ln(y)/y: 3*lam/64   printed 1/y: 3/256
+  delta  1/y: -kap/32 - 3*lam/64 + 1/96    ln(y)/y: -lam/32    printed 1/y: 1/96
+  eps1   1/y: 9*lam/128 + 5/192            ln(y)/y: 0          printed 1/y: -1/192
+  eps2   1/y: -kap/32 - lam/64 - 1/32      ln(y)/y: -lam/32    printed 1/y: -1/96
+  eps3   1/y: kap/64 - 7*lam/512 - 1/384   ln(y)/y: lam/64     printed 1/y: -5/384
+  zeta   1/y: 1/96                         ln(y)/y: 0          printed 1/y: -1/48
+  common solution (lam, kap') reproducing all printed 1/y parts: none
+=== s_C = +1 ===
+  alpha  1/y: 3*kap/32 + 9*lam/64          ln(y)/y: 3*lam/32   printed 1/y: 0
+  beta2  1/y: -3*kap/64 - 9*lam/256        ln(y)/y: -3*lam/64  printed 1/y: 0
+  gamma1 1/y: -3*kap/8 - 63*lam/128        ln(y)/y: -3*lam/8   printed 1/y: -3/128
+  gamma2 1/y: 3*kap/64 - 3*lam/64          ln(y)/y: 3*lam/64   printed 1/y: 3/256
+  gamma3 1/y: 3*kap/64 + 9*lam/256         ln(y)/y: 3*lam/64   printed 1/y: 3/256
+  delta  1/y: -kap/32 - 3*lam/64 - 7/96    ln(y)/y: -lam/32    printed 1/y: 1/96
+  eps1   1/y: 9*lam/128 - 35/192           ln(y)/y: 0          printed 1/y: -1/192
+  eps2   1/y: -kap/32 - lam/64 - 1/32      ln(y)/y: -lam/32    printed 1/y: -1/96
+  eps3   1/y: kap/64 + 17*lam/512 + 7/384  ln(y)/y: lam/64     printed 1/y: -5/384
+  zeta   1/y: 5/96                         ln(y)/y: 0          printed 1/y: -1/48
+  common solution (lam, kap') reproducing all printed 1/y parts: none

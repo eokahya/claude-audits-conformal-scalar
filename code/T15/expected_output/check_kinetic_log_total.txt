@@ -1,0 +1,10 @@
+(i) corrected local ln content, kinetic 3-pt log (B.72') + 4-pt (B.57'), units i kappa^2 k:
+     Ld2  : ours (D - 1)/(D - 3)        T13 -D*(D - 1)/4     total -(D - 4)*(D - 1)*(D + 1)/(4*(D - 3))
+     LLap : ours -4/(D - 3)             T13 D                total (D - 4)*(D + 1)/(D - 3)
+     H2a2 : ours (D - 1)/(D - 3)        T13 -D*(D - 1)/4     total -(D - 4)*(D - 1)*(D + 1)/(4*(D - 3))
+     total == -(D-4)(D+1)/(4(D-3)){(D-1)[L d^2 + H^2 a^2] - 4 L Lap}: True
+     total at D = 4: 0
+(ii) printed (57) + printed (72) = [11/4, 11/2, -6, -3/2]  printed (152) = [11/4, 11/2, -6, -3/2]  equal: True
+     k = H^2/(8 pi^2) = 2 H^2/(4 pi)^2, so in the units of (152) the printed sum is [11/2, 11, -12, -3]
+     corrected sum in units i kappa^2/(4pi)^2: [0, 0, 0, 0]  (ln(aa') terms of (152) from the kinetic sector vanish)
+(iii) printed (72) local + T13 corrected (D = 4, units i kappa^2 k): {'L a^2Box': 0, 'L Ha d0': 0, 'L H^2a^2': -6, 'L Lap': 3} + non-log H^2a^2: -3  -> 3 L Lap - 6 L H^2 a^2 - 3 H^2 a^2 (T13 observation (8) reproduced)

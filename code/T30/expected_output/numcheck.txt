@@ -1,0 +1,33 @@
+K=1 1/x    a=  50: expansion =                -0.009604  quadrature =                -0.009604  diff = 0.0   (identity route diff = 0.0)
+K=1 1/x    a= 400: expansion =         -0.0012437578125  quadrature =         -0.0012437578125  diff = 0.0   (identity route diff = 0.0)
+K=1 lnx/x  a=  50: expansion =     -0.01299266343399872  quadrature =     -0.01299266343399871  diff = -3.09e-18   (identity route diff = -3.09e-18)
+K=1 lnx/x  a= 400: expansion =    -0.004333239352820122  quadrature =    -0.004333239352820122  diff = -2.27e-26   (identity route diff = -2.27e-26)
+K=1 lnx    a=  50: expansion =      0.05074789508043721  quadrature =      0.05074789508043721  diff = 4.31e-32
+K=1 lnx    a= 400: expansion =      0.05493366017847774  quadrature =      0.05493366017847774  diff = -4.31e-32
+K=1 ln2x   a=  50: expansion =      0.08795978501542358  quadrature =      0.08795978501542358  diff = 1.14e-19
+K=1 ln2x   a= 400: expansion =       0.3280454608362582  quadrature =       0.3280454608362582  diff = 8.42e-28
+K=2 1/x    a=  50: expansion =     -0.01803519079782874  quadrature =     -0.01803519079782874  diff = 3.39e-32   (identity route diff = 3.39e-32)
+K=2 1/x    a= 400: expansion =    -0.002456303346580575  quadrature =    -0.002456303346580575  diff = -1.93e-33   (identity route diff = -1.93e-33)
+K=2 lnx/x  a=  50: expansion =     -0.01688759571697998  quadrature =     -0.01688759571697997  diff = -2.65e-18   (identity route diff = -2.65e-18)
+K=2 lnx/x  a= 400: expansion =    -0.007393277263904548  quadrature =    -0.007393277263904548  diff = -1.95e-26   (identity route diff = -1.95e-26)
+K=2 lnx    a=  50: expansion =       0.0742170712677523  quadrature =       0.0742170712677523  diff = -4.93e-32
+K=2 lnx    a= 400: expansion =      0.08210362176420971  quadrature =      0.08210362176420971  diff = 4.93e-32
+K=2 ln2x   a=  50: expansion =       0.1062813767206469  quadrature =       0.1062813767206469  diff = 9.78e-20
+K=2 ln2x   a= 400: expansion =       0.4633767613103343  quadrature =       0.4633767613103343  diff = 7.22e-28
+K=3 1/x    a=  50: expansion =     -0.05864046010856292  quadrature =     -0.05864046010856292  diff = 6.16e-33   (identity route diff = 6.16e-33)
+K=3 1/x    a= 400: expansion =     -0.01248491136776995  quadrature =     -0.01248491136776995  diff = 1.23e-32   (identity route diff = 1.23e-32)
+K=3 lnx/x  a=  50: expansion =     0.007278251651298504  quadrature =     0.007278251651298506  diff = -2.32e-18   (identity route diff = -2.32e-18)
+K=3 lnx/x  a= 400: expansion =     -0.01423375504085885  quadrature =     -0.01423375504085885  diff = -1.71e-26   (identity route diff = -1.71e-26)
+K=3 lnx    a=  50: expansion =       0.1323471032790519  quadrature =       0.1323471032790519  diff = -2.47e-31
+K=3 lnx    a= 400: expansion =        0.159799212284865  quadrature =        0.159799212284865  diff = 3.45e-31
+K=3 ln2x   a=  50: expansion =       0.1044668871076946  quadrature =       0.1044668871076946  diff = 8.56e-20
+K=3 ln2x   a= 400: expansion =       0.7625801334629199  quadrature =       0.7625801334629199  diff = 6.31e-28
+K=4 1/x    a=  50: expansion =                  -0.4802  quadrature =                  -0.4802  diff = 0.0   (identity route diff = 0.0)
+K=4 1/x    a= 400: expansion =             -0.497503125  quadrature =             -0.497503125  diff = 0.0   (identity route diff = 0.0)
+K=4 lnx/x  a=  50: expansion =        0.807360735615223  quadrature =        0.807360735615223  diff = -2.06e-18   (identity route diff = -2.06e-18)
+K=4 lnx/x  a= 400: expansion =        0.762458380752652  quadrature =        0.762458380752652  diff = -1.52e-26   (identity route diff = -1.52e-26)
+K=4 lnx    a=  50: expansion =       0.3563487231269132  quadrature =       0.3563487231269132  diff = -2.96e-31
+K=4 lnx    a= 400: expansion =        0.694270307330497  quadrature =        0.694270307330497  diff = -4.93e-31
+K=4 ln2x   a=  50: expansion =       -0.215759783310111  quadrature =       -0.215759783310111  diff = 7.61e-20
+K=4 ln2x   a= 400: expansion =        1.323033774469936  quadrature =        1.323033774469936  diff = 5.59e-28
+max |diff|: {50: '3.09e-18', 400: '2.27e-26'}

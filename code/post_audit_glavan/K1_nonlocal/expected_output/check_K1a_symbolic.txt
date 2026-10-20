@@ -1,0 +1,102 @@
+K1a: nonlocal part of Glavan et al. (2020) Eq. (115) vs the audit kernel (T27 (5)); D = 4, x != x'
+     post-audit comparison; Glavan et al. was not used during the audit
+
+(0) transcription checks
+    (99) and (115) carry the same nonlocal terms (as printed)                              True
+      115.1   (kappa**2/(384*pi**4)) * d^2 d'^2 ( 1/(aa') d^2 [ln(mu^2 Dx^2)/Dx^2] )
+      115.2a  (-19*H**2*kappa**2/(384*pi**4)) * d^2 d^2 [ln(mu^2 Dx^2)/Dx^2]
+      115.2b  (3*H**2*kappa**2/(64*pi**4)) * nabla^2 d^2 [ln(mu^2 Dx^2)/Dx^2]
+      115.3   (H**2*kappa**2/(16*pi**4)) * d^2 nabla^2 [(ln(H^2 Dx^2/4)/2 + 1)/Dx^2]
+    nonlocal parts: (60) + (81) + (98) - (115) = 0 at x != x'                              True
+    nonlocal parts: (81) - [(78) + (78) with x <-> x'] = 0                                 True
+    (115) nonlocal part is x <-> x' symmetric                                              True
+    (115) nonlocal part depends on x - x' only through |x - x'| (isotropy)                 True
+    T27 stored output, kinetic canonical form                   transcribed correctly: True
+    T27 stored output, cross canonical form (per kappa kappa~)  transcribed correctly: True
+    T27 stored output, total canonical form                     transcribed correctly: True
+    T27 stored output, total closed form in Dx                  transcribed correctly: True
+    audit_kernel.py = stored output of code/T27/check_10_nonlocal_total.py                 True
+    audit_kernel.py: kinetic + cross + CC-CC shares = total                                True
+
+(1) the nonlocal terms of (115) at x != x' (closed forms; units kappa^2/pi^4 on the basis)
+    basis: B1 = H^2/Dx^6, B2 = 1/(aa' Dx^8), B3 = H^2 Deta^2/Dx^8;  Deta = eta - eta', 1/(aa') = H^2 eta eta'
+    115.1  kappa^2 d^2 d'^2 ( (1/aa') d^2 [ln(mu^2 Dx^2)/Dx^2] )/(384 pi^4)
+        = H**2*kappa**2*(X**2 + Y**2 + Z**2 - eta**2 - 10*eta*etap - etap**2)/(6*pi**4*(X**2 + Y**2 + Z**2 - eta**2 + 2*eta*etap - etap**2)**4)
+            free of ln Dx^2, ln mu^2 and ln(H^2/4) (logs and mu enter only at x = x')      True
+        basis coefficients (B1, B2, B3) = (    1/6,      -2,       0)
+    115.2  -kappa^2 H^2 (19 d^4 - 18 nabla^2 d^2) [ln(mu^2 Dx^2)/Dx^2]/(384 pi^4)
+        = -H**2*kappa**2*(4*X**2 + 4*Y**2 + 4*Z**2 + 23*eta**2 - 46*eta*etap + 23*etap**2)/(6*pi**4*(X**2 + Y**2 + Z**2 - eta**2 + 2*eta*etap - etap**2)**4)
+            free of ln Dx^2, ln mu^2 and ln(H^2/4) (logs and mu enter only at x = x')      True
+        basis coefficients (B1, B2, B3) = (   -2/3,       0,    -9/2)
+    115.3  kappa^2 H^2 d^2 nabla^2 [(ln(H^2 Dx^2/4)/2 + 1)/Dx^2]/(16 pi^4)
+        = -3*H**2*kappa**2*(X**2 + Y**2 + Z**2 + eta**2 - 2*eta*etap + etap**2)/(2*pi**4*(X**2 + Y**2 + Z**2 - eta**2 + 2*eta*etap - etap**2)**4)
+            free of ln Dx^2, ln mu^2 and ln(H^2/4) (logs and mu enter only at x = x')      True
+        basis coefficients (B1, B2, B3) = (   -3/2,       0,      -3)
+
+(2) total nonlocal part of (115) vs the audit kernel
+    (115), sum of the three terms      : (     -2,      -2,   -15/2)
+    audit, T27 corrected output (5)    : (     -2,      -2,   -15/2)   [= -2 (1, 1, 15/4)]
+    term-by-term coefficient vectors agree                                                 True
+    (115) - audit = 0
+    the two nonlocal parts are identical at every x != x' (exact)                          True
+
+(3) diagram by diagram (Glavan et al. diagram vs audit sector)
+    aa (60): kinetic x kinetic                         Glavan (   -3/2,       0,   -15/2)   audit kinetic  (   -3/2,       0,   -15/2)
+            aa (60): difference = 0                                                        True
+    ab+ba (81): kinetic x conformal, both orderings    Glavan (   -1/2,      -2,       0)   audit cross    (   -1/2,      -2,       0)
+            ab+ba (81): difference = 0                                                     True
+    bb (98): conformal x conformal                     Glavan (      0,       0,       0)   audit cccc     (      0,       0,       0)
+            bb (98): difference = 0                                                        True
+
+(4) canonical form, units (kappa^2 H^8/(4pi)^4) aa' [p^2 Phi_pp + p s Phi_ps + s^2 Phi_ss], y = aa'H^2Dx^2
+    (115) total  Phi_pp = -256*(2*y - 13)/y**4         Phi_ps = -1920/y**4     Phi_ss = 0
+            = code/T27 ((115) total)                                                       True
+    (60) aa      Phi_pp = -384*(y - 10)/y**4           Phi_ps = -1920/y**4     Phi_ss = 0
+            = code/T27 ((60) aa)                                                           True
+    (81) ab+ba   Phi_pp = -128*(y + 4)/y**4            Phi_ps = 0              Phi_ss = 0
+            = code/T27 ((81) ab+ba)                                                        True
+
+(5) flat limit and the identities of the hand derivation (README)
+    (101) nonlocal term at x != x': -2*kappa**2/(pi**4*(X**2 + Y**2 + Z**2 - eta**2 + 2*eta*etap - etap**2)**4)
+    (101): kappa^2 d^6[ln(mu^2 Dx^2)/Dx^2]/(384 pi^4) = -2 kappa^2/(pi^4 Dx^8)             True
+    H -> 0 of (115) : -2 kappa^2/(pi^4 Dx^8)
+    H -> 0 of (81)  : -2 kappa^2/(pi^4 Dx^8)
+    H -> 0 of (60)  : 0 kappa^2/(pi^4 Dx^8)
+    H -> 0 of audit : -2 kappa^2/(pi^4 Dx^8)
+    H -> 0 of (115) and of (81) equals (101); (60) has no flat part                        True
+    d^2 [ln(mu^2 Dx^2)/Dx^2] = -4/Dx^4                                                     True
+    d^2 [1/Dx^2] = 0                                                                       True
+    d^2 nabla^2 [1/Dx^2] = 0  (the "+1" of the last term)                                  True
+    d^2 d'^2 [eta eta' (-4/Dx^4)] = -768 eta eta'/Dx^8 + 64/Dx^6                           True
+    d^4 [ln(mu^2 Dx^2)/Dx^2] = -32/Dx^6                                                    True
+    nabla^2 d^2 [ln(mu^2 Dx^2)/Dx^2] = -48/Dx^6 - 96 Deta^2/Dx^8                           True
+    d^2 nabla^2 [(ln(H^2Dx^2/4)/2 + 1)/Dx^2] = -24/Dx^6 - 48 Deta^2/Dx^8                   True
+    d^6 [ln(mu^2 Dx^2)/Dx^2] = -768/Dx^8                                                   True
+
+(6) sensitivity of the comparison (each line must be nonzero)
+    1/(aa') read OUTSIDE d^2 d'^2 in term 115.1:  (115)alt - audit = (   -1/6,       0,       0)  i.e. -kappa^2 H^2/(6 pi^4 Dx^6)
+    the misreading changes the result (the printed parentheses are needed for agreement)   True
+    term 115.1   dropped:  difference = (   -1/6,       2,       0)
+            term 115.1 is necessary                                                        True
+    term 115.2a  dropped:  difference = ( -19/12,       0,       0)
+            term 115.2a is necessary                                                       True
+    term 115.2b  dropped:  difference = (    9/4,       0,     9/2)
+            term 115.2b is necessary                                                       True
+    term 115.3   dropped:  difference = (    3/2,       0,       3)
+            term 115.3 is necessary                                                        True
+
+(7) exact values at the sample points, in units kappa^2/pi^4 (compare check_K1b_numeric.py)
+    P1  Dx^2 = 39/50       spacelike  (115): -10.69834934195425774852     audit: -10.69834934195425774852     difference: 0
+            P1 exact difference = 0                                                        True
+    P2  Dx^2 = -39/100     timelike   (115): -383.2624216480990870310     audit: -383.2624216480990870310     difference: 0
+            P2 exact difference = 0                                                        True
+    P3  Dx^2 = -17/16      timelike   (115): -74.38500975802492786245     audit: -74.38500975802492786245     difference: 0
+            P3 exact difference = 0                                                        True
+    P4  Dx^2 = -7/1000     timelike   (115): -301541024.5730945439400     audit: -301541024.5730945439400     difference: 0
+            P4 exact difference = 0                                                        True
+    P5  Dx^2 = 13/100      spacelike  (115): -3186.162949476558944015     audit: -3186.162949476558944015     difference: 0
+            P5 exact difference = 0                                                        True
+    P6  Dx^2 = 67391/10000 spacelike  (115): -0.006541830808267908880095  audit: -0.006541830808267908880095  difference: 0
+            P6 exact difference = 0                                                        True
+
+ALL CHECKS PASSED

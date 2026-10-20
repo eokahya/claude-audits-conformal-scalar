@@ -1,0 +1,125 @@
+W2 pair, route A (analytic continuation, lam = -2): -2*log(a) + 2 - 2/a
+W2 pair, route B (light-cone delta'):                -2*log(a) + 2 - 2/a   [int d^3x' Delta(1/x^2) = -32*I*pi**2/(a*ap*(a - ap))]
+   routes agree: True
+corrected weights at D = 4: {'I': -1/36, 'II': 1, 'III': 1/12}
+
+--- Table II' [R] -> Table IX'   (nu = 1) ---
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: -4*L_a**2/3 + 28*L_a/3 - 14 + 8*pi**2/9
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: 56*L_a**2/3 - 196*L_a/3 - 112*pi**2/9 + 196/3
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: -209*L_a**2/6 + 359*L_a/2 - 1511/6 + 209*pi**2/9
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: 35*L_a**2/2 - 247*L_a/2 - 35*pi**2/3 + 317/2
+   (aa')^2(a^2+a'^2) Box^3/H^2        paper format: a[4/3 ln a + -6]             | a^0 part: -2*L_a**2/3 - 2*L_a + 7/3 + 4*pi**2/9
+   (aa')^2(a^2+a'^2) Box^2            paper format: a[-17/3 ln a + 70/3]         | a^0 part: 17*L_a**2/6 + 5*L_a - 17*pi**2/9 - 45/4
+   (aa')^2(a^2+a'^2) H^2 Box          paper format: a[22/3 ln a + -131/6]        | a^0 part: -11*L_a**2/3 - 15*L_a/2 + 21/4 + 22*pi**2/9
+   (aa')^2(a^2+a'^2) H^4              paper format: a[-3 ln a + 9/2]             | a^0 part: 3*L_a**2/2 + 9*L_a/2 - pi**2 + 3/2
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): -42
+   family (aa')^2(a^2+a'^2) through O(a^0): -13/6
+   TOTAL through O(a^0): -265/6
+
+--- Table II' [canonical] -> Table IX'   (nu = 1) ---
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: 5*L_a**2 - 35*L_a - 10*pi**2/3 + 105/2
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: -16*L_a**2 + 101*L_a - 146 + 32*pi**2/3
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: 17*L_a**2 - 96*L_a - 34*pi**2/3 + 271/2
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: -6*L_a**2 + 30*L_a - 42 + 4*pi**2
+   (aa')^2(a^2+a'^2) Box^3/H^2        paper format: a[-5 ln a + 45/2]            | a^0 part: 5*L_a**2/2 + 15*L_a/2 - 5*pi**2/3 - 35/4
+   (aa')^2(a^2+a'^2) Box^2            paper format: a[10 ln a + -85/2]           | a^0 part: -5*L_a**2 - 15*L_a/2 + 45/2 + 10*pi**2/3
+   (aa')^2(a^2+a'^2) H^2 Box          paper format: a[-5 ln a + 20]              | a^0 part: 5*L_a**2/2 - 5*pi**2/3 - 45/4
+   (aa')^2(a^2+a'^2) H^4              paper format: 0                            | a^0 part: 0
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): 0
+   family (aa')^2(a^2+a'^2) through O(a^0): 5/2
+   TOTAL through O(a^0): 5/2
+
+--- Table III' [canonical] -> Table X'   (nu = 1/12) ---
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: -2*L_a**2/3 + 14*L_a/3 - 7 + 4*pi**2/9
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: -2*L_a**2/3 + 10*L_a/3 - 13/3 + 4*pi**2/9
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: 10*L_a**2/3 - 18*L_a - 20*pi**2/9 + 76/3
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: -2*L_a**2 + 10*L_a - 14 + 4*pi**2/3
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): 0
+   family (aa')^2(a^2+a'^2) through O(a^0): 0
+   TOTAL through O(a^0): 0
+
+--- Table III' [R3] -> Table X'   (nu = 1/12) ---
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: -2*L_a**2/3 + 14*L_a/3 - 7 + 4*pi**2/9
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: -2*L_a**2/3 + 10*L_a/3 - 13/3 + 4*pi**2/9
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: 4*L_a**2/3 - 8*L_a - 8*pi**2/9 + 34/3
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: 0
+   (aa')^2(a^2+a'^2) H^2 Box          paper format: a[2 ln a + -7]               | a^0 part: -L_a**2 - L_a + 3 + 2*pi**2/3
+   (aa')^2(a^2+a'^2) H^4              paper format: a[-2 ln a + 7]               | a^0 part: L_a**2 - L_a - 2*pi**2/3 - 1
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): 0
+   family (aa')^2(a^2+a'^2) through O(a^0): 2 - 2*L_a
+   W2 pair (aa')^2(a-a')^2 H^4/x^2 x -12: 2*L_a - 2
+   TOTAL through O(a^0): 0
+
+--- Table III' [R2] -> Table X'   (nu = 1/12) ---
+   (aa')^3 Box^4/H^4                  paper format: 0                            | a^0 part: 5*L_a**2/54 - 20*L_a/27 - 5*pi**2/81 + 65/54
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: -3*L_a**2/2 + 286*L_a/27 - 863/54 + pi**2
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: 113*L_a**2/36 - 1093*L_a/54 - 113*pi**2/54 + 6371/216
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: -89*L_a**2/54 - 217*L_a/36 + 2131/216 + 89*pi**2/81
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: -L_a**2/12 + 197*L_a/12 - 199/12 + pi**2/18
+   (aa')^2(a^2+a'^2) Box^4/H^4        paper format: a[-5/54 ln a + 25/54]        | a^0 part: 5*L_a**2/108 + 5*L_a/27 - 5*pi**2/162 - 5/36
+   (aa')^2(a^2+a'^2) Box^3/H^2        paper format: a[5/36 ln a + -145/216]      | a^0 part: -5*L_a**2/72 - 35*L_a/216 + 155/432 + 5*pi**2/108
+   (aa')^2(a^2+a'^2) Box^2            paper format: a[-2 ln a + 1733/216]        | a^0 part: L_a**2 + 427*L_a/216 - 2*pi**2/3 - 383/108
+   (aa')^2(a^2+a'^2) H^2 Box          paper format: a[265/108 ln a + -1033/108]  | a^0 part: -265*L_a**2/216 - L_a/4 + 247/48 + 265*pi**2/324
+   (aa')^2(a^2+a'^2) H^4              paper format: a[-1/2 ln a + 7/4]           | a^0 part: L_a**2/4 - L_a/4 - pi**2/6 - 1/4
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): 8
+   family (aa')^2(a^2+a'^2) through O(a^0): 3*L_a/2 + 113/72
+   W2 pair (aa')^2(a-a')^2 H^4/x^2 x 9: 3/2 - 3*L_a/2
+   TOTAL through O(a^0): 797/72
+
+--- Table I' [V5] -> Table VIII'   (nu = -1/36) ---
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: L_a**2/5 - 7*L_a/5 - 2*pi**2/15 + 21/10
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: L_a**2/2 - 52*L_a/15 - pi**2/3 + 311/60
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: -27*L_a**2/20 + 189*L_a/20 - 27/2 + 9*pi**2/10
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: 13*L_a**2/20 - 67*L_a/12 - 13*pi**2/30 + 413/60
+   (aa')^2(a^2+a'^2) Box^3/H^2        paper format: a[-1/5 ln a + 9/10]          | a^0 part: L_a**2/10 + 3*L_a/10 - pi**2/15 - 7/20
+   (aa')^2(a^2+a'^2) Box^2            paper format: a[-11/10 ln a + 43/10]       | a^0 part: 11*L_a**2/20 + 6*L_a/5 - 11*pi**2/30 - 69/40
+   (aa')^2(a^2+a'^2) H^2 Box          paper format: a[9/5 ln a + -457/60]        | a^0 part: -9*L_a**2/10 + 5*L_a/12 + 187/40 + 3*pi**2/5
+   (aa')^2(a^2+a'^2) H^4              paper format: a[-1/2 ln a + 29/12]         | a^0 part: L_a**2/4 - 11*L_a/12 - pi**2/6 - 7/12
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): 2/3 - L_a
+   family (aa')^2(a^2+a'^2) through O(a^0): L_a + 121/60
+   TOTAL through O(a^0): 161/60
+
+--- Table I' [V5b] -> Table VIII'   (nu = -1/36) ---
+   (aa')^3 Box^3/H^2                  paper format: 0                            | a^0 part: -11*L_a**2/45 + 77*L_a/45 - 77/30 + 22*pi**2/135
+   (aa')^3 Box^2                      paper format: 0                            | a^0 part: L_a**2/18 - 56*L_a/45 - pi**2/27 + 413/180
+   (aa')^3 H^2 Box                    paper format: 0                            | a^0 part: 397*L_a**2/180 - 553*L_a/60 - 397*pi**2/270 + 229/18
+   (aa')^3 H^4                        paper format: 0                            | a^0 part: -121*L_a**2/60 + 31*L_a/4 - 707/60 + 121*pi**2/90
+   (aa')^2(a^2+a'^2) Box^3/H^2        paper format: a[11/45 ln a + -11/10]       | a^0 part: -11*L_a**2/90 - 11*L_a/30 + 77/180 + 11*pi**2/135
+   (aa')^2(a^2+a'^2) Box^2            paper format: a[61/90 ln a + -233/90]      | a^0 part: -61*L_a**2/180 - 4*L_a/5 + 113/120 + 61*pi**2/270
+   (aa')^2(a^2+a'^2) H^2 Box          paper format: a[-139/45 ln a + 1909/180]   | a^0 part: 139*L_a**2/90 + 7*L_a/4 - 139*pi**2/135 - 173/40
+   (aa')^2(a^2+a'^2) H^4              paper format: a[13/6 ln a + -83/12]        | a^0 part: -13*L_a**2/12 + 5*L_a/12 + 3/4 + 13*pi**2/18
+   (aa')^2 sigma family tails: T_lambda = 0, T_omega = 0  -> predicted lead a[0 ln a + 0]
+   family (aa')^3 through O(a^0): 2/3 - L_a
+   family (aa')^2(a^2+a'^2) through O(a^0): L_a - 397/180
+   TOTAL through O(a^0): -277/180
+
+=== first falling terms of the Totals (through a^-2; must not depend on the representation) ===
+   Table II' [R]: -265/6 - 9/a**2
+   Table II' [canonical]: 5/2 - 9/a**2
+   Table III' [canonical]: 2/a**2
+   Table III' [R3]: 2/a**2
+   Table III' [R2]: 797/72 + 2/a**2
+   Table I' [V5]: 161/60
+   Table I' [V5b]: -277/180
+=== representation differences (must be pure constants) ===
+   Table II': R - canonical = -140/3   pure constant: True   (through a^-2: -140/3)
+   Table III': R3 - canonical = 0   pure constant: True   (through a^-2: 0)
+   Table III': R2 - canonical = 797/72   pure constant: True   (through a^-2: 797/72)
+   Table I': V5 - V5b = 38/9   pure constant: True   (through a^-2: 38/9)
+=== checks ===
+   ('II', 'R'): total through O(a^0) = -265/6   (pure constant: True)
+   ('II', 'canonical'): total through O(a^0) = 5/2   (pure constant: True)
+   ('III', 'canonical'): total through O(a^0) = 0   (pure constant: True)
+   ('III', 'R3'): total through O(a^0) = 0   (pure constant: True)
+   ('III', 'R2'): total through O(a^0) = 797/72   (pure constant: True)
+   ('I', 'V5'): total through O(a^0) = 161/60   (pure constant: True)
+   ('I', 'V5b'): total through O(a^0) = -277/180   (pure constant: True)
+   sum of the corrected late-time sources, canonical forms (II + III, I' = 0): 5/2
+   sum with the paper's row structures (II rep R + III R2): -2383/72
+ALL CORRECTED TOTALS ARE PURE CONSTANTS (no a ln a, a, ln^2 a, ln a)

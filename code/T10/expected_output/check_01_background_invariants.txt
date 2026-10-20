@@ -1,0 +1,41 @@
+== background curvature from g^ = a^2 eta (Paper A (4),(31)) ==
+  D=3: R = D(D-1)H^2: True | R_mn = (D-1)H^2 g_mn: True | R_mnrs = H^2(g g - g g): True
+        R^2 = 36*H**4, R_mn R^mn = 12*H**4 [D(D-1)^2 H^4: True], Riem^2 = 12*H**4 [2D(D-1)H^4: True], Weyl^2 = 0, Box R = 0
+  D=4: R = D(D-1)H^2: True | R_mn = (D-1)H^2 g_mn: True | R_mnrs = H^2(g g - g g): True
+        R^2 = 144*H**4, R_mn R^mn = 36*H**4 [D(D-1)^2 H^4: True], Riem^2 = 24*H**4 [2D(D-1)H^4: True], Weyl^2 = 0, Box R = 0
+  D=5: R = D(D-1)H^2: True | R_mn = (D-1)H^2 g_mn: True | R_mnrs = H^2(g g - g g): True
+        R^2 = 400*H**4, R_mn R^mn = 80*H**4 [D(D-1)^2 H^4: True], Riem^2 = 40*H**4 [2D(D-1)H^4: True], Weyl^2 = 0, Box R = 0
+
+== Euler-Lagrange equality of candidate densities on the background (D = 4, 5) ==
+  D=4: covariant Box from the Christoffels = printed Box (A (62)): True
+    D=4  phi_;mn phi^;mn  ~ (Box phi)^2 - (D-1)H^2 dphi.dphi  True
+    D=4  phi Box^2 phi    ~ (Box phi)^2                       True
+    D=4  R dphi.dphi      = D(D-1) H^2 dphi.dphi              True
+    D=4  R^mn dphi dphi   = (D-1) H^2 dphi.dphi               True
+    D=4  R phi Box phi    ~ -D(D-1) H^2 dphi.dphi             True
+    D=4  R^mn phi phi_;mn ~ -(D-1) H^2 dphi.dphi              True
+    D=4  phi dphi.dR      = 0                                 True
+    D=4  phi^2 Box R      = 0 (not in A (92))                 True
+    D=4  phi^2 R^2        = D^2(D-1)^2 H^4 phi^2              True
+    D=4  phi^2 R_mn R^mn  = D(D-1)^2 H^4 phi^2                True
+    D=4  phi^2 Riem^2     = 2D(D-1) H^4 phi^2 (not in A (92)) True
+    D=4  phi^2 Lambda R   = D(D-1)^2 H^4 phi^2                True
+    D=4  phi^2 Lambda^2   = (D-1)^2 H^4 phi^2                 True
+    D=4  Lambda dphi.dphi = (D-1) H^2 dphi.dphi               True
+    D=4  the three background structures are independent: True
+  D=5: covariant Box from the Christoffels = printed Box (A (62)): True
+    D=5  phi_;mn phi^;mn  ~ (Box phi)^2 - (D-1)H^2 dphi.dphi  True
+    D=5  phi Box^2 phi    ~ (Box phi)^2                       True
+    D=5  R dphi.dphi      = D(D-1) H^2 dphi.dphi              True
+    D=5  R^mn dphi dphi   = (D-1) H^2 dphi.dphi               True
+    D=5  R phi Box phi    ~ -D(D-1) H^2 dphi.dphi             True
+    D=5  R^mn phi phi_;mn ~ -(D-1) H^2 dphi.dphi              True
+    D=5  phi dphi.dR      = 0                                 True
+    D=5  phi^2 Box R      = 0 (not in A (92))                 True
+    D=5  phi^2 R^2        = D^2(D-1)^2 H^4 phi^2              True
+    D=5  phi^2 R_mn R^mn  = D(D-1)^2 H^4 phi^2                True
+    D=5  phi^2 Riem^2     = 2D(D-1) H^4 phi^2 (not in A (92)) True
+    D=5  phi^2 Lambda R   = D(D-1)^2 H^4 phi^2                True
+    D=5  phi^2 Lambda^2   = (D-1)^2 H^4 phi^2                 True
+    D=5  Lambda dphi.dphi = (D-1) H^2 dphi.dphi               True
+    D=5  the three background structures are independent: True

@@ -1,0 +1,64 @@
+(1) graviton propagator: de Sitter -> flat
+  [True] D=4: T^A + T^B + T^C (42)-(44) = 2 eta_mu(rho eta_sigma)nu - 2/(D-2) eta eta  (179)
+  [True] D=5: T^A + T^B + T^C (42)-(44) = 2 eta_mu(rho eta_sigma)nu - 2/(D-2) eta eta  (179)
+  [True] D=6: T^A + T^B + T^C (42)-(44) = 2 eta_mu(rho eta_sigma)nu - 2/(D-2) eta eta  (179)
+  [True] D=7: T^A + T^B + T^C (42)-(44) = 2 eta_mu(rho eta_sigma)nu - 2/(D-2) eta eta  (179)
+      D=4.3: A(y)/F(y) - 1 at y=1e-4, 1e-6: 0.00032778, 3.6984e-6
+  [True] D=4.3: A(y)/F(y) -> 1 as y -> 0 (printed (46)-(48))
+      D=4.3: B(y)/F(y) - 1 at y=1e-4, 1e-6: 2.2806e-5, 2.5771e-7
+  [True] D=4.3: B(y)/F(y) -> 1 as y -> 0 (printed (46)-(48))
+      D=4.3: C(y)/F(y) - 1 at y=1e-4, 1e-6: -1.6678e-5, -1.8958e-7
+  [True] D=4.3: C(y)/F(y) -> 1 as y -> 0 (printed (46)-(48))
+      D=5.4: A(y)/F(y) - 1 at y=1e-4, 1e-6: 0.00016416, 1.6394e-6
+  [True] D=5.4: A(y)/F(y) -> 1 as y -> 0 (printed (46)-(48))
+      D=5.4: B(y)/F(y) - 1 at y=1e-4, 1e-6: 4.247e-5, 4.2499e-7
+  [True] D=5.4: B(y)/F(y) -> 1 as y -> 0 (printed (46)-(48))
+      D=5.4: C(y)/F(y) - 1 at y=1e-4, 1e-6: -7.4874e-6, -7.4995e-8
+  [True] D=5.4: C(y)/F(y) -> 1 as y -> 0 (printed (46)-(48))
+  [True] (aa')^{D/2-1} F(y) = Gamma(D/2-1)/(4 pi^{D/2} Dx^{D-2}) exactly in D (y = aa' H^2 Dx^2)
+(2) brute-force position-space contractions with generic g_s, g_h (x, x' separate)
+  [True] D=4: CC-CC identity with generic g_s, g_h
+  [True] D=4: KK identity with generic g_s, g_h
+  [True] D=4: 3K identity with generic g_s, g_h
+  [True] D=4: K3 identity with generic g_s, g_h
+  [True] D=4: pointwise (true G, x != x'): CC-CC = 0
+  [True] D=4: pointwise (true G, x != x'): KK = 0
+  [True] D=4: pointwise: 3K + K3 = -4 kappa kappa~ d^2(dG.dG)   value = -286893392486400000000*kappa*kappat/(22699264662130131485281*pi**4)
+  [True] D=5: CC-CC identity with generic g_s, g_h
+  [True] D=5: KK identity with generic g_s, g_h
+  [True] D=5: 3K identity with generic g_s, g_h
+  [True] D=5: K3 identity with generic g_s, g_h
+  [True] D=5: pointwise (true G, x != x'): CC-CC = 0
+  [True] D=5: pointwise (true G, x != x'): KK = 0
+  [True] D=5: pointwise: 3K + K3 = -4 kappa kappa~ d^2(dG.dG)   value = -15814998260812800000000000*kappa*kappat/(10610430638142653024283729493*pi**4)
+(3) dimensional regularization, exact in D
+  [True] d^2 Dx^{-2 alpha} = 2 alpha (2 alpha + 2 - D) Dx^{-2 alpha - 2}
+  [True] D=4: d^2 g(Dx^2) = 4 Dx^2 g'' + 2D g' (explicit coordinates)
+  [True] D=5: d^2 g(Dx^2) = 4 Dx^2 g'' + 2D g' (explicit coordinates)
+  [True] dG.dG = c_D^2 (D-2)^2 Dx^{-(2D-2)}  (radial: dG.dG = 4 Dx^2 G'^2)
+  [True] Dx^{-(2D-2)} = d^4 Dx^{-(2D-6)} / (4 (D-2)^2 (D-3)(D-4))
+  [True] flat cross pole = -i kappa kappa~ Gamma(D/2-1) mu^{D-4} d^4 delta^D/(4 pi^{D/2}(D-3)(D-4))
+  [True] flat d1 bracket (kappa kappa~ = (D-2) kappa^2/(8(D-1)), mu = aH/2): b1 = -1/(D - 1) = -1/(D-1)
+      Laurent of flat d1 (units H^{D-4}/(4pi)^{D/2}): (epsilon*(3*EulerGamma + 5) - 6)/(18*epsilon)
+  [True] flat d1 = -1/(3(D-4)) + 5/18 + gamma/6 + O(D-4)
+  [True] lim_{D->4} (Dx^{-(2D-6)} - mu^{D-4} Dx^{-(D-2)})/(D-4) = -ln(mu^2 Dx^2)/(2 Dx^2)
+  [True] finite nonlocal flat cross = 1/(32*pi**4) kappa kappa~ d^6[ln(mu^2 Dx^2)/Dx^2] = kappa kappa~/(32 pi^4) d^6[...]
+  [True] d^6 [ln Dx^2/Dx^2] = -768/Dx^8 at D=4 (x != x')
+  [True] -4 d^2(dG.dG) at D=4 = -6144/((4pi)^4 Dx^8) = (1/(32pi^4)) d^6[ln/Dx^2]
+  [True] dG.dG = (1/2) d^2 (G^2) - G d^2 G  (so cross = -2 kappa kappa~ d^4 (G^2) + DR-zero contact)
+(4) momentum-space numerators, explicit vectors (D = 4..7)
+  [True] D=4: T.P.T = 4 p^2 l^2 (KK numerator -> p^2/k^2, scaleless)
+  [True] D=4: Pi.P.Pi = -2(D-1)/(D-2) k^4 (CC numerator -> k^2/l^2, scaleless)
+  [True] D=4: T.P.Pi = 4[(p.k)(l.k) - k^2 p.l] = 4[(p.k)^2 - p^2 k^2]
+  [True] D=5: T.P.T = 4 p^2 l^2 (KK numerator -> p^2/k^2, scaleless)
+  [True] D=5: Pi.P.Pi = -2(D-1)/(D-2) k^4 (CC numerator -> k^2/l^2, scaleless)
+  [True] D=5: T.P.Pi = 4[(p.k)(l.k) - k^2 p.l] = 4[(p.k)^2 - p^2 k^2]
+  [True] D=6: T.P.T = 4 p^2 l^2 (KK numerator -> p^2/k^2, scaleless)
+  [True] D=6: Pi.P.Pi = -2(D-1)/(D-2) k^4 (CC numerator -> k^2/l^2, scaleless)
+  [True] D=6: T.P.Pi = 4[(p.k)(l.k) - k^2 p.l] = 4[(p.k)^2 - p^2 k^2]
+  [True] D=7: T.P.T = 4 p^2 l^2 (KK numerator -> p^2/k^2, scaleless)
+  [True] D=7: Pi.P.Pi = -2(D-1)/(D-2) k^4 (CC numerator -> k^2/l^2, scaleless)
+  [True] D=7: T.P.Pi = 4[(p.k)(l.k) - k^2 p.l] = 4[(p.k)^2 - p^2 k^2]
+  [True] (p.k)^2 - p^2 k^2 = p^4/4 + (terms each containing k^2 or l^2)  =>  cross ~ p^4 x bubble
+
+ALL CHECKS PASSED

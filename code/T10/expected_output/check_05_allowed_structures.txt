@@ -1,0 +1,38 @@
+== adjoint rules (flat measure, symbolic D) ==
+  Box^dagger g = a^D Box (a^-D g): True
+  (a^-1 d0)^dagger g = -a^-1 d0 g + H g: True
+  Lap^dagger = Lap, a^n self-adjoint: True True
+
+== adjoints of the single structures (symbolic D), expressed on S1..S9 ==
+  (a^2 Box^2)^dagger = a^2 Box^2: 1, H^2 a^2 Box: -2*(D - 2)*(2*D - 5), H^4 a^2: (D - 2)**2, H^2 Lap: 4*(D - 2)*(D - 1), H a d0 Box: 4*(D - 2), H^3 a d0: -4*(D - 2)**3   symmetric alone: False
+  (H^2 a^2 Box)^dagger = H^2 a^2 Box: 1, H^4 a^2: D - 2, H^3 a d0: 2*(D - 2)   symmetric alone: False
+  (H^4 a^2)^dagger = H^4 a^2: 1   symmetric alone: True
+  (H^2 Lap)^dagger = H^2 Lap: 1   symmetric alone: True
+  (H a d0 Box)^dagger = H^2 a^2 Box: 2*D - 5, H^4 a^2: 2 - D, H^2 Lap: -2*(D - 1), H a d0 Box: -1, H^3 a d0: (D - 2)*(2*D - 5)   symmetric alone: False
+  (H^3 a d0)^dagger = H^4 a^2: -1, H^3 a d0: -1   symmetric alone: False
+  (Lap Box)^dagger = H^2 Lap: -D, Lap Box: 1, H a^-1 d0 Lap: 2*D   symmetric alone: False
+  (a^-2 Lap^2)^dagger = a^-2 Lap^2: 1   symmetric alone: True
+  (H a^-1 d0 Lap)^dagger = H^2 Lap: 1, H a^-1 d0 Lap: -1   symmetric alone: False
+
+== the general symmetric kernel and the flat-space-limit condition (symbolic D) ==
+  symmetric: dim 6 free [k3, k4, k5, k6, k8, k9]
+     k1 = k5/(2*(D - 2))
+     k2 = (D*k5 - 2*k5 + 2*k6)/(2*(D - 2))
+     k7 = k9/D
+  equivalent form: k5 = 2(D-2) k1 : True |  k6 = (D-2)(k2 - (D-2) k1) : True |  k9 = D k7 : True
+  with the flat-space limit: dim 4 free [k3, k4, k5, k6]
+     k1 = k5/(2*(D - 2))
+     k2 = (D*k5 - 2*k5 + 2*k6)/(2*(D - 2))
+     k7 = 0
+     k8 = 0
+     k9 = 0
+  allowed space = span{V(P1), V(P2), V(P3), V(P4)}: True
+
+== intersections with the printed vertex spans ==
+  A: dim span(printed vertices) = 4, dim(intersection with the allowed space) = 2
+  B: dim span(printed vertices) = 4, dim(intersection with the allowed space) = 3
+
+== numerical D = 4, 5, 6 ==
+  D=4: dim 6,  k5 - 2(D-2)k1 = 0,  k6 - (D-2)(k2-(D-2)k1) = 0,  k9 - D k7 = 0
+  D=5: dim 6,  k5 - 2(D-2)k1 = 0,  k6 - (D-2)(k2-(D-2)k1) = 0,  k9 - D k7 = 0
+  D=6: dim 6,  k5 - 2(D-2)k1 = 0,  k6 - (D-2)(k2-(D-2)k1) = 0,  k9 - D k7 = 0

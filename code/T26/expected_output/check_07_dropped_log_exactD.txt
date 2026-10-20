@@ -1,0 +1,32 @@
+== (A) corrected Totals: corrected_inputs.py versus the T22 engine on the corrected rows ==
+  R2 transcription exact in D (all eleven operators, all slots): True
+  R3 transcription exact in D (all eleven operators, all slots): True
+
+== (B) D = 4 limits of the exact-D coefficient functions, representation R2 (units H^4/pi^4) ==
+  alpha   y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+  beta1   y^-1: pole 0, ln y 0 | y^0: pole -3/16, ln y 0 | y^1: pole 3/32, ln y 0 | y^2: pole 0, ln y 0
+  beta2   y^-1: pole 0, ln y 0 | y^0: pole 3/32, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+  gamma1  y^-1: pole 0, ln y 0 | y^0: pole -33/16, ln y 0 | y^1: pole 231/256, ln y 0 | y^2: pole 0, ln y 0
+  gamma2  y^-1: pole 0, ln y 0 | y^0: pole -9/128, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+  gamma3  y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole 0, ln y 0 | y^2: pole 0, ln y 0
+  delta   y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole -1/64, ln y 0 | y^2: pole 3/512, ln y 0
+  eps1    y^-1: pole 0, ln y 0 | y^0: pole -51/64, ln y 0 | y^1: pole 55/128, ln y 0 | y^2: pole -57/1024, ln y 0
+  eps2    y^-1: pole 0, ln y 0 | y^0: pole 3/32, ln y 0 | y^1: pole -15/128, ln y 0 | y^2: pole 19/512, ln y 0
+  eps3    y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole -1/32, ln y 0 | y^2: pole 11/512, ln y 0
+  zeta    y^-1: pole 0, ln y 0 | y^0: pole 1/24, ln y -1/24 | y^1: pole 3/64, ln y 0 | y^2: pole -3/256, ln y 0
+  non-analytic terms beyond the Totals format (order >= y^0): {('zeta', 0): -1/24}
+  only f_zeta > -(1/24) ln y (equal to rows_D4.py / corrected_inputs.DROPPED_LOGS_R2): True
+
+== (C) D = 4 limits of the exact-D coefficient functions, representation R1 (units H^4/pi^4) ==
+  alpha   y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole 3/64, ln y 0 | y^2: pole -3/256, ln y 0
+  beta1   y^-1: pole 0, ln y 0 | y^0: pole 3/16, ln y 0 | y^1: pole 9/32, ln y 0 | y^2: pole -9/128, ln y 0
+  beta2   y^-1: pole 0, ln y 3/4 | y^0: pole 3/32, ln y 0 | y^1: pole -3/32, ln y 0 | y^2: pole 3/128, ln y 0
+  gamma1  y^-1: pole 0, ln y 6 | y^0: pole 433/64, ln y 0 | y^1: pole -19/2, ln y 0 | y^2: pole 903/512, ln y 0
+  gamma2  y^-1: pole 0, ln y 3/4 | y^0: pole -125/64, ln y 0 | y^1: pole 123/256, ln y 0 | y^2: pole -21/256, ln y 0
+  gamma3  y^-1: pole 0, ln y -9/4 | y^0: pole 0, ln y 0 | y^1: pole -81/256, ln y 0 | y^2: pole 81/256, ln y 0
+  delta   y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole -1/128, ln y 0 | y^2: pole 3/512, ln y 0
+  eps1    y^-1: pole 0, ln y -3/2 | y^0: pole 121/32 - 3*log(2), ln y -1/8 + 3*log(2)/2 | y^1: pole -9/128, ln y 0 | y^2: pole 203/512, ln y 0
+  eps2    y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole -1/64, ln y 0 | y^2: pole 3/128, ln y 0
+  eps3    y^-1: pole 0, ln y 0 | y^0: pole 0, ln y 0 | y^1: pole -1/64, ln y 0 | y^2: pole 9/256, ln y 0
+  zeta    y^-1: pole 0, ln y 0 | y^0: pole -3/16, ln y 3/16 | y^1: pole 0, ln y 0 | y^2: pole -1/128, ln y 0
+  non-analytic terms beyond the Totals format (order >= y^0): {('eps1', 0): -1/8 + 3*log(2)/2, ('zeta', 0): 3/16}

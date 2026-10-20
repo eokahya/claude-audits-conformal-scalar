@@ -1,0 +1,25 @@
+== Exact D = 4 pointwise identities, LHS from the printed Totals; residual = LHS - RHS ==
+-- (i)   derived, (114) recomposed
+     p3     : 0
+     p2s    : 0
+     p2Lap  : 0
+     p1sLap : 0
+     p1Lap2 : 0
+-- (ii)  printed Table IV
+     p3     : 48*(2*y*log(y) - 3*y - 4*y*log(2) - 8)/(5*y**2)
+     p2s    : 36*(-2*y*log(y) + 4*y*log(2) + 3*y + 8)/(5*y**2)
+     p2Lap  : 0
+     p1sLap : 0
+     p1Lap2 : 0
+-- (iii) derived, printed (114)
+     p3     : -96*log(y)/y + 192*log(2)/y + 144/y + 2688/(5*y**2) + 6144/(5*y**3)
+     p2s    : 72*log(y)/y - 108/y - 144*log(2)/y - 2016/(5*y**2) - 4608/(5*y**3)
+     p2Lap  : 0
+     p1sLap : 0
+     p1Lap2 : 0
+-- (iv)  derived, flipped (114)
+     p3     : 48*(2*y*log(y) - 3*y - 4*y*log(2) - 8)/(5*y**2)
+     p2s    : 36*(-2*y*log(y) + 4*y*log(2) + 3*y + 8)/(5*y**2)
+     p2Lap  : 0
+     p1sLap : 0
+     p1Lap2 : 0

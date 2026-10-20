@@ -1,0 +1,67 @@
+[ 0] (aa')^4 Box^3/H^2              k^0: ours = 0   difference = 0
+[ 0] (aa')^4 Box^3/H^2              k^1: ours = 0   difference = 0
+[ 0] (aa')^4 Box^3/H^2              k^2: ours = 0   difference = 0
+[ 0] (aa')^4 Box^3/H^2              k^3: ours = 0   difference = 0
+[ 0] (aa')^4 Box^3/H^2              k^4: ours = 0   difference = 0
+[ 1] (aa')^4 Box^2                  k^0: ours = -18   difference = 0
+[ 1] (aa')^4 Box^2                  k^1: ours = 0   difference = 0
+[ 1] (aa')^4 Box^2                  k^2: ours = 0   difference = 0
+[ 1] (aa')^4 Box^2                  k^3: ours = 0   difference = 0
+[ 1] (aa')^4 Box^2                  k^4: ours = 0   difference = 0
+[ 2] (aa')^4 H^2 Box                k^0: ours = 2   difference = 0
+[ 2] (aa')^4 H^2 Box                k^1: ours = 0   difference = 0
+[ 2] (aa')^4 H^2 Box                k^2: ours = 0   difference = 0
+[ 2] (aa')^4 H^2 Box                k^3: ours = 0   difference = 0
+[ 2] (aa')^4 H^2 Box                k^4: ours = 0   difference = 0
+[ 3] (aa')^4 H^4                    k^0: ours = 27 - 18*L_a   difference = 0
+[ 3] (aa')^4 H^4                    k^1: ours = 0   difference = 0
+[ 3] (aa')^4 H^4                    k^2: ours = -18/5   difference = 0
+[ 3] (aa')^4 H^4                    k^3: ours = -2*I   difference = 0
+[ 3] (aa')^4 H^4                    k^4: ours = 27/35   difference = 0
+[ 4] (aa')^3(a^2+a'^2) Box^3/H^2    k^0: ours = -2*L_a**2/3 + 14*L_a/3 - 325/27 + 4*pi**2/9   difference = 0
+[ 4] (aa')^3(a^2+a'^2) Box^3/H^2    k^1: ours = 0   difference = 0
+[ 4] (aa')^3(a^2+a'^2) Box^3/H^2    k^2: ours = 22/27 - 2*L_a/9   difference = 0
+[ 4] (aa')^3(a^2+a'^2) Box^3/H^2    k^3: ours = 2*I*(23 - 6*L_a)/81   difference = 0
+[ 4] (aa')^3(a^2+a'^2) Box^3/H^2    k^4: ours = L_a/15 - 239/900   difference = 0
+[ 5] (aa')^3(a^2+a'^2) Box^2        k^0: ours = 2*L_a**2/3 - 14*L_a/3 - 4*pi**2/9 + 109/27   difference = 0
+[ 5] (aa')^3(a^2+a'^2) Box^2        k^1: ours = 0   difference = 0
+[ 5] (aa')^3(a^2+a'^2) Box^2        k^2: ours = 2*L_a/9 - 22/27   difference = 0
+[ 5] (aa')^3(a^2+a'^2) Box^2        k^3: ours = 2*I*(6*L_a - 23)/81   difference = 0
+[ 5] (aa')^3(a^2+a'^2) Box^2        k^4: ours = 239/900 - L_a/15   difference = 0
+[ 6] (aa')^3(a^2+a'^2) H^2 Box      k^0: ours = 2*L_a**2/3 + 14*L_a/3 - 4*pi**2/9 + 250/27   difference = 0
+[ 6] (aa')^3(a^2+a'^2) H^2 Box      k^1: ours = 0   difference = 0
+[ 6] (aa')^3(a^2+a'^2) H^2 Box      k^2: ours = 2*L_a/9 + 20/27   difference = 0
+[ 6] (aa')^3(a^2+a'^2) H^2 Box      k^3: ours = 2*I*(6*L_a + 19)/81   difference = 0
+[ 6] (aa')^3(a^2+a'^2) H^2 Box      k^4: ours = -L_a/15 - 181/900   difference = 0
+[ 7] (aa')^3(a^2+a'^2) H^4          k^0: ours = -2*L_a**2/3 + 40*L_a/3 - 331/27 + 4*pi**2/9   difference = 0
+[ 7] (aa')^3(a^2+a'^2) H^4          k^1: ours = 0   difference = 0
+[ 7] (aa')^3(a^2+a'^2) H^4          k^2: ours = 61/27 - 2*L_a/9   difference = 0
+[ 7] (aa')^3(a^2+a'^2) H^4          k^3: ours = 4*I*(31 - 3*L_a)/81   difference = 0
+[ 7] (aa')^3(a^2+a'^2) H^4          k^4: ours = L_a/15 - 629/900   difference = 0
+[ 8] (aa')^3 H^2 Lap                k^0: ours = 0   difference = 0
+[ 8] (aa')^3 H^2 Lap                k^1: ours = 0   difference = 0
+[ 8] (aa')^3 H^2 Lap                k^2: ours = -2/5   difference = 0
+[ 8] (aa')^3 H^2 Lap                k^3: ours = 0   difference = 0
+[ 8] (aa')^3 H^2 Lap                k^4: ours = -3/35   difference = 0
+[ 9] (aa')^3 Lap Box                k^0: ours = 0   difference = 0
+[ 9] (aa')^3 Lap Box                k^1: ours = 0   difference = 0
+[ 9] (aa')^3 Lap Box                k^2: ours = 0   difference = 0
+[ 9] (aa')^3 Lap Box                k^3: ours = 0   difference = 0
+[ 9] (aa')^3 Lap Box                k^4: ours = 0   difference = 0
+[10] (aa')^2(a^2+a'^2) H^2 Lap      k^0: ours = 0   difference = 0
+[10] (aa')^2(a^2+a'^2) H^2 Lap      k^1: ours = 0   difference = 0
+[10] (aa')^2(a^2+a'^2) H^2 Lap      k^2: ours = 4*a/15 - 1   difference = 0
+[10] (aa')^2(a^2+a'^2) H^2 Lap      k^3: ours = 0   difference = 0
+[10] (aa')^2(a^2+a'^2) H^2 Lap      k^4: ours = 12*a/175 - 1/5   difference = 0
+[11] (aa')^2(a^2+a'^2) Lap Box      k^0: ours = 0   difference = 0
+[11] (aa')^2(a^2+a'^2) Lap Box      k^1: ours = 0   difference = 0
+[11] (aa')^2(a^2+a'^2) Lap Box      k^2: ours = 2 - 4*a/15   difference = 0
+[11] (aa')^2(a^2+a'^2) Lap Box      k^3: ours = 0   difference = 0
+[11] (aa')^2(a^2+a'^2) Lap Box      k^4: ours = 2/5 - 12*a/175   difference = 0
+[12] (aa')^2 Lap^2                  k^0: ours = 0   difference = 0
+[12] (aa')^2 Lap^2                  k^1: ours = 0   difference = 0
+[12] (aa')^2 Lap^2                  k^2: ours = 0   difference = 0
+[12] (aa')^2 Lap^2                  k^3: ours = 0   difference = 0
+[12] (aa')^2 Lap^2                  k^4: ours = 1/70   difference = 0
+non-falling total per order: [0, 0, 0, 0, 0]
+ALL ROWS AGREE WITH THE PRIOR KW08 RESULT

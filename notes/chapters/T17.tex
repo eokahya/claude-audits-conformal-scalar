@@ -1,0 +1,345 @@
+% T17 -- Paper B: kinetic Totals of Tables XI--XX  (sequential pass)
+\providecommand{\TseventeenU}{\mathcal U}
+\providecommand{\TseventeenN}{\mathcal N}
+\providecommand{\TseventeenS}{s_C}
+\section{T17: Paper B: kinetic Totals of Tables XI--XX}
+\label{T17:sec}
+
+\subsection{Summary}
+\label{T17:summary}
+
+\begin{resultbox}[T17 in brief (sequential pass)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What was done.} Every kinetic coefficient function
+  \[
+  f_X=C_A f_{X(A)}+f_{X(A)}\big|_{\rm unit}+f_{X(B)}-C_C f_{X(C)},\qquad X\in\{\alpha,\beta_2,\gamma_1,\gamma_2,\gamma_3,\delta,\epsilon_1,\epsilon_2,\epsilon_3,\zeta\},
+  \]
+  was evaluated on the propagator series \eqB{46}--\eqB{48} and $F$ of \eqB{32}, in general $D$, from three sets of rows: (i) our \emph{corrected} rows (the T16 derived rows, ledger T16-7 to T16-12); (ii) the printed rows with the ledger typo corrections; (iii) the literal printed rows (first draft, both signs of $C_C$). The corrected Totals (Table~\ref{T17:tab:cor}) are the result later tasks must use.
+\item \textbf{Printed Totals that stand.} $\alpha$, $\delta$, $\zeta$: both divergent coefficients, exact in $D$. $\beta_2$ and $\epsilon_1$: the $(1/y)^{D-1}$ coefficient. No Total has a $(1/y)^D$ term, as printed. The Table XI Total uses the row coefficient $1$ (T16-8), and all Totals use $-C_C$ (T16-7).
+\item \textbf{Inherited only} (Total = Total of the printed rows, which are wrong): $\epsilon_2$ (both coefficients, once $y[BF]\to y[BF']$, T16-9), and the $(1/y)^{D-1}$ coefficients of $\gamma_2,\gamma_3$. Inherited from T16-10/T16-12.
+\item \textbf{New errors in the Totals} (the printed Total is not the Total of its own rows, nor of the corrected rows):
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\beta_2$, $(1/y)^{D-2}$: exactly $-1$ times the Total of its printed rows (T17-1);
+  \item $\gamma_1$, both coefficients (T17-2);
+  \item $\gamma_2,\gamma_3,\epsilon_1$, $(1/y)^{D-2}$ (T17-3);
+  \item $\epsilon_3$: a $(1/y)^{D-1}$ term that no row can produce, and no $(1/y)^{D-2}$ term (T17-4);
+  \item the finite $D=4$ $1/y$ parts of all ten Totals; the corrected Totals also contain $\ln(y/4)/y$ terms ($\alpha,\gamma_1,\delta,\epsilon_2$) that no Total prints (T17-5).
+  \end{itemize}
+\item \textbf{Representation-independent test at $D=4$} (Sec.~\ref{T17:canon}). The canonical form of $\sum_XX[f_X]$ at the orders $y^{-7},y^{-6},y^{-5},y^{-5}\ln y$ depends only on printed data. The corrected Totals give zero there. The printed Totals give $y^{-5}$ terms $(-4,16,-7)$ in $(\Phi_{pp},\Phi_{ps},\Phi_{ss})$, and no choice of the ten finite $1/y$ and $\ln(y/4)/y$ coefficients removes them. The cause is the Table XIX $(1/y)^{D-1}$ term alone (T17-4). Given the correct $\epsilon_3$, the Table XX constant must be $-\frac1{96}$; the printed $-\frac1{48}$ is a pointwise error (part of T17-5). The other differences enter only at orders that involve unprinted terms; they are errors with respect to the rows but cannot be tested pointwise from the printed data.
+\item \textbf{Checks.} The port of the T16 rows agrees coefficient by coefficient with the original T16 code; the corrected Totals were recomputed directly at $D=4$ with exact antiderivatives; one corrected coefficient and the $\beta_2$ sign were checked by hand.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Goal, inputs and conventions}
+\label{T17:goal}
+
+\paragraph{Goal (plan).} For each of the ten kinetic coefficient functions of Tables XI--XX, evaluate the Total from its rows: the exact-$D$ coefficients of $(1/y)^{D-1}$ and $(1/y)^{D-2}$, whether $(1/y)^D$ is present, and the finite $D=4$ $1/y$ terms. Sequential pass: use our corrected rows where the ledger changes them, report new errors, and continue with our own Totals.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ The rows and headers of Tables XI--XX, pp.\ 32--36 of arXiv:1704.05880v3, re-read in this pass from 150\,dpi renders (the first draft used 200 and 400\,dpi); transcription in \texttt{printed\_inputs.py}.
+\item \tP\ $F(y)=\frac{H^{D-2}}{(4\pi)^{D/2}}\Gamma(\tfrac D2-1)(4/y)^{D/2-1}$ \eqB{32}; $A(y)$ \eqB{46} with its constant $-\pi\cot(\tfrac{\pi D}{2})\Gamma(D-1)/\Gamma(\tfrac D2)$; $B(y)$, $C(y)$ \eqB{47}--\eqB{48} with $i\Delta_{\rm cf}\to F$ (ledger T02-2); $C_A=\frac{D-1}{D-3}$, $C_C=\frac{2(D-2)}{D-3}$ \eqB{63}.
+\item \tA\ \textbf{Ledger inputs (corrected).} T16-7: header $-C_C$; T16-8: Table XI row coefficient $1$; T16-9: Table XIX $C$ row with $C$, Table XVIII $f_{\epsilon_2(B)}$ last term $-\frac12y[BF']$; T16-10 to T16-12: the derived rows (T16 Step 10), which replace the printed term-2 rows, the $C_A^{-1}$ part and $f_{X(B)}$. T16-6 (overall $+\kappa^2$) does not affect the $f_X$.
+\item The printed Totals are targets, never inputs.
+\end{itemize}
+
+\paragraph{Units and notation (\tA).} $\TseventeenN\equiv H^{D-2}/(4\pi)^{D/2}$, $g\equiv\Gamma(\tfrac D2-1)4^{D/2}$, $G_1\equiv\Gamma(D+1)/\Gamma(\tfrac D2+1)$. Each propagator is a \emph{half} family $\TseventeenN g\sum_{j\ge1}x_jy^{j-D/2}$ plus an \emph{integer} family $\TseventeenN G_1\sum_{j\ge0}z_jy^j$; $F=\TseventeenN g\,\tfrac14y^{1-D/2}$. Half$\times$half products carry the printed unit
+\[
+\TseventeenU\equiv\TseventeenN^2g^2=H^{2D-4}\pi^{-D}\Gamma(\tfrac D2-1)^2\ \xrightarrow{D=4}\ \frac{H^4}{\pi^4},
+\]
+half$\times$integer products carry $\TseventeenU\,G_1/g$ ($\to\frac34$). $P\equiv\pi\cot(\tfrac{\pi D}2)=\frac{2}{D-4}-\frac{\pi^2}{6}(D-4)+\order{(D-4)^3}$, $\nu\equiv n_0\equiv\tfrac D2-1$.
+
+\subsection{Derivation}
+\label{T17:deriv}
+
+\subsubsection{Slots, propagator coefficients and the integration rule}
+
+\tD\ Every row is linear in $X\in\{A,B,C\}$, and $F$ has only a half part, so each $f_X$ is a sum of powers $y^{j-D}$ ($m=-2$, half$\times$half) and $y^{j-D/2}$ ($m=-1$). For generic $D$ no exponent is an integer, so
+\begin{equation}
+I\big[y^{p}\big]=\frac{y^{p+1}}{p+1}
+\label{T17:rules}
+\end{equation}
+is the canonical (constant-free) integral of \eqB{84}, consistent with integration by parts (T05). Integration constants could only add polynomials, which no target contains. The targets are the slots
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+target & slot & unit\\
+\midrule
+$(1/y)^{D}$, $(1/y)^{D-1}$, $(1/y)^{D-2}$ & $m=-2$, $j=0,1,2$ & $\TseventeenU$\\
+$1/y$ at $D=4$ & $a(D)\,y^{3-D}$ and $b(D)\,y^{1-D/2}$ & $\TseventeenU$, $\TseventeenU G_1/g$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No slot more singular than these occurs (checked for every $f_X$). From \eqB{46}--\eqB{48}:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & $x_1$ & $x_2$ & $x_3$ & $z_0$ & $z_1$\\
+\midrule
+$F$ & $\frac14$ & 0 & 0 & 0 & 0\\[2pt]
+$A$ & $\frac14$ & $\frac{D(D-2)}{32(D-4)}$ & $-\frac{(D+2)D(D-2)}{512(6-D)}$ & $-\frac{P}{2(D-1)}$ & $\frac1{4D}$\\[2pt]
+$B$ & $\frac14$ & $\frac{D-2}{32}$ & $\frac{D(D-2)}{512}$ & $-\frac{1}{2(D-1)(D-2)}$ & $-\frac1{4D(D-1)}$\\[2pt]
+$C$ & $\frac14$ & $\frac{D-6}{32}$ & $-\frac{(8-D)(D-2)}{512}$ & $\frac{1}{2(D-1)(D-2)(D-3)}$ & $\frac1{2D(D-1)(D-2)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $x_2^A=\frac{\Gamma(\frac D2+1)}{\Gamma(\frac D2-1)}\frac{4^{D/2-2}}{(\frac D2-2)4^{D/2}}=\frac{D(D-2)}{32(D-4)}$ and $x_2^C=-(3-\frac D2)\frac1{16}=\frac{D-6}{32}$ (re-derived by hand in this pass). The $1/(D-4)$ poles of $A$ ($x_2^A$, $z_0^A$) cancel in $A$ itself, and at $D=4$
+\begin{equation}
+A_4=\TseventeenN\Big[\frac4y-2\ln\frac y4-1\Big],\qquad F_4=B_4=C_4=\TseventeenN\,\frac4y .
+\label{T17:A4}
+\end{equation}
+For a product $X^{(a)}F^{(b)}$ the half part contributes $\tfrac14x_j[j-\tfrac D2]_a[1-\tfrac D2]_b\,y^{j+1-D-a-b}$; each $I$ raises the power by one and divides by the new exponent. Hence $(1/y)^{D-1}$ comes only from $x_1$, $(1/y)^{D-2}$ from $x_1,x_2$, and the $1/y$ slot from $x_1,x_2,x_3$ (in $a$) and $z_0,z_1$ (in $b$).
+
+\subsubsection{The corrected rows}
+
+\tD\ The corrected rows are those of T16 Step 10. With $G_X=I^2[XF'']$, $K_X=I[X'F']$, $W_X=n_0I[XF']+I^2[X'F']$ and $m=\frac{D(D-2)}4$, they are built from the T16 unit brackets
+\[
+f_X=C_A\,U_2[A]_X-U_1[A]_X-\big(U_3+U_4\big)[A]_X+U_5[B]_X+\big(U_6+U_7\big)[B]_X+U_8[B]_X-C_C\,U_2[C]_X ,
+\]
+whose building blocks are $H^2\partial_0\partial_0'[(aa')^{D/2}g]$, $\nabla^2\partial_0\partial_0'[(aa')^{D/2-1}g]$ (both \eqB{83} with $H^2$ restored), and $(\partial_0\partial_0')^2[(aa')^{D/2-1}G]=\alpha G-2m\,\gamma_1[\Box G/H^2]+m^2\gamma_1G-\delta G+m\,\epsilon_2G+\zeta G$. For the Totals only the structure matters: every operation is $d/dy$, \eqref{T17:rules}, multiplication by a polynomial in $y$, or $\Box/H^2=(4y-y^2)\partial_y^2+D(2-y)\partial_y$. These formulas were copied verbatim from \texttt{code/T16/derived.py} into \texttt{corrected\_rows.py} and executed on the full series.
+
+\subsubsection{By hand: Table XI}
+
+\tD\ Both the printed row with coefficient $1$ (T16-8) and the corrected row are $f_\alpha=C_AI^2[AF'']-C_CI^2[CF'']$. With $F''=\frac{D(D-2)}{16}y^{-1-D/2}$, the leading term of $XF''$ is $\frac{D(D-2)}{64}y^{-D}$, and $I^2[y^{-D}]=\frac{y^{2-D}}{(D-1)(D-2)}$. With $C_A-C_C=-1$:
+\begin{equation*}
+f_\alpha\Big|_{(1/y)^{D-2}}=-\frac{D}{64(D-1)}\,\TseventeenU ,\qquad f_\alpha\Big|_{(1/y)^{D-1},(1/y)^D}=0 .
+\tag{Table XI}
+\end{equation*}
+This equals the printed Total; the first draft's factor-2 tension came from the row misprint. At $D=4$, from \eqref{T17:A4} (units $\TseventeenN$): $I^2[A_4F_4'']=\frac{16}{3y^2}-\frac{8\ln(y/4)}{y}-\frac{16}{y}$ and $I^2[C_4F_4'']=\frac{16}{3y^2}$, so with $C_A=3$, $C_C=4$ and $\TseventeenN^2=\frac{H^4}{256\pi^4}$,
+\[
+f_\alpha\big|_{D=4}=\frac{H^4}{\pi^4}\Big[-\frac1{48}\frac1{y^2}-\frac{3}{16}\frac1y-\frac{3}{32}\frac{\ln(y/4)}{y}\Big]+\dots
+\]
+The printed Total has no $1/y$ term.
+
+\subsubsection{By hand: Table XII, printed rows}
+
+\tD\ For $X=\frac14y^{-\nu}+x_2y^{1-\nu}+\dots$ the four terms of $f_{\beta_2(X)}$ give, through $y^{-2\nu}=(1/y)^{D-2}$,
+\begin{gather*}
+[XF]\ni\tfrac1{16}y^{-2\nu},\qquad I[X'F]\ni\tfrac1{32}y^{-2\nu},\qquad I^2[X'F']\ni\tfrac{\nu}{32(D-1)}y^{-2\nu},\\
+I[X'F']\ni-\tfrac{\nu^2}{16(D-1)}y^{1-D}-\tfrac{(D-4)x_2}{16}y^{-2\nu},
+\end{gather*}
+so $f_{\beta_2(X)}=-\frac{(D-2)^2}{64(D-1)}(\frac1y)^{D-1}-\big[\frac{D-2}{64}+\frac{(D-4)x_2^X}{16}\big](\frac1y)^{D-2}$, and the $B$ row $-(D-1)I[B'F']$ gives $\frac{(D-2)^2}{64}(\frac1y)^{D-1}+\frac{(D-1)(D-4)(D-2)}{512}(\frac1y)^{D-2}$. With $-C_C$:
+\begin{align*}
+f_{\beta_2}^{\rm printed\ rows}&=\Big[\frac{D(D-2)^2}{64(D-1)}\Big(\frac1y\Big)^{D-1}+\frac{D-2}{512}\Big(\frac{(D-3)(D-8)}{D-3}+D^2-5D+4\Big)\Big(\frac1y\Big)^{D-2}\Big]\TseventeenU\\
+&=\Big[\frac{D(D-2)^2}{64(D-1)}\Big(\frac1y\Big)^{D-1}+\frac{(D-2)(D^2-4D-4)}{512}\Big(\frac1y\Big)^{D-2}\Big]\TseventeenU .
+\end{align*}
+The printed Total has $-\frac{(D-2)(D(D-4)-4)}{512}$: the sign of its second term is opposite to that of its own rows.
+
+\subsubsection{By hand: one corrected coefficient}
+
+\tD\ The corrected term-2 row of $\beta_2$ is (T16 Step 10, from the $H^2\partial_0\partial_0'[(aa')^{D/2}g]$ blocks)
+\[
+U_2[X]_{\beta_2}=-\tfrac{n_0D}{4}[XF]+\tfrac{n_0(D-1)}2I[X'F]+\tfrac12(2-y)K_X-\tfrac{D-1}2I[K_X]+\tfrac{n_0D}{4}G_X .
+\]
+Relative to the printed row it adds $-\frac y2K_X$ and $\frac{n_0D}4G_X$. With $K_X\ni-\frac{\nu^2}{16(D-1)}y^{1-D}$ and $G_X\ni\frac{D}{64(D-1)}y^{2-D}$, the added $(1/y)^{D-2}$ coefficient is $\frac{(D-2)^2}{128(D-1)}+\frac{D^2(D-2)}{512(D-1)}=\frac{(D-2)(D^2+4D-8)}{512(D-1)}$. Adding it to the printed-row value $-\frac{(D-2)(D+8)}{512}$ gives $-\frac{3D(D-2)}{512(D-1)}$, which is exactly what the code finds for this group (\texttt{diagnose\_groups.txt}, $C_A$ times this value).
+
+\subsubsection{All ten operators}
+
+\tD\ The arithmetic for all rows was done exactly in $\mathbb Q(D,P)$: \texttt{derived.py} (corrected rows via \texttt{corrected\_rows.py}; printed rows via \texttt{printed\_inputs.py}). The $1/y$ slot is expanded at $D=4+\varepsilon$; the $1/(D-4)$ poles of $a\,y^{3-D}$ and $b\,\frac{G_1}{g}y^{1-D/2}$ cancel in every $f_X$, leaving $\frac{H^4}{\pi^4}\frac{c_X+l_X\ln(y/4)}{y}$ with $l_X=-\frac12{\rm Res}\,a$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{\textbf{Corrected Totals} (T16 derived rows, header $-C_C$). Units: $\TseventeenU$ for the powers, $H^4/\pi^4$ for $[c+l\ln(y/4)]/y$. No $f_X$ has a $(1/y)^D$ term. The $D=4$ values of the two coefficients are given in brackets.}
+\label{T17:tab:cor}
+\renewcommand{\arraystretch}{1.7}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l l l}
+\toprule
+$f_X$ & $(1/y)^{D-1}$ & $(1/y)^{D-2}$ & $c\ ;\ l$\\
+\midrule
+$\alpha$ & $0$ & $-\frac{D}{64(D-1)}$ \ $[-\frac1{48}]$ & $-\frac3{16}\ ;\ -\frac3{32}$\\
+$\beta_2$ & $\frac{D(D-2)^2}{64(D-1)}$ \ $[\frac1{12}]$ & $\frac{(D-2)(D^3-6D^2-4D+12)}{512(D-1)}$ \ $[-\frac3{64}]$ & $-\frac3{64}\ ;\ 0$\\
+$\gamma_1$ & $\frac{D(D-2)^3(3D-2)}{128(D-1)}$ \ $[\frac56]$ & $\frac{(D-2)^2(3D^4-43D^3+48D^2+20D-24)}{1024(D-1)}$ \ $[-\frac{145}{96}]$ & $\frac9{32}\ ;\ \frac38$\\
+$\gamma_2$ & $-\frac{D(D-2)^2}{64}$ \ $[-\frac14]$ & $-\frac{(D-2)^2(D^3-6D^2-4D+12)}{512(D-1)}$ \ $[\frac3{32}]$ & $\frac3{64}\ ;\ 0$\\
+$\gamma_3$ & $\frac{D(D-2)^2}{64}$ \ $[\frac14]$ & $0$ & $\frac3{64}\ ;\ 0$\\
+$\delta$ & $0$ & $\frac{D}{128(D-1)}$ \ $[\frac1{96}]$ & $\frac{25}{192}\ ;\ \frac1{16}$\\
+$\epsilon_1$ & $-\frac{D(D-2)^2}{32(D-1)}$ \ $[-\frac16]$ & $-\frac{(D-2)(D^3-D^2-14D+16)}{256(D-1)}$ \ $[-\frac1{48}]$ & $\frac{11}{192}\ ;\ 0$\\
+$\epsilon_2$ & $0$ & $-\frac{(D-2)^2(5D-2)}{256(D-1)}$ \ $[-\frac3{32}]$ & $-\frac{61}{192}\ ;\ -\frac18$\\
+$\epsilon_3$ & $0$ & $\frac{(D-2)^2(2D-1)}{128(D-1)}$ \ $[\frac7{96}]$ & $\frac5{192}\ ;\ 0$\\
+$\zeta$ & $0$ & $0$ & $-\frac1{96}\ ;\ 0$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Exact-$D$ $1/y$ slot (hand-off).} \tD\ The $D=4$ numbers $c_X,l_X$ hide $1/(D-4)$ poles in $a(D)$ and $P$ in $b(D)$ for $\alpha,\gamma_1,\delta,\epsilon_2$ (and a finite $P(D-4)$ in $\zeta$). For example
+\[
+a_\alpha=-\frac{D(D-16)(D-2)}{512(D-4)(D-3)},\qquad b_\alpha=-\frac{(D-1)(D-3)P+2}{8(D-3)^2(D-1)} .
+\]
+The power $y^{1-D/2}=(4/y)^{D/2-1}/4^{D/2-1}$ is the propagator power, so external $\Box$'s acting on $b\,y^{1-D/2}$ produce $\delta^D$ terms with $1/(D-4)$ coefficients, while $a\,y^{3-D}$ does not. The localization (T23) must therefore act on $a(D)$ and $b(D)$ in $D$ dimensions, not on the $D=4$ value $c_X/y$. All ten pairs are listed in \texttt{compare\_seq.txt} (part 4) and in \texttt{derived.corrected\_outputs()}.
+
+\subsection{Which rows were the printed Totals computed from?}
+\label{T17:groups}
+
+\tD\ Each $f_X$ has four row groups: $C_A$ part of $f_{X(A)}$ (term 2 of \eqB{62}), $C_A^{-1}$ part (terms 1, 3, 4), $f_{X(B)}$ (terms 5--8) and $f_{X(C)}$ (term 9). For each group there is a printed version (with the ledger typo corrections) and a corrected version. \texttt{diagnose\_groups.py} tests all $2^4$ choices, and the two open readings (Table XIX glyph $I^1$ or $I^2$; $f_{\gamma_1(B)}$ factor $\frac14$ or $\frac12$), against the exact-$D$ printed coefficients. Result:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\alpha,\delta,\zeta$: printed and corrected groups agree at these orders; every choice reproduces the printed Total.
+\item $\epsilon_2$: reproduced only by the printed term-2, $B$ and $C$ groups (with $y[BF']$; the $C_A^{-1}$ group is the same in both versions). The printed Total is the Total of its printed rows. Reading $y[BF]$ literally gives $\Delta=\frac{D-2}{64}$ (first draft), so T16-9 is confirmed as a row typo.
+\item $\beta_2,\gamma_1,\gamma_2,\gamma_3,\epsilon_1,\epsilon_3$: \emph{no} choice reproduces the printed Total. The $(1/y)^{D-1}$ coefficients of $\beta_2,\gamma_2,\gamma_3,\epsilon_1$ equal those of the printed rows; the $(1/y)^{D-2}$ coefficients match neither version.
+\end{itemize}
+\begin{sloppypar}\noindent Representation-independent test (\texttt{compare\_seq.py}, part 3): the canonical form $(aa')^{D/2-1}H^4[p^2\Phi_{pp}+ps\Phi_{ps}+s^2\Phi_{ss}]$ of $\sum_XX[f_X]$ was formed from the printed and from the corrected coefficients, with unknown symbols for the unprinted $y^{3-D},y^{4-D}$ coefficients. Every power of $\Phi$ that does not involve the unknowns vanishes for \emph{both}. The printed data alone therefore cannot prove a pointwise error. The verdicts below are made in the representation of the rows, which is the one the paper localizes in Section V, and they rest on the comparison with the Total of the rows.\end{sloppypar}
+
+\subsection{Representation-independent test at \texorpdfstring{$D=4$}{D=4}}
+\label{T17:canon}
+
+\tD\ The Totals enter only through $\sum_XX[f_X]=(aa')^{D/2-1}H^4[p^2\Phi_{pp}+ps\,\Phi_{ps}+s^2\Phi_{ss}]$, $p=aa'$, $s=a^2+a'^2$, which is unique because $p,s,y$ are independent (T16 operator maps). Every operator term has the form $y^k\partial_y^n$ with $n\le4$, $k\ge0$. In general $D$ the unprinted $y^{3-D}$ coefficients already enter at $y^{-D-1}$, so only $y^{-D-3},y^{-D-2}$ can be tested, and these vanish for both versions (Sec.~\ref{T17:groups}). At $D=4$ the $y^{3-D}$ slot is the printed finite $1/y$ term. The unprinted terms ($y^0\ln y$, $y^0$, \dots) first contribute at $y^{-4}$. So $\Phi$ at $y^{-7},y^{-6},y^{-5}$ and $y^{-5}\ln y$ is fixed by the printed $D=4$ values of the two divergent coefficients and of the $1/y$ term. Setting $D=4$ pointwise is allowed: every $f_X$ is finite at $D=4$ for $y\neq0$, since the poles of $a\,y^{3-D}$ and $b\,y^{1-D/2}$ cancel, and the operators depend polynomially on $D$.
+
+\texttt{check\_canon\_D4.py} gives (units $H^4/\pi^4$):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+order & $\Phi_{pp}$ & $\Phi_{ps}$ & $\Phi_{ss}$\\
+\midrule
+$y^{-7},\ y^{-6},\ y^{-5}\ln y$: printed and corrected & 0 & 0 & 0\\
+$y^{-5}$, corrected & 0 & 0 & 0\\
+$y^{-5}$, printed & $-4$ & $16$ & $-7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $y^{-5}$ only these quantities contribute: the $(1/y)^{D-1}$ coefficients of $\alpha$ and $\epsilon_{1,2,3}$ (through the $\partial_y^2$ terms), the $(1/y)^{D-2}$ coefficient of $\delta$, and $c_\zeta,l_\zeta$ (through the $\partial_y^4$ terms). The $\gamma$'s carry no derivatives and $\beta_2$ lowers the power by at most one, so they do not contribute. Of the printed$-$corrected differences, only $\Delta c^{\epsilon_3}_{D-1}=-\frac1{16}$ contributes. It gives $(12,0,-3)$, by hand: $\epsilon_3\to\Phi_{pp}{+}{=}2\,{\rm Lop}\,g$, $\Phi_{ps}{+}{=}8g''+{\rm Lop}\,g$, $\Phi_{ss}{+}{=}4g''$, with ${\rm Lop}\to-8\partial_y^2$ at this order. A term $(c_\zeta+l_\zeta\ln\frac y4)/y$ contributes $c_\zeta(1536,-1536,384)$ plus $\ln y$ terms. The vector $(12,0,-3)$ is not proportional to $(4,-4,1)$, so no choice of finite parts can repair it. The script solves the linear system for all twenty $c_X,l_X$ and finds none.
+
+\begin{resultbox}[Result of the $D=4$ test]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item The Table XIX term $-\frac{(D-2)^2}{64}\,\TseventeenU(1/y)^{D-1}$ (re-read at 600\,dpi: the exponent is $D-1$) is a pointwise error of the kernel. It adds a finite, nonlocal $y^{-5}$ term that the true kernel lacks.
+\item With $\epsilon_3$ corrected, $\Phi$ at $y^{-5}$ vanishes only for $c_\zeta=-\frac1{96}$, $l_\zeta=0$, the corrected values. The printed $-\frac1{48}$ is a pointwise error. This holds in either reading of the Table XIX exponent: read as $D-2$, the $\epsilon_3$ term would not reach $y^{-5}$.
+\item All other printed$-$corrected differences ($\beta_2$, $\gamma_{1,2,3}$, $\epsilon_{1,2}$ and the remaining finite parts) first enter $\Phi$ at $y^{-4}$ or higher. There they mix with unprinted terms. They are errors relative to the Totals of the rows, and they matter for the paper's per-operator localization, but the printed data alone cannot prove a pointwise error for them.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Comparison with the printed Totals}
+\label{T17:compare}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{longtable}{l l p{0.36\textwidth} p{0.36\textwidth}}
+\caption{Printed Totals (pp.\ 32--36) against the corrected Totals. $\Delta\equiv$ printed $-$ corrected, exact in $D$, with the $D=4$ value in brackets; ``='' means exact agreement. No printed Total has a $\ln(y/4)/y$ term; the printed finite $1/y$ coefficients are compared in the next box.}\label{T17:tab:cmp}\\
+\toprule
+Table & power & printed & $\Delta$\\
+\midrule
+\endfirsthead
+\toprule
+Table & power & printed & $\Delta$\\
+\midrule
+\endhead
+XI $\alpha$ & $D-1$ & $0$ & =\\
+ & $D-2$ & $-\frac{D}{64(D-1)}$ & =\\
+XII $\beta_2$ & $D-1$ & $\frac{(D-2)^2D}{64(D-1)}$ & =\\
+ & $D-2$ & $-\frac{(D-2)(D(D-4)-4)}{512}$ & $-\frac{(D-2)(2D^3-11D^2-4D+16)}{512(D-1)}$ \ $[\frac1{16}]$\\
+XIII $\gamma_1$ & $D-1$ & $\frac{D-4}{8(D-1)}$ & $-\frac{3D^5-20D^4+48D^3-48D^2+64}{128(D-1)}$ \ $[-\frac56]$\\
+ & $D-2$ & $\frac{(D-2)(D^5-9D^4+16D^3+84D^2-136D+32)}{1024(D-1)}$ & $-\frac{(D-2)(D^5-20D^4+59D^3-80D^2+36D+8)}{512(D-1)}$ \ $[\frac{181}{96}]$\\
+XIV $\gamma_2$ & $D-1$ & $-\frac{(D-2)^2D}{32}$ & $-\frac{D(D-2)^2}{64}$ \ $[-\frac14]$\\
+ & $D-2$ & $-\frac{(\frac D2-1)^2(D^2-17D+12)}{64}$ & $-\frac{(D-2)^2(D^3-30D^2+62D-36)}{512(D-1)}$ \ $[\frac{17}{32}]$\\
+XV $\gamma_3$ & $D-1$ & $\frac{(D-2)^2(D+2)}{64}$ & $\frac{(D-2)^2}{32}$ \ $[\frac18]$\\
+ & $D-2$ & $-\frac{(\frac D2-1)^2(2D^3-8D^2+9D+14)}{64}$ & $=$ printed \ $[-\frac{25}{32}]$\\
+XVI $\delta$ & $D-1$ & $0$ & =\\
+ & $D-2$ & $\frac{D}{128(D-1)}$ & =\\
+XVII $\epsilon_1$ & $D-1$ & $-\frac{(D-2)^2D}{32(D-1)}$ & =\\
+ & $D-2$ & $-\frac{(D-2)(D^3-16D+16)}{256(D-1)}$ & $-\frac{D(D-2)^2}{256(D-1)}$ \ $[-\frac1{48}]$\\
+XVIII $\epsilon_2$ & $D-1$ & $0$ & =\\
+ & $D-2$ & $-\frac{(D-2)(D(2D-7)+4)}{128(D-1)}$ & $\frac{(D-2)(D^2+2D-4)}{256(D-1)}$ \ $[\frac5{96}]$\\
+XIX $\epsilon_3$ & $D-1$ & $-\frac{(D-2)^2}{64}$ & $=$ printed \ $[-\frac1{16}]$\\
+ & $D-2$ & $0$ & $-\frac{(D-2)^2(2D-1)}{128(D-1)}$ \ $[-\frac7{96}]$\\
+XX $\zeta$ & $D-1$ & $0$ & =\\
+ & $D-2$ & $0$ & =\\
+\midrule
+\multicolumn{4}{l}{Printed finite $1/y$ (unit $H^4/\pi^4$): $0,\ 0,\ -\frac3{128},\ \frac3{256},\ \frac3{256},\ \frac1{96},\ -\frac1{192},\ -\frac1{96},\ -\frac5{384},\ -\frac1{48}$ (XI--XX).}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{discbox}[Findings]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Header sign and Table XI.} The Totals of $\alpha$, $\delta$, $\zeta$ (both coefficients) and the $(1/y)^{D-1}$ coefficients of $\beta_2,\gamma_2,\gamma_3,\epsilon_1$ are reproduced only with $-C_C$; with the header $+C_C$ only four trivial zeros are reproduced (first draft). This confirms T16-7. Table XI is reproduced with row coefficient $1$, which confirms T16-8.
+\item \textbf{T17-1, Table XII.} The printed $(1/y)^{D-2}$ coefficient is $-1$ times the Total of its own printed rows (checked by hand above). The rows also lack terms (T16-10). The corrected coefficient is $\frac{(D-2)(D^3-6D^2-4D+12)}{512(D-1)}$, i.e.\ $-\frac3{64}$ at $D=4$ against the printed $+\frac1{64}$.
+\item \textbf{T17-2, Table XIII.} Neither coefficient is reproduced, by any choice of row groups and with either factor $\frac14$ or $\frac12$ in $f_{\gamma_1(B)}$. The printed $(1/y)^{D-1}$ coefficient $\frac{D-4}{8(D-1)}$ vanishes at $D=4$ and lacks the factor $(D-2)^2$ that every row contribution carries.
+\item \textbf{T17-3, Tables XIV, XV, XVII.} The $(1/y)^{D-2}$ coefficients differ from the Totals of the printed rows by $\frac{(D-2)^2(3D+1)}{128}$, $-\frac{(D-2)^3(D-1)^2}{128}$ and $-\frac{D(D-2)}{128}$, and also differ from the corrected Totals. The $(1/y)^{D-1}$ coefficients of $\gamma_2,\gamma_3$ are those of the printed rows; they differ from the corrected ones (inherited from T16-10).
+\item \textbf{T17-4, Table XIX.} No row, printed (either glyph reading) or corrected, has a negative net power shift, so none produces $(1/y)^{D-1}$. The printed $-\frac{(D-2)^2}{64}(1/y)^{D-1}$ cannot come from any version of the rows, and the printed Total has no $(1/y)^{D-2}$ term, while the corrected rows give $\frac{(D-2)^2(2D-1)}{128(D-1)}$. The $(1/y)^{D-1}$ term is also a pointwise error of the kernel (Sec.~\ref{T17:canon}).
+\item \textbf{Redundancy-invariant combinations.} $f_{\gamma_1}+2f_{\gamma_3}$, $f_{\gamma_2}+f_{\gamma_3}$, $f_{\epsilon_1}+2f_{\epsilon_3}$, $f_{\epsilon_2}+f_{\epsilon_3}$: none of the eight printed divergent coefficients equals the corrected one. The printed $\gamma$ and $\epsilon$ Totals are not a redistribution of the correct result among the redundant operators.
+\end{enumerate}
+\end{discbox}
+
+\begin{discbox}[Findings: finite parts (T17-5)]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item None of the ten printed $1/y$ coefficients equals the corrected $c_X$, nor the value from the typo-corrected printed rows, whose $(c;l)$ are: $\alpha$ $(-\frac3{16};-\frac3{32})$, $\beta_2$ $(\frac{15}{128};\frac3{32})$, $\gamma_1$ $(\frac{87}{64};\frac34)$, $\gamma_2$ $(\frac3{64};-\frac3{32})$, $\gamma_3$ $(-\frac{15}{128};-\frac3{32})$, $\delta$ $(\frac{13}{96};\frac1{16})$, $\epsilon_1$ $(-\frac{11}{96};0)$, $\epsilon_2$ $(\frac1{16};\frac1{16})$, $\epsilon_3$ $(-\frac{29}{768};-\frac1{32})$, $\zeta$ $(\frac1{96};0)$.
+\item The corrected Totals contain $\ln(y/4)/y$ terms for $\alpha,\gamma_1,\delta,\epsilon_2$; no printed Total has one.
+\item No prescription reproduces the printed numbers. The family $A_4=4/y+\lambda\ln y+\kappa'$ was tested with $y$-derivatives and with the $x=y/4$ calculus of ledger T15-5, on the corrected and on the typo-corrected printed rows; there is no common $(\lambda,\kappa')$ in any of the four cases. For $\zeta$ the value does not depend on $(\lambda,\kappa')$ at all: $-\frac1{96}$ (corrected) or $\frac1{96}$ (printed rows), against the printed $-\frac1{48}$.
+\end{itemize}
+\end{discbox}
+
+\subsection{Code checks}
+\label{T17:code}
+
+\begin{sloppypar}
+All scripts are in \texttt{code/T17/}; outputs are in \texttt{expected\_output/}.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \tC\ \texttt{check\_port.py}: the same truncated series ($n\le3$) fed to the original T16 code (sympy power sums with symbolic exponents) and to \texttt{corrected\_rows.py} (field arithmetic in $\mathbb Q(D,P)$); all coefficients of all four row groups of all ten operators agree: \texttt{PORT OK: True}. These are two independent arithmetic layers.
+\item \tC\ \texttt{check\_D4\_seq.py} (1): the corrected Totals recomputed directly at $D=4$ with \eqref{T17:A4} and \texttt{sympy.integrate}. The coefficients of $1/y^4$ (=0), $1/y^3$, $1/y^2$, $1/y$, $\ln y/y$ and $\ln^2y/y$ (=0) agree with the $D\to4$ limits of the exact-$D$ results: \texttt{ALL AGREE: True}.
+\item \tC\ \texttt{check\_canon\_D4.py}: the $D=4$ canonical-form test of Sec.~\ref{T17:canon}. It includes the free-finite-part solve (no solution) and the per-operator decomposition (only $\epsilon_3$ contributes, $(12,0,-3)$).
+\item \tC\ \texttt{diagnose\_groups.py}, \texttt{compare\_seq.py}, \texttt{check\_D4\_seq.py} (2): the diagnostics of Secs.~\ref{T17:groups}--\ref{T17:compare}.
+\item \tC\ First draft (printed rows, unchanged): \texttt{check\_independent.py} (re-implementation with Gamma-function dictionaries: \texttt{ALL AGREE: True}), \texttt{check\_D4\_direct.py}, \texttt{check\_numeric.py} (numerical $D\to4$ limit at three $y$, deviation $2\times10^{-12}$), \texttt{check\_totals.py}, \texttt{check\_subleading\_fit.py}, \texttt{check\_finite\_prescriptions.py}.
+\end{itemize}
+\end{sloppypar}
+Scope: the exact-$D$ coefficients are checked symbolically by two independent implementations (for the printed rows, and for the corrected rows via the port check); the finite parts symbolically at $D=4$. The corrected rows themselves are T16's (ledger), verified there against brute force. The Totals' correctness depends on them.
+
+\subsection{Verdicts}
+\label{T17:verdicts}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{p{0.3\textwidth} p{0.17\textwidth} p{0.45\textwidth}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+Absence of $(1/y)^D$ (all) & confirmed & $c_D=0$ for all $f_X$ (corrected and printed rows).\\
+Header $+C_C$ (XI--XX) & typo (T16-7) & Totals computed with $-C_C$.\\
+XI both coefficients & confirmed & Row coefficient $1$ (T16-8); by hand.\\
+XII $(1/y)^{D-1}$ & confirmed & Corrected = printed rows = printed.\\
+XII $(1/y)^{D-2}$ & substantive (new, T17-1) & $-1\times$ Total of its rows; corrected value differs.\\
+XIII both & substantive (new, T17-2) & Not the Total of any version of the rows.\\
+XIV, XV $(1/y)^{D-1}$ & inherited (T16-10) & = Total of the printed rows.\\
+XIV, XV, XVII $(1/y)^{D-2}$ & substantive (new, T17-3) & Not the Total of any version of the rows.\\
+XVI, XX both & confirmed & Exact in $D$.\\
+XVII $(1/y)^{D-1}$ & confirmed & Exact in $D$.\\
+XVIII both & inherited (T16-10, T16-12) & = Total of printed rows with $y[BF']$ (T16-9 confirmed).\\
+XIX both & substantive (new, T17-4) & $(1/y)^{D-1}$ impossible from any rows; pointwise error proven at $D=4$ (Sec.~\ref{T17:canon}).\\
+Finite $1/y$, XI--XX & substantive (new, T17-5) & None reproduced; $\ln(y/4)/y$ missing; XX ($\zeta$) proven pointwise.\\
+$f_{\gamma_1(B)}$ factor $\frac14$ (T16-13) & not decided by the Total & Neither $\frac14$ nor $\frac12$ reproduces Table XIII. The Table XIII Total is wrong either way (T17-2), so the factor has no separate downstream effect; the corrected Totals use the derived $\frac12$.\\
+Table XIX glyph & not decided by the Total & Neither reading reproduces Table XIX.\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Inherited versus new errors (sequential pass)}
+\label{T17:inherited}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inherited, not counted again.} The header sign (T16-7) and the Table XI factor 2 (T16-8) are row/header misprints only: the Totals are right in these respects. The $\epsilon_2$ Total and the $(1/y)^{D-1}$ coefficients of $\gamma_2,\gamma_3$ are the Totals of the printed rows and inherit T16-10/T16-12. The first-draft discrepancies in $\epsilon_2$ ($y[BF]$) and in the Table XIX $C$ row were readings (T16-9).
+\item \textbf{Proven independently of the representation.} T17-4 and the $\zeta$ part of T17-5 (Sec.~\ref{T17:canon}). For T17-1 to T17-3 and the other finite parts the evidence is the comparison with the Totals of the rows (exact arithmetic). Their effect on the kernel shows up through the paper's per-operator localization (T23, T24).
+\item \textbf{New in T17.} T17-1 (sign of the $\beta_2$ $(1/y)^{D-2}$ term), T17-2 ($\gamma_1$), T17-3 ($\gamma_2,\gamma_3,\epsilon_1$ $(1/y)^{D-2}$), T17-4 ($\epsilon_3$), T17-5 (finite parts and missing $\ln(y/4)/y$). In T17-1 to T17-3 the printed value carries both an inherited row error and a new Total error. The corrected values of Table~\ref{T17:tab:cor} replace both.
+\end{itemize}
+
+\subsection{Reader flags concerning T17: rulings}
+\label{T17:flags}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{XI--XX headers $+C_C$ vs $-C_C$ of \eqB{62}.} Confirmed: the Totals use $-C_C$ (T16-7).
+\item \emph{XI: rows give twice the printed Total (low confidence).} Confirmed as a row misprint (T16-8); the Total is correct.
+\item \emph{XII $f(A)$ printed twice; XIV header $(aa')^{D2}$; XIX $C$ row written with $A$.} Typos (T16-9); for the XIX $C$ row only the finite part changes, and the Table XIX Total is wrong either way (T17-4).
+\item \emph{XIII: $B$ row has $\frac14$ where \eqB{102} has $\frac12(D-1)(D-2)^2$.} No other $B$ term contributes to $\gamma_1$ (T16-12). The Total cannot decide: neither factor reproduces it (T17-2). The derivation gives $\frac12$, which is used in the corrected Totals.
+\item \emph{The kinetic $d_1=0$ depends on the relative normalization of the $\alpha$ and $\beta_2$ entries (Table XI tension).} The $\alpha$ Total is correct. The $\beta_2$ $(1/y)^{D-2}$ Total is not (T17-1); its effect on the localized entries and on $d_1$ goes to T23.
+\item \emph{Distributional content of external operators on $1/y$ terms.} Relevant: the exact-$D$ $1/y$ slot contains $P\,y^{1-D/2}$ pieces, which produce $\delta^D/(D-4)$ terms under $\Box$ (Sec.~\ref{T17:deriv}); hand-off to T23 with $a(D),b(D)$.
+\item \emph{Representation of the Totals for the localization (ledger T16-14).} The corrected Totals are pointwise functions of $y$, so $\Box/H^2$ acts as ${\rm Bop}$ inside $f_{\gamma_1}$ (reading R of T16). To use them, T23 must add the local term $i\kappa^2k\{2mX\,H^2a^2+\nabla^2/(D-2)\}\delta^D$, with $X=C_AP+2/(D-3)^2$, and not the inner-$\delta$ local part of \eqB{64}--\eqB{67}.
+\item \emph{Localizing the Totals of XVI and XVII reproduces some Table V entries (low confidence).} Belongs to T23; T17 supplies corrected Totals (XVI unchanged, XVII $(1/y)^{D-2}$ changed).
+\end{itemize}
+
+\subsection{Calculation record}
+\label{T17:record}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{By hand}: the $\epsilon_3$ contribution $(12,0,-3)$ and the $\zeta$ vector $(1536,-1536,384)$ of Sec.~\ref{T17:canon}; propagator coefficients ($x_2^{A,B,C}$ re-derived in this pass); Table XI complete; Table XII from the printed rows (the sign); the added $(1/y)^{D-2}$ coefficient of the corrected $\beta_2$ term-2 row; the slot rules.
+\item \textbf{By code}: all other Totals, for the corrected rows, the typo-corrected printed rows and the literal printed rows; the group diagnosis; the canonical-form test; the prescription scans.
+\item \textbf{Re-read}: all rows and Totals of pp.\ 32--36 (150\,dpi), matching the first-draft transcription; Table XIX $A$-row glyph read both ways; Table XIX Total re-read at 600\,dpi (exponent $D-1$).
+\item \textbf{Not done}: the polynomial (analytic) terms of $f_X$, some with $1/(D-4)$ coefficients, are not targets and are not tabulated; with the $P\,y^{1-D/2}$ pieces they belong to the localization (T23).
+\end{itemize}

@@ -1,0 +1,55 @@
+== (V1) R~ and sqrt(-g~) R~ to O(kappa^2): covariant Riemann route, exact ==
+  S^2 of radius r: R = 2/r**2  (== 2/r^2: True)
+  de Sitter D=3: R = 6*H**2  (== D(D-1)H^2: True)
+  de Sitter D=4: R = 12*H**2  (== D(D-1)H^2: True)
+  de Sitter D=5: R = 20*H**2  (== D(D-1)H^2: True)
+  D=3 jet 0: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [0.4 s]
+  D=3 jet 1: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [0.7 s]
+  D=3 jet 2: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [1.0 s]
+  D=3 jet 3: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [1.2 s]
+  D=3 jet 4: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [1.5 s]
+  D=3 jet 5: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [1.8 s]
+  D=4 jet 0: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [3.7 s]
+  D=4 jet 1: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [5.9 s]
+  D=4 jet 2: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [7.9 s]
+  D=4 jet 3: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [10.1 s]
+  D=4 jet 4: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [12.0 s]
+  D=5 jet 0: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [20.7 s]
+  D=5 jet 1: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [29.3 s]
+  D=5 jet 2: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [38.3 s]
+  D=7 jet 0: R^(0)=0 True; R^(1)=R1 True; R~^(2)=derived (8 terms) True; (sqrt(-g)R)^(2)=derived (10 terms) True; printed (12) bracket == R~^(2) False; printed == (sqrt(-g)R)^(2) True; printed - R~^(2) == (S10-S9)/2 True  [123.8 s]
+  fit from the D=3,4,5 jets: 14 equations, rank 10
+    R~^(2): [-2, 1, 1, 3/4, 1, -1, -1/2, -1/4, 0, 0]; max |residual| = 0
+    (sqrt(-g~)R~)^(2): [-2, 1, 1, 3/4, 1, -1, -1/2, -1/4, -1/2, 1/2]; max |residual| = 0
+== (V2) Weyl identity with total derivative, generic non-diagonal g~, exact at a point ==
+  D=3: residuals (3 random jets) = [0, 0, 0]  [123.9 s]
+  D=4: residuals (3 random jets) = [0, 0, 0]  [124.1 s]
+  D=5: residuals (3 random jets) = [0, 0, 0]  [124.8 s]
+  D=6: residuals (3 random jets) = [0, 0, 0]  [127.5 s]
+  D=7: residuals (3 random jets) = [0, 0, 0]  [134.4 s]
+  negative control, d_mu V^mu dropped (D=4): residual = 95315491601792/268065435125
+  negative control, V -> -V (D=5): residual = 850715599482210001/342892622608823520
+  negative control, coupling 1/12 at D=5: residual = -2175877507580879045328959/1784416187686677291273708
+  coupling 1/12 at D=4 (the conformal value there): residual = 0
+== (V3) A (10), A (11), B (14) from the exact metric ==
+  D=4: g~^(mn) == A (10): True;  sqrt(-g~) == A (11): True;  sqrt(-g~) g~^(mn) == B (14) bracket: True
+  D=5: g~^(mn) == A (10): True;  sqrt(-g~) == A (11): True;  sqrt(-g~) g~^(mn) == B (14) bracket: True
+  D=7: g~^(mn) == A (10): True;  sqrt(-g~) == A (11): True;  sqrt(-g~) g~^(mn) == B (14) bracket: True
+== (V4) Weyl mode h = sigma eta: exact (sqrt(-g)R)^(1),(2) of g = (1 + kappa sigma) eta ==
+  D=3: (sqrt(-g)R)^(1) == (1-D) d^2 s: True;  (sqrt(-g)R)^(2) == A (15) bracket at h = s eta: True
+  D=4: (sqrt(-g)R)^(1) == (1-D) d^2 s: True;  (sqrt(-g)R)^(2) == A (15) bracket at h = s eta: True
+  D=5: (sqrt(-g)R)^(1) == (1-D) d^2 s: True;  (sqrt(-g)R)^(2) == A (15) bracket at h = s eta: True
+  D=6: (sqrt(-g)R)^(1) == (1-D) d^2 s: True;  (sqrt(-g)R)^(2) == A (15) bracket at h = s eta: True
+  D=7: (sqrt(-g)R)^(1) == (1-D) d^2 s: True;  (sqrt(-g)R)^(2) == A (15) bracket at h = s eta: True
+== (V5) tree identity at symbolic D, and the printed curvature term of A (2)/B (1) ==
+  [d(a^(D-2) d) - D(D-2)/4 H^2 a^D](a^(1-D/2) f) == a^(D/2-1) d^2 f: True
+  printed -(1/6) R phi (no sqrt(-g)) at D=4 leaves 2H^2(a^3 - 1/a) f: True
+== (V6) cosmic-time operators, D = 4 (a = e^{Ht}, d_eta = a d_t) ==
+  d^2 (u~ e^{ikx}) = -a^2 (d_t^2 + H d_t + k^2/a^2) u~ e^{ikx}: True
+  [d(a^2 d) - 2H^2 a^4](u e^{ikx}) = -a^4 (d_t^2 + 3H d_t + 2H^2 + k^2/a^2) u e^{ikx}: True
+  physical operator on u = u~/a equals a x (rescaled operator on u~): True
+== (V7) 0-dimensional model: diagram definitions, definition sign, frame map ==
+  d^2(i Gamma_1)/dF dF == <i dS3 i dS3>_0 + <i d^2 S4>_0 : True
+  opposite convention (Gamma = S + 1/2 F M^2 F) would need hess == -(diagrams): False
+  field-independent rescaling F = L F~:  hess~ == L hess L  (M~ = L M L): True
+total runtime 136.6 s

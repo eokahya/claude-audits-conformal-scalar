@@ -1,0 +1,43 @@
+== (c1) exact particular solutions (theta^2 + c theta)P = src;  Constant / homogeneous parts dropped ==
+  src a       printed op: a/4                          derived op: a/2                            printed rule a/4                    residual on printed op: 0
+  src 1       printed op: La/3                         derived op: La                             printed rule La/3                   residual on printed op: 0
+  src 1/a     printed op: -1/(2*a)                     derived op: -La/a                          printed rule -1/(2*a)               residual on printed op: 0
+  src a ln a  printed op: La*a/4 - 5*a/16              derived op: La*a/2 - 3*a/4                 printed rule La*a/4 - a/4           residual on printed op: a/4
+  src ln a    printed op: La**2/6 - La/9               derived op: La**2/2 - La                   printed rule La**2/6 - La/9         residual on printed op: 0
+  src ln a/a  printed op: -La/(2*a) - 1/(4*a)          derived op: -La**2/(2*a) - La/a            printed rule -La/(2*a) - 1/(4*a)    residual on printed op: 0
+
+== (c2) (56) / Erratum (6) ==
+  printed Totals, weights (VIII, IX, X) = (as printed, as printed, 1/12):  A = -1201/40, B = 42827/240
+  G10 derived Totals from the printed inputs: VIII (-1/40, 9/80), IX (0, 11/2), X(x1/12) (0, 16) -> A = -1/40, B = 1729/80
+  printed (56) = Erratum (6): u~/u~0 - 1 = (kappa^2H^2/pi^2)[1201/2560 a ln a + -50033/15360 a]  (outer sign included)
+  Erratum (6) identical to v3 (56): True
+    printed Totals, w_X = 1/12           printed rules              [-1201/2560 a ln a + 50033/15360 a]  = (56) with the outer sign reversed
+    printed Totals, w_X = 1/12           printed operator (exact)   [-1201/2560 a ln a + 103669/30720 a]  
+    printed Totals, w_X = 1/12           derived operator (exact)   [-1201/1280 a ln a + 13409/1920 a]  
+    printed Totals, w_X = 1/144          printed rules              [-1129/23040 a ln a + 29869/46080 a]  
+    printed Totals, w_X = 1/144          printed operator (exact)   [-1129/23040 a ln a + 6763/10240 a]  
+    printed Totals, w_X = 1/144          derived operator (exact)   [-1129/11520 a ln a + 15499/11520 a]  
+    G10 derived Totals (printed inputs)  printed rules              [-1/2560 a ln a + 1731/5120 a]  
+    G10 derived Totals (printed inputs)  printed operator (exact)   [-1/2560 a ln a + 3463/10240 a]  
+    G10 derived Totals (printed inputs)  derived operator (exact)   [-1/1280 a ln a + 433/640 a]  
+
+== (c3) OUR corrected inputs: complete late-time source and u~1 (both operators) ==
+  nonlocal source (II' R + III' canonical + I' V5, nu incl.), through O(a^-2): -2489/60 - 7/a**2
+  + local H^4 a^2 delta^4 terms (ledger pairing) 843/20 + (4pi)^2 c3:  S_tot = c3hat + 2/3 + O(a^-2)
+  derived operator: P = La*(c3hat + 2/3) - 7/(2*a**2)
+     non-falling part: La*(c3hat + 2/3)
+  printed operator: P = La*(c3hat/3 + 2/9) + 7/(2*a**2)
+     non-falling part: La*(c3hat/3 + 2/9)
+  other bookings (II' canonical, III' R2, I' V5b): constant 2/3, falling -7/a**2
+
+== (c4) numerical check: Green's-function quadrature with the EXACT closed-form sources ==
+  printed inputs (VIII/144 + IX + X/12): |exact - series| at a = 1e3: 2.55e-08   (Im exact source 0.0e+00)
+     c=1: P_num - P_part at a=1e2,1e3,1e4: 55.881485, 56.447467, 56.504064 ; homogeneous fit C0=56.5104, C1=-62.89; residual of fit at 1e2 (rel. to |P|): 3.7e-09
+     c=3: P_num - P_part at a=1e2,1e3,1e4: 20.863045, 20.863018, 20.863018 ; homogeneous fit C0=20.863, C1=46.23; residual of fit at 1e2 (rel. to |P|): 3.3e-08
+  corrected nonlocal (II' R + III' can./12 + I' V5/(-36)): |exact - series| at a = 1e3: 1.67e-08   (Im exact source 0.0e+00)
+     c=1: P_num - P_part at a=1e2,1e3,1e4: 66.554318, 67.220021, 67.286591 ; homogeneous fit C0=67.294, C1=-73.97; residual of fit at 1e2 (rel. to |P|): 1.5e-08
+     c=3: P_num - P_part at a=1e2,1e3,1e4: 13.212803, 13.212811, 13.212811 ; homogeneous fit C0=13.2128, C1=4.778; residual of fit at 1e2 (rel. to |P|): 2.0e-07
+  (residuals are O(a^-3 ln^k a) remainders of the source series, small vs |P| ~ a ln a or ln a)
+  near the initial time the exact source behaves like (a-1)^-k (sharp initial surface): e.g. src(1.001) = ['-2.003e+12', '-2.003e+12']
+
+G10c: ALL CHECKS PASSED

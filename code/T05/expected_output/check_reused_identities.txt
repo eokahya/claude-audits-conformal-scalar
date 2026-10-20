@@ -1,0 +1,31 @@
+D=4  (69) all rho,sigma                             max rel. residual = 2.707e-40
+D=4  (70)                                           max rel. residual = 3.1689e-41
+D=4  (71)                                           max rel. residual = 2.707e-40
+D=4  (72)                                           max rel. residual = 1.7744e-40
+D=4  (73)                                           max rel. residual = 2.1158e-40
+D=4  (79)                                           max rel. residual = 6.551e-41
+D=4  (76) dy/dx^i                                   max rel. residual = 0
+D=4  (76) dy/dx'^j                                  max rel. residual = 0
+D=4  (76) d2y/dx^i dx^j                             max rel. residual = 0
+D=4  (76) d2y/dx^i dx'^j                            max rel. residual = 0
+D=4  (76) third derivatives vanish                  max rel. residual = 0
+D=4  (76) traces                                    max rel. residual = 0
+D=4  (78) Cartesian                                 max rel. residual = 1.1077e-40
+D=4  (77) last line as printed [expected to FAIL]   max rel. residual = 0.63685
+D=4  (77) with 4(D^2-1)                             max rel. residual = 5.7629e-41
+D=5  (69) all rho,sigma                             max rel. residual = 4.1728e-40
+D=5  (70)                                           max rel. residual = 4.1728e-40
+D=5  (71)                                           max rel. residual = 2.8549e-40
+D=5  (72)                                           max rel. residual = 5.2556e-41
+D=5  (73)                                           max rel. residual = 3.6228e-41
+D=5  (79)                                           max rel. residual = 1.2449e-40
+D=5  (76) dy/dx^i                                   max rel. residual = 0
+D=5  (76) dy/dx'^j                                  max rel. residual = 0
+D=5  (76) d2y/dx^i dx^j                             max rel. residual = 0
+D=5  (76) d2y/dx^i dx'^j                            max rel. residual = 0
+D=5  (76) third derivatives vanish                  max rel. residual = 0
+D=5  (76) traces                                    max rel. residual = 0
+D=5  (78) Cartesian                                 max rel. residual = 1.6891e-39
+D=5  (77) last line as printed [expected to FAIL]   max rel. residual = 1.0415
+D=5  (77) with 4(D^2-1)                             max rel. residual = 5.1901e-39
+PASS

@@ -1,0 +1,106 @@
+1. Printed Totals vs corrected Totals (Delta = printed - corrected)
+Table XI    alpha 
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected 0                                                       printed 0                                                  Delta 0
+   (1/y)^{D-2}  corrected -D/(64*(D - 1))                                         printed -D/(64*(D - 1))                                    Delta 0
+   D=4 1/y      corrected [-3/16 + (-3/32) ln(y/4)] ; printed 0 (no ln term)
+Table XII   beta2 
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected D*(D - 2)**2/(64*(D - 1))                               printed D*(D - 2)**2/(64*(D - 1))                          Delta 0
+   (1/y)^{D-2}  corrected (D - 2)*(D**3 - 6*D**2 - 4*D + 12)/(512*(D - 1))        printed -(D - 2)*(D**2 - 4*D - 4)/512                      Delta -(D - 2)*(2*D**3 - 11*D**2 - 4*D + 16)/(512*(D - 1))
+                Delta at D=4: 1/16
+   D=4 1/y      corrected [-3/64 + (0) ln(y/4)] ; printed 0 (no ln term)
+Table XIII  gamma1
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected D*(D - 2)**3*(3*D - 2)/(128*(D - 1))                    printed (D - 4)/(8*(D - 1))                                Delta -(3*D**5 - 20*D**4 + 48*D**3 - 48*D**2 + 64)/(128*(D - 1))
+                Delta at D=4: -5/6
+   (1/y)^{D-2}  corrected (D - 2)**2*(3*D**4 - 43*D**3 + 48*D**2 + 20*D - 24)/(1024*(D - 1)) printed (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1)) Delta -(D - 2)*(D**5 - 20*D**4 + 59*D**3 - 80*D**2 + 36*D + 8)/(512*(D - 1))
+                Delta at D=4: 181/96
+   D=4 1/y      corrected [9/32 + (3/8) ln(y/4)] ; printed -3/128 (no ln term)
+Table XIV   gamma2
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected -D*(D - 2)**2/64                                        printed -D*(D - 2)**2/32                                   Delta -D*(D - 2)**2/64
+                Delta at D=4: -1/4
+   (1/y)^{D-2}  corrected -(D - 2)**2*(D**3 - 6*D**2 - 4*D + 12)/(512*(D - 1))    printed -(D - 2)**2*(D**2 - 17*D + 12)/256                 Delta -(D - 2)**2*(D**3 - 30*D**2 + 62*D - 36)/(512*(D - 1))
+                Delta at D=4: 17/32
+   D=4 1/y      corrected [3/64 + (0) ln(y/4)] ; printed 3/256 (no ln term)
+Table XV    gamma3
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected D*(D - 2)**2/64                                         printed (D - 2)**2*(D + 2)/64                              Delta (D - 2)**2/32
+                Delta at D=4: 1/8
+   (1/y)^{D-2}  corrected 0                                                       printed -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256       Delta -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256
+                Delta at D=4: -25/32
+   D=4 1/y      corrected [3/64 + (0) ln(y/4)] ; printed 3/256 (no ln term)
+Table XVI   delta 
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected 0                                                       printed 0                                                  Delta 0
+   (1/y)^{D-2}  corrected D/(128*(D - 1))                                         printed D/(128*(D - 1))                                    Delta 0
+   D=4 1/y      corrected [25/192 + (1/16) ln(y/4)] ; printed 1/96 (no ln term)
+Table XVII  eps1  
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected -D*(D - 2)**2/(32*(D - 1))                              printed -D*(D - 2)**2/(32*(D - 1))                         Delta 0
+   (1/y)^{D-2}  corrected -(D - 2)*(D**3 - D**2 - 14*D + 16)/(256*(D - 1))        printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))          Delta -D*(D - 2)**2/(256*(D - 1))
+                Delta at D=4: -1/48
+   D=4 1/y      corrected [11/192 + (0) ln(y/4)] ; printed -1/192 (no ln term)
+Table XVIII eps2  
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected 0                                                       printed 0                                                  Delta 0
+   (1/y)^{D-2}  corrected -(D - 2)**2*(5*D - 2)/(256*(D - 1))                     printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))          Delta (D - 2)*(D**2 + 2*D - 4)/(256*(D - 1))
+                Delta at D=4: 5/96
+   D=4 1/y      corrected [-61/192 + (-1/8) ln(y/4)] ; printed -1/96 (no ln term)
+Table XIX   eps3  
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected 0                                                       printed -(D - 2)**2/64                                     Delta -(D - 2)**2/64
+                Delta at D=4: -1/16
+   (1/y)^{D-2}  corrected (D - 2)**2*(2*D - 1)/(128*(D - 1))                      printed 0                                                  Delta -(D - 2)**2*(2*D - 1)/(128*(D - 1))
+                Delta at D=4: -7/96
+   D=4 1/y      corrected [5/192 + (0) ln(y/4)] ; printed -5/384 (no ln term)
+Table XX    zeta  
+   (1/y)^D      corrected 0 ; printed 0
+   (1/y)^{D-1}  corrected 0                                                       printed 0                                                  Delta 0
+   (1/y)^{D-2}  corrected 0                                                       printed 0                                                  Delta 0
+   D=4 1/y      corrected [-1/96 + (0) ln(y/4)] ; printed -1/48 (no ln term)
+
+2. Redundancy-invariant combinations
+   gamma1+2gamma3  c_Dm1  corrected D**2*(D - 2)**2*(3*D - 4)/(128*(D - 1))            printed (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/(32*(D - 1)) DIFF
+   gamma1+2gamma3  c_Dm2  corrected (D - 2)**2*(3*D**4 - 43*D**3 + 48*D**2 + 20*D - 24)/(1024*(D - 1)) printed -(D - 2)*(15*D**5 - 103*D**4 + 280*D**3 - 316*D**2 - 56*D + 192)/(1024*(D - 1)) DIFF
+   gamma1+2gamma3  D=4 1/y corrected 3/8, printed 0
+   gamma2+gamma3   c_Dm1  corrected 0                                                  printed -(D - 2)**3/64                                DIFF
+   gamma2+gamma3   c_Dm2  corrected -(D - 2)**2*(D**3 - 6*D**2 - 4*D + 12)/(512*(D - 1)) printed -(D - 2)**2*(2*D**3 - 7*D**2 - 8*D + 26)/256  DIFF
+   gamma2+gamma3   D=4 1/y corrected 3/32, printed 3/128
+   eps1+2eps3      c_Dm1  corrected -D*(D - 2)**2/(32*(D - 1))                         printed -(D - 2)**2*(2*D - 1)/(32*(D - 1))            DIFF
+   eps1+2eps3      c_Dm2  corrected -(D - 2)*(D**3 - 9*D**2 + 6*D + 8)/(256*(D - 1))   printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))     DIFF
+   eps1+2eps3      D=4 1/y corrected 7/64, printed -1/32
+   eps2+eps3       c_Dm1  corrected 0                                                  printed -(D - 2)**2/64                                DIFF
+   eps2+eps3       c_Dm2  corrected -D*(D - 2)**2/(256*(D - 1))                        printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))     DIFF
+   eps2+eps3       D=4 1/y corrected -7/24, printed -3/128
+
+3. Canonical form, coefficients free of the unprinted y^{3-D}, y^{4-D} coefficients
+   Phi_pp  y^(-D - 3):  printed 0 | corrected 0 | =
+   Phi_pp  y^(-D - 2):  printed 0 | corrected 0 | =
+   Phi_ps  y^(-D - 3):  printed 0 | corrected 0 | =
+   Phi_ps  y^(-D - 2):  printed 0 | corrected 0 | =
+   Phi_ss  y^(-D - 3):  printed 0 | corrected 0 | =
+   Phi_ss  y^(-D - 2):  printed 0 | corrected 0 | =
+
+4. Exact-D 1/y slot of the corrected Totals: a(D) y^{3-D} [unit U] + b(D) y^{1-D/2} [unit U G1/g]
+   alpha  a = -D*(D - 16)*(D - 2)/(512*(D - 4)*(D - 3))
+          b = -(D**2*P - 4*D*P + 3*P + 2)/(8*(D - 3)**2*(D - 1))
+   beta2  a = (D - 2)*(D**4 - 10*D**3 + 32*D**2 - 80*D - 128)/(8192*(D - 3))
+          b = 1/(8*(D - 1))
+   gamma1 a = (D - 2)**2*(3*D**6 - 90*D**5 + 672*D**4 - 2272*D**3 + 3168*D**2 + 128*D - 1024)/(16384*(D - 4)*(D - 3))
+          b = (D - 2)*(D**5*P - 6*D**4*P + 8*D**4 + 11*D**3*P - 30*D**3 - 6*D**2*P - 44*D**2 + 240*D - 144)/(128*(D - 3)**2*(D - 1))
+   gamma2 a = -(D - 2)*(D**4 - 10*D**3 + 32*D**2 - 80*D - 128)/8192
+          b = -(D - 2)/(16*(D - 1))
+   gamma3 a = -(D - 2)*(D**4 - 10*D**3 + 32*D**2 - 80*D - 128)/8192
+          b = -(D - 2)**2/(32*(D - 1))
+   delta  a = D*(D - 2)*(D**2 - 19*D + 12)/(1024*(D - 4)*(D - 3)*(D - 1))
+          b = (4*D**2*P + 3*D**2 - 20*D*P - 14*D + 24*P + 19)/(16*(D - 3)**2*(D - 2)*(D - 1))
+   eps1   a = -(D - 2)*(D**5 - D**4 - 28*D**3 + 72*D**2 - 344*D + 320)/(4096*(D - 3)*(D - 1))
+          b = -3/(8*(D - 1))
+   eps2   a = -(D - 2)*(5*D**5 - 57*D**4 + 218*D**3 - 414*D**2 + 368*D - 96)/(2048*(D - 4)*(D - 3)*(D - 1))
+          b = -(4*D**3*P - D**3 - 20*D**2*P + 18*D**2 + 24*D*P - 65*D + 72)/(64*(D - 3)**2*(D - 1))
+   eps3   a = (D - 2)*(2*D**3 - 3*D**2 + 3*D - 4)/(1024*(D - 1))
+          b = -(D - 2)/(16*(D - 1))
+   zeta   a = -D*(D - 2)/(256*(D - 3)*(D - 1))
+          b = (D**3*P - 9*D**2*P - 2*D**2 + 26*D*P + 11*D - 24*P - 16)/(4*(D - 3)**2*(D - 2)*(D - 1))

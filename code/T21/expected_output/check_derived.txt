@@ -1,0 +1,29 @@
+1. exact (symbolic D, p, q) structure-function identity T34 and T56 : True
+1b. closed forms of the notes (rows_closed) = rows_T34 / rows_T56 identically : True
+2. D=4 p=1-D/2 q=3/7 T34  brute 6.73109792943555769900347817353  derived rows 6.73109792943555769900347817353  OK
+2. D=4 p=1-D/2 q=3/7 T56  brute -10.0653816868261968574425951244  derived rows -10.0653816868261968574425951244  OK
+2. D=4 p=1-D/2 q=3/7 T34  brute 3.15696386730975759672421628594  derived rows 3.15696386730975759672421628594  OK
+2. D=4 p=1-D/2 q=3/7 T56  brute -6.92251929460167079340142935653  derived rows -6.92251929460167079340142935653  OK
+2. D=4 p=1-D/2 q=3/7 T34  brute 1.31651874851839277004122560729  derived rows 1.31651874851839277004122560729  OK
+2. D=4 p=1-D/2 q=3/7 T56  brute -13.6516166155837796368784097264  derived rows -13.6516166155837796368784097264  OK
+2. D=5 p=1-D/2 q=3/7 T34  brute 22.1664666022262018274848619012  derived rows 22.1664666022262018274848619012  OK
+2. D=5 p=1-D/2 q=3/7 T56  brute -14.4292403322317318185692680497  derived rows -14.4292403322317318185692680497  OK
+2. D=5 p=1-D/2 q=3/7 T34  brute 12.9272265502048254661667466343  derived rows 12.9272265502048254661667466343  OK
+2. D=5 p=1-D/2 q=3/7 T56  brute -7.70202421204179212081767843902  derived rows -7.70202421204179212081767843902  OK
+2. D=5 p=1-D/2 q=3/7 T34  brute 11.2196565275158199474539862117  derived rows 11.2196565275158199474539862117  OK
+2. D=5 p=1-D/2 q=3/7 T56  brute -20.8162491062680737930052797211  derived rows -20.8162491062680737930052797211  OK
+2. numeric check: True
+3. derived header coefficients (convention -iM^2 = +kappa~^2 Sum op f):
+   alpha   {}
+   beta1   {'4A': C4, '4C': -C4}
+   beta2   {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   gamma1  {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   gamma2  {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   gamma3  {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   delta   {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   eps1    {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   eps2    {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   eps3    {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+   zeta    {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+
+ALL OK

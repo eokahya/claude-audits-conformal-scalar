@@ -1,0 +1,14 @@
+(a) A (134) componentwise: {4: True, 5: True, 6: True, 7: True, 8: True, 'general D (5-index patterns)': True}
+(b) momentum space Pi(k) T_flat Pi(-k) == -2(D-1)/(D-2) (k^2)^2 : {4: True, 5: True, 6: True, 7: True}
+(c)-(e) position space (30 digits): columns = function, bracket(26)_flat, -2(D-1)/(D-2) d^4G, rel.res, rel.res seven(derived), rel.res seven(printed), d^4 G
+  D=4  G:      0.03018444769      0.03018444769   4.31e-32   5.55e-32   0.092452   d^4G = -0.010061
+  D=4  G:       0.0182391262       0.0182391262   1.23e-32    3.7e-32    0.13754   d^4G = -0.0060797
+  D=4 G0:    6.162975822e-33                0.0   6.16e-33   6.16e-33   0.062375   d^4G = 0.0
+  D=4 G0:   -4.622231867e-33                0.0   4.62e-33   1.08e-32   0.050962   d^4G = 0.0
+  D=5  G:     0.009325393013     0.009325393013   5.39e-32   7.09e-32   0.017921   d^4G = -0.003497
+  D=5  G:       -0.689710508       -0.689710508   2.96e-31   7.89e-31     1.0871   d^4G = 0.25864
+  D=5 G0:   -8.987673074e-34    3.081487911e-33   3.98e-33   3.98e-33  0.0096001   d^4G = -1.1556e-33
+  D=5 G0:    -2.20839967e-32   -6.162975822e-33   1.59e-32   1.21e-31   0.087958   d^4G = 2.3111e-33
+(f) flat relations, residual polynomial coefficients (t = d0^2, s = nabla^2):
+    derived (67): all zero (R1 = R2 = R3 = 0)
+    printed (67): {'(2, 0)': -2*(2*D - 3)/((D - 3)*(D - 2)), '(1, 1)': 6*(D - 1)/((D - 3)*(D - 2))}

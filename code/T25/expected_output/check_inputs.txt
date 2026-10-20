@@ -1,0 +1,40 @@
+(1) printed Totals: two independent transcriptions
+   printed Total alpha  : T25 transcription = T22 transcription                     OK
+   printed Total beta1  : T25 transcription = T22 transcription                     OK
+   printed Total beta2  : T25 transcription = T22 transcription                     OK
+   printed Total gamma1 : T25 transcription = T22 transcription                     OK
+   printed Total gamma2 : T25 transcription = T22 transcription                     OK
+   printed Total gamma3 : T25 transcription = T22 transcription                     OK
+   printed Total delta  : T25 transcription = T22 transcription                     OK
+   printed Total eps1   : T25 transcription = T22 transcription                     OK
+   printed Total eps2   : T25 transcription = T22 transcription                     OK
+   printed Total eps3   : T25 transcription = T22 transcription                     OK
+   printed Total zeta   : T25 transcription = T22 transcription                     OK
+(2) corrected Totals: corrected_inputs.py vs T22 output
+   R2 alpha  : corrected_inputs = T22 derived.txt                                   OK
+   R2 beta1  : corrected_inputs = T22 derived.txt                                   OK
+   R2 beta2  : corrected_inputs = T22 derived.txt                                   OK
+   R2 gamma1 : corrected_inputs = T22 derived.txt                                   OK
+   R2 gamma2 : corrected_inputs = T22 derived.txt                                   OK
+   R2 gamma3 : corrected_inputs = T22 derived.txt                                   OK
+   R2 delta  : corrected_inputs = T22 derived.txt                                   OK
+   R2 eps1   : corrected_inputs = T22 derived.txt                                   OK
+   R2 eps2   : corrected_inputs = T22 derived.txt                                   OK
+   R2 eps3   : corrected_inputs = T22 derived.txt                                   OK
+   R2 zeta   : corrected_inputs = T22 derived.txt                                   OK
+   R3 alpha  : corrected_inputs = T22 derived.txt                                   OK
+   R3 beta1  : corrected_inputs = T22 derived.txt                                   OK
+   R3 beta2  : corrected_inputs = T22 derived.txt                                   OK
+   R3 gamma1 : corrected_inputs = T22 derived.txt                                   OK
+   R3 gamma2 : corrected_inputs = T22 derived.txt                                   OK
+   R3 gamma3 : corrected_inputs = T22 derived.txt                                   OK
+   R3 delta  : corrected_inputs = T22 derived.txt                                   OK
+   R3 eps1   : corrected_inputs = T22 derived.txt                                   OK
+   R3 eps2   : corrected_inputs = T22 derived.txt                                   OK
+   R3 eps3   : corrected_inputs = T22 derived.txt                                   OK
+   R3 zeta   : corrected_inputs = T22 derived.txt                                   OK
+(3) canonical form at y^(-1-D) (coefficients of p^2, p s, s^2)
+   R2: [0, 0, 0]
+   R3: [0, 0, 0]
+   R2 = R3 at y^(-1-D)                                                              OK
+ALL CHECKS PASSED

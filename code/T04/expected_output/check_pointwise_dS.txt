@@ -1,0 +1,11 @@
+(a) pointwise test of (26) -> (66), spacelike points, fA = y^(-7/5) + k ln(aa'), fB = y^(-9/10), fC = y^(-13/10)
+  D=4: bracket(26) =          9.16315051518   rel.res. derived (67):  6.89e-31   rel.res. printed (67): 2.34654
+  D=4: bracket(26) =          1.55547320757   rel.res. derived (67):  7.61e-31   rel.res. printed (67): 1.93098
+  D=4: bracket(26) =         0.265714233605   rel.res. derived (67):  7.42e-31   rel.res. printed (67): 1.84758
+  D=5: bracket(26) =          3.82904007159   rel.res. derived (67):  3.09e-31   rel.res. printed (67): 0.964544
+  D=5: bracket(26) =          0.17936658484   rel.res. derived (67):         0   rel.res. printed (67): 1.27788
+  D=5: bracket(26) =         0.181918491979   rel.res. derived (67):  4.07e-31   rel.res. printed (67): 1.34021
+(b) k ln(aa'):
+  D=4: all d_m d_n d'_r d'_s ln(aa') = 0: True;  the three A-structures of (66) annihilate it: True;  but d0^2 ln(aa') = x0**(-2) (nonzero)
+  D=5: all d_m d_n d'_r d'_s ln(aa') = 0: True;  the three A-structures of (66) annihilate it: True;  but d0^2 ln(aa') = x0**(-2) (nonzero)
+(c) A (62) Box formula, D=4: True  D=5: True ;  A (63) (aa')^(D/2-1) F(y) == flat propagator: True

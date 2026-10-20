@@ -1,0 +1,758 @@
+% =====================================================================================
+% T18: Paper B: kinetic-conformal cross terms -- normalization, contraction and local part   (sequential pass,
+%      resumed: ledger T01, T02, T09, T10, T03, T13, T04, T14, T15, T05, T06, T16, T07, T17)
+% Paper B = arXiv:1704.05880v3 (margin stamp 6 Aug 2017; title page 24 Sep 2018):
+%           Eqs. (13) p. 3, (19)-(22) p. 4, (23)-(32) p. 5, (33)-(46) p. 6, (47)-(55) p. 7, (56)-(63) p. 8,
+%           (104)-(105) p. 13, (106)-(112) p. 14, (113)-(114) p. 15, (115)-(118) p. 16, (119)-(125) p. 17,
+%           (159) p. 26-27.
+% Paper A = arXiv:1409.7753v2: Eqs. (28)-(30) p. 5.   Paper C v3: Appendix A, p. 10.   Erratum E: item 3, p. 1.
+% Code: code/T18/
+% =====================================================================================
+\providecommand{\Txviiikt}{\tilde\kappa}
+\providecommand{\TxviiiDcf}{i\Delta_{\rm cf}}
+\providecommand{\TxviiiG}[2]{i\big[{}#1\Delta#2\big]}
+\providecommand{\TxviiiR}{\mathcal{R}}
+\providecommand{\TxviiiP}{\Pi}
+\providecommand{\Txviiibr}[3]{\langle #1\,|\,#2\rangle_{#3}}
+\providecommand{\Txviiiok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+\providecommand{\Txviiino}{\textcolor{tagC}{\ensuremath{\times}}}
+\providecommand{\Txviiicode}[1]{\texttt{code/T18/#1}}
+\providecommand{\Txviiihtag}[1]{\renewcommand{\theHequation}{T18tag.#1}}
+\providecommand{\TxviiiPP}{\mathcal{P}}
+
+\section{T18: Paper B: kinetic--conformal cross terms --- normalization, contraction and local part}
+\label{sec:T18}
+
+\subsection{Summary}
+\label{sec:T18-summary}
+
+\begin{resultbox}[T18 in brief (sequential pass, resumed)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What was done.} The cross part was re-derived for general $D$ from \eqB{13}, \eqB{19}, \eqB{21}, \eqB{40}--\eqB{51} and
+\eqB{58}--\eqB{60}, and every target was re-read from 200 and 400\,dpi renders (again in the resumed pass: \PB{} pp.~3--5, 13--17, 26--28;
+\PA{} p.~5). Ledger inputs: T01-2c (frame) and T02-1, T02-3, T02-4 are readings and change no value; the T02-2 reading of \eqB{47}--\eqB{48}
+($i\Delta_{\rm cf}\to F(y)$) makes the $A$--$C$ cancellation of \eqB{106} exact; T04-1 ($-4\Txviiikt^2$) and T14 ($\kappa^2$) enter only the
+Weyl-mode check. The later entries (T05--T07, T09, T10, T13, T15--T17) concern other equations; T14\,(7) and T16-14 fix the convention of the
+hidden-$\delta$ hand-off. No corrected input changes a derived T18 value.
+\item \textbf{New error, substantive (T18-1).} \eqB{26}--\eqB{27} print the coupling $\Txviiikt$ for the kinetic vertex, whose coupling in
+\eqB{21} is $\kappa$. The slip is carried into \eqB{28}, \eqB{104} and \eqB{113}--\eqB{120}, whose prefactor $\Txviiikt^2$ must be
+$\kappa\Txviiikt=\frac{D-2}{8(D-1)}\kappa^2$. The printed cross part is too small by $\frac{D-2}{8(D-1)}$ ($\frac1{12}$ at $D=4$). Every later
+cross number must be multiplied by $\kappa/\Txviiikt=\frac{8(D-1)}{D-2}=12-2(D-4)+(D-4)^2+\ldots$, kept in $D$ dimensions until the poles
+are expanded. Evidence: Euler--Lagrange variations, component contractions ($D=4$--$9$), an exact Gateaux toy model, and the Weyl-mode
+identity, which with T04-1's $-4\Txviiikt^2$ and $\kappa^2$ fixes the cross prefactor to $\kappa\Txviiikt$ uniquely. The authors' Erratum (item
+3) and \PC{}~v3 (App.~A) weight the cross table with a single power $\frac{D-2}{8(D-1)}\kappa^2$, as derived here. \PB{}~v3 still prints
+$\Txviiikt^2$.
+\item \textbf{Confirmed.} \eqB{24}, \eqB{25}. For \eqB{28}: the structure, the weights $(2,-1,-2,1)$ in each ordering, the outer-derivative rule
+and the overall sign (definition sign). Every coefficient of \eqB{113}--\eqB{120}, in both printed forms. The twelve-term \eqB{104} and
+$C_1$--$C_4$ of \eqB{105}. \eqB{106}--\eqB{108}: the local part is zero.
+\item \textbf{Other new items, without numerical effect.} T18-2: the labels of the second line of \eqB{23}. T18-3: \eqA{29} omits the four
+mirror products. T18-4: index slots in the 3K half of \eqB{28} (convention). T18-5: stray parentheses in \eqB{114}, \eqB{118}. T18-6: the
+argument for \eqB{106}--\eqB{108} (the notation $\partial_0'^2(0)$; \eqB{60} is the mixed rule, while terms 5--6 need the unmixed one; the
+$\delta$ of term 2, and the $\delta$ that the outer $\partial_0$ of terms 7--8 produces with the inner $\partial'_0$ on $i\Delta_B$, are not
+discussed).
+\item \textbf{Complete list of $\delta$ sources (resumed pass).} Every $\delta$ from a graviton line (inner: terms 2, 5, 6; outer--inner pair:
+terms 7, 8) multiplies $i\Delta_{\rm cf}$ or a derivative of it at coincidence and vanishes in dimensional regularization, so \eqB{108}$=0$ holds
+term by term, independently of the $A$--$C$ cancellation. The only surviving $\delta$'s come from the kink of the scalar line in terms 3--6
+(the hidden $\delta$ below).
+\item \textbf{Hand-offs.} In the kink convention of \eqB{60} (the canonical split of T14\,(7)), the normal and log parts carry a hidden finite
+$\delta$ term of $c_3$ form, $+3i\kappa^2H^4a^2\delta^4/(16\pi^2)$ in total at $D=4$. In $d_3$ units ($k/H^2$) its shares are: normal part
+$\frac{D^2-2D+2}{D}+1$ (for T20--T22, T25); log part $-\frac{D-2}{D-3}$ (for T19); total $\frac{D^3-5D^2+7D-6}{D(D-3)}=\frac32+\frac{15}8(D-4)+\ldots$.
+It is absorbable. The propagation factor goes to T19--T27 and to T28--T31.
+\end{enumerate}
+\end{resultbox}
+
+% -------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{sec:T18-goal}
+
+\paragraph{Targets \tP.} These printed results are derived below; none of them is used as an input. All were read from page renders (200
+and 400\,dpi).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \PB{} (arXiv:1704.05880v3): \eqB{23} (both orderings, labels), \eqB{24}--\eqB{27} (in particular $\kappa$ versus $\Txviiikt$ in
+\eqB{26}--\eqB{27}), \eqB{28} (overall factor and sign), \eqB{104}--\eqB{105}, \eqB{106}--\eqB{108}, \eqB{113}--\eqB{120}.
+\item \PA{} (arXiv:1409.7753v2): \eqA{29}, the formal definition of the cross part.
+\end{itemize}
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \tP\ \eqB{13}: $-iM^2_{\rm 3pt}(x;x')\equiv\big\langle i\frac{\delta S[\phi,h]}{\delta\phi(x)}\,i\frac{\delta S[\phi,h]}{\delta\phi(x')}\big\rangle_0$.
+T01 has shown that this is the $\order{\kappa^2}$ 1PI two-point function in the definition sign $-iM^2=\delta^2(i\Gamma)/\delta\phi\,\delta\phi$.
+\item \tP\ \eqB{19}: $\mathcal L_{\rm 3pt}=-\Txviiikt\,\phi^2\big(-h_{,\mu}{}^{,\mu}+h^{\mu\nu}{}_{,\mu\nu}\big)\equiv\mathcal L_{3a}+\mathcal L_{3b}$,
+$\Txviiikt\equiv\frac{D-2}{8(D-1)}\kappa$. \eqB{21}: $\mathcal L_{\rm K3pt}=-\frac12\kappa\,\partial_\mu\phi\,\partial_\nu\phi\big(-h^{\mu\nu}+\frac12\eta^{\mu\nu}h\big)\equiv\mathcal L_{K3c}+\mathcal L_{K3d}$.
+T01 confirms both vertices and their couplings.
+\item \tP\ \eqB{40}--\eqB{44}: $i[{}_{\mu\nu}\Delta_{\rho\sigma}]=\sum_{I=A,B,C}[{}_{\mu\nu}T^I_{\rho\sigma}]\,i\Delta_I$, $D_I\,i\Delta_I=i\delta^D$, and
+\begin{equation*}
+T^A=2\bar\eta_{\mu(\rho}\bar\eta_{\sigma)\nu}-\tfrac{2}{D-3}\bar\eta_{\mu\nu}\bar\eta_{\rho\sigma},\quad
+T^B=-4\delta^0_{(\mu}\bar\eta_{\nu)(\rho}\delta^0_{\sigma)},\quad
+T^C=\tfrac{2[(D-3)\delta^0_\mu\delta^0_\nu+\bar\eta_{\mu\nu}][(D-3)\delta^0_\rho\delta^0_\sigma+\bar\eta_{\rho\sigma}]}{(D-3)(D-2)},
+\end{equation*}
+with $\bar\eta_{\mu\nu}=\eta_{\mu\nu}+\delta^0_\mu\delta^0_\nu$ (\eqB{30}).
+\item \tP\ \eqB{45}--\eqB{51}: $i\Delta_A=A(y)+k\ln(aa')$ with $k=\frac{H^{D-2}}{(4\pi)^{D/2}}\frac{\Gamma(D-1)}{\Gamma(D/2)}$, the series for $A$,
+$i\Delta_B$, $i\Delta_C$, and the coincidence limits. \eqB{58}--\eqB{60}: $\TxviiiDcf=(aa')^{D/2-1}F(y)$; $i\Delta_{A,B,C}=A(y),B(y),C(y)$; the
+mixed rule $\partial_\mu\partial'_\nu i\Delta_A=\delta^0_\mu\delta^0_\nu\,\frac{i}{a^{D-2}}\delta^D(x-x')+A''\partial_\mu y\,\partial'_\nu y+A'\partial_\mu\partial'_\nu y$.
+\item \tP\ Prior verified work (\KW{} audit, Ch.~3, Task~6, finding D6, \texttt{check\_45\_46.py}): the 3-point rule. An outer-leg derivative
+becomes $-\partial$ at its vertex and acts on everything there; an inner-leg derivative acts only on the scalar propagator; the normalization
+of $\langle i\,\delta S/\delta\phi\;i\,\delta S/\delta\phi\rangle_0$ is 1. Task~7's \texttt{check\_47\_49.py} is adapted for the component checks.
+\item Context only: \eqB{31} (definition of $y$) and \eqB{36}--\eqB{38} (the operators $D_I$ of \eqB{41}); only their common principal part is
+used. The kinetic--kinetic part \eqB{22} and the conformal--conformal part \eqA{26}$=$\eqB{20} enter only the Weyl-mode \emph{check}
+(Sec.~\ref{sec:T18-weyl}).
+\end{itemize}
+
+\paragraph{Ledger inputs (sequential pass) \tA.} The entries of the corrections ledger that touch a T18 input, and their effect:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item T01-2c (frame): every kernel here is the rescaled-frame $\tilde M^2$ of $\tilde\phi=a^{D/2-1}\phi$, with vertices from $\tilde g=\eta+\kappa h$
+(tildes dropped below). The physical kernel is $(aa')^{D/2-1}\tilde M^2$. No value changes.
+\item T02-1: the background of \eqB{29} is $\hat g=a^2\eta$, $\hat R=D(D-1)H^2$. Used only for the common principal part $-a^{D-2}\partial_0^2$ of
+the $D_I$.
+\item T02-2: in \eqB{47}--\eqB{48}, $i\Delta_{\rm cf}$ must be read as $F(y)$. Then $i\Delta_A$, $i\Delta_B$, $i\Delta_C$ have the same leading singular
+term, and the $A$--$C$ cancellation of \eqB{106}--\eqB{107} is exact. The literal reading is kept as a variant (Sec.~\ref{sec:T18-loc}).
+\item T02-3: \eqB{18} has free indices, the first pair at $x$. This fixes the slot convention against which the 3K half of \eqB{28} is judged.
+\item T02-4: $i\Delta_A=A(y)+k\ln(aa')$; inside \eqB{104} the log part stays in $i\Delta_A$. It matters here only for the hidden $\delta$ content
+(Sec.~\ref{sec:T18-hid}).
+\item T03 (5): the coincidence data $S^I_{ab}=\TxviiiPP(s_I\eta_{ab}+\delta_{IA}u_au_b)$, $\TxviiiPP=kH^2a^2$, $s_A=\frac{D-1}D$, $s_B=-\frac1D$,
+$s_C=\frac2{D(D-2)}$. Used as an independent route for the hidden $\delta$ content.
+\item T04-1 and T14 (1): the conformal--conformal prefactor is $-4\Txviiikt^2$ (printed $-\Txviiikt^2$); \eqB{22} with $\kappa^2$ is confirmed.
+Both enter only the Weyl-mode check.
+\item T14\,(7) and T16-14 (resumed pass): for the kinetic--kinetic part, the $\delta$ bookkeeping depends on the representation; T14 uses the
+canonical split ``$\delta$ terms plus terms with at most one time derivative on $\TxviiiDcf$''. No T18 input changes. The same split is used
+for the cross hand-off of Sec.~\ref{sec:T18-hid}: $\partial_0'^2\TxviiiDcf=\nabla'^2\TxviiiDcf-i\delta^D$.
+\item T05--T07, T09, T10, T13, T15--T17 (resumed pass): \PA's tables and identities, the localization formulas, the counterterm vertices, the
+kinetic 4-point chain \eqB{17}, \eqB{52}--\eqB{57}, the kinetic log part \eqB{69}--\eqB{72} with Table I, and the kinetic normal part
+\eqB{80}--\eqB{103} with Tables XI--XX. None of them is a T18 input. T10-4 and T10-5 matter only downstream, for the cross $d_i$ (T25, T27).
+\end{itemize}
+{\sloppy The corrected inputs therefore equal the printed ones in value. In the code they are the dictionary \texttt{CORRECTED\_INPUTS} of
+\texttt{printed\_inputs.py} (with \texttt{LEDGER\_EFFECTS} listing every entry examined), and \texttt{derived.py} confirms that all derivation
+outputs coincide for the two input sets.\par}
+
+\paragraph{Notation and conventions} \tA.
+Indices are moved with $\eta$; signs are in the definition sign. $\partial$ acts on $x$, $\partial'$ on $x'$, $\partial^2=-\partial_0^2+\nabla^2$,
+$u_\mu\equiv\delta^0_\mu$ (so $u^\mu=-\delta^\mu_0$). We write
+\begin{equation}
+\TxviiiR\equiv-\partial^2h+\partial_\mu\partial_\nu h^{\mu\nu},\qquad \TxviiiP^{\mu\nu}\equiv h^{\mu\nu}-\tfrac12\eta^{\mu\nu}h,\qquad
+\Txviiikt=\tfrac12\xi\kappa,\quad \xi=\tfrac{D-2}{4(D-1)} ,
+\label{eq:T18-not}
+\end{equation}
+so that $\tilde R^{(1)}=\kappa\TxviiiR$ and $\xi$ is the conformal coupling ($\xi|_{D=4}=\frac16$). The two vertex orderings are called 3K
+(conformal vertex at $x$, kinetic vertex at $x'$) and K3 (the mirror). For the contracted terms of the 3K ordering we use the shorthand
+\begin{equation}
+\Txviiibr{ab}{Z}{I}\equiv\partial'_a\big[\partial'_b\TxviiiDcf(x;x')\,Z\,i\Delta_I(x;x')\big],\qquad a,b\in\{0,i\},
+\label{eq:T18-br}
+\end{equation}
+where $Z\in\{\nabla^2,\partial_0^2,\partial_0\partial_i,\partial_i\partial_j\}$ acts at $x$ and repeated spatial indices are summed; for K3,
+$\Txviiibr{ab}{Z}{I}'$ is the mirror ($\partial'\leftrightarrow\partial$). Example: $\Txviiibr{ij}{\partial_i\partial_j}{A}=\partial'_i[\partial'_j\TxviiiDcf\,\partial_i\partial_j i\Delta_A]$.
+$D$ is kept general throughout.
+
+% -------------------------------------------------------------------------------------
+\subsection{Derivation}
+\label{sec:T18-der}
+
+\subsubsection{Vertex variations: Eqs.~(B.24)--(B.27)}
+\label{sec:T18-24}
+\tD\ With $S_{3}=\int d^Dz\,(-\Txviiikt)\phi^2(z)\TxviiiR(z)$ and $\delta\phi^2(z)/\delta\phi(x)=2\phi(z)\delta^D(z-x)$, no derivative acts on $\phi$:
+{\Txviiihtag{24}%
+\begin{equation*}
+\frac{\delta S_{3a}}{\delta\phi(x)}=-\Txviiikt\big[-2\phi(x)\partial_\mu\partial^\mu h(x)\big],\qquad
+\frac{\delta S_{3b}}{\delta\phi(x)}=-\Txviiikt\big[2\phi(x)\partial_\mu\partial_\nu h^{\mu\nu}(x)\big],
+\tag{B.24, B.25}
+\end{equation*}}
+so $\delta S_3/\delta\phi(x)=-2\Txviiikt\,\phi(x)\TxviiiR(x)$ \Txviiiok.
+For the kinetic vertex, $S_{K3}=\int d^Dz\,(-\frac12\kappa)\partial_\mu\phi\,\partial_\nu\phi\,(-\TxviiiP^{\mu\nu})=\frac{\kappa}2\int d^Dz\,\partial_\mu\phi\,\partial_\nu\phi\,\TxviiiP^{\mu\nu}$.
+Varying both factors (the bracket is symmetric in $\mu\nu$) and integrating by parts,
+$\delta S_{K3}=\kappa\int d^Dz\,\partial_\mu\delta\phi\,\partial_\nu\phi\,\TxviiiP^{\mu\nu}=-\kappa\int d^Dz\,\delta\phi\,\partial_\mu\big(\partial_\nu\phi\,\TxviiiP^{\mu\nu}\big)$. Hence
+{\Txviiihtag{26}%
+\begin{equation*}
+\frac{\delta S_{K3c}}{\delta\phi(x')}=-\kappa\,\partial'_\mu\big[\partial'_\nu\phi(x')h^{\mu\nu}(x')\big],\qquad
+\frac{\delta S_{K3d}}{\delta\phi(x')}=\frac{\kappa}{2}\,\partial'_\mu\big[\partial'^\mu\phi(x')h(x')\big],
+\tag{B.26$'$, B.27$'$}
+\end{equation*}}
+\begin{equation}
+\frac{\delta S_{K3}}{\delta\phi(x')}=-\kappa\,\partial'_\mu\big[\partial'_\nu\phi(x')\,\TxviiiP^{\mu\nu}(x')\big].
+\label{eq:T18-dSK}
+\end{equation}
+The outer derivative $\partial'_\mu$ (from the partial integration of the outer leg) acts on everything at $x'$; the inner one acts on $\phi$ only,
+as in rule D6. The middle members of the printed \eqB{26}--\eqB{27} also follow, with $\int d^Dy\,[\frac12\partial\phi\partial\phi h^{\mu\nu}]$ and
+$\int d^Dy\,[-\frac14\partial\phi\cdot\partial\phi\,h]$ multiplied by $\kappa$.
+
+\begin{discbox}[Coupling in (B.26)--(B.27) --- new error T18-1]
+Printed (p.~5, read at 400\,dpi): $\Txviiikt$ in front of both integrals and in both results, $-\Txviiikt\,\partial'_\mu[\partial'_\nu\phi\,h^{\mu\nu}]$ and
+$\frac{\Txviiikt}2\partial'_\mu[\partial'^\mu\phi\,h]$. Derived from \eqB{21}: $\kappa$. The kinetic vertex is the $\order{\kappa}$ term of
+$-\frac12\partial\phi\partial\phi\,\tilde g^{\mu\nu}\sqrt{-\tilde g}$ (\eqB{14}) and contains no conformal coupling; \eqB{17} and \eqB{22} use it with
+$\kappa$. The functional forms, signs and derivative placements of \eqB{26}--\eqB{27} are right. The slip is carried into \eqB{28} and
+everything built on it (next sections), so it is not a mere misprint. Not an inherited error: no ledger entry touches \eqB{21} or \eqB{26}--\eqB{27}.
+\end{discbox}
+
+\subsubsection{The products that enter: Eq.~(B.23) and Eq.~(A.29)}
+\label{sec:T18-23}
+\tD\ In \eqB{13}, $\delta S/\delta\phi=\delta S_3/\delta\phi+\delta S_{K3}/\delta\phi$ at each point (the quartic terms do not contribute to the
+3-point part). The product therefore splits into conformal--conformal, kinetic--kinetic and two cross pieces:
+\begin{equation}
+-iM^2_{\rm 3pt\,cross}(x;x')=\Big\langle i\frac{\delta S_3}{\delta\phi(x)}\,i\frac{\delta S_{K3}}{\delta\phi(x')}\Big\rangle_0
++\Big\langle i\frac{\delta S_{K3}}{\delta\phi(x)}\,i\frac{\delta S_3}{\delta\phi(x')}\Big\rangle_0\equiv{\rm (3K)}+{\rm (K3)} .
+\label{eq:T18-23}
+\end{equation}
+With $S_3=S_{3a}+S_{3b}$ and $S_{K3}=S_{K3c}+S_{K3d}$ this is a sum of $2\times4=8$ products: $(3\alpha\ \text{at}\ x,\ K3\beta\ \text{at}\ x')$ and
+$(K3\beta\ \text{at}\ x,\ 3\alpha\ \text{at}\ x')$, with $\alpha\in\{a,b\}$, $\beta\in\{c,d\}$. Equivalently, in the 1PI effective action
+$i\Gamma\supset\frac12\langle(iS_{\rm int}[\Phi+\varphi])^2\rangle$ the mixed term $2\cdot\frac12\langle(iS_3)(iS_{K3})\rangle$ produces both
+assignments of $(x,x')$ under $\delta^2/\delta\Phi(x)\delta\Phi(x')$ (normalization 1, D6). The two orderings are different functions of $(x;x')$,
+because the two vertices differ: (K3) is (3K) with $x\leftrightarrow x'$. This uses only $\TxviiiDcf(x;x')=\TxviiiDcf(x';x)$ and
+$i[{}_{\mu\nu}\Delta_{\rho\sigma}](x;x')=i[{}_{\rho\sigma}\Delta_{\mu\nu}](x';x)$ (bosonic time ordering). The sum is symmetric under $x\leftrightarrow x'$,
+as $-iM^2$ must be; either ordering alone is not.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \eqB{23}, first line: the four 3K products \Txviiiok. Second line: printed
+$i\frac{\delta S_{3c}}{\delta\phi(x')}i\frac{\delta S_{K3a}}{\delta\phi(x)}$, $\ldots$, $i\frac{\delta S_{3d}}{\delta\phi(x')}i\frac{\delta S_{K3b}}{\delta\phi(x)}$.
+The labels $3c,3d,K3a,K3b$ are not defined (\eqB{19}, \eqB{21} define $3a,3b,K3c,K3d$). The intended terms, fixed by the second diagram of
+\eqB{23} (KC at $x$, CC at $x'$) and by the second half of \eqB{28}, are $i\frac{\delta S_{K3\beta}}{\delta\phi(x)}i\frac{\delta S_{3\alpha}}{\delta\phi(x')}$:
+the prefixes are right and the letters $a,b\leftrightarrow c,d$ are interchanged (typo, T18-2). Reading the letters as right and the prefixes as
+wrong would instead duplicate the first line.
+\item \eqA{29} lists exactly the four 3K products. The four K3 products are missing, so \eqA{29} as a definition is incomplete and not symmetric
+under $x\leftrightarrow x'$ (T18-3). \PA{} never evaluates it (``we leave calculating the cross contributions as a follow-up project'', p.~5), and
+\eqB{23} restores the mirror terms, so no computed result is affected. \eqA{30} (kinetic--kinetic) is complete.
+\end{itemize}
+
+\subsubsection{The cross part before contraction: Eq.~(B.28)}
+\label{sec:T18-28}
+\tD\ Insert $\delta S_3/\delta\phi(x)=-2\Txviiikt\phi\TxviiiR$ and \eqref{eq:T18-dSK} into (3K). The free fields $\phi$ and $h$ are independent,
+so the expectation value factorizes. The outer $\partial'_\mu$ stays outside (it acts on the whole $x'$ dependence), the inner $\partial'_\nu$ acts
+on $\langle\phi\phi'\rangle_0=\TxviiiDcf$ only, and the derivatives inside $\TxviiiR(x)$ act on the graviton propagator only:
+\begin{equation}
+{\rm (3K)}=i^2(-2\Txviiikt)(-\kappa)\,\partial'_\mu\Big\{\partial'_\nu\TxviiiDcf(x;x')\,\big\langle\TxviiiR(x)\,\TxviiiP^{\mu\nu}(x')\big\rangle_0\Big\}
+=-2\kappa\Txviiikt\,\partial'_\mu\Big\{\partial'_\nu\TxviiiDcf\,\big\langle\TxviiiR(x)\TxviiiP^{\mu\nu}(x')\big\rangle_0\Big\}.
+\label{eq:T18-3Ka}
+\end{equation}
+With \eqref{eq:T18-not},
+$\langle\TxviiiR(x)\TxviiiP^{\mu\nu}(x')\rangle_0=-\partial^2\TxviiiG{^\alpha{}_\alpha}{^{\mu\nu}}+\partial_\rho\partial_\sigma\TxviiiG{^{\rho\sigma}}{^{\mu\nu}}
++\frac12\eta^{\mu\nu}\big(\partial^2\TxviiiG{^\alpha{}_\alpha}{^\beta{}_\beta}-\partial_\rho\partial_\sigma\TxviiiG{^{\rho\sigma}}{^\beta{}_\beta}\big)$, the
+first index pair belonging to $x$ (\eqB{18}, T02-3). Adding the mirror,
+{\Txviiihtag{28}%
+\begin{equation*}
+\boxed{\;
+\begin{aligned}
+-iM^2_{\rm 3pt\,cross}=\kappa\Txviiikt\Big\{&2\partial'_\mu\big[\partial'_\nu\TxviiiDcf\,\partial^2\TxviiiG{^\alpha{}_\alpha}{^{\mu\nu}}\big]
+-\partial'_\mu\big[\partial'^\mu\TxviiiDcf\,\partial^2\TxviiiG{^\alpha{}_\alpha}{^\beta{}_\beta}\big]\\
+&-2\partial'_\mu\big[\partial'_\nu\TxviiiDcf\,\partial_\rho\partial_\sigma\TxviiiG{^{\rho\sigma}}{^{\mu\nu}}\big]
++\partial'_\mu\big[\partial'^\mu\TxviiiDcf\,\partial_\rho\partial_\sigma\TxviiiG{^{\rho\sigma}}{^\beta{}_\beta}\big]\\
+&+2\partial_\mu\big[\partial_\nu\TxviiiDcf\,\partial'^2\TxviiiG{^{\mu\nu}}{^\alpha{}_\alpha}\big]
+-\partial_\mu\big[\partial^\mu\TxviiiDcf\,\partial'^2\TxviiiG{^\beta{}_\beta}{^\alpha{}_\alpha}\big]\\
+&-2\partial_\mu\big[\partial_\nu\TxviiiDcf\,\partial'_\rho\partial'_\sigma\TxviiiG{^{\mu\nu}}{^{\rho\sigma}}\big]
++\partial_\mu\big[\partial^\mu\TxviiiDcf\,\partial'_\rho\partial'_\sigma\TxviiiG{^\beta{}_\beta}{^{\rho\sigma}}\big]\Big\}
+\end{aligned}\;}
+\tag{B.28$'$}
+\end{equation*}}
+all functions at $(x;x')$. In terms of the conformal coupling, $\kappa\Txviiikt=\frac12\xi\kappa^2$: the cross part is linear in $\xi$, as it must be
+with one conformal vertex.
+
+\paragraph{Sign} \tD.
+The sign follows from \eqB{13} alone: $i^2=-1$ times the product of the two vertex coefficients $(-2\Txviiikt)(-\kappa)>0$. The outer derivative
+carries the sign of the partial integration explicitly in \eqref{eq:T18-dSK}, so rule D6 is respected and no \KW{}-S1-type derivative-sign problem
+arises. Both orderings carry the same weights $(2,-1,-2,1)$ \Txviiiok. This is the reference sign for the reduction \eqB{121}--\eqB{130} (T20):
+\eqB{104} carries $+\kappa\Txviiikt$ in the definition sign.
+
+\paragraph{Index slots} \tD.
+In the 3K half the printed \eqB{28} writes $\TxviiiG{^{\mu\nu}}{^\gamma{}_\gamma}$, $\TxviiiG{^{\mu\nu}}{^{\rho\sigma}}$, $\TxviiiG{^\alpha{}_\alpha}{^{\rho\sigma}}$, i.e.\
+the $x'$ pair (contracted with $\partial'$) in the first slot, against \eqB{18}; the K3 half follows \eqB{18}. Every $T^I$ is symmetric under
+exchange of the two pairs, so $i[{}_{\mu\nu}\Delta_{\rho\sigma}](x;x')=i[{}_{\rho\sigma}\Delta_{\mu\nu}](x;x')$ and the two placements agree for this
+propagator. They differ for a generic two-point tensor (code checks). Harmless (T18-4, convention).
+
+\begin{discbox}[Overall factor of (B.28) --- new error T18-1 (continued)]
+Derived: $\kappa\Txviiikt=\frac{D-2}{8(D-1)}\kappa^2$. Printed: $\Txviiikt^2=\big(\frac{D-2}{8(D-1)}\big)^2\kappa^2$. The printed value is what
+\eqB{26}--\eqB{27} give with their coupling $\Txviiikt$; with the coupling $\kappa$ of \eqB{21} the factor is $\kappa\Txviiikt$. Ratio
+derived/printed $=\kappa/\Txviiikt=\frac{8(D-1)}{D-2}=12-2(D-4)+(D-4)^2+\order{(D-4)^3}$. Confirmed independently by the Gateaux toy model and by
+the Weyl-mode test (Sec.~\ref{sec:T18-weyl}), which singles out $\kappa\Txviiikt$ among all possible prefactors.
+\end{discbox}
+
+\subsubsection{Contraction with the graviton propagator: Eqs.~(B.113)--(B.120)}
+\label{sec:T18-113}
+\tD\ The building blocks, from \eqB{42}--\eqB{44} ($\bar\partial_\mu\equiv\bar\eta_\mu{}^\lambda\partial_\lambda$ is the spatial gradient):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lccc}
+\toprule
+ & $I=A$ & $I=B$ & $I=C$\\
+\midrule
+$\eta^{\rho\sigma}T^I_{\rho\sigma\mu\nu}$ & $-\frac{4}{D-3}\bar\eta_{\mu\nu}$ & $0$ & $\frac{4}{(D-3)(D-2)}[(D-3)u_\mu u_\nu+\bar\eta_{\mu\nu}]$\\
+$\eta^{\rho\sigma}\eta^{\mu\nu}T^I_{\rho\sigma\mu\nu}$ & $-\frac{4(D-1)}{D-3}$ & $0$ & $\frac{8}{(D-3)(D-2)}$\\
+$\partial^\rho\partial^\sigma T^I_{\rho\sigma\mu\nu}$ & $2\bar\partial_\mu\bar\partial_\nu-\frac{2}{D-3}\bar\eta_{\mu\nu}\nabla^2$ & $2\partial_0(u_\mu\bar\partial_\nu+u_\nu\bar\partial_\mu)$ &
+$\frac{2[(D-3)\partial_0^2+\nabla^2][(D-3)u_\mu u_\nu+\bar\eta_{\mu\nu}]}{(D-3)(D-2)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(uses $\eta^{\mu\nu}\bar\eta_{\mu\nu}=D-1$, $\eta^{\mu\nu}u_\mu u_\nu=-1$, $\bar\eta u=0$). The $x'$ pair is then contracted with $\partial'^\mu\partial'^\nu$
+(outer, scalar-inner) or with $\eta^{\mu\nu}\partial'\!\cdot\partial'$, using $u_\mu\partial'^\mu=-\partial'_0$, $\bar\eta_{\mu\nu}\partial'^\mu\partial'^\nu=\partial'_i\partial'_i$,
+$\partial'\!\cdot\partial'=-\partial'_0\partial'_0+\partial'_i\partial'_i$ (outer and inner factors kept in their slots). Term by term, with \eqref{eq:T18-br} and
+$\Txviiibr{ab}{\partial^2}{I}=\Txviiibr{ab}{\nabla^2}{I}-\Txviiibr{ab}{\partial_0^2}{I}$:
+{\Txviiihtag{113}%
+\begin{align*}
+&2\kappa\Txviiikt\,\partial'_\mu\big[\partial'_\nu\TxviiiDcf\,\partial^2\TxviiiG{^\alpha{}_\alpha}{^{\mu\nu}}\big]\\
+&\qquad=\kappa\Txviiikt\Big\{-\tfrac{8}{D-3}\Txviiibr{ii}{\partial^2}{A}
++\tfrac{8}{D-2}\Txviiibr{00}{\partial^2}{C}+\tfrac{8}{(D-3)(D-2)}\Txviiibr{ii}{\partial^2}{C}\Big\},\tag{B.113$'$}\\[3pt]
+&-\kappa\Txviiikt\,\partial'_\mu\big[\partial'^\mu\TxviiiDcf\,\partial^2\TxviiiG{^\alpha{}_\alpha}{^\beta{}_\beta}\big]\\
+&\qquad=\kappa\Txviiikt\Big\{\tfrac{4(D-1)}{D-3}\big(\Txviiibr{ii}{\partial^2}{A}-\Txviiibr{00}{\partial^2}{A}\big)
+-\tfrac{8}{(D-3)(D-2)}\big(\Txviiibr{ii}{\partial^2}{C}-\Txviiibr{00}{\partial^2}{C}\big)\Big\},\tag{B.114$'$}\\[3pt]
+&-2\kappa\Txviiikt\,\partial'_\mu\big[\partial'_\nu\TxviiiDcf\,\partial_\rho\partial_\sigma\TxviiiG{^{\rho\sigma}}{^{\mu\nu}}\big]\\
+&\qquad=\kappa\Txviiikt\Big\{-4\Txviiibr{ij}{\partial_i\partial_j}{A}+\tfrac{4}{D-3}\Txviiibr{ii}{\nabla^2}{A}
++4\Txviiibr{i0}{\partial_0\partial_i}{B}+4\Txviiibr{0i}{\partial_0\partial_i}{B}-\tfrac{4}{D-2}\Txviiibr{ii}{\partial_0^2}{C}\\
+&\qquad\qquad-\tfrac{4}{(D-3)(D-2)}\Txviiibr{ii}{\nabla^2}{C}-\tfrac{4(D-3)}{D-2}\Txviiibr{00}{\partial_0^2}{C}
+-\tfrac{4}{D-2}\Txviiibr{00}{\nabla^2}{C}\Big\},\tag{B.115$'$}\\[3pt]
+&\kappa\Txviiikt\,\partial'_\mu\big[\partial'^\mu\TxviiiDcf\,\partial_\rho\partial_\sigma\TxviiiG{^{\rho\sigma}}{^\beta{}_\beta}\big]\\
+&\qquad=\kappa\Txviiikt\Big\{-\tfrac{4}{D-3}\big(\Txviiibr{ii}{\nabla^2}{A}-\Txviiibr{00}{\nabla^2}{A}\big)
++\tfrac{4}{(D-3)(D-2)}\big(\Txviiibr{ii}{\nabla^2}{C}-\Txviiibr{00}{\nabla^2}{C}\big)\\
+&\qquad\qquad+\tfrac{4}{D-2}\big(\Txviiibr{ii}{\partial_0^2}{C}-\Txviiibr{00}{\partial_0^2}{C}\big)\Big\}.\tag{B.116$'$}
+\end{align*}}
+For example, the $B$ part of (B.115$'$) is $(-2)\times2\partial_0(u_\mu\bar\partial_\nu+u_\nu\bar\partial_\mu)$ contracted with $\partial'^\mu\partial'^\nu$;
+since $u_\mu\partial'^\mu=-\partial'_0$ this gives $+4\Txviiibr{i0}{\partial_0\partial_i}{B}+4\Txviiibr{0i}{\partial_0\partial_i}{B}$. The $T^B$ traces vanish, so
+$i\Delta_B$ appears only here. The K3 terms (B.117$'$)--(B.120$'$) are the mirrors: the same coefficients with $\Txviiibr{ab}{Z}{I}\to\Txviiibr{ab}{Z}{I}'$,
+i.e.\ outer and inner derivatives at $x$ and $Z$ built from $\partial'$.
+
+These are exactly the printed \eqB{113}--\eqB{120} (both printed forms of \eqB{113}, \eqB{114}: before and after $\partial^2=-\partial_0^2+\nabla^2$;
+\eqB{117}--\eqB{120} are printed in the second form only), with the printed prefactor $\Txviiikt^2$ replaced by $\kappa\Txviiikt$. The printed
+\eqB{114} (last term) and \eqB{118} (first term) contain a stray parenthesis after $\TxviiiDcf(x;x')$ (typo, T18-5). This pass re-did the
+contractions by hand and re-read pp.~15--17 at 200\,dpi; the transcription of \Txviiicode{printed\_targets.py} matches entry by entry.
+
+\subsubsection{The twelve-term form: Eqs.~(B.104)--(B.105)}
+\label{sec:T18-104}
+\tD\ Summing (B.113$'$)--(B.116$'$), coefficient by coefficient (3K ordering):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lccccc}
+\toprule
+ & (113$'$) & (114$'$) & (115$'$) & (116$'$) & sum\\
+\midrule
+$\Txviiibr{ii}{\nabla^2}{A}$ & $-\frac8{D-3}$ & $\frac{4(D-1)}{D-3}$ & $\frac4{D-3}$ & $-\frac4{D-3}$ & $4$\\
+$\Txviiibr{ii}{\partial_0^2}{A}$ & $\frac8{D-3}$ & $-\frac{4(D-1)}{D-3}$ & & & $-4$\\
+$\Txviiibr{00}{\nabla^2}{A}$ & & $-\frac{4(D-1)}{D-3}$ & & $\frac4{D-3}$ & $-\frac{4(D-2)}{D-3}$\\
+$\Txviiibr{00}{\partial_0^2}{A}$ & & $\frac{4(D-1)}{D-3}$ & & & $\frac{4(D-1)}{D-3}$\\
+$\Txviiibr{ij}{\partial_i\partial_j}{A}$ & & & $-4$ & & $-4$\\
+$\Txviiibr{i0}{\partial_0\partial_i}{B}$, $\Txviiibr{0i}{\partial_0\partial_i}{B}$ & & & $4$, $4$ & & $4$, $4$\\
+$\Txviiibr{ii}{\nabla^2}{C}$ & $\frac8{(D-3)(D-2)}$ & $-\frac8{(D-3)(D-2)}$ & $-\frac4{(D-3)(D-2)}$ & $\frac4{(D-3)(D-2)}$ & $0$\\
+$\Txviiibr{ii}{\partial_0^2}{C}$ & $-\frac8{(D-3)(D-2)}$ & $\frac8{(D-3)(D-2)}$ & $-\frac4{D-2}$ & $\frac4{D-2}$ & $0$\\
+$\Txviiibr{00}{\nabla^2}{C}$ & $\frac8{D-2}$ & $\frac8{(D-3)(D-2)}$ & $-\frac4{D-2}$ & $-\frac4{(D-3)(D-2)}$ & $\frac4{D-3}$\\
+$\Txviiibr{00}{\partial_0^2}{C}$ & $-\frac8{D-2}$ & $-\frac8{(D-3)(D-2)}$ & $-\frac{4(D-3)}{D-2}$ & $-\frac4{D-2}$ & $-\frac{4(D-1)}{D-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(the last entry: $-\frac{4[(D-3)^2+3(D-3)+2]}{(D-3)(D-2)}=-\frac{4(D-1)}{D-3}$). All $C$-type spatial terms cancel. With $C_1=4$,
+$C_2=\frac{4(D-2)}{D-3}$, $C_3=\frac4{D-3}$, $C_4=\frac{4(D-1)}{D-3}$ \tD{} and the K3 mirror, and using $\partial'_i[\partial'_jX]=\partial_i[\partial_jX]$ on
+functions of $\vec x-\vec x'$ to merge the purely spatial outer/inner pairs of the two orderings in the first two terms,
+{\Txviiihtag{104}%
+\begin{equation*}
+\boxed{\;
+\begin{aligned}
+-iM^2_{\rm 3pt\,cross}=\kappa\Txviiikt\Big\{&C_1\partial_i\big[\partial_i\TxviiiDcf(\nabla^2+\nabla'^2)i\Delta_A\big]-C_1\partial_i\big[\partial_i\TxviiiDcf(\partial_0^2+\partial_0'^2)i\Delta_A\big]\\
+&+\partial_0\big[\partial_0\TxviiiDcf\,\nabla'^2(-C_2\,i\Delta_A+C_3\,i\Delta_C)\big]+\partial'_0\big[\partial'_0\TxviiiDcf\,\nabla^2(-C_2\,i\Delta_A+C_3\,i\Delta_C)\big]\\
+&+C_4\,\partial_0\big[\partial_0\TxviiiDcf\,\partial_0'^2(i\Delta_A-i\Delta_C)\big]+C_4\,\partial'_0\big[\partial'_0\TxviiiDcf\,\partial_0^2(i\Delta_A-i\Delta_C)\big]\\
+&+C_1\partial_0\big[\partial_i\TxviiiDcf\,\partial'_i\partial'_0 i\Delta_B\big]+C_1\partial'_0\big[\partial'_i\TxviiiDcf\,\partial_i\partial_0 i\Delta_B\big]
++C_1\partial_i\big[\partial_0\TxviiiDcf\,\partial'_i\partial'_0 i\Delta_B\big]\\
+&+C_1\partial'_i\big[\partial'_0\TxviiiDcf\,\partial_i\partial_0 i\Delta_B\big]
+-C_1\partial_i\big[\partial_j\TxviiiDcf\,\partial'_i\partial'_j i\Delta_A\big]-C_1\partial'_i\big[\partial'_j\TxviiiDcf\,\partial_i\partial_j i\Delta_A\big]\Big\}.
+\end{aligned}\;}
+\tag{B.104$'$}
+\end{equation*}}
+This is the printed \eqB{104} term by term (re-read at 400\,dpi), with \eqB{105}, except for the prefactor ($\Txviiikt^2$ printed). The pairs
+(11, 12) could also be merged, as (1, 2) are; the printed form keeps them separate, which is equivalent. Terms 1, 2, 5 and 7, 9, 11 (K3 parts
+and merged pairs) and 4, 6, 8, 10, 12 (3K) correspond as listed in \Txviiicode{printed\_targets.py}.
+
+\subsubsection{Local part: Eqs.~(B.106)--(B.108)}
+\label{sec:T18-loc}
+\paragraph{Delta-function rules} \tD.
+Each $i\Delta_I$ depends on $\eta,\eta'$ through the smooth $a,a'$ and through $|\eta-\eta'|$ in $y$ (\eqB{31}); at finite regulator $\delta$ the
+dependence on $\vec x-\vec x'$ is smooth. Hence $\delta$ functions arise only from two time derivatives on the same propagator (the kink
+convention of \KW{} and \PB, T02 (5)). Explicitly, for $G=c\,(\Delta x^2)^\alpha$ with $\Delta x^2=r^2-(|\Delta\eta|-i\epsilon)^2$,
+\begin{equation}
+\partial_0^2G\supset2\frac{\partial G}{\partial|\Delta\eta|}\Big|_{|\Delta\eta|=0}\delta(\Delta\eta)=4i\epsilon\,c\,\alpha\,(r^2+\epsilon^2)^{\alpha-1}\delta(\Delta\eta)
+\ \xrightarrow{\ \alpha=1-\frac D2\ }\ -\frac{2i\,c\,(D-2)\pi^{D/2}}{\Gamma(D/2)}\,\delta^D(x-x'),
+\label{eq:T18-kink}
+\end{equation}
+because $\int d^{D-1}r\,\epsilon(r^2+\epsilon^2)^{-D/2}=\pi^{D/2}/\Gamma(D/2)$ for every $\epsilon$; for $\alpha>1-\frac D2$ the coefficient is
+$\order{\epsilon^{2\alpha+D-2}}\to0$. For the flat $\TxviiiDcf$ ($c=\Gamma(\frac D2-1)/(4\pi^{D/2})$) this gives $\partial_0^2\TxviiiDcf\supset-i\delta^D$; for
+$F(y)$ ($c\propto(aa')^{1-D/2}$) it gives $-ia^{2-D}\delta^D$. Mixed derivatives ($\partial'_0|\Delta\eta|=-{\rm sign}\,\Delta\eta$) flip the sign. Thus
+\begin{equation}
+\partial_\mu\partial'_\nu i\Delta_I\supset+\delta^0_\mu\delta^0_\nu\,\frac{i}{a^{D-2}}\delta^D,\qquad
+\partial_\mu\partial_\nu i\Delta_I\supset-\delta^0_\mu\delta^0_\nu\,\frac{i}{a^{D-2}}\delta^D,\qquad
+\partial_\mu\partial'_\nu\TxviiiDcf\supset+\delta^0_\mu\delta^0_\nu\,i\delta^D,
+\label{eq:T18-delta}
+\end{equation}
+for $I=A,B,C$ alike, given the T02-2 reading (all three lead with $F(y)$, \eqB{46}--\eqB{48}). The first rule is \eqB{60}. Independently: in
+\eqB{41} the only second time derivative of $D_A=\partial_\mu(a^{D-2}\eta^{\mu\nu}\partial_\nu)$ is $-a^{D-2}\partial_0^2$ (T02-1), and $D_B$, $D_C$ differ from
+$D_A$ only by non-derivative terms, which reproduces the same coefficients.
+
+\paragraph{Sources of inner delta functions} \tD.
+In \eqref{eq:T18-23} the scalar line carries derivatives from one vertex only (both at $x'$ in 3K, both at $x$ in K3), so there is never a mixed
+pair on $\TxviiiDcf$. Inner $\delta$'s can therefore only come from $\partial_0\partial_0$ on one graviton line, with the outer derivative kept outside
+(the organization of \KW{} and \PB). In (B.104$'$):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
+\toprule
+terms & derivatives on $i\Delta_I$ & inner $\delta$ & coincident factor\\
+\midrule
+1, 3, 4 & $\nabla^2$, $\nabla'^2$ & none & ---\\
+2 & $\partial_0^2$, $\partial_0'^2$ on $i\Delta_A$ & $-C_1\times(-2ia^{2-D})\delta^D$ & $\partial_i\TxviiiDcf|_{x'=x}=0$\\
+5, 6 & $\partial_0'^2$, $\partial_0^2$ on $i\Delta_A-i\Delta_C$ & $C_4(-ia^{2-D}+ia^{2-D})\delta^D=0$ & ($\partial_0\TxviiiDcf|_{x'=x}=0$)\\
+7--10 & $\partial_0\partial_i$ on $i\Delta_B$ & none & ---\\
+11, 12 & $\partial_i\partial_j$ on $i\Delta_A$ & none & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the 5th term, with \eqref{eq:T18-delta},
+{\Txviiihtag{106}%
+\begin{equation*}
+\kappa\Txviiikt\,C_4\,\partial_0\big[\partial_0\TxviiiDcf\;\partial_0'^2\big(i\Delta_A-i\Delta_C\big)\big]_{\delta}
+=\kappa\Txviiikt\,C_4\,\partial_0\Big[\partial_0\TxviiiDcf\;\Big(-\frac{i}{a'^{D-2}}+\frac{i}{a'^{D-2}}\Big)\delta^D\Big]=0,
+\tag{B.106$'$}
+\end{equation*}}
+and the 6th term in the same way, \eqB{107}. The cancellation is exact for general $D$ and needs no property of $\TxviiiDcf$. For the 2nd term
+the $\delta$ does not cancel, but it multiplies $\partial_i\TxviiiDcf=(aa')^{D/2-1}F'(y)\,2H^2aa'\Delta x_i\propto\Delta x_i(\Delta x^2)^{-D/2}$, which is odd
+under $\Delta\vec x\to-\Delta\vec x$ and zero at coincidence by the dimensional-regularization coincidence rule (the same rule gives
+$\TxviiiDcf(x;x)=0$ and removes the contact terms of the conformal--conformal part, T04 (4)). With a finite regulator the product is, by hand, a pure
+power $\epsilon^{2-D}$ times the gradient of the test function, which dimensional regularization sets to zero. Therefore
+{\Txviiihtag{108}%
+\begin{equation*}
+-iM^2_{\rm 3pt\,cross,loc}(x;x')=0 .
+\tag{B.108}
+\end{equation*}}
+The printed argument (``the fifth and sixth terms produce the local contributions; we again apply (60)'', and the second line of \eqB{106},
+``$\partial_0'^2(0)=0$'') reaches the right conclusion but is incomplete (T18-6): (i) the $\delta$ in $\partial_0'^2i\Delta$ is the unmixed one, of opposite
+sign to \eqB{60}, and equal for $A$ and $C$ only with the T02-2 reading; (ii) the notation $\partial_0'^2(0)$ stands for ``the $\delta$ parts cancel'';
+(iii) the 2nd term also contains unmixed $\partial_0^2$ on $i\Delta_A$, whose $\delta$ vanishes only because of the coincident factor;
+(iv) the outer $\partial_0$ of terms 7, 8 also forms a time pair on the graviton line (next paragraph). There is no other inner local term.
+
+\paragraph{Input variant (literal \eqB{47}--\eqB{48}) \tD.} Read literally, with the flat $\TxviiiDcf=(aa')^{D/2-1}F$ as the leading term of
+$i\Delta_B$, $i\Delta_C$, the $\delta$ coefficient of $\partial_0'^2i\Delta_C$ would be $-i\delta^D$ (no power of $a$), and the sum of terms 5, 6 would be
+$-\frac{4i(D-1)}{D-3}(a^{2-D}-1)\delta^D\times\partial_0\TxviiiDcf|_{x'=x}$: no $A$--$C$ cancellation, but still zero in dimensional regularization. So
+\eqB{108} holds in either reading; the exact cancellation stated in \eqB{106}--\eqB{107} needs the T02-2 reading (inherited input issue, not a
+new error).
+
+\paragraph{Complete list of $\delta$ sources (resumed pass)} \tD.
+The table above lists the inner $\delta$'s only. A complete enumeration must also let the outer derivative act. A kink $\delta$ arises whenever
+two time derivatives meet on one line, and it multiplies the \emph{other} line at coincidence. This gives three classes:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}}
+\toprule
+origin of the $\delta$ & terms & multiplies, and fate in dimensional regularization\\
+\midrule
+S: kink of $\TxviiiDcf$ (outer $\partial_0$ with inner $\partial_0$) & 3, 4, 5, 6 & $[Z\,i\Delta_I](x;x)$: finite (integer powers of $y$ and the
+logarithm survive); the hidden $\delta$ of Sec.~\ref{sec:T18-hid}\\
+G: kink of a graviton line, inner pair & 2, 5, 6 & $\partial_i\TxviiiDcf$, $\partial_0\TxviiiDcf$ at coincidence: $0$\\
+G: kink of a graviton line, outer $\partial_0$ with the inner $\partial'_0$ of $Z$ & 7, 8 & $\partial_i\TxviiiDcf$ at coincidence (with $\partial'_i\delta^D$): $0$\\
+SG, $\delta'$: both kinks, or outer derivative of an inner $\delta$ & 5, 6 & $\delta^D(0)$, or $\partial\TxviiiDcf$ at coincidence: $0$\\
+none & 1, 9, 10, 11, 12 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For term 7, for instance, $\partial_0[\partial_i\TxviiiDcf\,\partial'_i\partial'_0i\Delta_B]\supset\partial_i\TxviiiDcf\;\partial'_i\big[\frac{i}{(aa')^{D/2-1}}\delta^D\big]$ by the mixed
+rule \eqB{60}. Since $\TxviiiDcf\propto(\Delta x^2)^{1-D/2}$ is a pure $D$-dependent power, it and all its derivatives vanish at coincidence in
+dimensional regularization, and so does $\delta^D(0)$; with a finite regulator each such product is a scale-free integral, i.e.\ a pure power of
+$\epsilon$ without an $\epsilon^0$ term (substitute $r=\epsilon s$). Every graviton-line $\delta$ therefore drops out, and \eqB{108}$=0$ holds term by
+term, independently of the $A$--$C$ cancellation (which is nevertheless exact with T02-2). The only $\delta$'s that survive are those of class S,
+which belong to the normal and log parts. The enumeration was checked with a kink calculus in which the two lines carry separate kink
+functions (\Txviiicode{check\_seq2\_delta\_sources.py}).
+
+\subsubsection{Hidden delta content of the normal and log parts (hand-off)}
+\label{sec:T18-hid}
+\tD\ In the paper's organization the local part is the inner $\delta$ of \eqB{60}; the log part is the $k\ln(aa')$ part of $i\Delta_A$
+(\eqB{109}--\eqB{112}, T19); the normal part is the rest, with $A(y)$, $B(y)$, $C(y)$ (\eqB{121}--\eqB{130}, T20--T22). The outer derivative of the
+kinetic vertex is kept outside. When it acts, in terms 3--6 it meets the inner time derivative on $\TxviiiDcf$:
+\begin{equation}
+\partial'_0\big[\partial'_0\TxviiiDcf\,G\big]=\big(\partial_0'^2\TxviiiDcf\big)G+\partial'_0\TxviiiDcf\,\partial'_0G\ \supset\ -i\,G(x;x)\,\delta^D(x-x'),
+\label{eq:T18-hidrule}
+\end{equation}
+by \eqref{eq:T18-kink}. Here $G=Z\,i\Delta_I$, and $G(x;x)$ is its dimensional-regularization coincidence value. The constant parts of $A$ and $C$
+are annihilated by $Z$ (two derivatives on the graviton line), and only the $y^1$ terms and the logarithm survive:
+$\nabla^2f|_{x'=x}=2(D-1)H^2a^2f'(0)$, $\partial_0^2f|_{x'=x}=-2H^2a^2f'(0)$, $A'(0)=k\frac{D-1}{2D}$, $C'(0)=\frac{k}{D(D-2)}$, and
+$\partial_0^2k\ln(aa')=kH^2a^2$, $\nabla^2k\ln(aa')=0$. The same values follow from the T03 coincidence data $S^I_{ab}$. Terms 1, 2 and 7--12 have no
+$\partial'_0\partial'_0$ (or $\partial_0\partial_0$) pair on $\TxviiiDcf$ and carry no class-S $\delta$; their graviton-line $\delta$'s (terms 2, 7, 8)
+vanish (previous paragraph). Consistency check: for a constant $G$,
+$\partial'_\mu[\partial'^\mu\TxviiiDcf\,G]=-\partial'_0[\partial'_0\TxviiiDcf\,G]+\partial'_i[\partial'_i\TxviiiDcf\,G]$ gives $-(-iG)+0=iG$, which is
+$G\,\partial^2\TxviiiDcf=iG\delta^D$.
+
+With $\TxviiiPP\equiv kH^2a^2$, both orderings together, each piece enters $-i\tilde M^2_{\rm cross}$ as $-i\kappa\Txviiikt\,X\,\delta^D$. Its $c_3$ share is
+written in the units of T10, $-i\tilde M^2\supset i\kappa^2\frac{k}{H^2}d_3\,H^4a^2\delta^D$:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lccc}
+\toprule
+piece & $X/\TxviiiPP$ & $d_3$ (units $k/H^2$) & $D=4$, units $\frac{i\kappa^2H^4a^2}{16\pi^2}\delta^4$\\
+\midrule
+terms 3+4, normal ($A$, $C$) & $-\frac{8(D-1)(D^2-2D+2)}{D(D-2)}$ & $\frac{D^2-2D+2}{D}$ & $+5$\\
+terms 5+6, normal ($A$, $C$) & $-\frac{8(D-1)}{D-2}$ & $1$ & $+2$\\
+terms 5+6, log ($k\ln aa'$) & $\frac{8(D-1)}{D-3}$ & $-\frac{D-2}{D-3}$ & $-4$\\
+\midrule
+total & $-\frac{8(D-1)(D^3-5D^2+7D-6)}{D(D-2)(D-3)}$ & $\frac{D^3-5D^2+7D-6}{D(D-3)}$ & $+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, terms 5+6 (normal) give
+\[
+-iX=2\times C_4\times(-i)\times(-2H^2a^2)\big(A'(0)-C'(0)\big)=+\frac{8i(D-1)}{D-2}\TxviiiPP,\qquad A'(0)-C'(0)=k\frac{D-3}{2(D-2)} .
+\]
+The total equals the first-draft expression
+\[
+S(D)=\frac{4(D-1)H^2a^2}{D-3}\,\frac{H^{D-2}}{(4\pi)^{D/2}}\,\frac{\Gamma(D-2)}{\Gamma(1+D/2)}\,(-D^3+5D^2-7D+6),\qquad S(4)=-\frac{36H^4a^2}{16\pi^2}.
+\]
+With the printed prefactor $\Txviiikt^2$ every entry would be $\frac{D-2}{8(D-1)}$ times smaller ($\frac14$ instead of $3$ at $D=4$).
+
+\begin{notebox}[What the hidden delta content means, and who checks it]
+It is part of the normal and log parts, not of \eqB{108}; the full distribution is unique, only its split depends on the bookkeeping. It must be
+recovered when those parts are localized. T19 owns the log part: \eqB{110}--\eqB{111} apply the outer $\partial_0$ by the product rule, giving
+$kH^2a'^2\,\partial_0^2\TxviiiDcf$, and \eqB{112} states that it keeps ``only nonlocal'' pieces. Whether the $\delta$ of $\partial_0^2\TxviiiDcf$,
+$d_3=-\frac{D-2}{D-3}$, was dropped there is for T19 to decide. T25 (with T20--T22) owns the normal part, $d_3=\frac{D^2-2D+2}{D}+1$: in the
+reading R of T16\,(5) and T16-14 the external operators act distributionally on pointwise $f_X$, and their $\Box$'s acting on the $y^{1-D/2}$ pieces
+of the Totals must reproduce it; whatever they do not reproduce must be added by hand, as T16-14 found for the kinetic part. The
+term is finite and has the $c_3$ form $H^4a^2\delta^D$ (allowed by T10-5), so any loss is absorbable into $\Delta c_3$ and has no effect after
+renormalization.
+\end{notebox}
+
+\subsubsection{Weyl-mode test of the relative normalization (sequential input T04-1)}
+\label{sec:T18-weyl}
+\tD\ The rescaled matter action is Weyl invariant, so a pure-trace graviton $h_{\mu\nu}=\eta_{\mu\nu}\sigma$ can only couple through the scalar field
+equation. Indeed $\TxviiiR=-(D-1)\partial^2\sigma$ and $\TxviiiP^{\mu\nu}=(1-\frac D2)\eta^{\mu\nu}\sigma$. With $c\equiv2\Txviiikt(D-1)=\frac{(D-2)\kappa}{4}$,
+\begin{equation}
+\Big(\frac{\delta S_3}{\delta\phi}+\frac{\delta S_{K3}}{\delta\phi}\Big)\bigg|_{h=\eta\sigma}
+=2\Txviiikt(D-1)\,\phi\,\partial^2\sigma+\kappa\tfrac{D-2}{2}\,\partial_\mu(\sigma\partial^\mu\phi)
+=c\big[\partial^2(\sigma\phi)+\sigma\partial^2\phi\big],
+\label{eq:T18-weylV}
+\end{equation}
+which holds \emph{only} with the relative normalization $\kappa$ (kinetic) versus $\Txviiikt$ (conformal) of \eqB{19}, \eqB{21}. Replacing the graviton
+two-point function by $\eta_{\mu\nu}\eta_{\rho\sigma}G(x;x')$ in the three formal 3-point expressions, their structures reduce to (with $u\equiv\TxviiiDcf$)
+\begin{gather*}
+\text{\eqA{26}}:\ (D-1)^2\,u\,\partial^2\partial'^2G,\qquad
+\text{\eqB{22}}:\ -\tfrac{(D-2)^2}{4}\,\partial_\mu\partial'_\nu\big[\partial^\mu\partial'^\nu u\,G\big],\\
+\text{\eqB{28}, 3K}:\ -(D-1)(D-2)\,\partial'_\mu\big[\partial'^\mu u\,\partial^2G\big],\qquad
+\text{\eqB{28}, K3}:\ -(D-1)(D-2)\,\partial_\mu\big[\partial^\mu u\,\partial'^2G\big].
+\end{gather*}
+By \eqref{eq:T18-weylV} the sum must equal
+\begin{equation*}
+\langle iV(x)\,iV(x')\rangle=-c^2\big\{\partial^2\partial'^2[Gu]+\partial^2[G\partial'^2u]+\partial'^2[G\partial^2u]+G\partial^2\partial'^2u\big\},
+\end{equation*}
+which is $-c^2\partial^2\partial'^2[Gu]$ for $x\neq x'$. By the Leibniz rule this holds if and only if the three parts have the weights $-c^2$, $-2c^2$
+(each ordering) and $-4c^2$. Equivalently, and exactly as distributions: with $V=c[\phi\,\partial^2\sigma+2\partial_\mu(\sigma\partial^\mu\phi)]$ the Wick
+contraction gives directly
+$\langle iV\,iV'\rangle=-c^2\{u\,\partial^2\partial'^2G+2\partial'_\mu[\partial'^\mu u\,\partial^2G]+2\partial_\mu[\partial^\mu u\,\partial'^2G]+4\partial_\mu\partial'_\nu[G\,\partial^\mu\partial'^\nu u]\}$,
+the three structures above with weights $1:2:4$ (re-derived by hand in the resumed pass). \textbf{Sequential input:} the conformal--conformal prefactor is $-4\Txviiikt^2$ (T04-1), giving $-4\Txviiikt^2(D-1)^2=-c^2$,
+and the kinetic--kinetic one is $\kappa^2$ (T14), giving $-\kappa^2\frac{(D-2)^2}4=-4c^2$. The identity then fixes the cross prefactor alone:
+\begin{equation}
+p_{\rm cross}\,\big(-(D-1)(D-2)\big)=-2c^2\quad\Longrightarrow\quad p_{\rm cross}=\frac{(D-2)\kappa^2}{8(D-1)}=\kappa\Txviiikt,
+\label{eq:T18-weylp}
+\end{equation}
+uniquely (code: exact formal solve at $D=4,5$, giving $\kappa^2/12$ and $3\kappa^2/32$). The printed $\Txviiikt^2$ fails by $\frac{8(D-1)}{D-2}$. Solving
+for both the conformal--conformal and the cross prefactor at once (the first-draft form of the test) returns $-4\Txviiikt^2$ and $\kappa\Txviiikt$,
+an independent confirmation of T04-1.
+
+\subsubsection{Corroboration from the authors' later statements}
+\label{sec:T18-erratum}
+\tP\ Not used as input. \PB{}~v3 itself, after \eqB{159} (p.~27): ``Here $\tilde\kappa=\frac{D-2}{8(D-1)}\kappa$ is taken. The multiplier
+$(\frac{D-2}{8(D-1)})^2$ is inserted in the coefficients $d_i$'', consistent with its $\Txviiikt^2$. \PE{}, item 3 (read from the rendered p.~1), and
+\PC{}~v3, App.~A (p.~10): ``Table I uses $\tilde\kappa^2\equiv(\frac{D-2}{8(D-1)})^2\kappa^2$ and Table III uses $\tilde{\tilde\kappa}^2\equiv\frac{D-2}{8(D-1)}\kappa^2$.''
+\PC's Table III is the cross table taken from \PB's Table X. A single power $\frac{D-2}{8(D-1)}\kappa^2$ is exactly $\kappa\Txviiikt$, the weight
+derived here. Moreover, the corrected $d_1$, $d_5$ of \PE{} (items (1), (5)) equal $\frac{8(D-1)}{D-2}$ times \PB's \eqB{166}, \eqB{170}, which are
+pure cross terms (\PB's kinetic $d_1=d_5=0$, and \PA's $d_1=0$). This was checked by hand on the printed second forms, and in the resumed pass
+also in code (\texttt{erratum\_corroboration()} of \Txviiicode{derived.py}): the pole terms
+$-\frac{(D-2)}{2(D-4)(D-3)(D-1)}$ vs $-\frac{(D-2)^2}{2^4(D-4)(D-3)(D-1)^2}$ and $-\frac{(D-2)^2}{(D-4)(D-3)(D-1)}$ vs $-\frac{(D-2)^3}{2^3(D-4)(D-3)(D-1)^2}$
+have ratio $\frac{8(D-1)}{D-2}$, and the $\gamma$ terms $\frac16$ vs $\frac1{72}$, $\frac23$ vs $\frac1{18}$ have ratio $12$. This is the same conversion, and it
+agrees with the reader flag for \PC. So the authors' later correction, made for \PC{} and described there only as corrected numerical factors,
+agrees with T18-1, while \PB{}~v3 (dated 24 Sep 2018, after \PE) still prints $\Txviiikt^2$ in \eqB{26}--\eqB{28}, \eqB{104}, \eqB{113}--\eqB{120}
+and \eqB{159}. Whether \PC{} applies the conversion consistently (for instance to $d_2$--$d_4$) is for T28--T31.
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed equations}
+\label{sec:T18-comp}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
+\toprule
+target & printed & derived & status\\
+\midrule
+\endhead
+\eqB{23}, line 1 & four 3K products & four 3K products & \Txviiiok\\
+\eqB{23}, line 2 & $\delta S_{3c}(x')\delta S_{K3a}(x)$, \ldots{} (undefined labels) & $\delta S_{K3\beta}(x)\,\delta S_{3\alpha}(x')$ & new, T18-2\\
+\eqA{29} & four 3K products only & eight products (3K and K3) & new, T18-3\\
+\eqB{24}, \eqB{25} & $-\Txviiikt[-2\phi\partial^2h]$, $-\Txviiikt[2\phi\partial\partial h]$ & same & \Txviiiok\\
+\eqB{26} & $-\Txviiikt\,\partial'_\mu[\partial'_\nu\phi h^{\mu\nu}]$ & $-\kappa\,\partial'_\mu[\partial'_\nu\phi h^{\mu\nu}]$ & new, T18-1\\
+\eqB{27} & $\frac{\Txviiikt}2\partial'_\mu[\partial'^\mu\phi h]$ & $\frac{\kappa}2\partial'_\mu[\partial'^\mu\phi h]$ & new, T18-1\\
+\eqB{28}: structure, weights & $(2,-1,-2,1)$ in each ordering & same & \Txviiiok\\
+\eqB{28}: sign & positive prefactor & positive (definition sign) & \Txviiiok\\
+\eqB{28}: prefactor & $\Txviiikt^2$ & $\kappa\Txviiikt=\frac{D-2}{8(D-1)}\kappa^2$ & new, T18-1\\
+\eqB{28}: index slots (3K) & $x'$ pair first & $x$ pair first; equal for \eqB{42}--\eqB{44} & new, T18-4 (conv.)\\
+\eqB{113}--\eqB{120}: coefficients & as printed (both forms) & (B.113$'$)--(B.120$'$) & \Txviiiok\\
+\eqB{113}--\eqB{120}: prefactor & $\Txviiikt^2$ & $\kappa\Txviiikt$ & T18-1\\
+\eqB{114}, \eqB{118} & stray ``)'' & --- & new, T18-5\\
+\eqB{104}: twelve terms & as printed & (B.104$'$) & \Txviiiok\\
+\eqB{104}: prefactor & $\Txviiikt^2$ & $\kappa\Txviiikt$ & T18-1\\
+\eqB{105} & $C_1=4$, $C_2=\frac{4(D-2)}{D-3}$, $C_3=\frac4{D-3}$, $C_4=\frac{4(D-1)}{D-3}$ & same & \Txviiiok\\
+\eqB{106}, \eqB{107} & $0$ (via \eqB{60}; ``$\partial_0'^2(0)$'') & $0$ (unmixed $\delta$; exact $A$--$C$ cancellation with T02-2) & \Txviiiok; argument T18-6\\
+2nd term of \eqB{104}, $\delta$ & not discussed & $0$ (coincident $\partial_i\TxviiiDcf$) & \Txviiiok; T18-6\\
+terms 7, 8: outer $\partial_0$ with inner $\partial'_0$ on $i\Delta_B$ & not discussed & $\delta$ times coincident $\partial_i\TxviiiDcf$: $0$ & \Txviiiok; T18-6\\
+\eqB{108} & $0$ & $0$ & \Txviiiok\\
+hidden $\delta$ (normal, log) & not stated & table of Sec.~\ref{sec:T18-hid} & hand-off\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:T18-code}
+\tC\ All scripts are in \Txviiicode{}; they use sympy, mpmath and the Python standard library only and are independent of the analytic derivation;
+\Txviiicode{derived.py} is the coded derivation (\texttt{assemble(inputs)}, \texttt{corrected\_inputs()}, \texttt{corrected\_outputs()}), not a check.
+Outputs are in \Txviiicode{expected\_output/}. All scripts were re-run in the resumed pass, one at a time, through \texttt{run\_all.py}
+(about 38\,s in total).
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{\texttt{check\_vertices\_EL.py}} ($D=3,4$; generic component functions $\phi(x)$, $h_{\mu\nu}(x)$). The functional derivatives of the
+four vertex Lagrangians are computed with sympy's Euler--Lagrange operator, with $\kappa$ and $\Txviiikt$ kept independent. \eqB{24}, \eqB{25}: equal
+to the printed right-hand sides. \eqB{26}, \eqB{27}: not equal; the difference vanishes for $\Txviiikt=\kappa$, i.e.\ it is $\propto(\kappa-\Txviiikt)$, and
+the printed forms are right after $\Txviiikt\to\kappa$.
+\item \textbf{\texttt{check\_contractions.py}} (literal $T^A,T^B,T^C$ of \eqB{42}--\eqB{44}; $D=4,\ldots,9$; formal derivative vectors; both orderings
+computed separately). The vertex-level route $i\cdot i\cdot V(x)V(x')T$ (no use of \eqB{28}) equals $c\times$(the printed \eqB{28} bracket), with $c$
+solved for: $c=\kappa\Txviiikt$ for both orderings at every $D$. Printed and derived index slots agree. Each of the eight terms equals the printed
+\eqB{113}--\eqB{120} per prefactor (both forms of \eqB{113}, \eqB{114}); the sum equals the printed \eqB{104} with \eqB{105}; the general-$D$
+closed forms of \Txviiicode{derived.py} agree at all six values of $D$. Each coefficient is $N(D)/((D-3)(D-2))$ with $\deg N\le4$, so agreement at six
+values of $D$ establishes it for all $D$.
+\item \textbf{\texttt{check\_gateaux\_lattice.py}} (exact toy model; periodic lattices $D=2$, $N=5$ and $D=3$, $N=3$; central differences; arbitrary
+symmetric integer covariances, with neither translation invariance nor pair symmetry). The second Gateaux derivative of $i\Gamma$ (exact Wick
+contraction of the discretized \eqB{19}, \eqB{21}) equals the propagator-level (B.28$'$) with prefactor $2\kappa\Txviiikt$ per ordering; with the
+printed $2\Txviiikt^2$ the ratio is $\Txviiikt/\kappa$ ($\frac17$ on the lattice); the 3K ordering alone fails; the printed slots fail for a generic and
+pass for a pair-symmetric $G$.
+\item \textbf{\texttt{check\_weyl\_mode.py}}. (a) Exact formal test in components at $D=4,5$ with the printed structures \eqA{26}$=$\eqB{20},
+\eqB{28} (both orderings) and \eqB{22}. Solving for both multipliers gives $\{\lambda_{\rm CC}=4,\lambda_\times=12\}$ ($D=4$) and $\{4,\frac{32}3\}$ ($D=5$).
+\emph{Sequential pass:} with the conformal--conformal prefactor fixed to $-4\Txviiikt^2$ (T04-1) and $\kappa^2$, the cross prefactor alone is
+$p_\times=\kappa^2/12$ ($D=4$) and $3\kappa^2/32$ ($D=5$), i.e.\ $\kappa\Txviiikt$. (b) Pointwise, with true derivatives at $D=4$, 30 digits: relative residual
+$\le1.4\times10^{-30}$ with the derived prefactors and $0.31$--$0.82$ with the printed ones.
+\item \textbf{\texttt{check\_local.py}}. (a) Kink rule (sign): the \texttt{DiracDelta} coefficient of $\partial_t^2[g(|t-t'|)m(t)n(t')]$ is minus that of
+$\partial_t\partial_{t'}$. (b) The only second time derivative in $D_A$ is $-a^{D-2}\partial_0^2$, which reproduces \eqB{60}; the leading coefficients of
+\eqB{46}--\eqB{48} and $F$ are all $\Gamma(\frac D2-1)$. (c) Inner $\delta$ sources of (B.104$'$). (d) The dimensional-regularization coincidence
+rule reproduces \eqB{49}--\eqB{51}; $A'(0)$, $C'(0)$. (e) $S(D)$ (four non-integer $D$, 30 digits).
+\item \textbf{\texttt{check\_seq\_hidden\_delta.py}} (new in the first sequential pass). (a) Normalization of \eqref{eq:T18-kink}: the radial integral equals
+$\pi^{D/2}/\Gamma(D/2)$ to 25 digits at $D=3,3.7,4,5$ and $\epsilon=1,0.37$, giving $\partial_0^2\TxviiiDcf\to-1.000\,i\delta^D$; the next power
+($\alpha=2-\frac D2$, $D=4$) gives $4\pi\epsilon(1-\epsilon\arctan\frac1\epsilon)\to0$. (b) Terms 5, 6: $0$ with the T02-2 reading and
+$-\frac{4i(D-1)}{D-3}(a^{2-D}-1)$ with the literal one (agrees with the \texttt{derived.py} variant). (c) Hidden $\delta$ per term from the T03 coincidence
+data: identical to \texttt{derived.py} for all three pieces and the total; the $y^1$ coefficients of \eqB{46}, \eqB{48} agree with T03. (d) The kink
+convention reproduces $G\partial^2\TxviiiDcf=iG\delta^D$. (e) $D=4$ values: $5$, $2$, $-4$, total $3$ (units $i\kappa^2H^4a^2\delta^4/16\pi^2$); with the
+printed $\Txviiikt^2$: $\frac5{12}$, $\frac16$, $-\frac13$, total $\frac14$.
+\item \textbf{\texttt{check\_seq2\_delta\_sources.py}} (new in the resumed pass; about 1\,s). Time-only kink calculus with sympy for all twelve
+terms of (B.104$'$): the scalar line is $S(|t-t'|)$ and the graviton line $G(|t-t'|,t,t')$, each with its \emph{own} kink function
+($|\cdot|'={\rm sgn}$, ${\rm sgn}'=2\delta$), so that every $\delta$ is traced to its line; spatial derivatives only label the functions. Result:
+class S (scalar kink $\times$ graviton line at coincidence) exactly in terms 3--6, with coefficient $2S'(0)\,G(0,t,t)$ (term 4 checked
+symbolically); class G (graviton kink $\times$ scalar line at coincidence) in terms 2, 5, 6 and 7, 8, with coefficient $-2S_i(0)\,G_i'(0)$ for
+term 7; products of kinks and $\delta'$ terms only in 5, 6; no $\delta$ in 1, 9--12. Dimensional regularization is not modelled; the script
+classifies, and the vanishing of classes G, SG, $\delta'$ follows from the coincidence rule stated in Sec.~\ref{sec:T18-loc}.
+\item \textbf{\texttt{derived.py}}: \texttt{assemble(inputs)} recomputes all targets for general $D$. The sequential run
+\texttt{assemble(corrected\_inputs())} gives derivation outputs identical to the printed-input run, and the Weyl part returns the required cross
+prefactor $\kappa\Txviiikt$. \texttt{corrected\_outputs()} returns the results to be used downstream (resumed pass: also the $D=4$ hidden-$\delta$
+values in the units of \eqB{152}, the expansion $\frac32+\frac{15}8(D-4)$ of the total $d_3$, and the $\delta$-source classes). Propagation demos:
+\texttt{assemble(\{cK: -kappa\_t/2\})} (the printed coupling of \eqB{26}--\eqB{27}) reproduces the printed prefactor $\Txviiikt^2$; the literal reading of
+\eqB{47}--\eqB{48} gives the non-vanishing $\delta$ sum above, still multiplied by a vanishing coincident factor. \texttt{erratum\_corroboration()}
+(resumed pass) codes the ratios of Sec.~\ref{sec:T18-erratum}: pole terms of \PE's $d_1$, $d_5$ over \eqB{166}, \eqB{170} $=\frac{8(D-1)}{D-2}$
+exactly, $\gamma$ terms $=12$.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T18-verdicts}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}}
+\toprule
+target & verdict & evidence / remark\\
+\midrule
+\endhead
+\eqB{23}: products, both orderings & confirmed & required by \eqB{13}; first line exact\\
+\eqB{23}: second-line labels & typo (T18-2) & $3c,3d,K3a,K3b$ undefined; letters $a,b\leftrightarrow c,d$ interchanged; diagram and \eqB{28} fix the meaning\\
+\eqA{29} & typo (T18-3) & as a definition the four mirror (K3) products are missing, so it is incomplete and not $x\leftrightarrow x'$ symmetric (Gateaux test fails with 3K only). Statement-level: \PA{} does not evaluate it and \eqB{23} restores the terms (the ledger's convention for such items, cf.\ T10-1, T03-6)\\
+\eqB{24}, \eqB{25} & confirmed & derivation; Euler--Lagrange check\\
+\eqB{26}, \eqB{27} & substantive (T18-1) & coupling $\Txviiikt$ printed, $\kappa$ from \eqB{21}; carried into \eqB{28} and everything built on it\\
+\eqB{28}: structure, weights, sign & confirmed & both orderings; definition sign; four independent checks\\
+\eqB{28}: prefactor & substantive (T18-1) & $\kappa\Txviiikt$ derived (components, Gateaux, Weyl with T04-1), $\Txviiikt^2$ printed; ratio $\frac{8(D-1)}{D-2}$ (12 at $D=4$); same root as \eqB{26}--\eqB{27}; corroborated by \PE{} item 3 / \PC{} v3 App.~A\\
+\eqB{28}: index slots & convention (T18-4) & harmless for the pair-symmetric $T^I$\\
+\eqB{104}: twelve-term structure & confirmed & general $D$; components $D=4$--$9$; re-done by hand\\
+\eqB{104}: prefactor & substantive (T18-1) & same item, not counted again\\
+\eqB{105} & confirmed & \\
+\eqB{106}, \eqB{107} & confirmed & exact $A$--$C$ cancellation of the unmixed $\delta$ (with T02-2); argument incomplete (T18-6)\\
+\eqB{108} & confirmed & complete enumeration of $\delta$ sources: every graviton-line $\delta$ (terms 2, 5, 6, 7, 8) multiplies a coincident $\partial\TxviiiDcf$ and vanishes in dim reg, so the local part is zero term by term; hidden (class-S) $\delta$ of the normal/log parts handed off\\
+\eqB{106}--\eqB{108}: argument & typo (T18-6) & $\partial_0'^2(0)$ notation; \eqB{60} cited for the unmixed $\delta$; term 2 and the outer--inner pair of terms 7, 8 not discussed\\
+\eqB{113}--\eqB{120}: coefficients & confirmed & general $D$; both printed forms\\
+\eqB{113}--\eqB{120}: prefactor & substantive (T18-1) & same item, not counted again\\
+\eqB{114}, \eqB{118}: parentheses & typo (T18-5) & stray ``)''\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Inherited versus new errors (sequential pass)}
+\label{sec:T18-inherited}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inherited, not counted again.} The literal \eqB{47}--\eqB{48} (T02-2): with it the exact $A$--$C$ cancellation stated in \eqB{106}--\eqB{107}
+would fail, while \eqB{108} would still hold; with the corrected reading the statement is right. \eqB{29} (T02-1) and \eqB{18} (T02-3) are used only
+as context. The printed conformal--conformal prefactor $-\Txviiikt^2$ of \eqA{26}$=$\eqB{20} (T04-1) enters only the Weyl check, where the corrected
+$-4\Txviiikt^2$ is used and independently confirmed. The entries added to the ledger after the first sequential pass (T05--T07, T09, T10,
+T13--T17) were examined in the resumed pass; none touches a T18 input. No T18 target carries an inherited numerical error.
+\item \textbf{New in T18.} T18-1 (substantive): the kinetic coupling of \eqB{26}--\eqB{27} and, from it, the prefactor of \eqB{28}, \eqB{104},
+\eqB{113}--\eqB{120}. T18-2, T18-3, T18-5, T18-6 (typos, statement level) and T18-4 (convention), all without numerical effect.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags concerning T18: rulings}
+\label{sec:T18-flags}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{A21: \eqA{29} lists only the 3K cross terms.} Confirmed (T18-3); no effect, since \PA{} does not evaluate it and \eqB{23} restores the mirror terms.
+\item \emph{B: $\kappa$ vs $\Txviiikt$ in the kinetic vertex.} Confirmed (T18-1): \eqB{28}, \eqB{104} and \eqB{113}--\eqB{120} must carry $\kappa\Txviiikt$, and
+the printed cross part is too small by $\frac{D-2}{8(D-1)}$ relative to the kinetic part. The consequences for \eqB{130} and \eqB{159}--\eqB{164}
+follow (owners T20, T25).
+\item \emph{B: Table X conversion factor.} Relevant; owners T26, T27. With T18-1, a coefficient of $\Txviiikt^2H^4/(4\pi)^4$ (a bracket coefficient)
+contributes $\frac{D-2}{8(D-1)}$ times itself in units of $\kappa^2H^4/(4\pi)^4$: a single power, $\frac1{12}$ at $D=4$. The printed
+$(\frac{8(D-1)}{D-2})^2$ of \eqB{165}, \eqB{174} is wrong in either normalization; the paper's own $\Txviiikt^2$ would need $(\frac{D-2}{8(D-1)})^2$. Not
+checked further here.
+\item \emph{B: \eqB{168}'s bracket equals kinetic $+(D-2)\times$cross.} Owner T27. The cross shares must first be multiplied by $\frac{8(D-1)}{D-2}$ (T18-1).
+\item \emph{B: equation-level typos.} ``\eqB{23}: labels swapped'': confirmed (T18-2). ``\eqB{106}: $\partial_0'^2(0)$'': confirmed (T18-6). ``\eqB{114}: extra
+parenthesis'': confirmed, also in \eqB{118} (T18-5). ``\eqB{110}--\eqB{111}'': T19.
+\item \emph{B: organization difference from \KW{} in the local parts.} Confirmed. \eqB{108}$=0$ is right; the $A$--$C$ cancellation is exact with the T02-2
+reading; the 2nd-term $\partial_0^2i\Delta_A$ and the dimensional-regularization vanishing of $\partial\TxviiiDcf$ at coincidence are not discussed (T18-6).
+The resumed pass adds the outer--inner time pair of terms 7, 8 on $i\Delta_B$, also zero for the same reason; with that rule every graviton-line $\delta$
+vanishes, so \eqB{108} does not even need the $A$--$C$ cancellation. In addition, the normal and log parts carry a finite hidden $\delta$ term
+(Sec.~\ref{sec:T18-hid}).
+\item \emph{B: the paper's ``nontrivial checks'' are weak (\eqB{173}, $d_5=2(D-2)d_1$).} Relevant only through T18-1, which multiplies the cross $d_1$ and
+$d_5$ by the same factor $\frac{8(D-1)}{D-2}$, so \eqB{173} is unaffected; T10-5 shows that the relation is a symmetry identity. The table totals
+behind it are for T25, T27.
+\item \emph{B: divergent $H^3a\partial_0\delta$ terms not collected (\eqB{158}).} Not a T18 target. The cross share of these terms (\eqB{158}) must first be
+multiplied by $\frac{8(D-1)}{D-2}$ (T18-1) before it is compared with the $d_6$ required by T10-4 (owners T25, T27).
+\item \emph{B: notation clashes (\eqB{29}, \eqB{47}--\eqB{48}, \eqB{18}).} Inherited (T02-1, T02-2, T02-3); the corrected readings are used.
+\item \emph{B: overall sign of the normal parts (\eqB{130}).} Owner T20. Reference from T18: \eqB{28} and \eqB{104} carry $+\kappa\Txviiikt$ in the
+definition sign, so a $-$ in \eqB{130} cannot come from the vertices.
+\item \emph{B: distributional content of external operators.} Relevant. For the cross part, Sec.~\ref{sec:T18-hid} gives the $\delta$ content that the
+normal and log parts must contain in the kink convention (owners T19, T25).
+\item \emph{B: \eqB{20}, input from \PA.} Inherited (T04-1); the Weyl test confirms $-4\Txviiikt^2$ independently.
+\item \emph{C: weight of Table X in \eqC{56}; Table III vs \PB{} Table X; erratum attribution.} Owners T28--T31. T18-1 gives the correct cross weight
+$\kappa\Txviiikt/\kappa^2=\frac{D-2}{8(D-1)}$, i.e.\ $\frac1{12}$ at $D=4$. \PC's single power (\PE{} item 3), the $\frac1{12}$ weight of Table X found in
+\eqC{56}, and the factor $\frac{8(D-1)}{D-2}$ between \PC's $d_1$, $d_5$ and \PB's all agree with it (Sec.~\ref{sec:T18-erratum}).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T18-record}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Derived by hand} (general $D$). The vertex variations (B.24), (B.25), (B.26$'$), (B.27$'$) and \eqref{eq:T18-dSK}; the two orderings
+\eqref{eq:T18-23}; (B.28$'$) with prefactor, sign and slots; the traces and $\partial\partial T^I$ contractions; (B.113$'$)--(B.116$'$) and the sum table
+(re-done in both sequential passes); the $\delta$ rules \eqref{eq:T18-kink}--\eqref{eq:T18-delta} with their normalization; (B.106$'$), \eqB{107}, \eqB{108}; the hidden
+$\delta$ per term; the Weyl identity \eqref{eq:T18-weylV} and \eqref{eq:T18-weylp}.
+\item \textbf{Checks passed} (all re-run in the resumed pass). Euler--Lagrange ($D=3,4$). Components with the literal $T^I$, $D=4$--$9$, both orderings. Exact
+Gateaux toy model ($D=2,3$). Weyl test: exact formal ($D=4,5$; also with the CC prefactor fixed by T04-1) and pointwise ($D=4$, 30 digits). Local
+part (kink sign, propagator equation, leading coefficients, coincidence rule). New: kink normalization with the $i\epsilon$ regulator (numerical radial
+integrals), literal vs corrected reading of \eqB{47}--\eqB{48}, hidden $\delta$ by two routes. Resumed pass: complete $\delta$-source enumeration by a
+two-kink sympy calculus (\Txviiicode{check\_seq2\_delta\_sources.py}); the \PE{}/\eqB{166}, \eqB{170} ratios (\texttt{erratum\_corroboration()}).
+\item \textbf{Re-derived by hand in the resumed pass.} (B.28$'$) with its sign; the traces and $\partial\partial T^I$ contractions and every coefficient of
+(B.113$'$)--(B.116$'$); the four $C_i$; the kink normalization; the hidden $\delta$ of each piece (normal $\frac{D^2-2D+2}{D}$ and $1$, log
+$-\frac{D-2}{D-3}$); the Weyl identity, now as the exact Wick contraction of $V=c[\partial^2(\sigma\phi)+\sigma\partial^2\phi]$; the outer--inner pair of terms
+7, 8.
+\item \textbf{Re-read in the sequential passes} (200 and 400\,dpi): \eqB{13}--\eqB{16}, \eqB{19}, \eqB{21}, \eqB{23}--\eqB{28}, \eqB{42}--\eqB{48}, \eqB{60},
+\eqB{104}--\eqB{120}, \eqB{159}--\eqB{170}; \eqA{27}--\eqA{34}; \PE{} items 1--3; \PC{} v3 App.~A (resumed pass: \PB{} pp.~3--5, 13--17, 26--28,
+\PA{} p.~5, \PE{} p.~1--2 and \PC{} p.~10 from the text layer).
+\item \textbf{By hand only, not coded.} The finite-regulator statements for the graviton-line $\delta$'s (scale-free integrals, a pure power of
+$\epsilon$; e.g.\ $\epsilon^{2-D}$ for term 2); the dimensional-regularization evaluation of classes G, SG, $\delta'$ (the coincidence rule).
+\item \textbf{Not checked here.} The logarithm and normal parts \eqB{109}--\eqB{112}, \eqB{121}--\eqB{130} and Tables II, VII--X, XXI--XXXI (T19--T22,
+T25, T26); whether their localization reproduces the hidden $\delta$ (T19, T25); the physical-frame map (T01-2c; T29, G11).
+\item \textbf{Propagation.} \Txviiicode{derived.py}: \texttt{corrected\_outputs()} returns \texttt{prefactor} $=\kappa\Txviiikt$, the conversion
+$\frac{8(D-1)}{D-2}$ and its expansion, the per-term tables and the hidden-$\delta$ table. Every printed cross-part object of \PB{} that carries
+$\Txviiikt^2$ must be multiplied by $\kappa/\Txviiikt=\frac{8(D-1)}{D-2}=12-2(D-4)+(D-4)^2+\ldots$, kept in $D$ dimensions in front of the $1/(D-4)$ poles
+before expanding (a pole $p/(D-4)$ gains the extra finite part $-2p$). This covers \eqB{104}, \eqB{109}--\eqB{112}, \eqB{113}--\eqB{130}, Tables II,
+VII--X, XXI--XXXI, \eqB{158}--\eqB{165} and \eqB{174}. At $D=4$ the finite nonlocal cross terms grow by a factor 12 relative to the kinetic--kinetic part.
+\PC{} v3/\PE{} already uses the single power for Table III (T28--T31 to verify). The local part is zero in either normalization.
+\end{itemize}

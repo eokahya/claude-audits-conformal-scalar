@@ -1,0 +1,5 @@
+D=4: 256 index choices x 3 points; max rel. residual of (74) = 1.2978e-40
+      perturbed variants (one structure x1.1): min rel. residual over nonvanishing structures = 4.4016e-5
+D=5: 625 index choices x 3 points; max rel. residual of (74) = 1.8632e-40
+      perturbed variants (one structure x1.1): min rel. residual over nonvanishing structures = 2.5136e-6
+PASS: (A.74) holds pointwise for all index choices at D=4,5 (power-law I convention).

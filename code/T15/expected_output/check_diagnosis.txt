@@ -1,0 +1,3 @@
+point 0: T3 brute=-0.00069060071864608  rel(decomposition)=0.0e+00  defect(i) dropped naive term=-0.00011961369  defect(ii) sign of d'_0 L term=-0.00043664774  check: brute - printed - (i) - (ii) = -4.8148E-35
+point 1: T3 brute=0.000020088804522676  rel(decomposition)=0.0e+00  defect(i) dropped naive term=0.000022866840  defect(ii) sign of d'_0 L term=-0.000042124996  check: brute - printed - (i) - (ii) = -6.0185E-36
+point 2: T3 brute=-0.0086096764177570  rel(decomposition)=0.0e+00  defect(i) dropped naive term=-0.013703576  defect(ii) sign of d'_0 L term=0.0022791487  check: brute - printed - (i) - (ii) = 1.5407E-33

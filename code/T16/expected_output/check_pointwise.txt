@@ -1,0 +1,24 @@
+--- D = 4  (H = 13/10, A = y^(-3/7), B = y^(-5/11), C = y^(2/9), three random points) ---
+  term 2       derived rows : max rel. residual = 0.00e+00   PASS
+  term 2       printed [as printed] : rel. residuals = [0.007842121761753461, 0.020550300028148002, 0.20373938573138864]
+  term 2       printed [g1_quarter+e1_half+e3_y2] : rel. residuals = [0.006152866779414727, 0.003435299727236591, 0.873488626566841]
+  terms 1+3+4  derived rows : max rel. residual = 0.00e+00   PASS
+  terms 1+3+4  printed [as printed] : rel. residuals = [0.002920488835268758, 0.010928366695269002, 0.12836998065325966]
+  terms 5-8    derived rows : max rel. residual = 0.00e+00   PASS
+  terms 5-8    printed [as printed] : rel. residuals = [0.005545022416966592, 0.004615868821273464, 0.14701628977604764]
+  terms 5-8    printed [g1B_half+e2B_yBF1] : rel. residuals = [0.006032836370178102, 0.008346821936268716, 0.07613072132154737]
+  full (62)    derived rows : max rel. residual = 0.00e+00   PASS
+  full (62)    printed [printed headers (+C_C)] : rel. residuals = [0.7572443519550932, 2.003096063044012, 6.794237642600207]
+  full (62)    printed [headers with -C_C] : rel. residuals = [0.0018074308990079304, 0.0007737770729761153, 1.0189310047960136]
+--- D = 5  (H = 13/10, A = y^(-3/7), B = y^(-5/11), C = y^(2/9), three random points) ---
+  term 2       derived rows : max rel. residual = 0.00e+00   PASS
+  term 2       printed [as printed] : rel. residuals = [0.6027095612246949, 0.11545976375101252, 0.08619178522947422]
+  term 2       printed [g1_quarter+e1_half+e3_y2] : rel. residuals = [3.4173244509223877, 0.03684073492386284, 0.5906015866230535]
+  terms 1+3+4  derived rows : max rel. residual = 0.00e+00   PASS
+  terms 1+3+4  printed [as printed] : rel. residuals = [0.34062879321505046, 0.04713475895378436, 0.1532731960185515]
+  terms 5-8    derived rows : max rel. residual = 0.00e+00   PASS
+  terms 5-8    printed [as printed] : rel. residuals = [0.38934811082299553, 0.004084793744551597, 0.13084563728104576]
+  terms 5-8    printed [g1B_half+e2B_yBF1] : rel. residuals = [0.2578189295779116, 0.010395322268507817, 0.07351199068118579]
+  full (62)    derived rows : max rel. residual = 0.00e+00   PASS
+  full (62)    printed [printed headers (+C_C)] : rel. residuals = [4.260056877767953, 26.730457921837914, 5.69996902667866]
+  full (62)    printed [headers with -C_C] : rel. residuals = [0.21201703847009437, 0.08403490646289302, 0.38633061440004646]

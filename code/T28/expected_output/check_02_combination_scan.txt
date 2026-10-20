@@ -1,0 +1,43 @@
+==== d1   C printed (pole, finite, gamma) = (-1/3, 5/18, 1/6)
+  rules reproducing ALL three components (48):
+     weights occurring: ['w8']
+  pole   reproduced by 144 rules; weights ['12', '4(D-1)', 'w8']; A-signs ['+A', '-A', '0A']
+  finite reproduced by  48 rules; weights ['w8']; A-signs ['+A', '-A', '0A']
+  gamma  reproduced by 144 rules; weights ['12', '4(D-1)', 'w8']; A-signs ['+A', '-A', '0A']
+==== d2   C printed (pole, finite, gamma) = (-70/9, -57749/2160, -98/9)
+  rules reproducing ALL three components (0):
+     weights occurring: []
+  pole   reproduced by 108 rules; weights ['12', '4(D-1)', 'w8']; A-signs ['+A', '-A', '0A']
+  finite reproduced by   4 rules; weights ['4(D-1)']; A-signs ['-A']
+  gamma  reproduced by   0 rules; weights []; A-signs []
+==== d3   C printed (pole, finite, gamma) = (-563/80, -64621/3600, 2163/80)
+  rules reproducing ALL three components (0):
+     weights occurring: []
+  pole   reproduced by   0 rules; weights []; A-signs []
+  finite reproduced by   0 rules; weights []; A-signs []
+  gamma  reproduced by  12 rules; weights ['12', '4(D-1)', 'w8']; A-signs ['-A']
+  rules giving the gamma coefficient:
+      -A + Btotal:second + (w-1)X, w=12 A:first X:first
+      -A + Btotal:second + (w-1)X, w=12 A:second X:first
+      -A + Btotal:second + (w-1)X, w=4(D-1) A:first X:first
+      -A + Btotal:second + (w-1)X, w=4(D-1) A:second X:first
+      -A + Btotal:second + (w-1)X, w=w8 A:first X:first
+      -A + Btotal:second + (w-1)X, w=w8 A:second X:first
+      -A w=12 A:first K:second X:first
+      -A w=12 A:second K:second X:first
+      -A w=4(D-1) A:first K:second X:first
+      -A w=4(D-1) A:second K:second X:first
+      -A w=w8 A:first K:second X:first
+      -A w=w8 A:second K:second X:first
+==== d4   C printed (pole, finite, gamma) = (4120/9, -42091/540, -2327/9)
+  rules reproducing ALL three components (0):
+     weights occurring: []
+  pole   reproduced by   0 rules; weights []; A-signs []
+  finite reproduced by   0 rules; weights []; A-signs []
+  gamma  reproduced by   0 rules; weights []; A-signs []
+==== d5   C printed (pole, finite, gamma) = (-4/3, 4/9, 2/3)
+  rules reproducing ALL three components (48):
+     weights occurring: ['w8']
+  pole   reproduced by 144 rules; weights ['12', '4(D-1)', 'w8']; A-signs ['+A', '-A', '0A']
+  finite reproduced by  48 rules; weights ['w8']; A-signs ['+A', '-A', '0A']
+  gamma  reproduced by 144 rules; weights ['12', '4(D-1)', 'w8']; A-signs ['+A', '-A', '0A']

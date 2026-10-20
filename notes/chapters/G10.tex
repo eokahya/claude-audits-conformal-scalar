@@ -1,0 +1,239 @@
+% G10 -- global test: Paper C Tables IV-X, the Totals and (56) with an exact late-time engine
+% Paper C = arXiv:1708.01831v3: (27)-(33) p. 5; (45)-(56) pp. 7-8; Tables I-III pp. 10-11; IV-VII pp. 12-13;
+%   VIII-X pp. 14-15; Appendix E p. 15.  Erratum = PRD 98, 029903(E): (6), items 2-4.
+% Code: code/G10/ (check_G10a_keyintegrals.py, check_G10b_resulttables.py, check_G10c_totals_56.py; run one at a time)
+\providecommand{\GtS}{\mathcal S}
+\providecommand{\GtL}{\ln a}
+\section{G10: Paper~C Tables IV--X, the Totals and (56) with an exact late-time engine}
+\label{G10:sec}
+
+\subsection{Summary}
+\label{G10:summary}
+
+\begin{resultbox}[G10 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} The late-time chain of \PC\ under the simplification \eqC{54}:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item (a) the key integrals, Tables IV--VII;
+  \item (b) every row and Total of Tables VIII--X, recomputed from Tables I--III by the rule of \eqC{55}/(E2), with the weights explicit and without the printed Tables IV--VII;
+  \item (c) the Totals and \eqC{56} = \eqE{6}, from exact particular solutions of the printed operator $\partial_t^2+3H\partial_t$ and of the derived operator $\partial_t^2+H\partial_t$ (T29-1).
+  \end{itemize}
+  The baseline is the ledger (corrected Tables I$'$--III$'$). The printed versions are evaluated as well.
+\item \textbf{New engine (route L).} The jumps of $f(x\pm i0)$ across the past light cone are treated as distributions ($2\pi i\theta$, $-2\pi i\delta$, $2\pi i\,\partial_x[\theta\ln|x|]$, $2\pi i\delta'$). This gives every $\GtS_K[f]$ in closed form to all orders in $1/a$, built from $\ln(1-1/a)$ and $\mathrm{Li}_2(1/a)$. The route uses neither the identities \eqC{45}--\eqC{46} (KW08/T30) nor analytic continuation in $x^\lambda$ (T30/T31). Two independent checks:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the prior KW08 engine, generalized to $K=1,2$, which agrees exactly;
+  \item a numerical contour quadrature that uses no jump formula, which agrees to $5\times10^{-16}$ at $a=50$ and $400$.
+  \end{itemize}
+  All printed items were transcribed afresh for G10.
+\item \textbf{Ledger baseline: passed.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Every corrected Total (I$'$ V5/V5b, II$'$ R/canonical, III$'$ canonical/R3/R2) has zero coefficients of $a\ln a$, $a$, $\ln^2a$ and $\ln a$.
+  \item The constants are $161/60$, $-277/180$, $-265/6$, $5/2$, $0$, $0$ and $797/72$; the falling terms are $-9/a^2$ (kinetic) and $+2/a^2$ (cross).
+  \item With the ledger's local pairing the constant source is $(4\pi)^2c_3+\frac23$ for two different bookings.
+  \item Hence $\tilde u_1\to[(4\pi)^2c_3+\frac23]\ln a$ with the derived operator, and $1/3$ of that with the printed operator. There is no $a\ln a$ and no $a$.
+  \item A numerical Green's-function solution with the exact all-order sources agrees.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}[G10 in brief (continued)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,start=4]
+\item \textbf{Printed: Tables IV--VII pass, VIII--X and (56) fail.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item Tables IV--VII: every retained term is correct. Six $\mathcal O(\cdot)$ remainders are understated by one power of $\ln a$ (T30-3).
+  \item Tables VIII--X: 6 of 27 entries differ. They are VIII row 7, IX row 7, IX Total, X rows 7 and 8, and X Total (T31-1 to T31-6). The implicit weights are 1/144 in VIII and none (raw) in X (T31-8).
+  \item \eqC{31} fails for its own operator, with residual $a/4$ (T29-2).
+  \item \eqC{56} = \eqE{6} is reproduced from the printed Totals only with the outer sign reversed (T32-1).
+  \item From the printed inputs the step gives $[-\frac{1}{2560}a\ln a+\frac{1731}{5120}a]$ (printed rules) or $[-\frac1{1280}a\ln a+\frac{433}{640}a]$ (derived operator). The printed $a\ln a$ coefficient is $1201$ times larger. With corrected inputs both coefficients are $0$.
+  \end{itemize}
+\item \textbf{No ledger entry is overturned.} T29-1, T29-2, T30-3, T31-1 to T31-9, T32-1, T32-3 and the corrected outputs of T30--T32 are confirmed by independent routes. One remark is new; it is not a ledger entry. The exact \eqC{55} source is singular at the initial time, like $(a-1)^{-4}$, because of the sharp initial surface. This is harmless for late times, but the paper's `Constant' in \eqC{28}--\eqC{33} is not defined by its own procedure with initial data at $\eta_i$.
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Method}
+\label{G10:method}
+
+\paragraph{Key integrals.} \tP\ Tables IV--VII tabulate
+\begin{equation}
+\GtS_K[f](a)=-\frac{iH^4}{16\pi^2}\int_{\eta_i}^{0}\!d\eta'\,a'^K\!\int d^3x'\,\big\{f(\tfrac{y_{++}}4)-f(\tfrac{y_{+-}}4)\big\},\qquad H=1,\ a(\eta_i)=1 .
+\label{G10:SK}
+\end{equation}
+\tD\ Inside the past light cone, $x_{++}=x+i0$ and $x_{+-}=x-i0$, with $x=\frac{aa'}4(r^2-\Dl\eta^2)$ real. Outside it, and for $\eta'>\eta$, the two terms coincide (T29-5, T30-1). With $r^2dr=g(x)\,dx$, where $g=4(aa')^{-3/2}\sqrt{X_0+x}$ and $X_0=\frac{aa'}{4}\Dl\eta^2$, the $d^3x'$ integral is $4\pi\int_{-X_0}^\infty g\,\Dl f\,dx$. The jumps are
+\begin{equation}
+\begin{gathered}
+\Dl\ln x=2\pi i\theta(-x),\qquad \Dl\ln^2x=4\pi i\theta(-x)\ln|x|,\qquad \Dl\tfrac1x=-2\pi i\delta(x),\\
+\Dl\tfrac{\ln x}{x}=2\pi i\,\partial_x[\theta(-x)\ln|x|],\qquad \Dl\tfrac1{x^2}=2\pi i\delta'(x).
+\end{gathered}
+\label{G10:jumps}
+\end{equation}
+The $x$-integrals are elementary. They use $c_1=\int_0^1\!\sqrt{1-u}\ln u\,du=-\frac{16}9+\frac43\ln2$ and $c_2=\int_0^1\!\ln u/\sqrt{1-u}\,du=-4+4\ln2$, both Beta-function derivatives and both checked by quadrature. With $s=a'/a$ one has $X_0=(1-s)^2/(4s)$ and $aa'=a^2s$. This gives
+\begin{align}
+\GtS_K[\ln x]&=\tfrac16a^{K-4}\!\int_{1/a}^1\!\!ds\,s^{K-5}(1-s)^3,\qquad
+\GtS_K[\tfrac1x]=-a^{K-4}\!\int_{1/a}^1\!\!ds\,s^{K-4}(1-s),\nonumber\\
+\GtS_K[\ln^2x]&=\tfrac12a^{K-4}\!\int_{1/a}^1\!\!ds\,s^{K-5}(1-s)^3\big[\tfrac23\ln X_0+c_1\big],\nonumber\\
+\GtS_K[\tfrac{\ln x}x]&=-\tfrac12a^{K-4}\!\int_{1/a}^1\!\!ds\,s^{K-4}(1-s)\big[2\ln X_0+c_2\big],
+\label{G10:master}
+\end{align}
+with $\ln X_0=2\ln(1-s)-\ln s-2\ln2$. The $1/x^2$ entries of the corrected tables are finite only as the pair $c\,(aa')^2(a-a')^2H^4/x^2$:
+\begin{equation}
+a^2\GtS_2-2a\GtS_3+\GtS_4\big|_{1/x^2}=-2\!\int_{1/a}^1\!\frac{1-s}{s}\,ds=-2(\ln a-1+1/a),
+\end{equation}
+which agrees with T31. The $s$-integrals $\int_\epsilon^1s^p(1-s)^n\{1,\ln s,\ln(1-s)\}$ are done exactly with antiderivatives. For $p\ge0$, $\int s^p\ln(1-s)=\frac{(s^{p+1}-1)\ln(1-s)}{p+1}-\frac1{p+1}\sum_{j=1}^{p+1}\frac{s^j}{j}$. For $p=-1$ the result is $-\mathrm{Li}_2(s)$. For $p=-q-1\le-2$, $\frac{(1-s^{-q})\ln(1-s)}q-\frac1q[\ln s-\sum_{j=2}^q\frac{s^{1-j}}{j-1}]$. Every result is exact for all $a\ge1$.
+
+\paragraph{Independent checks of route L.} \tC
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Route K.} The prior KW08 engine $W(q=K,\cdot)$ is copied unchanged and called with $q=K=1,\dots,4$. It gives $\ln x$ and $\ln^2x$; then $1/x$ and $\ln x/x$ follow from \eqC{45}--\eqC{46} with $\Dop=\Box/H^2|_{k=0}=-(a^2\partial_a^2+4a\partial_a)$. The constants drop out, since $\Dl[\mathrm{const}]=0$.
+\item \emph{Route Q.} For fixed $a'$ the jump integral equals the closed contour integral of $g f$ around $[-X_0,0]$. The contour is the circle $|x|=X_0$, started and ended at the branch point $-X_0$, where $g=0$. It equals $2i\,\mathrm{Im}\int_{\rm upper}gf\,dx$. Gauss--Legendre is used on the circle and tanh--sinh in $a'$. No jump formula or identity enters.
+\end{itemize}
+
+\paragraph{Result tables.} \tP\ \eqC{55} and (E2) give each row of Tables VIII--X as \tD
+\begin{equation}
+\text{entry}=\nu\,c\;a^{p-2}\,\Dop^N\GtS_K[f],\qquad (p,K)=(3,3)\ \text{for}\ (aa')^3,\qquad (4,2)+(2,4)\ \text{for}\ (aa')^2(a^2+a'^2),
+\label{G10:rule}
+\end{equation}
+in units $\tilde u_0(0,k)H^4/(4\pi)^2$. Here $N$ is the power of $\Box/H^2$, the scale factors stand to the left of $\Box$, and $\nabla^2$ rows vanish under \eqC{54} (T30-5, T30-6). The weights in $\kap^2$ units are shown explicitly:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item printed reading $(\frac1{144},1,\frac1{12})$;
+\item raw $(1,1,1)$;
+\item ledger $(-\frac1{36},1,\frac1{12})$ (T04-1/T11-5, moot; T18-1).
+\end{itemize}
+
+\paragraph{Mode equation.} \tP\ \eqC{27}. \tD\ With $\theta=a\,\partial_a$ ($\partial_t=H\theta$) and $H=1$, the equation for $\tilde u=\tilde u_0\{1+\frac{\kap^2H^2}{(4\pi)^2}P\}$ with source $\tilde u_0\frac{H^4}{(4\pi)^2}\,\mathrm{src}$ is
+\begin{equation}
+(\theta^2+c\,\theta)P=\mathrm{src},\qquad c=3\ \text{(printed)},\qquad c=1\ \text{(derived, T29-1)}.
+\label{G10:ode}
+\end{equation}
+Exact particular solutions for $a^n\ln^ma$ follow from an ansatz $a^n\times$(polynomial in $\ln a$), with one extra power for the resonant $n=0$ and $n=-c$. Each is checked by substitution. The homogeneous solutions $1$ and $a^{-c}$ never grow. \tC\ As a numerical check, $P(\tau)=\int_{\tau_0}^\tau\frac{1-e^{-c(\tau-s)}}c\,\mathrm{src}(e^s)\,ds$ is evaluated with the \emph{exact} all-order sources and fitted to the particular solution plus homogeneous terms.
+
+\subsection{Results}
+\label{G10:results}
+
+\paragraph{(a) Tables IV--VII.} \tC\ Route L equals route K through $a^{-3}$ for all 16 entries. Route Q equals the exact closed forms to $\le5.3\times10^{-16}$ (relative) at $a=50$ and $a=400$; the printed truncations differ from the exact values by $10^{-6}$ to $6\times10^{-2}$, as expected from their remainders. Examples of the exact forms:
+\begin{equation}
+\GtS_1[\tfrac1x]=-\frac{(a-1)^2}{2a^3},\qquad \GtS_2[\tfrac1x]=\frac{\ln a+1-a}{a^2},\qquad
+\GtS_2[\ln x]=\frac{a^3-6a^2+6a\ln a+3a+2}{12a^3}.
+\end{equation}
+Every retained printed term is correct. The first omitted terms are
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+entry & first omitted term & printed claim\\\hline
+IV $\ln^2x$ & $(\ln a-2)/a^2$ & $\mathcal O(a^{-2})$ (understated)\\
+V $1/x$ & $(\ln a+1)/a^2$ & $\mathcal O(a^{-2})$ (understated)\\
+V $\ln x/x$ & $(\frac12\ln^2a-1-\frac{\pi^2}3)/a^2$ & $\mathcal O(\ln a/a^2)$ (understated)\\
+V $\ln x$ & $(\frac12\ln a+\frac14)/a^2$ & $\mathcal O(a^{-2})$ (understated)\\
+V $\ln^2x$ & $(\frac12\ln^2a-\ln a+\frac14-\frac{\pi^2}3)/a^2$ & $\mathcal O(\ln a/a^2)$ (understated)\\
+VII $\ln x/x$ & $(\ln a-1)/a$ & $\mathcal O(1/a)$ (understated)\\
+others (10) & as printed & correct\\\hline
+\end{tabular}
+\end{center}
+This is exactly ledger T30-3. After the factor $a^{4-K}$ these remainders remain subleading to the orders the paper keeps.
+
+\paragraph{(b) Tables VIII--X from the printed inputs.} \tD\ Rows 1--4 ($K=3$) have no $a\ln a$ or $a$ term; they give $\mathcal O(\ln^2a)$ and are correctly printed as `0'. For rows 5--8 the engine reproduces the closed formula $\nu\,2^Na[-\alpha\ln a+(3+\frac N2)\alpha-\beta]$ for $f=\alpha\frac{\ln x}x+\beta\frac1x$. Comparison with the print:
+\begin{center}\small
+\begin{tabular}{llll}
+\hline
+entry & G10 (raw) & G10 $\times$ printed weight & printed\\\hline
+VIII 5, 6, 8 & & $=$ printed ($\times\frac1{144}$) & match\\
+VIII 7 & $a[-72\ln a+303]$ & $a[-\frac12\ln a+\frac{101}{48}]$ & $a[-\frac{101}{24}\ln a+\frac{101}{48}]$\\
+VIII Total & $a[-\frac{18}5\ln a+\frac{81}5]$ & $a[-\frac1{40}\ln a+\frac9{80}]$ & match\\
+IX 5, 6, 8 & & $=$ printed ($\times1$) & match\\
+IX 7 & $a[-\frac23\ln a+\frac23]$ & same & $a[-\frac43\ln a+\frac{26}3]$\\
+IX Total & $a[0\cdot\ln a+\frac{11}2]$ & same & $a[-\frac23\ln a+\frac{51}2]$\\
+X 5, 6 & & $=$ printed raw (not $\times\frac1{12}$) & match\\
+X 7 & $a[-356\ln a+1298]$ & & $a[-712\ln a+2952]$\\
+X 8 & $a[252\ln a-690]$ & & $a[128\ln a-702]$\\
+X Total & $a[0\cdot\ln a+192]$ & $\times\frac1{12}$: $16a$ & $a[-352\ln a+1834]$\\\hline
+\end{tabular}
+\end{center}
+Diagnoses, all exact:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item X row 7 is the $N=2$ rule; IX row 7 is the $N=2$ rule with $\beta\to-\beta$; X row 8's constant uses $\alpha=-256$.
+\item The printed X Total is rows 5, 6, plus row 7 by the $N=2$ rule, plus row 8 with $\alpha=-256$; its $\ln a$ coefficient differs from the printed row sum by $128$.
+\item The printed VIII Total differs from the printed row sum by $\frac{89}{24}=\frac{101}{24}-\frac12$. So the VIII Total was built with $-\frac12$, and row 7 is a typo.
+\item The printed IX Total exceeds its printed row sum by $12$ in the $a$ coefficient.
+\item (E1) is the $\Dop^2$ evaluation; with $\Box^3/H^2=H^4\Dop^3$ one gets $-\frac43\ln^2a+\frac{28}3\ln a-14+\frac89\pi^2$. (E2) is confirmed.
+\end{itemize}
+This confirms T31-1 to T31-9 with an independent engine and transcription.
+
+\paragraph{(b$'$) Corrected inputs (ledger baseline).} \tD\ The rows without $\nabla^2$ of each corrected table are summed through \eqref{G10:rule} exactly through $\mathcal O(a^{-2})$. The 1/x$^2$ entries satisfy $c_{33}=-2c_{22}$ and enter as pairs:
+\begin{center}\small
+\begin{tabular}{llll}
+\hline
+table (rep.) & $\nu$ & Total in paper format & complete source through $\mathcal O(a^{-2})$\\\hline
+I$'$ V5 / V5b & $-\frac1{36}$ & $0$ & $\frac{161}{60}$ / $-\frac{277}{180}$\\
+II$'$ R / canonical & $1$ & $0$ & $-\frac{265}6-\frac9{a^2}$ / $\frac52-\frac9{a^2}$\\
+III$'$ canonical / R3 & $\frac1{12}$ & $0$ & $\frac2{a^2}$\\
+III$'$ R2 & $\frac1{12}$ & $0$ & $\frac{797}{72}+\frac2{a^2}$\\\hline
+\end{tabular}
+\end{center}
+Single rows have $a\ln a$ and $a$ terms (for example II$'$ R rows 5--8: $a[\frac43\ln a-6]$, $a[-\frac{17}3\ln a+\frac{70}3]$, $a[\frac{22}3\ln a-\frac{131}6]$, $a[-3\ln a+\frac92]$), but these cancel in every Total. The $K=3$ rows produce individual $\ln^2a$ and $\ln a$ terms, which also cancel. With the ledger's local $H^4a^2\delta^4$ coefficients (T31~(4), T32~(4)):
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item kinetic: $\frac{265}6-\frac{265}6=0$ (R), and $-\frac52+\frac52=0$ (canonical);
+\item cross: $-\frac53$ (R2 and R3);
+\item Paper~A: $\frac13$ (V5 and V5b);
+\item 4-point: $+2$.
+\end{itemize}
+The regulated constant source is $\frac23$ for both bookings.
+
+\paragraph{(c) Particular solutions, Totals and (56).} \tD\ The exact particular solutions of \eqref{G10:ode}, dropping homogeneous parts, are
+\begin{center}\small
+\begin{tabular}{llll}
+\hline
+src & printed op.\ ($c=3$) & derived op.\ ($c=1$) & printed rule\\\hline
+$a$ & $a/4$ & $a/2$ & (28) correct for $c=3$\\
+$1$ & $\ln a/3$ & $\ln a$ & (29) correct for $c=3$\\
+$1/a$ & $-1/(2a)$ & $-\ln a/a$ & (30) correct for $c=3$\\
+$a\ln a$ & $\frac{a\ln a}4-\frac{5a}{16}$ & $\frac{a\ln a}2-\frac{3a}4$ & (31) $\frac{a\ln a}4-\frac a4$: residual $a/4$\\
+$\ln a$ & $\frac{\ln^2a}6-\frac{\ln a}9$ & $\frac{\ln^2a}2-\ln a$ & (32) correct for $c=3$\\
+$\ln a/a$ & $-\frac{\ln a}{2a}-\frac1{4a}$ & $-\frac{\ln^2a}{2a}-\frac{\ln a}a$ & (33) correct for $c=3$\\\hline
+\end{tabular}
+\end{center}
+This confirms T29-1 and T29-2. Write $\tilde u/\tilde u_0-1=\frac{\kap^2H^2}{\pi^2}[c_La\ln a+c_aa]$. Then:
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+source (weights VIII, IX, X) & solved with & $[c_L,\ c_a]$\\\hline
+printed Totals $(1,1,\frac1{12})$: $A=-\frac{1201}{40}$, $B=\frac{42827}{240}$ & (28)+(31) & $[-\frac{1201}{2560},\ \frac{50033}{15360}]$ $=-$(56)\\
+ & exact, $c=3$ & $[-\frac{1201}{2560},\ \frac{103669}{30720}]$\\
+ & exact, $c=1$ & $[-\frac{1201}{1280},\ \frac{13409}{1920}]$\\
+printed Totals, $w_X=\frac1{144}$ (pre-Erratum) & (28)+(31) & $[-\frac{1129}{23040},\ \frac{29869}{46080}]$\\
+G10 Totals from printed inputs: $A=-\frac1{40}$, $B=\frac{1729}{80}$ & (28)+(31) & $[-\frac1{2560},\ \frac{1731}{5120}]$\\
+ & exact, $c=3$ & $[-\frac1{2560},\ \frac{3463}{10240}]$\\
+ & exact, $c=1$ & $[-\frac1{1280},\ \frac{433}{640}]$\\
+corrected inputs & any & $[0,\ 0]$\\\hline
+\end{tabular}
+\end{center}
+The printed \eqC{56} = \eqE{6} has $[c_L,c_a]=[+\frac{1201}{2560},-\frac{50033}{15360}]$, including its outer minus sign. Of all the combinations above, only the printed Totals solved with the printed rules reproduce it, and then only with the opposite sign; this is T32-1. The 1/144 weight gives different numbers, so the Erratum's attribution of the change to the $d_i$ cannot be recovered from the tables (T32-3). With corrected inputs the complete source is $(4\pi)^2c_3+\frac23-\frac7{a^2}$ (II$'$ R + III$'$ canonical + I$'$ V5, local terms included). It gives
+\begin{equation}
+P=\Big[(4\pi)^2c_3+\tfrac23\Big]\ln a-\frac{7}{2a^2}\quad(c=1),\qquad
+P=\tfrac13\Big[(4\pi)^2c_3+\tfrac23\Big]\ln a+\frac7{2a^2}\quad(c=3),
+\end{equation}
+up to homogeneous terms. This is T32's corrected (C.56$''$): a counterterm-dependent mass shift, with no secular $a\ln a$ or $a$.
+
+\tC\ The Green's-function solution with the exact all-order sources was computed for two cases (printed inputs VIII/144 + IX + X/12; corrected nonlocal source) and both operators, at $a=10^2$, $10^3$ and $10^4$. In each case it equals the particular solution plus $C_0+C_1a^{-c}$, with fit residual $\le2\times10^{-7}$ relative to $|P|$. The exact source differs from its $\mathcal O(a^{-2})$ series by $\sim2\times10^{-8}$ at $a=10^3$.
+
+\begin{notebox}[Remark: initial-time singularity of the exact (55) source]
+The exact sources diverge at the initial time: $\nu c\,a^{p-2}\Dop^N\GtS_K\sim(a-1)^{-k}$, with $k=4$ for the $\Box^3$ rows (e.g.\ III$'$ canonical: $-2.0\times10^{8,12,16}$ at $a-1=10^{-2,-3,-4}$) and $k=2$ for printed II. The cause is $\Box^N$ acting on an integral with a sharp lower limit $\eta_i$. The singularity is not integrable, so the zero-initial-data problem of \eqC{27} under \eqC{54} is not defined at $\eta_i$; G10 starts the integration at $a=2$. Only homogeneous terms are affected, which do not grow, so the late-time coefficients and every ledger statement are unaffected. The `Constant' of \eqC{28}--\eqC{33} (T33's $C(k)$) is not fixed by the paper's procedure. This is a remark only; the paper makes no claim about the constant.
+\end{notebox}
+
+\subsection{Verdict}
+\label{G10:verdict}
+
+\begin{discbox}[G10 verdict]
+\textbf{Passed (ledger baseline).} An engine independent of T30/T31 (light-cone distributions, exact to all orders), checked against the prior KW08 engine and a jump-free contour quadrature, gives the following:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Tables IV--VII are correct through their printed order; six remainder claims are understated (T30-3).
+\item Every corrected Total vanishes in the paper's format, and the complete corrected late-time source is a constant. With the local terms it is $(4\pi)^2c_3+\frac23$ for two bookings.
+\item $\tilde u_1\to[(4\pi)^2c_3+\frac23]\ln a$ with the derived operator, which is a mass shift.
+\end{itemize}
+\textbf{Printed.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Tables IV--VII pass.
+\item Six entries of VIII--X fail, all as diagnosed in T31.
+\item Rule \eqC{31} fails for its own operator.
+\item \eqC{56} = \eqE{6} follows from the printed Totals and printed rules only with the reversed sign. From the printed inputs the coefficients differ by a factor $1201$ ($a\ln a$). After correction they are zero.
+\end{itemize}
+\textbf{Ledger.} No entry is overturned or reclassified. T29-1, T29-2, T30-3, T31-1 to T31-9, T32-1 and T32-3 are confirmed, and so are the corrected outputs of T30 (1)--(4), T31 (2)--(5) and T32 (2)--(5).
+\textbf{Limits.} Everything here is within \eqC{54}; T33 owns its validity. The local $d_3$ pairing values are ledger inputs and were not re-derived. The numerical checks are at sample values of $a$.
+\end{discbox}

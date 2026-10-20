@@ -1,0 +1,29 @@
+T23 printed inputs (Paper B arXiv:1704.05880v3)
+Totals (t1 = coeff of N(1/y)^(D-1), t2 = coeff of N(1/y)^(D-2), fin = coeff of H^4/pi^4 1/y):
+  alpha   [Table XI, p.32]  t1 = 0 ;  t2 = -D/(64*(D - 1)) ;  fin = 0
+  beta2   [Table XII, p.32]  t1 = D*(D - 2)**2/(64*(D - 1)) ;  t2 = -(D - 2)*(D**2 - 4*D - 4)/512 ;  fin = 0
+  gamma1  [Table XIII, p.33]  t1 = (D - 4)/(8*(D - 1)) ;  t2 = (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1)) ;  fin = -3/128
+  gamma2  [Table XIV, p.33]  t1 = -D*(D - 2)**2/32 ;  t2 = -(D - 2)**2*(D**2 - 17*D + 12)/256 ;  fin = 3/256
+  gamma3  [Table XV, p.34]  t1 = (D - 2)**2*(D + 2)/64 ;  t2 = -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256 ;  fin = 3/256
+  delta   [Table XVI, p.34]  t1 = 0 ;  t2 = D/(128*(D - 1)) ;  fin = 1/96
+  eps1    [Table XVII, p.35]  t1 = -D*(D - 2)**2/(32*(D - 1)) ;  t2 = -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1)) ;  fin = -1/192
+  eps2    [Table XVIII, p.35]  t1 = 0 ;  t2 = -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1)) ;  fin = -1/96
+  eps3    [Table XIX, p.36]  t1 = -(D - 2)**2/64 ;  t2 = 0 ;  fin = -5/384
+  zeta    [Table XX, p.36]  t1 = 0 ;  t2 = 0 ;  fin = -1/48
+Local part of (145):  (1/y)^(D-2) -> K * 16*D - 32 * delta/a^D
+Local part of (146):  (1/y)^(D-1) -> K * [ 8/(D - 2) Box/H^2 + -8 ] delta/a^D
+K = I*pi**(D/2)/(4**(D/2)*H**D*(D - 4)*(D - 3)*gamma(D/2))
+N*K / U = 4/(D - 2)**2   (expected 4/(D-2)^2)
+(148) n-coefficients: {'Box': 1, 'H2': -n**2 - n*(D - 1), 'Hd0': -2*n}
+(149) n-coefficients: {'Box2': 1, 'H2Box': -2*n*(D + 3*n - 1), 'Hd0Box': -4*n, 'H3d0': 4*n**3, 'H2Lap': 4*n*(n - 1), 'H4': n**2*(D + n - 1)**2}
+(57) per structure (c of pi cot, const, ln(aa') coeff, printed a-power):
+    HB (D*(D - 5)/4, 0, -1/4, D/2)
+    H3d (D - 2, -1/2, -1/2, D/2 - 1)
+    L (-D*(D - 5)/4, 0, -1/2, 0)
+(67) per structure:
+    HB (-(D - 1)/(D - 3), -2, 0, D/2)
+    H3d (-(D - 2)*(D - 1)/(D - 3), -4, 0, D/2 - 1)
+    H4 ((D - 2)*(D - 1)*(3*D - 8)/(4*(D - 3)), 4, 0, D/2)
+    L ((D - 1)/(D - 3), 5/2, 0, 0)
+(72) local (const, ln(aa') coeff), units i kappa^2/(8 pi^2): {'HB': (0, 3), 'H3d': (0, 6), 'H4': (0, -6), 'L': (0, -1)}
+Printed counterterm vertices (132)-(136): {'c1': {'B2': 1, 'HB': D - 2, 'dB': 2*D - 4}, 'c2': {'HB': 1}, 'c3': {'H4': 1}, 'c4': {'L': 1}}

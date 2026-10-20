@@ -1,0 +1,78 @@
+(A) ledger entries and the T03 inputs
+   T01-1     : A (12) is labelled R~ but is the sqrt(-g~)R~ bracket; T03 uses (15), which T01 confirms -> no change
+   T01-2a    : A (2)/B (1) curvature term: not a T03 input -> no change
+   T01-2b    : B (1) index: not a T03 input -> no change
+   T01-2c    : frame: A computes the rescaled-frame kernel M~^2 of phi~; M^2_phys = (aa')^{D/2-1} M~^2 -> reading of the result only
+   T02-1     : B (29) background: Paper B only -> no change
+   T02-2     : i Delta_cf in (49)-(50) means F(y); its two derivatives vanish at coincidence under either reading -> no change (seq_check.py (B))
+   T02-3     : A (20) = B (18) is the nu-trace of <h h>; (19) uses exactly that trace -> no change (the (20) verdict is inherited, not counted)
+   T02-4     : i Delta_A = A(y) + k ln(aa'); T03 uses (47) with the log kept -> no change
+   T09-1/2   : A (114) = B (147): not used by T03 -> no change
+   T10-1..9  : counterterms: not T03 inputs; T10-6 (vertices added) and T10-2 (P3 = I3) fix only the phrasing of the c3 remark -> no change
+   [check] CORRECTED_INPUTS == printed inputs (every entry): True
+
+(B) ledger T02-2: the leading term i Delta_cf of (49)-(50) at coincidence
+   D = -13/10:  max |two derivatives| at eps = 1e-2, 1e-4, 1e-6, and the fitted power of eps
+      F(y)              : 1.932e-03 4.829e-06 1.213e-08   power +1.300 (expected +1.300)
+   [check]    power = -D for reading F(y), D = -13/10: True
+   [check]    -> 0 at coincidence (Re D < 0) for reading F(y): True
+      (aa')^{D/2-1}F    : 1.922e-03 4.829e-06 1.213e-08   power +1.300 (expected +1.300)
+   [check]    power = -D for reading (aa')^{D/2-1}F, D = -13/10: True
+   [check]    -> 0 at coincidence (Re D < 0) for reading (aa')^{D/2-1}F: True
+   D = 33/10:  max |two derivatives| at eps = 1e-2, 1e-4, 1e-6, and the fitted power of eps
+      F(y)              : 3.903e+07 1.557e+14 6.198e+20   power -3.300 (expected -3.300)
+   [check]    power = -D for reading F(y), D = 33/10: True
+      (aa')^{D/2-1}F    : 3.910e+07 1.557e+14 6.198e+20   power -3.300 (expected -3.300)
+   [check]    power = -D for reading (aa')^{D/2-1}F, D = 33/10: True
+
+(C) independent recomputation
+   [check] lim d_a d_b y = 2 H^2 a^2 eta_ab: True
+   [check] lim d_a d'_b y = -2 H^2 a^2 eta_ab: True
+   [check] d_a d_b ln(aa') = H^2 a^2 u_a u_b: True
+   [check] d_a d'_b ln(aa') = 0: True
+   s_A, s_B, s_C = (D - 1)/D , -1/D , 2/(D*(D - 2))
+   [check] s_I = (D-1)/D, -1/D, 2/(D(D-2)): True
+   [check] trace of (55) consistent with D_A i Delta_A = i delta (A (43)): True
+   [check] trace of (56) consistent with D_B i Delta_B = i delta and b0 of (49): True
+   [check] trace of (57) consistent with D_C i Delta_C = i delta and c0 of (50): True
+   D = 4: V_i/P = ['4', '10', '-8', '-16', '8', '-4', '-4', '32', '-20', '-8']
+   [check]    D = 4: ten values = closed forms; Sigma(D) = -D(D-1)(D^2-9D+16)/(8(D-2)); final = -D(D^2-9D+16)/16: True
+   D = 4, 2V_i (units H^4 a^2/16 pi^2): [8, 20, -16, -32, 16, -8, -8, 64, -40, -16]   bracket: 6   -iM^2_4pt = 2 i kappa^2 H^4 a^2/(16 pi^2) delta^4
+   [check]    printed (59) values reproduced: True
+   [check]    bracket 6 and final 2 i kappa^2 H^4 a^2/(16 pi^2): True
+   printed (21) read literally, D = 4, 2V_i: [-8, -32, 16, -32, 16, -8, -8, 64, 64, 16]   bracket: 18   -iM^2_4pt = (1/3) x bracket = 6 i kappa^2 H^4 a^2/(16 pi^2) delta^4
+   [check]    literal primes give bracket 18 (not the printed 6): True
+   D = 5: V_i/P = ['104/9', '376/9', '-56/9', '-520/9', '56/9', '-104/9', '-104/9', '280/9', '-208/9', '-56/9']
+   [check]    D = 5: ten values = closed forms; Sigma(D) = -D(D-1)(D^2-9D+16)/(8(D-2)); final = -D(D^2-9D+16)/16: True
+   D = 6: V_i/P = ['83/4', '587/6', '-11/2', '-249/2', '11/2', '-83/4', '-83/4', '33', '-79/3', '-11/2']
+   [check]    D = 6: ten values = closed forms; Sigma(D) = -D(D-1)(D^2-9D+16)/(8(D-2)); final = -D(D^2-9D+16)/16: True
+   D = 7: V_i/P = ['796/25', '4597/25', '-128/25', '-5572/25', '128/25', '-796/25', '-796/25', '896/25', '-746/25', '-128/25']
+   [check]    D = 7: ten values = closed forms; Sigma(D) = -D(D-1)(D^2-9D+16)/(8(D-2)); final = -D(D^2-9D+16)/16: True
+
+(D) T03-6: the kinetic/conformal split of the 4-point vertex depends on the frame
+   [check] kin_phys = kin_resc + (D-2)/4 gfrak d(phi~^2).dw - (D-2)^2/8 phi~^2 gfrak dw.dw: True
+   [check] Delta L_c = conf_phys - conf_resc = (D-2)/4 phi~^2 d_m(gfrak^{mn} d_n w) + (D-2)^2/8 phi~^2 gfrak dw dw: True
+   D = 4: g'_A, g'_B, g'_C = 3, -3/2, -3/2
+   [check]    D = 4: <gfrak2> = g eta-bar + g' u u, with g' = D(D-1)/4, -(D-1)/2, -3/2: True
+   D = 5: g'_A, g'_B, g'_C = 5, -2, -3/2
+   [check]    D = 5: <gfrak2> = g eta-bar + g' u u, with g' = D(D-1)/4, -(D-1)/2, -3/2: True
+   D = 6: g'_A, g'_B, g'_C = 15/2, -5/2, -3/2
+   [check]    D = 6: <gfrak2> = g eta-bar + g' u u, with g' = D(D-1)/4, -(D-1)/2, -3/2: True
+   D = 7: g'_A, g'_B, g'_C = 21/2, -3, -3/2
+   [check]    D = 7: <gfrak2> = g eta-bar + g' u u, with g' = D(D-1)/4, -(D-1)/2, -3/2: True
+   [check] <F> = H^2 a^2 [ D(D-2)/8 sum_I g'_I i Delta_I(x;x) + (D-2)/2 k g'_A ]: True
+   Delta(-iM~^2_4pt) / (i kappa^2 k H^2 a^2 delta^D) = [ D**2*(D - 2)*(D - 1)/8 ] ln a + [ -D**2*(D - 2)*(D - 1)/16 ] pi cot(pi D/2) + [ D*(2*D**3 - 11*D**2 + 18*D - 12)/(8*(D - 3)) ]
+   [check] ln a coefficient = D^2 (D-1)(D-2)/8: True
+   D = 4: ln a term = 24 i kappa^2 (H^4 a^2/16 pi^2) ln a delta^4; pi cot coefficient = -12 (x i kappa^2 H^4 a^2/16 pi^2 delta^4; pi cot ~ 2/(D-4)); remaining constant = 12
+   [check] D = 4: ln a term = 24 i kappa^2 (H^4 a^2/16 pi^2) ln a delta^4: True
+   => (aa')^{1-D/2} x [physical-frame MMC 4-point (KW07)] + A (59) = [full 4-point] - Delta, Delta != 0
+
+(E) physical frame (T01-2c), T10 row test, and Delta c3 (T10-6)
+   -iM~^2_4pt = f(D) i kappa^2 H^D a^2/(4pi)^{D/2} delta^D,  f(D) = -D*(D**2 - 9*D + 16)*gamma(D - 1)/(16*gamma(D/2)) ;  f(4) = 2
+   -iM^2_phys,4pt = (aa')^{D/2-1} (-iM~^2_4pt) = f(D) i kappa^2 H^D a^D/(4pi)^{D/2} delta^D  -> 2 i kappa^2 (H^4/16 pi^2) a^4 delta^4
+   equivalent constant mass term (Gamma = S - 1/2 int int phi M^2 phi', M^2 = m^2 sqrt(-g) delta): m^2_4pt = -2 kappa^2 H^4/(16 pi^2) = -kappa^2 H^4/(8 pi^2)
+   [check] T10 row test: d5 = 2(D-2) d1 and d6 = (D-2)[d2-(D-2)d1] (only d3 != 0): True
+   [check] series about D = 4: 2 + (3 - gamma)(D - 4): True
+   Delta c3 that removes 2 i kappa^2 (H^4 a^2/16 pi^2) delta^4: -1/(8 pi^2) with vertices added (T10, B, C); +1/(8 pi^2) in the subtracted convention of A (128)-(129)
+
+ALL CHECKS PASSED: True (33/33)

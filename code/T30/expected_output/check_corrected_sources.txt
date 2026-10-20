@@ -1,0 +1,35 @@
+(1) Null relation eps1[g] = gamma1[Pg] + gamma2[Qg] under (55)/(54), g = y^lam
+    coefficient of int s^(-lam-1)(1-s)^(2lam+1) ds : 0
+    (derivation: a S_3[Pg] + a^2 S_2[Qg] + S_4[Qg]; the Q-terms combine as s^-3 - 2 s^-2 + s^-1)
+
+(4) g(-2) = -1/8 ;  (aa')^2(a-a')^2 weight with 1/x^2  -> -2*L_a + 2 - 2/a
+
+(2) Late-time sources, units nu-included: coefficient of u0(0,k) H^4/(4 pi)^2 (exact through O(a^0))
+  T24 rep R (Table VI', nabla^2 rows dropped):
+      (aa')^3 rows: -42;  (aa')^2 sigma rows: -13/6
+      source = -265/6
+  T24 canonical (Table VI'):
+      (aa')^3 rows: 0;  (aa')^2 sigma rows: 5/2
+      source = 5/2
+  T26 canonical (Table X', weight 1/12):
+      (aa')^3 rows: 0;  (aa')^2 sigma rows: 0
+      source = 0
+  T26 R3 (Table X', weight 1/12; W^2 pair kept together):
+      (aa')^3 rows: 0;  (aa')^2 sigma rows: 2 - 2*L_a  [+ W^2 pair: 2*L_a - 2]
+      source = 0
+
+  kinetic: rep R - canonical = -140/3
+  cross  : R3 - canonical    = 0
+  total (T24 canonical + T26 canonical) = 5/2
+
+(2b) Pointwise check of the input rows (x != x', D = 4): canonical form of each table
+  T24 rep R (Table VI', nabla^2 rows dropped): Phi_pp = 8*(-3*y**2 + 128*y - 128)/y**4,  Phi_ps = 32*(16 - 3*y)/y**4
+  T24 canonical (Table VI'): Phi_pp = 384*(10 - y)/y**4,  Phi_ps = -1920/y**4
+  T26 canonical (Table X', weight 1/12): Phi_pp = 128*(-y - 4)/y**4,  Phi_ps = 0
+  T26 R3 (Table X', weight 1/12; W^2 pair kept together): Phi_pp = 128*(-y - 4)/y**4,  Phi_ps = 0
+  targets: T24 (1) Phi_pp = 3840/y^4 - 384/y^3, Phi_ps = -1920/y^4 (rep R: the nabla^2 rows carry Phi_ps = 96/y^3 - 2432/y^4, Phi_pp part not listed);  T26 (1)/12: Phi_pp = -128(y+4)/y^4, Phi_ps = 0
+
+(3) First k/H correction to (54): weight a'^K -> (i k/H) a'^(K-1); leading orders
+  T24 rep R (Table VI', nabla^2 rows dropped): (i k/H) x 0
+  T24 canonical (Table VI'): (i k/H) x 0
+  T26 canonical (Table X', weight 1/12): (i k/H) x 0

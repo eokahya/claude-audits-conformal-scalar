@@ -1,0 +1,62 @@
+(1) corrected rows at D=4 (sympy) vs D->4 limit of exact-D derived.py
+  alpha  agree=True  1/y^3 0, 1/y^2 -1/48, 1/y -3/16 + 3*log(2)/16, ln(y)/y -3/32
+  beta2  agree=True  1/y^3 1/12, 1/y^2 -3/64, 1/y -3/64, ln(y)/y 0
+  gamma1 agree=True  1/y^3 5/6, 1/y^2 -145/96, 1/y 9/32 - 3*log(2)/4, ln(y)/y 3/8
+  gamma2 agree=True  1/y^3 -1/4, 1/y^2 3/32, 1/y 3/64, ln(y)/y 0
+  gamma3 agree=True  1/y^3 1/4, 1/y^2 0, 1/y 3/64, ln(y)/y 0
+  delta  agree=True  1/y^3 0, 1/y^2 1/96, 1/y 25/192 - log(2)/8, ln(y)/y 1/16
+  eps1   agree=True  1/y^3 -1/6, 1/y^2 -1/48, 1/y 11/192, ln(y)/y 0
+  eps2   agree=True  1/y^3 0, 1/y^2 -3/32, 1/y -61/192 + log(2)/4, ln(y)/y -1/8
+  eps3   agree=True  1/y^3 0, 1/y^2 7/96, 1/y 5/192, ln(y)/y 0
+  zeta   agree=True  1/y^3 0, 1/y^2 0, 1/y -1/96, ln(y)/y 0
+(1) ALL AGREE: True
+
+(2) prescription scan for the printed finite 1/y parts (A4 = 4/y + lam ln y + kap')
+  --- corrected rows, y-calculus ---
+    alpha  1/y: 3*kap/64 + 9*lam/128           ln(y)/y: 3*lam/64       printed: 0
+    beta2  1/y: 3*lam/128                      ln(y)/y: 0              printed: 0
+    gamma1 1/y: -3*kap/16 - 3*lam/64           ln(y)/y: -3*lam/16      printed: -3/128
+    gamma2 1/y: -3*lam/128                     ln(y)/y: 0              printed: 3/256
+    gamma3 1/y: -3*lam/128                     ln(y)/y: 0              printed: 3/256
+    delta  1/y: -kap/32 - 3*lam/64 + 1/192     ln(y)/y: -lam/32        printed: 1/96
+    eps1   1/y: 1/96 - 3*lam/128               ln(y)/y: 0              printed: -1/192
+    eps2   1/y: kap/16 + lam/8 - 1/192         ln(y)/y: lam/16         printed: -1/96
+    eps3   1/y: -lam/64 - 1/192                ln(y)/y: 0              printed: -5/384
+    zeta   1/y: -1/96                          ln(y)/y: 0              printed: -1/48
+    common (lam, kap'): none
+  --- corrected rows, x=y/4-calculus ---
+    alpha  1/y: 3*kap/64 + 9*lam/128           ln(y)/y: 3*lam/64       printed: 0
+    beta2  1/y: -3*lam/256                     ln(y)/y: 0              printed: 0
+    gamma1 1/y: 51*kap/16 - 159*lam/128        ln(y)/y: 51*lam/16      printed: -3/128
+    gamma2 1/y: 3*lam/64                       ln(y)/y: 0              printed: 3/256
+    gamma3 1/y: -15*lam/64                     ln(y)/y: 0              printed: 3/256
+    delta  1/y: -kap/32 - 3*lam/64 + 1/768     ln(y)/y: -lam/32        printed: 1/96
+    eps1   1/y: 3*lam/64 + 1/96                ln(y)/y: 0              printed: -1/192
+    eps2   1/y: kap/16 + lam/8 - 1/192         ln(y)/y: lam/16         printed: -1/96
+    eps3   1/y: 5/192 - lam/16                 ln(y)/y: 0              printed: -5/384
+    zeta   1/y: -1/384                         ln(y)/y: 0              printed: -1/48
+    common (lam, kap'): none
+  --- typo-corrected printed rows, y-calculus ---
+    alpha  1/y: 3*kap/64 + 9*lam/128           ln(y)/y: 3*lam/64       printed: 0
+    beta2  1/y: -3*kap/64 - 9*lam/256          ln(y)/y: -3*lam/64      printed: 0
+    gamma1 1/y: -3*kap/8 - 63*lam/128          ln(y)/y: -3*lam/8       printed: -3/128
+    gamma2 1/y: 3*kap/64 - 3*lam/64            ln(y)/y: 3*lam/64       printed: 3/256
+    gamma3 1/y: 3*kap/64 + 9*lam/256           ln(y)/y: 3*lam/64       printed: 3/256
+    delta  1/y: -kap/32 - 3*lam/64 + 1/96      ln(y)/y: -lam/32        printed: 1/96
+    eps1   1/y: 9*lam/128 + 5/192              ln(y)/y: 0              printed: -1/192
+    eps2   1/y: -kap/32 - lam/64               ln(y)/y: -lam/32        printed: -1/96
+    eps3   1/y: kap/64 + 5*lam/512 - 1/384     ln(y)/y: lam/64         printed: -5/384
+    zeta   1/y: 1/96                           ln(y)/y: 0              printed: -1/48
+    common (lam, kap'): none
+  --- typo-corrected printed rows, x=y/4-calculus ---
+    alpha  1/y: 3*kap/64 + 9*lam/128           ln(y)/y: 3*lam/64       printed: 0
+    beta2  1/y: -3*kap/64 - 9*lam/256          ln(y)/y: -3*lam/64      printed: 0
+    gamma1 1/y: -3*kap/8 - 9*lam/32            ln(y)/y: -3*lam/8       printed: -3/128
+    gamma2 1/y: 3*kap/16 + 51*lam/16           ln(y)/y: 3*lam/16       printed: 3/256
+    gamma3 1/y: -15*kap/16 - 153*lam/64        ln(y)/y: -15*lam/16     printed: 3/256
+    delta  1/y: -kap/32 - 3*lam/64 + 1/384     ln(y)/y: -lam/32        printed: 1/96
+    eps1   1/y: 9*lam/32 + 7/384               ln(y)/y: 0              printed: -1/192
+    eps2   1/y: -kap/32 - lam/64 - 3/512       ln(y)/y: -lam/32        printed: -1/96
+    eps3   1/y: kap/16 + 5*lam/128 + 23/384    ln(y)/y: lam/16         printed: -5/384
+    zeta   1/y: 1/384                          ln(y)/y: 0              printed: -1/48
+    common (lam, kap'): none

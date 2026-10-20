@@ -1,0 +1,508 @@
+% =====================================================================================
+% T09: Localization identities for non-integrable powers (Papers A and B)
+% Paper A = arXiv:1409.7753v2, Eqs. (105)-(116), pp. 13-14
+% Paper B = arXiv:1704.05880v3, Eqs. (138)-(150), pp. 19-21
+% Code: code/T09/
+% =====================================================================================
+\providecommand{\tnL}{\mathcal{L}}
+\providecommand{\tnLg}{\mathsf{L}}
+\providecommand{\tnZ}{\mathsf{Z}}
+\providecommand{\tnB}{\mathsf{B}}
+\providecommand{\tnK}{\mathcal{K}}
+\providecommand{\tnRes}{\operatorname{Res}}
+\providecommand{\tnok}{\textcolor{tagD}{\ensuremath{\checkmark}}}
+\providecommand{\tnno}{\textcolor{tagC}{\ensuremath{\times}}}
+
+\section{T09: Localization identities for non-integrable powers (Papers A and B)}
+\label{sec:T09}
+
+\subsection{Goal and inputs}
+\label{sec:T09-goal}
+
+\paragraph{Goal.} Derive the identities that turn the powers $(4/y)^D$, $(4/y)^{D-1}$ and $(4/y)^{D-2}$, which are not
+integrable at $D=4$, into a local divergent part proportional to derivatives of $\delta^D(x-x')$ plus a finite nonlocal part.
+Derive also the rules that move $a^n$ to the left of $\square$, $\square^2$ and $\square\partial_0$ acting on $\delta^D$.
+The targets are
+\begin{itemize}[itemsep=1pt]
+\item \PA\ \eqA{105}--\eqA{116} (arXiv v2, printed page 13 and the top of page 14);
+\item \PB\ \eqB{138}--\eqB{150} (arXiv v3, pages 19--21).
+\end{itemize}
+\eqB{138}--\eqB{146}, \eqB{148} and \eqB{149} are the same equations as \eqA{105}--\eqA{113}, \eqA{115} and \eqA{116}
+(compared character by character on page renders at 220\,dpi). \eqB{147} is \eqA{114} with one difference, discussed in
+Sec.~\ref{sec:T09-114}. \eqB{150} has no counterpart in \PA.
+
+\paragraph{Inputs.}
+\begin{itemize}[itemsep=1pt]
+\item \tP\ \eqA{62} = \eqB{55}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$, with $a=-1/(H\eta)$ and $\partial_0a=Ha^2$.
+\item \tP\ \eqA{33} = \eqB{31}: $y=aa'H^2\{\|\vec x-\vec x'\|^2-(|\eta-\eta'|-i\delta)^2\}$.
+\item \tP\ \eqA{34}: the de Sitter propagator $i\Dl_{cf}=\mathcal N_F\,(4/y)^{D/2-1}$ with
+$\mathcal N_F=H^{D-2}\Gamma(\tfrac D2-1)/(4\pi)^{D/2}$. \eqA{63} (= \eqB{32}) calls this function $F(y)$ and uses the same symbol
+$i\Dl_{cf}$ for the flat form $(aa')^{D/2-1}F(y)$ of the rescaled field (a notation clash, no effect here). The propagator
+equation below refers to the de Sitter form $F(y)$.
+\item \tA\ The propagator equation $(\square-\xi R)\,i\Dl_{cf}=i\delta^D(x-x')/\sqrt{-\hat g}$, with
+$\xi R=\tfrac{D-2}{4(D-1)}D(D-1)H^2=\tfrac{D(D-2)}{4}H^2$ and $\sqrt{-\hat g}=a^D$. This is the standard Feynman normalization,
+the one used in \KW\ (I.147).
+\item \tP\ Prior verified work (\KW, audit Ch.~8, Task~16, finding D18): \KW\ (I.93) and (I.147)--(I.153) are correct;
+code \texttt{check\_146\_IX.py}. They are used only as citations and cross-checks.
+\end{itemize}
+
+\paragraph{Notation.} $\tnB\equiv\square/H^2$, $z\equiv4/y$, $\tnLg\equiv\frac4y\ln\frac y4=-z\ln z$, $\tnZ\equiv\frac4y$, and
+\begin{equation}
+\tnK\equiv\frac{iH^{-D}\pi^{D/2}}{(D-4)(D-3)\,\Gamma(\frac D2)\,4^{D/2}}
+\label{eq:T09-K}
+\end{equation}
+is the common prefactor of the local parts of \eqA{112}--\eqA{114}. The pointwise operator is
+$\tnL\equiv(4y-y^2)\frac{d^2}{dy^2}+D(2-y)\frac{d}{dy}$.
+
+
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T09-seq}
+This chapter belongs to the sequential pass. Each task uses the corrected results of the earlier tasks wherever they
+differ from the print. The corrections ledger handed to T09 holds the entries T01-1, T01-2a--c and T02-1--4.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inputs affected by the ledger: none.} The T09 inputs are \eqA{33}, \eqA{34}/\eqA{63} and \eqA{62} (= \eqB{31}, \eqB{32}, \eqB{55}).
+The only ledger entry that touches them is T02-2, on the meaning of $i\Dl_{cf}$. T09 uses the de Sitter form $F(y)$ of \eqA{34}.
+The T02 corrected output identifies $F$ as the physical-frame propagator obeying $[D_A-\xi\hat R a^D]F=i\delta^D$,
+\ie\ $(\square-\xi R)F=i\delta^D/a^D$. This is exactly the normalization used for the $\delta$ term of (A.105) below, so the
+corrected input equals the input used. With the rescaled-frame reading $(aa')^{D/2-1}F$ of \eqA{63} = \eqB{32}, the $\delta$
+coefficient of (A.105) would not follow, and it is not used. T02-1 (\eqB{29} printed with a flat background) does not
+matter here, because T09 uses the de Sitter $\square$ of \eqA{62} = \eqB{55}. The T01 entries concern the vertices and the frame of
+$M^2$, and none of them is an input of T09.
+\item \textbf{Inherited errors: none.} No T09 target depends on a ledger item. Every target was therefore re-derived from the
+printed inputs, which are also the corrected inputs.
+\item \textbf{New errors found in this step: two, both in \eqA{114} = \eqB{147}} (Sec.~\ref{sec:T09-114}).
+\begin{itemize}[itemsep=1pt]
+\item The local part of \eqA{114} prints $\square^2/H^2$ where $\square^2/H^4$ is required. This is a \textbf{typo} in \PA\ only;
+\eqB{147} has it right.
+\item The nonlocal part, printed identically in \PA\ and \PB, is \textbf{substantive}. The correct form is (A.114$'$) = (B.147$'$).
+\end{itemize}
+\item \textbf{Adversarial re-check in this pass.} All targets were re-read from new 150\,dpi renders of \PA\ pp.~13--14 and \PB\
+pp.~19--21; the transcriptions in this chapter agree with them. The hand derivations of Sec.~\ref{sec:T09-der} were redone step by
+step. A new script, \texttt{check\_09\_seq\_recheck.py}, written without reusing the other T09 scripts, checks the following.
+(a) The local part of (114) is obtained from the printed (106) and (113), exactly in $D$.
+(b) The nonlocal part is obtained as $\frac1{24}\tnB$ acting on the printed (113).
+(c) The pointwise $D=4$ test of the nonlocal parts of (112), (113) and (114$'$); the printed (114) fails it, with the same residual as before.
+(d) (A.115), (A.116) and (B.150) hold on a generic $f(\eta,x)$, with symbolic $n$ and $D$.
+All earlier scripts were rerun one at a time, and their outputs are unchanged.
+\item \textbf{Hand-off.} Later tasks must use the confirmed (A.112), (A.113), (A.115), (A.116) and (B.150), and the derived
+(A.114$'$) = (B.147$'$): the local part with $\square^2/H^4$ and the nonlocal part
+$-4^{-D}\{\frac1{12}\tnB^3\tnLg-\tnB^2[\frac13\tnLg-\frac1{12}\tnZ]+\tnB[\frac13\tnLg-\frac16\tnZ]\}$.
+\begin{itemize}[itemsep=1pt]
+\item T11 and T23 (local tables) need only the local parts, all of which are confirmed once $\square^2/H^4$ is read in \eqA{114}.
+\item T12, T24 and T26 (finite nonlocal tables) must replace the printed nonlocal part of (114)/(147) by the derived one. They
+must also find out which form the paper actually used.
+\end{itemize}
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Derivation}
+\label{sec:T09-der}
+
+\subsubsection{$\square$ acting on $f(y)$: Eq.~(A.105) = (B.138)}
+\label{sec:T09-105}
+\tD\ \textbf{Pointwise part.} Take $x\neq x'$, drop the $i\delta$, and write $\Delta\eta=\eta-\eta'$ and $r=\|\vec x-\vec x'\|$.
+Then $y=aa'H^2(r^2-\Delta\eta^2)$. The Laplacian of a radial function in $D-1$ spatial dimensions is
+$\nabla^2=\partial_r^2+\frac{D-2}{r}\partial_r$. Using $\partial_0a=Ha^2$,
+\begin{align*}
+\partial_0y&=Ha\,y-2aa'H^2\Delta\eta, &
+\partial_0^2y&=2H^2a^2y-4H^3a^2a'\Delta\eta-2aa'H^2,\\
+\partial_ry&=2aa'H^2r, &
+\partial_r^2y+\tfrac{D-2}{r}\partial_ry&=2(D-1)aa'H^2 .
+\end{align*}
+For the de Sitter scale factor, $a'/a=\eta/\eta'$ and $Ha'\Delta\eta=1-\eta/\eta'$, hence
+\begin{equation}
+Ha'\Delta\eta+\frac{a'}{a}=1 .
+\label{eq:T09-key}
+\end{equation}
+The chain rule gives $\square f=c_2f''+c_1f'$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Coefficient of $f''$: $a^{-2}\big[-(\partial_0y)^2+(\partial_ry)^2\big]
+=-H^2y^2+4H^2y\big[Ha'\Delta\eta+\tfrac{a'}{a}\big]=H^2(4y-y^2)$.
+Here we used $4a^2a'^2H^4(r^2-\Delta\eta^2)=4aa'H^2\,y=4a^2H^2\,y\cdot(a'/a)$.
+\item Coefficient of $f'$: $a^{-2}\big[-\partial_0^2y+2(D-1)aa'H^2\big]-(D-2)Ha^{-1}\partial_0y
+=-DH^2y+2DH^2\big[Ha'\Delta\eta+\tfrac{a'}{a}\big]=H^2D(2-y)$.
+\end{itemize}
+So $\square f(y)=H^2\tnL[f]$ for $y\neq0$. This is \KW\ (I.93) \tnok.
+
+\tD\ \textbf{Delta term.} For $f=z^q$ we have $\tnL[z^q]=q\big[\tfrac{4(q+1)-2D}{y}+(D-q-1)\big]z^q$. For $q=\tfrac D2-1$ the $1/y$ term
+vanishes, and
+\[
+\tnL\big[z^{D/2-1}\big]=\tfrac D2\big(\tfrac D2-1\big)z^{D/2-1}=\frac{\xi R}{H^2}\,z^{D/2-1} .
+\]
+So $F$ solves $(\square-\xi R)F=0$ away from coincidence, consistently with \eqA{34}. The propagator equation then fixes the
+distributional remainder:
+\begin{equation}
+\square\,z^{D/2-1}=\frac D2\Big(\frac D2-1\Big)H^2z^{D/2-1}+\frac{1}{\mathcal N_F}\,\frac{i}{a^D}\,\delta^D(x-x') .
+\label{eq:T09-boxzh}
+\end{equation}
+\tC\ Cross-check with the flat propagator, \eqA{27}/\eqA{63}. Near coincidence $y\to a^2H^2\Delta x^2$ and $\square\to a^{-2}\partial^2$,
+and the Feynman propagator obeys $\partial^2(\Delta x^2)^{1-D/2}=4\pi^{D/2}i\,\delta^D/\Gamma(\frac D2-1)$. This gives the same
+coefficient $1/\mathcal N_F a^D$. For a general $f$, the $\delta$ term can only come from the component $c\,y^{1-D/2}=c\,4^{1-D/2}z^{D/2-1}$,
+because for generic $D$ no other power produces one (dimensional regularization). Moreover $c$ is the coefficient of $1/y$ in
+$y^{D/2-2}f$, \ie $c=\tnRes[y^{D/2-2}f]$. Since $4^{1-D/2}(4\pi)^{D/2}=4\pi^{D/2}$,
+\begin{equation*}
+\square f(y)=H^2\Big[(4y-y^2)f''+D(2-y)f'\Big]+\tnRes\Big[y^{\frac D2-2}f\Big]\frac{4\pi^{D/2}H^{2-D}}{\Gamma(\frac D2-1)}\,\frac{i}{\sqrt{-\hat g}}\,\delta^D(x-x') .
+\tag{A.105 = B.138}
+\end{equation*}
+This agrees with the print \tnok. The paper's $\sqrt{-g}$ is the background $\sqrt{-\hat g}=a^D$, as in \KW\ (I.147).
+
+\subsubsection{Extraction of $\square$: Eqs.~(A.106)--(A.108) = (B.139)--(B.141)}
+\tD\ The formula for $\tnL[z^q]$ and $z^q/y=\frac14z^{q+1}$ give
+\begin{equation}
+\tnL[z^q]=\tfrac q4\big[4(q+1)-2D\big]z^{q+1}+q(D-q-1)z^q .
+\label{eq:T09-Lzq}
+\end{equation}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $q=D-1$: $\tnL[z^{D-1}]=\tfrac{(D-1)D}{2}z^D+0\cdot z^{D-1}$. The second coefficient vanishes because $D-q-1=0$.
+\item $q=D-2$: $\tnL[z^{D-2}]=\tfrac{(D-2)^2}{2}z^{D-1}+(D-2)z^{D-2}$.
+\item $q=D-3$: $\tnL[z^{D-3}]=\tfrac{(D-3)(D-4)}{2}z^{D-2}+2(D-3)z^{D-3}$.
+\end{itemize}
+\textbf{Residues.} $y^{D/2-2}z^q\propto y^{D/2-2-q}$. For $q=D,D-1,D-2,D-3$ this is $y^{-D/2-2},\ldots,y^{1-D/2}$, never $1/y$ for generic $D$.
+So there is no $\delta$ term, and $\square=H^2\tnL$ holds on these powers as distributions in dimensional regularization. Solving for the higher power:
+\begin{align*}
+\Big(\frac4y\Big)^D&=\frac{2}{(D-1)D}\frac{\square}{H^2}\Big(\frac4y\Big)^{D-1},\tag{A.106 = B.139}\\
+\Big(\frac4y\Big)^{D-1}&=\frac{2}{(D-2)^2}\frac{\square}{H^2}\Big(\frac4y\Big)^{D-2}-\frac{2}{D-2}\Big(\frac4y\Big)^{D-2},\tag{A.107 = B.140}\\
+\Big(\frac4y\Big)^{D-2}&=\frac{2}{(D-4)(D-3)}\frac{\square}{H^2}\Big(\frac4y\Big)^{D-3}-\frac{4}{D-4}\Big(\frac4y\Big)^{D-3}.\tag{A.108 = B.141}
+\end{align*}
+All three agree with the print \tnok. (A.107) and (A.108) are \KW\ (I.148) and (I.149) \tnok. (A.106) is new; it is exact, with no lower-power remainder.
+
+\subsubsection{The zero and the add-zero step: Eqs.~(A.109)--(A.111) = (B.142)--(B.144)}
+\tD\ Eq.~\eqref{eq:T09-boxzh} divided by $H^2$, with $\frac{1}{\mathcal N_FH^2}=\frac{(4\pi)^{D/2}H^{-D}}{\Gamma(\frac D2-1)}$, gives
+\begin{equation*}
+0=\frac{\square}{H^2}\Big(\frac4y\Big)^{\frac D2-1}-\frac D2\Big(\frac D2-1\Big)\Big(\frac4y\Big)^{\frac D2-1}-\frac{(4\pi)^{D/2}H^{-D}}{\Gamma(\frac D2-1)}\frac{i}{a^D}\delta^D(x-x') .
+\tag{A.109 = B.142}
+\end{equation*}
+It agrees with the print \tnok. Subtract $\frac{2}{(D-4)(D-3)}\times$(A.109) from (A.108). The coefficient of $z^{D/2-1}$ in the
+non-$\square$ bracket is $\frac{2}{(D-4)(D-3)}\frac{D(D-2)}{4}=\frac{4}{D-4}\cdot\frac{D(D-2)}{8(D-3)}$, so
+\begin{equation*}
+\begin{aligned}
+\Big(\frac4y\Big)^{D-2}={}&\frac{2}{(D-4)(D-3)}\Big\{\frac{(4\pi)^{D/2}H^{-D}}{\Gamma(\frac D2-1)}\frac{i\delta^D}{a^D}+\frac{\square}{H^2}\Big[\Big(\frac4y\Big)^{D-3}-\Big(\frac4y\Big)^{\frac D2-1}\Big]\Big\}\\
+&-\frac{4}{D-4}\Big\{\Big(\frac4y\Big)^{D-3}-\frac{D(D-2)}{8(D-3)}\Big(\frac4y\Big)^{\frac D2-1}\Big\}.
+\end{aligned}
+\tag{A.110 = B.143}
+\end{equation*}
+This agrees with the print \tnok\ and is \KW\ (I.151).
+
+\textbf{$D\to4$.} The $\delta$ coefficient is exact: $\frac{2}{(D-4)(D-3)}\frac{(4\pi)^{D/2}H^{-D}}{\Gamma(D/2-1)}=\frac{(4\pi)^{D/2}H^{-D}(D-2)}{(D-4)(D-3)\Gamma(D/2)}$.
+For the nonlocal parts set $D=4+\epsilon$. Then
+$\frac{2}{(1+\epsilon)\epsilon}[z^{1+\epsilon}-z^{1+\epsilon/2}]\to z\ln z=-\tnLg$. Also $\frac{D(D-2)}{8(D-3)}=1-\frac\epsilon4+\order{\epsilon^2}$, so
+$-\frac4\epsilon\{\ldots\}\to-2z\ln z-z=2\tnLg-\tnZ$. Hence
+\begin{equation*}
+\Big(\frac4y\Big)^{D-2}=\frac{iH^{-D}(4\pi)^{D/2}(D-2)}{(D-4)(D-3)\Gamma(\frac D2)}\frac{\delta^D}{a^D}-\frac{\square}{H^2}\tnLg+2\tnLg-\tnZ+\order{D-4},
+\tag{A.111 = B.144}
+\end{equation*}
+which agrees with the print \tnok\ and is \KW\ (I.152). As shown in the prior audit (Ch.~8), the remainder is $\order{D-4}$ in $L^1_{\rm loc}$,
+so applying further $\square$'s keeps it $\order{D-4}$ as a distribution.
+
+\subsubsection{The $(1/y)^n$ forms: Eqs.~(A.112), (A.113) = (B.145), (B.146)}
+\tD\ $(1/y)^{D-2}=4^{2-D}(4/y)^{D-2}$ exactly. The $\delta$ coefficient becomes
+$4^{2-D}(4\pi)^{D/2}(D-2)=16(D-2)\pi^{D/2}/4^{D/2}$, so the local part is $\tnK\cdot16(D-2)\,\delta^D/a^D$. The nonlocal part is
+$4^{2-D}(-\tnB\tnLg+2\tnLg-\tnZ)=4^{-D}(-16\tnB\tnLg+32\tnLg-16\tnZ)$:
+\begin{equation*}
+\Big(\frac1y\Big)^{D-2}=\tnK\,16(D-2)\frac{\delta^D}{a^D}-\frac{16}{4^D}\frac{\square}{H^2}\tnLg+\frac{32}{4^D}\tnLg-\frac{16}{4^D}\tnZ+\order{D-4}.
+\tag{A.112 = B.145}
+\end{equation*}
+It agrees with the print \tnok. Keeping $4^{-D}$ instead of $4^{-4}$ in the finite terms changes them only at $\order{D-4}$.
+
+\tD\ From (A.107), $(1/y)^{D-1}=4^{1-D}z^{D-1}=\frac14\big[\frac{2}{(D-2)^2}\tnB-\frac{2}{D-2}\big](1/y)^{D-2}$ exactly. The operator acts on
+everything to its right, including the $a^{-D}$ of the local term.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Local part (exact in $D$): $\frac14\big[\frac{2}{(D-2)^2}\tnB-\frac{2}{D-2}\big]16(D-2)=\frac{8}{D-2}\tnB-8$.
+\item Nonlocal part: the coefficients of the operator may be taken at $D=4$, $\frac14[\frac12\tnB-1]$. The $\order{D-4}$ corrections
+multiply a finite function. Applying this to $4^{-D}(-16\tnB\tnLg+32\tnLg-16\tnZ)$ gives
+$4^{-D}\big[-2\tnB^2\tnLg+\tnB(8\tnLg-2\tnZ)-8\tnLg+4\tnZ\big]$.
+\end{itemize}
+\begin{equation*}
+\Big(\frac1y\Big)^{D-1}=\tnK\Big\{\frac{8}{D-2}\frac{\square}{H^2}-8\Big\}\frac{\delta^D}{a^D}-\frac{2}{4^D}\frac{\square^2}{H^4}\tnLg
++\frac{\square}{H^2}\Big\{\frac{8}{4^D}\tnLg-\frac{2}{4^D}\tnZ\Big\}-\frac{8}{4^D}\tnLg+\frac4{4^D}\tnZ+\order{D-4}.
+\tag{A.113 = B.146}
+\end{equation*}
+This agrees with the print \tnok. Multiplied by $4^{D-1}$, the nonlocal part is \KW\ (I.153) (prior verified) \tnok.
+
+\subsubsection{The quartic power: Eq.~(A.114) = (B.147)}
+\label{sec:T09-114}
+\tD\ From (A.106), $(1/y)^D=4^{-D}z^D=4^{-D}\frac{2}{(D-1)D}\tnB\,4^{D-1}(1/y)^{D-1}=\frac{1}{2(D-1)D}\tnB\,(1/y)^{D-1}$, exactly.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Local part (exact in $D$): $\frac{1}{2(D-1)D}\tnB\big\{\frac{8}{D-2}\tnB-8\big\}=\frac{4}{(D-2)(D-1)D}\tnB^2-\frac{4}{(D-1)D}\tnB$.
+\item Nonlocal part: $\frac1{24}\tnB$ applied to $4^{-D}\big[-2\tnB^2\tnLg+8\tnB\tnLg-2\tnB\tnZ-8\tnLg+4\tnZ\big]$ gives
+$4^{-D}\big[-\frac1{12}\tnB^3\tnLg+\frac13\tnB^2\tnLg-\frac1{12}\tnB^2\tnZ-\frac13\tnB\tnLg+\frac16\tnB\tnZ\big]$.
+\end{itemize}
+\begin{resultbox}[Derived (A.114$'$) = (B.147$'$)]
+\begin{equation*}
+\begin{aligned}
+\Big(\frac1y\Big)^{D}={}&\tnK\Big\{\frac{4}{(D-2)(D-1)D}\frac{\square^2}{H^4}-\frac{4}{(D-1)D}\frac{\square}{H^2}\Big\}\frac{\delta^D}{a^D}\\
+&-\frac1{4^D}\Big\{\frac1{12}\frac{\square^3}{H^6}\tnLg-\frac{\square^2}{H^4}\Big[\frac13\tnLg-\frac1{12}\tnZ\Big]
++\frac{\square}{H^2}\Big[\frac13\tnLg-\frac16\tnZ\Big]\Big\}+\order{D-4}.
+\end{aligned}
+\tag{A.114$'$ = B.147$'$}
+\end{equation*}
+\end{resultbox}
+\begin{discbox}[Discrepancies in (A.114) and (B.147)]
+\textbf{(i) Local part, \PA\ only.} \PA\ prints $\frac{4}{(D-2)(D-1)D}\frac{\square^2}{H^2}$. \PB\ prints $\frac{\square^2}{H^4}$, which agrees with the
+derivation. $(1/y)^D$, $\tnK\,\delta^D/a^D$ and $\square/H^2$ are all dimensionless, so $\square^2/H^2$ has the wrong dimension. This is a typo,
+and \PB\ has corrected it.
+
+\textbf{(ii) Nonlocal part, both papers (identical text).} The print reads
+\[
+-\frac1{4^D}\Big\{\frac1{12}\frac{\square^3}{H^6}\tnLg+\frac{\square^2}{H^4}\Big[\frac13\tnLg-\frac1{12}\tnZ\Big]-\frac13\tnLg+\frac16\tnZ\Big\}.
+\]
+The $\square^3$ term agrees with the derivation. The $\square^2$ group has the opposite sign. The last group lacks a factor $\square/H^2$
+and has the opposite sign. Derived minus printed is
+$4^{-D}\big[\frac23\tnB^2\tnLg-\frac16\tnB^2\tnZ-\frac13\tnB\tnLg+\frac16\tnB\tnZ-\frac13\tnLg+\frac16\tnZ\big]$.
+The printed form fails the test that does not depend on the local part: at $D=4$ and $x\neq x'$ it does not reproduce $(1/y)^4$.
+The residual is $\big[y^2(15-10\ln\frac y4)+56y+128\big]/(384y^3)\neq0$, while the derived form reproduces $(1/y)^4$ exactly
+(check~04). The difference is finite and nonlocal, so it cannot be absorbed into a counterterm. Classification:
+\textbf{substantive} for the identity itself. Whether it reaches a physical result depends on how (A.114)/(B.147) was used in
+Table~IV of \PA\ and Tables VI and X of \PB. That belongs to the tasks that rebuild those tables, which should use the derived
+form above (\texttt{derived.assemble()['114']}).
+\end{discbox}
+
+\subsubsection{Moving $a^n$ through $\square$, $\square^2$ and $\square\partial_0$: Eqs.~(A.115), (A.116) = (B.148), (B.149), and (B.150)}
+\tD\ These are identities between differential operators, so they hold on any smooth $f(\eta,\vec x)$. For $\delta^D(x-x')$ and its
+derivatives they hold in the distributional sense: apply the transposed operators to a test function. Use $\partial_0a^n=nHa^{n+1}$ and
+$\partial_0^2a^n=n(n+1)H^2a^{n+2}$:
+\begin{align*}
+\square(a^nf)&=-a^{-2}\big[n(n+1)H^2a^{n+2}f+2nHa^{n+1}\partial_0f+a^n\partial_0^2f\big]\\
+&\quad-(D-2)Ha^{-1}\big[nHa^{n+1}f+a^n\partial_0f\big]+a^{n-2}\nabla^2f\\
+&=a^n\square f-\big[n^2+n(D-1)\big]H^2a^nf-2nHa^{n-1}\partial_0f .
+\end{align*}
+With $c_n\equiv n(n+D-1)$ this is
+\begin{equation*}
+\square a^n\delta^D=\Big(a^n\square-\big[n^2+n(D-1)\big]H^2a^n-2nHa^{n-1}\partial_0\Big)\delta^D ,
+\tag{A.115 = B.148}
+\end{equation*}
+which agrees with the print \tnok. Taking $f=\partial_0\delta^D$ gives
+\begin{equation*}
+\square a^n\partial_0\delta^D=a^n\Big(\square-n\big[n+(D-1)\big]H^2-2nHa^{-1}\partial_0\Big)\partial_0\delta^D ,
+\tag{B.150}
+\end{equation*}
+which also agrees with the print \tnok.
+
+For $\square^2$ we need the commutator. From $\partial_0a^{-2}=-2Ha^{-1}$ and $\partial_0a^{-1}=-H$ we get
+$\square\partial_0f=\partial_0\square f-2Ha^{-1}\partial_0^2f-(D-2)H^2\partial_0f+2Ha^{-1}\nabla^2f$. Eliminating
+$\partial_0^2f=-a^2\square f-(D-2)Ha\partial_0f+\nabla^2f$ gives
+\begin{equation}
+\square\partial_0f=\partial_0\square f+2Ha\,\square f+(D-2)H^2\partial_0f .
+\label{eq:T09-comm}
+\end{equation}
+The $\nabla^2$ terms cancel. Now apply $\square$ to (A.115):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $\square(a^n\square f)=a^n\square^2f-c_nH^2a^n\square f-2nHa^{n-1}\partial_0\square f$;
+\item $-c_nH^2\square(a^nf)=-c_nH^2a^n\square f+c_n^2H^4a^nf+2nc_nH^3a^{n-1}\partial_0f$;
+\item $-2nH\square(a^{n-1}\partial_0f)=-2nH\big[a^{n-1}\square\partial_0f-c_{n-1}H^2a^{n-1}\partial_0f-2(n-1)Ha^{n-2}\partial_0^2f\big]$.
+Use \eqref{eq:T09-comm} for $\square\partial_0f$, and the elimination above for $\partial_0^2f$.
+\end{itemize}
+Collecting terms:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $H^2a^n\square f$: $-2c_n-4n-4n(n-1)=-2n[3n+(D-1)]$;
+\item $Ha^{n-1}\partial_0\square f$: $-2n-2n=-4n$;
+\item $H^3a^{n-1}\partial_0f$: $2nc_n-2n(D-2)+2nc_{n-1}-4n(n-1)(D-2)=4n^3$;
+\item $H^2a^{n-2}\nabla^2f$: $4n(n-1)$;
+\item $H^4a^nf$: $c_n^2=n^2[n+(D-1)]^2$.
+\end{itemize}
+\begin{equation*}
+\begin{aligned}
+\square^2a^n\delta^D=\Big(&a^n\square^2-2n[3n+(D-1)]H^2a^n\square-4nHa^{n-1}\partial_0\square+4n^3H^3a^{n-1}\partial_0\\
+&+4n(n-1)H^2a^{n-2}\nabla^2+n^2[n+(D-1)]^2H^4a^n\Big)\delta^D .
+\end{aligned}
+\tag{A.116 = B.149}
+\end{equation*}
+This agrees with the print \tnok. Here $\partial_0\square$ means $\partial_0$ acting on $\square\delta^D$. \KW\ used only the $n=\pm1$
+cases of (A.115), $\square(a\phi)$ and $\square(\phi/a)$, in (I.154)--(I.155) (prior audit, Ch.~8); the general-$n$ forms are new.
+
+\subsubsection{Remarks}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \tA\ (A.111)--(A.114) are equalities of distributions in dimensional regularization. The $\order{D-4}$ remainders are
+$\order{D-4}$ in $L^1_{\rm loc}$, and derivatives preserve this. This reading was established in the prior audit (\KW\ Ch.~8).
+\item In the local parts the operators act on $\delta^D(x-x')/a^D$, including the factor $a^{-D}$. Rules (A.115)--(A.116) are
+designed for exactly this situation, for example the $a^{D/2+1}\square^2a^{D/2+1}\delta^D/a^D$ of \eqA{118}.
+\item No \KW\ error is inherited. The prior audit verified \KW\ (I.147)--(I.153): (A.105) is (I.147), (A.107)--(A.111) are
+(I.148)--(I.152), and the nonlocal part of (A.113) is $4^{1-D}\times$(I.153). None of the \KW\ errors listed in the prior audit sits in these
+identities. The single substantive error found here, the nonlocal part of (A.114)/(B.147), is in an identity that has no \KW\ counterpart.
+\item The local parts of (A.112)--(A.114) feed the counterterm tables (\PA\ Tables I--III); the nonlocal parts feed the finite
+nonlocal tables (\PA\ Table~IV, \PB\ Tables VI and X). The nonlocal error of (A.114)/(B.147) cannot change a divergent (counterterm)
+coefficient. It can change the finite nonlocal tables, and any finite local terms that external operators generate from them
+(for example $\square\tnZ$ contains a $\delta^4$ term by (A.109) at $D=4$).
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{sec:T09-comp}
+\begin{center}
+\small
+\begin{longtable}{@{}p{2.3cm}p{8.6cm}p{3.6cm}@{}}
+\toprule
+Equation & Derived & Printed\\
+\midrule
+\endhead
+A105/B138 & $H^2[(4y-y^2)f''+D(2-y)f']$; $\delta$ coefficient $\tnRes[y^{D/2-2}f]\,4\pi^{D/2}H^{2-D}/\Gamma(\frac D2-1)$ & same \tnok\\
+A106/B139 & $\frac{2}{(D-1)D}$, no remainder & same \tnok\\
+A107/B140 & $\frac{2}{(D-2)^2}$, $-\frac{2}{D-2}$ & same \tnok\\
+A108/B141 & $\frac{2}{(D-4)(D-3)}$, $-\frac{4}{D-4}$ & same \tnok\\
+A109/B142 & $\frac D2(\frac D2-1)$; $\frac{(4\pi)^{D/2}H^{-D}}{\Gamma(D/2-1)}$ & same \tnok\\
+A110/B143 & mixing coefficient $\frac{D(D-2)}{8(D-3)}$ & same \tnok\\
+A111/B144 & local $\frac{iH^{-D}(4\pi)^{D/2}(D-2)}{(D-4)(D-3)\Gamma(D/2)}$; nonlocal $-\tnB\tnLg+2\tnLg-\tnZ$ & same \tnok\\
+A112/B145 & $\tnK\,16(D-2)$; $4^{-D}(-16\tnB\tnLg+32\tnLg-16\tnZ)$ & same \tnok\\
+A113/B146 & $\tnK\{\frac{8}{D-2}\tnB-8\}$; $4^{-D}[-2\tnB^2\tnLg+\tnB(8\tnLg-2\tnZ)-8\tnLg+4\tnZ]$ & same \tnok\\
+A114 local & $\tnK\{\frac{4}{(D-2)(D-1)D}\frac{\square^2}{H^4}-\frac{4}{(D-1)D}\tnB\}$ & $\square^2/H^2$ \tnno\ (typo)\\
+B147 local & same & $\square^2/H^4$ \tnok\\
+A114/B147 nonlocal & $-4^{-D}\{\frac1{12}\tnB^3\tnLg-\tnB^2[\frac13\tnLg-\frac1{12}\tnZ]+\tnB[\frac13\tnLg-\frac16\tnZ]\}$ &
+$-4^{-D}\{\frac1{12}\tnB^3\tnLg+\tnB^2[\ldots]-\frac13\tnLg+\frac16\tnZ\}$ \tnno\\
+A115/B148 & $-[n^2+n(D-1)]$, $-2n$ & same \tnok\\
+A116/B149 & $-2n[3n+D-1]$, $-4n$, $4n^3$, $4n(n-1)$, $n^2(n+D-1)^2$ & same \tnok\\
+B150 & $-n[n+D-1]$, $-2n$ & same \tnok\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% -------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:T09-code}
+\tC\ All scripts are in \texttt{code/T09/} (SymPy 1.14, mpmath 1.3). \texttt{python3 run\_all.py} runs them in about 1\,min
+(check~08 takes most of it; the scripts run one after another), and the outputs are in \texttt{expected\_output/}. The printed inputs, as SymPy objects with their sources, are in \texttt{printed\_inputs.py}.
+The printed targets, used for comparison only, are in \texttt{printed\_targets.py}. \texttt{derived.assemble(inputs)} recomputes
+every target from the inputs. It derives $\tnL$ from the $\square$ coefficients by the chain rule, the $\delta$ coefficient from the
+propagator, the extraction coefficients, the add-zero step, the $D\to4$ expansions, the $(1/y)^n$ compositions and the commutation
+rules (by solving an ansatz). A corrected input can therefore be propagated.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \texttt{check\_01\_box\_on\_y.py}. Applies \eqA{62} to $f(y(\eta,r))$ with the radial Laplacian in $D-1$ dimensions and eliminates
+$r$: the result is $H^2(4y-y^2)$, $H^2D(2-y)$. Also checks $\tnL[z^{D/2-1}]=\xi Rz^{D/2-1}/H^2$, that the $\delta$ coefficient of
+(A.105) follows from the propagator normalization, the flat-propagator cross-check, $(D-2)\Omega_D=4\pi^{D/2}/\Gamma(\frac D2-1)$,
+and the residue bookkeeping. Symbolic $D$, exact. All True.
+\item \texttt{check\_02\_extraction.py}. The general $\tnL[z^q]$ formula and the pointwise identities (A.106)--(A.109), for symbolic $D$.
+All True.
+\item \texttt{check\_03\_powers.py}. (A.110) as a formal linear combination; the exact $\delta$ coefficient of (A.111); a separate
+series expansion for the nonlocal part; the compositions (A.112)--(A.114), done independently of \texttt{assemble}; the match with
+\KW\ (I.153). Everything matches except (A.114): the $\tnB^2$ local coefficient is $H^2$ times too large in \PA\ (correct in \PB),
+and the nonlocal part differs (both papers).
+\item \texttt{check\_04\_pointwise\_D4.py}. At $D=4$ and $x\neq x'$, applies $\tnL_4$ iteratively to $\tnLg$ and $\tnZ$. The derived nonlocal
+parts of (112), (113), (114) give exactly $y^{-2}$, $y^{-3}$, $y^{-4}$; the printed (112) and (113) do too. The printed (114) does not
+(residual above). Neither does a variant of it with the signs of the $\tnB^2$ group and of the last group flipped (residual
+$[y(2\ln\frac y4-3)-8]/(384y^2)$). This is checked exactly in SymPy and also with mpmath, using independent numerical differentiation at
+$y=0.37,\,1.9,\,3.3$ (30 digits): maximum relative error $1.2\times10^{-30}$ for the derived forms; 4.3 for the printed (114); 0.54 for the variant.
+\item \texttt{check\_05\_flat\_analogue.py}. Euclidean $\mathbb R^D$, Gaussian test function, exact in $D$ through Gamma functions:
+the flat add-zero identity; $r^{-2(D-1)}=\nabla^2r^{-2(D-2)}/(2(D-2)^2)$ and $r^{-2D}=\nabla^2r^{-2(D-1)}/(2D(D-1))$. Then the $D=4$
+residues of $\langle r^{-2m},\phi\rangle$ ($-2\pi^2$, $2\pi^2$, $-\pi^2$) are compared with the flat limit of the leading local terms of the
+derived (112)--(114), using the Wick map $c_E=i\,c_L$. All three agree. Only the highest-derivative local term of each identity is
+tested this way; the printed $\square^2/H^2$ of (A.114) cannot even be compared, because its dimension is wrong.
+\item \texttt{check\_06\_move\_a.py}. (A.115), (A.116), (B.150) on a generic $f(\eta,x_1,x_2)$ with symbolic $n$ and $D$; the commutator
+\eqref{eq:T09-comm}; a match with the ansatz coefficients from \texttt{assemble}; a numerical spot check with an explicit $f$ at $n=2.7$,
+$D=3.6$. All True.
+\item \texttt{check\_07\_independent.py} (verifier; routes different from checks 01--06). (a) The pointwise part of (A.105) in explicit
+Cartesian coordinates for $D=3,4,5,6$, with a non-power $f(y)$ at random points. No radial reduction is used. (b) The exact conformal identity
+$(\square-\xi R)(a^{1-D/2}\phi)=a^{-1-D/2}\partial^2\phi$ for generic $\phi$ and symbolic $D$. Together with $F(y)=(aa')^{1-D/2}\times$(flat
+propagator) from \eqA{63}, it gives the $\delta$ coefficients of (A.105) and (A.109) without a near-coincidence argument. (c) The $D=4$ pole
+residues of the \emph{full} local parts of (A.112), (A.113) and (B.147), including the ``$-8$'' of (A.113) and the
+$-\frac{4}{(D-1)D}\square/H^2$ of (A.114). The left side uses the flat Lorentzian residues of $(\Delta x^2)^{-m}$ and is paired with $a^D\chi$
+for a generic $\chi$. Controls with a term dropped fail, and so does the printed $\square^2/H^2$ of (A.114). (d) The pointwise $D=4$ test by
+rational algebra in the basis $z^q$, $z^q\ln z$, with no differentiation. The general solution of ``$-4^{-D}\sum_k(a_k\tnB^k\tnLg+b_k\tnB^k\tnZ)$
+reproduces $(1/y)^4$ at $x\neq x'$'' is $a_0=0$, $a_1=\frac13$, $a_2=-\frac13$, $a_3=\frac1{12}$, $b_0=-2b_1-4b_2-8b_3$. The $\tnLg$
+coefficients are unique, and the remaining freedom is $P(\tnB)(\tnB-2)\tnZ$, which is purely local at $D=4$. The derived (A.114$'$) lies in this
+set and the printed (A.114) does not. So the printed error cannot be repaired by moving terms between the local and nonlocal parts.
+\item \texttt{check\_08\_sphere.py} (verifier). A distributional test of the identities on the Euclidean de Sitter sphere $S^D$ of radius $1/H$.
+It uses zonal polynomial test functions $\cos^k\theta$, $k=0,\ldots,5$. Powers of $y$ become Beta functions, exact in $D$; operators act
+on the test function by parts; local terms are mapped by $\delta^D/a^D\to i\,\delta_E/\sqrt g$, the Wick map of the Feynman convention of
+(A.105). Part 1, at non-integer $D$ to 40 digits: $\int G(-\nabla^2+\xi R)\phi=\phi(0)$ for $G=$\eqA{34}, \ie\ the normalization of the
+propagator is checked globally, not only near coincidence; and (A.106)--(A.110) exactly in $D$. All residuals are below $10^{-37}$, and a control with
+a doubled $\delta$ coefficient fails. Part 2, an exact series in $D-4$: for (A.111), (A.112), (A.113) and the derived (A.114$'$) the pole of
+$\int(\text{LHS})\phi-\text{local}$ cancels, and its finite part equals the integral of the nonlocal part, for all six test functions.
+This checks every local term, \emph{including the finite subleading ones}, together with the nonlocal parts. The printed nonlocal part
+of (A.114) = (B.147) fails for every test function. It fails even for $\phi=1$ ($\pi^2/48H^4$), because $(1/y)^D$ is an exact total derivative
+$\frac{1}{2D(D-1)}\tnB(1/y)^{D-1}$, while the printed term $-\frac13\tnLg+\frac16\tnZ$ carries no $\tnB$. The printed $\square^2/H^2$ of (A.114) leaves a
+pole $\propto(H^2-1)$. This tests the Euclidean forms; the Lorentzian forms follow by the stated Wick map.
+\item \texttt{check\_09\_seq\_recheck.py} (sequential pass, self-contained). (a) The local part of (114) as $\frac{1}{2D(D-1)}\tnB$ acting on
+the printed local part of (113), exactly in $D$. (b) The nonlocal part as $\frac1{24}\tnB$ acting on the printed nonlocal part of (113); it
+equals (A.114$'$). The difference derived minus printed is printed out. (c) The pointwise $D=4$ test by direct differentiation: (112), (113)
+and (114$'$) give $y^{-2}$, $y^{-3}$ and $y^{-4}$; the printed (114) leaves $[y^2(15-10\ln\frac y4)+56y+128]/(384y^3)$. (d) (A.115), (A.116)
+and (B.150) on a generic $f(\eta,x)$, with symbolic $n$ and $D$. Exact, about 1\,s.
+\end{enumerate}
+
+% -------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:T09-verdict}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+A105 = B138 & confirmed & derivation; checks 01, 07(a,b), 08 (normalization)\\
+A106 = B139 & confirmed & derivation; checks 02, 08\\
+A107, A108 = B140, B141 & confirmed & derivation; checks 02, 08 (= \KW\ I.148, I.149)\\
+A109 = B142 & confirmed & derivation; checks 01, 02, 07(b), 08\\
+A110, A111 = B143, B144 & confirmed & derivation; checks 03, 05, 08\\
+A112 = B145 & confirmed & checks 03, 04, 05, 07(c,d), 08, 09\\
+A113 = B146 & confirmed & checks 03, 04, 05, 07(c,d), 08, 09; = \KW\ I.153\\
+A114 local ($\square^2/H^2$) & typo (new) & dimension; checks 03, 07(c), 08, 09; B147 correct\\
+B147 local & confirmed & checks 03, 05, 07(c), 08, 09\\
+A114 = B147 nonlocal & substantive (new) & checks 03, 04, 07(d), 08, 09\\
+A115, A116 = B148, B149 & confirmed & derivation; checks 06, 09\\
+B150 & confirmed & derivation; checks 06, 09\\
+\bottomrule
+\end{tabular}
+\end{center}
+Errors inherited from the ledger: none. Both discrepancies are new in this step, and both are entered in the corrections ledger
+(Sec.~\ref{sec:T09-seq}).
+
+% -------------------------------------------------------------------------------------
+\subsection{Reader flags concerning these equations}
+\label{sec:T09-flags}
+The mapping stage left reader flags (printed-versus-printed observations, not established errors). These are the rulings on the
+flags that involve (A.105)--(A.116) or (B.138)--(B.150). Parts that concern other equations are passed on as stated.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{A7 / B ``(147) inconsistent'' (nonlocal part of (A.114) = (B.147)).} \emph{Confirmed error}; see the discussion box
+in Sec.~\ref{sec:T09-114} and checks 03, 04, 07(d), 08. The flags' composed form equals our (A.114$'$). The flags' argument that every finite
+term must carry a $\square/H^2$ is confirmed by check~08 with $\phi=1$. The local $\square^2/H^2$ of (A.114) is a \emph{confirmed typo}.
+The variant that reportedly reproduces \PA\ Table~IV (the print with the signs of the $\square^2$ group and the last group flipped) also fails the
+pointwise test (checks 04, 07(d)). Whether Table~IV carries a nonlocal error is \emph{undetermined here} and is passed to the Table~IV task.
+``(147) apparently unused'': (147) is not cited by number anywhere else in \PB\ v3 (text search). Whether a $(1/y)^D$ term enters a \PB\
+table total was not checked here.
+\item \textbf{A6 ((A.119) versus (A.116) with $n=1-\frac D2$).} (A.116) is \emph{confirmed}. The flag's specialization is also confirmed:
+\begin{align*}16(D-2)\,a^{\frac D2+1}\square^2 a^{1-\frac D2}\delta^D={}&\big\{16(D-2)a^2\square^2-8(D-2)^2(D-4)H^2a^2\square+32(D-2)^2Ha\partial_0\square\\
+&-8(D-2)^4H^3a\partial_0+16D(D-2)^2H^2\nabla^2+D^2(D-2)^3H^4a^2\big\}\delta^D.\end{align*}
+The printed (A.119), whose prefactor is also confirmed, has $16(D-2)DH^2\nabla^2$ and $-(D-2)^2D^2H^4a^2$ in its last two terms. The discrepancy therefore
+sits in (A.119), not in (A.116). Its classification belongs to the task that covers (A.117)--(A.122) and Tables I--II.
+\item \textbf{B ``(151) local part versus (149)''.} (B.149) is \emph{confirmed}. The prefactor of (B.151) reduces to
+$-\frac{D}{(D-1)(D-2)}\times\frac{iH^{D-4}\Gamma(D/2)}{(4\pi)^{D/2}(D-4)(D-3)}$. Then (B.149) at $n=1-\frac D2$ gives the coefficients
+$\frac{D(D-2)^2}{2(D-1)}$ for $H^3a\partial_0$, $-\frac{D^2}{D-1}$ for $H^2\nabla^2$ and $-\frac{D^3(D-2)}{16(D-1)}$ for $H^4a^2$. The print has $-\frac{D(D-2)}{D-1}$,
+$+\frac{D}{D-1}$ and $+1$, while the first three coefficients agree. So the flag's arithmetic is confirmed and the discrepancy sits in (B.151), outside T09.
+\item \textbf{A4 (counterterm basis).} The part that concerns (A.115)--(A.116) is \emph{confirmed}. By (A.115),
+$a^{\frac D2+1}\square(a^{1-\frac D2}\delta^D)=[a^2\square+\frac{D(D-2)}4H^2a^2+(D-2)Ha\partial_0]\delta^D$. By (A.116), the $\square^2$ image contains
+$2(D-2)Ha\partial_0\square\delta^D$ and $-\frac{(D-2)^3}{2}H^3a\partial_0\delta^D$. The consequences for the counterterm classification are
+\emph{undetermined here}.
+\item \textbf{A5 (re-assembly of Tables I--III with $\square^2/H^2$ read as $\square^2/H^4$).} The reading is \emph{confirmed} (the typo verdict
+above). These tables use only the local parts of (A.112)--(A.116), which are all confirmed apart from that typo. The remaining table
+discrepancies are outside T09.
+\item \textbf{A16 / B ``distributional content of external operators''.} The formula $\square(1/x)=2H^2/x+16\pi^2iH^{-2}a^{-4}\delta^4$ ($x=y/4$)
+is a \emph{correct} consequence of (A.109) = (B.142) at $D=4$. Whether such finite local terms are accounted for in the tables is
+\emph{undetermined here}.
+\item \textbf{A24 (notation $i\Dl_{cf}$ for both the de Sitter and the flat form).} \emph{Confirmed}, notation only. T09 uses the de Sitter form
+$F(y)$ of (A.34) throughout (see Inputs).
+\item \textbf{B ``(158) versus Table VIII'' and the low-confidence localizations with (145)--(148).} (B.145), (B.146), (B.148) and the local part of
+(B.147) are confirmed here. The table statements are outside T09. The B flags on ``(106)'', ``(110)--(111)'' and ``(114)'' refer to \PB's own
+equations of those numbers, not to the identities audited here.
+\end{itemize}
+
+% -------------------------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:T09-record}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Sources read from page renders (220\,dpi): \PA\ v2 pages 13--14; \PB\ v3 pages 19--21. \PB\ (138)--(146), (148) and (149) are
+identical to \PA\ (105)--(113), (115) and (116). \PB\ (147) differs from \PA\ (114) only in $\square^2/H^4$.
+\item The derivation was done by hand first (Sec.~\ref{sec:T09-der}). The code was written afterwards and is separate from it;
+\texttt{check\_03} and \texttt{check\_06} redo the compositions independently of \texttt{assemble}.
+\item Reused, not re-derived: the distributional reading of the $D\to4$ limits and \KW\ (I.147)--(I.153), from the prior audit
+(Ch.~8, Task 16, D18).
+\item The subleading local terms of (A.113)--(A.114) follow from exact algebra on the checked identities (A.106), (A.107) and (A.112).
+In the verification they were also checked independently. Check~07(c) compares the $D=4$ pole residues of all local terms (Lorentzian,
+flat-limit residues). Check~08 tests the complete identities, poles and finite parts, as distributions on the Euclidean sphere $S^D$. That
+check relies on the standard Wick map $\delta^D/a^D\to i\,\delta_E/\sqrt g$, which is the convention already used in (A.105). It also tests the
+$D\to4$ distributional reading directly for the test functions used.
+\item Sequential pass (this version): the ledger (T01-1, T01-2a--c, T02-1--4) was checked against every T09 input, and none is changed
+(Sec.~\ref{sec:T09-seq}). The equations were re-read from new renders at 150\,dpi. The derivations were redone by hand, and
+\texttt{check\_09\_seq\_recheck.py} was added. All scripts were rerun one at a time with \texttt{run\_all.py}, and the outputs are unchanged.
+\texttt{printed\_inputs.py} now records the ledger status (\texttt{LEDGER\_STATUS}, \texttt{CORRECTED\_INPUTS}), and
+\texttt{derived.corrected\_outputs()} returns the results that later tasks must use.
+\item Not checked here: where (A.114)/(B.147) enters later tables (\PA\ Table~IV; \PB\ Tables VI and X), and hence whether the nonlocal
+error reaches a printed result. This is passed to the table tasks, with the derived nonlocal part from \texttt{derived.assemble()['114']}.
+\end{itemize}

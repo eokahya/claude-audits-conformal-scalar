@@ -1,0 +1,12 @@
+corrected                          local_A = {'box2': Delta_c1, 'H2box': 2*Delta_c1 + Delta_c2, 'H4': Delta_c3 + 2*epsilon, 'lap': Delta_c4, 'd0box': 4*Delta_c1, 'd0': 2*Delta_c2} ; local_B = {} ; c_override = None
+corrected_printed_operator         local_A = {'box2': Delta_c1, 'H2box': 2*Delta_c1 + Delta_c2, 'H4': Delta_c3 + 2*epsilon, 'lap': Delta_c4, 'd0box': 4*Delta_c1, 'd0': 2*Delta_c2} ; local_B = {} ; c_override = 3
+corrected_R2_bookkeeping           local_A = {'box2': Delta_c1, 'H2box': 2*Delta_c1 + Delta_c2, 'H4': Delta_c3 + 2*epsilon, 'lap': Delta_c4, 'd0box': 4*Delta_c1, 'd0': 2*Delta_c2, 'lapbox': 25*epsilon/216, 'Hlapd0': 25*epsilon/54} ; local_B = {} ; c_override = None
+corrected_with_A_Lhidden           local_A = {'box2': Delta_c1, 'H2box': 2*Delta_c1 + Delta_c2 + epsilon*h2, 'H4': Delta_c3 + epsilon*h3 + 2*epsilon, 'lap': Delta_c4 + epsilon*h4, 'd0box': 4*Delta_c1, 'd0': 2*Delta_c2 + 2*epsilon*h2} ; local_B = {} ; c_override = None
+corrected_4pt_absorbed             local_A = {'box2': Delta_c1, 'H2box': 2*Delta_c1 + Delta_c2, 'H4': Delta_c3, 'lap': Delta_c4, 'd0box': 4*Delta_c1, 'd0': 2*Delta_c2} ; local_B = {} ; c_override = None
+corrected_printed_Dc_structure     local_A = {'box2': Delta_c1, 'H2box': Delta_c2, 'H4': Delta_c3 + 2*epsilon, 'lap': Delta_c4, 'd0box': 4*Delta_c1, 'd0': 0} ; local_B = {} ; c_override = None
+
+local_A         T28 corrected outputs (6) (eq43_corrected, renormalized_local_D4, finite_local_bracket_corrected); T10 (2), (5); T27-4; T03 (2); T11-4
+local_B         T13-7b, T15-3, T15 (5), T23-4, T27 (3): no ln(aa') terms at D = 4
+R2 extras       T25 corrected outputs (3), (5): d7 = 25/216, d9 = 25/54 (finite, R2 bookkeeping only)
+A L_hidden      T11 corrected outputs (6), T12 (4): span{V[P2], S3, S4}, values open (G09)
+frame and sign  T01 (1), (4), (5): rescaled-frame kernel, definition sign; M^2_phys = aa' M~^2 at D = 4

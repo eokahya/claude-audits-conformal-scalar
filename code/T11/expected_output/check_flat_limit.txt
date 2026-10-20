@@ -1,0 +1,5 @@
+D = 4:  <R1 R1'>/(i Delta) = -3 * (p^2)^2   expected -2(D-1)/(D-2) = -3
+D = 5:  <R1 R1'>/(i Delta) = -8/3 * (p^2)^2   expected -2(D-1)/(D-2) = -8/3
+D = 6:  <R1 R1'>/(i Delta) = -5/2 * (p^2)^2   expected -2(D-1)/(D-2) = -5/2
+Since (p^2)^2 i Delta(p) = -i p^2 (d^2 i Delta = i delta), the flat 3-point self-mass is i Delta_cf(x-x') times
+d^2 delta^D(x-x'), a product that vanishes in dimensional regularization (scaleless).  => d1 = 0.

@@ -1,0 +1,19 @@
+Printed Table VI (Paper B v3, p. 23), coefficient of kappa^2 H^4/(4pi)^4:
+  row  1  (aa')^3 Box^3/H^2                 : log(x)/(3*x)
+  row  2  (aa')^3 Box^2                     : -3*log(x)/(2*x)
+  row  3  (aa')^3 H^2 Box                   : 25*log(x)/x - 3/(2*x)
+  row  4  (aa')^3 H^4                       : -30*lnaa/x - 44*log(x)/x - 26/x
+  row  5  (aa')^2(a^2+a'^2) Box^3/H^2       : -log(x)/(6*x)
+  row  6  (aa')^2(a^2+a'^2) Box^2           : 7*log(x)/(6*x) - 1/(6*x)
+  row  7  (aa')^2(a^2+a'^2) H^2 Box         : log(x)/(3*x) + 5/(6*x)
+  row  8  (aa')^2(a^2+a'^2) H^4             : -4*log(x)/x - 7/(2*x)
+  row  9  (aa')^2 H^2 Lap                   : lnaa*(9*log(x) + 20/x) + 4*log(x)/x - 14/x
+  row 10  (aa')^2 Lap Box                   : 8*log(x)/(3*x) + 1/(3*x)
+  row 11  (aa')^2 Lap Box^2/H^2             : log(x)/(3*x)
+  row 12  (aa')(a^2+a'^2) H^2 Lap           : 12*lnaa/x + 22*log(x)/(3*x) - 67/(6*x)
+  row 13  (aa')(a^2+a'^2) Lap Box           : -11*log(x)/(3*x) + 2/(3*x)
+  row 14  (aa') Lap^2                       : lnaa*(2*log(x) - 2/x) - log(x) + 16/(3*x)
+
+Printed finite part of (151), units H^4/(4pi)^4:
+  (aa')^3 Box^3/H^2                 : log(x)/(3*x)
+  (aa')^3 Box^2                     : -2*log(x)/(3*x) + 1/(3*x)

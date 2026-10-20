@@ -1,0 +1,26 @@
+T12 corrected inputs (ledger), D = 4 coefficients in units H^4/pi^4
+-- booking V5 (corrected)
+   alpha   {'p0': 0, 'p1': 0, 'p2': -3/80, 'inv': -3/32}
+   beta1   {'p0': 0, 'p1': 0, 'p2': 9/40, 'inv': 9/16}
+   beta2   {'p0': 0, 'p1': 0, 'p2': -3/40, 'inv': -3/16}
+   gamma1  {'p0': -72/5, 'p1': -93/10, 'p2': -69/80, 'inv': -27/16}
+   gamma2  {'p0': 54/5, 'p1': 147/20, 'p2': 51/40, 'inv': 3/16}
+   gamma3  {'p0': 0, 'p1': 0, 'p2': 0, 'inv': 3/16}
+   delta   {'p0': 0, 'p1': 0, 'p2': 0, 'inv': 1/32}
+   eps1    {'p0': 0, 'p1': 0, 'p2': -2/5, 'inv': -21/32}  + non-analytic {'lny': 9/32}
+   eps2    {'p0': 0, 'p1': 0, 'p2': -9/40, 'inv': 0}
+   eps3    {'p0': 0, 'p1': 0, 'p2': 1/10, 'inv': -1/16}
+   zeta    {'p0': 0, 'p1': 0, 'p2': 0, 'inv': 0}  + non-analytic {'lny': -1/32}
+-- booking V5b (cross-check)
+   alpha   {'p0': 0, 'p1': 0, 'p2': -3/80, 'inv': -3/32}
+   beta1   {'p0': 0, 'p1': 0, 'p2': 9/40, 'inv': 9/16}
+   beta2   {'p0': 0, 'p1': 0, 'p2': -3/40, 'inv': -3/16}
+   gamma1  {'p0': 168/5, 'p1': 27/10, 'p2': -309/80, 'inv': -27/16}
+   gamma2  {'p0': -66/5, 'p1': -93/20, 'p2': 51/40, 'inv': 3/16}
+   gamma3  {'p0': 0, 'p1': 0, 'p2': 0, 'inv': 3/16}
+   delta   {'p0': 0, 'p1': 0, 'p2': 0, 'inv': 1/32}
+   eps1    {'p0': 0, 'p1': 0, 'p2': 3/5, 'inv': 27/32}  + non-analytic {'lny': 9/32}
+   eps2    {'p0': 0, 'p1': 0, 'p2': -9/40, 'inv': 0}
+   eps3    {'p0': 0, 'p1': 0, 'p2': 1/10, 'inv': -1/16}
+   zeta    {'p0': 0, 'p1': 0, 'p2': 0, 'inv': 0}  + non-analytic {'lny': -1/32}
+NL114 corrected (T09-2): {3: -log(y/4)/(3*4**D*y), 2: (4*log(y/4)/(3*y) - 1/(3*y))/4**D, 1: -(4*log(y/4)/(3*y) - 2/(3*y))/4**D}

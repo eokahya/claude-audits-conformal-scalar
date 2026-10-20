@@ -1,0 +1,17 @@
+K2d. GMPW (115) at x != x' versus the audit closed form (T27 (5))
+
+(a) exact symbolic computation in (eta, eta', r)
+  [ok]   T1 = -2 kappa^2/(pi^4 aa' Dx^8) + kappa^2 H^2/(6 pi^4 Dx^6)
+  [ok]   T2 + T3 = -(13/6) kappa^2 H^2/(pi^4 Dx^6) - (15/2) kappa^2 H^2 Deta^2/(pi^4 Dx^8)
+  [ok]   mu drops out at x != x'
+  [ok]   GMPW (115) at x != x' equals the audit's corrected kernel exactly
+
+(b) Cartesian spot check at exact rational points (independent differentiation)
+   point with Dx^2 = 58/9       (spacelike): GMPW = -8108667/(452659840*pi**4), audit = -8108667/(452659840*pi**4)
+  [ok]   Cartesian evaluation agrees at the spacelike point
+   point with Dx^2 = 48479/44100 (spacelike): GMPW = -99389312863662780000/(5523503218257060481*pi**4), audit = -99389312863662780000/(5523503218257060481*pi**4)
+  [ok]   Cartesian evaluation agrees at the spacelike point
+   point with Dx^2 = -9581/3600 (timelike): GMPW = -472180181760000/(648186539946517*pi**4), audit = -472180181760000/(648186539946517*pi**4)
+  [ok]   Cartesian evaluation agrees at the timelike point
+
+K2d: ALL CHECKS PASSED

@@ -1,0 +1,46 @@
+== (a) operator identities (symbolic D) ==
+  power rule a^-n Box a^n = Box - 2nH a^-1 d0 - n(n+D-1)H^2 (symbolic n): True
+  a^s Box a^-s = Box + (D-2)H a^-1 d0 + D(D-2)H^2/4: True
+  a^s (Box - xi R) a^-s = a^-2 d^2, xi R = D*H**2*(D - 2)/4 : True
+  Box^dagger = a^D Box a^-D: True
+
+== (b) literal vertices of the printed Lagrangians (flat measure) ==
+  V[P1] = a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2)   | symmetric kernel: True
+  V[P2] = H^2 a^2 Box: 1, H^3 a d0: D - 2   | symmetric kernel: True
+  V[P3] = H^4 a^2: 1   | symmetric kernel: True
+  V[P4] = H^2 Lap: 1   | symmetric kernel: True
+  V[P1] == B (132): True
+  V[P1] == A (94) (a^2 Box^2 only): False
+  V[P2] == A (95) = B (133) (H^2 a^2 Box only): False
+  V[P2] - H^2 a^2 Box = H^3 a d0: D - 2
+  printed A (94) symmetric: False | printed A (95) = B (133) symmetric: False
+
+== (c) rescaled images a^(D/2+1) Box^n (a^(1-D/2) .) = vertices of the varphi-invariants for phi~ ==
+  n=0: H^4 a^2: 1   | symmetric: True
+  n=1: H^2 a^2 Box: 1, H^4 a^2: D*(D - 2)/4, H^3 a d0: D - 2   | symmetric: True
+  n=2: a^2 Box^2: 1, H^2 a^2 Box: -(D - 4)*(D - 2)/2, H^4 a^2: D**2*(D - 2)**2/16, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**3/2   | symmetric: True
+  n=2 image == T09 (116) at n = 1-D/2 (times a^(D/2+1)): True
+  KW07 (I.130) a^D Box^2 symmetric: True
+  frame map: a^(-s) [a^D Box^2] a^(-s) == a^(s+2) Box^2 a^(-s) (T01 M~^2 = (aa')^(-s) M^2): True
+
+== (d) basis change and non-invariance of the printed P1 ==
+  V[I1] = V[P1] - (D-2)^2/2 V[P2] + D^2(D-2)^2/16 V[P3] + D(D-2) V[P4]: True
+  V[I2] = V[P2] + D(D-2)/4 V[P3]: True
+  V[P1] on {V[I1], V[I2], V[I3], H^2 Lap}: [1, (D - 2)**2/2, -D*(D - 2)**2*(3*D - 4)/16, -D*(D - 2)] -> H^2 Lap component -D(D-2): True
+  coefficient map: I1 = c1, I2 = (D**2*c1 - 4*D*c1 + 4*c1 + 2*c2)/2, I3 = -(3*D**4*c1 - 16*D**3*c1 + 28*D**2*c1 + 4*D**2*c2 - 16*D*c1 - 8*D*c2 - 16*c3)/16, N3 = -D**2*c1 + 2*D*c1 + c4
+
+== (e) symmetric kernels in span(S1..S9) ==
+  dimension: 6  free: [k3, k4, k5, k6, k8, k9]
+   k1 = k5/(2*(D - 2))
+   k2 = (D*k5 - 2*k5 + 2*k6)/(2*(D - 2))
+   k7 = k9/D
+  k5 = 2(D-2)k1, k6 = (D-2)(k2-(D-2)k1), k9 = D k7 hold on the solution space: True
+  the three relations are independent and the symmetric space has 9 - 3 = 6 dimensions: True
+  numerical D = 4, 5, 6: dimension [6, 6, 6]
+
+== (f) consequence numbers from PRINTED values (hand-offs; not established by T10) ==
+  C (35)-(36): Res_{D=4}[d2 - (D-2) d1] = -64/9 -> required residue of the H^3 a d0 coefficient d6 = 2 x = -128/9
+  B (166)-(167) first form (incl. pi cot pole): Res[d2 - (D-2) d1] = -245/36 -> d6 residue -245/18
+  B (166)-(167) second printed form (no pi cot pole):  Res[d2 - (D-2) d1] = 331/36 -> d6 residue 331/18
+  A: c2-independent combination X6 - 2 X2 (units i k^2/16 pi^2):  X2 = +d2 (sign of A's tables): 1/20 | X2 = -d2 (sign printed in A (123)): 2/5
+

@@ -1,0 +1,79 @@
+====================================================================================================
+G05 part (b): kinetic-sector local terms (4-point, 3-point constant parts, 3-point logarithms)
+====================================================================================================
+  A Q_u    = D*(D - 1)/4                                   (check D=12,13: True)
+  A Q_e    = -D*(D - 5)/4                                  (check D=12,13: True)
+  A <h^2>  = -4*(D - 1)/(D - 3)                            (check D=12,13: True)
+  A <h.h>  = (D - 1)*(D**2 - 3*D - 2)/(D - 3)              (check D=12,13: True)
+  B Q_u    = -(D - 1)/2                                    (check D=12,13: True)
+  B Q_e    = -(D - 3)/2                                    (check D=12,13: True)
+  B <h^2>  = 0                                             (check D=12,13: True)
+  B <h.h>  = 2*(D - 1)                                     (check D=12,13: True)
+  C Q_u    = -3/2                                          (check D=12,13: True)
+  C Q_e    = -1/2                                          (check D=12,13: True)
+  C <h^2>  = 8/((D - 3)*(D - 2))                           (check D=12,13: True)
+  C <h.h>  = 2*(D**2 - 5*D + 8)/((D - 3)*(D - 2))          (check D=12,13: True)
+
+[b1] <Q^{mu nu}> = Q_e etabar^{mu nu} + Q_u delta^mu_0 delta^nu_0 with
+  Q_u = -D*k*(D**3*Pc - 2*D**3*l_a - 6*D**2*Pc + 12*D**2*l_a + 11*D*Pc - 22*D*l_a - 2*D - 6*Pc + 12*l_a + 8)/(4*(D - 3)*(D - 2))
+  Q_e = k*(D**3*Pc - 2*D**3*l_a - 8*D**2*Pc + 16*D**2*l_a + 15*D*Pc - 30*D*l_a + 2*D - 8)/(4*(D - 3))
+  trace checks vs B (52) lines 1-2 (non-A parts at D=4, units k = H^2/(8 pi^2)): 2 (printed: 2 = H^2/4pi^2 / k) -1 (printed: -1)
+
+[b1] kinetic 4-point kernel (units i kappa^2):
+  derived == T13 (B.57') exactly in D: True
+  non-log part, units i kappa^2 k/H^2 = i kappa^2 k': {'S2': 'D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3)*(D - 2))', 'S4': '-(D**3*Pc - 5*D**2*Pc - D**2 + 6*D*Pc + 5*D - 4)/((D - 3)*(D - 2))', 'S6': 'D*(D**3*Pc - 6*D**2*Pc + 2*D**2 + 11*D*Pc - 10*D - 6*Pc + 14)/(4*(D - 3))'}
+  coefficient of l_a = ln a (left multiplication): {'S2': '-D*(D - 1)/2', 'S4': '2*D', 'S6': '-D*(D - 2)*(D - 1)/2'}
+  printed (57): Pc/const parts {'S2': 'D*Pc*(D - 5)/4', 'S6': '(2*D*Pc - 4*Pc - 1)/2', 'S4': '-D*Pc*(D - 5)/4'} ; ln(aa') parts {'S2': -1/4, 'S6': -1/2, 'S4': -1/2}
+     S2: derived D*(D**3*Pc - 6*D**2*Pc + 11*D*Pc - 2*D - 6*Pc + 8)/(4*(D - 3)*(D - 2)) printed D*Pc*(D - 5)/4
+     S6: derived D*(D**3*Pc - 6*D**2*Pc + 2*D**2 + 11*D*Pc - 10*D - 6*Pc + 14)/(4*(D - 3)) printed (2*D*Pc - 4*Pc - 1)/2
+     S4: derived -(D**3*Pc - 5*D**2*Pc - D**2 + 6*D*Pc + 5*D - 4)/((D - 3)*(D - 2)) printed -D*Pc*(D - 5)/4
+     S3: derived 0                                        printed 0
+  ln(aa') coefficients at D=4 (derived, as coefficient of ln(aa') = 2 l_a): {'S2': '-3', 'S6': '-6', 'S3': '0', 'S4': '4'}  printed (57): {'S2': -1/4, 'S6': -1/2, 'S4': -1/2}
+  derived 4-point kernel symmetric (K^T = K) exactly in D: True
+
+[b2] 3-point kinetic terms with the constant coincident parts A_c, B_c, C_c (units i kappa^2):
+  inner-delta local part == T14 (3) i kappa^2 k {X d0^2 + Lap/(D-2)}: True
+  inner-delta local part in S basis (units i kappa^2 k'): {'S2': '-(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2', 'S4': '(D**3*Pc - 6*D**2*Pc + D**2 + 11*D*Pc - 4*D - 6*Pc + 5)/((D - 3)**2*(D - 2))', 'S6': '-(D - 2)*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2'}
+  printed (67) (units i kappa^2 k', a^{D/2} -> a^2): {'S2': '-(D*Pc + 2*D - Pc - 6)/(D - 3)', 'S6': '-(D**2*Pc - 3*D*Pc + 4*D + 2*Pc - 12)/(D - 3)', 'S3': '(3*D**3*Pc - 17*D**2*Pc + 30*D*Pc + 16*D - 16*Pc - 48)/(4*(D - 3))', 'S4': '(2*D*Pc + 5*D - 2*Pc - 15)/(2*(D - 3))'}
+     S2: derived -(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2     printed -(D*Pc + 2*D - Pc - 6)/(D - 3)                Res(derived-printed)/(units k') = 0
+     S6: derived -(D - 2)*(D**2*Pc - 4*D*Pc + 3*Pc + 2)/(D - 3)**2 printed -(D**2*Pc - 3*D*Pc + 4*D + 2*Pc - 12)/(D - 3) Res(derived-printed)/(units k') = 0
+     S3: derived 0                                             printed (3*D**3*Pc - 17*D**2*Pc + 30*D*Pc + 16*D - 16*Pc - 48)/(4*(D - 3)) Res(derived-printed)/(units k') = -12
+     S4: derived (D**3*Pc - 6*D**2*Pc + D**2 + 11*D*Pc - 4*D - 6*Pc + 5)/((D - 3)**2*(D - 2)) printed (2*D*Pc + 5*D - 2*Pc - 15)/(2*(D - 3))        Res(derived-printed)/(units k') = 0
+  canonical local part == T14 (7) i kappa^2 k {X(d0^2+Lap) + [4/(D-2) - 2 Pc] Lap}: True
+  canonical nonlocal remainder (coefficients of d0^m Lap^n G): {(0, 2): '2*k*(D**3*Pc - 9*D**2*Pc - 2*D**2 + 26*D*Pc + 11*D - 24*Pc - 16)/((D - 3)**2*(D - 2))'}
+    (T14 (7): -kappa^2 k [(C_A-3) Pc + 4/(D-2) + 2/(D-3)^2] Lap^2 G, i.e. O(D-4)): 0
+
+[b3] 3-point logarithm terms 1-4 with i Delta_A -> k ln(aa') (units i kappa^2):
+  derived local part == T15 (1) i kappa^2 k {L[C_A d^2 - 4 Lap/(D-3)] + C_A H^2 a^2} exactly in D: True
+  derived local part symmetric: True
+  non-log part (units i kappa^2 k'): {'S6': '-2*(D - 1)/(D - 3)'}
+  ln(aa') = 2 l_a coefficients: {'S2': '(D - 1)/(D - 3)', 'S4': '-4/(D - 3)', 'S6': '(D - 2)*(D - 1)/(D - 3)'}
+  nonlocal remainder: {(0, 2): '-2*k*(D - 4)*(l_a + l_ap)/(D - 3)', (1, 1): '2*H*k*(a - ap)/(D - 3)'}
+  printed (72) local ln(aa') coefficients (units i kappa^2 k', D=4): {'S2': 3, 'S6': 6, 'S3': -6, 'S4': -1} ; derived at D=4: {'S2': '3', 'S6': '6', 'S3': '0', 'S4': '-4'} + non-log {'S6': '-6'}
+
+[b4] Ward identity: constant graviton field <h_ab h_cd> = c T^I_abcd (constant metric):
+  T^A: Sigma/c = [(D - 4)*(D + 1)/(D - 3)] |p|^2 + [-(D - 4)*(D - 1)*(D + 1)/(4*(D - 3))] p^2 + [-2*(D - 4)/(D - 3)] |p|^4/p^2   (fit check: True)
+  T^B: Sigma/c = [-D - 2] |p|^2 + [(D - 1)/2] p^2 + [4] |p|^4/p^2   (fit check: True)
+  T^C: Sigma/c = [2*(D - 1)/(D - 3)] |p|^2 + [-(D + 1)/(2*(D - 3))] p^2 + [-2*(D - 2)/(D - 3)] |p|^4/p^2   (fit check: True)
+  (A) expected  Sigma_A/c = (D-4)/(D-3) [(D+1)|p|^2 - (D-1)(D+1)p^2/4 - 2|p|^4/p^2]: True True True
+  explicit (4-point + 3-point canonical) local terms vs Ward identity, per channel and constant c:
+    T^A: explicit == Ward: True ; total local = {(2, 0): 'c*(D - 4)*(D - 1)*(D + 1)/(4*(D - 3))', (0, 1): '-c*(D - 5)*(D - 4)*(D + 1)/(4*(D - 3))'}
+    T^B: explicit == Ward: True ; total local = {(2, 0): '-c*(D - 1)/2', (0, 1): '-c*(D + 5)/2'}
+    T^C: explicit == Ward: True ; total local = {(2, 0): 'c*(D + 1)/(2*(D - 3))', (0, 1): 'c*(3*D - 5)/(2*(D - 3))'}
+
+[b5] Total local ln(aa') content of the kinetic sector:
+  4-point kernel = constant part + log part: True
+  4-point(ln a part) + 3-point log local == -(D-4)(D+1)/(4(D-3)) k{(D-1)[L d^2 + H^2 a^2] - 4 L Lap}: True
+  at D = 4: non-log {'S6': '0'} ; ln(aa') coefficients {'S2': '0', 'S4': '0', 'S6': '0'}
+  => no local ln(aa') term (and no tied H^2 a^2 term) survives at D = 4 in the kinetic sector.
+  printed (57) + (72) ln(aa') coefficients, units i kappa^2 k' = i kappa^2/(8 pi^2): {'S2': 11/4, 'S6': 11/2, 'S3': -6, 'S4': -3/2}
+  printed B (152) line: (11/4, 11/2, -6, -3/2) with prefactor i kappa^2/(4 pi)^2 = half of the inputs' unit.
+
+[b6] Pole bookkeeping of the constant parts (A_c pole):
+  4-point (non-log) + 3-point canonical constant-part local, units i kappa^2 k':
+     S2: (D**5*Pc - 9*D**4*Pc + 25*D**3*Pc - 2*D**3 - 15*D**2*Pc + 14*D**2 - 26*D*Pc - 32*D + 24*Pc + 16)/(4*(D - 3)**2*(D - 2)) residue 0
+     S4: -(D**4*Pc - 8*D**3*Pc - D**3 + 17*D**2*Pc + 4*D**2 + 2*D*Pc + D - 24*Pc - 16)/((D - 3)**2*(D - 2)) residue 0
+     S6: (D**5*Pc - 9*D**4*Pc + 25*D**3*Pc - 2*D**3 - 15*D**2*Pc + 14*D**2 - 26*D*Pc - 32*D + 24*Pc + 16)/(4*(D - 3)**2) residue 0
+  => the A_c (pi cot) poles cancel between the 4-point and the 3-point constant parts (Ward identity).
+
+runtime 4.5 s

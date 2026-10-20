@@ -1,0 +1,10 @@
+== (a) KW07-frame kernel with a^{D-2} -> 1 == T13 kernel (53') ==
+   True
+== (b) prior-audit exact-D form (t5-exactD) reproduced from the KW07-frame kernel ==
+   True
+== (c) term-by-term removal of a^{D-2} from (t5-exactD) versus (57') ==
+  naive removal (mass term D(D-1)^2/4 H^2 a^2) == (57'): False
+  with the mass term D(D-1)/4 H^2 a^2 instead == (57'): True
+  d^mu(a^w ln a d_mu delta) == (1/2) ln(aa') d^mu(a^w d_mu delta) + (w+1)/2 H^2 a^{w+2} delta: True
+== (d) (57') versus the KW07 printed (I.44) ==
+  (57') == -[(I.44) printed: a^D Box -> d^2, a^{D-2} lap -> lap, -2,+2 -> 0, 9H^2a^D -> 3H^2a^2] (to O(eps^0)): True

@@ -1,0 +1,47 @@
+== (1) derived rows (printed inputs, ten operators) and derived totals ==
+  alpha   symmetric: True
+  beta2   symmetric: True
+  gamma1  symmetric: True
+  gamma2  symmetric: True
+  gamma3  symmetric: True
+  delta   symmetric: True
+  eps1    symmetric: True
+  eps2    symmetric: True
+  eps3    symmetric: True
+  derived totals (all eight columns) symmetric: True
+  derived totals without the H^3 a d0 column symmetric: False
+== (2) printed rows and totals of Tables III-V (no H^3 a d0 column) ==
+  printed alpha   row symmetric: False
+  printed beta2   row symmetric: False
+  printed gamma1  row symmetric: False
+  printed gamma2  row symmetric: False
+  printed delta   row symmetric: False
+  printed eps1    row symmetric: False
+  printed eps2    row symmetric: True
+  printed totals symmetric: False
+  printed alpha row + derived H^3 a d0 entry symmetric: True
+  printed gamma2 row + derived (folded) H^3 a d0 entry 2-D symmetric: True
+  printed (151) local part symmetric: False
+== (3) printed (57), (67) with a^{D/2} -> a^2 ==
+  (57) pole part symmetric: False ; finite constants {'H3d': -1/2} symmetric at D=4: False
+  (67) pole part symmetric: True ; finite constants {'HB': -2, 'H3d': -4, 'H4': 4, 'L': 5/2} symmetric at D=4: True
+  (57)+(67) pole part symmetric: False
+== (4) counterterm vertices ==
+  (132) a^2 Box^2 + (D-2) H^2 a^2 Box + 2(D-2) H a d0 Box : True
+  (133) H^2 a^2 Box                                       : False
+  (134) H^4 a^2 ; (136) H^2 Lap                           : True True
+  literal vertex of Delta L2 of (131): H^2 d^mu d_mu = cHB H^2 a^2 Box + cH3 H^3 a d0 with [{cH3: D - 2, cHB: 1}] ; symmetric: True
+== (5) sequential pass: corrected inputs ==
+  corrected alpha   row symmetric: True
+  corrected beta2   row symmetric: True
+  corrected gamma1  row symmetric: True
+  corrected gamma2  row symmetric: True
+  corrected gamma3  row symmetric: True
+  corrected delta   row symmetric: True
+  corrected eps1    row symmetric: True
+  corrected eps2    row symmetric: True
+  corrected eps3    row symmetric: True
+  corrected totals symmetric: True
+  4pt       non-log share symmetric: True ; ln(aa') operator symmetric: True
+  addition  non-log share symmetric: True ; ln(aa') operator symmetric: none
+  log3pt    non-log share symmetric: True ; ln(aa') operator symmetric: True

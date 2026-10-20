@@ -1,0 +1,11 @@
+Check 7(a): (175) vs (32)
+  (175) - (32 first form) = 0
+  (aa')^(D/2-1) F(y) - (175) = 0
+Check 7(b): Euclidean flux normalization of (175)
+  -dG/dr * Omega_{D-1} r^{D-1} = 1
+Check 7(c): (179) vs T^A + T^B + T^C, and the short-distance limit
+  D = D : components with T^A+T^B+T^C != (179) tensor: 0
+  D = 4 : components with T^A+T^B+T^C != (179) tensor: 0
+  D = 5 : components with T^A+T^B+T^C != (179) tensor: 0
+  D = 6 : components with T^A+T^B+T^C != (179) tensor: 0
+  leading term of A(y) / (175) = (a*aprime)**(1 - D/2)

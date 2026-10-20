@@ -1,0 +1,125 @@
+(b1) engine validation against the ledger closed forms (exact, all orders in H)
+  [True] A Table IV corrected (T12 V5): Psi = 0
+  [True] B Table VI corrected R (T24 (2)): Psi = -384*(5*u + y - 10)/y**4
+  [True] B Table VI corrected canonical (T24 (4)): Psi = -384*(5*u + y - 10)/y**4
+  [True] B Table X corrected canonical (T26 (2)): Psi = -1536*(y + 4)/y**4
+  [True] B Table X corrected R3 (T26 (3)): Psi = -1536*(y + 4)/y**4
+  [True] B Table X corrected R2 (T26 (4)): Psi = -1536*(y + 4)/y**4
+
+(b2) H^0 (flat) part of each table.  Psi_lead = A/y^4 + (Deta-dependent part) + ln(H)-part;
+     flat truth: A = 0 (CC-CC, KK), A = -6144 (cross, units kappa kappa~ H^4/(4pi)^4).
+  A Table IV printed:
+      most singular order eps^-3; A = 0; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 0; naive row sum = 0
+      rows reaching H^0: [('R1', -27648/5, 0), ('R5', 27648/5, 0)]
+  A Table IV corrected (T12 V5):
+      most singular order eps^None; A = 0; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 0; naive row sum = 0
+      rows reaching H^0: [('R1', -27648/5, 0), ('R5', 27648/5, 0)]
+  B Table VI printed, row 11 literal (H^2 Lap Box^2):
+      most singular order eps^-3; A = 0; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 0; naive row sum = 0; rows with extra H power (vanish as H->0): [('R11', 4)]
+      rows reaching H^0: [('R1', -1024, 0), ('R5', 1024, 0)]
+  B Table VI printed, row 11 read Lap Box^2/H^2 (T24-5):
+      most singular order eps^-4; A = -1280; Deta-dependent part = -2048*w/Y**5; ln H part = 0; A/(-3072) = 5/12; naive row sum = 0
+      rows reaching H^0: [('R1', -1024, 0), ('R5', 1024, 0), ('R11', -1280, -2048*w/Y**5)]
+  B Table VI corrected R (T24 (2)):
+      most singular order eps^-3; A = 0; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 0; naive row sum = 0
+      rows reaching H^0: [('R1', -1024, 0), ('R5', 1024, 0), ('R11', -1280, -2048*w/Y**5), ('Rnew', 1280, 2048*w/Y**5)]
+  B Table VI corrected canonical (T24 (4)):
+      most singular order eps^-3; A = 0; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 0; naive row sum = 0
+      rows reaching H^0: [('c1', 3840, 0), ('c5', -3840, 0)]
+  B Table X printed (row 1 = 2 ln x/x):
+      most singular order eps^-4; A = -12288; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 4; naive row sum = 4
+      rows reaching H^0: [('R1', -6144, 0), ('R5', -6144, 0)]
+  C Table III v3 = B Table X with row 1 = 0 (Erratum item 3):
+      most singular order eps^-4; A = -6144; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 2; naive row sum = 2
+      rows reaching H^0: [('R5', -6144, 0)]
+  V0 (T26-1: B printed inputs, re-assembled):
+      most singular order eps^-4; A = -6144; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 2; naive row sum = 2
+      rows reaching H^0: [('R5', -6144, 0)]
+  B Table X corrected canonical (T26 (2)):
+      most singular order eps^-4; A = -6144; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 2; naive row sum = 2
+      rows reaching H^0: [('c1', -6144, 0)]
+  B Table X corrected R3 (T26 (3)):
+      most singular order eps^-4; A = -6144; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 2; naive row sum = 2
+      rows reaching H^0: [('a1', -6144, 0)]
+  B Table X corrected R2 (T26 (4)):
+      most singular order eps^-4; A = -6144; Deta-dependent part = 0; ln H part = 0; A/(-3072) = 2; naive row sum = 49/12
+      rows reaching H^0: [('a0', 0, 0, ('eps^-5 part', {-5: 20480/Y**5})), ('a1', -13824, 0), ('s0', 0, -10240*w/Y**5, ('eps^-5 part', {-5: -20480/Y**5})), ('s1', 1280, 0), ('l1', -1280, -2048*w/Y**5), ('m1', 7680, 12288*w/Y**5)]
+
+     verdicts (H^0 kernel finite, H-independent, Lorentz invariant, and equal to the flat truth
+     in the table's own unit; the cross normalization is examined in (b3)):
+      A Table IV printed: matches flat truth (own unit) = True
+  [True] A Table IV printed: verdict as expected (True)
+      A Table IV corrected (T12 V5): matches flat truth (own unit) = True
+  [True] A Table IV corrected (T12 V5): verdict as expected (True)
+      B Table VI printed, row 11 literal (H^2 Lap Box^2): matches flat truth (own unit) = True
+  [True] B Table VI printed, row 11 literal (H^2 Lap Box^2): verdict as expected (True)
+      B Table VI printed, row 11 read Lap Box^2/H^2 (T24-5): matches flat truth (own unit) = False
+  [True] B Table VI printed, row 11 read Lap Box^2/H^2 (T24-5): verdict as expected (False)
+      B Table VI corrected R (T24 (2)): matches flat truth (own unit) = True
+  [True] B Table VI corrected R (T24 (2)): verdict as expected (True)
+      B Table VI corrected canonical (T24 (4)): matches flat truth (own unit) = True
+  [True] B Table VI corrected canonical (T24 (4)): verdict as expected (True)
+      B Table X printed (row 1 = 2 ln x/x): matches flat truth (own unit) = False
+  [True] B Table X printed (row 1 = 2 ln x/x): verdict as expected (False)
+      C Table III v3 = B Table X with row 1 = 0 (Erratum item 3): matches flat truth (own unit) = True
+  [True] C Table III v3 = B Table X with row 1 = 0 (Erratum item 3): verdict as expected (True)
+      V0 (T26-1: B printed inputs, re-assembled): matches flat truth (own unit) = True
+  [True] V0 (T26-1: B printed inputs, re-assembled): verdict as expected (True)
+      B Table X corrected canonical (T26 (2)): matches flat truth (own unit) = True
+  [True] B Table X corrected canonical (T26 (2)): verdict as expected (True)
+      B Table X corrected R3 (T26 (3)): matches flat truth (own unit) = True
+  [True] B Table X corrected R3 (T26 (3)): verdict as expected (True)
+      B Table X corrected R2 (T26 (4)): matches flat truth (own unit) = True
+  [True] B Table X corrected R2 (T26 (4)): verdict as expected (True)
+  [True] B Table VI printed (T24-5 reading): H^0 part is Lorentz violating (Deta-dependent)
+  [True] B Table X printed: H^0 kernel is exactly twice the flat cross kernel (in its own unit)
+  [True] corrected R2: naive leading-row sum (49/12) differs from the invariant A/(-3072) = 2
+
+(b3) cross normalization: ratio = weight x A_table / ((kappa kappa~/kappa^2) x (-6144)), D = 4
+  B Table X printed (row 1 = 2 ln x/x)  (A = -12288):
+      weight kappa~^2   (printed B Table X header; C 2017 Table III header): ratio = 1/6
+      weight kappa kappa~ (T18-1; C v3 / Erratum item 3): ratio = 2
+      weight (8(D-1)/(D-2))^2 kappa~^2 = kappa^2  (B (165), (174) literal): ratio = 24
+      weight (8(D-1)/(D-2))^2 kappa^2  (B (165) common-unit reading, T27-1): ratio = 3456
+  C Table III v3 = B Table X with row 1 = 0 (Erratum item 3)  (A = -6144):
+      weight kappa~^2   (printed B Table X header; C 2017 Table III header): ratio = 1/12
+      weight kappa kappa~ (T18-1; C v3 / Erratum item 3): ratio = 1
+      weight (8(D-1)/(D-2))^2 kappa~^2 = kappa^2  (B (165), (174) literal): ratio = 12
+      weight (8(D-1)/(D-2))^2 kappa^2  (B (165) common-unit reading, T27-1): ratio = 1728
+  V0 (T26-1: B printed inputs, re-assembled)  (A = -6144):
+      weight kappa~^2   (printed B Table X header; C 2017 Table III header): ratio = 1/12
+      weight kappa kappa~ (T18-1; C v3 / Erratum item 3): ratio = 1
+      weight (8(D-1)/(D-2))^2 kappa~^2 = kappa^2  (B (165), (174) literal): ratio = 12
+      weight (8(D-1)/(D-2))^2 kappa^2  (B (165) common-unit reading, T27-1): ratio = 1728
+  B Table X corrected canonical (T26 (2))  (A = -6144):
+      weight kappa~^2   (printed B Table X header; C 2017 Table III header): ratio = 1/12
+      weight kappa kappa~ (T18-1; C v3 / Erratum item 3): ratio = 1
+      weight (8(D-1)/(D-2))^2 kappa~^2 = kappa^2  (B (165), (174) literal): ratio = 12
+      weight (8(D-1)/(D-2))^2 kappa^2  (B (165) common-unit reading, T27-1): ratio = 1728
+  B Table X corrected R2 (T26 (4))  (A = -6144):
+      weight kappa~^2   (printed B Table X header; C 2017 Table III header): ratio = 1/12
+      weight kappa kappa~ (T18-1; C v3 / Erratum item 3): ratio = 1
+      weight (8(D-1)/(D-2))^2 kappa~^2 = kappa^2  (B (165), (174) literal): ratio = 12
+      weight (8(D-1)/(D-2))^2 kappa^2  (B (165) common-unit reading, T27-1): ratio = 1728
+  [True] B Table X printed as printed in (159) (kappa~^2 header): 1/6 of the flat truth
+  [True] B Table X printed as used in (165)/(174) (x(8(D-1)/(D-2))^2): 24 times the flat truth
+  [True] C Table III v3 with the Erratum weight kappa kappa~: ratio exactly 1 (sign +)
+  [True] C Table III with the 2017 weight kappa~^2: 1/12 of the flat truth
+  [True] corrected Table X (canonical and R2) with kappa kappa~: ratio exactly 1 (sign +)
+  [True] no weight other than kappa kappa~ gives ratio 1 for a table with A = -6144
+
+(b4) a^2 Box^2 delta divergence: d1 = H^{D-4}/(4pi)^{D/2} Gamma(D/2)/((D-4)(D-3)) x b1
+  A (124), CC-CC (sign convention -i kappa^2 a^2 d1): printed 0; flat 0
+  [True] A (124), CC-CC (sign convention -i kappa^2 a^2 d1) agrees with the flat value
+  B (153), KK: printed 0; flat 0
+  [True] B (153), KK agrees with the flat value
+  B (160), cross: printed [residue, finite, gamma] = [-1/36, 1/54, 1/72]; flat = [-1/3, 5/18, 1/6]; residue ratio printed/flat = 1/12
+      exact-D ratio printed/flat = (D - 2)/(8*(D - 1)) = kappa~/kappa
+  [True] B (160), cross: printed/flat = (D-2)/(8(D-1)) exactly in D (kappa~^2 used instead of kappa kappa~)
+  B (166), total = A + KK + cross: printed [residue, finite, gamma] = [-1/36, 1/54, 1/72]; flat = [-1/3, 5/18, 1/6]; residue ratio printed/flat = 1/12
+      exact-D ratio printed/flat = (D - 2)/(8*(D - 1)) = kappa~/kappa
+  [True] B (166), total = A + KK + cross: printed/flat = (D-2)/(8(D-1)) exactly in D (kappa~^2 used instead of kappa kappa~)
+  C (35) = E (1), total (Laurent form as printed): printed [residue, finite, gamma] = [-1/3, 5/18, 1/6]; flat = [-1/3, 5/18, 1/6]; residue ratio printed/flat = 1
+  [True] C (35) = E (1), total (Laurent form as printed): equals the flat d1 through O(1) (residue, finite part, gamma)
+
+ALL CHECKS PASSED

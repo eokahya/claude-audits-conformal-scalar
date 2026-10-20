@@ -1,0 +1,26 @@
+Check 8(a): row sums vs printed Totals
+  III_H4a2       (Table III p. 21): row sum - Total = (15*D**5 - 104*D**4 + 284*D**3 - 320*D**2 - 32*D + 160)/(8*(D - 1))   [at D=4: 76]
+  IV_a2Box2      (Table IV p. 22): row sum - Total = 0   [at D=4: 0]
+  IV_H2a2Box     (Table IV p. 22): row sum - Total = 0   [at D=4: 0]
+  V_H2Lap        (Table V p. 22): row sum - Total = (D - 4)*(D**2 - 7*D + 4)/(4*(D - 1))   [at D=4: 0]
+  V_Had0Box      (Table V p. 22): row sum - Total = 0   [at D=4: 0]
+  V_LapBox       (Table V p. 22): row sum - Total = 0   [at D=4: 0]
+  V_Hainv_Lapd0  (Table V p. 22): row sum - Total = 0   [at D=4: 0]
+  VII_H4a2       (Table VII p. 25): row sum - Total = D**2*(D**2 + 2)/(D - 2)   [at D=4: 144]
+  VIII_a2Box2    (Table VIII p. 25): row sum - Total = 0   [at D=4: 0]
+  VIII_H2a2Box   (Table VIII p. 25): row sum - Total = -4*(D**3 - 4*D**2 - 24*D + 84)/(D - 2)   [at D=4: 24]
+  IX_H2Lap       (Table IX p. 25): row sum - Total = D*(D - 4)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(2*(D - 3)*(D - 2)*(D - 1))   [at D=4: 0]
+  IX_Had0Box     (Table IX p. 25): row sum - Total = 0   [at D=4: 0]
+Check 8(b): (160)-(164) vs G (kt/k)^2 x Total
+  d1X - G (kt/k)^2 Total = 0
+  d2X - G (kt/k)^2 Total = 0
+  d3X - G (kt/k)^2 Total = 0
+  d4X - G (kt/k)^2 Total = -(D - 2)**3*(D**2 - 4*D + 2)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)*gamma(D/2)/(128*(D - 4)*(D - 3)**2*(D - 1)**3)
+  d5X - G (kt/k)^2 Total = 0
+  (163) printed bracket / bracket from Table IX = (D - 3)*(D - 1)
+Check 8(c): alpha row of Tables III-V against the kinematics of (149)
+  IV_H2a2Box  alpha: printed D*(D - 4)/(2*(D - 1)) ; from (149) D*(D - 4)/(2*(D - 1)) ; equal: True
+  III_H4a2    alpha: printed -D**3*(D - 2)/(16*(D - 1)) ; from (149) -D**3*(D - 2)/(16*(D - 1)) ; equal: True
+  V_H2Lap     alpha: printed D/(D - 1) ; from (149) -D**2/(D - 1) ; equal: False
+  V_Had0Box   alpha: printed -2*D/(D - 1) ; from (149) -2*D/(D - 1) ; equal: True
+  (H^3 a d0 is not tabulated; (149) predicts D*(D - 2)**2/(2*(D - 1)) ; the printed (151) shows -D(D-2)/(D-1))

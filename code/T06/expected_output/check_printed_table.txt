@@ -1,0 +1,39 @@
+  [primes restored=False, beta1<->beta2=False] p=-83/100, q=29/100, D=4: rel.diff = 1.010
+  [primes restored=False, beta1<->beta2=False] p=-83/100, q=29/100, D=5: rel.diff = 12.68
+  [primes restored=False, beta1<->beta2=False] p=-83/100, q=29/100, D=437/100: rel.diff = 6612
+  [primes restored=False, beta1<->beta2=False] p=31/17, q=-45/23, D=4: rel.diff = 6.242
+  [primes restored=False, beta1<->beta2=False] p=31/17, q=-45/23, D=5: rel.diff = 358.8
+  [primes restored=False, beta1<->beta2=False] p=31/17, q=-45/23, D=437/100: rel.diff = 2452
+primes restored=False, beta1<->beta2=False:  FAIL
+
+  [primes restored=False, beta1<->beta2=True ] p=-83/100, q=29/100, D=4: rel.diff = 1.028
+  [primes restored=False, beta1<->beta2=True ] p=-83/100, q=29/100, D=5: rel.diff = 14.05
+  [primes restored=False, beta1<->beta2=True ] p=-83/100, q=29/100, D=437/100: rel.diff = 6825
+  [primes restored=False, beta1<->beta2=True ] p=31/17, q=-45/23, D=4: rel.diff = 5.956
+  [primes restored=False, beta1<->beta2=True ] p=31/17, q=-45/23, D=5: rel.diff = 403.7
+  [primes restored=False, beta1<->beta2=True ] p=31/17, q=-45/23, D=437/100: rel.diff = 2659
+primes restored=False, beta1<->beta2=True :  FAIL
+
+  [primes restored=True , beta1<->beta2=False] p=-83/100, q=29/100, D=4: rel.diff = 0.01736
+  [primes restored=True , beta1<->beta2=False] p=-83/100, q=29/100, D=5: rel.diff = 1.364
+  [primes restored=True , beta1<->beta2=False] p=-83/100, q=29/100, D=437/100: rel.diff = 213.4
+  [primes restored=True , beta1<->beta2=False] p=31/17, q=-45/23, D=4: rel.diff = 0.2865
+  [primes restored=True , beta1<->beta2=False] p=31/17, q=-45/23, D=5: rel.diff = 44.86
+  [primes restored=True , beta1<->beta2=False] p=31/17, q=-45/23, D=437/100: rel.diff = 206.8
+primes restored=True , beta1<->beta2=False:  FAIL
+
+  [primes restored=True , beta1<->beta2=True ] p=-83/100, q=29/100, D=4: rel.diff = 0
+  [primes restored=True , beta1<->beta2=True ] p=-83/100, q=29/100, D=5: rel.diff = 0
+  [primes restored=True , beta1<->beta2=True ] p=-83/100, q=29/100, D=437/100: rel.diff = 1.216E-29
+  [primes restored=True , beta1<->beta2=True ] p=31/17, q=-45/23, D=4: rel.diff = 3.573E-31
+  [primes restored=True , beta1<->beta2=True ] p=31/17, q=-45/23, D=5: rel.diff = 5.833E-29
+  [primes restored=True , beta1<->beta2=True ] p=31/17, q=-45/23, D=437/100: rel.diff = 1.377E-29
+primes restored=True , beta1<->beta2=True :  PASS
+
+  [eps1 read as 1/2(D-2)^2 D, primes+swap] p=-83/100, q=29/100, D=4: rel.diff = 0
+  [eps1 read as 1/2(D-2)^2 D, primes+swap] p=-83/100, q=29/100, D=5: rel.diff = 0.05962
+  [eps1 read as 1/2(D-2)^2 D, primes+swap] p=-83/100, q=29/100, D=437/100: rel.diff = 0.01089
+  [eps1 read as 1/2(D-2)^2 D, primes+swap] p=31/17, q=-45/23, D=4: rel.diff = 3.573E-31
+  [eps1 read as 1/2(D-2)^2 D, primes+swap] p=31/17, q=-45/23, D=5: rel.diff = 4.858
+  [eps1 read as 1/2(D-2)^2 D, primes+swap] p=31/17, q=-45/23, D=437/100: rel.diff = 2.129
+eps1 read as 1/2(D-2)^2 D (with both corrections): FAIL

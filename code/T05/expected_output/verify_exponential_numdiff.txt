@@ -1,0 +1,26 @@
+D=3 (74): all 81 index choices x 4 points (2 spacelike, 2 timelike): max rel. residual 3.812e-61
+D=3 (69) all rho,sigma                             max rel. residual 4.33e-60
+D=3 (70)                                           max rel. residual 7.216e-61
+D=3 (71)                                           max rel. residual 2.894e-61
+D=3 (72)                                           max rel. residual 3.452e-61
+D=3 (73)                                           max rel. residual 5.865e-61
+D=3 (79)                                           max rel. residual 7.911e-61
+D=3 (77) with 4(D^2-1) [= line 1]                  max rel. residual 4.068e-61
+D=3 (77) last line AS PRINTED 8(D^2-1) [must fail] max rel. residual 2.361
+D=3 (78)                                           max rel. residual 4.522e-61
+D=6 (74): all 1296 index choices x 4 points (2 spacelike, 2 timelike): max rel. residual 3.937e-61
+D=6 (69) all rho,sigma                             max rel. residual 9.584e-61
+D=6 (70)                                           max rel. residual 2.948e-61
+D=6 (71)                                           max rel. residual 7.482e-61
+D=6 (72)                                           max rel. residual 3.231e-61
+D=6 (73)                                           max rel. residual 9.584e-61
+D=6 (79)                                           max rel. residual 1.126e-60
+D=6 (77) with 4(D^2-1) [= line 1]                  max rel. residual 1.197e-61
+D=6 (77) last line AS PRINTED 8(D^2-1) [must fail] max rel. residual 1.207
+D=6 (78)                                           max rel. residual 1.197e-61
+negative control: I4 x 1.01 -> max rel. residual 0.009901 (D=4, 40 index choices)
+negative control: K1 x 1.01 -> max rel. residual 0.009531 (D=4, 40 index choices)
+negative control: K2 x 1.01 -> max rel. residual 0.009901 (D=4, 40 index choices)
+negative control: K3 x 1.01 -> max rel. residual 0.009901 (D=4, 40 index choices)
+unperturbed, same D=4 sample: max rel. residual 3.134e-61
+PASS

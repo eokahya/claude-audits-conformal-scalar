@@ -1,0 +1,289 @@
+==============================================================================================================
+VARIANT: printed
+==============================================================================================================
+rows (unit U_T = i H^(D-4) Gamma(D/2)/((4pi)^(D/2)(D-4)(D-3)); sign included):
+  beta1   P_m = {0: -32*(D - 1)/(D - 2)}
+            S2   H^2 a^2 Box          -32*(D - 1)/(D - 2)
+            S6   H^3 a d0             -32*(D - 1)
+            S3   H^4 a^2              -8*D*(D - 1)
+            row test (x<->x'): passes
+  beta2   P_m = {1: -4/(D - 2), 0: -D**2 + D + 4}
+            S1   a^2 Box^2            -8/(D - 2)
+            S5   H a d0 Box           -16
+            S2   H^2 a^2 Box          -2*(D**3 - 5*D**2 + 10*D - 32)/(D - 2)
+            S4   H^2 Lap              -8*(D**2 - 2*D + 4)/(D - 2)
+            S6   H^3 a d0             -2*(D**3 - 5*D**2 + 6*D - 24)
+            S3   H^4 a^2              -D*(D + 2)*(D**3 - 6*D**2 + 8*D + 4)/(2*(D - 2))
+            row test (x<->x'): passes
+  gamma1  P_m = {1: -4*(D**2 + 3*D + 1)/(D - 2), 0: -(D + 4)*(D**3 + D**2 - 65*D + 86)}
+            S2   H^2 a^2 Box          -4*(D**2 + 3*D + 1)/(D - 2)
+            S6   H^3 a d0             -4*(D**2 + 3*D + 1)
+            S3   H^4 a^2              -D**4 - 6*D**3 + 58*D**2 + 173*D - 344
+            row test (x<->x'): passes
+  gamma2  P_m = {1: (D**2 + 6*D - 2)/(D - 2), 0: (D**4 - 3*D**3 - 236*D - 296)/4}
+            S2   H^2 a^2 Box          2*(D**2 + 6*D - 2)/(D - 2)
+            S6   H^3 a d0             2*(D**2 + 6*D - 2)
+            S3   H^4 a^2              (D**5 - 4*D**4 + 10*D**3 - 254*D**2 + 156*D + 600)/(2*(D - 2))
+            row test (x<->x'): passes
+  gamma3  P_m = {1: (D**2 + 4*D - 10)/(D - 2), 0: (D**4 + 25*D**3 - 208*D**2 + 356*D - 152)/4}
+            S2   H^2 a^2 Box          4*(D**2 + 4*D - 10)/(D - 2)
+            S6   H^3 a d0             4*(D**2 + 4*D - 10)
+            S3   H^4 a^2              (D**5 + 24*D**4 - 256*D**3 + 752*D**2 - 852*D + 324)/(D - 2)
+            row test (x<->x'): passes
+  eps1    P_m = {0: -4*(D - 6)}
+            S4   H^2 Lap              -4*(D - 6)
+            row test (x<->x'): passes
+  eps2    P_m = {0: -D*(D - 8)/(D - 1)}
+            S4   H^2 Lap              -2*D*(D - 8)/(D - 1)
+            row test (x<->x'): passes
+  eps3    P_m = {0: -(D**3 - 3*D**2 + 22*D - 16)/((D - 3)*(D - 1))}
+            S4   H^2 Lap              -4*(D**3 - 3*D**2 + 22*D - 16)/((D - 3)*(D - 1))
+            row test (x<->x'): passes
+Totals:
+   S1   a^2 Box^2            -8/(D - 2)   [D=4: -4]
+   S5   H a d0 Box           -16   [D=4: -16]
+   S2   H^2 a^2 Box          -2*(D**3 - 6*D**2 + 18*D - 24)/(D - 2)   [D=4: -16]
+   S4   H^2 Lap              -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1))   [D=4: -440/3]
+   S6   H^3 a d0             -2*(D**3 - 6*D**2 + 14*D - 16)   [D=4: -16]
+   S3   H^4 a^2              (20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(D - 2)   [D=4: -168]
+row test of the Totals: {'S5-2(D-2)S1': 0, 'S6-(D-2)[S2-(D-2)S1]': 0, 'S9-D S7': 0, 'S8': 0, 'Q,R': [0, 0, 0, 0, 0, 0, 0]}
+decomposition on the counterterm vertices: {'V[P1]': -8/(D - 2), 'V[P2]': -2*(D**3 - 6*D**2 + 14*D - 16)/(D - 2), 'S3': (20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(D - 2), 'S4': -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1)), 'left S5': 0, 'left S6': 0, 'left S7': 0, 'left S8': 0, 'left S9': 0, 'left Q,R': [0, 0, 0, 0, 0, 0, 0]}
+(158) braces (normalization -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3))): {'S2': 16*(D - 1), 'S6': 16*(D - 2)*(D - 1), 'S3': 4*D*(D - 2)*(D - 1)}
+d_j = H^(D-4)/(4pi)^(D/2) {residue/(D-4) + finite + O(D-4)} (H^(D-4)/(4pi)^(D/2) unexpanded):
+   d1 [S1 a^2 Box^2]: w T = -(D - 2)/(8*(D - 1)**2) ; share s = 0
+        residue = -1/36 ; finite = EulerGamma/72 + 1/54 ; gamma_E coefficient = 1/72
+   d2 [S2 H^2 a^2 Box]: w T = -(D - 2)*(D**3 - 6*D**2 + 18*D - 24)/(32*(D - 1)**2) ; share s = 0
+        residue = -1/9 ; finite = -11/216 + EulerGamma/18 ; gamma_E coefficient = 1/18
+   d3 [S3 H^4 a^2]: w T = (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(64*(D - 1)**2) ; share s = 0
+        residue = -7/6 ; finite = 7*EulerGamma/12 + 113/72 ; gamma_E coefficient = 7/12
+   d4 [S4 H^2 Lap]: w T = -(D - 2)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(32*(D - 3)*(D - 1)**3) ; share s = 0
+        residue = -55/54 ; finite = 55*EulerGamma/108 + 7/9 ; gamma_E coefficient = 55/108
+   d5 [S5 H a d0 Box]: w T = -(D - 2)**2/(4*(D - 1)**2) ; share s = 0
+        residue = -1/9 ; finite = 1/54 + EulerGamma/18 ; gamma_E coefficient = 1/18
+   d6 [S6 H^3 a d0]: w T = -(D - 2)**2*(D**3 - 6*D**2 + 14*D - 16)/(32*(D - 1)**2) ; share s = 0
+        residue = -1/9 ; finite = -19/108 + EulerGamma/18 ; gamma_E coefficient = 1/18
+==============================================================================================================
+VARIANT: printed_XXV_plus304
+==============================================================================================================
+Totals:
+   S1   a^2 Box^2            -8/(D - 2)   [D=4: -4]
+   S5   H a d0 Box           -16   [D=4: -16]
+   S2   H^2 a^2 Box          -2*(D**3 - 6*D**2 + 18*D - 24)/(D - 2)   [D=4: -16]
+   S4   H^2 Lap              -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1))   [D=4: -440/3]
+   S6   H^3 a d0             -2*(D**3 - 6*D**2 + 14*D - 16)   [D=4: -16]
+   S3   H^4 a^2              (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(D - 2)   [D=4: 136]
+row test of the Totals: {'S5-2(D-2)S1': 0, 'S6-(D-2)[S2-(D-2)S1]': 0, 'S9-D S7': 0, 'S8': 0, 'Q,R': [0, 0, 0, 0, 0, 0, 0]}
+decomposition on the counterterm vertices: {'V[P1]': -8/(D - 2), 'V[P2]': -2*(D**3 - 6*D**2 + 14*D - 16)/(D - 2), 'S3': (20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(D - 2), 'S4': -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1)), 'left S5': 0, 'left S6': 0, 'left S7': 0, 'left S8': 0, 'left S9': 0, 'left Q,R': [0, 0, 0, 0, 0, 0, 0]}
+(158) braces (normalization -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3))): {'S2': 16*(D - 1), 'S6': 16*(D - 2)*(D - 1), 'S3': 4*D*(D - 2)*(D - 1)}
+d_j = H^(D-4)/(4pi)^(D/2) {residue/(D-4) + finite + O(D-4)} (H^(D-4)/(4pi)^(D/2) unexpanded):
+   d1 [S1 a^2 Box^2]: w T = -(D - 2)/(8*(D - 1)**2) ; share s = 0
+        residue = -1/36 ; finite = EulerGamma/72 + 1/54 ; gamma_E coefficient = 1/72
+   d2 [S2 H^2 a^2 Box]: w T = -(D - 2)*(D**3 - 6*D**2 + 18*D - 24)/(32*(D - 1)**2) ; share s = 0
+        residue = -1/9 ; finite = -11/216 + EulerGamma/18 ; gamma_E coefficient = 1/18
+   d3 [S3 H^4 a^2]: w T = (D - 2)*(20*D**4 - 187*D**3 + 696*D**2 - 1180*D + 704)/(64*(D - 1)**2) ; share s = 0
+        residue = 17/18 ; finite = 263/216 - 17*EulerGamma/36 ; gamma_E coefficient = -17/36
+   d4 [S4 H^2 Lap]: w T = -(D - 2)*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(32*(D - 3)*(D - 1)**3) ; share s = 0
+        residue = -55/54 ; finite = 55*EulerGamma/108 + 7/9 ; gamma_E coefficient = 55/108
+   d5 [S5 H a d0 Box]: w T = -(D - 2)**2/(4*(D - 1)**2) ; share s = 0
+        residue = -1/9 ; finite = 1/54 + EulerGamma/18 ; gamma_E coefficient = 1/18
+   d6 [S6 H^3 a d0]: w T = -(D - 2)**2*(D**3 - 6*D**2 + 14*D - 16)/(32*(D - 1)**2) ; share s = 0
+        residue = -1/9 ; finite = -19/108 + EulerGamma/18 ; gamma_E coefficient = 1/18
+==============================================================================================================
+VARIANT: printed_kk
+==============================================================================================================
+Totals:
+   S1   a^2 Box^2            -8/(D - 2)   [D=4: -4]
+   S5   H a d0 Box           -16   [D=4: -16]
+   S2   H^2 a^2 Box          -2*(D**3 - 6*D**2 + 18*D - 24)/(D - 2)   [D=4: -16]
+   S4   H^2 Lap              -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1))   [D=4: -440/3]
+   S6   H^3 a d0             -2*(D**3 - 6*D**2 + 14*D - 16)   [D=4: -16]
+   S3   H^4 a^2              (20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(D - 2)   [D=4: -168]
+row test of the Totals: {'S5-2(D-2)S1': 0, 'S6-(D-2)[S2-(D-2)S1]': 0, 'S9-D S7': 0, 'S8': 0, 'Q,R': [0, 0, 0, 0, 0, 0, 0]}
+decomposition on the counterterm vertices: {'V[P1]': -8/(D - 2), 'V[P2]': -2*(D**3 - 6*D**2 + 14*D - 16)/(D - 2), 'S3': (20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(D - 2), 'S4': -2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/((D - 3)*(D - 2)*(D - 1)), 'left S5': 0, 'left S6': 0, 'left S7': 0, 'left S8': 0, 'left S9': 0, 'left Q,R': [0, 0, 0, 0, 0, 0, 0]}
+(158) braces (normalization -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3))): {'S2': 16*(D - 1), 'S6': 16*(D - 2)*(D - 1), 'S3': 4*D*(D - 2)*(D - 1)}
+d_j = H^(D-4)/(4pi)^(D/2) {residue/(D-4) + finite + O(D-4)} (H^(D-4)/(4pi)^(D/2) unexpanded):
+   d1 [S1 a^2 Box^2]: w T = -1/(D - 1) ; share s = 0
+        residue = -1/3 ; finite = EulerGamma/6 + 5/18 ; gamma_E coefficient = 1/6
+   d2 [S2 H^2 a^2 Box]: w T = -(D**3 - 6*D**2 + 18*D - 24)/(4*(D - 1)) ; share s = 0
+        residue = -4/3 ; finite = -7/18 + 2*EulerGamma/3 ; gamma_E coefficient = 2/3
+   d3 [S3 H^4 a^2]: w T = (20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(8*(D - 1)) ; share s = 0
+        residue = -14 ; finite = 7*EulerGamma + 127/6 ; gamma_E coefficient = 7
+   d4 [S4 H^2 Lap]: w T = -(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(4*(D - 3)*(D - 1)**2) ; share s = 0
+        residue = -110/9 ; finite = 55*EulerGamma/9 + 307/27 ; gamma_E coefficient = 55/9
+   d5 [S5 H a d0 Box]: w T = -2*(D - 2)/(D - 1) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 4/9 ; gamma_E coefficient = 2/3
+   d6 [S6 H^3 a d0]: w T = -(D - 2)*(D**3 - 6*D**2 + 14*D - 16)/(4*(D - 1)) ; share s = 0
+        residue = -4/3 ; finite = -17/9 + 2*EulerGamma/3 ; gamma_E coefficient = 2/3
+==============================================================================================================
+VARIANT: corrected (R2, kappa kappa~, +, T19-3)
+==============================================================================================================
+rows (unit U_T = i H^(D-4) Gamma(D/2)/((4pi)^(D/2)(D-4)(D-3)); sign included):
+  beta1   P_m = {0: 16*(D - 6)*(D - 1)/(D - 2)}
+            S2   H^2 a^2 Box          16*(D - 6)*(D - 1)/(D - 2)
+            S6   H^3 a d0             16*(D - 6)*(D - 1)
+            S3   H^4 a^2              4*D*(D - 6)*(D - 1)
+            row test (x<->x'): passes
+  beta2   P_m = {1: -4/(D - 2), 0: -D**2 + D + 4}
+            S1   a^2 Box^2            -8/(D - 2)
+            S5   H a d0 Box           -16
+            S2   H^2 a^2 Box          -2*(D**3 - 5*D**2 + 10*D - 32)/(D - 2)
+            S4   H^2 Lap              -8*(D**2 - 2*D + 4)/(D - 2)
+            S6   H^3 a d0             -2*(D**3 - 5*D**2 + 6*D - 24)
+            S3   H^4 a^2              -D*(D + 2)*(D**3 - 6*D**2 + 8*D + 4)/(2*(D - 2))
+            row test (x<->x'): passes
+  gamma1  P_m = {3: 8*(D + 1)/(D*(D - 2)*(D - 1)*(D + 2)), 2: 2*(D**4 - 12*D**3 - 17*D**2 + 38*D + 24)/(D*(D - 2)*(D - 1)*(D + 2)), 1: (D**7 - 26*D**6 + 73*D**5 + 464*D**4 - 544*D**3 - 1280*D**2 + 1264*D + 256)/(4*D*(D - 2)*(D - 1)*(D + 2)), 0: (D**7 - 42*D**6 + 359*D**5 + 328*D**4 - 15756*D**3 + 71360*D**2 - 122400*D + 65088)/(48*(D - 2))}
+            R1   a^2 Box^3/H^2        8*(D + 1)/(D*(D - 2)*(D - 1)*(D + 2))
+            Q1   a d0 Box^2/H         24*(D + 1)/(D*(D - 1)*(D + 2))
+            S1   a^2 Box^2            2*(D**4 - 21*D**3 + 16*D**2 + 32*D - 24)/(D*(D - 2)*(D - 1)*(D + 2))
+            S7   Lap Box              24*(D + 1)/((D - 1)*(D + 2))
+            S5   H a d0 Box           4*(D**4 - 17*D**3 - 2*D**2 + 38*D + 4)/(D*(D - 1)*(D + 2))
+            S9   H a^-1 Lap d0        8*(D + 1)/(D - 1)
+            S2   H^2 a^2 Box          (D**7 - 30*D**6 + 159*D**5 + 122*D**4 - 512*D**3 - 56*D**2 + 432*D - 256)/(4*D*(D - 2)*(D - 1)*(D + 2))
+            S4   H^2 Lap              2*(D**4 - 13*D**3 - 12*D**2 + 28*D + 8)/((D - 1)*(D + 2))
+            S6   H^3 a d0             (D**6 - 30*D**5 + 151*D**4 + 242*D**3 - 624*D**2 - 536*D + 880)/(4*(D - 1)*(D + 2))
+            S3   H^4 a^2              (D**8 - 40*D**7 + 317*D**6 + 422*D**5 - 15856*D**4 + 82628*D**3 - 186512*D**2 + 184752*D - 65856)/(48*(D - 2)*(D - 1))
+            row contains Q/R structures: the n<=4 row test does not apply; symmetric by check_symmetry.py
+  gamma2  P_m = {3: -4*(D + 1)/(D*(D - 2)*(D - 1)*(D + 2)), 2: -(D**4 - 10*D**3 - 9*D**2 + 48*D + 28)/(D*(D - 2)*(D - 1)*(D + 2)), 1: -(D**7 - 22*D**6 + 53*D**5 + 156*D**4 - 428*D**3 - 352*D**2 + 672*D + 320)/(8*D*(D - 2)*(D - 1)*(D + 2)), 0: -(D**6 - 34*D**5 + 195*D**4 + 304*D**3 - 5260*D**2 + 12192*D - 6144)/96}
+            R1   a^2 Box^3/H^2        -8*(D + 1)/(D*(D - 2)*(D - 1)*(D + 2))
+            Q1   a d0 Box^2/H         -24*(D + 1)/(D*(D - 1)*(D + 2))
+            S1   a^2 Box^2            -2*(D**4 - 19*D**3 + 24*D**2 - 18*D - 80)/(D*(D - 2)*(D - 1)*(D + 2))
+            S7   Lap Box              -24*(D + 1)*(D**2 - 2*D + 4)/(D*(D - 2)*(D - 1)*(D + 2))
+            S5   H a d0 Box           -4*(D**4 - 15*D**3 + 6*D**2 - 12*D - 52)/(D*(D - 1)*(D + 2))
+            S9   H a^-1 Lap d0        -8*(D + 1)*(D**2 + 8)/((D - 2)*(D - 1)*(D + 2))
+            S2   H^2 a^2 Box          -(D**7 - 26*D**6 + 131*D**5 - 218*D**4 + 508*D**3 - 24*D**2 - 1824*D + 832)/(4*D*(D - 2)*(D - 1)*(D + 2))
+            S4   H^2 Lap              -2*(D**6 - 13*D**5 + 22*D**4 - 42*D**3 - 52*D**2 + 136*D - 16)/(D*(D - 2)*(D - 1)*(D + 2))
+            S6   H^3 a d0             -(D**7 - 26*D**6 + 123*D**5 - 114*D**4 + 364*D**3 + 24*D**2 - 1728*D + 192)/(4*D*(D - 1)*(D + 2))
+            S3   H^4 a^2              -(D**8 - 34*D**7 + 227*D**6 - 4*D**5 - 5926*D**4 + 26816*D**3 - 51368*D**2 + 44256*D - 12672)/(48*(D - 2)*(D - 1))
+            row contains Q/R structures: the n<=4 row test does not apply; symmetric by check_symmetry.py
+  gamma3  P_m = {1: -8*(D - 1)/(D - 2), 0: -2*(D - 1)*(D**2 - 2*D - 4)}
+            S2   H^2 a^2 Box          -32*(D - 1)/(D - 2)
+            S6   H^3 a d0             -32*(D - 1)
+            S3   H^4 a^2              -8*(D - 3)*(D - 1)*(D**2 - 2)/(D - 2)
+            row test (x<->x'): passes
+  delta   P_m = {0: 4/(D - 1)}
+            S7   Lap Box              8/(D - 1)
+            S9   H a^-1 Lap d0        8*D/(D - 1)
+            S4   H^2 Lap              2*(D**2 - 2*D - 4)/(D - 1)
+            row test (x<->x'): passes
+  eps1    P_m = {1: -4*(D - 3)/((D - 2)*(D - 1)), 0: -(D - 10)*(D**2 - 4*D + 5)/(D - 1)}
+            S7   Lap Box              -4*(D - 3)/((D - 2)*(D - 1))
+            S9   H a^-1 Lap d0        -4*D*(D - 3)/((D - 2)*(D - 1))
+            S4   H^2 Lap              -(D**3 - 13*D**2 + 42*D - 50)/(D - 1)
+            row test (x<->x'): passes
+  eps2    P_m = {1: 4/((D - 2)*(D - 1)), 0: -2*(4*D**3 - 17*D**2 + 10*D + 8)/((D - 2)*(D - 1))}
+            S7   Lap Box              8/((D - 2)*(D - 1))
+            S9   H a^-1 Lap d0        8*D/((D - 2)*(D - 1))
+            S4   H^2 Lap              -2*(8*D**3 - 35*D**2 + 22*D + 20)/((D - 2)*(D - 1))
+            row test (x<->x'): passes
+  eps3    P_m = {0: -(D - 6)*(D - 2)/(D - 1)}
+            S4   H^2 Lap              -4*(D - 6)*(D - 2)/(D - 1)
+            row test (x<->x'): passes
+Totals:
+   S1   a^2 Box^2            -4*(3*D**3 + 6*D**2 - 29*D - 28)/(D*(D - 2)*(D - 1)*(D + 2))   [D=4: -4]
+   S7   Lap Box              4*(D - 4)*(D + 1)*(D + 6)/(D*(D - 2)*(D - 1)*(D + 2))   [D=4: 0]
+   S5   H a d0 Box           -8*(3*D**3 + 6*D**2 - 29*D - 28)/(D*(D - 1)*(D + 2))   [D=4: -16]
+   S9   H a^-1 Lap d0        4*(D - 4)*(D + 1)*(D + 6)/((D - 2)*(D - 1)*(D + 2))   [D=4: 0]
+   S2   H^2 a^2 Box          -(3*D**6 - 31*D**5 + 49*D**4 + 279*D**3 - 512*D**2 - 180*D + 272)/(D*(D - 2)*(D - 1)*(D + 2))   [D=4: -16]
+   S4   H^2 Lap              -(D**6 + 17*D**5 - 20*D**4 - 234*D**3 + 128*D**2 + 296*D - 32)/(D*(D - 2)*(D - 1)*(D + 2))   [D=4: -32]
+   S6   H^3 a d0             -(3*D**6 - 31*D**5 + 37*D**4 + 279*D**3 - 348*D**2 - 300*D + 48)/(D*(D - 1)*(D + 2))   [D=4: -16]
+   S3   H^4 a^2              -(D - 4)*(D**6 - 7*D**5 - 87*D**4 + 1307*D**3 - 4586*D**2 + 5604*D - 2312)/(8*(D - 2)*(D - 1))   [D=4: 0]
+row test of the Totals: {'S5-2(D-2)S1': 0, 'S6-(D-2)[S2-(D-2)S1]': 0, 'S9-D S7': 0, 'S8': 0, 'Q,R': [0, 0, 0, 0, 0, 0, 0]}
+decomposition on the counterterm vertices: {'V[P1]': -4*(3*D**3 + 6*D**2 - 29*D - 28)/(D*(D - 2)*(D - 1)*(D + 2)), 'V[P2]': -(3*D**6 - 31*D**5 + 37*D**4 + 279*D**3 - 348*D**2 - 300*D + 48)/(D*(D - 2)*(D - 1)*(D + 2)), 'S3': -(D - 4)*(D**6 - 7*D**5 - 87*D**4 + 1307*D**3 - 4586*D**2 + 5604*D - 2312)/(8*(D - 2)*(D - 1)), 'S4': -(D**6 + 17*D**5 - 20*D**4 - 234*D**3 + 128*D**2 + 296*D - 32)/(D*(D - 2)*(D - 1)*(D + 2)), 'left S5': 0, 'left S6': 0, 'left S7': 4*(D - 4)*(D + 1)*(D + 6)/(D*(D - 2)*(D - 1)*(D + 2)), 'left S8': 0, 'left S9': 4*(D - 4)*(D + 1)*(D + 6)/((D - 2)*(D - 1)*(D + 2)), 'left Q,R': [0, 0, 0, 0, 0, 0, 0]}
+(158) braces (normalization -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3))): {'S2': -8*(D - 6)*(D - 1), 'S6': -8*(D - 6)*(D - 2)*(D - 1), 'S3': -2*D*(D - 6)*(D - 2)*(D - 1)}
+d_j = H^(D-4)/(4pi)^(D/2) {residue/(D-4) + finite + O(D-4)} (H^(D-4)/(4pi)^(D/2) unexpanded):
+   d1 [S1 a^2 Box^2]: w T = -(3*D**3 + 6*D**2 - 29*D - 28)/(2*D*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = -1/3 ; finite = EulerGamma/6 + 65/432 ; gamma_E coefficient = 1/6
+   d2 [S2 H^2 a^2 Box]: w T = -(3*D**6 - 31*D**5 + 49*D**4 + 279*D**3 - 512*D**2 - 180*D + 272)/(8*D*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 809/432 ; gamma_E coefficient = 2/3
+   d3 [S3 H^4 a^2]: w T = -(D - 4)*(D**6 - 7*D**5 - 87*D**4 + 1307*D**3 - 4586*D**2 + 5604*D - 2312)/(64*(D - 1)**2) ; share s = (2 - D)/(D - 3)
+        residue = 0 ; finite = -917/72 ; gamma_E coefficient = 0
+   d4 [S4 H^2 Lap]: w T = -(D**6 + 17*D**5 - 20*D**4 - 234*D**3 + 128*D**2 + 296*D - 32)/(8*D*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = -8/3 ; finite = -697/216 + 4*EulerGamma/3 ; gamma_E coefficient = 4/3
+   d5 [S5 H a d0 Box]: w T = -(D - 2)*(3*D**3 + 6*D**2 - 29*D - 28)/(D*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = -4/3 ; finite = -7/108 + 2*EulerGamma/3 ; gamma_E coefficient = 2/3
+   d6 [S6 H^3 a d0]: w T = -(D - 2)*(3*D**6 - 31*D**5 + 37*D**4 + 279*D**3 - 348*D**2 - 300*D + 48)/(8*D*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 679/216 ; gamma_E coefficient = 2/3
+   d7 [S7 Lap Box]: w T = (D - 4)*(D + 1)*(D + 6)/(2*D*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = 0 ; finite = 25/216 ; gamma_E coefficient = 0
+   d9 [S9 H a^-1 Lap d0]: w T = (D - 4)*(D + 1)*(D + 6)/(2*(D - 1)**2*(D + 2)) ; share s = 0
+        residue = 0 ; finite = 25/54 ; gamma_E coefficient = 0
+==============================================================================================================
+VARIANT: R3 representation (cross-check; T19-3 share only)
+==============================================================================================================
+rows (unit U_T = i H^(D-4) Gamma(D/2)/((4pi)^(D/2)(D-4)(D-3)); sign included):
+  gamma1  P_m = {2: -8/(D - 2), 1: -2*(D**3 - 9*D**2 + 28*D - 16)/(D - 2), 0: -(D - 4)*(D - 1)*(D**3 - 12*D**2 + 84*D - 144)/4}
+            S1   a^2 Box^2            -8/(D - 2)
+            S5   H a d0 Box           -16
+            S2   H^2 a^2 Box          -2*(D**3 - 11*D**2 + 40*D - 32)/(D - 2)
+            S4   H^2 Lap              -8*D
+            S6   H^3 a d0             -2*(D**3 - 11*D**2 + 36*D - 24)
+            S3   H^4 a^2              -(D**5 - 15*D**4 + 132*D**3 - 560*D**2 + 1024*D - 576)/4
+            row test (x<->x'): passes
+  gamma2  P_m = {1: D*(D - 4)/(D - 2), 0: (D**4 - 27*D**3 + 190*D**2 - 440*D + 288)/4}
+            S2   H^2 a^2 Box          2*D*(D - 4)/(D - 2)
+            S6   H^3 a d0             2*D*(D - 4)
+            S3   H^4 a^2              (D**5 - 28*D**4 + 238*D**3 - 816*D**2 + 1184*D - 576)/(2*(D - 2))
+            row test (x<->x'): passes
+  eps2    P_m = {0: -(D - 4)*(11*D**2 - 26*D + 16)/((D - 2)*(D - 1))}
+            S4   H^2 Lap              -2*(D - 4)*(11*D**2 - 26*D + 16)/((D - 2)*(D - 1))
+            row test (x<->x'): passes
+Totals:
+   S1   a^2 Box^2            -8/(D - 2)   [D=4: -4]
+   S5   H a d0 Box           -16   [D=4: -16]
+   S2   H^2 a^2 Box          -2*(D**3 - 12*D**2 + 44*D - 32)/(D - 2)   [D=4: -16]
+   S4   H^2 Lap              -2*(15*D**3 - 82*D**2 + 128*D - 64)/((D - 2)*(D - 1))   [D=4: -32]
+   S6   H^3 a d0             -2*(D - 6)*(D**2 - 6*D + 4)   [D=4: -16]
+   S3   H^4 a^2              -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(4*(D - 2))   [D=4: 0]
+row test of the Totals: {'S5-2(D-2)S1': 0, 'S6-(D-2)[S2-(D-2)S1]': 0, 'S9-D S7': 0, 'S8': 0, 'Q,R': [0, 0, 0, 0, 0, 0, 0]}
+decomposition on the counterterm vertices: {'V[P1]': -8/(D - 2), 'V[P2]': -2*(D - 6)*(D**2 - 6*D + 4)/(D - 2), 'S3': -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(4*(D - 2)), 'S4': -2*(15*D**3 - 82*D**2 + 128*D - 64)/((D - 2)*(D - 1)), 'left S5': 0, 'left S6': 0, 'left S7': 0, 'left S8': 0, 'left S9': 0, 'left Q,R': [0, 0, 0, 0, 0, 0, 0]}
+(158) braces (normalization -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3))): {}
+d_j = H^(D-4)/(4pi)^(D/2) {residue/(D-4) + finite + O(D-4)} (H^(D-4)/(4pi)^(D/2) unexpanded):
+   d1 [S1 a^2 Box^2]: w T = -1/(D - 1) ; share s = 0
+        residue = -1/3 ; finite = EulerGamma/6 + 5/18 ; gamma_E coefficient = 1/6
+   d2 [S2 H^2 a^2 Box]: w T = -(D**3 - 12*D**2 + 44*D - 32)/(4*(D - 1)) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 13/9 ; gamma_E coefficient = 2/3
+   d3 [S3 H^4 a^2]: w T = -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(32*(D - 1)) ; share s = (2 - D)/(D - 3)
+        residue = 0 ; finite = -26/3 ; gamma_E coefficient = 0
+   d4 [S4 H^2 Lap]: w T = -(15*D**3 - 82*D**2 + 128*D - 64)/(4*(D - 1)**2) ; share s = 0
+        residue = -8/3 ; finite = -20/9 + 4*EulerGamma/3 ; gamma_E coefficient = 4/3
+   d5 [S5 H a d0 Box]: w T = -2*(D - 2)/(D - 1) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 4/9 ; gamma_E coefficient = 2/3
+   d6 [S6 H^3 a d0]: w T = -(D - 6)*(D - 2)*(D**2 - 6*D + 4)/(4*(D - 1)) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 16/9 ; gamma_E coefficient = 2/3
+==============================================================================================================
+VARIANT: R3 bookkeeping, complete (T19-3 + T18 hidden delta explicit)
+==============================================================================================================
+Totals:
+   S1   a^2 Box^2            -8/(D - 2)   [D=4: -4]
+   S5   H a d0 Box           -16   [D=4: -16]
+   S2   H^2 a^2 Box          -2*(D**3 - 12*D**2 + 44*D - 32)/(D - 2)   [D=4: -16]
+   S4   H^2 Lap              -2*(15*D**3 - 82*D**2 + 128*D - 64)/((D - 2)*(D - 1))   [D=4: -32]
+   S6   H^3 a d0             -2*(D - 6)*(D**2 - 6*D + 4)   [D=4: -16]
+   S3   H^4 a^2              -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(4*(D - 2))   [D=4: 0]
+row test of the Totals: {'S5-2(D-2)S1': 0, 'S6-(D-2)[S2-(D-2)S1]': 0, 'S9-D S7': 0, 'S8': 0, 'Q,R': [0, 0, 0, 0, 0, 0, 0]}
+decomposition on the counterterm vertices: {'V[P1]': -8/(D - 2), 'V[P2]': -2*(D - 6)*(D**2 - 6*D + 4)/(D - 2), 'S3': -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(4*(D - 2)), 'S4': -2*(15*D**3 - 82*D**2 + 128*D - 64)/((D - 2)*(D - 1)), 'left S5': 0, 'left S6': 0, 'left S7': 0, 'left S8': 0, 'left S9': 0, 'left Q,R': [0, 0, 0, 0, 0, 0, 0]}
+(158) braces (normalization -(i H^(D-4)/(4pi)^(D/2)) Gamma(D/2-1)/((D-4)(D-3))): {}
+d_j = H^(D-4)/(4pi)^(D/2) {residue/(D-4) + finite + O(D-4)} (H^(D-4)/(4pi)^(D/2) unexpanded):
+   d1 [S1 a^2 Box^2]: w T = -1/(D - 1) ; share s = 0
+        residue = -1/3 ; finite = EulerGamma/6 + 5/18 ; gamma_E coefficient = 1/6
+   d2 [S2 H^2 a^2 Box]: w T = -(D**3 - 12*D**2 + 44*D - 32)/(4*(D - 1)) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 13/9 ; gamma_E coefficient = 2/3
+   d3 [S3 H^4 a^2]: w T = -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(32*(D - 1)) ; share s = (2 - D)/(D - 3) + 1 + (D**2 - 2*D + 2)/D
+        residue = 0 ; finite = -5/3 ; gamma_E coefficient = 0
+   d4 [S4 H^2 Lap]: w T = -(15*D**3 - 82*D**2 + 128*D - 64)/(4*(D - 1)**2) ; share s = 0
+        residue = -8/3 ; finite = -20/9 + 4*EulerGamma/3 ; gamma_E coefficient = 4/3
+   d5 [S5 H a d0 Box]: w T = -2*(D - 2)/(D - 1) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 4/9 ; gamma_E coefficient = 2/3
+   d6 [S6 H^3 a d0]: w T = -(D - 6)*(D - 2)*(D**2 - 6*D + 4)/(4*(D - 1)) ; share s = 0
+        residue = -4/3 ; finite = 2*EulerGamma/3 + 16/9 ; gamma_E coefficient = 2/3
+==============================================================================================================
+R2 - R3_full (corrected weight; d_j residues and finite parts; finite parts are bookkeeping dependent):
+   d1: residue -1/3 - -1/3 = 0 ; finite difference = -55/432
+   d2: residue -4/3 - -4/3 = 0 ; finite difference = 185/432
+   d3: residue 0 - 0 = 0 ; finite difference = -797/72
+   d4: residue -8/3 - -8/3 = 0 ; finite difference = -217/216
+   d5: residue -4/3 - -4/3 = 0 ; finite difference = -55/108
+   d6: residue -4/3 - -4/3 = 0 ; finite difference = 295/216
+   d7: residue 0 - 0 = 0 ; finite difference = 25/216
+   d8: residue 0 - 0 = 0 ; finite difference = 0
+   d9: residue 0 - 0 = 0 ; finite difference = 25/54

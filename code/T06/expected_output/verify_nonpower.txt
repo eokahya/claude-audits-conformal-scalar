@@ -1,0 +1,16 @@
+quadrature control I[y I^2[F'A''']] for powers: rel.err = 0.0
+derived table              a=137/100, a'=61/100, y=83/100, D=33/10:  lhs=112.102290804119  rel.diff=6.6e-41  PASS
+derived table              a=9/10, a'=11/5, y=27/10, D=67/10:  lhs=2151.95245535467  rel.diff=6.6e-41  PASS
+derived table              a=5/2, a'=3/4, y=31/20, D=4:  lhs=3859.81586391879  rel.diff=3.7e-41  PASS
+printed, both corrections  a=137/100, a'=61/100, y=83/100, D=33/10:  lhs=112.102290804119  rel.diff=6.6e-41  PASS
+printed, both corrections  a=9/10, a'=11/5, y=27/10, D=67/10:  lhs=2151.95245535467  rel.diff=2.2e-41  PASS
+printed, both corrections  a=5/2, a'=3/4, y=31/20, D=4:  lhs=3859.81586391879  rel.diff=3.7e-41  PASS
+printed as printed         a=137/100, a'=61/100, y=83/100, D=33/10:  lhs=112.102290804119  rel.diff=0.37  FAIL
+printed as printed         a=9/10, a'=11/5, y=27/10, D=67/10:  lhs=2151.95245535467  rel.diff=0.38  FAIL
+printed as printed         a=5/2, a'=3/4, y=31/20, D=4:  lhs=3859.81586391879  rel.diff=0.3  FAIL
+printed, primes only       a=137/100, a'=61/100, y=83/100, D=33/10:  lhs=112.102290804119  rel.diff=0.051  FAIL
+printed, primes only       a=9/10, a'=11/5, y=27/10, D=67/10:  lhs=2151.95245535467  rel.diff=0.066  FAIL
+printed, primes only       a=5/2, a'=3/4, y=31/20, D=4:  lhs=3859.81586391879  rel.diff=0.076  FAIL
+printed, beta swap only    a=137/100, a'=61/100, y=83/100, D=33/10:  lhs=112.102290804119  rel.diff=0.31  FAIL
+printed, beta swap only    a=9/10, a'=11/5, y=27/10, D=67/10:  lhs=2151.95245535467  rel.diff=0.45  FAIL
+printed, beta swap only    a=5/2, a'=3/4, y=31/20, D=4:  lhs=3859.81586391879  rel.diff=0.22  FAIL

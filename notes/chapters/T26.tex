@@ -1,0 +1,558 @@
+% =====================================================================================================================
+% T26 (sequential pass): Paper B, cross finite nonlocal terms, Table X, and the finite part of (158)
+% Paper B = arXiv:1704.05880v3 (margin stamp 6 Aug 2017; title page 24 Sep 2018).  Pages used (PDF pages): (90)-(101) p. 12;
+%   (104)-(112) pp. 13-14; Table II p. 15; (139)-(147) p. 20; (158) p. 24; Tables VII-IX p. 25; Table X and (159) p. 26;
+%   (165) p. 27; Tables XXI-XXXI pp. 37-44.  Paper C (arXiv:1708.01831v3): Table III p. 11; Erratum PRD 98, 029903(E) item 3.
+% Ledger items used: T01-2c, T02-2, T09-2, T10-5, T18-1, T19-2/T19-3/T19-4, T20-1, T20-3/T20-4, T21-1/T21-2, T22-1..T22-3,
+%   T24-6 (hand-off), T25 (bookkeeping (L), pairing).  Code: code/T26/ (run_all.py runs every script one at a time).
+% =====================================================================================================================
+\providecommand{\TtsL}{\mathsf L}
+\providecommand{\TtsW}{\mathsf W}
+\providecommand{\TtsB}{\mathsf B}
+\providecommand{\TtsU}{\mathcal U}
+\providecommand{\TtsP}{\mathcal P}
+\providecommand{\Ttskt}{\tilde\kappa}
+\providecommand{\TtsF}{\mathrm{FNL}}
+\providecommand{\TtsA}[1]{\mathcal A_{#1}}
+\providecommand{\TtsN}[1]{\mathcal N_{#1}}
+\providecommand{\Ttsp}{\mathsf p}
+\providecommand{\Ttss}{\mathsf s}
+
+\section{T26: Paper B: cross finite nonlocal terms, Table X}
+\label{sec:T26}
+
+\begin{notebox}[Sequential pass]
+This is the sequential version of T26. The first draft assembled Table~X from the printed inputs (result V0, kept as the
+reference for new errors). Here the assembly is re-checked, repeated with our corrected inputs, and tested against the cross
+kernel computed \emph{directly} from the twelve terms of \eqB{104} in both vertex orderings. Corrected inputs: the Totals of
+Tables XXI--XXXI (T22, representations R2 and R3), Table~II (T19), the nonlocal part of \eqB{147} (T09-2), the sign (T20-1) and
+the prefactor $\kappa\Ttskt$ (T18-1). Each discrepancy is marked \emph{new} (made in this step) or \emph{inherited}.
+
+Results.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item The direct evaluation of \eqB{104} at $D=4$ gives the complete finite nonlocal cross kernel in closed form
+  (rescaled frame, $x\neq x'$):
+  \[
+  -i\tilde M^2_{\rm 3pt\,cross}=-1536\,\kappa\Ttskt\,\frac{H^8}{(4\pi)^4}\,(aa')^3\,\frac{y+4}{y^4}
+  =-\frac{6\kappa\Ttskt}{\pi^4}\Big[\frac{H^2}{\Dx^6}+\frac{4}{aa'\Dx^8}\Big],\qquad \kappa\Ttskt=\frac{\kappa^2}{12}.
+  \]
+  The logarithm part (T19) cancels the $a$-dependent ($\Ttss$-type) parts of the normal part exactly. The result is de Sitter
+  invariant in the physical frame, and its flat-space limit is the flat cross kernel $-4\kappa\Ttskt\partial^2(\partial G\cdot\partial G)$.
+\item With our corrected inputs, Table~X reproduces this kernel exactly, but only after one more correction (\textbf{new}, T26-2).
+  The Totals format drops the $D=4$ term $f_\zeta\supset-\frac1{24}\frac{H^4}{\pi^4}\ln y$ of representation R2. It is confirmed as
+  the $D\to4$ limit of the exact-$D$ coefficient function. This is the cross analogue of T24-6 and T08-1.
+\item Corrected Table~X is given in three equivalent representations: R2 (17 rows; it pairs with T25's R2 local part), R3
+  (6 rows), and the canonical form with four $(aa')^3$ rows,
+  $(aa')^3\{2\frac{\square^3}{H^2}\TtsL+\square^2(4\TtsL+2\TtsW)+H^2\square(-40\TtsL+8\TtsW)+H^4(48\TtsL-24\TtsW)\}$. The canonical
+  form equals R3 as a distribution. All three pass the pointwise test exactly.
+\item The printed Table~X is not the Table~X of its own inputs (\textbf{new}, T26-1). Rows 2--4, 6--9 and 11--13 differ from V0.
+  The $(aa')^3$ and $(aa')^2\nabla^2$ families cannot come from any Totals of the printed form, and the printed kernel contains
+  $\ln y$. Row~1 ($2\ln x/x$) is not produced by the printed inputs either (T26-3). Erratum item~3 sets \PC's entry to $0$,
+  and only with that change is the flat-space part of the table right.
+\item The finite part of \eqB{158} is confirmed as a step. Its value changes only through inherited inputs (T22-2).
+\end{itemize}
+\end{notebox}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Goal, inputs and conventions}
+\label{T26:goal}
+\paragraph{Goal and targets.} Derive the finite nonlocal part of the regulated cross self-mass at $D=4$: the 13 rows of Table~X
+(\PB\ p.~26, header ``Coef.\ of $\Ttskt^2H^4/(4\pi)^4$'', $x\equiv y/4$) and the last line of the worked example \eqB{158}. Row~1,
+$(aa')^3\square^3/H^2$, is printed $\frac{2\ln x}x$ in \PB\ v3 and is set to $0$ in \PC's Table~III by Erratum item~3. Table~X,
+\eqB{158} and \PC's Table~III are used only for comparison.
+
+\paragraph{Printed inputs} (first draft; \PB\ v3, read from 400\,dpi renders, re-read in this pass at 170\,dpi).
+\begin{itemize}[itemsep=1pt]
+\item \tP\ The Totals of Tables XXI--XXXI (pp.~37--44), with $\TtsP\equiv H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$:
+  $f_X=\TtsP[c_{X1}(1/y)^{D-1}+c_{X2}(1/y)^{D-2}]+e_X\frac{H^4}{\pi^4}\frac1y$ (Table~\ref{T26:tab:tot}).
+\item \tP\ The operators \eqB{90}--\eqB{100} (p.~12); $\gamma_3=2\gamma_1+\gamma_2$, $\epsilon_3=2\epsilon_1+\epsilon_2$ \eqB{95}, \eqB{99};
+  $\delta=(aa')^{\frac D2-1}(a^2+a'^2)\nabla^2\square$ \eqB{96} (the header of Table~XXVII adds an $H^2$; T20-5).
+\item \tP\ The nonlocal parts of \eqB{145}--\eqB{147} (p.~20) and Table~II (p.~15): $(aa')^3H^4$: $-\frac{144}x$;
+  $(aa')^2(a^2+a'^2)H^4$: $-\frac{192}x$; $(aa')^2H^2\nabla^2$: $-24\ln x$; $(aa')(a^2+a'^2)H^2\nabla^2$: $-\frac8x$.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$X$ (Table, page) & $c_{X1}(D)$ & $c_{X2}(D)$ & $e_X$ & $(c_{X1},c_{X2})$ at $D=4$\\
+\midrule
+$\alpha$ (XXI, 37) & $0$ & $0$ & $0$ & $(0,0)$\\
+$\beta_1$ (XXII, 37) & $0$ & $-\frac{D-1}2$ & $-\frac32$ & $(0,-\frac32)$\\
+$\beta_2$ (XXIII, 37) & $-\frac{(D-2)^2}8$ & $-\frac{D(D-2)(D-1)}{64}$ & $0$ & $(-\frac12,-\frac38)$\\
+$\gamma_1$ (XXIV, 38) & $-\frac{(D^2+3D+1)(\frac D2-1)^2}2$ & $-\frac{(D-2)(D^4+5D^3-57D^2-162D+348)}{64}$ & $\frac3{32}$ & $(-\frac{29}2,\frac{159}8)$\\
+$\gamma_2$ (XXV, 39) & $\frac{(D^2+6D-2)(\frac D2-1)^2}8$ & $\frac{(D-2)(D^4-3D^3+4D^2-212D-304)}{256}$ & $0$ & $(\frac{19}4,-8)$\\
+$\gamma_3$ (XXVI, 40) & $\frac{(D^2+4D-10)(\frac D2-1)^2}8$ & $\frac{(D-2)(D^4+25D^3-204D^2+372D-192)}{256}$ & $0$ & $(\frac{11}4,-\frac78)$\\
+$\delta$ (XXVII, 41) & $0$ & $0$ & $-\frac1{16}$ & $(0,0)$\\
+$\epsilon_1$ (XXVIII, 42) & $0$ & $-\frac{(D-2)(D-6)}{16}$ & $0$ & $(0,\frac14)$\\
+$\epsilon_2$ (XXIX, 43) & $0$ & $-\frac{D(D-8)(D-2)}{64(D-1)}$ & $\frac34$ & $(0,\frac16)$\\
+$\epsilon_3$ (XXX, 43) & $0$ & $-\frac{(D-2)(D^3-3D^2+22D-16)}{64(D-3)(D-1)}$ & $\frac98$ & $(0,-\frac{11}{12})$\\
+$\zeta$ (XXXI, 44) & $0$ & $0$ & $-\frac1{16}$ & $(0,0)$\\
+\bottomrule
+\end{tabular}
+\caption{\tP\ The printed Totals (first-draft inputs), and \tD\ their $D=4$ values. They are superseded by
+Table~\ref{T26:tab:corrtot}.}
+\label{T26:tab:tot}
+\end{table}
+
+\paragraph{Corrected inputs} (corrected outputs of earlier tasks; \texttt{corrected\_inputs.py}).
+\begin{itemize}[itemsep=1pt]
+\item \tP\ T22 (1)--(2): the corrected Totals in representation R2 (T20/T21 derived rows; primary) and R3 (the unique
+  $\{\gamma_1,\gamma_2,\epsilon_2\}$ form), exact in $D$, with the slots
+  $f_X=U[c^{X}_{D+1}(\frac1y)^{D+1}+c^X_D(\frac1y)^D+c^X_{D-1}(\frac1y)^{D-1}+c^X_{D-2}(\frac1y)^{D-2}+a_3y^{3-D}]+U\frac{G_1}g[h_0y^{-D/2}+b_1y^{1-D/2}]+\dots$,
+  $U=\TtsP$, $\frac{G_1}g\to\frac34$. Their $D=4$ values are in Table~\ref{T26:tab:corrtot}.
+\item \tP\ T19 (3): corrected Table~II $=(aa')(a^2+a'^2)H^2\nabla^2\times\frac{16}x$ (unit $\kappa\Ttskt H^4/(4\pi)^4$), no localization.
+\item \tP\ T09-2: the nonlocal part of $(1/y)^D$ is $\frac{\TtsB}{24}\times$ that of $(1/y)^{D-1}$ (\eqB{147$'$}).
+\item \tP\ T20-1: $-i\tilde M^2_{\rm 3pt\,cross}|_{\rm normal}=+\kappa\Ttskt\sum_XXf_X$. T18-1: prefactor $\kappa\Ttskt=\frac{(D-2)\kappa^2}{8(D-1)}$.
+\item \tP\ T25: bookkeeping (L) and the pairing of a Table~X representation with a local part (Sec.~\ref{T26:pair}).
+\end{itemize}
+
+\begin{table}[h]
+\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{$}l<{$}>{$}l<{$}@{}}
+\toprule
+$X$ & \text{R2: } (c_{D+1},c_D,c_{D-1},c_{D-2};\ \tfrac34h_0;\ e;\ \text{log}) & \text{R3}\\
+\midrule
+$\beta_1$ & (0,0,0,-\frac32;\ 0;\ \frac32) & 0\\
+$\beta_2$ & (0,0,-\frac12,-\frac38;\ 0;\ 0) & 0\\
+$\gamma_1$ & (80,-54,\frac{77}4,\frac{51}8;\ -\frac98;\ -3) & (0,-24,-6,-\frac32;\ \frac32;\ 0)\\
+$\gamma_2$ & (-40,\frac{29}2,3,\frac{27}{16};\ \frac9{16};\ 0) & (0,0,0,\frac34;\ -\frac34;\ 0)\\
+$\gamma_3$ & (0,0,-3,-\frac32;\ 0;\ 0) & 0\\
+$\delta$ & (0,0,0,\frac1{24};\ 0;\ 0) & 0\\
+$\epsilon_1$ & (0,0,-\frac16,\frac{13}{48};\ 0;\ \frac58) & 0\\
+$\epsilon_2$ & (0,0,\frac16,-\frac7{24};\ 0;\ -\frac16) & (0,0,0,0;\ 0;\ -\frac14)\\
+$\epsilon_3$ & (0,0,0,\frac1{24};\ 0;\ -\frac1{12}) & 0\\
+$\zeta$ & (0,0,0,0;\ 0;\ -\frac1{16};\ \text{log }-\frac1{24}) & 0\\
+\bottomrule
+\end{tabular}
+\caption{\tD\ $D=4$ values of the corrected Totals (unit $H^4/\pi^4$; $\alpha=0$). ``$e$'' is the $1/y$ coefficient
+$a_3(4)+\frac34b_1(4)$, ``$\frac34h_0$'' the coefficient of $y^{-2}$ from the half-integer slot, ``log'' the coefficient of $\ln y$
+found in Step~\ref{T26:s4} (T26-2). No coefficient has a pole at $D=4$. The R2 data are T22's; \texttt{check\_07} re-derives
+every entry, exactly in $D$, with the T22 engine.}
+\label{T26:tab:corrtot}
+\end{table}
+
+\paragraph{Notation.} $x\equiv y/4$, $\TtsL\equiv\frac{\ln x}x$, $\TtsW\equiv\frac1x$, $\TtsB\equiv\square/H^2$,
+$\TtsU\equiv H^4/(4\pi)^4=N^2$ with $N=H^2/(16\pi^2)$; $H^4/\pi^4=256\,\TtsU$. A row is an $a$-structure
+$\TtsA{}\in\{(aa')^3,(aa')^2(a^2+a'^2),(aa')^2,(aa')(a^2+a'^2),aa'\}$ times $H^4\TtsB^n(\nabla^2/H^2)^m$ acting on a function of $x$.
+A \emph{family} is a fixed $(\TtsA{},m)$. Canonical form: every symmetric kernel of this sector at $x\neq x'$ is uniquely
+$H^8(aa')[\Ttsp^2\Phi_{pp}(y)+\Ttsp\Ttss\Phi_{ps}(y)+\Ttss^2\Phi_{ss}(y)]$, $\Ttsp=aa'$, $\Ttss=a^2+a'^2$ (units $\TtsU$), because
+$a$, $a'$, $y$ are independent coordinates of the pair (T24). Entries of the corrected tables are coefficients of
+$\kappa\Ttskt H^4/(4\pi)^4$ (per prefactor; the printed $\Ttskt^2$ unit is replaced by $\kappa\Ttskt$, T18-1). For $\kappa^2$ units
+multiply by $\frac{D-2}{8(D-1)}\to\frac1{12}$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 1: localization at \texorpdfstring{$D=4$}{D=4} (re-checked) and the slots needed with corrected inputs}
+\label{T26:s1}
+\tD\ Write $(1/y)^{D-k}=[\delta\text{ terms}]+\TtsN{k}(D)+\order{D-4}$. The coefficients of all Totals (printed and corrected)
+are finite at $D=4$. The prefactors $(aa')^{\frac D2+s}$ differ from their $D=4$ values by $\order{D-4}$, which multiplies only
+finite nonlocal functions. So the finite nonlocal part of $Xf_X$ is $X|_{D=4}$ acting on $\sum_kc_k(4)\TtsN{k}(4)$ plus the
+non-localized terms. Per unit coefficient of $\frac{H^4}{\pi^4}\times$power, in units $\TtsU$:
+\begin{align}
+(\tfrac1y)^{D-2}&\to\TtsN2=16[-\TtsB\TtsL+2\TtsL-\TtsW], &(\tfrac1y)^{D-1}&\to\TtsN1=-2\TtsB^2\TtsL+\TtsB(8\TtsL-2\TtsW)-8\TtsL+4\TtsW,\label{T26:N21}\\
+(\tfrac1y)^{D}&\to\TtsN0=\tfrac{\TtsB}{24}\TtsN1, &(\tfrac1y)^{D+1}&\to\TtsN{-1}=\tfrac{\TtsB+4}{48}\TtsN0,\label{T26:N0m}
+\end{align}
+explicitly $\TtsN0=-\frac1{12}\TtsB^3\TtsL+\TtsB^2(\frac13\TtsL-\frac1{12}\TtsW)+\TtsB(-\frac13\TtsL+\frac16\TtsW)$ and
+$\TtsN{-1}=-\frac1{576}\TtsB^4\TtsL-\frac1{576}\TtsB^3\TtsW+\TtsB^2(\frac1{48}\TtsL-\frac1{288}\TtsW)+\TtsB(-\frac1{36}\TtsL+\frac1{72}\TtsW)$.
+\begin{itemize}[itemsep=1pt]
+\item $\TtsN2,\TtsN1$ are the printed nonlocal parts of \eqB{145}, \eqB{146}. $\TtsN0$ is T09-2's corrected \eqB{147$'$}, from the
+  exact \eqB{139}; the printed \eqB{147} is not a pointwise identity. $\TtsN{-1}$ uses the exact rule
+  $(1/y)^{D+1}=[\TtsB+D](1/y)^D/(2D(D+2))$, i.e.\ $\TtsB y^{-D}=2D(D+2)y^{-D-1}-Dy^{-D}$ (T22 (4), T25).
+\item With $\TtsB\TtsW^n=n(n-1)\TtsW^{n+1}+n(3-n)\TtsW^n$ and $\TtsB\TtsL=2\TtsL-\TtsW-\TtsW^2$ at $x\neq x'$, pointwise
+  $\TtsN2=16\TtsW^2$, $\TtsN1=4\TtsW^3$, $\TtsN0=\TtsW^4$, $\TtsN{-1}=\frac14\TtsW^5$: these are $256\,y^{k-4}$ (\texttt{check\_01}).
+\item Not localized (bookkeeping (L), T25): the $1/y$ slot $e\to64e\TtsW$; the half-integer slot $h_0y^{-D/2}\to16\cdot\frac34h_0\TtsW^2$;
+  a $y^0$ logarithm $\ell\ln y\to256\ell\ln x$ (the constant $\ln4$ is analytic and dropped). The $h_0$ slot occurs only as
+  $\gamma_1-\frac12\gamma_2\propto(aa')^{\frac D2}(a-a')^2y^{-D/2}$, which is locally integrable. Its $\TtsW^2$ entries in the
+  $(aa')^3H^4$ and $(aa')^2(a^2+a'^2)H^4$ rows must therefore be kept together.
+\end{itemize}
+For a Total with $D=4$ data $(c_{-1},c_0,c_1,c_2;\frac34h_0;e;\ell)$ the representation is
+$\TtsF[f]=\TtsU\sum_j\TtsB^jg_j$ with $\sum_jB^jg_j=c_{-1}\TtsN{-1}+c_0\TtsN0+c_1\TtsN1+c_2\TtsN2+12h_0\TtsW^2+64e\TtsW+256\ell\ln x$.
+The first draft's formula is the special case $c_{-1}=c_0=h_0=\ell=0$:
+$g_2=-2c_1\TtsL$, $g_1=(8c_1-16c_2)\TtsL-2c_1\TtsW$, $g_0=(-8c_1+32c_2)\TtsL+(4c_1-16c_2+64e)\TtsW$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 2: Table X from the printed inputs (first draft, re-checked)}
+\label{T26:s2}
+\tD\ With the printed Totals, the printed Table~II and $c_N=+1$, the first draft obtained (re-derived, unchanged, and
+reproduced by the sequential-pass code from the printed inputs):
+\begin{equation*}
+\begin{array}{@{}r@{\ \ }l@{\qquad}r@{\ \ }l@{}}
+1:&(aa')^3\square^3/H^2:\ 0 & 8:&(aa')^2(a^2+a'^2)H^4:\ -344\TtsL-20\TtsW\\
+2:&(aa')^3\square^2:\ 42\TtsL & 9:&(aa')^2H^2\nabla^2:\ -24\ln x-\frac{152}3\TtsL+\frac{508}3\TtsW\\
+3:&(aa')^3H^2\square:\ -410\TtsL-54\TtsW & 10:&(aa')^2\nabla^2\square:\ \frac{76}3\TtsL\\
+4:&(aa')^3H^4:\ 652\TtsL-464\TtsW & 11:&(aa')(a^2+a'^2)H^2\nabla^2:\ -24\TtsL+124\TtsW\\
+5:&(aa')^2(a^2+a'^2)\square^3/H^2:\ \TtsL & 12:&(aa')(a^2+a'^2)\nabla^2\square:\ 12\TtsL-4\TtsW\\
+6:&(aa')^2(a^2+a'^2)\square^2:\ -13\TtsL+\TtsW & 13:&(aa')\nabla^4:\ -4\TtsW\\
+7:&(aa')^2(a^2+a'^2)H^2\square:\ 194\TtsL-11\TtsW & &
+\end{array}
+\tag{V0}\label{T26:V0}
+\end{equation*}
+V0 satisfies the pointwise identity with $\sum_XXf_X+\text{Table II}$ (printed inputs) exactly (\texttt{check\_02}, \texttt{check\_03}).
+The $\ln x/x$ content of a family, $\ell_{\TtsA{},m}=\sum_n2^np_n$ ($p_n$ the $\TtsL$ coefficient of the $\TtsB^n$ row), must vanish
+for rows built from Totals without $\ln(y)/y$ terms, because $\TtsB^n\TtsL=2^n\TtsL+(\text{log-free})$. V0 satisfies this in all
+families. The printed table has $\ell_{(aa')^3}=-240$ and $\ell_{(aa')^2\nabla^2}=\frac{10}3$, so \emph{no} Totals of the printed
+form can produce those two families. The rows of one family are unique except for moving $\TtsW$ terms within the family
+($\TtsB^n\TtsW\leftrightarrow2^n\TtsW$, at the cost of local terms only). The content that does not depend on the row split
+is therefore $\{p_n\}$ together with $Q=\sum_n2^nq_n$.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 3: the decisive object, the cross kernel computed directly from \texorpdfstring{\eqB{104}}{(B.104)}}
+\label{T26:s3}
+\tD\ At $x\neq x'$ every $\delta$ term vanishes and the localization identities are exact at $D=4$. Hence the rows of a correct
+Table~X must add up, pointwise, to the full 3-point cross kernel at $D=4$. Four-point contributions have a single vertex and are
+local, and the inner-$\delta$ local part of the cross term vanishes (T18 (4)). This kernel can be computed from \eqB{104} alone,
+without Tables XXI--XXXI or \eqB{138}--\eqB{147}.
+\begin{itemize}[itemsep=1pt]
+\item \tP/\tD\ Structure (T18 (2)--(3)): $-i\tilde M^2_{\rm cross}=\kappa\Ttskt\sum_{(I,P)}C_{I,P}\{(3K)_I[P]+(K3)_I[P]\}$, with the
+  invariants $I_1=\partial'_i[\partial'_iG\,\nabla^2P]$, $I_2=\partial'_i[\partial'_iG\,\partial_0^2P]$, $I_3=\partial'_0[\partial'_0G\,\nabla^2P]$,
+  $I_4=\partial'_0[\partial'_0G\,\partial_0^2P]$, $I_5=\partial'_i[\partial'_0G\,\partial_0\partial_iP]$, $I_6=\partial'_0[\partial'_iG\,\partial_0\partial_iP]$,
+  $I_7=\partial'_i[\partial'_jG\,\partial_i\partial_jP]$ and their mirrors. The coefficients are $(I_1,A)\!:C_1$, $(I_2,A)\!:-C_1$,
+  $(I_3,A)\!:-C_2$, $(I_3,C)\!:C_3$, $(I_4,A)\!:C_4$, $(I_4,C)\!:-C_4$, $(I_5,B)=(I_6,B)\!:C_1$ and $(I_7,A)\!:-C_1$, with
+  $(C_1,C_2,C_3,C_4)\to(4,8,4,12)$. Here $G=i\Delta_{\rm cf}=(aa')F$.
+\item \tA\ $D=4$ propagators in units $N$: $F=B=C=\frac4y$ (the series of \eqB{47}, \eqB{48} vanish), $A=\frac4y-2\ln\frac y4-1+c_A$ with
+  $c_A$ arbitrary, $k\ln(aa')=2\ln(aa')$, $G=\frac{4aa'}y$ (the flat propagator). No pole survives at $x\neq x'$: only
+  derivatives of $A$ occur, so the constant of $A$ drops out.
+\end{itemize}
+\tD/\tC\ Result (\texttt{check\_06}; chain rule in $(a,a',y)$, validated by an explicit-coordinate brute force of all 24 terms):
+\begin{equation}
+\begin{aligned}
+\text{normal part:}&\quad \Phi_{pp}=-1536\frac{y+4}{y^4},\quad \Phi_{ps}=-128\frac{y-8}{y^3},\quad \Phi_{ss}=-\frac{512}{y^3};\\
+\text{log part:}&\quad \Phi_{pp}=0,\quad \Phi_{ps}=128\frac{y-8}{y^3},\quad \Phi_{ss}=\frac{512}{y^3};\\
+\text{total:}&\quad -i\tilde M^2_{\rm 3pt\,cross}\big|_{x\neq x'}=-1536\,\kappa\Ttskt\frac{H^8}{(4\pi)^4}(aa')^3\frac{y+4}{y^4}
+=-\frac{6\kappa\Ttskt}{\pi^4}\Big[\frac{H^2}{\Dx^6}+\frac4{aa'\Dx^8}\Big].
+\end{aligned}
+\label{T26:closed}
+\end{equation}
+\begin{itemize}[itemsep=1pt]
+\item \tD\ The log part is exactly the corrected Table~II:
+  $16(aa')\Ttss H^2\nabla^2\frac1x\to(aa')[\Ttsp\Ttss\frac{128(y-8)}{y^3}+\Ttss^2\frac{512}{y^3}]$, using
+  $\nabla^2f(y)=aa'H^2[(4(y-2)\partial_y^2+6\partial_y)f+u\,4\partial_y^2f]$ with $u=\Ttss/\Ttsp$. It cancels the $\Ttss$-type parts of
+  the normal part exactly. The kernel has no $\ln(aa')$, no $\ln y$ and no $\Ttss$-type component.
+\item \tD\ Leading coefficients: $-6144y^{-4}$ and $-1536y^{-3}$ in $\Phi_{pp}$ agree with T22's exact-$D$ canonical form,
+  $-\frac{D(D-2)^2(D-1)}2y^{-D}$ and $-\frac{(D-2)^2(D-1)(D^2-8D+24)}{16}y^{1-D}$ (unit $U=256\TtsU$).
+\item \tD\ Flat-space limit ($H\to0$ at fixed $aa'$, $\Dx$): $-6144/(aa'\Dx^8)$ in units $\kappa\Ttskt/(4\pi)^4$. With
+  $G=\frac1{4\pi^2\Dx^2}$, $\partial G\cdot\partial G=\frac1{4\pi^4\Dx^6}$ and $\partial^2\Dx^{-6}=24\Dx^{-8}$, T25's flat cross kernel is
+  $-4\kappa\Ttskt\partial^2(\partial G\cdot\partial G)=-\frac{24\kappa\Ttskt}{\pi^4\Dx^8}=-\frac{6144\,\kappa\Ttskt}{(4\pi)^4\Dx^8}$. The two
+  agree. Unlike the kinetic kernel (T24), the cross kernel has a flat-space part.
+\item \tD\ Physical frame (T01-2c): $M^2_{\rm phys}=aa'\tilde M^2$, and
+  $M^2_{\rm phys}/(\sqrt{-g}\sqrt{-g'})=(aa')^{-4}aa'(aa')^3\Phi_{pp}$ depends on $y$ only. So the cross kernel is de Sitter
+  invariant, although the graviton gauge breaks de Sitter invariance and both of its parts separately break it.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 4: complete coefficient functions, and a gap in the Totals format (new)}
+\label{T26:s4}
+\tD\ Evaluating the R2 rows (T20/T21 derived rows, T22's assembly) on the closed-form $D=4$ propagators gives the complete
+$f_X$ (units $\TtsU$; $c_A$ drops out; \texttt{rows\_D4.py}):
+\begin{gather*}
+f_{\beta_1}=\tfrac{384}y-\tfrac{384}{y^2},\quad f_{\beta_2}=-\tfrac{96}{y^2}-\tfrac{128}{y^3},\quad
+f_{\gamma_1}=-\tfrac{768}y+\tfrac{1344}{y^2}+\tfrac{4928}{y^3}-\tfrac{13824}{y^4}+\tfrac{20480}{y^5},\\
+f_{\gamma_2}=\tfrac{576}{y^2}+\tfrac{768}{y^3}+\tfrac{3712}{y^4}-\tfrac{10240}{y^5},\quad f_{\gamma_3}=-\tfrac{384}{y^2}-\tfrac{768}{y^3},\quad
+f_\delta=\tfrac{32}{3y^2},\quad f_{\epsilon_1}=\tfrac{160}y+\tfrac{208}{3y^2}-\tfrac{128}{3y^3},\\
+f_{\epsilon_2}=-\tfrac{128}{3y}-\tfrac{224}{3y^2}+\tfrac{128}{3y^3},\quad f_{\epsilon_3}=-\tfrac{64}{3y}+\tfrac{32}{3y^2},\quad
+f_\zeta=-\tfrac{16}y-\tfrac{32}3\ln y,\quad f_\alpha=0.
+\end{gather*}
+\begin{itemize}[itemsep=1pt]
+\item \tC\ $\sum_XX[f_X]$ equals the direct normal part \eqref{T26:closed} exactly (\texttt{check\_06} (4)). This tests T20's,
+  T21's and T22's corrected rows at $D=4$ independently of the Totals.
+\item \tD\ Their singular parts equal T22's corrected R2 Totals at $D=4$ at every order $y^{-5},\dots,y^{-1}$. The $y^{-2}$
+  coefficient combines $c_{D-2}$ and the $h_0$ slot, e.g.\ $256(\frac{51}8-\frac98)=1344$ for $\gamma_1$.
+\item \tD\ \textbf{The only term outside the Totals format is $f_\zeta\supset-\frac{32}3\ln y$ $(=-\frac1{24}\frac{H^4}{\pi^4}\ln y)$.} Since
+  $\zeta=(aa')\nabla^4$ annihilates constants but not $\ln y$, its image is nonzero:
+  $(\Phi_{pp},\Phi_{ps},\Phi_{ss})=(-\frac{128(y^2+16y-96)}{3y^4},\frac{1024(y-12)}{3y^4},\frac{1024}{y^4})$. A table built from the Totals
+  format alone misses it. In Table~X it is $-\frac{32}3\ln x$ in the $(aa')\nabla^4$ row.
+\item \tC\ Exact-$D$ confirmation (\texttt{check\_07}, T22 engine). At each order $y^k$, $k=-1,\dots,2$, the families
+  $y^{k+4-D}$, $y^{k+2-D/2}$, $y^k$ are combined at $D=4+\varepsilon$. The only $\ln y$ term in R2 is $f_\zeta\supset-\frac1{24}\ln y$
+  at $y^0$. Poles occur only in analytic (polynomial) terms; these drop out of retarded kernels. In the paper's own decomposition
+  (R1), $y^0$ logarithms occur in $\zeta$ ($\frac3{16}$) and in $\epsilon_1$, so the Totals format of Tables XXI--XXXI drops
+  non-analytic terms there too.
+\item \tD\ R3 has no such term: its $f_X$ are rational at $D=4$.
+\end{itemize}
+This is a new error of this step (T26-2), of the same type as T08-1 (\PA) and T24-6 (kinetic part).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 5: the corrected Table X}
+\label{T26:s5}
+\tD\ With the data of Table~\ref{T26:tab:corrtot} and Step~\ref{T26:s1}, the per-operator representations in R2 (by hand,
+identical in \texttt{derived.py}) are:
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{$}l<{$}@{}}
+\toprule
+$X$ & \sum_j\TtsB^jg_j\ \text{(units }\TtsU)\\
+\midrule
+$\beta_1$ & \TtsB[24\TtsL]+[-48\TtsL+120\TtsW]\\
+$\beta_2$ & \TtsB^2[\TtsL]+\TtsB[2\TtsL+\TtsW]+[-8\TtsL+4\TtsW]\\
+$\gamma_1$ & \TtsB^4[-\frac5{36}\TtsL]+\TtsB^3[\frac92\TtsL-\frac5{36}\TtsW]+\TtsB^2[-\frac{329}6\TtsL+\frac{38}9\TtsW]+\TtsB[\frac{610}9\TtsL-\frac{835}{18}\TtsW]+[50\TtsL-217\TtsW-18\TtsW^2]\\
+$\gamma_2$ & \TtsB^4[\frac5{72}\TtsL]+\TtsB^3[-\frac{29}{24}\TtsL+\frac5{72}\TtsW]+\TtsB^2[-2\TtsL-\frac{77}{72}\TtsW]+\TtsB[-\frac{121}{18}\TtsL-\frac{149}{36}\TtsW]+[30\TtsL-15\TtsW+9\TtsW^2]\\
+$\gamma_3$ & \TtsB^2[6\TtsL]+\TtsB[6\TtsW]+[-24\TtsL+12\TtsW]\\
+$\delta$ & \TtsB[-\frac23\TtsL]+[\frac43\TtsL-\frac23\TtsW]\\
+$\epsilon_1$ & \TtsB^2[\frac13\TtsL]+\TtsB[-\frac{17}3\TtsL+\frac13\TtsW]+[10\TtsL+35\TtsW]\\
+$\epsilon_2$ & \TtsB^2[-\frac13\TtsL]+\TtsB[6\TtsL-\frac13\TtsW]+[-\frac{32}3\TtsL-\frac{16}3\TtsW]\\
+$\epsilon_3$ & \TtsB[-\frac23\TtsL]+[\frac43\TtsL-6\TtsW]\\
+$\zeta$ & -4\TtsW-\frac{32}3\ln x\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $\gamma_1$: $80\TtsN{-1}$ gives $\TtsB^4[-\frac5{36}\TtsL]$, $\TtsB^3[-\frac5{36}\TtsW]$, $\TtsB^2[\frac53\TtsL-\frac5{18}\TtsW]$ and
+$\TtsB[-\frac{20}9\TtsL+\frac{10}9\TtsW]$; $-54\TtsN0$ gives $\TtsB^3[\frac92\TtsL]$, $\TtsB^2[-18\TtsL+\frac92\TtsW]$ and $\TtsB[18\TtsL-9\TtsW]$;
+$\frac{77}4\TtsN1$ and $\frac{51}8\TtsN2$ give the rest, with $12h_0=-18$ and $64e=-192$. Splitting $\gamma_3$, $\epsilon_3$ with \eqB{95},
+\eqB{99} and adding Table~II gives:
+\begin{resultbox}[Corrected Table X, representation R2 (coefficients of $\kappa\Ttskt H^4/(4\pi)^4$, $x=y/4$)]
+\small
+\begin{equation*}
+\begin{array}{@{}l@{\ \ }l@{\qquad}l@{\ \ }l@{}}
+(aa')^3\square^4/H^4:& -\frac5{36}\TtsL & (aa')^2(a^2+a'^2)\square^4/H^4:& \frac5{72}\TtsL\\[1pt]
+(aa')^3\square^3/H^2:& \frac92\TtsL-\frac5{36}\TtsW & (aa')^2(a^2+a'^2)\square^3/H^2:& -\frac5{24}\TtsL+\frac5{72}\TtsW\\[1pt]
+(aa')^3\square^2:& -\frac{113}6\TtsL+\frac{38}9\TtsW & (aa')^2(a^2+a'^2)\square^2:& 6\TtsL-\frac5{72}\TtsW\\[1pt]
+(aa')^3H^2\square:& \frac{178}9\TtsL+\frac{1541}{18}\TtsW & (aa')^2(a^2+a'^2)H^2\square:& -\frac{265}{18}\TtsL+\frac{211}{36}\TtsW\\[1pt]
+(aa')^3H^4:& 2\TtsL-193\TtsW-18\TtsW^2 & (aa')^2(a^2+a'^2)H^4:& 6\TtsL-3\TtsW+9\TtsW^2\\[1pt]
+(aa')^2\nabla^2\square^2/H^2:& \frac13\TtsL & (aa')(a^2+a'^2)\nabla^2\square^2/H^2:& -\TtsL\\[1pt]
+(aa')^2\nabla^2\square:& -7\TtsL+\frac13\TtsW & (aa')(a^2+a'^2)\nabla^2\square:& \frac{20}3\TtsL-\TtsW\\[1pt]
+(aa')^2H^2\nabla^2:& \frac{38}3\TtsL+23\TtsW & (aa')(a^2+a'^2)H^2\nabla^2:& -\frac{28}3\TtsL+\frac{14}3\TtsW\\[1pt]
+(aa')\nabla^4:& -4\TtsW-\frac{32}3\ln x & &
+\end{array}
+\end{equation*}
+The two $\TtsW^2$ entries are the $h_0$ slot and must be kept together: $9(aa')^2(a-a')^2H^4\TtsW^2$.
+\end{resultbox}
+\begin{resultbox}[Corrected Table X, representation R3, and the canonical representation]
+\small
+R3: $(aa')^3\{\frac{\square^3}{H^2}[2\TtsL]+\square^2[4\TtsL+2\TtsW]+H^2\square[-16\TtsL+8\TtsW]+H^4[24\TtsW^2]\}
++(aa')^2(a^2+a'^2)\{H^2\square[-12\TtsL]+H^4[24\TtsL-12\TtsW-12\TtsW^2]\}$.
+Here the $\epsilon_2$ row ($-16\TtsW$) cancels Table~II, and the paired $\TtsW^2$ terms combine to $-12(aa')^2(a-a')^2H^4\TtsW^2$.\\[3pt]
+Canonical (only $(aa')^3$ rows; $\Phi_{pp}=-24(\TtsW^3+\TtsW^4)$ localized directly, $-24\TtsN0-6\TtsN1$):
+\[
+(aa')^3\Big\{\frac{\square^3}{H^2}\big[2\TtsL\big]+\square^2\big[4\TtsL+2\TtsW\big]+H^2\square\big[-40\TtsL+8\TtsW\big]+H^4\big[48\TtsL-24\TtsW\big]\Big\}.
+\]
+\end{resultbox}
+\tC\ Pointwise tests (exact, all $x\neq x'$; \texttt{check\_08}): R2, R3 and the canonical rows all reproduce \eqref{T26:closed}.
+R2 without the $\zeta$ logarithm, with the printed \eqB{147}, with $c_N=-1$ or with the printed Table~II does not. The $\ln x/x$
+content vanishes in every family. \texttt{check\_09} confirms R2, R3 and the canonical rows exactly at two points in explicit
+coordinates, with truncated Taylor jets and independently of \texttt{canon.py}.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 6: distributional status and pairing with the local parts}
+\label{T26:pair}
+\tD\ At $x\neq x'$ the three tables are the same function. As distributions they differ by local terms. In bookkeeping (L)
+(T25) Table~X is used as a distribution and pairs with the local part of the same representation:
+\begin{itemize}[itemsep=1pt]
+\item \emph{R3 and the canonical form are equal as distributions.} Row by row,
+  $\text{R3}-\text{canonical}=\frac34(aa')^2(a-a')^2H^4[\TtsN2-16\TtsW^2]$ (\texttt{check\_08} (2)). Since
+  $(1/y)^{D-2}=K\,16(D-2)\delta^D/a^D+4^{-D}\TtsN2+\order{D-4}$ (T09 (1)) and $(a-a')^2\delta^D=0$, we get
+  $(a-a')^2\,4^{-D}\TtsN2=(a-a')^2(1/y)^{D-2}+\order{D-4}$. The right-hand side is locally integrable for $D<6$, so at $D=4$ it is
+  the function $(a-a')^2\TtsW^2/16$. The difference therefore vanishes as a distribution. The canonical form thus pairs with
+  T25's R3 local part, which is pure counterterm form once T18's hidden $\delta$ is added (T25 (4)).
+\item \emph{R2} pairs with T25's R2 local part, which includes the finite non-counterterm terms $d_7\nabla^2\square\delta$ and
+  $d_9Ha^{-1}\nabla^2\partial_0\delta$. T25 states that the R2 Table~X compensates them, but did not compute this term by term,
+  and it is not re-derived here. The $\zeta$ row now contains $-\frac{32}3\ln x$ (T26-2). In (L) this produces no explicit local
+  term: the $D$-dimensional pieces behind it are locally integrable. As a distribution, however, $\nabla^4\ln x$ carries contact
+  terms, so T25's compensation statement should be understood with this row included.
+\item The $\TtsW^2$ entries (the $h_0$ slot) are locally integrable only together ($\propto(a-a')^2$). No row may be used alone.
+\end{itemize}
+\emph{Recommendation for later tasks:} use the canonical form with T25's R3 local part. Both are explicit, the local part is
+pure counterterm form, and the pairing is proved above. R2 is kept because it is the representation of the paper's own
+row structure.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Step 7: the worked example \texorpdfstring{\eqB{158}}{(B.158)}}
+\label{T26:s7}
+\tD\ For $\beta_1$ alone, keeping the prefactors exact in $D$ until the limit (first draft, unchanged):
+$\TtsF[\beta_1f_{\beta_1}]=\TtsU\{24(aa')^3\square^2\TtsL+(aa')^3H^2\square[-48\TtsL+(24+64e_{\beta_1})\TtsW]\}$. With the printed
+$e_{\beta_1}=-\frac32$ this is the printed last line, $24(aa')^3\square^2\frac{\ln x}x-24(aa')^3H^2\square(\frac{2\ln x}x+\frac3x)$:
+\textbf{confirmed as a step}. The second line lacks the $H^2$ of $\beta_1$, a typo already recorded in T25-1. With corrected inputs
+the value depends on the representation. In R2, $c_2^{\beta_1}=\frac{(D-6)(D-1)}4$ and $e=\frac32$ give
+$24(aa')^3\square^2\TtsL+(aa')^3H^2\square(-48\TtsL+120\TtsW)$. In R1, $e=-\frac34$ (T22-2) gives $-24(aa')^3H^2\square(2\TtsL+\TtsW)$.
+In R3, $\beta_1$ has no row. These changes are inherited from T22-2.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Comparison with the printed Table X and attribution}
+\label{T26:cmp}
+\tD\ Row by row, $\text{printed}-\text{R2}=\underbrace{(\text{printed}-\text{V0})}_{\text{new}}+\underbrace{(\text{V0}-\text{R2})}_{\text{inherited}}$.
+The inherited part also contains the change of representation (paper's decomposition $\to$ R2), which is not an error by itself.
+Only the canonical form of a sum of rows is representation independent.
+
+\begingroup\small\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\caption{Printed Table~X (\PB\ v3) against V0 (printed inputs), corrected R2 and the canonical form. Units: printed and V0 per
+$\Ttskt^2$, corrected per $\kappa\Ttskt$ (the same objects per prefactor).}\label{T26:tab:cmp}\\
+\toprule
+& printed & V0 & new = printed $-$ V0 & R2 & canonical\\
+\midrule
+\endfirsthead
+\toprule
+& printed & V0 & new = printed $-$ V0 & R2 & canonical\\
+\midrule
+\endhead
+1 & $2\TtsL$ & $0$ & $2\TtsL$ (T26-3) & $\frac92\TtsL-\frac5{36}\TtsW$ & $2\TtsL$\\
+2 & $-27\TtsL$ & $42\TtsL$ & $-69\TtsL$ & $-\frac{113}6\TtsL+\frac{38}9\TtsW$ & $4\TtsL+2\TtsW$\\
+3 & $-378\TtsL-59\TtsW$ & $-410\TtsL-54\TtsW$ & $32\TtsL-5\TtsW$ & $\frac{178}9\TtsL+\frac{1541}{18}\TtsW$ & $-40\TtsL+8\TtsW$\\
+4 & $608\TtsL-436\TtsW$ & $652\TtsL-464\TtsW$ & $-44\TtsL+28\TtsW$ & $2\TtsL-193\TtsW-18\TtsW^2$ & $48\TtsL-24\TtsW$\\
+5 & $\TtsL$ & $\TtsL$ & $0$ & $-\frac5{24}\TtsL+\frac5{72}\TtsW$ & $0$\\
+6 & $-28\TtsL+\TtsW$ & $-13\TtsL+\TtsW$ & $-15\TtsL$ & $6\TtsL-\frac5{72}\TtsW$ & $0$\\
+7 & $178\TtsL-26\TtsW$ & $194\TtsL-11\TtsW$ & $-16\TtsL-15\TtsW$ & $-\frac{265}{18}\TtsL+\frac{211}{36}\TtsW$ & $0$\\
+8 & $-252\TtsL-66\TtsW$ & $-344\TtsL-20\TtsW$ & $92\TtsL-46\TtsW$ & $6\TtsL-3\TtsW+9\TtsW^2$ & $0$\\
+9 & $-24\ln x-\frac{142}3\TtsL+\frac{508}3\TtsW$ & $-24\ln x-\frac{152}3\TtsL+\frac{508}3\TtsW$ & $\frac{10}3\TtsL$ & $\frac{38}3\TtsL+23\TtsW$ & $0$\\
+10 & $\frac{76}3\TtsL$ & $\frac{76}3\TtsL$ & $0$ & $-7\TtsL+\frac13\TtsW$ & $0$\\
+11 & $-24\TtsL+58\TtsW$ & $-24\TtsL+124\TtsW$ & $-66\TtsW$ & $-\frac{28}3\TtsL+\frac{14}3\TtsW$ & $0$\\
+12 & $12\TtsL+4\TtsW$ & $12\TtsL-4\TtsW$ & $8\TtsW$ & $\frac{20}3\TtsL-\TtsW$ & $0$\\
+13 & $4\TtsW$ & $-4\TtsW$ & $8\TtsW$ & $-4\TtsW-\frac{32}3\ln x$ & $0$\\
+-- & $(aa')^3\square^4/H^4$: absent & $0$ & -- & $-\frac5{36}\TtsL$ & $0$\\
+-- & $(aa')^2\Ttss\square^4/H^4$: absent & $0$ & -- & $\frac5{72}\TtsL$ & $0$\\
+-- & $(aa')^2\nabla^2\square^2/H^2$: absent & $0$ & -- & $\frac13\TtsL$ & $0$\\
+-- & $(aa')\Ttss\nabla^2\square^2/H^2$: absent & $0$ & -- & $-\TtsL$ & $0$\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Kernel-level split (representation independent; \texttt{check\_08} (3)).} With canonical forms,
+\[
+\text{printed}-\text{direct}=\underbrace{[\text{printed}-\text{V0}]}_{\text{new: T26-1, T26-3}}
++\underbrace{[\text{V0}-\text{R2}_{\rm nolog}]}_{\text{inherited: T19, T20--T22}}
++\underbrace{[\text{R2}_{\rm nolog}-\text{direct}]}_{\text{new: T26-2}} ,
+\]
+and each bracket is nonzero. The new assembly part has $\ln y$ terms in $\Phi_{pp}$ and $\Phi_{ps}$, so the printed table does
+not even sum to a rational kernel. The inherited part splits into the Table~II part,
+$(-\frac{48(13y+4)}{y^2},-\frac{96(8y^2+y-16)}{y^3},-\frac{768}{y^3})$, and a Totals part, which contains the $y^{-5}$ terms of
+T22-3. The dropped-log part is minus the image of $\zeta[-\frac{32}3\ln x]$ given in Step~\ref{T26:s4}.
+
+\paragraph{Flat-space limit (\texttt{check\_08} (4)).} The $H^0$ part of the kernel in conformal coordinates is
+$-6144/(aa'\Dx^8)$ for the corrected tables, for V0 and for \PC's Table~III, but $-12288/(aa'\Dx^8)$ for \PB's printed Table~X. The
+printed row~1, $(aa')^3\square^3/H^2[2\TtsL]$, alone carries one full flat kernel: $\TtsB^3\TtsL\supset-12\TtsW^4$. In the paper's
+row structure it is therefore spurious, and Erratum item~3, which sets \PC's row~1 to $0$, restores the correct flat-space part.
+In the canonical representation the same entry $2\TtsL$ is right, because rows 2--4 differ there. Single rows have no
+meaning outside their representation.
+
+\paragraph{Diagnosis of the printed rows} (first draft; hypotheses, not verdicts).
+\begin{itemize}[itemsep=1pt]
+\item Rows 12 and 13 are reproduced if the $\delta$ and $\zeta$ Totals (both $-\frac{H^4}{16\pi^4y}$) enter with the opposite sign.
+\item The $(aa')^2(a^2+a'^2)$ family is reproduced if the Table~XXV constant is read as $+304$ and $c_1$ is doubled for $\gamma_2$ and
+  $\gamma_3$.
+\item The $(aa')^3$ and $(aa')^2\nabla^2$ families cannot be produced by any Totals of the printed form ($\ell\neq0$).
+\item None of 105 single input changes reproduces more than 3 of the 13 rows.
+\item Table~II equals the printed \eqB{112} only in $x$-calculus (T19-4, inherited).
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Verdicts}
+\label{T26:verdicts}
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.3\textwidth}p{0.22\textwidth}p{0.42\textwidth}@{}}
+\toprule
+target & verdict & note\\
+\midrule
+nonlocal parts of \eqB{145}, \eqB{146} & confirmed & pointwise at $D=4$ (\texttt{check\_01})\\
+nonlocal part of \eqB{147} & inherited (T09-2) & needed with corrected Totals; the print fails the pointwise test\\
+\eqB{158}, finite part & confirmed (step) & value inherited (T22-2): R2 $-48\TtsL+120\TtsW$, R1 $-24(2\TtsL+\TtsW)$ in the $H^2\square$ row\\
+\eqB{158}, second line & typo (T25-1) & $H^2$ of $\beta_1$ missing; not counted again\\
+Table X row 1 & fixed-by-erratum (T26-3) & printed $2\TtsL$ not produced by the printed inputs; doubles the flat part; C: $0$\\
+Table X rows 5, 10 & inherited only & equal to V0; values change with corrected inputs\\
+Table X rows 2--4, 6--9, 11--13 & substantive (T26-1) + inherited & not the Table~X of the printed inputs\\
+missing rows ($\square^4$, $\nabla^2\square^2$) & inherited & appear with corrected Totals ($(1/y)^{D+1}$, $(1/y)^{D-1}$ in $\epsilon_{1,2}$)\\
+dropped $y^0$ logarithm & substantive (T26-2) & $(aa')\nabla^4$ row: $-\frac{32}3\ln x$ (R2)\\
+unit $\Ttskt^2H^4/(4\pi)^4$ & inherited (T18-1) & $\kappa\Ttskt H^4/(4\pi)^4$; $\times\frac{D-2}{8(D-1)}$ for $\kappa^2$\\
+sign of Table X & confirmed & $+\kappa\Ttskt\sum_XXf_X$; literal \eqB{130} fails (T20-1)\\
+Table II in Table X & inherited (T19-2, T19-4) & corrected Table~II = direct log part\\
+Table X as a whole & substantive & fails the pointwise test; corrected tables pass\\
+\bottomrule
+\end{tabular}
+\end{center}
+The substantive items are finite and nonlocal, hence not absorbable.
+
+\subsection{Inherited versus new errors}
+\label{T26:inhnew}
+\begin{itemize}[itemsep=1pt]
+\item \emph{Inherited, not counted again.} The Totals (T20-3/4, T21-1/2, T22-1 to T22-3): every row value beyond the new parts,
+  and the missing $\square^4$ and $\nabla^2\square^2$ rows. Table~II (T19-2, T19-4): the $-\frac{144}x$, $-\frac{192}x$, $-24\ln x$,
+  $-\frac8x$ in rows 4, 8, 9, 11. The nonlocal part of \eqB{147} (T09-2). The sign of \eqB{130} (T20-1). The prefactor and the
+  unit (T18-1). The $H^2$ typo of \eqB{158} (T25-1).
+\item \emph{New.} T26-1 (assembly: printed $\neq$ V0 in rows 2--4, 6--9, 11--13), T26-2 (dropped $f_\zeta$ logarithm), and T26-3
+  (row~1, fixed by Erratum item~3 for \PC). The first draft's row verdicts are superseded as follows: its ``substantive'' rows
+  are now split into new and inherited parts, and its ``fixed-by-erratum'' for row~1 is kept with the flat-limit evidence.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Reader flags}
+\label{T26:flags}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{Overall sign of the normal parts} (\eqB{130} vs the tables). For Table~X: \textbf{the tables are right}. The direct kernel
+  in the definition sign equals the corrected table with $c_N=+1$; with $c_N=-1$ it fails (\texttt{check\_08} (1)). Inherited (T20-1).
+\item \emph{$\kappa$ vs $\Ttskt$ in the kinetic vertex.} \textbf{Upheld} (T18-1, inherited). Table~X entries are per $\kappa\Ttskt$.
+\item \emph{Table X conversion factor in \eqB{165}, \eqB{174}.} \textbf{Upheld}, confirmed on the render of p.~27. A Table~X entry
+  enters $-iM^2$ in $\kappa^2$ units with $\frac{D-2}{8(D-1)}\to\frac1{12}$ ($\kappa\Ttskt$), or with $(\frac{D-2}{8(D-1)})^2$ under the printed
+  $\Ttskt^2$. The printed $(\frac{8(D-1)}{D-2})^2$ is wrong in either normalization, as T18-1 already states; the verdict on
+  \eqB{165}, \eqB{174} belongs to T27.
+\item \emph{$x$ vs $y$ derivatives in Tables I and II.} For Table~II \textbf{upheld} (T19-4). Its effect reaches Table~X: V0 reproduces
+  the printed Table~II entries in rows 4, 8, 9, 11. Inherited.
+\item \emph{Table I term missing from Table VI} (cross analogue). Table~II's $-24\ln x$ does appear in printed row~9. After correction
+  Table~II has no $\ln x$; the only $\ln x$ of corrected Table~X is the dropped $\zeta$ logarithm (T26-2), a different mechanism.
+\item \emph{$\ln(aa')$ terms do not cancel.} For the cross part: \textbf{resolved}. The corrected Table~X and the direct kernel have no
+  $\ln(aa')$. The $k\ln(aa')$ part (Table~II) cancels the $\Ttss$-type parts of the normal part, and the kernel is de Sitter invariant.
+\item \emph{\eqB{147} inconsistent and apparently unused.} \textbf{Upheld} (T09-2). With corrected Totals it is needed, and with the
+  printed form the corrected table fails the pointwise test.
+\item \emph{Distributional content of external operators.} Clarified (Sec.~\ref{T26:pair}). At $x\neq x'$ Table~X is unambiguous and
+  verified. As a distribution it pairs with the local part of its own representation. R3 and the canonical form are equal as
+  distributions. The R2 compensation of $d_7$, $d_9$ is T25's claim, not re-derived.
+\item \emph{The paper's ``nontrivial checks'' are weak} (flat check after \eqB{179}). For the nonlocal part the flat check is done here.
+  The corrected table has the right flat part. \PB's printed Table~X has twice it, and \PC's Table~III (row~1 $=0$) has it right.
+\item \PC: \emph{Table III row 1 $=0$ vs \PB's $2\ln x/x$}, and \emph{Table III normalization} ($\tilde{\tilde\kappa}^2$). Row~1: T26-3.
+  Erratum item~3's unit $\tilde{\tilde\kappa}^2=\frac{D-2}{8(D-1)}\kappa^2=\kappa\Ttskt$ is the corrected unit (T18-1); the numbers are the same
+  objects per prefactor. The use of Table~III in \PC's late-time analysis belongs to T28/T31.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Consequences for Paper C and hand-offs}
+\label{T26:handoff}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{T27} (\eqB{165}, \eqB{174}): add the corrected Table~X with weight $\frac{D-2}{8(D-1)}\to\frac1{12}$ in $\kappa^2$ units, in the
+  representation of the local part used (canonical/R3 with T25 (4), or R2 with T25 (3)). Its pointwise content is \eqref{T26:closed}.
+\item \textbf{T28/T31/G12} (\PC): \PC's Table~III equals \PB's Table~X with row~1 $=0$, so it inherits T26-1, T26-2 and every
+  inherited error. The corrected cross kernel is pure $\Ttsp^2$ ($\Phi_{ps}=\Phi_{ss}=0$). Its canonical representation has only
+  $(aa')^3$ rows, which \PC\ treats as subleading at late times. \PC's leading cross contribution, from the
+  $(aa')^2(a^2+a'^2)$ rows 5--8, has no representation-independent counterpart: in R2 those rows are compensated pointwise by
+  $\nabla^2$ rows, which \PC\ drops. The late-time cross result of \PC\ (its Table~X, and the cross share of (56), (58)) must be
+  redone from \eqref{T26:closed} with the retarded integrals.
+\item \textbf{T25/T27:} the R2 Table~X now includes $-\frac{32}3\ln x$ in the $(aa')\nabla^4$ row. The $d_7$, $d_9$ compensation remains
+  unverified; the canonical/R3 bookkeeping avoids it.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Code checks}
+\label{T26:code}
+All scripts are in \texttt{code/T26} (SymPy, mpmath); outputs are in \texttt{expected\_output}. \texttt{run\_all.py} runs them one at a
+time (about 3\,min), and all exit with status 0.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \tC\ \texttt{derived.py} contains:
+  \begin{itemize}[itemsep=0pt]
+  \item \texttt{assemble(inputs)}, with the slots $c_{-1},c_0,c_1,c_2,h_0,e,t,\ell$;
+  \item the corrected inputs and the canonical rows; the row classification; \eqB{158};
+  \item the final results, in the function \texttt{corrected\_outputs}.
+  \end{itemize}
+  It reproduces V0 from the printed inputs and the hand values of Steps 5 and 7.
+\item \tC\ \texttt{check\_06\_direct\_kernel.py}: the direct kernel \eqref{T26:closed} (chain rule in $(a,a',y)$); explicit-coordinate brute
+  force of the 24 terms at three points (30 digits; deviations $0$ and $1.6\times10^{-31}$). Also: Table~II = log part; complete R2
+  $f_X$ = normal part; Totals format = T22 R2; the remainder is only $f_\zeta\supset-\frac{32}3\ln y$; flat limit; de Sitter invariance.
+\item \tC\ \texttt{check\_07\_dropped\_log\_exactD.py}: exact $D$ (T22 engine). It re-derives the R2 and R3 transcription in all slots,
+  and the $D\to4$ limits of the orders $y^{-1}$ to $y^2$ for R2 and R1.
+\item \tC\ \texttt{check\_08\_corrected\_tableX.py}: the pointwise test in canonical form (exact); R3 $-$ canonical; the kernel-level
+  split; flat limits; $\ln x/x$ content.
+\item \tC\ \texttt{check\_09\_rows\_explicit.py}: explicit-coordinate jets (exact rational arithmetic) at two points. R2, R3 and the
+  canonical rows minus the kernel give exactly $0$; without the logarithm and for the printed table the result is nonzero.
+\item \tC\ First draft, unchanged: \texttt{check\_01} to \texttt{check\_05} (localization inputs, family identity, coordinates,
+  \eqB{158}, diagnosis).
+\end{itemize}
+The canonical-form route is exact for all $x\neq x'$; the coordinate routes are exact or 30-digit statements at sample points.
+
+\subsection{Calculation record}
+\label{T26:record}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Re-read from renders in this pass: Table~X and \eqB{159} (p.~26), \eqB{158} (p.~24), Tables VII--IX (p.~25), Table~II and
+  \eqB{113}--\eqB{114} (p.~15), \eqB{160}--\eqB{165} (p.~27), Erratum item~3. The first-draft transcriptions are confirmed.
+\item By hand: the slots and nonlocal parts of Step~\ref{T26:s1}, every per-operator representation and row of R2, R3 and the
+  canonical form, \eqB{158} with corrected inputs, the log part from T19's formula, the flat cross kernel, and the R3--canonical
+  argument of Sec.~\ref{T26:pair}.
+\item By code, in this order. First the direct kernel; the brute force first disagreed by exactly $H^{-4}$, a units slip in our
+  prediction, which was corrected. Then the complete $D=4$ coefficient functions, which isolated the $\zeta$ logarithm, confirmed
+  in exact $D$. Then the assembly and the pointwise tests, the kernel-level split, the flat limit, and the jets.
+\item Not done: the contact content of R2 relative to R3, i.e.\ T25's $d_7$, $d_9$ compensation; analytic (polynomial) terms of
+  the $f_X$, which are dropped by convention because they cancel in retarded kernels; the late-time consequences for \PC\ (T28,
+  T31, G12).
+\end{itemize}

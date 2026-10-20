@@ -1,0 +1,34 @@
+== (a1) sqrt(-g) R for g = exp(2w) eta: closed form vs direct Christoffel computation ==
+  D=3: direct - closed form = 0
+  D=4: direct - closed form = 0
+
+== (a2) exact Weyl identity at symbolic D, all orders in kappa (jet symbols) ==
+  L(phi~, Omega^2 eta) - L_flat(chi) - d.V = 0   (exact in kappa and D; Omega^2 = 1 + kappa sigma)
+  control, without the total derivative: f*kappa*(D - 2)*(D*S1*f*kappa + 2*O*S2*f + 4*O*X - 4*S1*f*kappa)/16
+  O(kappa) of L(phi~, Omega^2 eta) = -(D - 2)*(2*F1*s - S2*f**2)/8
+  O(kappa) of L_flat(chi)          = -(D - 2)*(F1*s + X*f)/4
+  cubic Weyl coupling (coefficient of kappa) modulo total derivatives: F2*f*s*(D - 2)/4
+  -> c/kappa = (D - 2)/4 ; c/kappa - (D-2)/4 = 0 ; leftover s F1 coefficient = 0
+  O(kappa^2): conformal part  -xi/2 f^2 (sqrt(-g)R)^(2) = f**2*(D - 2)*(D*S1 + 2*D*S2*s - 6*S1 - 8*S2*s)/32
+              kinetic part    -1/2 (sqrt(-g) g)^(2) F1  = -F1*s**2*(D - 4)*(D - 2)/16
+  (sqrt(-g)R)^(2)/kappa^2 = -(D - 1)*(D*S1 + 2*D*S2*s - 6*S1 - 8*S2*s)/4 ; equals -(D-1)[(D-4)/2 s S2 + (D-6)/4 S1]: True
+  (all O(kappa^n) coefficients above are printed without the factor kappa^n)
+
+== (a3) printed cubic vertices at h = sigma eta (symbolic D) ==
+  A (22) + A (28)  [kinetic coupling kappa, as printed in (28)/(21)]:
+     modulo total derivatives = kappa*(D - 2)/4 * s f F2 + 0 * s F1 ; Weyl form c s f F2 with c = (D-2) kappa/4: True
+  A (22) + kinetic vertex with kappa~  [the coupling of B (26)-(27)]:
+     modulo total derivatives = kappa*(D - 2)/4 * s f F2 + kappa*(D - 2)*(7*D - 6)/(32*(D - 1)) * s F1 ; Weyl form c s f F2 with c = (D-2) kappa/4: False
+
+== (b) explicit D = 3..6, arbitrary functions: Euler-Lagrange checks of the cubic couplings ==
+  D=3: Weyl: (22)+(28) - c s phi d^2 phi total derivative: True (with kappa~ in (28): False) | pure gauge: R1 = 0, (28) + kappa xi.dphi d^2phi total derivative: True | variations: (24)+(25)+(26)+(27)[kappa] = c[d^2(s phi)+s d^2 phi]: True (printed kappa~: False); gauge variation = kappa[d(xi d^2 phi) - d^2(xi.d phi)]: True   [0.6 s]
+  D=4: Weyl: (22)+(28) - c s phi d^2 phi total derivative: True (with kappa~ in (28): False) | pure gauge: R1 = 0, (28) + kappa xi.dphi d^2phi total derivative: True | variations: (24)+(25)+(26)+(27)[kappa] = c[d^2(s phi)+s d^2 phi]: True (printed kappa~: False); gauge variation = kappa[d(xi d^2 phi) - d^2(xi.d phi)]: True   [1.1 s]
+  D=5: Weyl: (22)+(28) - c s phi d^2 phi total derivative: True (with kappa~ in (28): False) | pure gauge: R1 = 0, (28) + kappa xi.dphi d^2phi total derivative: True | variations: (24)+(25)+(26)+(27)[kappa] = c[d^2(s phi)+s d^2 phi]: True (printed kappa~: False); gauge variation = kappa[d(xi d^2 phi) - d^2(xi.d phi)]: True   [1.8 s]
+  D=6: Weyl: (22)+(28) - c s phi d^2 phi total derivative: True (with kappa~ in (28): False) | pure gauge: R1 = 0, (28) + kappa xi.dphi d^2phi total derivative: True | variations: (24)+(25)+(26)+(27)[kappa] = c[d^2(s phi)+s d^2 phi]: True (printed kappa~: False); gauge variation = kappa[d(xi d^2 phi) - d^2(xi.d phi)]: True   [2.6 s]
+
+== (c) printed quartic vertices A (15) = B (15) and B (14) at h = sigma eta (symbolic D) ==
+  bracket of (15) at h = sigma eta = Q*(-D**2/4 + 7*D/4 - 3/2) + Y*(-D**2/2 + 5*D/2 - 2)
+  equals -(D-1)[(D-4)/2 Y + (D-6)/4 Q] (= (sqrt(-g)R)^(2)/kappa^2 of (a2)): True
+  B (14) O(kappa^2) bracket at h = sigma eta: s^2 eta^{mn} * (D - 4)*(D - 2)/8 ; (D-2)(D-4)/8 (= coefficient of (sqrt(-g) g)^(2)): True
+
+total runtime 6.8 s

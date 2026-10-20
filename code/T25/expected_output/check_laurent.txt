@@ -1,0 +1,33 @@
+(A) Gamma(D/2) near D=4: O(epsilon**2)
+(B) printed (160)-(164): closed form minus second form  [coefficients of 1/(D-4) and (D-4)^0]
+   d1: residual 1/(D-4): 0      (D-4)^0: 0                      | gamma coefficient implied by the printed bracket: 1/72 (printed 1/72)
+   d2: residual 1/(D-4): 0      (D-4)^0: 0                      | gamma coefficient implied by the printed bracket: 1/24 (printed 1/24)
+   d3: residual 1/(D-4): 0      (D-4)^0: 17*EulerGamma/12       | gamma coefficient implied by the printed bracket: -17/36 (printed -17/9)
+   d4: residual 1/(D-4): 0      (D-4)^0: 55*EulerGamma/54       | gamma coefficient implied by the printed bracket: 55/36 (printed 55/108)
+   d5: residual 1/(D-4): 0      (D-4)^0: 0                      | gamma coefficient implied by the printed bracket: 1/18 (printed 1/18)
+   d4 with 1/((D-3)(D-1)) restored in the bracket: implied gamma coefficient = 55/108 (printed 55/108)
+   d4 with 1/((D-3)(D-1)) restored in both printed forms: residual 1/(D-4): 0, (D-4)^0: 0
+(C) step check (printed Totals, weight (kappa~/kappa)^2): second form R = (D-2) b/(2(D-3)), g = -b(4)/2
+   d1: R = -(D - 2)**2/(16*(D - 3)*(D - 1)**2) ; g = 1/72 ; residual: 0, 0
+   d2: R = -(D - 2)**2*(D**3 - 6*D**2 + 18*D - 24)/(64*(D - 3)*(D - 1)**2) ; g = 1/18 ; residual: 0, 0
+   d3: R = (D - 2)**2*(20*D**4 - 187*D**3 + 696*D**2 - 1484*D + 1312)/(128*(D - 3)*(D - 1)**2) ; g = 7/12 ; residual: 0, 0
+   d4: R = -(D - 2)**2*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(64*(D - 3)**2*(D - 1)**3) ; g = 55/108 ; residual: 0, 0
+   d5: R = -(D - 2)**3/(8*(D - 3)*(D - 1)**2) ; g = 1/18 ; residual: 0, 0
+   d6: R = -(D - 2)**3*(D**3 - 6*D**2 + 14*D - 16)/(64*(D - 3)*(D - 1)**2) ; g = 1/18 ; residual: 0, 0
+(D) corrected d_i: strict Laurent series and mpmath test (closed - Laurent at D = 4 + 10^-k, k = 3..6)
+   corrected (R2, kappa kappa~, +, T19-3)
+     d1 [S1]: residue -1/3   finite EulerGamma/6 + 65/432        | ['2.20e-04', '2.21e-05', '2.21e-06', '2.21e-07']
+     d2 [S2]: residue -4/3   finite 2*EulerGamma/3 + 809/432     | ['2.42e-03', '2.42e-04', '2.42e-05', '2.42e-06']
+     d3 [S3]: residue 0      finite -917/72                      | ['4.68e-04', '4.72e-05', '4.72e-06', '4.72e-07']
+     d4 [S4]: residue -8/3   finite -697/216 + 4*EulerGamma/3    | ['1.45e-03', '1.45e-04', '1.45e-05', '1.45e-06']
+     d5 [S5]: residue -4/3   finite -7/108 + 2*EulerGamma/3      | ['3.89e-04', '3.89e-05', '3.89e-06', '3.89e-07']
+     d6 [S6]: residue -4/3   finite 2*EulerGamma/3 + 679/216     | ['2.35e-03', '2.36e-04', '2.36e-05', '2.36e-06']
+     d7 [S7]: residue 0      finite 25/216                       | ['1.82e-04', '1.82e-05', '1.82e-06', '1.82e-07']
+     d9 [S9]: residue 0      finite 25/54                        | ['6.11e-04', '6.12e-05', '6.12e-06', '6.12e-07']
+   R3 bookkeeping, complete (T19-3 + T18 hidden delta explicit)
+     d1 [S1]: residue -1/3   finite EulerGamma/6 + 5/18          | ['4.21e-04', '4.22e-05', '4.22e-06', '4.22e-07']
+     d2 [S2]: residue -4/3   finite 2*EulerGamma/3 + 13/9        | ['2.06e-03', '2.06e-04', '2.06e-05', '2.06e-06']
+     d3 [S3]: residue 0      finite -5/3                         | ['2.95e-03', '2.95e-04', '2.95e-05', '2.95e-06']
+     d4 [S4]: residue -8/3   finite -20/9 + 4*EulerGamma/3       | ['3.70e-04', '3.71e-05', '3.71e-06', '3.71e-07']
+     d5 [S5]: residue -4/3   finite 2*EulerGamma/3 + 4/9         | ['9.39e-04', '9.39e-05', '9.39e-06', '9.39e-07']
+     d6 [S6]: residue -4/3   finite 2*EulerGamma/3 + 16/9        | ['1.77e-03', '1.77e-04', '1.77e-05', '1.77e-06']

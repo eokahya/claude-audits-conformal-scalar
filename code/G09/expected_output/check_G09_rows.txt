@@ -1,0 +1,183 @@
+######## Corrected tables (ledger baseline) ########
+
+== A Table IV corrected, booking V5 (null table)  (W/kappa^2 = -1/36) ==
+   (aa')^3 Box^3 /H^2                       [9/5 x ln x/x]  [x-scheme]  {S1: 1/6, S2: 1/60, S3: 3/5, S4: 4/3, S5: 2/3, S6: -19/30}  ct
+   (aa')^3 Box^2                            [9 x ln x/x]  [x-scheme]  {S2: 5/8, S3: 1, S6: 5/4}  ct
+   (aa')^3 Box^2                            [-21/5 x 1/x]  [canonical] {S2: 7/60, S3: 7/15, S6: 7/30}  ct
+   (aa')^3 Box H^2                          [-243/5 x ln x/x]  [x-scheme]  {S3: -27/20}  ct
+   (aa')^3 Box H^2                          [243/5 x 1/x]  [canonical] {S3: -27/20}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [-9/10 x ln x/x]  [x-scheme]  {S1: -1/6, S2: 59/60, S3: -1/4, S4: -2, S5: -2/3, S6: 79/30}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-99/10 x ln x/x]  [x-scheme]  {S2: -11/8, S3: -33/40, S6: -11/4}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-9/10 x 1/x]  [canonical] {S2: 1/20, S3: 3/20, S6: 1/10}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [162/5 x ln x/x]  [x-scheme]  {S3: 9/5}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-237/10 x 1/x]  [canonical] {S3: 79/60}  ct
+   (aa')^2 Lap H^2                          [-32/5 x ln x/x]  [x-scheme]  {S3: -2/15}  ct
+   (aa')^2 Lap H^2                          [-234/5 x 1/x]  [x-scheme]  {S3: 39/40}  ct
+   (aa')^2 Lap Box                          [16/5 x ln x/x]  [x-scheme]  {S2: 2/45, S3: 1/5, S4: 22/135, S6: 4/45}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-4 x ln x/x]  [x-scheme]  {S3: -1/6}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-2 x 1/x]  [x-scheme]  {S3: 1/12}  ct
+   (aa')(a^2+a'^2) Lap Box                  [2 x ln x/x]  [x-scheme]  {S2: 1/18, S3: 7/36, S4: 11/54, S6: 1/9}  ct
+   (aa')(a^2+a'^2) Lap Box                  [2 x 1/x]  [x-scheme]  {S3: -1/6, S4: -1/9}  ct
+   aa' Lap^2                                [-8 x ln x]  [x-scheme]  {S3: 5/36}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: 1/6, S3: 7/12, S6: 1/3}  -> ct (0, 1/6, 7/12, 0)
+   TOTAL x-scheme total                 {S2: 31/60, S3: 161/60, S4: -37/90, S6: 31/30}  -> ct (0, 31/60, 161/60, -37/90)
+
+== B Table VI corrected, representation R  (W/kappa^2 = 1) ==
+   (aa')^3 Box^3 /H^2                       [1/3 x ln x/x]  [x-scheme]  {S1: -10/9, S2: -1/9, S3: -4, S4: -80/9, S5: -40/9, S6: 38/9}  ct
+   (aa')^3 Box^2                            [-28/3 x ln x/x]  [x-scheme]  {S2: 70/3, S3: 112/3, S6: 140/3}  ct
+   (aa')^3 Box^2                            [-35/3 x 1/x]  [canonical] {S2: -35/3, S3: -140/3, S6: -70/3}  ct
+   (aa')^3 Box H^2                          [209/6 x ln x/x]  [x-scheme]  {S3: -209/6}  ct
+   (aa')^3 Box H^2                          [-8/3 x 1/x]  [canonical] {S3: -8/3}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [-1/6 x ln x/x]  [x-scheme]  {S1: 10/9, S2: -59/9, S3: 5/3, S4: 40/3, S5: 40/9, S6: -158/9}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [17/12 x ln x/x]  [x-scheme]  {S2: -85/12, S3: -17/4, S6: -85/6}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-1/6 x 1/x]  [canonical] {S2: -1/3, S3: -1, S6: -2/3}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-11/3 x ln x/x]  [x-scheme]  {S3: 22/3}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-23/12 x 1/x]  [canonical] {S3: -23/6}  ct
+   (aa')^2 Lap H^2                          [16/3 x ln x/x]  [x-scheme]  {S3: -4}  ct
+   (aa')^2 Lap H^2                          [25/3 x 1/x]  [x-scheme]  {S3: 25/4}  ct
+   (aa')^2 Lap Box                          [-10/3 x ln x/x]  [x-scheme]  {S2: 5/3, S3: 15/2, S4: 55/9, S6: 10/3}  ct
+   (aa')^2 Lap Box                          [1/3 x 1/x]  [x-scheme]  {S3: 1/2, S4: 1/3}  ct
+   (aa')^2 Lap Box^2 /H^2                   [1/3 x ln x/x]  [x-scheme]  {S1: -1/16, S2: -13/24, S3: -2, S4: -53/18, S5: -1/4, S6: -5/6, S7: -37/36, S9: -37/9}  NON-ct
+   (aa')(a^2+a'^2) Lap H^2                  [-26/3 x ln x/x]  [x-scheme]  {S3: 13}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-55/3 x 1/x]  [x-scheme]  {S3: -55/2}  ct
+   (aa')(a^2+a'^2) Lap Box                  [14/3 x ln x/x]  [x-scheme]  {S2: -14/3, S3: -49/3, S4: -154/9, S6: -28/3}  ct
+   (aa')(a^2+a'^2) Lap Box                  [49/6 x 1/x]  [x-scheme]  {S3: 49/2, S4: 49/3}  ct
+   (aa')(a^2+a'^2) Lap Box                  [6 x ln x]  [x-scheme]  {S3: 9}  ct
+   (aa')(a^2+a'^2) Lap Box^2 /H^2           [-1/6 x ln x/x]  [x-scheme]  {S1: 1/16, S2: 1/6, S3: 4/3, S4: 13/6, S5: 1/4, S6: 1/12, S7: 37/36, S9: 37/9}  NON-ct
+   aa' Lap^2                                [-16 x ln x]  [x-scheme]  {S3: -10}  ct
+   aa' Lap^2                                [-2/3 x 1/x]  [x-scheme]  {S2: 5/24, S4: -5/6, S6: 5/12}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: -12, S3: -325/6, S6: -24}  -> ct (0, -12, -325/6, 0)
+   TOTAL x-scheme total                 {S2: -67/12, S3: -146/3, S4: 17/2, S6: -67/6}  -> ct (0, -67/12, -146/3, 17/2)
+
+== B Table VI corrected, canonical  (W/kappa^2 = 1) ==
+   (aa')^3 Box^3 /H^2                       [-5/4 x ln x/x]  [x-scheme]  {S1: 25/6, S2: 5/12, S3: 15, S4: 100/3, S5: 50/3, S6: -95/6}  ct
+   (aa')^3 Box^2                            [8 x ln x/x]  [x-scheme]  {S2: -20, S3: -32, S6: -40}  ct
+   (aa')^3 Box^2                            [-5/4 x 1/x]  [canonical] {S2: -5/4, S3: -5, S6: -5/2}  ct
+   (aa')^3 Box H^2                          [-17 x ln x/x]  [x-scheme]  {S3: 17}  ct
+   (aa')^3 Box H^2                          [11/2 x 1/x]  [canonical] {S3: 11/2}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [5/8 x ln x/x]  [x-scheme]  {S1: -25/6, S2: 295/12, S3: -25/4, S4: -50, S5: -50/3, S6: 395/6}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-5/2 x ln x/x]  [x-scheme]  {S2: 25/2, S3: 15/2, S6: 25}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [5/8 x 1/x]  [canonical] {S2: 5/4, S3: 15/4, S6: 5/2}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [5/2 x ln x/x]  [x-scheme]  {S3: -5}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-5/4 x 1/x]  [canonical] {S3: -5/2}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S3: 7/4}  -> ct (0, 0, 7/4, 0)
+   TOTAL x-scheme total                 {S2: 35/2, S3: -2, S4: -50/3, S6: 35}  -> ct (0, 35/2, -2, -50/3)
+
+== B Table X corrected, canonical (= R3 as distributions)  (W/kappa^2 = 1/12) ==
+   (aa')^3 Box^3 /H^2                       [2 x ln x/x]  [x-scheme]  {S1: -5/9, S2: -1/18, S3: -2, S4: -40/9, S5: -20/9, S6: 19/9}  ct
+   (aa')^3 Box^2                            [4 x ln x/x]  [x-scheme]  {S2: -5/6, S3: -4/3, S6: -5/3}  ct
+   (aa')^3 Box^2                            [2 x 1/x]  [canonical] {S2: 1/6, S3: 2/3, S6: 1/3}  ct
+   (aa')^3 Box H^2                          [-40 x ln x/x]  [x-scheme]  {S3: 10/3}  ct
+   (aa')^3 Box H^2                          [8 x 1/x]  [canonical] {S3: 2/3}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: 1/6, S3: 4/3, S6: 1/3}  -> ct (0, 1/6, 4/3, 0)
+   TOTAL x-scheme total                 {S1: -5/9, S2: -13/18, S3: 4/3, S4: -40/9, S5: -20/9, S6: 7/9}  -> ct (-5/9, 7/18, 4/3, -40/9)
+
+== B Table X corrected, R2  (W/kappa^2 = 1/12) ==
+   (aa')^3 Box^4 /H^4                       [-5/36 x ln x/x]  content outside S1..S9 (6-derivative terms; cancel only in sums)
+   (aa')^3 Box^3 /H^2                       [9/2 x ln x/x]  [x-scheme]  {S1: -5/4, S2: -1/8, S3: -9/2, S4: -10, S5: -5, S6: 19/4}  ct
+   (aa')^3 Box^3 /H^2                       [-5/36 x 1/x]  [canonical] {S1: -5/432, S2: -5/216, S3: -5/36, S4: -5/54, S5: -5/108}  ct
+   (aa')^3 Box^2                            [-113/6 x ln x/x]  [x-scheme]  {S2: 565/144, S3: 113/18, S6: 565/72}  ct
+   (aa')^3 Box^2                            [38/9 x 1/x]  [canonical] {S2: 19/54, S3: 38/27, S6: 19/27}  ct
+   (aa')^3 Box H^2                          [178/9 x ln x/x]  [x-scheme]  {S3: -89/54}  ct
+   (aa')^3 Box H^2                          [1541/18 x 1/x]  [canonical] {S3: 1541/216}  ct
+   (aa')^2(a^2+a'^2) Box^4 /H^4             [5/72 x ln x/x]  content outside S1..S9 (6-derivative terms; cancel only in sums)
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [-5/24 x ln x/x]  [x-scheme]  {S1: 25/216, S2: -295/432, S3: 25/144, S4: 25/18, S5: 25/54, S6: -395/216}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [5/72 x 1/x]  [canonical] {S1: 5/432, S2: -5/108, S3: 5/54, S4: 5/36, S5: 5/108, S6: -5/36}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [6 x ln x/x]  [x-scheme]  {S2: -5/2, S3: -3/2, S6: -5}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-5/72 x 1/x]  [canonical] {S2: -5/432, S3: -5/144, S6: -5/216}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-265/18 x ln x/x]  [x-scheme]  {S3: 265/108}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [211/36 x 1/x]  [canonical] {S3: 211/216}  ct
+   (aa')^2 Lap Box^2 /H^2                   [1/3 x ln x/x]  [x-scheme]  {S1: -1/192, S2: -13/288, S3: -1/6, S4: -53/216, S5: -1/48, S6: -5/72, S7: -37/432, S9: -37/108}  NON-ct
+   (aa')^2 Lap Box                          [-7 x ln x/x]  [x-scheme]  {S2: 7/24, S3: 21/16, S4: 77/72, S6: 7/12}  ct
+   (aa')^2 Lap Box                          [1/3 x 1/x]  [x-scheme]  {S3: 1/24, S4: 1/36}  ct
+   (aa')^2 Lap H^2                          [38/3 x ln x/x]  [x-scheme]  {S3: -19/24}  ct
+   (aa')^2 Lap H^2                          [23 x 1/x]  [x-scheme]  {S3: 23/16}  ct
+   (aa')(a^2+a'^2) Lap Box^2 /H^2           [-1 x ln x/x]  [x-scheme]  {S1: 1/32, S2: 1/12, S3: 2/3, S4: 13/12, S5: 1/8, S6: 1/24, S7: 37/72, S9: 37/18}  NON-ct
+   (aa')(a^2+a'^2) Lap Box                  [20/3 x ln x/x]  [x-scheme]  {S2: -5/9, S3: -35/18, S4: -55/27, S6: -10/9}  ct
+   (aa')(a^2+a'^2) Lap Box                  [-1 x 1/x]  [x-scheme]  {S3: -1/4, S4: -1/6}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-28/3 x ln x/x]  [x-scheme]  {S3: 7/6}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [14/3 x 1/x]  [x-scheme]  {S3: 7/12}  ct
+   aa' Lap^2                                [-4 x 1/x]  [x-scheme]  {S2: 5/48, S4: -5/12, S6: 5/24}  ct
+   aa' Lap^2                                [-32/3 x ln x]  [x-scheme]  {S3: -5/9}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: 13/48, S3: 151/16, S4: 5/108, S6: 13/24}  -> ct (0, 13/48, 151/16, 5/108)
+   TOTAL x-scheme total                 {S1: -185/432, S2: -497/432, S3: 893/72, S4: -743/216, S5: -185/108, S6: -127/216, S7: -25/216, S9: -25/54}  -> NON-ct
+
+######## Printed tables ########
+
+== A Table IV printed (header +kappa~^2; corrected weight would be -4 kappa~^2)  (W/kappa^2 = 1/144) ==
+   (aa')^3 Box^3 /H^2                       [9/5 x ln x/x]  [x-scheme]  {S1: -1/24, S2: -1/240, S3: -3/20, S4: -1/3, S5: -1/6, S6: 19/120}  ct
+   (aa')^3 Box^2                            [9 x ln x/x]  [x-scheme]  {S2: -5/32, S3: -1/4, S6: -5/16}  ct
+   (aa')^3 Box^2                            [-21/5 x 1/x]  [canonical] {S2: -7/240, S3: -7/60, S6: -7/120}  ct
+   (aa')^3 Box H^2                          [-267/5 x ln x/x]  [x-scheme]  {S3: 89/240}  ct
+   (aa')^3 Box H^2                          [51 x 1/x]  [canonical] {S3: 17/48}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [-9/10 x ln x/x]  [x-scheme]  {S1: 1/24, S2: -59/240, S3: 1/16, S4: 1/2, S5: 1/6, S6: -79/120}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-99/10 x ln x/x]  [x-scheme]  {S2: 11/32, S3: 33/160, S6: 11/16}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-9/10 x 1/x]  [canonical] {S2: -1/80, S3: -3/80, S6: -1/40}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [36 x ln x/x]  [x-scheme]  {S3: -1/2}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-51/2 x 1/x]  [canonical] {S3: -17/48}  ct
+   (aa')^2 Lap H^2                          [128/5 x ln x/x]  [x-scheme]  {S3: -2/15}  ct
+   (aa')^2 Lap H^2                          [166/5 x 1/x]  [x-scheme]  {S3: 83/480}  ct
+   (aa')^2 Lap Box                          [-64/5 x ln x/x]  [x-scheme]  {S2: 2/45, S3: 1/5, S4: 22/135, S6: 4/45}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-4 x ln x/x]  [x-scheme]  {S3: 1/24}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-2 x 1/x]  [x-scheme]  {S3: -1/48}  ct
+   (aa')(a^2+a'^2) Lap Box                  [2 x ln x/x]  [x-scheme]  {S2: -1/72, S3: -7/144, S4: -11/216, S6: -1/36}  ct
+   (aa')(a^2+a'^2) Lap Box                  [2 x 1/x]  [x-scheme]  {S3: 1/24, S4: 1/36}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: -1/24, S3: -37/240, S6: -1/12}  -> ct (0, -1/24, -37/240, 0)
+   TOTAL x-scheme total                 {S2: -53/720, S3: -29/180, S4: 331/1080, S6: -53/360}  -> ct (0, -53/720, -29/180, 331/1080)
+
+== B Table VI printed, without its ln(aa') entries (row 11 read as Lap Box^2/H^2)  (W/kappa^2 = 1) ==
+   (aa')^3 Box^3 /H^2                       [1/3 x ln x/x]  [x-scheme]  {S1: -10/9, S2: -1/9, S3: -4, S4: -80/9, S5: -40/9, S6: 38/9}  ct
+   (aa')^3 Box^2                            [-3/2 x ln x/x]  [x-scheme]  {S2: 15/4, S3: 6, S6: 15/2}  ct
+   (aa')^3 Box H^2                          [25 x ln x/x]  [x-scheme]  {S3: -25}  ct
+   (aa')^3 Box H^2                          [-3/2 x 1/x]  [canonical] {S3: -3/2}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [-1/6 x ln x/x]  [x-scheme]  {S1: 10/9, S2: -59/9, S3: 5/3, S4: 40/3, S5: 40/9, S6: -158/9}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [7/6 x ln x/x]  [x-scheme]  {S2: -35/6, S3: -7/2, S6: -35/3}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-1/6 x 1/x]  [canonical] {S2: -1/3, S3: -1, S6: -2/3}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [1/3 x ln x/x]  [x-scheme]  {S3: -2/3}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [5/6 x 1/x]  [canonical] {S3: 5/3}  ct
+   (aa')^2 Lap H^2                          [4 x ln x/x]  [x-scheme]  {S3: -3}  ct
+   (aa')^2 Lap H^2                          [-14 x 1/x]  [x-scheme]  {S3: -21/2}  ct
+   (aa')^2 Lap Box                          [8/3 x ln x/x]  [x-scheme]  {S2: -4/3, S3: -6, S4: -44/9, S6: -8/3}  ct
+   (aa')^2 Lap Box                          [1/3 x 1/x]  [x-scheme]  {S3: 1/2, S4: 1/3}  ct
+   (aa')^2 Lap Box^2 /H^2                   [1/3 x ln x/x]  [x-scheme]  {S1: -1/16, S2: -13/24, S3: -2, S4: -53/18, S5: -1/4, S6: -5/6, S7: -37/36, S9: -37/9}  NON-ct
+   (aa')(a^2+a'^2) Lap H^2                  [22/3 x ln x/x]  [x-scheme]  {S3: -11}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-67/6 x 1/x]  [x-scheme]  {S3: -67/4}  ct
+   (aa')(a^2+a'^2) Lap Box                  [-11/3 x ln x/x]  [x-scheme]  {S2: 11/3, S3: 77/6, S4: 121/9, S6: 22/3}  ct
+   (aa')(a^2+a'^2) Lap Box                  [2/3 x 1/x]  [x-scheme]  {S3: 2, S4: 4/3}  ct
+   aa' Lap^2                                [-1 x ln x]  [x-scheme]  {S3: -5/8}  ct
+   aa' Lap^2                                [16/3 x 1/x]  [x-scheme]  {S2: -5/3, S4: 20/3, S6: -10/3}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: -1/3, S3: -5/6, S6: -2/3}  -> ct (0, -1/3, -5/6, 0)
+   TOTAL x-scheme total                 {S1: -1/16, S2: -215/24, S3: -487/8, S4: 331/18, S5: -1/4, S6: -53/3, S7: -37/36, S9: -37/9}  -> NON-ct
+
+== B Table VI printed, coefficient of ln(aa') in rows 4, 9, 12, 14  (W/kappa^2 = 1) ==
+   (aa')^2 Lap H^2                          [20 x 1/x]  [x-scheme]  {S3: 15}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [12 x 1/x]  [x-scheme]  {S3: 18}  ct
+   aa' Lap^2                                [2 x ln x]  [x-scheme]  {S3: 5/4}  ct
+   aa' Lap^2                                [-2 x 1/x]  [x-scheme]  {S2: 5/8, S4: -5/2, S6: 5/4}  ct
+   TOTAL canonical part (Box^k on 1/x)  {}  -> ct (0, 0, 0, 0)
+   TOTAL x-scheme total                 {S2: 5/8, S3: 137/4, S4: -5/2, S6: 5/4}  -> ct (0, 5/8, 137/4, -5/2)
+
+== B Table X printed (header kappa~^2)  (W/kappa^2 = 1/144) ==
+   (aa')^3 Box^3 /H^2                       [2 x ln x/x]  [x-scheme]  {S1: -5/108, S2: -1/216, S3: -1/6, S4: -10/27, S5: -5/27, S6: 19/108}  ct
+   (aa')^3 Box^2                            [-27 x ln x/x]  [x-scheme]  {S2: 15/32, S3: 3/4, S6: 15/16}  ct
+   (aa')^3 Box H^2                          [-378 x ln x/x]  [x-scheme]  {S3: 21/8}  ct
+   (aa')^3 Box H^2                          [-59 x 1/x]  [canonical] {S3: -59/144}  ct
+   (aa')^2(a^2+a'^2) Box^3 /H^2             [1 x ln x/x]  [x-scheme]  {S1: -5/108, S2: 59/216, S3: -5/72, S4: -5/9, S5: -5/27, S6: 79/108}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [-28 x ln x/x]  [x-scheme]  {S2: 35/36, S3: 7/12, S6: 35/18}  ct
+   (aa')^2(a^2+a'^2) Box^2                  [1 x 1/x]  [canonical] {S2: 1/72, S3: 1/24, S6: 1/36}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [178 x ln x/x]  [x-scheme]  {S3: -89/36}  ct
+   (aa')^2(a^2+a'^2) Box H^2                [-26 x 1/x]  [canonical] {S3: -13/36}  ct
+   (aa')^2 Lap H^2                          [-142/3 x ln x/x]  [x-scheme]  {S3: 71/288}  ct
+   (aa')^2 Lap H^2                          [508/3 x 1/x]  [x-scheme]  {S3: 127/144}  ct
+   (aa')^2 Lap Box                          [76/3 x ln x/x]  [x-scheme]  {S2: -19/216, S3: -19/48, S4: -209/648, S6: -19/108}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [-24 x ln x/x]  [x-scheme]  {S3: 1/4}  ct
+   (aa')(a^2+a'^2) Lap H^2                  [58 x 1/x]  [x-scheme]  {S3: 29/48}  ct
+   (aa')(a^2+a'^2) Lap Box                  [12 x ln x/x]  [x-scheme]  {S2: -1/12, S3: -7/24, S4: -11/36, S6: -1/6}  ct
+   (aa')(a^2+a'^2) Lap Box                  [4 x 1/x]  [x-scheme]  {S3: 1/12, S4: 1/18}  ct
+   aa' Lap^2                                [4 x 1/x]  [x-scheme]  {S2: -5/576, S4: 5/144, S6: -5/288}  ct
+   TOTAL canonical part (Box^k on 1/x)  {S2: 1/72, S3: -35/48, S6: 1/36}  -> ct (0, 1/72, -35/48, 0)
+   TOTAL x-scheme total                 {S1: -5/54, S2: 889/576, S3: 547/288, S4: -1897/1296, S5: -10/27, S6: 2987/864}  -> ct (-5/54, 2987/1728, 547/288, -1897/1296)
+
+######## The Lap Box^2 rows of B Table VI (T24-4) ########
+   row 11 alone (printed)             {S1: -1/16, S2: -13/24, S3: -2, S4: -53/18, S5: -1/4, S6: -5/6, S7: -37/36, S9: -37/9}
+   row 11 + T24-4 row (corrected)     {S2: -3/8, S3: -2/3, S4: -7/9, S6: -3/4}

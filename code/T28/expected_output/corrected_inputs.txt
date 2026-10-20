@@ -1,0 +1,40 @@
+T28 corrected inputs (sequential pass); every d_j in units K = H^(D-4)/(4 pi)^(D/2)
+  S1  a^2 Box^2      A (A conv.) 0
+  S2  H^2 a^2 Box    A (A conv.) (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1))
+  S3  H^4 a^2        A (A conv.) (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(1024*(D - 3)*(D - 1)**2*(D + 1))
+  S4  H^2 Lap        A (A conv.) 3*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)*gamma(D/2)/(16*(D - 3)*(D - 1)**3*(D + 1))
+  S5  H a d0 Box     A (A conv.) 0
+  S6  H^3 a d0       A (A conv.) (D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1))
+  S7  Lap Box        A (A conv.) 0
+  S8  a^-2 Lap^2     A (A conv.) 0
+  S9  H a^-1 Lap d0  A (A conv.) 0
+  S1  kinetic T = 0 ; s = 0
+  S2  kinetic T = (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1)) ; s = D*(pi*D**3*cot(pi*D/2) - 6*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 2*D - 6*pi*cot(pi*D/2) + 8)/(4*(D - 3)*(D - 2))
+  S3  kinetic T = (2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1)) ; s = (2*pi*D**4*cot(pi*D/2) - D**4 - 12*pi*D**3*cot(pi*D/2) + 7*D**3 + 22*pi*D**2*cot(pi*D/2) - 7*D**2 - 12*pi*D*cot(pi*D/2) - 15*D + 12)/(4*(D - 3)**2)
+  S4  kinetic T = -(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1)) ; s = -(pi*D**3*cot(pi*D/2) - 5*pi*D**2*cot(pi*D/2) - D**2 + 6*pi*D*cot(pi*D/2) + 4*D - 1)/((D - 3)*(D - 2))
+  S5  kinetic T = 0 ; s = 0
+  S6  kinetic T = (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 1)) ; s = D*(pi*D**3*cot(pi*D/2) - 6*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 2*D - 6*pi*cot(pi*D/2) + 8)/(4*(D - 3))
+  S7  kinetic T = 0 ; s = 0
+  S8  kinetic T = 0 ; s = 0
+  S9  kinetic T = 0 ; s = 0
+  cross R3 S1  T(w incl.) = -1/(D - 1) ; s = 0
+  cross R3 S2  T(w incl.) = -(D**3 - 12*D**2 + 44*D - 32)/(4*(D - 1)) ; s = 0
+  cross R3 S3  T(w incl.) = -(D - 4)*(D**5 - 15*D**4 + 158*D**3 - 668*D**2 + 1104*D - 576)/(32*(D - 1)) ; s = (D**3 - 5*D**2 + 7*D - 6)/(D*(D - 3))
+  cross R3 S4  T(w incl.) = -(15*D**3 - 82*D**2 + 128*D - 64)/(4*(D - 1)**2) ; s = 0
+  cross R3 S5  T(w incl.) = -2*(D - 2)/(D - 1) ; s = 0
+  cross R3 S6  T(w incl.) = -(D - 6)*(D - 2)*(D**2 - 6*D + 4)/(4*(D - 1)) ; s = 0
+  cross R3 S7  T(w incl.) = 0 ; s = 0
+  cross R3 S8  T(w incl.) = 0 ; s = 0
+  cross R3 S9  T(w incl.) = 0 ; s = 0
+  cross R2 S1  T(w incl.) = -(3*D**3 + 6*D**2 - 29*D - 28)/(2*D*(D - 1)**2*(D + 2)) ; s = 0
+  cross R2 S2  T(w incl.) = -(3*D**6 - 31*D**5 + 49*D**4 + 279*D**3 - 512*D**2 - 180*D + 272)/(8*D*(D - 1)**2*(D + 2)) ; s = 0
+  cross R2 S3  T(w incl.) = -(D - 4)*(D**6 - 7*D**5 - 87*D**4 + 1307*D**3 - 4586*D**2 + 5604*D - 2312)/(64*(D - 1)**2) ; s = -(D - 2)/(D - 3)
+  cross R2 S4  T(w incl.) = -(D**6 + 17*D**5 - 20*D**4 - 234*D**3 + 128*D**2 + 296*D - 32)/(8*D*(D - 1)**2*(D + 2)) ; s = 0
+  cross R2 S5  T(w incl.) = -(D - 2)*(3*D**3 + 6*D**2 - 29*D - 28)/(D*(D - 1)**2*(D + 2)) ; s = 0
+  cross R2 S6  T(w incl.) = -(D - 2)*(3*D**6 - 31*D**5 + 37*D**4 + 279*D**3 - 348*D**2 - 300*D + 48)/(8*D*(D - 1)**2*(D + 2)) ; s = 0
+  cross R2 S7  T(w incl.) = (D - 4)*(D + 1)*(D + 6)/(2*D*(D - 1)**2*(D + 2)) ; s = 0
+  cross R2 S8  T(w incl.) = 0 ; s = 0
+  cross R2 S9  T(w incl.) = (D - 4)*(D + 1)*(D + 6)/(2*(D - 1)**2*(D + 2)) ; s = 0
+  4-point S3 coefficient (times R): -D*(D**2 - 9*D + 16)/16 -> R*f at D=4: 2
+  table weights (kappa^2 units): I -(D - 2)**2/(16*(D - 1)**2) ; II 1 ; III (D - 2)/(8*(D - 1))
+  rows: Table I' = 0 ; Table II' 15 ; Table III' (canonical/R3/R2) [4, 6, 17]

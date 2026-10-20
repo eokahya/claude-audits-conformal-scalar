@@ -1,0 +1,86 @@
+== G07 E1: exact Ward identities in symbolic D (formal Leibniz vectors, abstract contraction) ==
+built all parts, terms and predictions [0.1 s]
+
+(0) Which parts respond in which channel (contraction placements; nonzero off shell / on shell):
+  WW  CC:y/y  3K:y/y  K3:y/y  KK:y/y
+  K   CC:0/0  3K:y/y  K3:0/0  KK:y/y
+  L   CC:0/0  3K:0/0  K3:y/y  KK:y/y
+  M   CC:0/0  3K:0/0  K3:0/0  KK:y/y
+  E   CC:0/0  3K:0/0  K3:0/0  KK:y/y
+
+(1) Pure-trace channel WW, reduced forms of the four printed brackets (q,qp on S; r,rp on G):
+  CC: r.r*rp.rp*(D - 1)**2
+  3K: -r.r*(D - 2)*(D - 1)*(qp.qp + qp.rp)
+  K3: -rp.rp*(D - 2)*(D - 1)*(q.q + q.r)
+  KK: -(D - 2)**2*(q.q + q.r)*(qp.qp + qp.rp)/4
+  prediction (off shell)  : -(D - 2)**2*(2*q.q + 2*q.r + r.r)*(2*qp.qp + 2*qp.rp + rp.rp)/16
+  prediction (on shell)   : -(D - 2)**2*(2*q.r + r.r)*(2*qp.rp + rp.rp)/16   [= -c^2 d^2 d'^2 (G S), c = (D-2) kappa/4]
+
+(2) Ward identity  sum of parts - prediction = 0 ?   (exact in D; off shell | on shell)
+  ledger prefactors, contraction slots  [baseline]                                 WW:ok|ok  K:ok|ok  L:ok|ok  M:ok|ok  E:ok|ok
+  printed prefactors, printed slots read by A (20)/B (18)  [printed, literal]      WW:FAIL|FAIL  K:FAIL|FAIL  L:FAIL|FAIL  M:FAIL|FAIL  E:FAIL|FAIL
+  printed prefactors, contraction slots                                            WW:FAIL|FAIL  K:FAIL|FAIL  L:FAIL|FAIL  M:ok|ok  E:ok|ok
+  ledger prefactors, printed slots read by A (20)/B (18)                           WW:ok|ok  K:FAIL|FAIL  L:FAIL|FAIL  M:FAIL|FAIL  E:FAIL|FAIL
+
+(3) Multipliers lambda_P of the PRINTED prefactors that satisfy the identity (contraction slots):
+  off shell, all channels together: unique {lam_3K: 8*(D - 1)/(D - 2), lam_CC: 4, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel WW alone: unique {lam_3K: 8*(D - 1)/(D - 2), lam_CC: 4, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel K  alone: unique {lam_3K: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel L  alone: unique {lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel M  alone: unique {lam_KK: 1}
+     channel E  alone: unique {lam_KK: 1}
+  on shell, all channels together: unique {lam_3K: 8*(D - 1)/(D - 2), lam_CC: 4, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel WW alone: unique {lam_3K: 8*(D - 1)/(D - 2), lam_CC: 4, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel K  alone: unique {lam_3K: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel L  alone: unique {lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel M  alone: unique {lam_KK: 1}
+     channel E  alone: unique {lam_KK: 1}
+  expected: lam_CC = 4 (T04-1), lam_3K = lam_K3 = 8(D-1)/(D-2) = kappa/kappa~ (T18-1), lam_KK = 1 (B (22) as printed)
+
+    the same with the literal A (20)/B (18) slot reading (no solution expected):
+  off shell: none
+     channel WW alone: unique {lam_3K: 8*(D - 1)/(D - 2), lam_CC: 4, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel K  alone: none
+     channel L  alone: unique {lam_3K: 0, lam_CC: 0, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel M  alone: family {lam_3K: 0, lam_CC: 0, lam_KK: 1}
+     channel E  alone: family {lam_3K: 0, lam_KK: 1}
+  on shell: none
+     channel WW alone: unique {lam_3K: 8*(D - 1)/(D - 2), lam_CC: 4, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel K  alone: none
+     channel L  alone: unique {lam_3K: 0, lam_CC: 0, lam_K3: 8*(D - 1)/(D - 2), lam_KK: 1}
+     channel M  alone: family {lam_3K: 0, lam_CC: 0, lam_KK: 1}
+     channel E  alone: family {lam_3K: 0, lam_KK: 1}
+
+    printed slots read by A (20)/B (18) versus contraction slots: where do the brackets differ?
+  WW: none
+  K : CC (on shell: nonzero), 3K (on shell: nonzero)
+  L : CC (on shell: nonzero), 3K (on shell: nonzero)
+  M : CC (on shell: nonzero), 3K (on shell: nonzero)
+  E : 3K (on shell: nonzero)
+  literal first half of B (28), pure-gauge channel E (on shell, bracket only): -4*(2*qp.r**2*r.rp - 2*qp.r*qp.rp*r.r - qp.r*r.r*rp.rp + 2*qp.r*r.rp**2 - qp.rp*r.r*r.rp)
+  contraction reading of the same: 0
+  literal A (26) middle term, mixed channel K (bracket * S): -2*rp.rp*(D*k.r*r.rp - k.rp*r.r)   (contraction reading: 0)
+
+(4) A (29): only the 3K ordering (K3 dropped), free multipliers for CC, 3K, KK:
+  off shell: none
+     channel L alone: none
+  on shell: none
+     channel L alone: none
+  WW with the 3K half doubled instead of 3K + K3 (ledger weights): off shell FAIL, on shell FAIL
+  L with the 3K half doubled instead of 3K + K3 (ledger weights): off shell FAIL, on shell FAIL
+
+(5) All 16 internal coefficients free (c_P,j multiplies term j of part P, contraction slots):
+  off shell, channels WW+K+L+M+E: unique; 16 of 16 coefficients fixed; fixed ones = ledger prefactor x printed coefficient: True
+  off shell, channels WW: family; 0 of 16 coefficients fixed; fixed ones = ledger prefactor x printed coefficient: True
+     rank of the constraints (generic D): 4 of 16
+  off shell, channels WW+E: family; 4 of 16 coefficients fixed; fixed ones = ledger prefactor x printed coefficient: True
+     rank of the constraints (generic D): 12 of 16
+  on shell, channels WW+K+L+M+E: unique; 16 of 16 coefficients fixed; fixed ones = ledger prefactor x printed coefficient: True
+  on shell, channels WW: family; 0 of 16 coefficients fixed; fixed ones = ledger prefactor x printed coefficient: True
+     rank of the constraints (generic D): 4 of 16
+  on shell, channels WW+E: family; 4 of 16 coefficients fixed; fixed ones = ledger prefactor x printed coefficient: True
+     rank of the constraints (generic D): 12 of 16
+  (a unique off-shell solution means the Ward identities alone fix every internal coefficient of A (26), B (22)
+   and B (28), given their tensor structures)
+
+total runtime 7.1 s

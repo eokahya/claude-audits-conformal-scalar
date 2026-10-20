@@ -1,0 +1,14 @@
+(1) y-calculus identities (generic f)
+  [True] Box f(y) = H^2[(4y-y^2) f'' + 4(2-y) f']
+  [True] Lap f(y) = aa' H^2 [P + u Q] f
+  [True] [Box, Lap] = 0
+(2) explicit-coordinate H -> 0 of (aa')^3 Box^3/H^2 [ln x/x] (x H^4)
+  [True] d_tau a = H a^2 for a = a0/(1 - a0 H tau)
+      limit = -229323571200000000/10004000600040001   prediction -3072/(a0^2 Dx^8) = -229323571200000000/10004000600040001
+  [True] explicit-coordinate H^0 limit equals the y-engine prediction
+(3) explicit-coordinate flat limits of the ledger closed forms
+  [True] T26 (1) cross closed form -> -458647142400000000/10004000600040001 = -6144/(a0^2 Dx^8) = -458647142400000000/10004000600040001
+  [True] T24 (1) KK closed form -> 0 (flat KK = 0)
+  [True] T12 (4) CC-CC kernel = 0 identically (flat CC-CC = 0)
+
+ALL CHECKS PASSED

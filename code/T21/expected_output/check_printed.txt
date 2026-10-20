@@ -1,0 +1,90 @@
+=== controls (outside T21 scope): rows (1A), (7A) of Tables XXVIII, XXXI ===
+  D=4 (1A): term 16.43414231080389168912825   rows 16.43414231080389168912825   OK
+  D=4 (7A): term -13.76377209741447545610911   rows -13.76377209741447545610911   OK
+  D=5 (1A): term 26.05241325010563155286693   rows 26.05241325010563155286693   OK
+  D=5 (7A): term -12.42695111588524196364138   rows -12.42695111588524196364138   OK
+
+=== printed (3A), (3C): T34 ===
+  sigma (h/c104) as printed, (3A): {'beta2': 1, 'gamma1': 1, 'gamma2': 1, 'gamma3': 1, 'delta': 1, 'eps1': -1, 'eps2': 1, 'eps3': 1, 'zeta': 1}
+  (3A) printed                                               FAILS
+      P: residual at offsets [-1, -2, -3, 0]
+      Q: residual at offsets [-1, -2, -3, 0]
+      R: residual at offsets []
+      most singular offsets: {('P', -3): 64*p*q*(D - 1)*(p - 1), ('Q', -3): -32*p*q*(D - 1)*(p - 1)}
+  (3A) with header -C2 f_eps1(3A)                            FAILS
+      P: residual at offsets [-1, -2, 0]
+      Q: residual at offsets [-1, -2, 0]
+      R: residual at offsets []
+      residual (3A, corrected header), by offset:
+         ('P', -1) 2*p*q*(D**2*p + D**2*q - 2*D**2 + 2*D*p*q - 7*D*p + 2*D*q**2 - 19*D*q + 22*D - 2*p*q + 6*p - 2*q**2 + 58*q - 60)/(p + q - 2)
+         ('P', -2) -8*p*q*(q - 1)*(D*p + D*q - 6*D - p - q + 26)/(p + q - 2)
+         ('P', 0) -2*p*q*(D - 1)*(D*p + D*q - 2*D + 2*p*q - 6*p + 2*q**2 - 8*q + 10)/((p + q - 2)*(p + q - 1))
+         ('Q', -1) p*q*(D - 1)*(D*p + D*q - D + 2*p*q - 6*p + 2*q**2 - 8*q + 7)/(p + q - 1)
+         ('Q', -2) -4*p*q*(q - 1)*(D*p + D*q + 2*D - p - q - 22)/(p + q - 2)
+         ('Q', 0) -p*q*(D - 1)*(D*p + D*q - 2*D + 2*p*q - 6*p + 2*q**2 - 8*q + 10)/((p + q - 2)*(p + q - 1))
+      at p = q = 1-D/2 (coefficient of y^(2-D+k); value at D=4):
+         ('P', -1) (-2*(D - 2)**2*(2*D - 7), -8)
+         ('P', -2) ((D - 2)**2*(D**2 + 3*D - 24), 16)
+         ('P', 0) (-3*(D - 2)**2/2, -6)
+         ('Q', -1) (-(D - 2)**2*(4*D - 3)/4, -13)
+         ('Q', -2) ((D - 2)**2*(D**2 - 5*D + 24)/2, 40)
+         ('Q', 0) (-3*(D - 2)**2/4, -3)
+      overall sign test: with -kappa~^2 (130) the residual has offsets [-4, -3, -2, -1, 0]
+  sigma as printed, (3C): {'beta2': 1, 'gamma1': 1, 'gamma2': 1, 'gamma3': 1, 'delta': 1, 'eps1': 1, 'eps2': 1, 'eps3': 1, 'zeta': 1}
+  (3C) printed                                               FAILS
+      P: residual at offsets [-1, -2, 0]
+      Q: residual at offsets [-1, -2, 0]
+      R: residual at offsets []
+  (3C) residual = (3A, corrected header) residual with A -> C : True
+
+=== printed (4A), (4C): T56 ===
+  sigma as printed, (4A): {'alpha': 1, 'beta1': 1, 'beta2': 1, 'gamma1': 1, 'gamma2': 1, 'gamma3': 1, 'delta': 1, 'eps1': 1, 'eps2': 1, 'eps3': 0, 'zeta': 1}
+  (4A) printed (eps3 row omitted from header)                FAILS
+      P: residual at offsets [-1, -2, -3, -4, 0, 1]
+      Q: residual at offsets [-1, -2, -3, -4, 0]
+      R: residual at offsets [-2, -3, -4]
+      leading offsets: {('P', -4): 128*q*(q - 2)*(q - 1)*(p + q - 3), ('Q', -4): -128*q*(q - 2)*(q - 1)*(p + q - 3), ('R', -4): 32*q*(q - 2)*(q - 1)*(p + q - 3)}
+  (4A) with +C4 f_eps3(4A)                                   FAILS
+      P: residual at offsets [-1, -2, -3, -4, 0, 1]
+      Q: residual at offsets [-1, -2, -3, -4, 0]
+      R: residual at offsets [-2, -3, -4]
+  (4A) with I^3[FA^(3)] in f_zeta(4A)                        FAILS
+      P: residual at offsets [-1, -2, 0, 1]
+      Q: residual at offsets [-1, -2, -3, 0]
+      R: residual at offsets [-2, -3]
+  (4A) with both corrections                                 FAILS
+      P: residual at offsets [-1, -2, 0, 1]
+      Q: residual at offsets [-1, -2, -3, 0]
+      R: residual at offsets [-2, -3]
+      residual (4A, both corrections), offsets -3, -2:
+         ('P', -2) -8*(D**2*p**3 + D**2*p**2*q - 3*D**2*p**2 + 2*D**2*p*q**2 - 3*D**2*p*q + 2*D**2*p - 4*D*p**3 + 8*D*p**2*q**2 - 12*D*p**2*q + 12*D*p**2 + 12*D*p*q**3 - 36*D*p*q**2 + 28*D*p*q - 8*D*p + 4*D*q**4 - 16*D*q**3 + 20*D*q**2 - 8*D*q + 8*p**3*q**2 - 7*p**3*q + 4*p**3 + 16*p**2*q**3 - 43*p**2*q**2 + 30*p**2*q - 12*p**2 + 8*p*q**4 - 40*p*q**3 + 123*p*q**2 - 95*p*q + 8*p - 4*q**4 + 16*q**3 - 20*q**2 + 8*q)/(p + q - 2)
+         ('Q', -2) 4*(D**2*p**3 + D**2*p**2*q - 3*D**2*p**2 - D**2*p*q + 2*D**2*p - 4*D*p**3 - 4*D*p**2*q + 12*D*p**2 + 4*D*p*q**3 - 21*D*p*q**2 + 21*D*p*q - 8*D*p + 4*D*q**4 - 16*D*q**3 + 20*D*q**2 - 8*D*q + p**3*q + 4*p**3 - 17*p**2*q**2 + 20*p**2*q - 12*p**2 - 22*p*q**3 + 110*p*q**2 - 92*p*q + 8*p - 4*q**4 + 16*q**3 - 20*q**2 + 8*q)/(p + q - 2)
+         ('Q', -3) 80*p*q*(q - 1)
+         ('R', -2) 8*p*q*(q - 1)*(p + q + 3)/(p + q - 2)
+         ('R', -3) -40*p*q*(q - 1)
+      at p = q = 1-D/2 (coefficient of y^(2-D+k); value at D=4):
+         ('P', -1) (-(D - 2)*(4*D**4 - 29*D**3 - 80*D**2 + 391*D - 278)/(4*(D - 1)), 413/3)
+         ('P', -2) ((D - 2)*(17*D**2 - 91*D + 130), 76)
+         ('P', 0) (-(D - 2)*(25*D**3 - 86*D**2 + 2*D + 83)/(8*(D - 1)), -105/4)
+         ('P', 1) (D*(D - 5)*(D - 2)**2/(2*(D - 1)), -8/3)
+         ('Q', -1) (-(D - 2)**2*(18*D**2 - 16*D + 5)/(4*(D - 1)), -229/3)
+         ('Q', -2) (-(D - 2)*(D**3 - 25*D + 50), -28)
+         ('Q', -3) (-10*D*(D - 2)**2, -160)
+         ('Q', 0) ((D - 2)*(7*D**3 - 37*D**2 + 55*D - 17)/(4*(D - 1)), 59/6)
+         ('R', -2) (-(D - 5)*(D - 2)**2, 4)
+         ('R', -3) (5*D*(D - 2)**2, 80)
+  (4A) both corrections + sign flip of f_alpha(4A)           FAILS
+      P: residual at offsets [-1, -2, 0, 1]
+      Q: residual at offsets [-1, -2, -3, 0]
+      R: residual at offsets [-2, -3]
+      overall sign test: with -kappa~^2 (130) the residual has offsets [-4, -3, -2, -1, 0, 1]
+  sigma as printed, (4C): {'alpha': 1, 'beta1': 1, 'beta2': 1, 'gamma1': 1, 'gamma2': 1, 'gamma3': 1, 'delta': 1, 'eps1': 1, 'eps2': 1, 'eps3': 1, 'zeta': 1}
+  (4C) printed (literal A'' in f_eps1(4C) kept)              FAILS
+      P: residual at offsets [-1, -2, -3, -4, 0, 1, q2 - s - 1, q2 - s - 2]
+      Q: residual at offsets [-1, -2, -3, -4, 0, q2 - s - 2]
+      R: residual at offsets [-2, -3, -4]
+  (4C) with A''->C'', +C4 f_eps3, zeta fix                   FAILS
+      P: residual at offsets [-1, -2, 0, 1]
+      Q: residual at offsets [-1, -2, -3, 0]
+      R: residual at offsets [-2, -3]
+  (4C) residual = (4A) residual with A -> C : True

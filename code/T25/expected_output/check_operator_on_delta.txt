@@ -1,0 +1,55 @@
+basis check: each structure decomposes onto itself only
+   S1  OK
+   S2  OK
+   S3  OK
+   S4  OK
+   S5  OK
+   S6  OK
+   S7  OK
+   S8  OK
+   S9  OK
+   Q1  OK
+   Q2  OK
+   Q3  OK
+   R1  OK
+   R2  OK
+   R3  OK
+   R4  OK
+=== printed
+   alpha   agrees with derived.py  (row: 0 nonzero structures)
+   beta1   agrees with derived.py  (row: 3 nonzero structures)
+   beta2   agrees with derived.py  (row: 6 nonzero structures)
+   gamma1  agrees with derived.py  (row: 3 nonzero structures)
+   gamma2  agrees with derived.py  (row: 3 nonzero structures)
+   gamma3  agrees with derived.py  (row: 3 nonzero structures)
+   delta   agrees with derived.py  (row: 0 nonzero structures)
+   eps1    agrees with derived.py  (row: 1 nonzero structures)
+   eps2    agrees with derived.py  (row: 1 nonzero structures)
+   eps3    agrees with derived.py  (row: 1 nonzero structures)
+   zeta    agrees with derived.py  (row: 0 nonzero structures)
+=== corrected (R2)
+   alpha   agrees with derived.py  (row: 0 nonzero structures)
+   beta1   agrees with derived.py  (row: 3 nonzero structures)
+   beta2   agrees with derived.py  (row: 6 nonzero structures)
+   gamma1  agrees with derived.py  (row: 10 nonzero structures)
+   gamma2  agrees with derived.py  (row: 10 nonzero structures)
+   gamma3  agrees with derived.py  (row: 3 nonzero structures)
+   delta   agrees with derived.py  (row: 3 nonzero structures)
+   eps1    agrees with derived.py  (row: 3 nonzero structures)
+   eps2    agrees with derived.py  (row: 3 nonzero structures)
+   eps3    agrees with derived.py  (row: 1 nonzero structures)
+   zeta    agrees with derived.py  (row: 0 nonzero structures)
+=== R3
+   alpha   agrees with derived.py  (row: 0 nonzero structures)
+   beta1   agrees with derived.py  (row: 0 nonzero structures)
+   beta2   agrees with derived.py  (row: 0 nonzero structures)
+   gamma1  agrees with derived.py  (row: 6 nonzero structures)
+   gamma2  agrees with derived.py  (row: 3 nonzero structures)
+   gamma3  agrees with derived.py  (row: 0 nonzero structures)
+   delta   agrees with derived.py  (row: 0 nonzero structures)
+   eps1    agrees with derived.py  (row: 0 nonzero structures)
+   eps2    agrees with derived.py  (row: 1 nonzero structures)
+   eps3    agrees with derived.py  (row: 0 nonzero structures)
+   zeta    agrees with derived.py  (row: 0 nonzero structures)
+ALL ROWS AGREE
+runtime 36 s

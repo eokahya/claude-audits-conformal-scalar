@@ -1,0 +1,26 @@
+(a) flat contraction <R1(x) P_rs(x')> = 2 (d_r d_s - eta_rs d^2) i Delta (explicit components)
+   D = 4                                                                                        OK
+   D = 5                                                                                        OK
+   D = 6                                                                                        OK
+(b) flat cross kernel, pointwise, exact in D
+   -4 d^2(dG.dG) = -D(D-1)(D-2)^2 Gamma(D/2-1)^2/(2 pi^D) (x^2)^-D                              OK
+   d^2 G = 0 for x != x' (so the eta^{mu nu} d^2 i Delta part is a contact term)                OK
+(c) flat limits of the corrected representations (pointwise, exact in D)
+   R3: gamma1[c_D y^-D] -> flat kernel                                                          OK
+   R2: gamma2 c_Dp1 = -gamma1 c_Dp1/2 (so that only (a-a')^2 y^(-1-D) survives)                 OK
+   R2: beta2 + gamma1,2 (c_D, c_Dp1) + delta + eps1 + eps2 -> flat kernel                       OK
+(d) flat local part and d1
+   flat limit of (145) = flat dim-reg local part with mu = H/2 (ratio 1)                        OK
+   (x^2)^(1-D) = d^2 (x^2)^(2-D)/(2(D-2)^2) pointwise                                           OK
+   b1 (flat) = -1/(D - 1)
+   b1 = -1/(D-1) exactly in D                                                                   OK
+   required S1 Total (table units) = -8/(D - 2)
+   R3         S1 Total = -8/(D - 2) ; minus required = 0
+   R3: S1 Total equals the flat value at D = 4 (pole of d1)                                     OK
+   R3: S1 Total equals the flat value exactly in D                                              OK
+   corrected  S1 Total = -4*(3*D**3 + 6*D**2 - 29*D - 28)/(D*(D - 2)*(D - 1)*(D + 2)) ; minus required = -4*(D - 4)*(D + 1)*(D + 7)/(D*(D - 2)*(D - 1)*(D + 2))
+   corrected: S1 Total equals the flat value at D = 4 (pole of d1)                              OK
+   (info) R2 differs from the flat value by O(D-4), i.e. only in the finite part of d1 (representation dependence, chapter Sec. T25:repr)
+   printed (160) bracket x 8(D-1)/(D-2) = -1/(D - 1)
+   printed d1 x 8(D-1)/(D-2) = flat b1 exactly (only the T18-1 weight is wrong in (160))        OK
+ALL CHECKS PASSED

@@ -1,0 +1,5 @@
+D=4:  P_I.T^J = 0 for I!=J: True;  sum_I P_I.T^I = sym. identity: True;  T^A+T^B+T^C = flat (B 179) tensor: True
+D=5:  P_I.T^J = 0 for I!=J: True;  sum_I P_I.T^I = sym. identity: True;  T^A+T^B+T^C = flat (B 179) tensor: True
+D=6:  P_I.T^J = 0 for I!=J: True;  sum_I P_I.T^I = sym. identity: True;  T^A+T^B+T^C = flat (B 179) tensor: True
+D=7:  P_I.T^J = 0 for I!=J: True;  sum_I P_I.T^I = sym. identity: True;  T^A+T^B+T^C = flat (B 179) tensor: True
+negative control D=5 with -2/(D-2) in T^A: off-diagonal True, identity False

@@ -1,0 +1,17 @@
+(i)  Box/H^2 f(y) = (4y - y^2) f'' + 4(2 - y) f'  in explicit coordinates: residual 0
+(ii) Lap f(y) = H^2[p(6f' + 4yf'' - 8f'') + s 4f'']   in explicit coordinates: residual 0
+Table I' [V5] complete table: Phi = {pp: 0, ps: 0, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -144*(5*y**3 + 5*y**2 + 72*y + 192)/(5*y**4),  Phi_ps = 288*(5*y**2 + 30*y + 48)/(5*y**4)
+Table I' [V5b] complete table: Phi = {pp: 0, ps: 0, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -48*(15*y**3 + 95*y**2 - 104*y - 704)/(5*y**4),  Phi_ps = 96*(15*y**2 - 70*y - 176)/(5*y**4)
+Table II' [R] complete table: Phi = {pp: -384*(y - 10)/y**4, ps: -1920/y**4, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -8*(3*y**2 - 128*y + 128)/y**4,  Phi_ps = -32*(3*y - 16)/y**4
+Table II' [canonical] complete table: Phi = {pp: -384*(y - 10)/y**4, ps: -1920/y**4, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -384*(y - 10)/y**4,  Phi_ps = -1920/y**4
+Table III' [canonical] complete table: Phi = {pp: -1536*(y + 4)/y**4, ps: 0, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -1536*(y + 4)/y**4,  Phi_ps = 0
+Table III' [R3] complete table: Phi = {pp: -1536*(y + 4)/y**4, ps: 0, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -1536*(y + 4)/y**4,  Phi_ps = 0
+Table III' [R2] complete table: Phi = {pp: -1536*(y + 4)/y**4, ps: 0, ss: 0}  -> closed form reproduced: True
+      rows without nabla^2 only: Phi_pp = -64*(3*y**3 - 5*y**2 + 216*y - 320)/y**5,  Phi_ps = -128*(6*y**2 - 5*y + 80)/y**5
+ALL CORRECTED INPUTS REPRODUCE THEIR CLOSED FORMS

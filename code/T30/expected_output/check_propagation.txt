@@ -1,0 +1,27 @@
+=== default
+   (45),(46) constants: {'C45': {p0: 3, p1: 1}, 'C46': {q0: -2, q1: 0, q2: 1, qL: 3}}
+   (47) coefficients  : {'a2d2': 1, 'ad': 4, 'k2': 1}
+   K=2 1/x   : -1/a   [identity - direct: 0]
+   K=2 lnx/x : -L_a/a + 3/a   [identity - direct: 0]
+   K=2 lnx   : 1/12 - 1/(2*a)
+   K=3 1/x   : -L_a/a + 1/a   [identity - direct: 0]
+   K=3 lnx/x : -L_a**2/(2*a) + 2*L_a/a - 3/a + pi**2/(3*a)   [identity - direct: 0]
+   K=3 lnx   : -L_a/(2*a) + 1/6 + 1/(4*a)
+=== a_init = 2
+   (45),(46) constants: {'C45': {p0: 3, p1: 1}, 'C46': {q0: -2, q1: 0, q2: 1, qL: 3}}
+   (47) coefficients  : {'a2d2': 1, 'ad': 4, 'k2': 1}
+   K=2 1/x   : -1/(2*a)   [identity - direct: 0]
+   K=2 lnx/x : -L_a/(2*a) + log(2)/(2*a) + 3/(2*a)   [identity - direct: 0]
+   K=2 lnx   : 1/48 - 1/(4*a)
+   K=3 1/x   : -L_a/a + log(2)/a + 1/a   [identity - direct: 0]
+   K=3 lnx/x : -L_a**2/(2*a) + L_a*log(2)/a + 2*L_a/a - 3/a - 2*log(2)/a - log(2)**2/(2*a) + pi**2/(3*a)   [identity - direct: 0]
+   K=3 lnx   : -L_a/(2*a) + 1/12 + 1/(4*a) + log(2)/(2*a)
+=== box_friction = 3
+   (45),(46) constants: {'C45': {p0: 8/3, p1: 2/3}, 'C46': {q0: -10/9, q1: 2/9, q2: 2/3, qL: 8/3}}
+   (47) coefficients  : {'a2d2': 1, 'ad': 5, 'k2': 1}
+   K=2 1/x   : -1/a   [identity - direct: 0]
+   K=2 lnx/x : -L_a/a + 3/a   [identity - direct: 0]
+   K=2 lnx   : 1/12 - 1/(2*a)
+   K=3 1/x   : -L_a/a + 1/a   [identity - direct: 1/(6*a)]
+   K=3 lnx/x : -L_a**2/(2*a) + 2*L_a/a - 3/a + pi**2/(3*a)   [identity - direct: -13/(36*a)]
+   K=3 lnx   : -L_a/(2*a) + 1/6 + 1/(4*a)

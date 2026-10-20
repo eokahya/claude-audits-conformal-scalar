@@ -1,0 +1,99 @@
+vertices from B (19), (21): 18 and 50 terms, reconstruction residuals 0, 0
+units: N^2 = H^4/(4pi)^4; kappa = 1, kappa~ = 1/12; K = kernel / (kappa kappa~ N^2); H = 3/2, x' = (Fraction(1, 7), Fraction(-2, 5), Fraction(3, 11)), a' = 6/5
+
+P1: a = 2, y0 = 3821/1500 = 2.547333
+   definition (13)+(19)+(21):  K = -3563029886976000000/213161197201681 = -1.671518988329e+04
+     normal part (A = 4/y - 2 ln y) -4509344076274483200/213161197201681 ; k ln(aa') part 247661394739200/55786756661
+     T^A, T^B, T^C parts of the 1/y pieces: -1.689423e+04, 6.003051e+03, -2.396210e+03 ; their sum -1.328739e+04
+     constant in iDelta_A (c, ln y0, ln a0a0'): 0
+     ordering 3K alone: -8.357595e+03 ; K3 alone: -8.357595e+03  (A (29) keeps only 3K: ratio 3K/full = 0.500000)
+     exact: 2 x (3K alone) - K = 0 ; 3K - K3 = 0
+     twelve terms (104) x 1: -3563029886976000000/213161197201681 ; minus definition: 0
+     T26 closed form -1536 H^4 (aa')^3 (y+4)/y^4 = -3563029886976000000/213161197201681 ; minus definition: 0
+     log part vs ledger Table II (T19, kk~)   table 4439.42988556 (ln x coeff 0); K_log/T = 1.0
+     log part vs printed Table II (k~^2)      table -66912.7965568 (ln x coeff 0); K_log/T = -0.06634650043 ; 12 K_log/T = -0.7961580052
+     normal part vs sum_X X[f_X] (T26 (5), complete R2 functions at D = 4): difference 0
+   Table X versions:
+     B       printed B Table X, row 1 = 2 ln x/x                K/T = -4.374937      12K/T = -52.499244     ln(y0/4) coeff -25966.5     rel.res |T-12K|/|12K| 1.019
+     B+II    printed B Table X + printed Table II               K/T = 0.26493306     12K/T = 3.1791967      ln(y0/4) coeff -25966.5     rel.res |T-12K|/|12K| 0.6855
+     C       printed, row 1 = 0 (= C Table III, Erratum item 3) K/T = -0.64436692    12K/T = -7.7324031     ln(y0/4) coeff -27724.8     rel.res |T-12K|/|12K| 1.129
+     C+II    row 1 = 0 + printed Table II                       K/T = 0.40796306     12K/T = 4.8955567      ln(y0/4) coeff -27724.8     rel.res |T-12K|/|12K| 0.7957
+     Ckk     row 1 = 0, unit kappa kappa~ (C after Erratum)     K/T = -0.644366923348         ln(y0/4) coeff -27724.8     rel.res 2.552
+     V0      T26-1: Table X of the printed inputs               K/T = 0.12290196     12K/T = 1.4748235      ln(y0/4) coeff 0.0          rel.res |T-12K|/|12K| 0.322
+     CAN     LEDGER: T26 canonical                              K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R3      LEDGER: T26 R3                                     K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R2      LEDGER: T26 R2                                     K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R2-dl   ablation: R2 without the dropped f_zeta log (T26-2) K/T = 0.99724115118          ln(y0/4) coeff 0.0          rel.res 0.002766
+     R2+II   ablation: R2 + ledger Table II once more           K/T = 1.36164195833          ln(y0/4) coeff 0.0          rel.res 0.2656
+     CAN+r1  ablation: canonical without row 1                  K/T = -3.09275703963         ln(y0/4) coeff -1758.3      rel.res 1.323
+     R2-IIp  ablation: R2 with printed Table II (x 1/12) for ledger II K/T = 0.625318399624         ln(y0/4) coeff 0.0          rel.res 0.5992
+
+P2: a = 1, y0 = 6521/12000 = 0.543417
+   definition (13)+(19)+(21):  K = -1265923730571264000000/1808243034480481 = -7.000849478925e+05
+     normal part (A = 4/y - 2 ln y) -1283286281278309171200/1808243034480481 ; k ln(aa') part 2662559531827200/277295358761
+     T^A, T^B, T^C parts of the 1/y pieces: -8.346263e+05, 4.025276e+05, -2.190120e+05 ; their sum -6.511107e+05
+     constant in iDelta_A (c, ln y0, ln a0a0'): 0
+     ordering 3K alone: -3.500425e+05 ; K3 alone: -3.500425e+05  (A (29) keeps only 3K: ratio 3K/full = 0.500000)
+     exact: 2 x (3K alone) - K = 0 ; 3K - K3 = 0
+     twelve terms (104) x 1: -1265923730571264000000/1808243034480481 ; minus definition: 0
+     T26 closed form -1536 H^4 (aa')^3 (y+4)/y^4 = -1265923730571264000000/1808243034480481 ; minus definition: 0
+     log part vs ledger Table II (T19, kk~)   table 9601.88999817 (ln x coeff 0); K_log/T = 1.0
+     log part vs printed Table II (k~^2)      table -39890.2529048 (ln x coeff 0); K_log/T = -0.2407076742 ; 12 K_log/T = -2.88849209
+     normal part vs sum_X X[f_X] (T26 (5), complete R2 functions at D = 4): difference 0
+   Table X versions:
+     B       printed B Table X, row 1 = 2 ln x/x                K/T = 0.6344307      12K/T = 7.6131684      ln(y0/4) coeff -14470.4     rel.res |T-12K|/|12K| 0.8686
+     B+II    printed B Table X + printed Table II               K/T = 0.61229659     12K/T = 7.3475591      ln(y0/4) coeff -14470.4     rel.res |T-12K|/|12K| 0.8639
+     C       printed, row 1 = 0 (= C Table III, Erratum item 3) K/T = 1.6815465      12K/T = 20.178557      ln(y0/4) coeff -15500.7     rel.res |T-12K|/|12K| 0.9504
+     C+II    row 1 = 0 + printed Table II                       K/T = 1.5345194      12K/T = 18.414233      ln(y0/4) coeff -15500.7     rel.res |T-12K|/|12K| 0.9457
+     Ckk     row 1 = 0, unit kappa kappa~ (C after Erratum)     K/T = 1.68154645332          ln(y0/4) coeff -15500.7     rel.res 0.4053
+     V0      T26-1: Table X of the printed inputs               K/T = 0.50370293     12K/T = 6.0444351      ln(y0/4) coeff 0.0          rel.res |T-12K|/|12K| 0.8346
+     CAN     LEDGER: T26 canonical                              K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R3      LEDGER: T26 R3                                     K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R2      LEDGER: T26 R2                                     K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R2-dl   ablation: R2 without the dropped f_zeta log (T26-2) K/T = 1.00075700223          ln(y0/4) coeff 0.0          rel.res 0.0007564
+     R2+II   ablation: R2 + ledger Table II once more           K/T = 1.01390604721          ln(y0/4) coeff 0.0          rel.res 0.01372
+     CAN+r1  ablation: canonical without row 1                  K/T = 54.1289468865          ln(y0/4) coeff -1030.28     rel.res 0.9815
+     R2-IIp  ablation: R2 with printed Table II (x 1/12) for ledger II K/T = 0.981871139049         ln(y0/4) coeff 0.0          rel.res 0.01846
+
+P3: a = 1/3, y0 = 7421/1440 = 5.153472
+   definition (13)+(19)+(21):  K = -19587186668077056/3032841585280081 = -6.458361281758e+00
+     normal part (A = 4/y - 2 ln y) -1617964421150048256/75821039632002025 ; k ln(aa') part 152039449460736/10217091986525
+     T^A, T^B, T^C parts of the 1/y pieces: -1.224365e+01, 2.592152e+00, 3.850680e+00 ; their sum -5.800815e+00
+     constant in iDelta_A (c, ln y0, ln a0a0'): 0
+     ordering 3K alone: -3.229181e+00 ; K3 alone: -3.229181e+00  (A (29) keeps only 3K: ratio 3K/full = 0.500000)
+     exact: 2 x (3K alone) - K = 0 ; 3K - K3 = 0
+     twelve terms (104) x 1: -19587186668077056/3032841585280081 ; minus definition: 0
+     T26 closed form -1536 H^4 (aa')^3 (y+4)/y^4 = -19587186668077056/3032841585280081 ; minus definition: 0
+     log part vs ledger Table II (T19, kk~)   table 14.8808926905 (ln x coeff 0); K_log/T = 1.0
+     log part vs printed Table II (k~^2)      table -231.708229852 (ln x coeff 0); K_log/T = -0.06422254704 ; 12 K_log/T = -0.7706705644
+     normal part vs sum_X X[f_X] (T26 (5), complete R2 functions at D = 4): difference 0
+   Table X versions:
+     B       printed B Table X, row 1 = 2 ln x/x                K/T = 0.04746753     12K/T = 0.56961036     ln(y0/4) coeff -59.5559     rel.res |T-12K|/|12K| 0.7556
+     B+II    printed B Table X + printed Table II               K/T = 0.017561026    12K/T = 0.21073231     ln(y0/4) coeff -59.5559     rel.res |T-12K|/|12K| 3.745
+     C       printed, row 1 = 0 (= C Table III, Erratum item 3) K/T = 0.053325745    12K/T = 0.63990894     ln(y0/4) coeff -63.5796     rel.res |T-12K|/|12K| 0.5627
+     C+II    row 1 = 0 + printed Table II                       K/T = 0.018304989    12K/T = 0.21965986     ln(y0/4) coeff -63.5796     rel.res |T-12K|/|12K| 3.552
+     Ckk     row 1 = 0, unit kappa kappa~ (C after Erratum)     K/T = 0.0533257451882         ln(y0/4) coeff -63.5796     rel.res 17.75
+     V0      T26-1: Table X of the printed inputs               K/T = 0.023064354    12K/T = 0.27677224     ln(y0/4) coeff 0.0          rel.res |T-12K|/|12K| 2.613
+     CAN     LEDGER: T26 canonical                              K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R3      LEDGER: T26 R3                                     K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R2      LEDGER: T26 R2                                     K/T = 1.0            [EXACT] ln(y0/4) coeff 0.0          rel.res 0.0
+     R2-dl   ablation: R2 without the dropped f_zeta log (T26-2) K/T = 0.708642938683         ln(y0/4) coeff 0.0          rel.res 0.4111
+     R2+II   ablation: R2 + ledger Table II once more           K/T = -0.766795749201         ln(y0/4) coeff 0.0          rel.res 2.304
+     CAN+r1  ablation: canonical without row 1                  K/T = -0.760824052622         ln(y0/4) coeff -4.02369     rel.res 2.314
+     R2-IIp  ablation: R2 with printed Table II (x 1/12) for ledger II K/T = 0.158884025937         ln(y0/4) coeff 0.0          rel.res 5.294
+
+SUMMARY: K/T at P1, P2, P3 (for k~^2-header tables the true-kernel ratio is 12 K/T)
+  B       printed B Table X, row 1 = 2 ln x/x                  -4.374937, 0.6344307, 0.04746753
+  B+II    printed B Table X + printed Table II                 0.26493306, 0.61229659, 0.017561026
+  C       printed, row 1 = 0 (= C Table III, Erratum item 3)   -0.64436692, 1.6815465, 0.053325745
+  C+II    row 1 = 0 + printed Table II                         0.40796306, 1.5345194, 0.018304989
+  Ckk     row 1 = 0, unit kappa kappa~ (C after Erratum)       -0.64436692, 1.6815465, 0.053325745
+  V0      T26-1: Table X of the printed inputs                 0.12290196, 0.50370293, 0.023064354
+  CAN     LEDGER: T26 canonical                                1.0, 1.0, 1.0
+  R3      LEDGER: T26 R3                                       1.0, 1.0, 1.0
+  R2      LEDGER: T26 R2                                       1.0, 1.0, 1.0
+  R2-dl   ablation: R2 without the dropped f_zeta log (T26-2)  0.99724115, 1.000757, 0.70864294
+  R2+II   ablation: R2 + ledger Table II once more             1.361642, 1.013906, -0.76679575
+  CAN+r1  ablation: canonical without row 1                    -3.092757, 54.128947, -0.76082405
+  R2-IIp  ablation: R2 with printed Table II (x 1/12) for ledger II 0.6253184, 0.98187114, 0.15888403
+runtime 3.7 s

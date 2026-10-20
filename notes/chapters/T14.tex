@@ -1,0 +1,783 @@
+% T14: Paper B -- kinetic 3-point setup, contraction and local parts: A (30); B (22), (61)-(67)  [sequential pass]
+\providecommand{\TFdcf}{i\Delta_{\rm cf}}
+\providecommand{\TFD}{\delta^D(x-x')}
+\providecommand{\TFPc}{\pi\cot\!\big(\tfrac{\pi D}{2}\big)}
+\providecommand{\TFlnaa}{\ln(aa')}
+\providecommand{\TFdd}{\partial^\mu\partial_\mu}
+\providecommand{\TFok}{\checkmark}
+\providecommand{\TFno}{\textbf{\textsf{x}}}
+\providecommand{\TFcode}[1]{\texttt{code/T14/#1}}
+\providecommand{\TFS}[1]{\mathsf S_{#1}}
+
+\section{T14: Paper B: kinetic 3-point setup, contraction and local parts}
+\label{sec:T14}
+
+\begin{resultbox}[Summary of findings (T14, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Corrected inputs.} No ledger entry changes the value of a T14 input. T01-2c (rescaled frame), T02-1 (\eqB{29} must read $\hat g=a^2\eta$), T02-2 ($\TFdcf=F(y)$ inside \eqB{47}--\eqB{48}) and T02-4 ($k\TFlnaa$ is kept apart) change only how inputs are read. T10-4, T10-5 (corrected $c_2$ vertex, allowed local structures) are used to classify; T13's corrected outputs are used only in hand-off observations.
+\item \textbf{\eqA{30} and \eqB{22}: confirmed.} The four products are complete, and the coefficients $(\frac12,-1,-\frac14,\frac12)$ follow from \eqB{13} and \eqB{21} in the definition sign; \KW's sign error S1 is not inherited. New: the recipe below \eqB{22}, ``dividing by $(aa')^{D-2}$'', is inexact because that factor sits under the outer derivatives (\textbf{T14-4}, typo, no effect). New: the text introducing \eqA{30}, with \PA's abstract and conclusion, attributes the kinetic--kinetic part to \KW; it is a different quantity, which \PB\ recomputes (\textbf{T14-6}, statement-level typo, no effect; same root as T03-6).
+\item \textbf{\eqB{62}, \eqB{63}: confirmed in general $D$}. They were re-derived by hand in this pass, through the trace-reversed vertex and, in the resumed pass, through the trace-reversed propagator tensors; three code routes. New: the index notation of the first term (\textbf{T14-5}, convention, no effect).
+\item \textbf{\eqB{61}: confirmed} as a prototype; the split (i)--(iii) is complete, and the overlap $\delta\times k\TFlnaa$ is consistently assigned to (ii).
+\item \textbf{Local part, exact in $D$} (the $\delta$ of \eqB{60}, \PB's declared organization, which is \KW's):
+\[
+-i\tilde M^2_{\rm 3ptK,loc}=i\kappa^2k\Big\{X\,\partial_0^2+\tfrac{1}{D-2}\nabla^2\Big\}\TFD,\qquad X\equiv\tfrac{D-1}{D-3}\TFPc+\tfrac{2}{(D-3)^2},
+\]
+with $-\partial_0^2=a^2\square+(D-2)Ha\partial_0-\nabla^2$. The $\square$, $\partial_0$, $\nabla^2$ coefficients of \eqB{64}--\eqB{67} are confirmed (poles $\TFPc\,C_A\{1,D-2,-1\}$, finite constants $2,4,\frac52$; \KW's B2 not inherited).
+\item \textbf{New errors in \eqB{64}--\eqB{67}.} \textbf{T14-1} (absorbable): the extra $H^4a^2$ terms of \eqB{64}, \eqB{66}, \eqB{67} are not part of the local term. At $D=4$ they equal the $\delta$ content of the outer derivatives acting on the first two of \PB's three product-rule groups, which the third group cancels and which \PB's normal parts \eqB{77}, \eqB{82} contain again. \textbf{T14-2} (typo): the powers $a^{D/2}$, $a^{D/2-1}$ should be $a^2$, $a$. \textbf{T14-3} (typo): the first term of \eqB{66} carries an extra $H^2$.
+\item \textbf{Counterterms (T10).} The corrected local part passes T10's row test exactly in $D$ ($d_1=d_5=0$, $d_6=(D-2)d_2$). The corrected $c_2$ vertex $H^2\partial^2$ and $c_4$ remove it completely; with the printed \eqB{133} a divergent $H^3a\partial_0$ term would survive (already T10-4).
+\end{itemize}
+\end{resultbox}
+\begin{resultbox}[Summary of findings (T14), continued]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Resumed pass: $\delta$ content of all nine terms.} The first version of hand-off (7), the $\delta$ content hidden in the normal parts, listed only terms 2, 8 and 9. In terms 3--7 an outer time derivative meets the inner one, and they add $i\kappa^2k[-2\TFPc+\frac{3}{D-2}]\nabla^2\TFD$ (Sec.~\ref{sec:T14:genuine}, check~6). With all nine terms, the constant coincident parts of $A$, $B$, $C$ give a purely local kernel at $D=4$; added to T13's 4-point part, it leaves no pole.
+\item \textbf{Hand-off observations} (verified in code, not verdicts of T14).
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item T23: in the kinetic local $d_j$, the $d_2$ and $d_6$ poles of the 4-point part (T13) and of this local part cancel. With the complete $\delta$ content of the constant parts, every pole cancels: $d_2=\frac{11}2$, $d_6=11$, $d_4=-4$, $d_3=-3$ (units $k/H^2$).
+ \item T15, G08: split canonically, the logarithm contributions (terms 1--4 with $i\Delta_A\to k\TFlnaa$) have a nonlocal remainder free of $\TFlnaa$ at $D=4$, and their local part cancels T13's corrected finite 4-point $\TFlnaa$ and $H^2a^2$ terms exactly at $D=4$, with the same residual factor $\frac{(D-4)(D+1)}{4(D-3)}$ as in the audited \KW\ case. \PB's printed \eqB{72} local part differs.
+ \end{itemize}
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and scope}
+\label{sec:T14:goal}
+
+\paragraph{Targets \tP.}
+\PB\ is arXiv:1704.05880v3. For this pass, pages 3, 4, 8--11, 23 and 24 were re-rendered (200\,dpi, with 300\,dpi crops of \eqB{22}, \eqB{60}--\eqB{63} and \eqB{64}--\eqB{67}); \PA\ is arXiv:1409.7753v2, p.~5 re-rendered. Every transcription of the first draft was confirmed. The targets are:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item the kinetic--kinetic 3-point expression \eqB{22} and its relation to \KW\ \textup{(I.46)};
+\item the formal definition \eqA{30};
+\item the prototype \eqB{61} of a logarithm term, with the classification (i)--(iii) that precedes it;
+\item the contraction \eqB{62}: its nine terms and their signs in the definition sign;
+\item the coefficients \eqB{63};
+\item the local parts \eqB{64}--\eqB{66} of the 2nd, 8th and 9th terms, and their sum \eqB{67}.
+\end{itemize}
+\eqB{22} shares p.~4 with the input \eqB{21}, and \eqB{61}--\eqB{63} share p.~8 with the inputs \eqB{58}--\eqB{60}, so these targets were seen while the inputs were read. They were \emph{not} used as inputs; every step below starts from the inputs listed next, and the printed targets enter only in the comparisons.
+
+\paragraph{Inputs (corrected inputs of the sequential pass) \tP.}
+\begin{itemize}[leftmargin=20pt,itemsep=1pt]
+\item[(I1)] \eqB{13}: $-iM^2_{\rm 3pt}(x;x')\equiv\big\langle i\,\delta S[\phi,h]/\delta\phi(x)\;i\,\delta S[\phi,h]/\delta\phi(x')\big\rangle_0$. By \eqB{16} and T01 (corrected outputs 1, 4) the field is the rescaled $\tilde\phi=a^{D/2-1}\phi$ and the kernel is $\tilde M^2$ (ledger T01-2c). Tildes are dropped below.
+\item[(I2)] \eqB{21}, confirmed as printed by T01 (corrected output 3): $\mathcal L_{\rm K3pt}=-\tfrac12\kappa\,\partial_\mu\phi\partial_\nu\phi\big(-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h\big)\equiv\mathcal L_{K3c}+\mathcal L_{K3d}$, with the coupling $\kappa$ (not $\tilde\kappa$).
+\item[(I3)] \eqB{40}, \eqB{42}--\eqB{44}: $i[{}_{\mu\nu}\Delta_{\rho\sigma}]=\sum_{I=A,B,C}T^I_{\mu\nu\rho\sigma}\,i\Delta_I$, where
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item $T^A=2\bar\eta_{\mu(\rho}\bar\eta_{\sigma)\nu}-\frac{2}{D-3}\bar\eta_{\mu\nu}\bar\eta_{\rho\sigma}$;
+ \item $T^B=-4\delta^0_{(\mu}\bar\eta_{\nu)(\rho}\delta^0_{\sigma)}$;
+ \item $T^C=\frac{2}{(D-3)(D-2)}[(D-3)\delta^0_\mu\delta^0_\nu+\bar\eta_{\mu\nu}][(D-3)\delta^0_\rho\delta^0_\sigma+\bar\eta_{\rho\sigma}]$;
+ \item $\bar\eta_{\mu\nu}=\eta_{\mu\nu}+\delta^0_\mu\delta^0_\nu$, from \eqB{30}.
+ \end{itemize}
+ T02 (corrected output 1): these equal \KW\ (I.22)--(I.24) and invert the kinetic operator.
+\item[(I4)] \eqB{45}, \eqB{46}, \eqB{49}--\eqB{51}:
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item $i\Delta_A=A(y)+k\TFlnaa$, with $k=\frac{H^{D-2}}{(4\pi)^{D/2}}\frac{\Gamma(D-1)}{\Gamma(D/2)}$; the label $i\Delta_A\equiv A(y)$ of \eqB{59} omits $k\TFlnaa$, which \PB\ keeps as the logarithm part (ledger T02-4);
+ \item the first coefficient of $A(y)$ is $\Gamma(\frac D2-1)$ (\KW's typo C4 is not repeated);
+ \item coincidence limits $i\Delta_A(x;x)=k[-\TFPc+2\ln a]$, $i\Delta_B(x;x)=-k/(D-2)$, $i\Delta_C(x;x)=k/((D-2)(D-3))$ (confirmed by T03, corrected output 5). Inside \eqB{47}--\eqB{48}, ``$\TFdcf$'' is read as $F(y)$ (ledger T02-2); the coincidence limits do not depend on this reading.
+ \end{itemize}
+\item[(I5)] \eqB{55}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$, with $\hat g=a^2\eta$ (ledger T02-1; T02 corrected output 3) and $a=-1/(H\eta)$ from \eqB{4}, so $\partial_0a=Ha^2$.
+\item[(I6)] \eqB{58}: $\TFdcf=\frac{\Gamma(\frac D2-1)}{(4\pi)^{D/2}}\big(\frac{4}{\Dx^2}\big)^{\frac D2-1}=(aa')^{\frac D2-1}F(y)$, $F=\frac{H^{D-2}}{(4\pi)^{D/2}}\Gamma(\frac D2-1)(\frac4y)^{\frac D2-1}$; it is the rescaled-frame propagator (T02 corrected output 3).
+\item[(I7)] \eqB{60}: $\partial_\mu\partial'_\nu i\Delta_A=\delta^0_\mu\delta^0_\nu\frac{i}{a^{D-2}}\TFD+A''\partial_\mu y\partial'_\nu y+A'\partial_\mu\partial'_\nu y$. By T02 (corrected output 5) the same $\delta$ rule holds for $F$, and $\partial_\mu\partial'_\nu[(aa')^{D/2-1}F]\supset\delta^0_\mu\delta^0_\nu\,i\,\TFD$ with no power of $a$.
+\item[(I8)] \eqB{31}: $y=aa'H^2\{\|\vec x-\vec x'\|^2-(|\eta-\eta'|-i\delta)^2\}$.
+\item[(I9)] For the classification only, T10 (corrected outputs 1, 2, 4, 5): counterterm vertices are added; $V[P_2]=H^2\partial^2=\TFS2+(D-2)\TFS6$, $V[P_3]=\TFS3$, $V[P_4]=\TFS4$; a local divergence is of counterterm form only if $d_5=2(D-2)d_1$ and $d_6=(D-2)[d_2-(D-2)d_1]$. Here $\TFS1=a^2\square^2$, $\TFS2=H^2a^2\square$, $\TFS3=H^4a^2$, $\TFS4=H^2\nabla^2$, $\TFS5=Ha\partial_0\square$, $\TFS6=H^3a\partial_0$, all on $\TFD$, and $-i\tilde M^2=i\kappa^2\sum_jd_j\TFS{j}\TFD$.
+\item[(I10)] For two hand-off observations only, T13 (corrected outputs 4, 5): the corrected kinetic 4-point kernel and its $d_j$ shares.
+\end{itemize}
+
+\paragraph{Reused, prior-verified \tP.}
+The \KW\ audit (\texttt{claude-audits-quantum-gravity}) supplies:
+\begin{itemize}[leftmargin=14pt,itemsep=0pt]
+\item Ch.~3, Task~6: \textup{(I.45)}--\textup{(I.46)} derived as printed, with normalization $1$ and the 3-point derivative rule (outer legs act on everything at their vertex, inner legs only on the scalar propagator).
+\item Ch.~3, Task~7: the corrected \textup{(I.47$'$)}--\textup{(I.49$'$)}, which are $-1$ times the printed ones (finding S1).
+\item Ch.~3, Task~8: \textup{(I.52)}, the local term $\delta^0_\rho\delta^0_\sigma\,ia^{2-D}\delta^D$, by three routes, including the kink lemma with the nascent $\delta$.
+\item Ch.~4, Task~9: the local terms \textup{(I.54)}--\textup{(I.59)} (inner $\delta$ only, outer derivatives acting on the coincident value times $\delta$) and the finite slip B2.
+\end{itemize}
+The methods of \texttt{check\_45\_46.py}, \texttt{check\_47\_49.py} and \texttt{check\_54\_59.py} were adapted (Sec.~\ref{sec:T14:code}).
+
+\paragraph{Conventions \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $\eta={\rm diag}(-1,1,\dots,1)$; indices are moved with $\eta$; $D$ is general. Everything is in the rescaled frame; the physical kernel is $M^2=(aa')^{D/2-1}\tilde M^2$ (T01, corrected output 5).
+\item $P_\mu,P'_\mu$ denote the \emph{outer} derivatives at $x,x'$, which act on everything at their vertex; $Q_\mu,Q'_\mu$ denote the \emph{inner} ones, which act on $\TFdcf$ only. Components are lower-index, $P_0=\partial_0$.
+\item Spatial dot products are written $\vec P\!\cdot\!\vec P'$ etc. In \PB's notation $\partial_i\partial'_0[X\,\partial_i\partial'_0Y]$ means $\sum_i$.
+\item $\hat\pi\equiv-\TFPc=-\frac{2}{D-4}+\order{D-4}$ (prior-audit notation); $\epsilon\equiv D-4$; $L\equiv\ln a(\eta)$.
+\item $C_A\equiv\frac{D-1}{D-3}$, $C_C\equiv\frac{2(D-2)}{D-3}$; $k=H^2k'$ with $k'=\frac{H^{D-4}\Gamma(D-1)}{(4\pi)^{D/2}\Gamma(D/2)}$, so $k\to H^2/8\pi^2$ and $\frac{H^2}{(4\pi)^2}\to\frac12k'H^2$ at $D=4$.
+\item $\partial^2\equiv\TFdd=-\partial_0^2+\nabla^2$ is the flat d'Alembertian. By (I5), $\partial^2=a^2\square+(D-2)Ha\partial_0$.
+\item A local kernel acts on a test function as $\int d^Dx'\,[\mathcal O\TFD]f(x')=\mathcal Of(x)$. A factor $\TFlnaa$ multiplying $\mathcal O\TFD$ is kept with both arguments, so that $\TFlnaa\,\mathcal O\TFD$ acts as $L\,\mathcal Of+\mathcal O(Lf)$ (``symmetric form'', T13's convention).
+\item The \emph{definition sign} is the sign fixed by \eqB{13}. Derived versions of printed equations are tagged (B.$n$) when they agree with the print and (B.$n'$) when they do not.
+\end{itemize}
+
+% ===================================================================
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T14:seq}
+This chapter belongs to the sequential pass: each task uses the corrected results of the earlier tasks wherever they differ from the print, reports the errors it finds, and continues with its own corrected result. The ledger handed to T14 holds T01-1, T01-2a--c, T02-1--4, T03-1--6, T09-1, T09-2, T10-1--9 and T13-1--7c.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inputs affected by the ledger: none in value.} Four entries change how an input is read.
+ \begin{itemize}[itemsep=1pt]
+ \item T01-2c (frame): \eqB{13} is the definition of $\tilde M^2$ for $\tilde\phi$; the draft already worked in this frame.
+ \item T02-1 (\eqB{29}): the draft used \eqB{55} and flagged \eqB{29}; the ledger settles $\hat g=a^2\eta$.
+ \item T02-2 ($\TFdcf$ in \eqB{47}--\eqB{48}): $F(y)$ there; the coincidence limits \eqB{50}--\eqB{51} are unchanged (T03, corrected output 5).
+ \item T02-4 (label of $i\Delta_A$ in \eqB{59}): \PB\ keeps $k\TFlnaa$ as the logarithm part (ii). This is the classification used here (Sec.~\ref{sec:T14:61}).
+ \end{itemize}
+ T01 (corrected outputs 3, 4) confirms \eqB{21} and the definition (kinetic--kinetic exchange $\propto\kappa^2$); T02 (corrected output 5) fixes the coefficient $i$ of the inner $\delta$ on $(aa')^{D/2-1}F$. The other entries (T01-1, T01-2a, T01-2b, T02-3, T03-1--6, T09-1, T09-2, T10-1--3, T10-7--9, T13-1--7c) do not touch T14's inputs. The machine-readable form is \texttt{LEDGER\_STATUS} in \texttt{printed\_inputs.py}; \texttt{derived.py} confirms \texttt{assemble(CORRECTED\_INPUTS)} $=$ \texttt{assemble(INPUTS)}.
+\item \textbf{Ledger entries used for classification.} T10-4, T10-5: the $c_2$ vertex is $H^2\partial^2$, $\TFS3$ and $\TFS4$ are allowed, and $H^3a\partial_0$ is a counterterm structure only in the ratio $d_6=(D-2)[d_2-(D-2)d_1]$ (Sec.~\ref{sec:T14:ct}). T10-6: vertices are added. T13 (corrected outputs 4, 5): only in the observations of Secs.~\ref{sec:T14:ct} and \ref{sec:T14:log}.
+\item \textbf{Inherited errors: none.} No T14 discrepancy is caused by an earlier ledger entry. The \KW\ findings S1, B2, C4 and C7 are not inherited. T02's hand-off of the final lines of \eqB{64}, \eqB{66} is resolved here (T14-1--T14-3). The powers $a^{D/2}$ of T14-2 follow the same notational pattern as in \eqB{57}, but they are a separate occurrence, not a consequence of T13-7a.
+\item \textbf{New errors found in this step} (details below):
+ \begin{itemize}[itemsep=1pt]
+ \item T14-1, \eqB{64}, \eqB{66}, \eqB{67}: the extra $H^4a^2$ terms (absorbable).
+ \item T14-2, \eqB{64}, \eqB{67}: powers $a^{D/2}$, $a^{D/2-1}$ for $a^2$, $a$ (typo).
+ \item T14-3, \eqB{66}: $-4H^2a^2\square$ for $-4a^2\square$ (typo).
+ \item T14-4, text below \eqB{22}: the recipe ``dividing by $(aa')^{D-2}$'' and ``minimally conformally coupled'' (typo, wording).
+ \item T14-5, \eqB{62}: the index notation of the first term (convention).
+ \item T14-6, \PA\ p.~5, text introducing \eqA{30} (with \PA's abstract and conclusion): the kinetic--kinetic part is attributed to \KW\ (typo, statement-level; same root as T03-6).
+ \end{itemize}
+\item \textbf{Adversarial re-check in this pass.}
+ \begin{itemize}[itemsep=1pt]
+ \item All printed inputs and targets were re-read from new renders. \eqB{69}--\eqB{82} and \eqB{152}--\eqB{156} were read only to interpret consequences.
+ \item By hand: (B.22) from the variations; (B.62)--(B.63) again, through the trace-reversed vertex (Sec.~\ref{sec:T14:62}); the three local parts; the outer-$\delta$ content of \PB's groups 1 and 2 in general $D$; the logarithm piece and the canonical split of the logarithm contributions (Sec.~\ref{sec:T14:log}).
+ \item A new script, \texttt{check\_05\_sequential.py}, shares no code with the others: the contraction by brute-force index sums over exact rationals, the local parts by momentum-space polynomial division and by a freshly written $\delta$ engine, and the T10 and T13 comparisons.
+ \item All earlier scripts were rerun one at a time; their outputs are byte-identical to the draft's.
+ \end{itemize}
+\item \textbf{Resumed pass (after an interruption).} The work was checked again from the start.
+ \begin{itemize}[itemsep=1pt]
+ \item All scripts were rerun one at a time, with outputs byte-identical to the stored ones.
+ \item New renders were read: \PB\ pp.~3--5, 8--12, 23, 24 and \PA\ p.~5. No transcription changed.
+ \item The contraction was derived by hand a third way, through trace-reversed propagator tensors $\bar T^I$ (Sec.~\ref{sec:T14:62}).
+ \item One omission in our own first hand-off was found: the $\delta$ content hidden in the normal parts covered only terms 2, 8, 9. It is completed for all nine terms in Sec.~\ref{sec:T14:genuine}, with the new script \texttt{check\_06\_delta\_content\_all\_terms.py}. T16, which used the first version, noticed the same omission independently. This corrects our hand-off, not \PB, so it is not a ledger entry.
+ \item The text around the target \eqA{30} was examined, which gave T14-6.
+ \end{itemize}
+\item \textbf{Hand-off.} The results that later tasks must use are collected in Sec.~\ref{sec:T14:out}.
+\end{itemize}
+
+% ===================================================================
+\subsection{The kinetic vertex; derivation of \eqB{22} and \eqA{30}}
+\label{sec:T14:22}
+
+\paragraph{Variations of the cubic vertex \tD.}
+By (I2), $\mathcal L_{K3c}=+\frac\kappa2\partial_\mu\phi\partial_\nu\phi\,h^{\mu\nu}$ and $\mathcal L_{K3d}=-\frac\kappa4\partial_\mu\phi\partial^\mu\phi\,h$, with $h\equiv h^\alpha{}_\alpha$. With $\delta\partial_\mu\phi(z)/\delta\phi(x)=\partial^z_\mu\delta^D(z-x)$, one integration by parts gives, using the symmetry of $h^{\mu\nu}$,
+\begin{equation}
+\frac{\delta S_{K3c}}{\delta\phi(x)}=-\kappa\,\partial_\mu\big[\partial_\nu\phi\,h^{\mu\nu}\big](x),\qquad
+\frac{\delta S_{K3d}}{\delta\phi(x)}=+\frac\kappa2\,\partial_\mu\big[\partial^\mu\phi\,h\big](x).
+\label{eq:T14:var}
+\end{equation}
+The derivative produced by the integration by parts (the \emph{outer} one) acts on the whole product. The other one (the \emph{inner} one) stays on $\phi$, which the expectation value contracts into the scalar propagator. Together, $\delta S_{K3}/\delta\phi=-\kappa P_\mu[\bar h^{\mu\nu}Q_\nu\phi]$ with the trace-reversed $\bar h^{\mu\nu}=h^{\mu\nu}-\frac12\eta^{\mu\nu}h$; equivalently $\delta S_{K3}/\delta\phi=-V_{\mu\nu}h^{\mu\nu}\phi$ with
+\begin{equation}
+V_{\mu\nu}=\kappa\big[P_{(\mu}Q_{\nu)}-\tfrac12\eta_{\mu\nu}\,P\!\cdot\!Q\big] .
+\label{eq:T14:V}
+\end{equation}
+For plane waves, $P=i(q+\ell)$ is the total momentum entering the vertex, and $Q=iq$ is that of the scalar line (code check 1(b)).
+
+\paragraph{Normalization of \eqB{13} \tD.}
+In the background-field expansion $\phi=\Phi+\varphi$, the one-loop effective action contains $\frac12\langle(iS_{\rm int})^2\rangle_{\rm 1PI}$. The term with one $\Phi$ at each vertex is $\frac12\langle(i\!\int\!\Phi\,\delta S_3/\delta\phi|_\varphi)^2\rangle$, and $\delta^2/\delta\Phi(x)\delta\Phi(x')$ produces two equal assignments. Hence
+\[
+-iM^2_{\rm 3pt}=\frac{\delta^2(i\Gamma)}{\delta\Phi(x)\,\delta\Phi(x')}=\Big\langle i\frac{\delta S}{\delta\phi(x)}\,i\frac{\delta S}{\delta\phi(x')}\Big\rangle_0 ,
+\]
+with normalization $1$, as in (I1) and T01 (corrected output 4). Code check 1(d) verifies it in a zero-dimensional Gaussian model.
+
+\paragraph{\eqA{30} \tD.}
+\eqB{13} has $S\supset S_3+S_{K3}$, with $S_{K3}=S_{K3c}+S_{K3d}$. The part of $\langle i\delta S\, i\delta S'\rangle$ with a kinetic vertex at both $x$ and $x'$ is the sum over the four ordered pairs:
+\begin{equation*}
+-iM^2_{\rm 3ptK}(x;x')=\Big\langle i\frac{\delta S_{K3c}}{\delta\phi(x)}i\frac{\delta S_{K3c}}{\delta\phi(x')}+i\frac{\delta S_{K3c}}{\delta\phi(x)}i\frac{\delta S_{K3d}}{\delta\phi(x')}
++i\frac{\delta S_{K3d}}{\delta\phi(x)}i\frac{\delta S_{K3c}}{\delta\phi(x')}+i\frac{\delta S_{K3d}}{\delta\phi(x)}i\frac{\delta S_{K3d}}{\delta\phi(x')}\Big\rangle_0 .
+\tag{A.30}
+\end{equation*}
+This is \eqA{30} and the first line of \eqB{22}. All four orderings are present; the conformal--kinetic pairs belong to \eqA{29} and \eqB{23} (T18). As a formal expression (A.30) is right. The object is the rescaled-frame kinetic part, built with the vertex \eqA{28} and the conformal propagator. The text that introduces it attributes it to \KW, which is not right (T14-6, end of this section). \PB\ evaluates it from the rescaled vertex \eqB{21}, as required.
+
+\paragraph{The four products \tD.}
+In the free expectation value, $\langle\partial_\nu\phi(x)\partial'_\sigma\phi(x')\rangle_0=\partial_\nu\partial'_\sigma\TFdcf(x;x')$: the $T^*$ product, with the derivatives outside, so the contact term is included; it is the origin of the $\delta$ in (I7). Also $\langle h^{\mu\nu}(x)h^{\rho\sigma}(x')\rangle_0=i[{}^{\mu\nu}\Delta^{\rho\sigma}](x;x')$. With \eqref{eq:T14:var} and $i\cdot i=-1$:
+\begin{align*}
+\langle i\delta S_{K3c}\,i\delta S'_{K3c}\rangle&=-(-\kappa)(-\kappa)\,\partial_\alpha\partial'_\rho\big[i[{}^{\alpha\beta}\Delta^{\rho\sigma}]\,\partial_\beta\partial'_\sigma\TFdcf\big],\\
+\langle i\delta S_{K3c}\,i\delta S'_{K3d}\rangle&=-(-\kappa)(\tfrac\kappa2)\,\partial_\alpha\partial'^\nu\big[i[{}^{\alpha\beta}\Delta^\rho{}_\rho]\,\partial_\beta\partial'_\nu\TFdcf\big],\\
+\langle i\delta S_{K3d}\,i\delta S'_{K3c}\rangle&=-(\tfrac\kappa2)(-\kappa)\,\partial^\mu\partial'_\rho\big[i[{}^\alpha{}_\alpha\Delta^{\rho\sigma}]\,\partial_\mu\partial'_\sigma\TFdcf\big],\\
+\langle i\delta S_{K3d}\,i\delta S'_{K3d}\rangle&=-(\tfrac\kappa2)^2\,\partial^\mu\partial'^\nu\big[i[{}^\alpha{}_\alpha\Delta^\rho{}_\rho]\,\partial_\mu\partial'_\nu\TFdcf\big].
+\end{align*}
+Summing, in the order of the print:
+\begin{resultbox}[Derived \eqB{22}, definition sign, general $D$]
+\begin{equation*}
+\begin{aligned}
+-iM^2_{\rm 3ptK}(x;x')=\kappa^2\Big\{&\tfrac12\partial_\alpha\partial'^\nu\big[i[{}^{\alpha\beta}\Delta^\rho{}_\rho]\,\partial_\beta\partial'_\nu\TFdcf\big]
+-\partial_\alpha\partial'_\rho\big[i[{}^{\alpha\beta}\Delta^{\rho\sigma}]\,\partial_\beta\partial'_\sigma\TFdcf\big]\\
+&-\tfrac14\partial^\mu\partial'^\nu\big[i[{}^\alpha{}_\alpha\Delta^\rho{}_\rho]\,\partial_\mu\partial'_\nu\TFdcf\big]
++\tfrac12\partial^\mu\partial'_\rho\big[i[{}^\alpha{}_\alpha\Delta^{\rho\sigma}]\,\partial_\mu\partial'_\sigma\TFdcf\big]\Big\}
+\end{aligned}
+\tag{B.22}
+\end{equation*}
+\end{resultbox}
+The coefficients $(\frac12,-1,-\frac14,\frac12)$ do not depend on $D$. The outer pair is outside the brackets; the inner pair acts on $\TFdcf$ only.
+
+\paragraph{Relation to \KW\ \textup{(I.46)} \tD.}
+In the physical frame, $\sqrt{-g}\,g^{\mu\nu}=a^{D-2}\sqrt{-\tilde g}\,\tilde g^{\mu\nu}$, so each \KW\ kinetic vertex carries $a^{D-2}$ and \KW's scalar line is the minimally coupled $i\Delta_A$. In the rescaled frame of \PB\ the vertex \eqB{21} carries no factor of $a$, and the scalar line is $\TFdcf$. The prior-verified \textup{(I.46)} has $W=(aa')^{D-2}$ \emph{inside} the outer derivatives. Setting $W\to1$ and $i\Delta_A\to\TFdcf$ reproduces (B.22) term by term, $(22)_{1,2,3,4}=\textup{(I.46)}_{3,1,4,2}$ (code check 1(c)).
+
+\paragraph{Comparison and the text below \eqB{22}.}
+The printed \eqB{22} agrees with (B.22) in every coefficient, index contraction and derivative placement, and the printed \eqA{30} agrees with (A.30). The sentence after \eqB{22} says that the result can be read off from \KW\ ``by replacing the minimally conformally coupled propagator term $i\Delta_A$ by the conformal propagator $\TFdcf$ \dots\ and dividing by $(aa')^{D-2}$ (extracting $(aa')^{D/2-1}$ from each vertex point)''. Taken literally, this recipe fails: the factor $(aa')^{D-2}$ ($a^{D-2}$ from the vertex at $x$, $a'^{D-2}$ from the vertex at $x'$) sits under the outer derivatives and cannot be divided out. The correct statement is $W\to1$ inside the brackets. ``Minimally conformally coupled'' should read ``minimally coupled''. The result \eqB{22} is right, so this has no effect (\textbf{T14-4}, typo).
+
+\paragraph{The attribution of the kinetic part to \KW\ (T14-6) \tD.}
+\PA\ introduces \eqA{30} as ``the contributions from the kinetic terms given in [15] (which can be formally written as)'', where [15] is \KW. Its abstract says that it complements ``the minimal-minimal part worked out in'' [15], and its conclusion announces that a later paper will ``include the purely kinetic terms [15]''. Read together, these identify the kinetic--kinetic part of the CC self-mass with \KW's result. That identification is wrong.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \KW\ computed the minimally coupled scalar. Its scalar line is $i\Delta_A$, including $k\TFlnaa$, and its vertices are the physical-frame ones with the factor $a^{D-2}$. (A.30) for the CC scalar has the line $\TFdcf$.
+\item Even with the CC propagator, the kinetic--kinetic part depends on the frame. With $\phi=a^{-n}\tilde\phi$, $n=\frac D2-1$, the physical kinetic vertex becomes $-\frac12\kappa\,\mathfrak g_1^{\mu\nu}(\partial_\mu\tilde\phi-n\omega_\mu\tilde\phi)(\partial_\nu\tilde\phi-n\omega_\nu\tilde\phi)$, with $\mathfrak g_1^{\mu\nu}=-h^{\mu\nu}+\frac12\eta^{\mu\nu}h$ and $\omega_\mu=\partial_\mu\ln a=Ha\,\delta^0_\mu$. This is the rescaled vertex \eqB{21} plus vertices proportional to $\omega$. In the rescaled frame those vertices belong to the conformal part, as for the 4-point vertex (ledger T03-6).
+\end{itemize}
+\PB\ does not use the attribution. It computes \eqB{22} from \eqB{21} with $\TFdcf$, and its p.~5 says that one ``has to redo all of the calculation''. The statement therefore has no numerical consequence (\textbf{T14-6}, typo at statement level, same root as T03-6).
+
+% ===================================================================
+\subsection{Contraction into nine terms: \eqB{62} and \eqB{63}}
+\label{sec:T14:62}
+
+\paragraph{Set-up \tD.}
+By \eqref{eq:T14:V} and (I3),
+\begin{equation}
+-iM^2_{\rm 3ptK}=-V^{\mu\nu}V'^{\rho\sigma}\sum_IT^I_{\mu\nu\rho\sigma}\big[i\Delta_I\cdot(QQ'\TFdcf)\big],
+\label{eq:T14:VTV}
+\end{equation}
+with $P,P'$ outermost. Write $u_\mu=\delta^0_\mu$, so that $P^0=-P_0$, $P^i=P_i$ and $s\equiv P\!\cdot\!Q=-P_0Q_0+\vec P\!\cdot\!\vec Q$ (likewise $s'$). The components of $V/\kappa$ are
+\begin{equation*}
+V^{00}=\tfrac12P_0Q_0+\tfrac12\vec P\!\cdot\!\vec Q,\qquad
+V^{0i}=-\tfrac12(P_0Q_i+P_iQ_0),\qquad
+V^{ij}=\tfrac12(P_iQ_j+P_jQ_i)-\tfrac12\delta_{ij}s .
+\end{equation*}
+They give $V^{ii}=\frac{D-1}2P_0Q_0-\frac{D-3}2\vec P\!\cdot\!\vec Q$ and $(D-3)V^{00}+V^{ii}=(D-2)P_0Q_0$.
+Abbreviate $b=\vec P\!\cdot\!\vec P'$, $c=\vec Q\!\cdot\!\vec Q'$, $d=\vec P\!\cdot\!\vec Q'$, $e=\vec Q\!\cdot\!\vec P'$, $\alpha=\vec P\!\cdot\!\vec Q$, $\alpha'=\vec P'\!\cdot\!\vec Q'$, $\pi=P_0Q_0$ and $\pi'=P'_0Q'_0$.
+
+\paragraph{$T^A$ \tD.}
+$\bar\eta_{\mu(\rho}\bar\eta_{\sigma)\nu}V^{\mu\nu}V'^{\rho\sigma}=V^{ij}V'^{ij}=\frac12(bc+de)-\frac12(s\alpha'+s'\alpha)+\frac{D-1}4ss'$, and $\bar\eta_{\mu\nu}V^{\mu\nu}=V^{ii}$. With $s=\alpha-\pi$, collecting terms:
+\begin{equation}
+V T^AV'/\kappa^2=bc+de-\alpha\alpha'-C_A\,\pi\pi'+\pi\alpha'+\pi'\alpha .
+\label{eq:T14:XA}
+\end{equation}
+The coefficient of $\pi\pi'$ is $\frac{D-1}{2}\big[1-\frac{D-1}{D-3}\big]=-C_A$; that of $\pi\alpha'$ is $1-\frac{D-1}2+\frac{D-1}2=1$; that of $\alpha\alpha'$ is $-2+\frac{D-1}2-\frac{D-3}2=-1$.
+
+\paragraph{$T^B$ \tD.}
+Each of the four terms of $\delta^0_{(\mu}\bar\eta_{\nu)(\rho}\delta^0_{\sigma)}$ gives $\sum_jV^{0j}V'^{0j}$. Hence
+\begin{equation}
+V T^BV'/\kappa^2=-4\sum_jV^{0j}V'^{0j}/\kappa^2=-\big[P_0P'_0\,c+P_0Q'_0\,e+Q_0P'_0\,d+Q_0Q'_0\,b\big].
+\label{eq:T14:XB}
+\end{equation}
+
+\paragraph{$T^C$ \tD.}
+\begin{equation}
+V T^CV'/\kappa^2=\frac{2}{(D-3)(D-2)}(D-2)^2\pi\pi'=C_C\,\pi\pi' .
+\label{eq:T14:XC}
+\end{equation}
+
+\paragraph{Homogeneity \tD.}
+$\TFdcf$ depends on $x-x'$ only, so $Q'_i=-Q_i$ when acting on it. The combination $de-\alpha\alpha'$ is then $\sum_{ij}\partial_i\partial'_j\big[i\Delta_A(\partial_j\partial'_i-\partial_i\partial'_j)\TFdcf\big]$, which vanishes identically (the ``extra $AA$ pair'' of the \KW\ audit). No homogeneity of $i\Delta_A$ is needed.
+
+\paragraph{Result \tD.}
+Insert \eqref{eq:T14:XA}--\eqref{eq:T14:XC} into \eqref{eq:T14:VTV}, translate the monomials back into derivative structures (outer pair $PP'$ outside, inner pair $QQ'$ inside), and drop the vanishing pair:
+\begin{resultbox}[Derived \eqB{62}--\eqB{63}, definition sign, general $D$]
+\begin{equation*}
+\begin{aligned}
+-iM^2_{\rm 3ptK}=\kappa^2\Big\{&-\partial_i\partial'_i\big[i\Delta_A\,\partial_j\partial'_j\TFdcf\big]+C_A\,\partial_0\partial'_0\big[i\Delta_A\,\partial_0\partial'_0\TFdcf\big]\\
+&-\partial_i\partial'_0\big[i\Delta_A\,\partial_i\partial'_0\TFdcf\big]-\partial_0\partial'_i\big[i\Delta_A\,\partial_0\partial'_i\TFdcf\big]\\
+&+\partial_0\partial'_0\big[i\Delta_B\,\partial_i\partial'_i\TFdcf\big]+\partial_i\partial'_0\big[i\Delta_B\,\partial_0\partial'_i\TFdcf\big]\\
+&+\partial_0\partial'_i\big[i\Delta_B\,\partial_i\partial'_0\TFdcf\big]+\partial_i\partial'_i\big[i\Delta_B\,\partial_0\partial'_0\TFdcf\big]\\
+&-C_C\,\partial_0\partial'_0\big[i\Delta_C\,\partial_0\partial'_0\TFdcf\big]\Big\}
+\end{aligned}
+\tag{B.62}
+\end{equation*}
+\begin{equation*}
+C_A=\frac{D-1}{D-3},\qquad C_C=\frac{2(D-2)}{D-3}
+\tag{B.63}
+\end{equation*}
+\end{resultbox}
+In the first term $i$ and $j$ are summed independently: the outer pair is $\vec P\!\cdot\!\vec P'$, the inner pair $\vec Q\!\cdot\!\vec Q'$. (B.62) is the rescaled-frame image of the prior-audit corrected \textup{(I.47$'$)}--\textup{(I.49$'$)} ($W\to1$, $i\Delta_A\to\TFdcf$ in the inner bracket), and it is \emph{minus} \KW's printed \textup{(I.47)}--\textup{(I.49)}.
+
+\paragraph{Re-check in this pass \tD\tC.}
+The contraction was redone by hand through the trace-reversed vertex $\delta S_{K3}/\delta\phi=-\kappa P_\mu Q_\nu\bar h^{\mu\nu}\phi$ (above). It was also redone by a third code route, check~5(a): explicit index sums of $-V^{\mu\nu}V'^{\rho\sigma}T^I_{\mu\nu\rho\sigma}$ over exact random rationals in $D=4,5,6$. These reproduce the nine terms and the crossed pair, and differ from \KW's printed sign pattern.
+
+In the resumed pass it was derived by hand once more, with the trace reversal moved onto the propagator: $-iM^2_{\rm 3ptK}=-\kappa^2P_\mu Q_\nu P'_\rho Q'_\sigma\sum_I\bar T^{I\,\mu\nu\rho\sigma}[\dots]$, where $\langle\bar h^{\mu\nu}\bar h'^{\rho\sigma}\rangle=\sum_I\bar T^{I\,\mu\nu\rho\sigma}i\Delta_I$. The tensors are
+\[
+\bar T^A=T^A+\tfrac{2}{D-3}\big(\eta_{\mu\nu}\bar\eta_{\rho\sigma}+\bar\eta_{\mu\nu}\eta_{\rho\sigma}\big)-\tfrac{D-1}{D-3}\,\eta_{\mu\nu}\eta_{\rho\sigma},\qquad
+\bar T^B=T^B,\qquad
+\bar T^C=C_C\,\delta^0_\mu\delta^0_\nu\delta^0_\rho\delta^0_\sigma .
+\]
+$T^B$ is traceless, and $\bar E_{\mu\nu}=(D-2)\delta^0_\mu\delta^0_\nu$ for $E_{\mu\nu}=(D-3)\delta^0_\mu\delta^0_\nu+\bar\eta_{\mu\nu}$. The contractions give $bc+de-\alpha\alpha'+\pi\alpha'+\pi'\alpha-C_A\pi\pi'$, the bracket of \eqref{eq:T14:XB} and $C_C\pi\pi'$, i.e.\ \eqref{eq:T14:XA}--\eqref{eq:T14:XC} again.
+
+\paragraph{Comparison.}
+The printed \eqB{62} agrees with (B.62) in all nine terms, coefficients and signs, and the printed \eqB{63} agrees with (B.63). So \PB\ uses the definition sign here, and \KW's sign slip S1 at \textup{(I.46)}$\to$\textup{(I.47)} is \emph{not} inherited. The printed first term $-\partial_i\partial'_i[i\Delta_A\,\partial_i\partial'_i\TFdcf]$ uses $i$ four times; it must be read as above. The other reading, $\sum_{ij}\partial_i\partial'_j[i\Delta_A\,\partial_i\partial'_j\TFdcf]$, is a different operator: after homogeneity it is $\partial_i\partial_j[A\,\partial_i\partial_jF]$ instead of $\nabla^2[A\,\nabla^2F]$, the two differing by $(\partial_i\partial_jA)(\partial_i\partial_jF)-(\nabla^2A)(\nabla^2F)$. \PB's own \eqB{68} and \eqB{101} use $\nabla^2[A\nabla^2F]$, the correct reading (\textbf{T14-5}, convention, no effect).
+
+% ===================================================================
+\subsection{Local, logarithm and normal parts; the prototype \eqB{61}}
+\label{sec:T14:61}
+
+\paragraph{Where the $\delta$ functions are \tD.}
+With the Feynman prescription of (I8), a $\delta$ function appears when two time derivatives act on $\TFdcf$ (Sec.~\ref{sec:T14:loc}); spatial derivatives and a single time derivative do not produce one (the latter gives a step; the odd term $\propto\delta\,{\rm sgn}(\Delta\eta)\Delta x_i$ vanishes as $\delta\to0$). Among the nine inner pairs of (B.62), only those of the 2nd, 8th and 9th terms are $\partial_0\partial'_0$. The text before \eqB{64} names exactly these terms, so \KW's text typo C7 is not repeated.
+
+\paragraph{Logarithm and normal parts \tD.}
+The term $k\TFlnaa$ of $i\Delta_A$ enters terms 1--4, and all four logarithm parts are non-zero; for example, term 1 gives $-\kappa^2k\TFlnaa\nabla^4\TFdcf$, since $\TFlnaa$ does not depend on $\vec x$. One piece belongs to two classes: the inner $\delta$ of term 2 multiplied by $k\TFlnaa$ is both local and logarithmic. \PB\ uses only the $\TFPc$ part of \eqB{49} in \eqB{64}, and writes $\partial_0\partial'_0[\TFlnaa\,i\delta^4]$ in \eqB{69}, so it assigns this piece to the logarithm part, consistently (ledger T02-4). The normal part is ``everything else'', so the split (i)--(iii) is complete and free of overlap.
+
+\paragraph{\eqB{61}.}
+The printed prototype $\kappa^2\partial_i\partial'_i[i\Delta_A\,\partial_i\partial'_i\TFdcf]$ has the structure of term 1. In \eqB{62} and \eqB{68} term 1 carries $-\kappa^2$; as an illustration of where $k\TFlnaa$ enters, \eqB{61} makes no claim about the sign. Confirmed.
+
+% ===================================================================
+\subsection{The local parts: \eqB{64}--\eqB{67}}
+\label{sec:T14:loc}
+
+\paragraph{1. The $\delta$ term of the inner pair \tD.}
+\begin{equation}
+\partial_0\partial'_0\TFdcf=+i\,\TFD+R,\qquad R=-\nabla^2\TFdcf .
+\label{eq:T14:inner}
+\end{equation}
+Three independent routes give the coefficient:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(a)] \emph{Propagator equation.} With the normalization (I6), $c\equiv\Gamma(\frac D2-1)/(4\pi^{D/2})$, $\TFdcf=c(\Dx^2)^{1-D/2}$ satisfies $\partial^2\TFdcf=i\TFD$. In Euclidean form the flux is $c(D-2)\Omega_{D-1}=1$, with $\Omega_{D-1}=2\pi^{D/2}/\Gamma(\frac D2)$. With the Feynman prescription the $\delta$ comes entirely from $\partial_0^2$ (route (b)), so $\partial_0^2\TFdcf=\nabla^2\TFdcf-i\TFD$. Since $\partial'_0=-\partial_0$ on functions of $\Delta\eta$, $\partial_0\partial'_0\TFdcf=-\partial_0^2\TFdcf$, and \eqref{eq:T14:inner} follows.
+\item[(b)] \emph{Kink lemma} (prior route A, adapted). The jump of $\partial_0\TFdcf$ across $\Delta\eta=0$ is $4i\delta\,c(1-\frac D2)(r^2+\delta^2)^{-D/2}$, and the nascent $\delta$ is $\delta(r^2+\delta^2)^{-D/2}\to\pi^{D/2}\Gamma(\frac D2)^{-1}\delta^{D-1}(\vec x-\vec x')$. Together they give the coefficient $4c(\frac D2-1)\pi^{D/2}/\Gamma(\frac D2)=1$ of $i\TFD$.
+\item[(c)] \emph{Via (I7).} $F$ has the same leading coefficient $\Gamma(\frac D2-1)$ as $A$, so $\partial_0\partial'_0F\supset ia^{2-D}\TFD$. The derivatives of the prefactor $(aa')^{D/2-1}$ produce no $\delta$, and $(aa)^{D/2-1}a^{2-D}=1$ (T02, corrected output 5). This is the route of the second lines of \eqB{64}--\eqB{66}. Applying (I7) literally to $\TFdcf$ would give $a^{2-D}$, but \PB\ does not do that: \eqB{65} carries no power of $a$.
+\end{itemize}
+
+\paragraph{2. Coincidence limits \tD.}
+The product of a function with $\TFD$ is evaluated at coincidence, $f(x,x')\TFD=f(x,x)\TFD$. In dimensional regularization every power $y^{p(D)}$ with $p\neq0$ in (I4) vanishes there, so
+$A\,\delta\to k\hat\pi\,\delta$, $i\Delta_B\,\delta\to-\frac{k}{D-2}\delta$, $i\Delta_C\,\delta\to\frac{k}{(D-2)(D-3)}\delta$, and $k\TFlnaa\,\delta\to2k\ln a\,\delta$. Following the classification, the local part uses $A$; the $k\TFlnaa$ piece is treated in Sec.~\ref{sec:T14:log}. The $\delta$'s that arise when the outer derivatives hit the graviton propagator ($\partial_0\partial'_0i\Delta_A\supset ia^{2-D}\TFD$) multiply derivatives of $\TFdcf$ at coincidence, or a second $\delta$; both vanish in dimensional regularization ($y^p$ with $p\neq0$, and $\delta^D(0)=0$).
+
+\paragraph{3. Outer derivatives on $\delta$ \tD.}
+Since $\partial'_0\TFD=-\partial_0\TFD$ and $\partial'_i\TFD=-\partial_i\TFD$,
+\begin{equation}
+\partial_0\partial'_0[g(\eta)\TFD]=-g'\partial_0\TFD-g\,\partial_0^2\TFD,\qquad \partial_i\partial'_i\TFD=-\nabla^2\TFD .
+\label{eq:T14:outer}
+\end{equation}
+By (I5), $-\partial_0^2=a^2\square+(D-2)Ha\partial_0-\nabla^2$; in particular $\partial_0\partial'_0\TFD=[a^2\square+(D-2)Ha\partial_0-\nabla^2]\TFD$. More generally $\partial_0\partial'_0[a^n\TFD]=[a^{n+2}\square+(D-2-n)Ha^{n+1}\partial_0-a^n\nabla^2]\TFD$; for $n=D-2$ this is the prior-audit \KW\ identity (code check 3(d)).
+
+\paragraph{4. The three local parts and their sum \tD.}
+The three local contributions are
+\[
+\kappa^2C_A\,\partial_0\partial'_0\big[k\hat\pi\, i\TFD\big],\qquad
+\kappa^2\partial_i\partial'_i\Big[-\tfrac{k}{D-2}\,i\TFD\Big],\qquad
+-\kappa^2C_C\,\partial_0\partial'_0\Big[\tfrac{k}{(D-2)(D-3)}\,i\TFD\Big]
+\]
+from terms 2, 8 and 9. With \eqref{eq:T14:outer} and $k=H^2k'$:
+\begin{equation*}
+\text{2nd term}\Big|_{\rm loc}=-i\kappa^2k'\,\TFPc\,C_A\Big\{H^2a^2\square+(D-2)H^3a\partial_0-H^2\nabla^2\Big\}\TFD
+\tag{B.64$'$}
+\end{equation*}
+\begin{equation*}
+\text{8th term}\Big|_{\rm loc}=+i\kappa^2\frac{k}{D-2}\nabla^2\TFD=i\kappa^2\frac{H^2}{(4\pi)^2}\nabla^2\delta^4(x-x')+\order{D-4}
+\tag{B.65}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\text{9th term}\Big|_{\rm loc}&=-i\kappa^2\frac{2k}{(D-3)^2}\Big\{a^2\square+(D-2)Ha\partial_0-\nabla^2\Big\}\TFD\\
+&=i\kappa^2\frac{H^2}{(4\pi)^2}\Big\{-4a^2\square-8Ha\partial_0+4\nabla^2\Big\}\delta^4(x-x')+\order{D-4}
+\end{aligned}
+\tag{B.66$'$}
+\end{equation*}
+(B.64$'$), the first line of (B.66$'$) and the first form of (B.65) are exact in $D$. No pole multiplies the 8th and 9th terms, so their $D=4$ forms differ from the exact ones only at $\order{D-4}$. The sum is:
+\begin{resultbox}[Derived \eqB{67}: local part (inner $\delta$), definition sign]
+\begin{equation*}
+\begin{aligned}
+-iM^2_{\rm 3ptK,loc}&=i\kappa^2k\Big\{X\,\partial_0^2+\frac{1}{D-2}\nabla^2\Big\}\TFD,\qquad X=C_A\TFPc+\frac{2}{(D-3)^2},\\
+&=-i\kappa^2k'\Big\{X\Big(H^2a^2\square+(D-2)H^3a\partial_0\Big)-\Big[X+\frac{1}{D-2}\Big]H^2\nabla^2\Big\}\TFD\\
+&=-i\kappa^2k'\Big\{\big[\TFPc\,C_A+2\big]H^2a^2\square+\big[\TFPc\,C_A(D-2)+4\big]H^3a\partial_0\\
+&\qquad\qquad-\big[\TFPc\,C_A+\tfrac52\big]H^2\nabla^2\Big\}\TFD+\order{D-4}
+\end{aligned}
+\tag{B.67$'$}
+\end{equation*}
+In units of $-i\kappa^2k'\TFD$, with $\epsilon=D-4$: $H^2a^2\square$: $\frac6\epsilon-2$; $H^3a\partial_0$: $\frac{12}\epsilon+2$; $H^2\nabla^2$: $-\frac6\epsilon+\frac32$; $H^4a^2$: $0$.
+\end{resultbox}
+The last form uses $2/(D-3)^2=2+\order{\epsilon}$, $(D-2)\,2/(D-3)^2=4+\order{\epsilon}$ and $1/(D-2)=\frac12+\order{\epsilon}$, which are not multiplied by a pole. $H^2a^2\square$ and $H^3a\partial_0$ enter only in the combination $H^2\partial^2$. The $\square$ and $\nabla^2$ coefficients of (B.67$'$) are, exactly in $D$, those of the prior-audit corrected \KW\ local result $i\kappa^2k\{[-C_A\TFPc-\frac2{(D-3)^2}]a^D\square+[C_A\TFPc+\frac2{(D-3)^2}+\frac1{D-2}]a^{D-2}\nabla^2\}\delta^D$ with $a^D\to a^2$, $a^{D-2}\to1$. The new $H^3a\partial_0$ term arises because the outer pair acts on $\TFD$ itself, whereas in \KW\ it acts on $a^{D-2}\TFD$, and $\partial_0\partial'_0[a^{D-2}\TFD]=(a^D\square-a^{D-2}\nabla^2)\TFD$ has no $\partial_0$ term.
+
+% ===================================================================
+\subsection{Which $\delta$ terms are genuine: the extra $H^4a^2$ terms (T14-1)}
+\label{sec:T14:genuine}
+
+\paragraph{The three groups of \PB.}
+The second and third lines of \eqB{64} (and likewise of \eqB{65}, \eqB{66}) split the inner derivative by the product rule, $\partial_0\partial'_0\TFdcf=G_1+G_2+G_3$, with
+\begin{gather*}
+G_1=\big(\tfrac D2-1\big)^2H^2(aa')^{D/2}F,\qquad
+G_2=\big(\tfrac D2-1\big)H(aa')^{D/2-1}(a'\partial_0+a\partial'_0)F,\\
+G_3=(aa')^{D/2-1}\partial_0\partial'_0F .
+\end{gather*}
+This is an exact identity (code checks 4(c), 5(c2)). Only $G_3$ contains an inner $\delta$, namely $(aa')^{D/2-1}\,ia^{2-D}\,\TFD=i\,\TFD$. In \KW's organization, which \PB\ declares (``Following the organization of [14]'' and ``We apply the relation (60) to these terms''), the local term is this inner $\delta$ alone, and it gives (B.64$'$)--(B.67$'$). \PB's normal parts keep the same organization: the rendered \eqB{77} and \eqB{82} contain $\partial_0\partial'_0[(aa')^{D/2}AF]$, $\partial_0\partial'_0[(aa')^{D/2-1}A(a'\partial_0+a\partial'_0)F]$ and $\partial_0\partial'_0[(aa')^{D/2-1}A\partial_0\partial'_0F]$ (and the same with $C$), i.e.\ $G_1$, $G_2$ and the regular part of $G_3$ in full, with the whole $A(y)$, $C(y)$ including their constant parts.
+
+\paragraph{$\delta$ content of the outer derivatives \tD.}
+The outer derivatives can also produce $\delta$'s. For a constant coincident propagator $A_c$ ($=k\hat\pi$ for term 2), express everything through $\TFdcf$:
+\begin{itemize}[leftmargin=14pt,itemsep=0pt]
+\item $(aa')^{D/2}F=aa'\TFdcf$;
+\item $(aa')^{D/2-1}(a'\partial_0+a\partial'_0)F=(a'\partial_0+a\partial'_0)\TFdcf-(D-2)Haa'\TFdcf$.
+\end{itemize}
+Then use three rules: $\partial_0^2\TFdcf=\nabla^2\TFdcf-i\TFD$, $\partial'_0=-\partial_0$ on $\TFdcf$, and $a'\partial_0\TFD=a\partial_0\TFD+Ha^2\TFD$. By hand (re-done in this pass) the $\delta$ parts are:
+\begin{align*}
+\partial_0\partial'_0[A_cG_1]&\supset+\tfrac{(D-2)^2}{4}H^2a^2\,iA_c\TFD,\\
+\partial_0\partial'_0[A_cG_2]&\supset-\tfrac{(D-1)(D-2)}{2}H^2a^2\,iA_c\TFD,\\
+\partial_0\partial'_0[A_c(G_3-i\TFD)]&\supset+\tfrac{D(D-2)}{4}H^2a^2\,iA_c\TFD-iA_c\nabla^2\TFD .
+\end{align*}
+For $G_2$, $\partial_0\partial'_0[(a'\partial_0+a\partial'_0)\TFdcf]\supset-iHa^2\TFD$ and $\partial_0\partial'_0[aa'\TFdcf]\supset ia^2\TFD$. Groups 1 and 2 together give $-\frac{D(D-2)}4H^2a^2\,iA_c\TFD$. The \emph{total} outer content is the pure Laplacian term $-iA_c\nabla^2\TFD$: the $H^2a^2$ pieces cancel between $G_1+G_2$ and $G_3$. This also follows directly from $\partial_0\partial'_0R=-\nabla^2(i\TFD-\nabla^2\TFdcf)$, and in momentum space (check 5(b)): with $\partial_\mu\to ip_\mu$ and $\TFdcf\to-i/p^2$, the full bracket of term 2 is $p_0^4(-i/p^2)=i(p_0^2+\vec p^{\,2})-i\vec p^{\,4}/p^2$. Its polynomial part is the inner $-i\partial_0^2\TFD$ plus the outer $-i\nabla^2\TFD$, and the remainder carries only spatial momenta.
+
+\paragraph{The printed extra terms.}
+At $D=4$ the bracket of the printed \eqB{64}, with $a^{D/2}\to a^2$, is $\{a^2\square+2Ha\partial_0-2H^2a^2-\nabla^2\}$. This is [inner $\delta$] plus [outer $\delta$ content of $G_1+G_2$], namely $\{a^2\square+2Ha\partial_0-\nabla^2\}-\frac{4\cdot2}{4}H^2a^2$ (checks 4(d), 5(c2)). The same mechanism with $-C_CC(0)$ reproduces the $+8H^2a^2$ of \eqB{66} at $D=4$ (checks 4(d), 5(c3)). It also explains why \eqB{65} has no extra term: the outer pair of term 8 is spatial, and $G_1$, $G_2$ then have no outer $\delta$ content. In general $D$ the printed coefficient $-\frac{(D-2)(3D-8)}4$ differs from the content $-\frac{D(D-2)}4$ by $-\frac{(D-2)(D-4)}2$, which leaves, after multiplication by the pole, a finite difference of $-6$ in units of $-i\kappa^2k'H^4a^2\TFD$. That part of the printed coefficient was not reproduced by any rule tried.
+
+\paragraph{Verdict (T14-1).}
+The extra terms are not part of the local term as \PB\ defines it. They are the outer $\delta$'s of only two of the three groups; the third group cancels them, and \PB's normal parts \eqB{77}, \eqB{82} contain all three groups again, so they are double counted. Their form $H^4a^2\TFD=\TFS3$ is that of the $c_3$ vertex (allowed, T10-5). They are \emph{absorbable}: they shift $d_3$ by a divergent and a finite constant, both removed by $c_3=-d_3+\Delta c_3$. Through \eqB{67} they enter \eqB{155} as $\frac14(D-2)(3D-8)C_A\TFPc$ (Sec.~\ref{sec:T14:ct}).
+
+\paragraph{$\delta$ content hidden in the normal parts, all nine terms (hand-off to T16, T17, T23) \tD.}
+In \KW's organization the remaining $\delta$ content belongs to the normal parts. For the constant ($y^0$) parts of the propagators, $A_c=-k\TFPc$, $B_c=-\frac{k}{D-2}$ and $C_c=\frac{k}{(D-2)(D-3)}$, it can be given exactly in the canonical split: $\delta$ terms plus terms with at most one time derivative on $\TFdcf$.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item The first version of this hand-off listed only terms 2, 8 and 9, the terms whose inner pair is $\partial_0\partial'_0$.
+\item In terms 3--7 an outer time derivative meets an inner one on $\TFdcf$, so these terms contain $\delta$'s as well. For example, term 3 is $-A_c\nabla^2\partial_0'^2\TFdcf=-A_c\nabla^2(\nabla^2\TFdcf-i\TFD)$.
+\end{itemize}
+Per $\kappa^2$ the $\delta$ content is as follows. It was computed by two independent routes, momentum-space division in $p_0$ (check 6(b)) and a position-space engine (check 6(c)):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll}
+\toprule
+term & inner $\delta$ (local part, \eqB{64}--\eqB{66}) & hidden $\delta$ (normal part)\\
+\midrule
+1 & -- & $0$\\
+2 & $-iC_AA_c\,\partial_0^2\TFD$ & $-iC_AA_c\nabla^2\TFD$\\
+3, 4 & -- & $+iA_c\nabla^2\TFD$ each\\
+5, 6, 7 & -- & $-iB_c\nabla^2\TFD$ each\\
+8 & $-iB_c\nabla^2\TFD$ & $0$\\
+9 & $+iC_CC_c\,\partial_0^2\TFD$ & $+iC_CC_c\nabla^2\TFD$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the coincidence limits, the hidden part is, exactly in $D$,
+\[
+\begin{aligned}
+&i\kappa^2k\Big\{\underbrace{C_A\TFPc+\tfrac{2}{(D-3)^2}}_{\text{terms 2, 8, 9}}\;\underbrace{-\,2\TFPc+\tfrac{3}{D-2}}_{\text{terms 3--7}}\Big\}\nabla^2\TFD\\
+&\qquad=i\kappa^2k\Big(\tfrac{2}{\epsilon}-\tfrac12\Big)\nabla^2\delta^D(x-x')+\order{\epsilon} .
+\end{aligned}
+\]
+All of it is $H^2\nabla^2\TFD=\TFS4$, the $c_4$ form. T16 found the contribution of terms 3--7 independently.
+
+\paragraph{The constant parts in full \tD.}
+Each term splits into polynomial and remainder (check 6(e)). Summing, the constant parts of all nine terms give, exactly in $D$,
+\begin{equation}
+\begin{aligned}
+\kappa^2\!\sum_{\rm nine}\big[i\Delta_{A,B,C}\to A_c,B_c,C_c\big]={}&i\kappa^2k\Big\{X\big(\partial_0^2+\nabla^2\big)+\Big[\tfrac{4}{D-2}-2\TFPc\Big]\nabla^2\Big\}\TFD\\
+&-\kappa^2k\Big[(C_A-3)\TFPc+\tfrac{4}{D-2}+\tfrac{2}{(D-3)^2}\Big]\nabla^4\TFdcf .
+\end{aligned}
+\label{eq:T14:const}
+\end{equation}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item The coefficient of the last term vanishes at $D=4$ ($-4+2+2$), with no pole, and $\nabla^4\TFdcf$ is a finite distribution there. So the constant parts give a purely local kernel at $D=4$.
+\item Check 6(a) confirms the kernel independently of the nine-term bookkeeping: with constant propagators the graviton line carries no momentum, and the explicit index sum of $-V^{\mu\nu}V'^{\rho\sigma}T^I_{\mu\nu\rho\sigma}$ at $P=Q=ip$, $P'=Q'=-ip$ ($D=4,5,6$) equals the nine terms.
+\end{itemize}
+Eq.~\eqref{eq:T14:const} is a statement about the distribution, so it does not depend on how the normal parts are represented. How much of its $\delta$ content must be added by hand does depend on the representation. A representation that writes the normal parts as functions of $y$ acted on by external operators can already contain some of these $\delta$'s, even the inner ones. Whoever localizes the normal parts must therefore add only what their representation does not already contain (T16, T17, T23). The $y$-dependent parts of $A$, $B$, $C$ add further $\delta$ content through the localization of the normal parts; that is outside T14.
+
+\paragraph{Powers of $a$ (T14-2).}
+No step above produces a non-integer power of $a$; the local part has $a^2$ and $a$. Read literally, the printed $a^{D/2}$ and $a^{D/2-1}$ in front of the poles add finite terms (\texttt{compare\_targets.py}):
+\[
+-i\kappa^2k'\big\{3\ln a\,H^2a^2\square+6\ln a\,H^3a\partial_0-6\ln a\,H^4a^2\big\}\delta^4 ,
+\]
+which are not de Sitter invariant and not of counterterm form. \PB, however, collects \eqB{67} with $a^2$ in \eqB{152}--\eqB{156} (re-read in this pass): \eqB{152} is written $i\kappa^2a^2(d_1\square^2+d_2H^2\square+d_3H^4+d_4H^2\nabla^2/a^2+\dots)$, and $d_2\ni-2-C_A\TFPc$, $d_3\ni\frac14(D-2)(3D-8)C_A\TFPc$, $d_4\ni\frac52+C_A\TFPc$ in units $k'$. The $\TFlnaa$ coefficients of \eqB{152} contain no such remnants. They are $(\frac{11}4,\frac{11}2,-6,-\frac32)$, exactly the sums of the bracket of \eqB{57}, $(-\frac14,-\frac12,0,-\frac12)$, and the local bracket of \eqB{72}, $(3,6,-6,-1)$. This was checked on the renders of pp.~8, 10 and 23 in the resumed pass and agrees with a reader flag; that flag's factor-2 question belongs to T15 and T23. So the powers are not propagated (\textbf{T14-2}, typo). The same printed powers occur in \eqB{57}, where T13 counts them inside the substantive T13-7a together with wrong coefficients.
+
+\paragraph{The first term of \eqB{66} (T14-3).}
+The printed $-4H^2a^2\square$ inside $i\kappa^2\frac{H^2}{(4\pi)^2}\{\dots\}$ has two powers of $H$ too many; (B.66$'$) gives $-4a^2\square$. \eqB{67} uses the correct form: its $H^2a^{D/2}\square$ coefficient is $[\TFPc\,C_A+2]$ (\textbf{T14-3}, typo).
+
+% ===================================================================
+\subsection{Counterterm structure with the T10-corrected vertices}
+\label{sec:T14:ct}
+
+\paragraph{$d_j$ shares \tD.}
+In T10's convention $-i\tilde M^2=i\kappa^2(k/H^2)\sum_jd_j\TFS{j}\TFD$, (B.67$'$) gives, exactly in $D$ (units $k/H^2$):
+\[
+d_1=d_5=0,\qquad d_2=-X,\qquad d_6=-(D-2)X=(D-2)d_2,\qquad d_4=X+\tfrac{1}{D-2},\qquad d_3=0 .
+\]
+At $D=4$: $d_2=-\frac6\epsilon+2$, $d_6=-\frac{12}\epsilon-2$, $d_4=\frac6\epsilon-\frac32$, $d_3=0$ (check 5(f)).
+
+\paragraph{Row test and counterterms \tD.}
+T10's row test holds exactly in $D$: $d_5-2(D-2)d_1=0$ and $d_6-(D-2)[d_2-(D-2)d_1]=0$. With vertices added (T10-6), $c_2=-d_2+(D-2)d_1+\Delta c_2$ and $c_4=-d_4+\Delta c_4$ remove every term of (B.67$'$) exactly in $D$, because the corrected $c_2$ vertex $V[P_2]=H^2\partial^2=\TFS2+(D-2)\TFS6$ (T10-4) cancels $d_2\TFS2+d_6\TFS6$ at once. So the local part of the kinetic 3-point leaves no counterterm-independent finite term, in particular no finite $H^3a\partial_0$ term. With the printed \eqB{133} ($H^2a^2\square$ only), $d_6\TFS6=(-\frac{12}\epsilon-2)\TFS6$ would survive; this is T10-4 (ii), not counted again. \PB\ never collects a $d_6$ (\eqB{152} has $H^3\partial_0/a$ only in its $\TFlnaa$ part).
+
+\paragraph{The printed \eqB{67} \tD.}
+With $a^{D/2}\to a^2$, the printed pole parts also satisfy $d_6=(D-2)d_2$, and the finite parts satisfy it at $D=4$ ($-4=2\times(-2)$; $d_6-(D-2)d_2=2(D-4)$). So the printed \eqB{67} passes the row test at the order printed. Its only discrepancies are T14-1 ($\TFS3$, allowed, absorbable) and T14-2. Printed minus derived $d_3$ is $\frac{12}\epsilon+11$ (units $k'$).
+
+\paragraph{Observation for T23: local poles of the kinetic sector \tC.}
+Add T13's corrected 4-point shares (T13 corrected output 5: $d_2=\frac14D(D-1)\TFPc-\frac{D(D-4)}{2(D-2)(D-3)}$, $d_6=(D-2)d_2$, $d_4=-D\TFPc+\frac{(D-1)(D-4)}{(D-2)(D-3)}$, $d_3=-\frac14D(D-1)$) to the shares above. The $\TFPc$ coefficient of $d_2$ becomes $\frac14D(D-1)-C_A=\frac{(D-1)(D-4)(D+1)}{4(D-3)}$, which vanishes at $D=4$. Hence, in the local parts of the kinetic sector,
+\[
+d_2=\tfrac{11}2,\qquad d_6=11,\qquad d_4=-\tfrac2\epsilon-\tfrac72,\qquad d_3=-3\qquad(\text{units }k/H^2,\ D\to4):
+\]
+the $d_2$ and $d_6$ poles cancel between the 4-point and 3-point local parts, and only a $\nabla^2$ pole remains (check 5(f)). The normal-part localizations (Tables III--V of \PB) add to all $d_j$ (T23).
+
+\paragraph{Observation for T23: the constant parts in full \tC.}
+Use the complete $\delta$ content of the constant parts, Eq.~\eqref{eq:T14:const}, instead of the inner $\delta$ alone. The $\nabla^2$ pole then cancels too: the 3-point $d_4$ becomes $X+\frac1{D-2}+[\text{hidden}]=\frac8\epsilon-2$, against T13's $-\frac8\epsilon-2$. The 4-point part plus the constant parts of the 3-point part is therefore finite and local at $D=4$:
+\[
+d_2=\tfrac{11}2,\qquad d_6=11,\qquad d_4=-4,\qquad d_3=-3\qquad(\text{units }k/H^2;\ \text{row test holds; check 6(e)}).
+\]
+The logarithm contributions are finite as well (Sec.~\ref{sec:T14:log}). So every divergence of the kinetic sector comes from the $y$-dependent parts of $A$, $B$, $C$ in the normal parts, i.e.\ from what \PB\ localizes in Tables III--V. This statement concerns the distribution, not its representation, and gives T23 a consistency target.
+
+% ===================================================================
+\subsection{The logarithm piece of term 2 and the canonical split of the logarithm contributions}
+\label{sec:T14:log}
+
+\paragraph{The $\delta\times k\TFlnaa$ piece of term 2 \tD\ (logarithm part; hand-off to T15).}
+With \eqref{eq:T14:outer}, $g=2k\ln a$ and $g'=2kHa$:
+\begin{equation}
+\begin{aligned}
+\kappa^2C_A\,\partial_0\partial'_0\big[k\TFlnaa\,i\TFD\big]
+&=2i\kappa^2C_Ak\Big\{\ln a\big[a^2\square+(D-2)Ha\partial_0-\nabla^2\big]-Ha\partial_0\Big\}\TFD\\
+&=i\kappa^2C_Ak\Big\{\TFlnaa\big[a^2\square+(D-2)Ha\partial_0-\nabla^2\big]+H^2a^2\Big\}\TFD\\
+&\xrightarrow{D=4}\;i\kappa^2k\Big\{3\TFlnaa\big[\partial^2-\nabla^2\big]+3H^2a^2\Big\}\delta^4 .
+\end{aligned}
+\label{eq:T14:log}
+\end{equation}
+In the first line $\ln a$ multiplies the operator from the left; the $-Ha\partial_0$ term arises because the outer $\partial_0$ also acts on $\ln a$. The second line is the symmetric form; it uses $L\partial_0^2f+\partial_0^2(Lf)=2L\partial_0^2f+2Ha\partial_0f+H^2a^2f$ (check 5(d)).
+
+\paragraph{Canonical split of the logarithm contributions \tD\ (observation for T15 and G08).}
+A distribution built from $\TFdcf$ can be written uniquely as $\delta$ terms plus terms in which at most one time derivative acts on $\TFdcf$ (the canonical form of the $\delta$ engines, checks 4 and 5(c)). Apply this to the full logarithm contributions, terms 1--4 of (B.62) with $i\Delta_A\to k\TFlnaa$, using $\partial_0^2\TFdcf=\nabla^2\TFdcf-i\TFD$ and $\partial'=-\partial$ on $\TFdcf$:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item term 1: $-\kappa^2k\TFlnaa\nabla^4\TFdcf$ (no $\delta$);
+\item term 2: $C_A\kappa^2k\{i\TFlnaa(-\partial_0^2-\nabla^2)\TFD+iH^2a^2\TFD+H(a-a')\partial_0\nabla^2\TFdcf+\TFlnaa\nabla^4\TFdcf\}$;
+\item terms 3 and 4 together: $\kappa^2k\{2i\TFlnaa\nabla^2\TFD+H(a'-a)\partial_0\nabla^2\TFdcf-2\TFlnaa\nabla^4\TFdcf\}$; the $\delta$ comes from the outer $\partial'_0$ (term 3) or $\partial_0$ (term 4) meeting the inner one.
+\end{itemize}
+In total, exactly in $D$ (symmetric form, check 5(e)):
+\begin{equation}
+\begin{aligned}
+-i\tilde M^2_{\rm 3ptK,log}={}&i\kappa^2k\Big\{C_A\big[\TFlnaa(\partial^2-2\nabla^2)+H^2a^2\big]+2\TFlnaa\nabla^2\Big\}\TFD\\
+&+\kappa^2k\Big\{(C_A-3)\TFlnaa\nabla^4+(C_A-1)H(a-a')\partial_0\nabla^2\Big\}\TFdcf .
+\end{aligned}
+\label{eq:T14:logcanon}
+\end{equation}
+At $D=4$, $C_A-3=0$ and $C_A-1=2$: the local part is $i\kappa^2k\{3\TFlnaa\,\partial^2-4\TFlnaa\nabla^2+3H^2a^2\}\delta^4$, and the nonlocal remainder $2\kappa^2kH(a-a')\partial_0\nabla^2\TFdcf$ contains no $\TFlnaa$.
+
+\paragraph{Sum with the corrected 4-point part.}
+T13's corrected finite 4-point terms are $i\kappa^2k\{-\frac14D(D-1)[\TFlnaa\,\partial^2+H^2a^2]+D\TFlnaa\nabla^2\}\TFD$ (T13 corrected output 4, its $\TFlnaa$ terms and its absorbable $H^2a^2$ term). Added to the local part of \eqref{eq:T14:logcanon} they give
+\[
+-i\kappa^2k\,\frac{(D-4)(D+1)}{4(D-3)}\Big\{(D-1)\big[\TFlnaa\,\partial^2+H^2a^2\big]-4\TFlnaa\nabla^2\Big\}\TFD ,
+\]
+which vanishes at $D=4$ (check 5(e); no pole multiplies it). So in this canonical split the kinetic sector's local $\TFlnaa$ and $H^2a^2$ terms cancel exactly between the 4-point and 3-point parts, and the 3-point nonlocal remainder has no $\TFlnaa$. This is precisely the \KW\ pattern established in the prior audit (Ch.~4, Task~10, ``Cancellation against (I.44) at general $D$''). There the correct (I.44) plus the local part of the correct (I.67) leaves $-i\kappa^2k\frac{(D-4)(D+1)}{4(D-3)}\{(D-1)\TFlnaa\,a^D\square-4\TFlnaa\,a^{D-2}\nabla^2+(D-1)^2H^2a^D\}\delta^D$, with the same factor, and the nonlocal $\nabla^4$ logarithm terms leave the coefficient $-\frac{2(D-4)}{D-3}$, which equals $C_A-3$ here.
+
+\paragraph{Comparison with \PB's \eqB{69}, \eqB{72} (for T15; not a T14 verdict).}
+\PB's local logarithm term in \eqB{72} is $i\kappa^2k\TFlnaa\{3a^2\square+6Ha\partial_0-6H^2a^2-\nabla^2\}\delta^4$. It differs from the canonical local part in either reading of $\TFlnaa\,\mathcal O\TFD$. In the symmetric reading the $\TFlnaa\nabla^2$ coefficient is $-1$ against $-4$, and \PB\ has $-6\TFlnaa H^2a^2$ where the canonical part has $+3H^2a^2$. In the left-multiplied reading the canonical part is $i\kappa^2k\{\TFlnaa[3\partial^2-4\nabla^2]-6Ha\partial_0\}\delta^4$. The nonlocal terms of \eqB{72} (Table~I of \PB) carry no time derivatives on $F$, so they have no $\delta$ content in the canonical split, and they contain explicit $\TFlnaa$ factors where the canonical remainder has none. Locating the error in \eqB{68}--\eqB{72} and Table~I is T15's task (a pointwise global test of Table~I against \eqref{eq:T14:logcanon} would decide it). The draft's check 4(f) adds a clue: the local term of \eqB{69} is reproduced exactly by [inner $\delta$ with $\TFlnaa$ not differentiated by the outer derivatives] plus [outer $\delta$ content of groups 1, 2].
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T14:comp}
+
+Table~\ref{tab:T14:comp} compares the derived and printed targets. The local parts are compared after a Laurent expansion in $\epsilon$, in units of $-i\kappa^2k'\TFD$ (\texttt{compare\_targets.py}). For \eqB{65} and \eqB{66}, printed at $D=4$, the finite parts are compared.
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}}
+\toprule
+target & printed & derived & agree\\
+\midrule
+\eqA{30} & four ordered products $(c,c),(c,d),(d,c),(d,d)$ & same & \TFok\\
+\eqB{22} & $\kappa^2\{\frac12,-1,-\frac14,\frac12\}$, structures as printed & same (B.22) & \TFok\\
+text below \eqB{22} & ``divide by $(aa')^{D-2}$'' & $W\to1$ inside the outer derivatives & \TFno\ (T14-4)\\
+text before \eqA{30} & kinetic part ``given in [15]'' (\KW) & rescaled-frame object with $\TFdcf$; not \KW's & \TFno\ (T14-6)\\
+\eqB{61} & prototype $\kappa^2\partial_i\partial'_i[i\Delta_A\partial_i\partial'_i\TFdcf]$ & structure of term 1 ($-\kappa^2$ in \eqB{62}) & \TFok\\
+\eqB{62} & $-1,C_A,-1,-1,$ $+1,+1,+1,+1,-C_C$ & same, general $D$ & \TFok\\
+\eqB{62}, term 1 & $\partial_i\partial'_i[\dots\partial_i\partial'_i\dots]$ & $\nabla\!\cdot\!\nabla'[\dots\nabla\!\cdot\!\nabla'\dots]$ & notation (T14-5)\\
+\eqB{63} & $C_A=\frac{D-1}{D-3}$, $C_C=\frac{2(D-2)}{D-3}$ & same & \TFok\\
+\eqB{64}: $\square,\partial_0,\nabla^2$ & $\TFPc C_A\{1,D-2,-1\}$ & same & \TFok\\
+\eqB{64}: $H^4$ & $-\TFPc C_A(D-2)\frac{3D-8}4$: $-\frac{12}\epsilon-7$ & $0$ & \TFno\ (T14-1)\\
+\eqB{64}: powers & $a^{D/2}$, $a^{D/2-1}$ & $a^2$, $a$ & \TFno\ (T14-2)\\
+\eqB{65} & $i\kappa^2\frac{H^2}{(4\pi)^2}\nabla^2\delta^4$ & same & \TFok\\
+\eqB{66}: $\square$ & $-4H^2a^2\square$ & $-4a^2\square$ & \TFno\ (T14-3)\\
+\eqB{66}: $\partial_0,\nabla^2$ & $-8Ha\partial_0$, $+4\nabla^2$ & same & \TFok\\
+\eqB{66}: $H^4$ & $+8H^2a^2$ ($-4$ in units) & $0$ & \TFno\ (T14-1)\\
+\eqB{67}: $\square$ & $\TFPc C_A+2$ & $X=\TFPc C_A+\frac{2}{(D-3)^2}$ & \TFok\\
+\eqB{67}: $\partial_0$ & $\TFPc C_A(D-2)+4$ & $(D-2)X$ & \TFok\\
+\eqB{67}: $\nabla^2$ & $-[\TFPc C_A+\frac52]$ & $-[X+\frac1{D-2}]$ & \TFok\\
+\eqB{67}: $H^4$ & $-[\TFPc C_A(D-2)\frac{3D-8}4+4]$: $-\frac{12}\epsilon-11$ & $0$ & \TFno\ (T14-1)\\
+\eqB{67}: powers & $a^{D/2}$, $a^{D/2-1}$ & $a^2$, $a$ & \TFno\ (T14-2)\\
+\eqB{67} vs \eqB{64}--\eqB{66} & sum of the printed parts & sum holds (with $-4a^2\square$) & \TFok\\
+\eqB{67}: T10 row test & $d_6=(D-2)d_2$ at the printed order & exact in $D$ & \TFok\\
+\bottomrule
+\end{tabular}
+\caption{T14: derived versus printed. ``\TFok'' within the $\order{D-4}$ accuracy of the print. $\epsilon=D-4$; the $H^4a^2$ entries are in units of $-i\kappa^2k'\TFD$.}
+\label{tab:T14:comp}
+\end{table}
+
+\paragraph{\KW\ findings, inherited or not.}
+\begin{itemize}[leftmargin=14pt,itemsep=0pt]
+\item S1, the overall sign at \textup{(I.46)}$\to$\textup{(I.47)}: not inherited; \eqB{62} has the definition sign.
+\item B2, $\frac72$ for $\frac52$ in \textup{(I.59)}: not inherited; \eqB{67} has $\frac52$.
+\item C7, ``4th term'' in the text: not inherited; \PB\ writes ``second, eighth, and ninth''.
+\item C4, the first coefficient of \textup{(I.14)}: not inherited in the input \eqB{46}.
+\end{itemize}
+
+% ===================================================================
+\subsection{Code checks \tC}
+\label{sec:T14:code}
+
+All scripts are in \TFcode{}. They are standalone (sympy 1.14, mpmath 1.3), with outputs in \texttt{expected\_output/}. \texttt{run\_all.py} runs them one at a time in about 50\,s. They supplement the analytic derivation.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \texttt{check\_01\_vertex\_22.py}, about 26\,s:
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item[(a)] the Euler--Lagrange variation of \eqB{21}, explicit components in $D=3$, gives \eqref{eq:T14:var};
+ \item[(b)] plane waves: outer derivative = total momentum, inner = scalar momentum;
+ \item[(c)] with a generic graviton tensor (36 symbols, $D=3$), $\langle i\delta S\,i\delta S'\rangle$ equals the printed \eqB{22}; the four products of \eqA{30} map onto its terms; \KW\ \textup{(I.46)} with $W\to1$ equals \eqB{22} term by term (map $3,1,4,2$);
+ \item[(d)] normalization of \eqB{13} in a zero-dimensional Gaussian model;
+ \item[(e)] outer-leg rule with test functions (exact integrals, printed in decimal form).
+ \end{itemize}
+\item \texttt{check\_02\_contraction\_62.py}, about 3\,s: $T^A,T^B,T^C$ as explicit arrays for $D=4,\dots,9$; two routes agree with the nine terms plus the crossed pair; the crossed pair vanishes by homogeneity; the result equals the printed \eqB{62}, not its negative; $(D-3)C_A$, $(D-3)C_C$ interpolated from six values of $D$ (degree bound) give \eqB{63} for general $D$.
+\item \texttt{check\_03\_local\_delta.py}, about 1\,s: flux normalization of \eqB{58}; kink jump and nascent-$\delta$ weight (mpmath, 20 digits at $D=3.3,4,5.5$); the same coefficient from (I7); the identities \eqref{eq:T14:outer} on test functions with symbolic $D$; the printed \eqB{64} bracket minus $\partial_0\partial'_0\TFD$.
+\item \texttt{check\_04\_local\_engine.py}, about 4\,s: exact distribution engine (first draft). It reproduces (B.64$'$)--(B.66$'$) and \eqref{eq:T14:log}, the three groups and their $\delta$ content, the printed extra terms at $D=4$ (not in general $D$), the hidden content of the normal parts, and the hand-off check on \eqB{69}.
+\item \texttt{check\_05\_sequential.py}, about 3\,s (new in this pass; no code shared with the other scripts):
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item[(a)] \eqB{62}--\eqB{63} by brute-force index sums over exact random rationals, $D=4,5,6$;
+ \item[(b)] complete $\delta$ content of terms 2, 8, 9 with constant coincident values, by momentum-space polynomial division;
+ \item[(c)] a freshly written canonical $\delta$ engine: (B.64$'$)--(B.67$'$); the identity $G_1+G_2+G_3$; the outer-$\delta$ content of groups 1, 2 in general $D$; the full content of term 2; the printed $+8H^2a^2$ of \eqB{66};
+ \item[(d)] \eqref{eq:T14:log} in both forms, as a test-function identity;
+ \item[(e)] the canonical split \eqref{eq:T14:logcanon} and its sum with T13's corrected 4-point terms, coefficient by coefficient $\propto(D-4)$;
+ \item[(f)] $d_j$ shares, T10 row test, Laurent parts, the printed \eqB{67} at its order, and the sum with T13's shares.
+ \end{itemize}
+\item \texttt{check\_06\_delta\_content\_all\_terms.py}, about 4\,s (new in the resumed pass):
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item[(a)] the constant-propagator kernel from the vertex, by explicit index sums with symbolic momenta ($D=4,5,6$), equals the nine terms;
+ \item[(b)] the canonical split of each of the nine terms, by polynomial division in $p_0$;
+ \item[(c)] the same with a position-space $\delta$ engine;
+ \item[(d)] totals with \eqB{49}--\eqB{51}, Laurent parts, and the T10 classification of the hidden content;
+ \item[(e)] the canonical remainder of the constant parts, which is $\order{D-4}$, and the sum with T13's 4-point shares, which has no pole.
+ \end{itemize}
+\item \texttt{compare\_targets.py}: produces Table~\ref{tab:T14:comp}.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} recomputes (B.22), (B.62), (B.63), (B.64$'$)--(B.67$'$) and \eqref{eq:T14:log} from the dictionary in \texttt{printed\_inputs.py}; \texttt{corrected\_outputs()} returns the results of Sec.~\ref{sec:T14:out}; the main block checks \texttt{assemble(CORRECTED\_INPUTS)} $=$ \texttt{assemble(INPUTS)}.
+\end{itemize}
+All checks are exact symbolic or rational identities, except two numerical ones: the nascent-$\delta$ quadrature, and the toy-model value of 1(e), which is exact sympy integration printed in decimal form. The contraction is checked at explicit values of $D$ and derived analytically in general $D$.
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T14:verdicts}
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}}
+\toprule
+target & verdict & evidence / remark\\
+\midrule
+\eqA{30} & confirmed & four ordered kinetic--kinetic products, complete (check 1(c)); rescaled-frame object (T03-6)\\
+\eqB{22} & confirmed & from \eqB{13}, \eqB{21}; normalization 1; derivative rule (checks 1(a)--(e))\\
+text below \eqB{22} & typo (T14-4) & ``dividing by $(aa')^{D-2}$'' fails literally, since the factor sits under the outer derivatives; $W\to1$; ``minimally conformally coupled''; no effect\\
+text before \eqA{30} (with \PA's abstract, conclusion) & typo (T14-6) & kinetic--kinetic part attributed to \KW; \KW\ has $i\Delta_A$ and physical-frame vertices, and the split is frame dependent (root of T03-6); \PB\ recomputes; no effect\\
+\eqB{61} & confirmed & prototype; classification (i)--(iii) complete; $\delta\times k\TFlnaa$ assigned to (ii)\\
+\eqB{62} & confirmed & nine terms and signs, definition sign, general $D$ (checks 2, 5(a)); S1 not inherited\\
+\eqB{62}, term 1 & convention (T14-5) & means $\nabla\!\cdot\!\nabla'[\dots\nabla\!\cdot\!\nabla'\dots]$, as used in \eqB{68}, \eqB{101}\\
+\eqB{63} & confirmed & checks 2, 5(a)\\
+\eqB{64}: $\square,\partial_0,\nabla^2$ & confirmed & exact in $D$ (B.64$'$)\\
+\eqB{64}: $H^4a^{D/2}$ term & absorbable (T14-1) & not part of the local term; at $D=4$ the outer $\delta$ content of groups 1, 2 only (cancelled by group 3; contained again in \eqB{77}); $\TFS3$ form; enters $d_3$\\
+\eqB{64}, \eqB{67}: $a^{D/2}$, $a^{D/2-1}$ & typo (T14-2) & should be $a^2$, $a$; \eqB{152}--\eqB{156} collect with $a^2$, and \eqB{152}'s $\TFlnaa$ coefficients have no remnants\\
+\eqB{65} & confirmed & exact (B.65)\\
+\eqB{66}: $-4H^2a^2\square$ & typo (T14-3) & dimension; $-4a^2\square$; \eqB{67} uses the correct form\\
+\eqB{66}: $+8H^2a^2$ & absorbable (T14-1) & same mechanism as in \eqB{64}; finite, $\TFS3$ form\\
+\eqB{66}: $-8Ha\partial_0$, $+4\nabla^2$ & confirmed & (B.66$'$)\\
+\eqB{67}: $\square,\partial_0,\nabla^2$ & confirmed & poles and finite constants $2,4,\frac52$ (B2 not inherited); row test passes\\
+\eqB{67}: $H^4a^{D/2}$ term & absorbable (T14-1) & from \eqB{64} and \eqB{66} (counted once)\\
+\bottomrule
+\end{tabular}
+\caption{T14 verdicts. ``Absorbable'' means a local term of counterterm form ($c_3$ vertex \eqB{134}, allowed by T10-5) whose divergent part shifts $d_3$ and whose finite part goes into the arbitrary $\Delta c_3$.}
+\label{tab:T14:verdicts}
+\end{table}
+
+% ===================================================================
+\subsection{Reader flags concerning T14: rulings}
+\label{sec:T14:flags}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{B: extra local terms in (64) and (66).} \emph{Confirmed} (T14-1, T14-3).
+ \begin{itemize}[itemsep=1pt]
+ \item The inner-$\delta$ part is as the flag states, and $a$ versus $a'$ handled consistently gives no $H^2a^2\delta$.
+ \item The printed extra terms equal, at $D=4$, the localized outer derivatives on $(aa')^{D/2}F$ and $(a'\partial_0+a\partial'_0)F$. In general $D$ the printed $(3D-8)$ is not reproduced.
+ \item The rendered \eqB{77}, \eqB{82} contain the same structures with the whole $A(y)$, $C(y)$, so the constant pieces are double counted.
+ \item The first term of \eqB{66} should be $-4a^2\square$.
+ \end{itemize}
+\item \textbf{B: equation-level typos, ``(66): $-4H^2a^2\square$''.} \emph{Confirmed} (T14-3). ``(69): intermediate shows only the delta part'' belongs to T15.
+\item \textbf{B: divergent $H^3a\partial_0\delta$ terms not collected} (T14 part). \emph{Confirmed as a bookkeeping gap, not a structural problem, for \eqB{67}.}
+ \begin{itemize}[itemsep=1pt]
+ \item \eqB{67} has the divergent $H^3a\partial_0$ term $C_A(D-2)\TFPc$, and the corrected (B.67$'$) has $d_6=(D-2)d_2$ exactly. It is removed by the corrected $c_2$ vertex (T10-4), and no new structure is needed.
+ \item On $d_3$: the $H^3a\partial_0$ constant of \eqB{67} ($-4$ in units $i\kappa^2k'$) is correct, being $(D-2)$ times the $H^2a^2\square$ constant. The $H^4$ constant ($+4$) is spurious (T14-1), and T13-7b shows the $-\frac12$ of \eqB{57} is spurious.
+ \item If $-\frac92$ in \eqB{155} is the sum of the two $H^3a\partial_0$ constants, as the flag suggests, then \eqB{155} carries a spurious term and a $d_6$ constant in $d_3$; the correct kinetic local $d_3$ is $-3$ (T13) $+0$ (T14) in units $k/H^2$. Owner T23.
+ \end{itemize}
+\item \textbf{B: $\TFlnaa$ terms do not cancel} (T14 part). The flag asks whether a relative sign or normalization problem between \eqB{57} and \eqB{67}/\eqB{72} is the cause. For \eqB{57} versus \eqB{67}: \emph{no}. Both are in the definition sign (T13, and (B.62) here), with the same prefactor $\kappa^2$.
+ \begin{itemize}[itemsep=1pt]
+ \item With the corrected 4-point part (T13) and the canonical split \eqref{eq:T14:logcanon} of the logarithm contributions, the local $\TFlnaa$ and $H^2a^2$ terms cancel exactly at $D=4$, and the 3-point nonlocal remainder has no $\TFlnaa$, as in \KW.
+ \item The surviving $\TFlnaa$ terms of \PB\ trace to T13-7b and, apparently, to \eqB{68}--\eqB{72} (owner T15; observation only, Sec.~\ref{sec:T14:log}).
+ \end{itemize}
+\item \textbf{B: organization difference from \KW\ in the local parts.} \emph{Partly confirmed, no effect.}
+ \begin{itemize}[itemsep=1pt]
+ \item \PB\ indeed does not discuss the $\delta$'s produced when outer derivatives hit the graviton propagator, nor the vanishing of $\partial\TFdcf$ at coincidence. Both vanish in dimensional regularization (Sec.~\ref{sec:T14:loc}, paragraph 2), so the organization is \KW's, apart from T14-1.
+ \item The statement on p.~23 that ``the local 3-point kinetic contributions from our previous work \dots\ vanish'' is not a T14 target (T23).
+ \end{itemize}
+\item \textbf{B: overall sign of the normal parts} (relevant input for T16, T17). (B.62) has the definition sign, so any sign change in the normal parts arises after \eqB{62}.
+\item \textbf{A, flag 21} (\eqA{29} lists only one ordering of the cross terms). This concerns \eqA{29} (T18); the T14 target \eqA{30} contains all four orderings. \textbf{A, flag 14} concerns \PA's \eqA{64}, not \eqB{64}.
+\item \textbf{B: factor 2 in the $\TFlnaa$ coefficients of \eqB{152}/\eqB{174}} (T14 part only). The identity that the flag starts from holds: the coefficients of \eqB{152} are the sums of the brackets of \eqB{57} and \eqB{72}. T14 uses it, in Sec.~\ref{sec:T14:genuine}, to show that the literal powers $a^{D/2}$ were not propagated (T14-2). Whether the prefactor of the sum is right is for T15 and T23.
+\item No reader flag raises T14-6, or the missing terms 3--7 of our first hand-off (7). Both were found in the resumed pass.
+\end{itemize}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T14:record}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Derived} (general $D$, by hand; recomputed by \TFcode{derived.py} and, by independent routes, \TFcode{check\_05\_sequential.py}).
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item The variations \eqref{eq:T14:var}, the normalization, the four products and (B.22); the relation to \textup{(I.46)}.
+ \item The contraction (B.62)--(B.63), twice by hand: component decomposition (draft) and trace-reversed vertex (this pass).
+ \item The classification; the inner $\delta$ by three routes; (B.64$'$)--(B.67$'$), exact in $D$.
+ \item The $\delta$ content of \PB's three groups; the hidden content of the normal parts for all nine terms; the constant parts in full, Eq.~\eqref{eq:T14:const}.
+ \item The $d_j$ shares, the T10 row test and the counterterm removal (Sec.~\ref{sec:T14:ct}).
+ \item The logarithm piece \eqref{eq:T14:log} and the canonical split \eqref{eq:T14:logcanon}.
+ \end{itemize}
+\item \textbf{Inputs used (corrected inputs).}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item \eqB{13} for $\tilde\phi$ (T01-2c, T01 (4)); \eqB{21} (T01 (3)); \eqB{30}, \eqB{40}, \eqB{42}--\eqB{46}, \eqB{49}--\eqB{51} (T02 (1), (2), T02-2, T02-4, T03 (5)); \eqB{55} (T02-1, T02 (3)); \eqB{58}--\eqB{60} (T02 (5)); \eqB{4}, \eqB{31}.
+ \item Prior audit Ch.~3 Tasks 6--8, Ch.~4 Task~9.
+ \item Classification only: T10 corrected outputs 1, 2, 4, 5. Observations only: T13 corrected outputs 4, 5.
+ \item Read only to interpret consequences: \eqB{68}--\eqB{82}, \eqB{101}, \eqB{133}, \eqB{152}--\eqB{156}; for T14-6, \PA's abstract, p.~5 and conclusion, and \PB\ p.~5.
+ \end{itemize}
+\item \textbf{Ledger entries checked against T14.}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item T01-2c, T02-1, T02-2, T02-4: change readings only; values unchanged.
+ \item T10-4, T10-5, T10-6: used in the classification; T13: used in observations.
+ \item All other entries: not T14 inputs.
+ \end{itemize}
+\item \textbf{Checks passed.} All of Sec.~\ref{sec:T14:code}, actually run in this pass, one script at a time.
+\item \textbf{Changes in this pass.}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item Printed equations re-read from new renders (no transcription changed); the hand derivation redone, including the contraction by a second hand route.
+ \item The double counting of T14-1 now rests on the rendered \eqB{77}, \eqB{82}, and is supported by the absence of an extra term in \eqB{65}.
+ \item The wording issue below \eqB{22} is reclassified from ``convention'' to ``typo'' (T14-4), in line with the ledger's treatment of text statements.
+ \item New: the T10 classification (Sec.~\ref{sec:T14:ct}); the two hand-off observations; the reader-flag rulings.
+ \item New code: \texttt{check\_05\_sequential.py}.
+ \item New in \texttt{printed\_inputs.py}: \texttt{LEDGER\_STATUS} and \texttt{CORRECTED\_INPUTS}.
+ \item New in \texttt{derived.py}: \texttt{corrected\_outputs()}.
+ \end{itemize}
+\item \textbf{Changes in the resumed pass.}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item All scripts were rerun one at a time, with outputs byte-identical to the stored ones. New renders were read: \PB\ pp.~3--5, 8--12, 23, 24 and \PA\ p.~5.
+ \item The contraction was derived by hand a third way, through the trace-reversed propagator tensors.
+ \item Hand-off (7) is now complete for all nine terms. New are the constant parts in full, Eq.~\eqref{eq:T14:const}, and the T23 observation that no pole is left.
+ \item New ledger entry T14-6.
+ \item New code: check~6 (Sec.~\ref{sec:T14:code}). In \texttt{derived.py}, \texttt{corrected\_outputs()} now returns the complete hidden $\delta$ content as a dictionary, together with the constant parts in full and the T13 observation.
+ \end{itemize}
+\item \textbf{Discrepancies.} T14-1 to T14-6 (Sec.~\ref{sec:T14:seq}); none inherited.
+\item \textbf{Not checked here.}
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item The general-$D$ origin of the printed $(3D-8)$.
+ \item Whether \PB's normal-part treatment produces the hidden $\delta$ content (T16, T17, T23).
+ \item The logarithm part \eqB{68}--\eqB{72} and Table~I as printed (T15); \eqref{eq:T14:logcanon} is offered as the target.
+ \item The assembly of the $d_i$ in \eqB{152}--\eqB{157} (T23).
+ \end{itemize}
+\end{itemize}
+
+% ===================================================================
+\subsection{Corrected outputs for later tasks}
+\label{sec:T14:out}
+\begin{resultbox}[T14 corrected outputs]
+Machine-readable form: \texttt{corrected\_outputs()} in \texttt{code/T14/derived.py}. Frame: rescaled ($\tilde M^2$ of $\tilde\phi=a^{D/2-1}\phi$); the physical kernel is $(aa')^{D/2-1}\tilde M^2$ (T01).
+\begin{enumerate}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Formal expression.} (B.22) $=$ printed \eqB{22}: coefficients $(\frac12,-1,-\frac14,\frac12)\kappa^2$, definition sign; outer derivatives on everything at their vertex, inner ones on $\TFdcf$ only. \eqA{30} is complete; it is the rescaled-frame kinetic part with $\TFdcf$, not \KW's result (T14-6).
+\item \textbf{Nine terms.} (B.62)--(B.63) $=$ printed \eqB{62}--\eqB{63}: $-1,C_A,-1,-1,+1,+1,+1,+1,-C_C$; term 1 means $-\nabla\!\cdot\!\nabla'[i\Delta_A\nabla\!\cdot\!\nabla'\TFdcf]$.
+\item \textbf{Local part, exact in $D$} (use instead of the printed \eqB{64}--\eqB{67}):
+\[
+-i\tilde M^2_{\rm 3ptK,loc}=i\kappa^2k\Big\{X\partial_0^2+\tfrac{1}{D-2}\nabla^2\Big\}\TFD,\qquad X=C_A\TFPc+\tfrac{2}{(D-3)^2},
+\]
+$-\partial_0^2=a^2\square+(D-2)Ha\partial_0-\nabla^2$; no $H^4a^2$ term; powers $a^2$, $a$ only. Pieces: term 2 (B.64$'$), term 8 (B.65), term 9 (B.66$'$).
+\item \textbf{$d_j$ shares} (T10 basis, units $k/H^2$): $d_2=-X$, $d_6=(D-2)d_2$, $d_4=X+\frac1{D-2}$, $d_1=d_3=d_5=0$; at $D=4$: $d_2=-\frac6\epsilon+2$, $d_6=-\frac{12}\epsilon-2$, $d_4=\frac6\epsilon-\frac32$. T10 row test exact. Counterterms (vertices added, $V[P_2]=H^2\partial^2$): $c_2\ni-d_2$, $c_4\ni-d_4$; nothing survives. With the printed \eqB{133}, $d_6\TFS6$ would survive.
+\item \textbf{Printed extra terms} (T14-1): the $H^4a^2$ terms of \eqB{64}, \eqB{66}, \eqB{67} are spurious; the (B.67) share of $d_3$ is $0$, not $\frac14(D-2)(3D-8)C_A\TFPc+4$ (units $k'$).
+\item \textbf{Logarithm piece of term 2} (part (ii), for T15): $i\kappa^2C_Ak\{\TFlnaa[a^2\square+(D-2)Ha\partial_0-\nabla^2]+H^2a^2\}\TFD$ (symmetric form) $=2i\kappa^2C_Ak\{\ln a[\dots]-Ha\partial_0\}\TFD$ (left form).
+\end{enumerate}
+\end{resultbox}
+\begin{resultbox}[T14 corrected outputs, continued]
+\begin{enumerate}[leftmargin=14pt,itemsep=2pt,start=7]
+\item \textbf{$\delta$ content of the constant coincident parts} (canonical split; for T16, T17, T23). This list is complete; it replaces the first version, which covered only terms 2, 8, 9.
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item Hidden in the normal parts, per $\kappa^2$: term 1: $0$; term 2: $-iC_AA_c\nabla^2\TFD$; terms 3, 4: $+iA_c\nabla^2\TFD$ each; terms 5--7: $-iB_c\nabla^2\TFD$ each; term 8: $0$; term 9: $+iC_CC_c\nabla^2\TFD$.
+ \item Total: $i\kappa^2k\{(C_A-2)\TFPc+\frac{2}{(D-3)^2}+\frac{3}{D-2}\}\nabla^2\TFD\to i\kappa^2k(\frac2\epsilon-\frac12)\nabla^2\TFD$, all of $\TFS4$ form.
+ \item The constant parts in full, Eq.~\eqref{eq:T14:const}: $i\kappa^2k\{X(\partial_0^2+\nabla^2)+[\frac4{D-2}-2\TFPc]\nabla^2\}\TFD-\kappa^2k[(C_A-3)\TFPc+\frac4{D-2}+\frac2{(D-3)^2}]\nabla^4\TFdcf$. The last coefficient is $\order{D-4}$, so at $D=4$ this part is local.
+ \item Which part has to be added by hand depends on how the normal parts are represented.
+ \end{itemize}
+\item \textbf{Observation for T15, G08.} The logarithm contributions split canonically as \eqref{eq:T14:logcanon}: local $i\kappa^2k\{C_A[\TFlnaa(\partial^2-2\nabla^2)+H^2a^2]+2\TFlnaa\nabla^2\}\TFD$, nonlocal $\kappa^2k\{(C_A-3)\TFlnaa\nabla^4+(C_A-1)H(a-a')\partial_0\nabla^2\}\TFdcf$, i.e.\ $2\kappa^2kH(a-a')\partial_0\nabla^2\TFdcf$ at $D=4$. The local part plus T13's corrected finite 4-point terms is $\order{D-4}$.
+\item \textbf{Observation for T23} (units $k/H^2$, $D\to4$).
+ \begin{itemize}[leftmargin=10pt,itemsep=0pt]
+ \item Local kinetic shares, 4-point plus the 3-point inner-$\delta$ part: $d_2=\frac{11}2$, $d_6=11$, $d_4=-\frac2\epsilon-\frac72$, $d_3=-3$.
+ \item With the complete $\delta$ content of the constant parts instead: $d_2=\frac{11}2$, $d_6=11$, $d_4=-4$, $d_3=-3$, with no pole left.
+ \item The logarithm contributions are finite. Hence every divergence of the kinetic sector comes from the $y$-dependent parts of $A$, $B$, $C$ in the normal parts.
+ \end{itemize}
+\end{enumerate}
+\end{resultbox}

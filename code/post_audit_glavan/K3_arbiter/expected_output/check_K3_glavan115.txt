@@ -1,0 +1,53 @@
+K3 part (A): nonlocal part of Glavan et al. (115) at x != x', D = 4 (units kappa^2/pi^4)
+
+(A1) literal evaluation, term by term (evaluator 1):
+  N1 = + d^2 d'^2 ( (1/(aa')) d^2 [ln(mu^2 Dx^2)/Dx^2] ) / 384
+       rational (no ln, no ln mu^2, no ln(H^2/4), no i pi): True
+       = (1/6) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (0) H^2 Deta^2/Dx^8   [identity verified: True]
+  N2 = - H^2 (19 d^4 - 18 Lap d^2) [ln(mu^2 Dx^2)/Dx^2] / 384
+       rational (no ln, no ln mu^2, no ln(H^2/4), no i pi): True
+       = (-2/3) H^2/Dx^6 + (0) 1/(aa' Dx^8) + (-9/2) H^2 Deta^2/Dx^8   [identity verified: True]
+  N3 = + H^2 d^2 Lap [((1/2) ln(H^2 Dx^2/4) + 1)/Dx^2] / 16
+       rational (no ln, no ln mu^2, no ln(H^2/4), no i pi): True
+       = (-3/2) H^2/Dx^6 + (0) 1/(aa' Dx^8) + (-3) H^2 Deta^2/Dx^8   [identity verified: True]
+  (0 s)
+
+(A2) N1 + N2 + N3 = (-2) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (-15/2) H^2 Deta^2/Dx^8   [identity verified: True]
+     audit (i), T27 (5):  -2 [H^2/Dx^6 + 1/(aa' Dx^8) + (15/4) H^2 Deta^2/Dx^8] = (-2) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (-15/2) H^2 Deta^2/Dx^8
+     (115) nonlocal - (i) = 0 identically (rational functions of eta, eta', |x - x'|^2, H): True
+
+(A3) independent route: exact Taylor jets in (eta, x1, x2, x3 | eta', x1', x2', x3'), validity (4 | 2)
+     P1 (spacelike): jets -7.652572789345995830e+01  evaluator 1 -7.652572789345995830e+01  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     P2 (spacelike): jets -1.694636316433203319e+03  evaluator 1 -1.694636316433203319e+03  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     P3 (spacelike): jets -6.136973528451651616e-02  evaluator 1 -6.136973528451651616e-02  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     S4 (spacelike): jets -1.511308335147645760e+10  evaluator 1 -1.511308335147645760e+10  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     S5 (spacelike): jets -2.406230536752156264e-03  evaluator 1 -2.406230536752156264e-03  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     S6 (spacelike): jets -4.954588802024015877e+02  evaluator 1 -4.954588802024015877e+02  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     T1 (timelike ): jets -8.109623546580524417e+05  evaluator 1 -8.109623546580524417e+05  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     P4 (timelike ): jets -5.458341824867974356e+04  evaluator 1 -5.458341824867974356e+04  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     T2 (timelike ): jets -5.023552268426805654e+02  evaluator 1 -5.023552268426805654e+02  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     T3 (timelike ): jets -1.699209014117109182e+05  evaluator 1 -1.699209014117109182e+05  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     T4 (timelike ): jets -1.125803873587730789e+10  evaluator 1 -1.125803873587730789e+10  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     T5 (timelike ): jets -8.044278992590943008e-04  evaluator 1 -8.044278992590943008e-04  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     T6 (timelike ): jets -1.617742286883967556e+07  evaluator 1 -1.617742286883967556e+07  equal: True; coefficients of ln(mu^2 Dx0^2), ln(H^2 Dx0^2/4): 0, 0
+     all 13 points exact and constant-free: True   [2 s]
+
+(A4) flat limit (101): d^6 [ln(mu^2 Dx^2)/Dx^2]/384 is rational: True ; equals -2/Dx^8: True
+     (i) at H -> 0 with aa' -> 1 is -2/Dx^8 as well (its 1/(aa' Dx^8) term).
+
+(A5) deliberate misreadings of (115) (none may equal (i)):
+  V1 (1/(aa') to the left of the outer d^2 d'^2 in N1): (-13/6) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (-15/2) H^2 Deta^2/Dx^8   [identity verified: True; equals (i): False; jets = evaluator 1 at P1: True]
+  V2 (factor 1/2 in front of ln(H^2 Dx^2/4) in N3 dropped): (-7/2) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (-21/2) H^2 Deta^2/Dx^8   [identity verified: True; equals (i): False; jets = evaluator 1 at P1: True]
+  V3 (-18 Lap d^2 read as +18 Lap d^2 in N2): (5/2) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (3/2) H^2 Deta^2/Dx^8   [identity verified: True; equals (i): False; jets = evaluator 1 at P1: True]
+
+(A6) the 3-point parts of Glavan et al. Sec. 3.2 (a = kinetic vertex (15), b = conformal vertex (16)):
+  aa (60)    nonlocal part = (-3/2) H^2/Dx^6 + (0) 1/(aa' Dx^8) + (-15/2) H^2 Deta^2/Dx^8   [identity verified: True]
+             equals the audit's KK share (T24 (1)) identically: True
+  ab+ba (81) nonlocal part = (-1/2) H^2/Dx^6 + (-2) 1/(aa' Dx^8) + (0) H^2 Deta^2/Dx^8   [identity verified: True]
+             equals the audit's cross share (T26 (1) x kappa~/kappa) identically: True
+  bb (98)    nonlocal part = (0) H^2/Dx^6 + (0) 1/(aa' Dx^8) + (0) H^2 Deta^2/Dx^8   [identity verified: True]
+             equals the audit's CC share (T08/T12/G02) identically: True
+  (60) + (81) + (98) = nonlocal part of (99) and (115), identically: True
+  jets reproduce (60) and (81) exactly and without constants at all 13 points: True   [3 s]
+
+runtime 6 s

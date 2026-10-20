@@ -1,0 +1,28 @@
+Source: S = (A N e^N + B e^N)/(16 pi^2), A = -30.025  B = 178.445833333333
+c = 3, khat = 0:  q1 (exact, coefficient of a ln a) = -0.0475338834197
+    N =  8: r(N) = 0.341775093311867   r - q0[printed (31)] = 0.0117358   r - q0[exact] = -0.000147621
+    N = 12: r(N) = 0.341920010646213   r - q0[printed (31)] = 0.0118808   r - q0[exact] = -2.70377e-6
+    N = 16: r(N) = 0.341922664899778   r - q0[printed (31)] = 0.0118834   r - q0[exact] = -4.95214e-8
+    N = 20: r(N) = 0.341922713514128   r - q0[printed (31)] = 0.0118835   r - q0[exact] = -9.07015e-10
+c = 3, khat = 1:  q1 (exact, coefficient of a ln a) = -0.0475338834197
+    N =  8: r(N) = 0.341764720310943   r - q0[printed (31)] = 0.0117255   r - q0[exact] = -0.000157994
+    N = 12: r(N) = 0.34191982071749   r - q0[printed (31)] = 0.0118806   r - q0[exact] = -2.8937e-6
+    N = 16: r(N) = 0.341922661421196   r - q0[printed (31)] = 0.0118834   r - q0[exact] = -5.29999e-8
+    N = 20: r(N) = 0.341922713450415   r - q0[printed (31)] = 0.0118835   r - q0[exact] = -9.70728e-10
+c = 1, khat = 0:  q1 (exact, coefficient of a ln a) = -0.0950677668394
+    N =  8: r(N) = 0.707169576157122   r - q0[exact] = -0.000442794
+    N = 12: r(N) = 0.707604259250474   r - q0[exact] = -8.1113e-6
+    N = 16: r(N) = 0.707612221988051   r - q0[exact] = -1.48564e-7
+    N = 20: r(N) = 0.707612367831093   r - q0[exact] = -2.72105e-9
+c = 1, khat = 1:  q1 (exact, coefficient of a ln a) = -0.0950677668394
+    N =  8: r(N) = 0.70711816786346   r - q0[exact] = -0.000494203
+    N = 12: r(N) = 0.707603314718248   r - q0[exact] = -9.05583e-6
+    N = 16: r(N) = 0.707612204688247   r - q0[exact] = -1.65864e-7
+    N = 20: r(N) = 0.707612367514236   r - q0[exact] = -3.0379e-9
+eta-form, C (26) integrated directly (khat = 0 and 1), compared with the t-form at the same a:
+    khat = 0, N = 4: u_eta = 16.5632917553577   rel.diff to c=1: 1.91e-31   rel.diff to c=3: 1.11071
+    khat = 0, N = 6: u_eta = 54.0341194279522   rel.diff to c=1: 1.17e-31   rel.diff to c=3: 1.4077
+    khat = 0, N = 8: u_eta = -159.101354722845   rel.diff to c=1: 1.11e-30   rel.diff to c=3: 0.386445
+    khat = 1, N = 4: u_eta = 16.4330170939193   rel.diff to c=1: 1.92e-31   rel.diff to c=3: 1.1021
+    khat = 1, N = 6: u_eta = 53.8842173343652   rel.diff to c=1: 1.17e-31   rel.diff to c=3: 1.40433
+    khat = 1, N = 8: u_eta = -159.254600686439   rel.diff to c=1: 1.11e-30   rel.diff to c=3: 0.387407

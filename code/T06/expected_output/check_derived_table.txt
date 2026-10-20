@@ -1,0 +1,15 @@
+p=-83/100, q=29/100, D=4 (cart, seed 0):  lhs=-1.9590848810256173356  rel.diff=0  PASS
+p=-83/100, q=29/100, D=4 (cart, seed 1):  lhs=-0.58990037562669573087  rel.diff=0  PASS
+p=-83/100, q=29/100, D=4 (cart, seed 2):  lhs=-0.61603886019358541968  rel.diff=3.20E-31  PASS
+p=-83/100, q=29/100, D=5 (cart, seed 3):  lhs=-0.28097864917122680381  rel.diff=1.75E-31  PASS
+p=-83/100, q=29/100, D=437/100 (radial, seed 4):  lhs=-0.0039282234863311021565  rel.diff=5.88E-30  PASS
+p=-83/100, q=29/100, D=59/10 (radial, seed 5):  lhs=-0.014342249185254213586  rel.diff=6.77E-30  PASS
+p=31/17, q=-45/23, D=4 (cart, seed 0):  lhs=70.651904791528400962  rel.diff=0  PASS
+p=31/17, q=-45/23, D=4 (cart, seed 1):  lhs=7.3034911131854230934  rel.diff=8.64E-31  PASS
+p=31/17, q=-45/23, D=4 (cart, seed 2):  lhs=-32.476205076915925954  rel.diff=1.94E-31  PASS
+p=31/17, q=-45/23, D=5 (cart, seed 3):  lhs=2.1434055247801327628  rel.diff=1.12E-29  PASS
+p=31/17, q=-45/23, D=437/100 (radial, seed 4):  lhs=-2.0917644473808648184  rel.diff=3.45E-29  PASS
+p=31/17, q=-45/23, D=59/10 (radial, seed 5):  lhs=-0.86126061067005160515  rel.diff=1.98E-28  PASS
+ALL PASS
+negative control (delta dropped): rel.diff = 0.4749  (must be O(1))
+negative control (zeta I^5 coefficient doubled): rel.diff = 0.1934  (must be O(1))

@@ -1,0 +1,373 @@
+% T21: Paper B -- cross normal parts II: rows (3A), (3C), (4A), (4C) of Tables XXI-XXXI
+\providecommand{\TtwoK}{K_1}
+\providecommand{\TtwoKK}{K_2}
+\providecommand{\TtwoL}{\mathcal L}
+\providecommand{\TtwoJ}[1]{J_{#1}}
+\providecommand{\TtwoI}[2][]{I^{#1}\!\left[#2\right]}
+\providecommand{\TtwoTT}{\mathcal T_{34}}
+\providecommand{\TtwoTF}{\mathcal T_{56}}
+\providecommand{\Ttwobox}{\hat\square}
+
+\section{T21: Paper B: cross normal parts II --- rows (3A), (3C), (4A), (4C)}
+\label{sec:T21}
+
+\begin{resultbox}[Summary of findings (T21, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Corrected inputs.} From the ledger only the overall prefactor of the cross part changes: $\tilde\kappa^2\to\kappa\tilde\kappa=\frac{(D-2)\kappa^2}{8(D-1)}$ (T18-1) with sign $+$ (T20-1). Terms 3--6 of \eqB{104}, \eqB{105}, the identities and the operators are unaffected, so the derived rows are unchanged; \texttt{assemble(CORRECTED\_INPUTS)} = \texttt{assemble(INPUTS)}.
+\item \textbf{Derived.} The 3rd--6th terms of \eqB{104} were reduced to the eleven external operators \eqB{90}--\eqB{100} at general $D$, for arbitrary $F$ and $X=A$ or $C$ (eqs.~\eqref{eq:T21:R34}, \eqref{eq:T21:R56}). The result reproduces the brute-force terms \emph{exactly} (generic powers, symbolic $D,p,q$) and numerically at $D=4,5$. The header pattern follows from \eqB{104}: $-C_2f_{(3A)}+C_3f_{(3C)}+C_4f_{(4A)}-C_4f_{(4C)}$, with $f_{(3C)}=f_{(3A)}|_{A\to C}$ and $f_{(4C)}=f_{(4A)}|_{A\to C}$. Then $-i\tilde M^2_{\rm 3ptcross}|_{3\text{--}6}=+\kappa\tilde\kappa\sum_{\rm op}{\rm op}\,f_{\rm op}$.
+\item \textbf{New: $\delta$ content.} Read as in T16 (reading R), the derived rows carry exactly the hidden $\delta$ terms that T18 predicted in the kink convention for the normal parts of terms 3+4 and 5+6 (Sec.~\ref{sec:T21:seq}). The printed sets carry the same $\delta$ content, so their errors are purely nonlocal-type at $x\neq x'$.
+\item \textbf{Printed (3A)/(3C) sets: substantive (NEW).} They fail the pointwise test. With the header of Table~XXVIII corrected to $-C_2f_{\epsilon_1(3A)}$, the most singular mismatch disappears. A residual remains at the next three powers; at the physical powers it multiplies $(1/y)^{D}$, $(1/y)^{D-1}$, $(1/y)^{D-2}$.
+\item \textbf{Printed (4A)/(4C) sets: substantive (NEW).} They fail. Replacing $I^3[FX^{(2)}]$ by $I^3[FX^{(3)}]$ in $f_{\zeta(4A)}$, $f_{\zeta(4C)}$ removes the leading $(a-a')^4$ mismatch. A residual remains at $(1/y)^{D+1}$ and below.
+\item \textbf{No simple root.} The T16 root (dropped derivatives of $(aa')^{D/2-1}$) does not reproduce either printed set, in any of its three variants (\texttt{diag\_root.py}). \emph{No change of coefficients} of the printed (3A) atoms can repair that set (exact rank test, \texttt{check\_freefit.py}): structures are missing. For (4A) a coefficient repair exists only if at least four atoms change. The transcription of all T21 rows was re-read from new renders in this pass; no differences.
+\item \textbf{Hand-off.} An exact, \emph{localizable} completion of the printed rows ($f_{\gamma_1}$, $f_{\gamma_2}$, $f_{\epsilon_2}$ corrections, power by power, \texttt{correction.py}) is given for T22; our own rows are exact too, but put $(1/y)^{D+1}$ pieces into $f_{\gamma_1}$, $f_{\gamma_2}$.
+\item \textbf{Header and label typos (NEW).} Table~XXVIII: $+C_2f_{\epsilon_1(3A)}\to-C_2$. Table~XXX: $+C_4f_{\epsilon_3(4A)}$ is missing. Table~XXXI: label $f_{\delta(4A)}\to f_{\zeta(4A)}$, and $I^3[FX^{(2)}]\to I^3[FX^{(3)}]$ in the (4A), (4C) rows. Table~XXVIII, row (4C): $A''\to C''$. Their status (typo or substantive) depends on whether the printed Totals used the corrected forms (T22).
+\item \textbf{Inherited (not counted again):} the $H^2$ in the title of Table~XXVII (T20-5), the sign of \eqB{130} (T20-1), the factor $\tilde\kappa^2$ (T18-1). The draft had listed the first two as T21 findings.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and scope}
+\label{sec:T21:goal}
+
+\paragraph{Targets \tP.}
+The rows (3A), (3C), (4A) and (4C) of all Tables XXI--XXXI of \PB\ (arXiv v3, pp.~37--44). The header coefficient patterns of these rows, including: the sign of $f_{\epsilon_1(3A)}$ in Table~XXVIII; the $+C_4f_{\epsilon_3(4A)}$ missing from Table~XXX; and the label $f_{\delta(4A)}$ and the $I^3[FX^{(2)}]$ of Table~XXXI. All were read from page renders at 220 and 330\,dpi. The raw \texttt{pdftotext} stream was used as an independent cross-check of the transcription.
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(I1)] \eqB{104}, p.~13, terms 3--6, with the printed prefactor $\tilde\kappa^2$ replaced by $\kappa\tilde\kappa$ (ledger T18-1):
+\begin{equation}
+-i\tilde M^2\big|_{3\text{--}6}=\kappa\tilde\kappa\Big\{-C_2\,\TtwoTT[A]+C_3\,\TtwoTT[C]+C_4\,\TtwoTF[A]-C_4\,\TtwoTF[C]\Big\},
+\label{eq:T21:I1}
+\end{equation}
+\begin{equation}
+\TtwoTT[X]\equiv\partial_0\big[\partial_0 G\,\nabla'^2X\big]+\partial'_0\big[\partial'_0G\,\nabla^2X\big],\qquad
+\TtwoTF[X]\equiv\partial_0\big[\partial_0 G\,\partial_0'^2X\big]+\partial'_0\big[\partial'_0G\,\partial_0^2X\big],
+\label{eq:T21:TT}
+\end{equation}
+with $G\equiv i\Delta_{\rm cf}$. The outer $\partial_0$ ($\partial'_0$) acts on everything at the kinetic vertex.
+\item[(I2)] \eqB{105}: $C_2=\frac{4(D-2)}{D-3}$, $C_3=\frac{4}{D-3}$, $C_4=\frac{4(D-1)}{D-3}$; \eqB{113}--\eqB{120} (pp.~15--17), used for the bookkeeping check of (I1).
+\item[(I3)] \eqB{58}, \eqB{59}: $G=(aa')^{D/2-1}F(y)$, which is a flat function of $x-x'$; $i\Delta_{A,C}\to A(y),C(y)$ for the normal parts. \eqB{31}: $y=aa'H^2(\Delta x^2-\Delta\eta^2)$. \eqB{55}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$. \eqB{56}.
+\item[(I4)] \eqB{84} ($I$), \eqB{85}, \eqB{86}, \eqB{87}, \eqB{121} (the extraction identities), and \eqB{73}, \eqB{74}. \eqB{83} was checked but is not needed.
+\item[(I5)] \eqB{90}--\eqB{100}: $\alpha,\beta_1,\beta_2,\gamma_{1,2,3},\delta,\epsilon_{1,2,3},\zeta$. We use \eqB{96} without $H^2$.
+\end{itemize}
+Not used: the rows and headers of Tables XXI--XXXI, and \eqB{130}.
+
+\paragraph{Conventions \tA.}
+(C1) $H=1$ in all intermediate steps; every operator of \eqB{90}--\eqB{100} is homogeneous in $H$. $m\equiv\frac D2-1$.
+(C2) Primes on functions of $y$ denote $d/dy$. $I^n$ is the $n$-fold integral \eqB{84}. In the checks, $I$ acts on power sums with zero integration constants, so that $I[g']=g$ for every power.
+(C3) Rows are quoted in the convention $-i\tilde M^2=+\kappa\tilde\kappa\sum_{\rm op}{\rm op}[f_{\rm op}]$ (prefactor and sign from the ledger, T18-1 and T20-1; the draft wrote $\tilde\kappa^2$). The header coefficient of a label equals its \eqB{104} coefficient, so ``row'' means the coefficient function of the operator in $\TtwoTT[X]$ or $\TtwoTF[X]$ (Sec.~\ref{sec:T21:sign} discusses the printed \eqB{130}).
+(C4) Abbreviations: $\TtwoK=I[F'X']$, $\TtwoKK=I^2[F'X'']$, $\TtwoL=I[F'X'']$, $K_3=I^3[F'X'']$, $\TtwoJ2=I^2[FX'']$, $\TtwoJ3=I^3[FX''']$, $N_1=I[FX'']$, $Z=\Ttwobox X$.
+
+% ===================================================================
+\subsection{Derivation \texorpdfstring{\tD}{}}
+\label{sec:T21:der}
+
+\subsubsection{Step 0: the 3rd--6th terms of \texorpdfstring{\eqB{104}}{(B.104)} from \texorpdfstring{\eqB{113}}{(B.113)}--\texorpdfstring{\eqB{120}}{(B.120)}}
+Collecting the coefficients of $\partial_0[\partial_0G\nabla'^2(\cdot)]$ in \eqB{117}--\eqB{120} gives, for $i\Delta_A$,
+$-\frac{4(D-1)}{D-3}+\frac{4}{D-3}=-C_2$. For $i\Delta_C$ it gives $\frac{8}{D-2}+\frac{8}{(D-3)(D-2)}-\frac{4}{D-2}-\frac{4}{(D-3)(D-2)}=\frac{4}{D-3}=C_3$. For $\partial_0[\partial_0G\partial_0'^2(\cdot)]$ we get $+C_4$ ($A$) and $-\frac{8+8/(D-3)+4(D-3)+4}{D-2}=-C_4$ ($C$). The mirror terms from \eqB{113}--\eqB{116} give the same values. Hence (I1) is consistent with the term-by-term contractions \tD.
+
+\subsubsection{Step 1: calculus on functions of \texorpdfstring{$(a,a',y)$}{(a,a',y)}}
+\label{sec:T21:struct}
+With $a=-1/(H\eta)$ and $H=1$: $\partial_0a=a^2$, $\Delta\eta=(a-a')/(aa')$. Then
+\begin{equation}
+\begin{aligned}
+&\partial_0y=a(y-2)+2a',\qquad \partial'_0y=a'(y-2)+2a,\\
+&|\nabla y|^2=4Q,\qquad Q\equiv aa'(y-2)+a^2+a'^2,\qquad \nabla^2y=2(D-1)aa' .
+\end{aligned}
+\label{eq:T21:dy}
+\end{equation}
+For any $g(y)$:
+\begin{equation}
+\nabla^2g=aa'\big[4(y-2)g''+2(D-1)g'\big]+(a^2+a'^2)\,4g'',\qquad
+\square g=\Ttwobox g\equiv(4y-y^2)g''+D(2-y)g'=\square'g .
+\label{eq:T21:lapbox}
+\end{equation}
+Every operator of \eqB{90}--\eqB{100} acting on $f(y)$ is therefore
+\begin{equation}
+{\rm op}[f]=(aa')^{m}H^4\Big\{(aa')^2P(y)+aa'(a^2+a'^2)Q(y)+(a^2+a'^2)^2R(y)\Big\}.
+\label{eq:T21:PQR}
+\end{equation}
+For example, $\alpha f\mapsto P=\Ttwobox^2f$; $\beta_1f\mapsto P=\Ttwobox f$; $\gamma_3=2\gamma_1+\gamma_2$; $\zeta f\mapsto(P,Q,R)$ from $\nabla^2$ applied twice. Eleven coefficient functions thus map onto three structure functions, so a reduction is \emph{not unique}. A row-by-row difference is not an error. Only the sum over operators for a fixed label can be tested pointwise.
+
+\subsubsection{Step 2: the conformal identity}
+From \eqB{55}, $\partial_0^2=-a^2\square-(D-2)a\partial_0+\nabla^2$. For any $\phi$:
+\[
+\partial_0^2[a^m\phi]=a^m\big[\partial_0^2\phi+2ma\partial_0\phi+m(m+1)a^2\phi\big].
+\]
+Since $2m-(D-2)=0$ the single $\partial_0$ cancels:
+\begin{equation}
+\partial_0^2\big[a^{m}\phi\big]=a^{m}\Big[-a^2\square\phi+\nabla^2\phi+m(m+1)a^2\phi\Big],\qquad m=\tfrac D2-1 .
+\label{eq:T21:conf}
+\end{equation}
+For $a^{m+1}$ the same steps leave $+2a\partial_0\phi$. Single time derivatives always occur in mirror pairs. They are removed with \eqB{73} and \eqB{74}, $(a\partial_0+a'\partial'_0)h=(a+a')^2yh'+(D-1)aa'h-\frac12\nabla^2I[h]$.
+Terms $(aa')^m(a^4+a'^4)h$ also appear. They are rewritten with the exact identity
+\begin{equation}
+(aa')^m(a^2+a'^2)^2h=\tfrac14\,\epsilon_2\,I^2[h]-\gamma_2\Big[(y-2)h+\tfrac{D-1}{2}I[h]\Big],
+\label{eq:T21:quart}
+\end{equation}
+which follows from $\nabla^2I^2[h]=4Qh+2(D-1)aa'I[h]$, and with $a^4+a'^4=(a^2+a'^2)^2-2(aa')^2$.
+
+\subsubsection{Step 3: \texorpdfstring{$\TtwoTT[X]$}{T34[X]}}
+Product rule: $\partial_0[\partial_0G\,W]=\partial_0^2[GW]-\partial_0[G\,\partial_0W]$ with $W=\nabla'^2X$. By \eqB{86}, $FW=\nabla^2\TtwoJ2+2(D-1)aa'\TtwoK$. By \eqB{121} with the indices $(0;jj)$ and \eqref{eq:T21:dy}, $\partial_0\nabla'^2y=2(D-1)a^2a'$ and $\partial'_jy\,\partial'_j\partial_0y=4aQ$, so
+\begin{equation}
+F\,\partial_0\nabla'^2X=\partial_0\nabla^2\TtwoJ3+2(D-1)a^2a'(\TtwoK+\TtwoKK)+\big[2(D-1)aa'\partial_0y+8aQ\big]\TtwoL .
+\end{equation}
+With $\partial_0[(aa')^m\partial_0h]=\partial_0^2[(aa')^mh]-m\partial_0[a(aa')^mh]$:
+\begin{align}
+\partial_0[\partial_0G\,\nabla'^2X]={}&\nabla^2\partial_0^2[(aa')^m(\TtwoJ2-\TtwoJ3)]+2(D-1)\partial_0^2[(aa')^{m+1}\TtwoK]
++m\nabla^2\partial_0[a(aa')^m\TtwoJ3]\nonumber\\
+&-\partial_0\big[(aa')^m(a^2a'u_1+aa'^2u_2+a^3u_3)\big],
+\end{align}
+where $u_1=2(D-1)(\TtwoK+\TtwoKK)+2(D+3)(y-2)\TtwoL$, $u_2=4(D+1)\TtwoL$ and $u_3=8\TtwoL$. Adding the mirror term, using \eqref{eq:T21:conf}, \eqB{74}, $\partial_0[(aa')^ma^ia'^jh]=(aa')^ma^ia'^j[(m+i)ah+a(y-2)h'+2a'h']$ and \eqref{eq:T21:quart}, and simplifying (computer algebra, checked identically) gives
+\begin{resultbox}[{Derived rows of $\TtwoTT[X]$ (label 3; $X=A$ gives (3A), $X=C$ gives (3C))}]
+\vspace{-8pt}
+\begin{equation}
+\begin{aligned}
+f_\alpha&=f_{\beta_1}=0,\qquad f_{\beta_2}=-2(D-1)\TtwoK,\\
+f_{\gamma_3}&=4(D-1)\,yF'X',\qquad f_\delta=\TtwoJ3-\TtwoJ2,\\
+f_{\gamma_1}&=4(D-1)^2\TtwoK-8(D-1)F'X'-4(D-1)(D+4)\TtwoL-16(D+1)(y-2)F'X'',\\
+f_{\gamma_2}&=\tfrac12(D-2)(D-1)(D+2)\TtwoK+(D-1)(D+2)\big[\TtwoKK-(y-2)\TtwoL\big]-2(D-1)(y-2)F'X'\\
+&\quad-2(D-1)(y-2)^2F'X''-8(D+3)F'X'',\\
+f_{\epsilon_1}&=4(D-1)\TtwoK-2(D-1)I[\TtwoK]+\tfrac12(D-1)(D-2)\TtwoJ3,\\
+f_{\epsilon_2}&=\tfrac14D(D-2)\TtwoJ2-D\,K_3-2(y-2)\TtwoKK,\\
+f_{\epsilon_3}&=\tfrac12(D-2)\,y\,I^2[FX'''],\qquad
+f_\zeta=2(\TtwoJ2-\TtwoJ3)-\tfrac14(D-2)\,I[\TtwoJ3].
+\end{aligned}
+\label{eq:T21:R34}
+\end{equation}
+\end{resultbox}
+
+\subsubsection{Step 4: \texorpdfstring{$\TtwoTF[X]$}{T56[X]}}
+Since $\partial_0'^2X=-a'^2\square'X-2ma'\partial'_0X+\nabla'^2X$ and $\square'X=\square X=Z$ ($a'$ is constant for $\partial_0$),
+\begin{equation}
+\begin{aligned}
+\TtwoTF[X]&=\TtwoTT[X]-\mathcal S[Z]-(D-2)\,\mathcal M[X],\\
+\mathcal S[Z]&=a'^2\partial_0[\partial_0G\,Z]+(\text{mirror}),\qquad
+\mathcal M[X]=a'\partial_0[\partial_0G\,\partial'_0X]+(\text{mirror}).
+\end{aligned}
+\label{eq:T21:split}
+\end{equation}
+\emph{$\mathcal S$:} $\partial_0[\partial_0GZ]=\partial_0^2[(aa')^mFZ]-\partial_0[(aa')^mFZ'\partial_0y]$, then \eqref{eq:T21:conf} and \eqref{eq:T21:quart}.
+\emph{$\mathcal M$:} by \eqB{85}, $G\partial_0\partial'_0X=(aa')^m[\partial_0\partial'_0\TtwoJ2+(\partial_0\partial'_0y)\TtwoK]$. Together with $F\partial'_0X-\partial'_0\TtwoJ2=\TtwoK\,\partial'_0y$ this gives
+\[
+\partial_0[\partial_0G\partial'_0X]=\partial_0^2[(aa')^m\TtwoK\partial'_0y]+m\partial_0[a(aa')^mN_1\partial'_0y]-\partial_0[(aa')^m(\partial_0\partial'_0y)\TtwoK],
+\]
+with $\partial_0\partial'_0y=aa'(y-2)+2a^2+2a'^2$. These reduce in the same way. Result:
+\begin{resultbox}[{Derived rows of $\TtwoTF[X]$ (label 4): $f^{(4)}=f^{(3)}+\Delta f$}]
+\vspace{-8pt}
+\begin{equation}
+\begin{aligned}
+f^{(4)}_\alpha&=0,\quad f^{(4)}_{\beta_1}=2FZ+2(D-2)(y-2)\TtwoK,\quad f^{(4)}_{\beta_2}=-2\TtwoK,\quad f^{(4)}_{\gamma_3}=4yF'X',\\
+f^{(4)}_{\delta}&=f^{(3)}_\delta,\quad f^{(4)}_{\epsilon_3}=f^{(3)}_{\epsilon_3},\quad f^{(4)}_{\zeta}=f^{(3)}_\zeta,\\
+f^{(4)}_{\epsilon_1}&=f^{(3)}_{\epsilon_1}-(D-2)\big(4\TtwoK-2I[\TtwoK]\big),\\
+f^{(4)}_{\epsilon_2}&=f^{(3)}_{\epsilon_2}-FZ+I[FZ']-(D-2)\big((y-2)\TtwoK-I[\TtwoK]\big),\\
+f^{(4)}_{\gamma_1}&=f^{(3)}_{\gamma_1}-\tfrac12D(D-2)FZ+(D+2)(y-2)FZ'+2y(y-4)(FZ')'\\
+&\quad-(D-2)\Big[\tfrac12(D^2-4D-4)(y-2)\TtwoK+4(D-1)\TtwoK+\tfrac12(D-2)(D+2)(y-2)N_1\\
+&\qquad\qquad+(D-2)(y^2-4y+8)FX''-2(y-2)^2F'X'\Big],\\
+f^{(4)}_{\gamma_2}&=f^{(3)}_{\gamma_2}-(D-2)FZ'\\
+&\quad-(D-2)\Big[\tfrac12(D+4)(D-2)(\TtwoK+N_1)+2(D-2)(y-2)FX''-2(y-2)F'X'\Big].
+\end{aligned}
+\label{eq:T21:R56}
+\end{equation}
+\end{resultbox}
+All steps are exact identities. The only replacements are $\square'g(y)=\square g(y)$, which also holds for distributions because $a=a'$ at coincidence, and the extraction identities of (I4). As for the $\delta$ content of $\square X$: \eqB{106}--\eqB{107} state that the $\delta$ terms cancel in $A-C$, which is the combination in which $X$ enters the 5th and 6th terms. The local content was not audited here.
+
+\subsubsection{Step 5: header coefficients, C rows and an alternative principal block}
+By (I1), the derived header pattern of \emph{every} table is $-C_2f_{(3A)}+C_3f_{(3C)}+C_4f_{(4A)}-C_4f_{(4C)}$, restricted to the operators present (Table~\ref{tab:T21:cmp}). The C rows are the A rows with $A\to C$.
+\emph{Remark (non-uniqueness, concretely).} Another valid route extracts the block $\partial_0^2\partial_0'^2$ first:
+\begin{equation}
+\partial_0^2\partial_0'^2[(aa')^mJ]=\big[\alpha-\delta+\zeta-2m(m+1)\beta_1+m(m+1)\epsilon_2+m^2(m+1)^2\gamma_1\big]J
+\label{eq:T21:block}
+\end{equation}
+(the identity is checked in code; what follows from it was worked out by hand). Along that route the 4-derivative coefficients of $\TtwoTF$ come out as $f_\alpha=-2(\TtwoJ3-\TtwoJ2)$, $f_\delta=+2(\TtwoJ3-\TtwoJ2)$ and $f_\zeta=-2(\TtwoJ3-\TtwoJ2)+\dots$. The printed $f_{\delta(4A)}$ and the typo-corrected $f_{\zeta(4A)}$ have exactly these values, but the printed $f_{\alpha(4A)}=+2(\TtwoJ3-\TtwoJ2)$ has the opposite sign. Our route \eqref{eq:T21:R56} has $f_\alpha=0$ (the $\square^2$ structure sits in $\beta_1[FZ]$). Because $\alpha f=\beta_1[\Ttwobox f]$ pointwise, this hint cannot be turned into a verdict on its own.
+
+% ===================================================================
+\subsection{Sequential pass}
+\label{sec:T21:seq}
+
+\paragraph{Corrected inputs.}
+The ledger changes only the overall factor of the cross part: $\tilde\kappa^2\to\kappa\tilde\kappa=\frac{(D-2)\kappa^2}{8(D-1)}$ (T18-1), with the sign $+$ (T20-1). The coefficients of terms 3--6 of \eqB{104}, the constants \eqB{105}, the identities \eqB{73}, \eqB{74}, \eqB{85}--\eqB{87}, \eqB{121} and the operators \eqB{90}--\eqB{100} are not affected. T16-3 (the missing $H^2$ in \eqB{83}) and T16-4 (\eqB{87}, $F'\to f'$) concern inputs we either do not use or use in the corrected form. Hence the derived rows \eqref{eq:T21:R34}, \eqref{eq:T21:R56} and the header pattern are unchanged; \texttt{derived.py} confirms \texttt{assemble(CORRECTED\_INPUTS)} $=$ \texttt{assemble(INPUTS)}. Since the printed tables carry no prefactor of their own (it sits in \eqB{130}), the comparison of rows with the printed rows is unaffected, and so are all verdicts on the row sets.
+
+\paragraph{Transcription re-read \tC.}
+Because the verdicts on the row sets rest on the transcription, every (3A), (3C), (4A) and (4C) row of Tables XXI--XXXI was read again from new renders (170--260\,dpi) and compared symbol by symbol with \texttt{printed\_targets.py}. No difference was found. The table rules in Table~XXIV enclose all eleven lines of $f_{\gamma_1(4A)}$ in the (4A) box, and only two lines in the (3A) box.
+
+\paragraph{$\delta$ content \tD\tC.}
+T18 (corrected output (5)) predicts hidden $\delta$ terms in the normal parts of terms 3+4 and 5+6 in the kink convention. \texttt{check\_delta.py} reads the rows as in T16 (reading R: the $f_{\rm op}$ are functions of $y$, the external operators act as distributions, and only $\square$ acting on the propagator power $y^{1-D/2}$ produces $\delta^D$). Exactly in $D$, for $X=y^n$:
+\begin{equation*}
+\TtwoTT[y]\supset-4(D-1)\,u\,H^2a^2\delta^D,\qquad \TtwoTF[y]\supset+4\,u\,H^2a^2\delta^D,\qquad \text{no $\delta$ for } n=0,2,3,
+\end{equation*}
+where $u$ is defined by $\square F\supset u\,\delta^D/a^D$ (both from the exact terms and from our rows). With \eqB{104}, $A'(0)=\frac{k(D-1)}{2D}$ and $C'(0)=\frac{k}{D(D-2)}$, this gives $-i\tilde M^2\supset+i\kappa^2k H^2a^2\delta^D\times\frac{D^2-2D+2}{D}$ (terms 3+4) and $\times1$ (terms 5+6), which is T18's prediction. The printed sets (with the typo corrections) carry the same $\delta$ content. Their errors are therefore of nonlocal type at $x\neq x'$; the local $\delta$ bookkeeping of T18/T25 is not affected by them.
+
+\paragraph{Is the error the T16 root? \tC.}
+\texttt{diag\_root.py} recomputes $\TtwoTT$, $\TtwoTF$ with the derivatives of $(aa')^{D/2-1}$ dropped by the outer derivative, by the inner derivative, or by both. No variant reproduces either printed set (exact in $D,p,q$). The (3A) residual of the exact term sits at offsets $k=-2,-1,0$; the dropped-factor differences have offset $-3$ as well. So the errors are not of the T16 type, as for the (2A) and (B) rows of T20.
+
+\paragraph{Coefficient-only repair? \tC.}
+\texttt{check\_freefit.py} expands every printed row into atomic functionals (e.g.\ $\gamma_1[I^2[F'A'']]$) and gives each a free coefficient change. The requirement ``printed $+\sum_j\delta_j\,{\rm atom}_j=$ exact'' is solved in exact rational arithmetic at $D=5$, with $F=y^p$, $A=y^q$ at 14 (3A) or 20 (4A) generic rational pairs, and decided by $\operatorname{rank}M$ versus $\operatorname{rank}[M|b]$. Inconsistency at one value of $D$ already excludes any $D$-dependent coefficient change.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{(3A):} 35 atoms, rank $27$ versus $28$: \emph{no} change of the printed coefficients repairs the set. Functional structures are missing. Among 23 candidate atoms taken from the derived rows, no single one suffices; the pair $\gamma_2[yF'A'']$, $\gamma_2[y^2F'A'']$ does, but then at least five printed coefficients must change as well.
+\item \textbf{(4A)} (with the $\zeta$ typo fix): 102 atoms, rank $68=68$, so a coefficient repair exists, but none that changes three or fewer atoms (the three-atom search was run once with \texttt{--full}).
+\end{itemize}
+Neither set is explained by a few typos. As in T20, the mechanism of the errors was not identified.
+
+\paragraph{Hand-off: a localizable completion \tD\tC.}
+Our rows \eqref{eq:T21:R34}, \eqref{eq:T21:R56} are exact but place $(1/y)^{D+1}$ pieces into $f_{\gamma_1}$, $f_{\gamma_2}$ at the physical powers, beyond the localization formulas \eqB{145}--\eqB{147}. \texttt{correction.py} therefore gives an exact completion of the \emph{printed} (typo-corrected) rows that keeps their decomposition and stays within $(1/y)^D$:
+\begin{equation}
+f_{\epsilon_2(L)}\mathrel{+}=g,\quad 4g''=-\Delta R;\qquad
+f_{\gamma_2(L)}\mathrel{+}=-(\Delta Q+Q_{\epsilon_2}[g]);\qquad
+f_{\gamma_1(L)}\mathrel{+}=-\Delta P ,
+\label{eq:T21:compl}
+\end{equation}
+with $(\Delta P,\Delta Q,\Delta R)$ = printed $-$ exact in the form \eqref{eq:T21:PQR}. The coefficients are listed power by power, as rational functions of $(p,q,D)$, in \texttt{expected\_output/correction.txt}; the identity printed $+$ completion $=$ exact is re-verified identically in $(p,q,D)$. For (3A) only $f_{\gamma_1}$ and $f_{\gamma_2}$ change ($\Delta R=0$). At $p=q=1-\frac D2$ (leading terms of $F$ and $A$):
+\begin{equation*}
+\delta f_{\gamma_1(3A)}\ni-(D-2)^2(D^2+3D-24)\,y^{-D},\qquad
+\delta f_{\gamma_2(3A)}\ni-\tfrac12(D-2)^2(D^2-5D+24)\,y^{-D},
+\end{equation*}
+($-16$ and $-40$ at $D=4$; the subleading powers are in the output file). The C rows follow with $A\to C$.
+
+\paragraph{Size of the effect (indicative).}
+$A$ and $C$ share the leading term of $F$, so the leading-term product contributes $U/16$ per unit row coefficient, $U=H^{2D-4}\pi^{-D}\Gamma(\frac D2-1)^2$. With the headers $-C_2+C_3=-4$ for labels 3A, 3C and $C_4-C_4=0$ for 4A, 4C, the completion \eqref{eq:T21:compl} adds to the Totals
+\begin{equation*}
+\text{XXIV: }+\tfrac14(D-2)^2(D^2+3D-24)\,U\,(1/y)^D,\qquad
+\text{XXV: }+\tfrac18(D-2)^2(D^2-5D+24)\,U\,(1/y)^D
+\end{equation*}
+at leading order (in this decomposition; only the sum over operators is meaningful). The printed Totals have no $(1/y)^D$ term. The (4A)/(4C) corrections cancel at leading order and enter through the subleading terms of $A-C$. Subleading terms were not computed; T22 must recompute the Totals.
+
+% ===================================================================
+\subsection{Inherited versus new errors (sequential pass)}
+\label{sec:T21:inh}
+\begin{center}
+\small
+\begin{longtable}{p{0.27\textwidth}p{0.17\textwidth}p{0.48\textwidth}}
+\toprule
+item & status & note\\
+\midrule
+$\tilde\kappa^{2}$ prefactor of terms 3--6 & inherited from T18-1 & read $\kappa\tilde\kappa$; rows unchanged\\
+sign of \eqB{130} versus the tables & inherited from T20-1 & tables use $+$; the draft's ``convention'' verdict is replaced by T20-1\\
+Table XXVII title, $\delta$ with $H^2$ & inherited from T20-5 & not counted again\\
+(3A)/(3C) row sets & \textbf{new} (T21-1), substantive & no coefficient repair; residual at $(1/y)^D,(1/y)^{D-1},(1/y)^{D-2}$\\
+(4A)/(4C) row sets & \textbf{new} (T21-2), substantive & residual from $(1/y)^{D+1}$ after the $\zeta$ fix\\
+Table XXVIII header $+C_2f_{\epsilon_1(3A)}$ & \textbf{new} (T21-3), typo (provisional) & $-C_2$\\
+Table XXX: $+C_4f_{\epsilon_3(4A)}$ missing & \textbf{new} (T21-3), typo (provisional) & restore\\
+Table XXXI: $f_{\delta(4A)}$ label; $I^3[FX^{(2)}]$ & \textbf{new} (T21-3), typo (provisional) & $f_{\zeta(4A)}$; $I^3[FX^{(3)}]$\\
+Table XXVIII row (4C): $A''$ & \textbf{new} (T21-3), typo (provisional) & $C''$\\
+headers $-C_2,+C_3,+C_4,-C_4$ elsewhere; $f_{\beta_2(3A)}$, $f_{\delta(3A)}$ & confirmed & ---\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ===================================================================
+\subsection{Reader flags}
+\label{sec:T21:flags}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \emph{XXIV: the boundaries between the 3A and 4A rows are ambiguous.} \textbf{Not confirmed.} The rules of the table put two lines in the (3A) box and eleven in the (4A) box (re-read at 240\,dpi). Moving lines between the boxes changes their weight from $-C_2$ to $+C_4$; the draft's exploratory test of alternative boundaries did not repair either set, and the coefficient-only test above shows that no reweighting of printed atoms repairs (3A) in any case.
+\item \emph{XXVII: $\delta$ defined with an extra $H^2$.} Confirmed; this is T20-5 (inherited).
+\item \emph{XXVIII: header $-C_2f(2A)+C_2f(3A)$ versus $-C_1f(2A)-C_2f(3A)$.} The (2A) slot is T20-2. \textbf{Confirmed for the (3A) slot:} $-C_2$ removes the most singular residual $32(D-1)(aa')^m aa'\allowbreak(2aa'-a^2-a'^2)F''A'$ of the (3A) set (T21-3).
+\item \emph{XXVIII: the $f(4C)$ row contains $F'A''$.} \textbf{Confirmed} (T21-3): $-I[yI[F'A'']-y[F'C']]$ must read $-I[yI[F'C'']-y[F'C']]$; with $C''$ the (4C) residual is the (4A) residual with $A\to C$.
+\item \emph{XXX: the header omits $+C_4f(4A)$.} \textbf{Confirmed} as a header typo by \eqB{104} ((4C) carries $-C_4$). The pointwise test cannot discriminate, because the (4A) set fails either way.
+\item \emph{XXXI: $f_\delta(4A)$ for $f_\zeta(4A)$, and $I^3[FA^{(2)}]$ for $I^3[FA^{(3)}]$.} \textbf{Both confirmed.} The second removes the leading residual $32(aa')^m(a-a')^4(p+q-3)q(q-1)(q-2)y^{p+q-4}$ of the (4A) set.
+\item \emph{Overall sign of the normal parts; $\kappa$ versus $\tilde\kappa$.} Ruled in T20-1 and T18-1; for T21 they change only the common prefactor (inherited).
+\item \emph{Distributional content of external operators.} For terms 3--6 the $\delta$ content of the rows (reading R) equals T18's hidden $\delta$ (Sec.~\ref{sec:T21:seq}). How it is combined with the localization of the Totals belongs to T25.
+\end{itemize}
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T21:cmp}
+
+\begin{table}[h]
+\centering\small
+\caption{Header coefficients and row-by-row comparison (A rows; the C rows are identical with $A\to C$, except where noted). ``=der.'' means identical to \eqref{eq:T21:R34}/\eqref{eq:T21:R56} as a function; ``$\neq$'' means a different but possibly equivalent decomposition.}
+\label{tab:T21:cmp}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Table & op & printed header (3A, 4A, 3C, 4C) & derived header & (3A) row & (4A) row\\
+\midrule
+XXI & $\alpha$ & --, $+C_4$, --, $-C_4$ & pattern of (I1) & -- & $\neq$ (ours 0)\\
+XXII & $\beta_1$ & --, $+C_4$, --, $-C_4$ & pattern & -- & $\neq$\\
+XXIII & $\beta_2$ & $-C_2,+C_4,+C_3,-C_4$ & same & =der. & $\neq$\\
+XXIV & $\gamma_1$ & $-C_2,+C_4,+C_3,-C_4$ & same & $\neq$ & $\neq$\\
+XXV & $\gamma_2$ & $-C_2,+C_4,+C_3,-C_4$ & same & $\neq$ & $\neq$\\
+XXVI & $\gamma_3$ & $-C_2,+C_4,+C_3,-C_4$ & same & $\neq$ & $\neq$\\
+XXVII & $\delta$ & $-C_2,+C_4,+C_3,-C_4$ & same & =der. & $\neq$\\
+XXVIII & $\epsilon_1$ & $\bm{+C_2},+C_4,+C_3,-C_4$ & $-C_2,\dots$ & $\neq$ & $\neq$; (4C) has $A''$\\
+XXIX & $\epsilon_2$ & $-C_2,+C_4,+C_3,-C_4$ & same & $\neq$ & $\neq$\\
+XXX & $\epsilon_3$ & $-C_2,\bm{\text{missing}},+C_3,-C_4$ & $+C_4$ for (4A) & $\neq$ & $\neq$\\
+XXXI & $\zeta$ & $-C_2,+C_4\bm{f_{\delta(4A)}},+C_3,-C_4$ & $+C_4f_{\zeta(4A)}$ & $\neq$ & $\neq$; $I^3[FX^{(2)}]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pointwise test of the printed label sets \tC.}
+Define the residual $\Delta\equiv\sum_{\rm op}\sigma_{\rm op}\,{\rm op}[f^{\rm printed}_{\rm op}]-\mathcal T_L$, where $\sigma_{\rm op}$ is the printed header coefficient divided by the \eqB{104} coefficient. Write $\Delta$ in the form \eqref{eq:T21:PQR}, with $F=y^p$ and $X=y^q$, and quote the coefficients of $y^{p+q+k}$:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{(3A), as printed:} $\Delta P_{-3}=64(D-1)\,pq(p-1)$, $\Delta Q_{-3}=-32(D-1)\,pq(p-1)$, i.e.\ $\Delta\supset 32(D-1)(aa')^m\,aa'\,(2aa'-a^2-a'^2)\,F''X'$. This term is the $\epsilon_1$ header sign. \textbf{With $-C_2f_{\epsilon_1(3A)}$} the offset $-3$ vanishes and $R$ vanishes identically. Nonzero $\Delta P,\Delta Q$ remain at $k=-2,-1,0$, for example
+$\Delta P_{-2}=-\frac{8pq(q-1)\,[D(p+q-6)-(p+q)+26]}{p+q-2}$ and $\Delta Q_{-2}=-\frac{4pq(q-1)\,[D(p+q+2)-(p+q)-22]}{p+q-2}$.
+At the physical powers $p=q=1-\frac D2$, the coefficient of $y^{2-D+k}$ is: $\Delta P$: $(D-2)^2(D^2+3D-24)$, $-2(D-2)^2(2D-7)$, $-\frac32(D-2)^2$; $\Delta Q$: $\frac12(D-2)^2(D^2-5D+24)$, $-\frac14(D-2)^2(4D-3)$, $-\frac34(D-2)^2$ (for $k=-2,-1,0$). At $D=4$ these are $16,-8,-6$ and $40,-13,-3$.
+\item \textbf{(3C):} the residual is the corrected (3A) residual with $A\to C$; the printed header $+C_3$ is consistent.
+\item \textbf{(4A), as printed:} the leading residual is $\Delta\supset32(aa')^m(a-a')^4(p+q-3)\,q(q-1)(q-2)\,y^{p+q-4}$. It is removed by $I^3[FA^{(2)}]\to I^3[FA^{(3)}]$ in $f_{\zeta(4A)}$. Including $+C_4f_{\epsilon_3(4A)}$, flipping the sign of $f_{\alpha(4A)}$, or both, leaves nonzero residuals at $k=-3,\dots,1$. With both corrections: $\Delta Q_{-3}=80\,pq(q-1)$ and $\Delta R_{-3}=-40\,pq(q-1)$, i.e.\ $\Delta\supset-40(aa')^m(a^2+a'^2)(a-a')^2F'X''$. At the physical powers this is $-10D(D-2)^2$ (in $Q$) and $5D(D-2)^2$ (in $R$) times $y^{-D-1}$; at $D=4$, $-160$ and $80$.
+\item \textbf{(4C):} with $A''\to C''$ in $f_{\epsilon_1(4C)}$ and the same corrections, the residual equals the (4A) residual with $A\to C$.
+\item \textbf{No sparse repair (exploratory).} A search for one, two or three additive printed terms whose coefficients could be changed to cancel the residual found none. This was done at $D=5$ with three $(p,q)$ pairs, in a scratch script that is not part of the deliverables. The residuals are therefore not single-term typos.
+\end{itemize}
+
+\paragraph{Overall sign \tC.}
+\label{sec:T21:sign}
+The controls (1A) and (7A) (rows of Tables XXVIII and XXXI, outside the T21 scope) reproduce the 1st and the 11th+12th terms of \eqB{104} with $+\tilde\kappa^2$. With $-\tilde\kappa^2$, the corrected (3A) and (4A) residuals acquire nonzero leading offsets ($k=-4$). The tables are therefore normalized with $-iM^2=+\tilde\kappa^2\sum{\rm op}\,f$, and the printed prefactor of \eqB{130} is reversed. This agrees with the worked example \eqB{129} versus $f_{(1A)}$.
+
+% ===================================================================
+\subsection{Code checks \texorpdfstring{\tC}{}}
+\label{sec:T21:code}
+All scripts are in \texttt{code/T21/} and use only sympy. Their outputs are in \texttt{expected\_output/}, and \texttt{run\_all.py} runs everything, one script at a time, in about 3\,min.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \texttt{check\_identities.py}, 27 checks, all OK. (a) The $(a,a',y)$ calculus against explicit coordinates $(\eta,\eta',r)$, including the radial Laplacian in $D-1$ dimensions, at $D=4,5,\frac92$, 30 digits. The independent brute-force engine \texttt{AB} against the same. (b) Flatness of $G$. (c) $\Ttwobox=\square=\square'$ on $f(y)$. (d) \eqref{eq:T21:conf}. (e) \eqB{73}, \eqB{74}, \eqB{83} (correct at $H=1$), \eqB{86}, \eqB{87}, \eqB{121} for $(0;jj)$ and $(0;00)$. (f) \eqref{eq:T21:quart}. (g) \eqref{eq:T21:split}. (i) \eqref{eq:T21:block}. (h) Step 0, exactly.
+\item \texttt{check\_derived.py}: \eqref{eq:T21:R34} and \eqref{eq:T21:R56} reproduce $\TtwoTT$ and $\TtwoTF$ \emph{exactly}. This was tested with generic powers $F=y^p$, $X=y^q$, with $p,q,D$ symbolic, through the structure functions; the closed forms of the notes equal the engine rows identically. Also numerically at $D=4,5$, $p=1-\frac D2$, at three points, to 30 digits. \texttt{derived.assemble(inputs)} recomputes the rows and headers from the inputs dictionary.
+\item \texttt{check\_printed.py}: the tests above (exact in $D,p,q$), together with the controls (1A) and (7A) at $D=4,5$.
+\item \texttt{compare\_rows.py}: row-by-row identity test (Table~\ref{tab:T21:cmp}).
+\item Sequential pass:
+\begin{itemize}[leftmargin=12pt,itemsep=0pt]
+\item \texttt{check\_delta.py}: $\delta$ content of the rows (reading R) against T18;
+\item \texttt{diag\_root.py}: the T16-root variants;
+\item \texttt{correction.py}: the localizable completion \eqref{eq:T21:compl}, re-verified exactly;
+\item \texttt{check\_freefit.py}: coefficient-only repair, exact rank test at $D=5$ (about 1\,min; the option \texttt{-{}-full} adds the three-atom (4A) search, about 3\,min).
+\end{itemize}
+\end{itemize}
+Limitations: all tests are pointwise at $x\neq x'$, so local ($\delta$-supported) terms are not tested. Generic non-integer powers stand in for $F$, $A$, $C$; the identities are linear in $A$ and $C$ and hold for every pair of powers.
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T21:verdicts}
+\begin{center}\small
+\begin{longtable}{p{4.4cm}p{2.2cm}p{8.0cm}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+\endhead
+(3A) set (all tables, with headers) & substantive (T21-1) & fails pointwise; no coefficient-only repair exists (\texttt{check\_freefit.py}). After the $\epsilon_1$ header fix the residual sits at $(1/y)^{D}$, $(1/y)^{D-1}$, $(1/y)^{D-2}$ (physical powers)\\
+(3C) set & substantive & same as (3A) with $A\to C$\\
+(4A) set & substantive (T21-2) & fails pointwise; a coefficient repair needs at least four atoms. After the $\zeta$ typo fix the residual starts at $(1/y)^{D+1}$\\
+(4C) set & substantive & same as (4A) with $A\to C$ (after $A''\to C''$)\\
+$f_{\beta_2(3A)}$, $f_{\beta_2(3C)}$ & confirmed & identical to \eqref{eq:T21:R34}\\
+$f_{\delta(3A)}$, $f_{\delta(3C)}$ & confirmed & identical to \eqref{eq:T21:R34}\\
+other individual rows & undetermined & not unique (Sec.~\ref{sec:T21:struct}); only the sets are testable, and the sets fail\\
+headers, all tables except below & confirmed & equal to the \eqB{104} pattern $-C_2,+C_3,+C_4,-C_4$\\
+XXVIII: $+C_2f_{\epsilon_1(3A)}$ & typo & $-C_2$ removes the leading residual of (3A)\\
+XXX: $+C_4f_{\epsilon_3(4A)}$ missing & typo & row listed; (4C) carries $-C_4$; required by \eqB{104}\\
+XXXI: label $f_{\delta(4A)}$ & typo & should be $f_{\zeta(4A)}$\\
+XXXI: $I^3[FX^{(2)}]$ in (4A), (4C) & typo & $I^3[FX^{(3)}]$ removes the leading $(a-a')^4$ residual\\
+XXVIII (4C): $A''$ in a C row & typo & should be $C''$\\
+XXVII title: $H^2$ in $\delta$ & inherited (T20-5) & dimensions; \eqB{96} has no $H^2$\\
+XXI: sign of $f_{\alpha(4A)}$ & undetermined & opposite to the block route \eqref{eq:T21:block}, but $\alpha$ is not unique and flipping it does not repair the set\\
+sign of the tables vs \eqB{130} & inherited (T20-1) & tables use $+$; \eqB{130} prints $-$; prefactor $\kappa\tilde\kappa$ (T18-1)\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T21:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item Read \PB\ pp.~5, 7--8, 11--18 (inputs) and 37--44 (targets) from renders at 200, 220 and 330\,dpi. Cross-checked the row transcriptions against the raw \texttt{pdftotext} stream: no differences.
+\item Derived by hand: Step 0; \eqref{eq:T21:dy}--\eqref{eq:T21:quart}; the reduction of $\TtwoTT$; the split \eqref{eq:T21:split}; the blocks $\mathcal S$ and $\mathcal M$. The final collection into \eqref{eq:T21:R34}, \eqref{eq:T21:R56} was simplified by hand and confirmed identically by computer algebra.
+\item Compared with the targets only afterwards, by the label-sum pointwise test (exact in $D,p,q$), with the variants for every suspected typo. Exploratory (scratch, not delivered): a sparse-repair search, which found no fix with up to three terms; and alternative 3A/4A row boundaries in Table~XXIV/XXVI, which did not help.
+\item Side observation, outside the T21 scope (scratch check, using our own quick transcription of the (2A) rows): the printed (2A) set also fails the analogous test against the 2nd term of \eqB{104}, whether $f_{\epsilon_1(2A)}$ is weighted with $-C_1$ or with the printed $-C_2$. The rows (1A) and (7A) pass.
+\item Sequential pass: applied the ledger (only T18-1, T20-1, T20-5 touch T21; no row changes); re-read every T21 row from new renders (no transcription differences); checked the $\delta$ content against T18 (agreement, exact in $D$); tested the T16 root (rejected); proved by an exact rank test that no coefficient change repairs the (3A) set and that a (4A) repair needs at least four atoms; built the localizable completion for T22; reclassified the Table~XXVII title and the \eqB{130} sign as inherited.
+\item Not done: the local ($\delta$) content beyond the T18 comparison; the Total rows and their localization (Tables VII--X); the effect of the residuals on $d_i$ and Table~X.
+\end{enumerate}

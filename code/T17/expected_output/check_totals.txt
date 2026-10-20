@@ -1,0 +1,256 @@
+
+=== s_C = +1 (header), Table XIX C row literal ===
+Table XI    alpha  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/16
+      c_Dm2  derived D*(3*D - 5)/(32*(D - 3)*(D - 1))   printed -D/(64*(D - 1))
+      fin    derived -3/8   printed 0
+Table XII   beta2  c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/32
+      c_Dm1  derived (D - 2)**2*(D**2 - 7*D + 8)/(64*(D - 3)*(D - 1))   printed D*(D - 2)**2/(64*(D - 1))
+      c_Dm2  derived (D - 2)*(D**3 - 11*D**2 + 16*D - 20)/(512*(D - 3))   printed -(D - 2)*(D**2 - 4*D - 4)/512
+      fin    derived 15/128   printed 0
+Table XIII  gamma1 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/4
+      c_Dm1  derived (D - 2)**2*(D**4 - 14*D**3 + 81*D**2 - 132*D + 52)/(256*(D - 3)*(D - 1))   printed (D - 4)/(8*(D - 1))
+      c_Dm2  derived (D - 2)*(D**6 - 19*D**5 + 67*D**4 - 153*D**3 + 332*D**2 - 68*D - 208)/(2048*(D - 3)*(D - 1))   printed (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1))
+      fin    derived 87/64   printed -3/128
+Table XIV   gamma2 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm1  derived (D - 2)**2*(D**2 + D - 4)/(32*(D - 3))   printed -D*(D - 2)**2/32
+      c_Dm2  derived (D - 2)**2*(D**3 - 8*D**2 + 37*D - 38)/(256*(D - 3))   printed -(D - 2)**2*(D**2 - 17*D + 12)/256
+      fin    derived 3/64   printed 3/256
+Table XV    gamma3 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm1  derived (D - 2)**2*(D**2 - 13*D + 18)/(64*(D - 3))   printed (D - 2)**2*(D + 2)/64
+      c_Dm2  derived -(D - 2)**2*(3*D**2 - 27*D + 58)/(256*(D - 3))   printed -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256
+      fin    derived -15/128   printed 3/256
+Table XVI   delta  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 1/16
+      c_Dm2  derived -D*(7*D - 13)/(128*(D - 3)*(D - 1))   printed D/(128*(D - 1))
+      fin    derived 5/96   printed 1/96
+Table XVII  eps1   c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 0
+      c_Dm1  derived -(D - 2)**2*(D**2 - 7*D + 8)/(32*(D - 3)*(D - 1))   printed -D*(D - 2)**2/(32*(D - 1))
+      c_Dm2  derived -(D - 2)*(D**4 - D**3 - 4*D**2 - 30*D + 48)/(256*(D - 3)*(D - 1))   printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+      fin    derived -31/96   printed -1/192
+Table XVIII eps2   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 1/16
+      c_Dm2  derived -(D - 2)**2*(2*D - 1)/(128*(D - 1))   printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+      fin    derived 1/32   printed -1/96
+Table XIX   eps3   c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -1/32
+      c_Dm1  derived 0   printed -(D - 2)**2/64
+      c_Dm2  derived (D - 7)*(D - 2)**2/(256*(D - 3))   printed 0
+      fin    derived -49/768   printed -5/384
+Table XX    zeta   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 0
+      c_Dm2  derived D*(D - 2)/(16*(D - 3)*(D - 1))   printed 0
+      fin    derived 5/96   printed -1/48
+  agreement: 4 of 30 printed numbers
+
+--- redundancy-invariant combinations (s_C = +1, XIX C literal) ---
+  gamma1+2gamma3  c_Dm1  DIFF  derived (D - 2)**2*(D**4 - 6*D**3 - 31*D**2 + 116*D - 92)/(256*(D - 3)*(D - 1)) | printed (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/(32*(D - 1))
+  gamma1+2gamma3  c_Dm2  DIFF  derived (D - 2)*(D**6 - 19*D**5 + 19*D**4 + 423*D**3 - 1988*D**2 + 3580*D - 2064)/(2048*(D - 3)*(D - 1)) | printed -(D - 2)*(15*D**5 - 103*D**4 + 280*D**3 - 316*D**2 - 56*D + 192)/(1024*(D - 1))
+  gamma1+2gamma3  fin    DIFF  derived 9/8 | printed 0
+  gamma2+gamma3   c_Dm1  DIFF  derived (D - 2)**3*(3*D - 5)/(64*(D - 3)) | printed -(D - 2)**3/64
+  gamma2+gamma3   c_Dm2  DIFF  derived (D - 2)**2*(D**3 - 11*D**2 + 64*D - 96)/(256*(D - 3)) | printed -(D - 2)**2*(2*D**3 - 7*D**2 - 8*D + 26)/256
+  gamma2+gamma3   fin    DIFF  derived -9/128 | printed 3/128
+  eps1+2eps3      c_Dm1  DIFF  derived -(D - 2)**2*(D**2 - 7*D + 8)/(32*(D - 3)*(D - 1)) | printed -(D - 2)**2*(2*D - 1)/(32*(D - 1))
+  eps1+2eps3      c_Dm2  DIFF  derived -(D - 2)*(D**4 - 3*D**3 + 16*D**2 - 76*D + 76)/(256*(D - 3)*(D - 1)) | printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+  eps1+2eps3      fin    DIFF  derived -173/384 | printed -1/32
+  eps2+eps3       c_Dm1  DIFF  derived 0 | printed -(D - 2)**2/64
+  eps2+eps3       c_Dm2  DIFF  derived -(D - 2)**2*(3*D**2 - 6*D - 1)/(256*(D - 3)*(D - 1)) | printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+  eps2+eps3       fin    DIFF  derived -25/768 | printed -3/128
+
+--- diagnostics for mismatching divergent coefficients (s_C = +1) ---
+  alpha c_Dm2: printed - derived = -D*(7*D - 13)/(64*(D - 3)*(D - 1))
+      single-change explanations: none found
+  beta2 c_Dm1: printed - derived = (D - 2)**3/(16*(D - 3)*(D - 1))
+      single-change explanations: ['sign flip of C-row term Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)']
+  beta2 c_Dm2: printed - derived = -(D - 2)*(D - 1)*(D**2 - 8*D + 4)/(256*(D - 3))
+      single-change explanations: none found
+  gamma1 c_Dm1: printed - derived = -(D**6 - 18*D**5 + 141*D**4 - 512*D**3 + 872*D**2 - 512*D - 176)/(256*(D - 3)*(D - 1))
+      single-change explanations: none found
+  gamma1 c_Dm2: printed - derived = (D - 2)*(D**6 - 5*D**5 + 19*D**4 + 225*D**3 - 1108*D**2 + 948*D + 16)/(2048*(D - 3)*(D - 1))
+      single-change explanations: none found
+  gamma2 c_Dm1: printed - derived = -(D - 2)**3*(D + 1)/(16*(D - 3))
+      single-change explanations: none found
+  gamma2 c_Dm2: printed - derived = -(D - 2)**2*(D - 1)*(D**2 - 13*D + 37)/(128*(D - 3))
+      single-change explanations: none found
+  gamma3 c_Dm1: printed - derived = 3*(D - 2)**3/(16*(D - 3))
+      single-change explanations: ['sign flip of C-row term -3*y*Derivative(F(y), y)*Derivative(X(y), y)']
+  gamma3 c_Dm2: printed - derived = -(D - 2)**2*(D**4 - 7*D**3 + 15*D**2 + 7*D - 50)/(128*(D - 3))
+      single-change explanations: none found
+  delta c_Dm2: printed - derived = D*(D - 2)/(16*(D - 3)*(D - 1))
+      single-change explanations: ['sign flip of C-row term -Iop(X(y)*Derivative(F(y), (y, 2)), 2)']
+  eps1 c_Dm1: printed - derived = -(D - 2)**3/(8*(D - 3)*(D - 1))
+      single-change explanations: ['sign flip of C-row term -2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)']
+  eps1 c_Dm2: printed - derived = (D - 2)*(D**3 + 6*D**2 - 47*D + 48)/(128*(D - 3)*(D - 1))
+      single-change explanations: none found
+  eps2 c_Dm2: printed - derived = (D - 2)/64
+      single-change explanations: none found
+  eps3 c_Dm1: printed - derived = -(D - 2)**2/64
+      single-change explanations: none found
+  eps3 c_Dm2: printed - derived = -(D - 7)*(D - 2)**2/(256*(D - 3))
+      single-change explanations: ['ratio printed/derived = 0']
+  zeta c_Dm2: printed - derived = -D*(D - 2)/(16*(D - 3)*(D - 1))
+      single-change explanations: ['sign flip of C-row term Iop(X(y)*Derivative(F(y), (y, 2)), 2)', 'ratio printed/derived = 0']
+
+=== s_C = +1 (header), Table XIX C row corrected ===
+Table XI    alpha  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/16
+      c_Dm2  derived D*(3*D - 5)/(32*(D - 3)*(D - 1))   printed -D/(64*(D - 1))
+      fin    derived -3/8   printed 0
+Table XII   beta2  c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/32
+      c_Dm1  derived (D - 2)**2*(D**2 - 7*D + 8)/(64*(D - 3)*(D - 1))   printed D*(D - 2)**2/(64*(D - 1))
+      c_Dm2  derived (D - 2)*(D**3 - 11*D**2 + 16*D - 20)/(512*(D - 3))   printed -(D - 2)*(D**2 - 4*D - 4)/512
+      fin    derived 15/128   printed 0
+Table XIII  gamma1 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/4
+      c_Dm1  derived (D - 2)**2*(D**4 - 14*D**3 + 81*D**2 - 132*D + 52)/(256*(D - 3)*(D - 1))   printed (D - 4)/(8*(D - 1))
+      c_Dm2  derived (D - 2)*(D**6 - 19*D**5 + 67*D**4 - 153*D**3 + 332*D**2 - 68*D - 208)/(2048*(D - 3)*(D - 1))   printed (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1))
+      fin    derived 87/64   printed -3/128
+Table XIV   gamma2 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm1  derived (D - 2)**2*(D**2 + D - 4)/(32*(D - 3))   printed -D*(D - 2)**2/32
+      c_Dm2  derived (D - 2)**2*(D**3 - 8*D**2 + 37*D - 38)/(256*(D - 3))   printed -(D - 2)**2*(D**2 - 17*D + 12)/256
+      fin    derived 3/64   printed 3/256
+Table XV    gamma3 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm1  derived (D - 2)**2*(D**2 - 13*D + 18)/(64*(D - 3))   printed (D - 2)**2*(D + 2)/64
+      c_Dm2  derived -(D - 2)**2*(3*D**2 - 27*D + 58)/(256*(D - 3))   printed -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256
+      fin    derived -15/128   printed 3/256
+Table XVI   delta  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 1/16
+      c_Dm2  derived -D*(7*D - 13)/(128*(D - 3)*(D - 1))   printed D/(128*(D - 1))
+      fin    derived 5/96   printed 1/96
+Table XVII  eps1   c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 0
+      c_Dm1  derived -(D - 2)**2*(D**2 - 7*D + 8)/(32*(D - 3)*(D - 1))   printed -D*(D - 2)**2/(32*(D - 1))
+      c_Dm2  derived -(D - 2)*(D**4 - D**3 - 4*D**2 - 30*D + 48)/(256*(D - 3)*(D - 1))   printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+      fin    derived -31/96   printed -1/192
+Table XVIII eps2   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 1/16
+      c_Dm2  derived -(D - 2)**2*(2*D - 1)/(128*(D - 1))   printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+      fin    derived 1/32   printed -1/96
+Table XIX   eps3   c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -1/32
+      c_Dm1  derived 0   printed -(D - 2)**2/64
+      c_Dm2  derived (D - 7)*(D - 2)**2/(256*(D - 3))   printed 0
+      fin    derived -13/768   printed -5/384
+Table XX    zeta   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 0
+      c_Dm2  derived D*(D - 2)/(16*(D - 3)*(D - 1))   printed 0
+      fin    derived 5/96   printed -1/48
+  agreement: 4 of 30 printed numbers
+
+--- redundancy-invariant combinations (s_C = +1, XIX C corrected) ---
+  gamma1+2gamma3  c_Dm1  DIFF  derived (D - 2)**2*(D**4 - 6*D**3 - 31*D**2 + 116*D - 92)/(256*(D - 3)*(D - 1)) | printed (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/(32*(D - 1))
+  gamma1+2gamma3  c_Dm2  DIFF  derived (D - 2)*(D**6 - 19*D**5 + 19*D**4 + 423*D**3 - 1988*D**2 + 3580*D - 2064)/(2048*(D - 3)*(D - 1)) | printed -(D - 2)*(15*D**5 - 103*D**4 + 280*D**3 - 316*D**2 - 56*D + 192)/(1024*(D - 1))
+  gamma1+2gamma3  fin    DIFF  derived 9/8 | printed 0
+  gamma2+gamma3   c_Dm1  DIFF  derived (D - 2)**3*(3*D - 5)/(64*(D - 3)) | printed -(D - 2)**3/64
+  gamma2+gamma3   c_Dm2  DIFF  derived (D - 2)**2*(D**3 - 11*D**2 + 64*D - 96)/(256*(D - 3)) | printed -(D - 2)**2*(2*D**3 - 7*D**2 - 8*D + 26)/256
+  gamma2+gamma3   fin    DIFF  derived -9/128 | printed 3/128
+  eps1+2eps3      c_Dm1  DIFF  derived -(D - 2)**2*(D**2 - 7*D + 8)/(32*(D - 3)*(D - 1)) | printed -(D - 2)**2*(2*D - 1)/(32*(D - 1))
+  eps1+2eps3      c_Dm2  DIFF  derived -(D - 2)*(D**4 - 3*D**3 + 16*D**2 - 76*D + 76)/(256*(D - 3)*(D - 1)) | printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+  eps1+2eps3      fin    DIFF  derived -137/384 | printed -1/32
+  eps2+eps3       c_Dm1  DIFF  derived 0 | printed -(D - 2)**2/64
+  eps2+eps3       c_Dm2  DIFF  derived -(D - 2)**2*(3*D**2 - 6*D - 1)/(256*(D - 3)*(D - 1)) | printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+  eps2+eps3       fin    DIFF  derived 11/768 | printed -3/128
+
+=== s_C = -1 ((62)), Table XIX C row literal ===
+Table XI    alpha  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/16
+      c_Dm2  derived -D/(32*(D - 1))   printed -D/(64*(D - 1))
+      fin    derived -3/8   printed 0
+Table XII   beta2  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/32
+      c_Dm2  derived (D - 2)*(D**2 - 4*D - 4)/512   printed -(D - 2)*(D**2 - 4*D - 4)/512
+      fin    derived 15/128   printed 0
+Table XIII  gamma1 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/4
+      c_Dm1  derived (D - 2)**2*(D + 2)*(D**2 - 5*D + 2)/(256*(D - 1))   printed (D - 4)/(8*(D - 1))
+      c_Dm2  derived (D - 2)*(D**5 - 8*D**4 + 19*D**3 + 112*D**2 - 132*D - 16)/(2048*(D - 1))   printed (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1))
+      fin    derived 87/64   printed -3/128
+Table XIV   gamma2 c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm2  derived -(D - 2)**2*(D**2 - 11*D + 14)/256   printed -(D - 2)**2*(D**2 - 17*D + 12)/256
+      fin    derived 3/64   printed 3/256
+Table XV    gamma3 c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm2  derived (D - 18)*(D - 2)**2/256   printed -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256
+      fin    derived -15/128   printed 3/256
+Table XVI   delta  c_D=0  c_Dm1:ok c_Dm2:ok fin:DIFF   ln(y/4)/y: 1/16
+      fin    derived 13/96   printed 1/96
+Table XVII  eps1   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 0
+      c_Dm2  derived -(D - 2)*(D**3 - 2*D**2 - 14*D + 16)/(256*(D - 1))   printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+      fin    derived -11/96   printed -1/192
+Table XVIII eps2   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 1/16
+      c_Dm2  derived -(D - 2)**2*(2*D - 1)/(128*(D - 1))   printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+      fin    derived 1/32   printed -1/96
+Table XIX   eps3   c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -1/32
+      c_Dm1  derived 0   printed -(D - 2)**2/64
+      c_Dm2  derived 5*(D - 2)**2/256   printed 0
+      fin    derived 7/768   printed -5/384
+Table XX    zeta   c_D=0  c_Dm1:ok c_Dm2:ok fin:DIFF   ln(y/4)/y: 0
+      fin    derived 1/96   printed -1/48
+  agreement: 10 of 30 printed numbers
+
+--- redundancy-invariant combinations (s_C = -1, XIX C literal) ---
+  gamma1+2gamma3  c_Dm1  DIFF  derived (D - 2)**2*(D + 2)*(D**2 + 3*D - 6)/(256*(D - 1)) | printed (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/(32*(D - 1))
+  gamma1+2gamma3  c_Dm2  DIFF  derived (D - 2)*(D**5 - 8*D**4 + 35*D**3 - 224*D**2 + 764*D - 592)/(2048*(D - 1)) | printed -(D - 2)*(15*D**5 - 103*D**4 + 280*D**3 - 316*D**2 - 56*D + 192)/(1024*(D - 1))
+  gamma1+2gamma3  fin    DIFF  derived 9/8 | printed 0
+  gamma2+gamma3   c_Dm1  ok    derived -(D - 2)**3/64 | printed -(D - 2)**3/64
+  gamma2+gamma3   c_Dm2  DIFF  derived -(D - 8)*(D - 4)*(D - 2)**2/256 | printed -(D - 2)**2*(2*D**3 - 7*D**2 - 8*D + 26)/256
+  gamma2+gamma3   fin    DIFF  derived -9/128 | printed 3/128
+  eps1+2eps3      c_Dm1  DIFF  derived -D*(D - 2)**2/(32*(D - 1)) | printed -(D - 2)**2*(2*D - 1)/(32*(D - 1))
+  eps1+2eps3      c_Dm2  DIFF  derived -(D - 2)*(D**3 - 12*D**2 + 16*D - 4)/(256*(D - 1)) | printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+  eps1+2eps3      fin    DIFF  derived -37/384 | printed -1/32
+  eps2+eps3       c_Dm1  DIFF  derived 0 | printed -(D - 2)**2/64
+  eps2+eps3       c_Dm2  DIFF  derived (D - 3)*(D - 2)**2/(256*(D - 1)) | printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+  eps2+eps3       fin    DIFF  derived 31/768 | printed -3/128
+
+--- diagnostics for mismatching divergent coefficients (s_C = -1) ---
+  alpha c_Dm2: printed - derived = D/(64*(D - 1))
+      single-change explanations: ['ratio printed/derived = 1/2']
+  beta2 c_Dm2: printed - derived = -(D - 2)*(D**2 - 4*D - 4)/256
+      single-change explanations: ['overall sign of the coefficient', 'ratio printed/derived = -1']
+  gamma1 c_Dm1: printed - derived = -(D**5 - 7*D**4 + 8*D**3 + 24*D**2 - 80*D + 144)/(256*(D - 1))
+      single-change explanations: none found
+  gamma1 c_Dm2: printed - derived = (D - 2)**3*(D**2 - 5*D - 20)/2048
+      single-change explanations: none found
+  gamma2 c_Dm2: printed - derived = (D - 2)**2*(3*D + 1)/128
+      single-change explanations: none found
+  gamma3 c_Dm2: printed - derived = -(D - 2)**3*(D - 1)**2/128
+      single-change explanations: none found
+  eps1 c_Dm2: printed - derived = -D*(D - 2)/128
+      single-change explanations: none found
+  eps2 c_Dm2: printed - derived = (D - 2)/64
+      single-change explanations: none found
+  eps3 c_Dm1: printed - derived = -(D - 2)**2/64
+      single-change explanations: none found
+  eps3 c_Dm2: printed - derived = -5*(D - 2)**2/256
+      single-change explanations: ['ratio printed/derived = 0']
+
+=== s_C = -1 ((62)), Table XIX C row corrected ===
+Table XI    alpha  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/16
+      c_Dm2  derived -D/(32*(D - 1))   printed -D/(64*(D - 1))
+      fin    derived -3/8   printed 0
+Table XII   beta2  c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/32
+      c_Dm2  derived (D - 2)*(D**2 - 4*D - 4)/512   printed -(D - 2)*(D**2 - 4*D - 4)/512
+      fin    derived 15/128   printed 0
+Table XIII  gamma1 c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 3/4
+      c_Dm1  derived (D - 2)**2*(D + 2)*(D**2 - 5*D + 2)/(256*(D - 1))   printed (D - 4)/(8*(D - 1))
+      c_Dm2  derived (D - 2)*(D**5 - 8*D**4 + 19*D**3 + 112*D**2 - 132*D - 16)/(2048*(D - 1))   printed (D - 2)*(D**5 - 9*D**4 + 16*D**3 + 84*D**2 - 136*D + 32)/(1024*(D - 1))
+      fin    derived 87/64   printed -3/128
+Table XIV   gamma2 c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm2  derived -(D - 2)**2*(D**2 - 11*D + 14)/256   printed -(D - 2)**2*(D**2 - 17*D + 12)/256
+      fin    derived 3/64   printed 3/256
+Table XV    gamma3 c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -3/32
+      c_Dm2  derived (D - 18)*(D - 2)**2/256   printed -(D - 2)**2*(2*D**3 - 8*D**2 + 9*D + 14)/256
+      fin    derived -15/128   printed 3/256
+Table XVI   delta  c_D=0  c_Dm1:ok c_Dm2:ok fin:DIFF   ln(y/4)/y: 1/16
+      fin    derived 13/96   printed 1/96
+Table XVII  eps1   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 0
+      c_Dm2  derived -(D - 2)*(D**3 - 2*D**2 - 14*D + 16)/(256*(D - 1))   printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+      fin    derived -11/96   printed -1/192
+Table XVIII eps2   c_D=0  c_Dm1:ok c_Dm2:DIFF fin:DIFF   ln(y/4)/y: 1/16
+      c_Dm2  derived -(D - 2)**2*(2*D - 1)/(128*(D - 1))   printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+      fin    derived 1/32   printed -1/96
+Table XIX   eps3   c_D=0  c_Dm1:DIFF c_Dm2:DIFF fin:DIFF   ln(y/4)/y: -1/32
+      c_Dm1  derived 0   printed -(D - 2)**2/64
+      c_Dm2  derived 5*(D - 2)**2/256   printed 0
+      fin    derived -29/768   printed -5/384
+Table XX    zeta   c_D=0  c_Dm1:ok c_Dm2:ok fin:DIFF   ln(y/4)/y: 0
+      fin    derived 1/96   printed -1/48
+  agreement: 10 of 30 printed numbers
+
+--- redundancy-invariant combinations (s_C = -1, XIX C corrected) ---
+  gamma1+2gamma3  c_Dm1  DIFF  derived (D - 2)**2*(D + 2)*(D**2 + 3*D - 6)/(256*(D - 1)) | printed (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/(32*(D - 1))
+  gamma1+2gamma3  c_Dm2  DIFF  derived (D - 2)*(D**5 - 8*D**4 + 35*D**3 - 224*D**2 + 764*D - 592)/(2048*(D - 1)) | printed -(D - 2)*(15*D**5 - 103*D**4 + 280*D**3 - 316*D**2 - 56*D + 192)/(1024*(D - 1))
+  gamma1+2gamma3  fin    DIFF  derived 9/8 | printed 0
+  gamma2+gamma3   c_Dm1  ok    derived -(D - 2)**3/64 | printed -(D - 2)**3/64
+  gamma2+gamma3   c_Dm2  DIFF  derived -(D - 8)*(D - 4)*(D - 2)**2/256 | printed -(D - 2)**2*(2*D**3 - 7*D**2 - 8*D + 26)/256
+  gamma2+gamma3   fin    DIFF  derived -9/128 | printed 3/128
+  eps1+2eps3      c_Dm1  DIFF  derived -D*(D - 2)**2/(32*(D - 1)) | printed -(D - 2)**2*(2*D - 1)/(32*(D - 1))
+  eps1+2eps3      c_Dm2  DIFF  derived -(D - 2)*(D**3 - 12*D**2 + 16*D - 4)/(256*(D - 1)) | printed -(D - 2)*(D**3 - 16*D + 16)/(256*(D - 1))
+  eps1+2eps3      fin    DIFF  derived -73/384 | printed -1/32
+  eps2+eps3       c_Dm1  DIFF  derived 0 | printed -(D - 2)**2/64
+  eps2+eps3       c_Dm2  DIFF  derived (D - 3)*(D - 2)**2/(256*(D - 1)) | printed -(D - 2)*(2*D**2 - 7*D + 4)/(128*(D - 1))
+  eps2+eps3       fin    DIFF  derived -5/768 | printed -3/128

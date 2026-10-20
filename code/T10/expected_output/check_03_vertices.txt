@@ -1,0 +1,46 @@
+== (a) literal second variations of the printed Lagrangians (symbolic D) ==
+  V(P1) = a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2)
+  V(P2) = H^2 a^2 Box: 1, H^3 a d0: D - 2
+  V(P3) = H^4 a^2: 1
+  V(P4) = H^2 Lap: 1
+
+  A (94)   printed a^2 Box^2: 1                             derived = printed: False  missing: H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2)
+  A (95)   printed H^2 a^2 Box: 1                           derived = printed: False  missing: H^3 a d0: D - 2
+  A (96)   printed H^4 a^2: 1                               derived = printed: True   missing: -
+  A (103)  printed H^2 Lap: 1                               derived = printed: True   missing: -
+  B (132)  printed a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2) derived = printed: True   missing: -
+  B (133)  printed H^2 a^2 Box: 1                           derived = printed: False  missing: H^3 a d0: D - 2
+  B (134)  printed H^4 a^2: 1                               derived = printed: True   missing: -
+  B (136)  printed H^2 Lap: 1                               derived = printed: True   missing: -
+
+== (b) vertices of the invariant densities = rescaled images (symbolic D) ==
+  V(J1) = a^2 Box^2: 1, H^2 a^2 Box: -(D - 2)**2, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**2*(D - 1)
+  V(I1) = a^2 Box^2: 1, H^2 a^2 Box: -(D - 4)*(D - 2)/2, H^4 a^2: D**2*(D - 2)**2/16, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**3/2
+  V(I2) = H^2 a^2 Box: 1, H^4 a^2: D*(D - 2)/4, H^3 a d0: D - 2
+  V(I3) = H^4 a^2: 1
+  V(N1) = H^2 Lap: (D**2 - 2*D - 4)/4, Lap Box: 1, H a^-1 d0 Lap: D
+  V(N2) = a^-2 Lap^2: 1
+  V(N3) = H^2 Lap: 1
+  image k=2 = V(I1): True  | H^2 image k=1 = V(I2): True  | H^4 image k=0 = V(I3): True
+  image k=1 = a^(D/2+1) x A (115) at n = 1-D/2: True
+  image k=2 = a^(D/2+1) x A (116) at n = 1-D/2: True
+
+== (c) symmetric kernels? (K^dagger = K with the flat measure) ==
+  A (94)   a^2 Box^2: 1                                  symmetric: False
+  A (95)   H^2 a^2 Box: 1                                symmetric: False
+  A (96)   H^4 a^2: 1                                    symmetric: True
+  A (103)  H^2 Lap: 1                                    symmetric: True
+  B (132)  a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2) symmetric: True
+  B (133)  H^2 a^2 Box: 1                                symmetric: False
+  B (134)  H^4 a^2: 1                                    symmetric: True
+  B (136)  H^2 Lap: 1                                    symmetric: True
+  literal V(P1) a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2) symmetric: True
+  literal V(P2) H^2 a^2 Box: 1, H^3 a d0: D - 2        symmetric: True
+  literal V(P3) H^4 a^2: 1                             symmetric: True
+  literal V(P4) H^2 Lap: 1                             symmetric: True
+  KW07 (130): literal vertex of 1/2 a^D (Box varphi)^2 = a^D Box^2 : True | symmetric: True
+
+== (d) numerical D = 4, 5, 6 and the explicit adjoint formula ==
+  D=4: literal vertices = expected: {'P1': True, 'P2': True, 'P3': True, 'P4': True} | V(P1) = Box^dag(a^2 Box): True | V(P2) = H^2 d^2: True
+  D=5: literal vertices = expected: {'P1': True, 'P2': True, 'P3': True, 'P4': True} | V(P1) = Box^dag(a^2 Box): True | V(P2) = H^2 d^2: True
+  D=6: literal vertices = expected: {'P1': True, 'P2': True, 'P3': True, 'P4': True} | V(P1) = Box^dag(a^2 Box): True | V(P2) = H^2 d^2: True

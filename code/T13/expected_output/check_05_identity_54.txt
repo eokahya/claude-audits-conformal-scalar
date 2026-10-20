@@ -1,0 +1,19 @@
+== (a) (55) from the definition with g^ = a^2 eta, general D ==
+  definition == printed (55): True
+  a^2 Box == d^mu d_mu - (D-2) H a d_0  (rescaled-frame form): True
+== (b) (54) first line ==
+  d_mu d^mu delta acting on f == (-d_0^2 + lap) f: True
+== (c) derived identity for d^mu(ln a d_mu delta), general D ==
+  d^mu(ln a d_mu delta) == (1/2) ln(aa') d^2 delta + (1/2) H^2 a^2 delta: True
+  ... == [(1/2) ln(aa') a^2 Box + (D-2)/2 ln(aa') H a d_0 + (1/2) H^2 a^2] delta: True
+  ... with ln(a^2) instead of ln(aa'): False
+  ln a lap delta == (1/2) ln(aa') lap delta: True
+  d^mu d_mu ln a == -H^2 a^2: True
+== (d) printed (54), second line ==
+  printed RHS == d^mu(ln a d_mu delta): False
+  printed RHS == -H a d_0 delta + (1/2) ln(aa')(d_0^2 + lap) delta: True
+  printed RHS - LHS acting on f: coefficients (A_ = a, L_ = ln a): {'M_tt': 2*L_, 'M_t': A_*H, 'M_0': A_**2*H**2/2}
+== (e) x <-> x' symmetry (formal self-adjointness) ==
+  LHS d^mu(ln a d_mu delta)   : True
+  derived RHS                 : True
+  printed RHS of (54)         : False   (O - O^T: {'M_t': 2*A_*H, 'M_0': A_**2*H**2})

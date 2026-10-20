@@ -1,0 +1,48 @@
+Check 4(a): second variations of the counterterm Lagrangians (131), (135) [Euler-Lagrange, test functions]
+  c1: from Lagrangian [1, D - 2, 0, 0, 2*(D - 2), 0] | printed [1, D - 2, 0, 0, 2*D - 4, 0] | difference [0, 0, 0, 0, 0, 0]
+  c2: from Lagrangian [0, 1, 0, 0, 0, D - 2] | printed [0, 1, 0, 0, 0, 0] | difference [0, 0, 0, 0, 0, D - 2]
+  c3: from Lagrangian [0, 0, 1, 0, 0, 0] | printed [0, 0, 1, 0, 0, 0] | difference [0, 0, 0, 0, 0, 0]
+  c4: from Lagrangian [0, 0, 0, 1, 0, 0] | printed [0, 0, 0, 1, 0, 0] | difference [0, 0, 0, 0, 0, 0]
+Check 4(b): flat-measure adjoints of the basis, symmetry conditions
+  adj(E1_a2Box2) = [1, -2*(D - 2)*(2*D - 5), (D - 2)**2, 4*(D - 2)*(D - 1), 4*(D - 2), -4*(D - 2)**3]
+  adj(E2_H2a2Box) = [0, 1, D - 2, 0, 0, 2*(D - 2)]
+  adj(E3_H4a2) = [0, 0, 1, 0, 0, 0]
+  adj(E4_H2Lap) = [0, 0, 0, 1, 0, 0]
+  adj(E5_Had0Box) = [0, 2*D - 5, 2 - D, -2*(D - 1), -1, (D - 2)*(2*D - 5)]
+  adj(E6_H3ad0) = [0, 0, -1, 0, 0, -1]
+  L = L^dagger  <=>  {d5: 2*d1*(D - 2), d6: -(D - 2)*(D*d1 - 2*d1 - d2)}
+    i.e. d5 = 2(D-2) d1  and  d6 = (D-2)[d2 - (D-2) d1]: True
+  dimension of the symmetric subspace: 4
+  printed vertex c1 symmetric: True ; Lagrangian vertex symmetric: True
+  printed vertex c2 symmetric: False ; Lagrangian vertex symmetric: True
+  printed vertex c3 symmetric: True ; Lagrangian vertex symmetric: True
+  printed vertex c4 symmetric: True ; Lagrangian vertex symmetric: True
+  rank of the four Lagrangian vertices: 4 ; they span the symmetric subspace: True
+Check 4(c): counterterm choice and renormalized local part
+  printed vertices (132)-(136):
+    c1 = Dc1 - d1 ; c2 = D*d1 + Dc2 - 2*d1 - d2 ; c3 = Dc3 - d3 ; c4 = Dc4 - d4
+    E1_a2Box2    residual = Dc1
+    E2_H2a2Box   residual = D*Dc1 - 2*Dc1 + Dc2
+    E3_H4a2      residual = Dc3
+    E4_H2Lap     residual = Dc4
+    E5_Had0Box   residual = 2*D*Dc1 - 2*D*d1 - 4*Dc1 + 4*d1 + d5
+    E6_H3ad0     residual = d6
+    residual for a symmetric regulated part (d5, d6 from 4(b)), at D=4: [Dc1, 2*Dc1 + Dc2, Dc3, Dc4, 4*Dc1, -4*d1 + 2*d2]
+  c2 vertex from DL2 (self-adjoint):
+    c1 = Dc1 - d1 ; c2 = D*d1 + Dc2 - 2*d1 - d2 ; c3 = Dc3 - d3 ; c4 = Dc4 - d4
+    E1_a2Box2    residual = Dc1
+    E2_H2a2Box   residual = D*Dc1 - 2*Dc1 + Dc2
+    E3_H4a2      residual = Dc3
+    E4_H2Lap     residual = Dc4
+    E5_Had0Box   residual = 2*D*Dc1 - 2*D*d1 - 4*Dc1 + 4*d1 + d5
+    E6_H3ad0     residual = D**2*d1 + D*Dc2 - 4*D*d1 - D*d2 - 2*Dc2 + 4*d1 + 2*d2 + d6
+    residual for a symmetric regulated part (d5, d6 from 4(b)), at D=4: [Dc1, 2*Dc1 + Dc2, Dc3, Dc4, 4*Dc1, 2*Dc2]
+Check 4(d): the ln(aa') line of (152) is ln(aa') * L delta with L = {'E1_a2Box2': 0, 'E2_H2a2Box': 11/4, 'E3_H4a2': -6, 'E4_H2Lap': -3/2, 'E5_Had0Box': 0, 'E6_H3ad0': 11/2}
+   symmetry defects at D=4: d5-2(D-2)d1 = 0 ; d6-(D-2)[d2-(D-2)d1] = 0
+   i.e. 11/4 H^2 a^2 Box + 11/2 H^3 a d0 = (11/4) H^2 d^2 at D=4 (flat d'Alembertian): [0, 11/4, 0, 0, 0, 11/2]
+Check 4(e): c1 vertex (132) [flat-measure DL1 = 1/2 c1 a^2 (Box phi)^2] versus the rescaled-frame image of the
+            invariant sqrt(-g)(Box phi)^2 with phi = a^(1-D/2) phi~, i.e. a^(D/2+1) Box^2 a^(1-D/2) delta
+  image vector: [1, -(D - 4)*(D - 2)/2, D**2*(D - 2)**2/16, D*(D - 2), 2*(D - 2), -(D - 2)**3/2]  symmetric: True
+  image = x1 V1 + x2 V2(DL2) + x3 V3 + x4 V4 with {'x1': 1, 'x2': -(D - 2)**2/2, 'x3': D**2*(D - 2)**2/16, 'x4': D*(D - 2)}
+  same with the printed (133): rank[V1 V2(133) V3 V4 | image] = 5 vs rank[V1 V2(133) V3 V4] = 4 -> image in the span: False
+  residual of the decomposition with V2(DL2): [0, 0, 0, 0, 0, 0]

@@ -1,0 +1,45 @@
+E0  copied jet calculus
+    D = 4 bi-jet of (aa') y^(-3/7): 5 derivative tests, max |jet - sympy| = 9.68148e-122
+    D = 4: Box y^s (jets, B (55)) - H^2[(4y-y^2)f'' + D(2-y)f'] = 0
+    D = 5: Box y^s (jets, B (55)) - H^2[(4y-y^2)f'' + D(2-y)f'] = 0
+E1  conformal vertex from B (19) (euler_equations)
+    D = 4: 18 terms, reconstruction residual 0, EL - printed (24)+(25) = 0
+    D = 5: 30 terms, reconstruction residual 0, EL - printed (24)+(25) = 0
+E2  kinetic vertex from B (21) (euler_equations)
+    D = 4: 50 terms, reconstruction residual 0, EL - kappa d_mu[(-h^mn + eta^mn h/2) d_n phi] = 0
+    D = 5: 80 terms, reconstruction residual 0, EL - kappa d_mu[(-h^mn + eta^mn h/2) d_n phi] = 0
+E3  definition (13)+(19)+(21), both orderings, vs kappa kappa~ x B (104); generic powers, exact
+    D = 4, pF = -5/7, y0 = 499743689/17640000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 1.412819
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.791414
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.884213
+    D = 4, pF = -5/7, y0 = 4633033/180000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = -0.430962
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.074600
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 2.186341
+    D = 4, pF = -1, y0 = 499743689/17640000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 3.425164
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.691964
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 4.414104
+    D = 4, pF = -1, y0 = 4633033/180000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.014912
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.019680
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = -1.288860
+    D = 5, pF = -5/7, y0 = 618990089/17640000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 1.368752
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.765961
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.602436
+    D = 5, pF = -5/7, y0 = 12346091/360000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = -3.182849
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.118007
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 9.809310
+    D = 5, pF = -3/2, y0 = 618990089/17640000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 2.324023
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.707814
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 6.310896
+    D = 5, pF = -3/2, y0 = 12346091/360000: 
+        A: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = 0.027115
+        B: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = -0.013850
+        C: def - kk~(104) = 0, ratio def/[kk~ (104)] = 1, [k~ coupling]/[k~^2 (104)] = 1, 3K/K3 = -0.383291
+    all T^A, T^B, T^C parts of definition - kappa kappa~ x (104) exactly 0: True
+runtime 14.5 s

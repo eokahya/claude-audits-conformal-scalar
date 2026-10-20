@@ -1,0 +1,27 @@
+D=4:
+  (a) four-term bracket (placement from (24)-(25)) == Pi(P) X Pi(Pp), generic X   : True
+      printed placement of (26) == derived placement, generic X (no pair symmetry): False
+      printed placement == derived placement, pair-symmetric generic X            : True
+  (b) contraction with T^A,T^B,T^C, after (61) == printed (60) bracket             : True
+      == seven structures with DERIVED coefficients                                 : True
+      == seven structures with PRINTED (67)                                         : False
+      printed-(67) difference is exactly the C1c and C3c terms                      : True
+  (c) printed placement with the actual propagator gives the same result            : True
+D=5:
+  (a) four-term bracket (placement from (24)-(25)) == Pi(P) X Pi(Pp), generic X   : True
+      printed placement of (26) == derived placement, generic X (no pair symmetry): False
+      printed placement == derived placement, pair-symmetric generic X            : True
+  (b) contraction with T^A,T^B,T^C, after (61) == printed (60) bracket             : True
+      == seven structures with DERIVED coefficients                                 : True
+      == seven structures with PRINTED (67)                                         : False
+      printed-(67) difference is exactly the C1c and C3c terms                      : True
+  (c) printed placement with the actual propagator gives the same result            : True
+D=6:
+  (a) four-term bracket (placement from (24)-(25)) == Pi(P) X Pi(Pp), generic X   : True
+      printed placement of (26) == derived placement, generic X (no pair symmetry): False
+      printed placement == derived placement, pair-symmetric generic X            : True
+  (b) contraction with T^A,T^B,T^C, after (61) == printed (60) bracket             : True
+      == seven structures with DERIVED coefficients                                 : True
+      == seven structures with PRINTED (67)                                         : False
+      printed-(67) difference is exactly the C1c and C3c terms                      : True
+  (c) printed placement with the actual propagator gives the same result            : True

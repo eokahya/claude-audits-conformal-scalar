@@ -1,0 +1,90 @@
+D1. Late-time rules (28)-(33): printed versus exact (theta^2 + c theta) P = src
+    src a    : printed {'a': 1/4}   exact c=3 {'a': 1/4}   exact c=1 (derived) {'a': 1/2}
+  [ok]     (28) exact for the printed operator
+    src 1    : printed {'La': 1/3}   exact c=3 {'La': 1/3}   exact c=1 (derived) {'La': 1}
+  [ok]     (29) exact for the printed operator
+    src 1/a  : printed {'1/a': -1/2}   exact c=3 {'1/a': -1/2}   exact c=1 (derived) {'La/a': -1}
+  [ok]     (30) exact for the printed operator
+    src a La : printed {'a La': 1/4, 'a': -1/4}   exact c=3 {'a La': 1/4, 'a': -5/16}   exact c=1 (derived) {'a La': 1/2, 'a': -3/4}
+  [ok]     (31) is wrong even for the printed operator: -5/16, not -1/4 (T29-2)
+    src La   : printed {'La^2': 1/6, 'La': -1/9}   exact c=3 {'La^2': 1/6, 'La': -1/9}   exact c=1 (derived) {'La^2': 1/2, 'La': -1}
+  [ok]     (32) exact for the printed operator
+    src La/a : printed {'La/a': -1/2, '1/a': -1/4}   exact c=3 {'La/a': -1/2, '1/a': -1/4}   exact c=1 (derived) {'La^2/a': -1/2, 'La/a': -1}
+  [ok]     (33) exact for the printed operator
+
+D2. C (56) = Erratum (6) from its own inputs.  Convention: u~ = u~0 {1 + s (kappa^2H^2/pi^2)[b1 a ln a + b2 a]}
+    RHS(27) = (u~0 H^4/(4pi)^2)[A a ln a + B a], A, B from the Totals (ratio +1 to the captions: T32-1, G11 (c6))
+  [ok]   printed Totals with weights (1, 1, 1/12): A = -1201/40, B = 42827/240
+  [ok]   bracket reproduced exactly: [-1201/2560, 50033/15360] = [-3603/(2^9 15), 50033/(2^10 15)]
+  [ok]   but the definition-sign chain gives outer sign +1; C (56) = (E6) prints -1 (T32-1, G11)
+  [ok]   2017 weight 1/144: [-1129/23040, 29869/46080] (T32-3: not the printed (56))
+  [ok]   derived operator: [-1201/1280, 13409/1920]
+  [ok]   step Totals A = -1/40, B = 1729/80: [-1/2560, 1731/5120] (printed rules), [-1/1280, 433/640] (derived)
+  [ok]   printed a ln a coefficient / step value = 1201 (new errors of Tables VIII-X, T31-2..6)
+
+    variant                                                              s    b1 (a ln a)          b2 (a)
+    C (56) = Erratum (6) as printed                                      -1   -1201/2560         50033/15360          (+0.46914, -3.25736)
+    printed Totals, (1,1,1/12), rules (28)+(31) [the paper's step]       +1   -1201/2560         50033/15360          (-0.46914, +3.25736)
+    printed Totals, 2017 weight 1/144 for Table X                        +1   -1129/23040        29869/46080          (-0.04900, +0.64820)
+    printed Totals, exact rule for the printed operator (T29-2)          +1   -1201/2560         103669/30720         (-0.46914, +3.37464)
+    printed Totals, derived operator (T29-1)                             +1   -1201/1280         13409/1920           (-0.93828, +6.98385)
+    step Totals from the printed inputs (T31/G10), rules (28)+(31)       +1   -1/2560            1731/5120            (-0.00039, +0.33809)
+    step Totals from the printed inputs, derived operator                +1   -1/1280            433/640              (-0.00078, +0.67656)
+    CORRECTED inputs (Tables I'-III', any representation; T31, G10, G12b) +1   0                  0                    (+0.00000, +0.00000)
+
+D3. C (58) = Erratum (7) from (56)/a and (44)/a, kappa^2 = 16 pi G
+  [ok]   (58) nonlocal terms = (56)/a: GH^2[(1201/(160*pi)) ln a + (-50033/(960*pi))]  (transcription correct)
+  [ok]   (44)/a gives -(GH^2/pi)(Dc4 - 3/4) ln(a)/a: the printed local term of (58) lacks 1/pi (T32-2)
+
+D4. C (44) from its own inputs: the local terms of the printed C (43) (units kappa^2 H^2/(4pi)^2 for u~1)
+    Dc1 (S1 + 4 S5)        non-falling source 0
+    Dc2 S2 (printed)       non-falling source 0
+    Dc3 S3                 non-falling source 16*pi**2*Dc3
+    Dc4 S4                 non-falling source 0
+    (11/4) ln(aa') S2      non-falling source -33/4
+    (9/40) S6              non-falling source 0
+    (11/2) ln(aa') S6      non-falling source 11/2
+    2 S3 (4-point)         non-falling source 2
+    -6 ln(aa') S3          non-falling source -12*La
+    -(3/2) ln(aa') S4      non-falling source 0
+    derived operator:  u~1_local = 16*pi**2*Dc3*La - 6*La**2 + 45*La/4
+    printed operator:  u~1_local = 16*pi**2*Dc3*La/3 - 2*La**2 + 13*La/12
+  [ok]   derived operator, all printed local terms: (16pi^2 Dc3 + 45/4) ln a - 6 ln^2 a
+  [ok]   without the -6 ln(aa')H^4 term (which C drops): (16pi^2 Dc3 - 3/4) ln a  (G11 (c7))
+  [ok]   C (44) = -1 x [(16pi^2 Dc3 - 3/4) ln a] with Dc4 for 16pi^2 Dc3: reversed sign, wrong counterterm, dropped ln(aa')H^4 (T29-3, G11)
+
+D5. Corrected late-time result (ledger; check_G12a A5, check_G12b B5, check_G12c)
+  [ok]   T28 booking: local (16pi^2 Dc3 + 2) ln a + nonlocal (-2489/60) ln a = (16pi^2 Dc3 - 2369/60) ln a = (16pi^2 c3 + 2/3) ln a
+    (C.44'')+(C.56''):  u~ -> (1/sqrt(2k)) {1 + (kappa^2 H^2/(2^4 pi^2)) (16 pi^2 c3 + 2/3) ln a + O(kappa^2H^2)} + falling
+    (C.58''):          u_CC -> (1/sqrt(2k)) {1/a + (G H^2/pi)(16 pi^2 c3 + 2/3) ln(a)/a + O(G H^2/a)}
+    nonlocal a ln a and a coefficients: 0 in every representation, within (54) and at every k
+
+    comparison                       printed C v3 = Erratum            from its own inputs           corrected
+    u~1: coefficient of a ln a     +0.46914 k^2H^2/pi^2              -0.46914 k^2H^2/pi^2           0
+    u~1: coefficient of a          -3.25736 k^2H^2/pi^2              +3.25736 k^2H^2/pi^2           0
+    u~1: coefficient of ln a       -(Dc4 - 3/4) k^2H^2/16pi^2        (16pi^2Dc3+45/4) k^2H^2/16pi^2 (16pi^2c3+2/3) k^2H^2/16pi^2
+    u~1: coefficient of ln^2 a     0                                 -6 k^2H^2/16pi^2               0
+    u_CC late-time leading term    +2.3893 GH^2 ln a (grows)         -2.3893 GH^2 ln a              (GH^2/pi)(16pi^2c3+2/3) ln a/a
+
+D6. Late-time claims
+    printed (58): one-loop/tree = GH^2 a (c1 ln a - c2), c1 = 2.38931, c2 = 16.5896
+      GH^2 = 1.0e-10: printed breakdown at N* = 19.62 e-folds (not N ~ 1/(GH^2))
+  [ok]     T32-5 value 19.6 reproduced
+      GH^2 = 1.0e-12: printed breakdown at N* = 23.93 e-folds (not N ~ 1/(GH^2))
+  [ok]     T32-5 value 23.9 reproduced
+    corrected, c3 = 0: one-loop/tree = (2/(3pi)) GH^2 ln a = 0.21221 GH^2 N; resums to a^(nu - 1/2)
+    'nonlocal a ln a dominates, arbitrariness of the local counterterm negligible' (C p. 8): reversed after
+    correction -- the only late-time term is the counterterm-dependent ln a.
+
+D7. Erratum items
+  [ok]   item 1/2: with C (40)-(42) the renormalized (43) contains only Dc_i -- no d_i -- so (44), (56), (58) cannot depend on the d_i (T32-3)
+    renormalized coefficients: S1: Dc1, S2: D*Dc1 - 2*Dc1 + Dc2, S3: Dc3, S4: Dc4, S5: 2*D*Dc1 - 4*Dc1
+  [ok]   item 3: Table III weight kappa kappa~/kappa^2 = 1/12 (G11) versus the 2017 kappa~^2 = 1/144
+    item 1    d1..d5, (E1)-(E5) = v3 (35)-(39)                               -> d1, d5: fixed-by-erratum (T28-1); d2, d3, d4: erratum-wrong (T28-2..4); no downstream effect
+    item 2    (56), (58) -> (E6), (E7) = v3                                  -> erratum-wrong: reason misattributed (T32-3); outer sign opposite to own inputs (T32-1, G11); coefficients carry T29-1, T29-2, T31-2..6 and the inherited input errors; corrected bracket 0; (E7) local term: Dc4 for c3, -3/4, no 1/pi (T29-3, T32-2)
+    item 3    App. A sentence, Table III header (kappa kappa~), Table III row 1 = 0 -> fixed-by-erratum (T28-5; row 1: T26-3/T31-7); Table III keeps inherited T26-1/T26-2 content errors; the Table I half keeps +kappa~^2 (correct -4 kappa~^2; moot, Table I' = 0)
+    item 4    captions of VIII, X: (4pi)^4                                   -> fixed-by-erratum (T31-11)
+    item 5    acknowledgment (ITU-BAP 39955)                                 -> fixed-by-erratum, non-technical; present in v3 (render p. 8)
+    item pre  opening statement: corrections leave the conclusion unaffected -> true for the Erratum's own changes; false for the complete correction: the a ln a growth does not survive
+
+G12d: ALL CHECKS PASSED

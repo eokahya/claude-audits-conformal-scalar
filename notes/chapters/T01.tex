@@ -1,0 +1,980 @@
+% =====================================================================
+% T01: Rescaled-frame action, vertices, diagram definitions and the
+%      frame map of -iM^2   (Papers A, B, C)
+% =====================================================================
+\providecommand{\tOnep}{\tilde\phi}
+\providecommand{\tOneg}{\tilde g}
+\providecommand{\tOneR}{\tilde R}
+\providecommand{\tOnek}{\tilde\kappa}
+\providecommand{\tOneM}{\tilde M^2}
+\providecommand{\tOnesg}{\sqrt{-\tilde g}}
+\providecommand{\tOneS}[1]{\mathsf S_{#1}}
+\providecommand{\tOneRone}{R^{(1)}}
+\providecommand{\tOneRtwo}{R^{(2)}}
+\providecommand{\tOneG}{\tilde\Gamma}
+
+\section{T01: Rescaled-frame action, vertices, diagram definitions and the frame map of \texorpdfstring{$-iM^2$}{-iM2}}
+\label{sec:t01}
+
+\begin{resultbox}[T01: summary of results]
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Sequential pass.} T01 is the first task (layer L0), and the corrections ledger handed to it is empty.
+Every input is therefore used as printed, and nothing is inherited. An adversarial re-check is done here: the printed
+equations were re-read from fresh renders, every step was re-derived by hand, and a new script with independent code was run.
+It confirms all first-draft verdicts. T01 adds four \emph{new} ledger entries, three typos and one unstated convention
+(Sec.~\ref{sec:t01-errors}). None changes a number downstream. The results later tasks must use are collected in
+Sec.~\ref{sec:t01-outputs}.
+\item \textbf{Weyl identity.} The rescaled matter Lagrangian equals the original one
+up to an explicit total derivative,
+$\mathcal L_{\rm Mat}(\phi,g)=\mathcal L_{\rm Mat}(\tOnep,\tOneg)
++\partial_\mu\big[\tfrac{D-2}{4}\tOnep^{\,2}\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\ln\Omega\big]$.
+\eqA{8} $=$ \eqB{8} $=$ \eqC{6} omit this term. Omitting it has no effect on the vertices.
+\item \textbf{The bracket of \eqA{12} $=$ \eqB{12} is the expansion of $\tOnesg\,\tOneR$, not of $\tOneR$.}
+Read as $\tOneR$, the printed bracket is off by $+\tfrac12h\,\tOneRone$ at $\order{\kappa^2}$ (typo, a wrong label).
+All ten $\order{\kappa^2}$ coefficients of \eqA{15} $=$ \eqB{15}, their prefactor and the linear term
+are confirmed pointwise and for general $D$.
+\item \eqA{10}, \eqA{11}, \eqB{14}, the conformal cubic vertex \eqA{22} $=$ \eqB{19} with
+$\tOnek=(D-2)\kappa/(8(D-1))$ and the kinetic cubic vertex \eqA{28} $=$ \eqB{21}, whose coupling is $\kappa$,
+are confirmed. The diagram definitions \eqA{13}, \eqA{14} $=$ \eqB{13} are exactly the
+$\order{\kappa^2}$ 1PI two-point function with the definition sign
+$-iM^2=\delta^2(i\Gamma_1)/\delta\phi\delta\phi$.
+\item \textbf{Frame map (not stated in A, B, C).} The kernel that A and B compute is $\tOneM$, the kernel of $\tOnep$.
+The kernel of the physical field $\phi=a^{1-D/2}\tOnep$ is
+$M^2(x;x')=(aa')^{\frac D2-1}\,\tOneM(x;x')$, with the coordinate measure $d^Dx'$ in both
+frames ($M^2=aa'\tOneM$ at $D=4$). The physical-frame equation is $a^{D/2-1}$ times the
+rescaled-frame one.
+\item \eqA{2}, its restatement and \eqB{1} are physical-frame equations. Each lacks $\sqrt{-g}$
+on the $\tfrac16R\phi$ term (typo), and \eqB{1} also has the index slip
+$\partial_\mu\phi\to\partial_\nu\phi$ (typo). Their $M^2$ must be read as $(aa')^{D/2-1}\tOneM$, which is not stated
+(convention). \eqC{9} (rescaled frame) and \eqC{57} ($u=\tilde u/a$ at $D=4$) are confirmed.
+\end{itemize}
+\end{resultbox}
+
+% ---------------------------------------------------------------------
+\subsection{Goal, inputs and scope}
+\label{sec:t01-goal}
+
+\paragraph{Targets \tP.} These are printed results to be derived. None of them is used as an input.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \PA{} (arXiv:1409.7753v2): \eqA{2} and its unnumbered restatement after \eqA{3}; \eqA{7}--\eqA{16};
+\eqA{22}; \eqA{28}; \eqA{1}. \eqA{1} is checked only as a literature statement, since it is never used later.
+\item \PB{} (arXiv:1704.05880v3): \eqB{1}, \eqB{7}--\eqB{16}, \eqB{19}, \eqB{21}.
+\item \PC{} (arXiv:1708.01831v3): \eqC{6}--\eqC{9}, \eqC{57}. None of these is touched by \PE.
+\item Derived items that are not printed:
+(a) the explicit total derivative in the Weyl identity;
+(b) the exact pointwise $\order{\kappa^2}$ bracket of $\tOnesg\,\tOneR$;
+(c) $-i\tOneM\equiv\delta^2(i\tOneG)/\delta\tOnep(x)\delta\tOnep(x')$;
+(d) the relation between the physical kernel $M^2(x;x')$ and $\tOneM(x;x')$, with the effective field equation in each frame.
+\end{itemize}
+All printed equations were read from page renders at 200--400\,dpi (A pp.~1--5,
+B pp.~1--5, C pp.~2--5 and 8). In the sequential pass they were read again from fresh renders:
+A pp.~1--5 at 150\,dpi, with \eqA{12} and \eqA{15} at 300\,dpi; B pp.~1--5 at 150\,dpi, with \eqB{1} at 400\,dpi and
+\eqB{12}, \eqB{14}, \eqB{15} at 300\,dpi; C pp.~2--4 and 8 at 150\,dpi, and the top of p.~5 at 200\,dpi.
+
+\paragraph{Inputs.}
+\begin{itemize}[leftmargin=2.4em,itemsep=2pt]
+\item[(In1)] \tP\ The Lagrangian \eqA{3} $=$ \eqB{3} $=$ \eqC{1}:
+\begin{equation}
+\mathcal L=-\tfrac12\partial_\mu\phi\,\partial_\nu\phi\,g^{\mu\nu}\sqrt{-g}
+-\tfrac{D-2}{8(D-1)}\phi^2R\sqrt{-g}+\tfrac{1}{16\pi G}\big(R-(D-2)\Lambda\big)\sqrt{-g},
+\qquad \Lambda=(D-1)H^2 .
+\label{eq:t01-L}
+\end{equation}
+We write the conformal coupling as $-\tfrac12\xi\phi^2R\sqrt{-g}$ with
+$\xi\equiv\tfrac{D-2}{4(D-1)}$ ($\xi\to\tfrac16$ at $D=4$).
+\item[(In2)] \tP\ The background \eqA{4}, \eqA{5}, \eqA{31}: $\hat g_{\mu\nu}=a^2\eta_{\mu\nu}$, $a=-1/(H\eta)$,
+$\partial_0a=Ha^2$, and $\hat R=D(D-1)H^2$. The value of $\hat R$ is re-derived below.
+\item[(In3)] \tP\ \eqA{6}: $g_{\mu\nu}=a^2(\eta_{\mu\nu}+\kappa h_{\mu\nu})$, $\kappa^2=16\pi G$.
+\item[(In4)] \tP\ \eqA{7} $=$ \eqB{7}: $g_{\mu\nu}=\Omega^2\tOneg_{\mu\nu}$, $\phi=\Omega^{(2-D)/2}\tOnep$.
+\eqC{7} states the inverse: $\tOneg_{\mu\nu}=\Omega^{-2}g_{\mu\nu}$, $\tOnep=\Omega^{(D-2)/2}\phi$.
+\item[(In5)] \tA\ Standard $D$-dimensional geometry with the MTW sign conventions:
+$\Gamma^\rho_{\mu\nu}=g^{\rho\sigma}\Gamma_{\sigma\mu\nu}$,
+$\Gamma_{\sigma\mu\nu}=\tfrac12(\partial_\mu g_{\sigma\nu}+\partial_\nu g_{\sigma\mu}-\partial_\sigma g_{\mu\nu})$,
+$R_{\mu\nu}=\partial_\rho\Gamma^\rho_{\mu\nu}-\partial_\nu\Gamma^\rho_{\rho\mu}
++\Gamma^\rho_{\rho\lambda}\Gamma^\lambda_{\mu\nu}-\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\rho\mu}$, $R=g^{\mu\nu}R_{\mu\nu}$.
+We also use the Weyl transformation of $R$ (Wald, Appendix~D) and Jacobi's formula
+$\Gamma^\rho_{\rho\mu}=\partial_\mu\ln\sqrt{-g}$. These are checked by code (Sec.~\ref{sec:t01-code}).
+\item[(In6)] \tP\ (prior audit, verified) \KW{} (I.4)--(I.6), which prior Ch.~1 Task~1 re-derived exactly for
+general $D$. There the scale factor enters only through the overall factors $a^{-2}$, $a^D$ and $a^{D-2}$,
+and $\tOneg=\eta+\kappa h$ is the \KW{} metric at $a=1$. So (I.4)--(I.6) hold with $a\to1$.
+\item[(In7)] \tP\ (prior audit, verified) The definition-sign machinery of prior Ch.~2 Task~3. This is the
+\KW{} (I.168) form of the effective equation, together with $\Gamma[\Phi]=S[\Phi]-\tfrac12\iint\Phi M^2\Phi+\dots$
+and $-iM^2=\delta^2(i\Gamma_1)/\delta\Phi\delta\Phi$, and Lemma~A for the second variation of
+derivative couplings.
+\end{itemize}
+\emph{Not used:} the printed brackets of \eqA{12}, \eqA{15}, \eqB{15}; the printed $\tOnek$
+prefactors; any output of another task.
+
+\paragraph{Scope and conventions.}
+The signature is $(-,+,\dots,+)$. Indices of $h_{\mu\nu}$ are moved with $\eta$, and $h\equiv\eta^{\mu\nu}h_{\mu\nu}$,
+$\partial^2\equiv\eta^{\mu\nu}\partial_\mu\partial_\nu$. $D$ is general throughout. Every expansion is
+\emph{pointwise}: there is no integration by parts, because the $\order{\kappa^2}$ bracket of \eqA{15} multiplies
+$\tOnep^{\,2}$. No propagator and no loop integral is evaluated in this task.
+
+\subsection{Sequential pass: status of the inputs}
+\label{sec:t01-seq}
+
+\begin{notebox}[Corrections ledger and corrected inputs]
+T01 is layer L0 of the propagation plan, so no earlier task feeds it. The corrections ledger handed to T01 is empty,
+and there are no corrected outputs of earlier tasks. Hence:
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item Every input (In1)--(In7) is used exactly as printed, or as verified in the prior \KW{} audit.
+  No input variant is needed (\texttt{printed\_inputs.LEDGER\_IN = []}).
+\item No discrepancy below can be inherited: every error found in this chapter is a \emph{new} error of the step
+  that owns the printed target (Sec.~\ref{sec:t01-errors}).
+\item The derived values in Sec.~\ref{sec:t01-der} are therefore final. They are collected, in the form later tasks
+  must use, in Sec.~\ref{sec:t01-outputs}.
+\end{itemize}
+This pass re-checks the first draft adversarially, assuming an error at every step until it was checked.
+The printed equations were read again from renders, and every step of Sec.~\ref{sec:t01-der} was redone by hand:
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item the Weyl identity, including $V^\mu$ and the uniqueness of $\xi$;
+\item the five curvature pieces (i)--(v), the nine products in (iv), and the coefficient table;
+\item the cubic and quartic Weyl-mode reductions;
+\item the cumulant derivation of \eqA{13}, \eqA{14};
+\item the kernel map, the tree identity and the cosmic-time operators.
+\end{itemize}
+A new script, \texttt{check\_seq\_T01.py} (check (8) of Sec.~\ref{sec:t01-code}), repeats every result that later tasks
+consume. Its code is independent of the earlier scripts.
+\textbf{Outcome:} no first-draft verdict changes.
+\end{notebox}
+
+% ---------------------------------------------------------------------
+\subsection{Derivation}
+\label{sec:t01-der}
+
+\subsubsection{(a) The Weyl rescaling and the Weyl identity with its total derivative}
+\label{sec:t01-weyl}
+
+Let $\omega\equiv\ln\Omega$ and $s\equiv\tfrac{2-D}{2}$, so that $\phi=\Omega^s\tOnep$. For
+$g_{\mu\nu}=\Omega^2\tOneg_{\mu\nu}$ one has exactly \tA
+\begin{equation}
+g^{\mu\nu}=\Omega^{-2}\tOneg^{\mu\nu},\qquad \sqrt{-g}=\Omega^D\tOnesg,\qquad
+R=\Omega^{-2}\Big[\tOneR-2(D-1)\tilde\Box\omega-(D-2)(D-1)\tOneg^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega\Big],
+\label{eq:t01-weylR}
+\end{equation}
+with $\tilde\Box\omega=(\tOnesg)^{-1}\partial_\mu(\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\omega)$. This is Wald's (D.9)
+with the roles of the two metrics exchanged. It is checked by code for conformally flat and for generic
+metrics.
+
+\paragraph{Check on the background.} Take $\tOneg=\eta$ and $\Omega=a$. Then $\partial_0\omega=Ha$,
+$\partial_0(Ha)=H^2a^2$, $\tilde\Box\omega=-\partial_0^2\omega=-H^2a^2$ and
+$\eta^{\mu\nu}\partial_\mu\omega\partial_\nu\omega=-H^2a^2$. So \eqref{eq:t01-weylR} gives
+$R=a^{-2}[2(D-1)+(D-2)(D-1)]H^2a^2=D(D-1)H^2$, in agreement with \eqA{31}. \tD
+
+\paragraph{Kinetic term.} \tD\ We have $\partial_\mu\phi=\Omega^s(\partial_\mu\tOnep+s\tOnep\,\partial_\mu\omega)$.
+The overall power of $\Omega$ is $\Omega^{2s}\Omega^{-2}\Omega^{D}=\Omega^{0}$. Hence
+\begin{equation}
+-\tfrac12\partial_\mu\phi\,\partial_\nu\phi\,g^{\mu\nu}\sqrt{-g}
+=-\tfrac12\tOnesg\,\tOneg^{\mu\nu}\partial_\mu\tOnep\,\partial_\nu\tOnep
+-s\,\tOnesg\,\tOnep\,\tOneg^{\mu\nu}\partial_\mu\tOnep\,\partial_\nu\omega
+-\tfrac12s^2\,\tOnesg\,\tOnep^{\,2}\,\tOneg^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega .
+\label{eq:t01-kinw}
+\end{equation}
+
+\paragraph{Conformal term.} \tD\ Here $\phi^2R\sqrt{-g}=\Omega^{2s+D-2}\tOnep^{\,2}\tOnesg[\dots]$,
+and again the power of $\Omega$ is $\Omega^0$. With \eqref{eq:t01-weylR} and
+$\tOnesg\,\tilde\Box\omega=\partial_\mu(\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\omega)$:
+\begin{equation}
+-\tfrac{\xi}{2}\phi^2R\sqrt{-g}=-\tfrac{\xi}{2}\tOnep^{\,2}\tOneR\,\tOnesg
++\xi(D-1)\,\tOnep^{\,2}\,\partial_\mu\big(\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\omega\big)
++\tfrac{\xi}{2}(D-2)(D-1)\,\tOnesg\,\tOnep^{\,2}\,\tOneg^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega .
+\label{eq:t01-ccw}
+\end{equation}
+
+\paragraph{Sum.} \tD\ Insert $\xi(D-1)=\tfrac{D-2}{4}$, $\tfrac\xi2(D-2)(D-1)=\tfrac{(D-2)^2}{8}$, $-s=\tfrac{D-2}{2}$ and
+$-\tfrac12s^2=-\tfrac{(D-2)^2}{8}$. The $(\partial\omega)^2$ terms of \eqref{eq:t01-kinw} and
+\eqref{eq:t01-ccw} cancel. The two remaining terms combine into a single divergence:
+\begin{equation*}
+\tfrac{D-2}{4}\Big[\tOnesg\,\tOneg^{\mu\nu}\partial_\mu(\tOnep^{\,2})\,\partial_\nu\omega
++\tOnep^{\,2}\,\partial_\mu\big(\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\omega\big)\Big]
+=\partial_\mu\Big[\tfrac{D-2}{4}\,\tOnep^{\,2}\,\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\omega\Big].
+\end{equation*}
+Therefore, with $\mathcal L_{\rm Mat}(\phi,g)\equiv-\tfrac12\partial_\mu\phi\partial_\nu\phi g^{\mu\nu}\sqrt{-g}
+-\tfrac{D-2}{8(D-1)}\phi^2R\sqrt{-g}$,
+\begin{equation*}
+\boxed{\;\mathcal L_{\rm Mat}(\phi,g)=\mathcal L_{\rm Mat}(\tOnep,\tOneg)+\partial_\mu V^\mu,\qquad
+V^\mu=\tfrac{D-2}{4}\,\tOnep^{\,2}\,\tOnesg\,\tOneg^{\mu\nu}\,\partial_\nu\ln\Omega\;}
+\tag{A.8$'$, C.6$'$}
+\end{equation*}
+For $\Omega=a$ we have $\partial_\nu\ln a=Ha\,\delta^0_\nu$, so
+$V^\mu=\tfrac{D-2}{4}Ha\,\tOnep^{\,2}\tOnesg\,\tOneg^{\mu0}$. At $\kappa=0$ this is
+$V^0=-\tfrac{D-2}{4}Ha\tOnep^{\,2}$.
+
+\paragraph{Uniqueness of $\xi$.} \tD\ Repeat the calculation with a general coefficient $c_\xi$ of $\phi^2R\sqrt{-g}$ and
+$c_K=-\tfrac12$ (with $s$ fixed by $D-2+2s=0$). Two obstructions remain: the coefficient
+$2c_Ks+4c_\xi(D-1)$ of $\tOnesg\,\tOnep\,\partial\tOnep\cdot\partial\omega$, and the coefficient
+$c_Ks^2-c_\xi(D-2)(D-1)$ of $\tOnesg\,\tOnep^{\,2}(\partial\omega)^2$. Both vanish if and only if
+$c_\xi=-\frac{D-2}{8(D-1)}$, the value in \eqref{eq:t01-L}. The identity therefore tests the coupling of (In1).
+
+\paragraph{Comparison.} \eqA{8} $=$ \eqB{8} and \eqC{6} state
+$\mathcal L_{\rm Mat}(\phi,g)=\mathcal L_{\rm Mat}(\tOnep,\tOneg)$ with no total derivative. As an identity between
+actions this is correct up to the boundary term $\oint V^\mu$. The bulk vertices, and hence the Feynman rules, are
+unaffected. \textbf{Verdict: confirmed} (up to the omitted total derivative).
+The definitions \eqA{7} $=$ \eqB{7} and \eqC{7} agree. With $\Omega=a$, \eqA{6} gives
+$\tOneg_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}$, which is \eqA{9} $=$ \eqB{9} $=$ \eqC{8}. \eqA{16} $=$ \eqB{16} repeats
+this and drops the tildes (notation). All are confirmed.
+
+% ---------------------------------------------------------------------
+\subsubsection{(b) Inverse metric and volume element}
+\label{sec:t01-inv}
+
+By (In6) with $a\to1$, \tD
+\begin{equation*}
+\tOneg^{\mu\nu}=\eta^{\mu\nu}-\kappa h^{\mu\nu}+\kappa^2h^\mu{}_\rho h^{\rho\nu}+\order{\kappa^3},
+\tag{A.10}
+\end{equation*}
+\begin{equation*}
+\tOnesg=1+\tfrac12\kappa h+\tfrac18\kappa^2h^2-\tfrac14\kappa^2h^{\rho\sigma}h_{\rho\sigma}+\order{\kappa^3}.
+\tag{A.11}
+\end{equation*}
+These agree term by term with the printed \eqA{10}, \eqA{11} $=$ \eqB{10}, \eqB{11}. \textbf{Verdict: confirmed.}
+Only the $\order{\kappa}$ term $\tfrac12\kappa h$ of \eqA{11} enters $\tOnesg\,\tOneR$ at $\order{\kappa^2}$, since
+$\tOneR=\order{\kappa}$.
+
+% ---------------------------------------------------------------------
+\subsubsection{(c) The Ricci scalar \texorpdfstring{$\tOneR$}{R~} and \texorpdfstring{$\tOnesg\,\tOneR$}{sqrt(-g~)R~} to \texorpdfstring{$\order{\kappa^2}$}{O(kappa2)}, pointwise}
+\label{sec:t01-ricci}
+
+\paragraph{Basis.} Every full contraction of $h\,\partial\partial h$ or $\partial h\,\partial h$ with $\eta$ is one of
+\begin{equation}
+\begin{aligned}
+\tOneS1&=h^{\mu\nu}\partial_\mu\partial^\lambda h_{\lambda\nu}, &
+\tOneS2&=h^{\mu\nu}\partial^2h_{\mu\nu}, &
+\tOneS3&=h^{\mu\nu}\partial_\mu\partial_\nu h, &
+\tOneS4&=\partial_\lambda h_{\mu\nu}\partial^\lambda h^{\mu\nu}, &
+\tOneS5&=\partial_\mu h^{\mu\nu}\partial_\nu h,\\
+\tOneS6&=\partial_\mu h^{\mu\nu}\partial^\lambda h_{\lambda\nu}, &
+\tOneS7&=\partial_\lambda h_{\mu\nu}\partial^\mu h^{\lambda\nu}, &
+\tOneS8&=\partial_\mu h\,\partial^\mu h, &
+\tOneS9&=h\,\partial^2h, &
+\tOneS{10}&=h\,\partial_\mu\partial_\nu h^{\mu\nu}.
+\end{aligned}
+\label{eq:t01-basis}
+\end{equation}
+These are five of each type. Enumerating the pairings of the six indices of $h_{\alpha\beta}\partial_\gamma\partial_\delta h_{\epsilon\zeta}$
+and of $\partial_\alpha h_{\beta\gamma}\partial_\delta h_{\epsilon\zeta}$ gives no others.
+The code fit of Sec.~\ref{sec:t01-code} confirms that they are linearly independent (rank 10).
+We also use the linear structure $\tOneRone\equiv\partial_\mu\partial_\nu h^{\mu\nu}-\partial^2h$.
+
+\paragraph{Christoffel symbols.} \tD\ Since $\tOneg_{\mu\nu}$ is linear in $\kappa$, the lowered symbol is exact:
+\begin{equation}
+\tilde\Gamma_{\sigma\mu\nu}=\kappa\,\gamma_{\sigma\mu\nu},\qquad
+\gamma_{\sigma\mu\nu}\equiv\tfrac12\big(\partial_\mu h_{\sigma\nu}+\partial_\nu h_{\sigma\mu}-\partial_\sigma h_{\mu\nu}\big),
+\label{eq:t01-gam}
+\end{equation}
+and with \eqA{10},
+$\tilde\Gamma^\rho_{\mu\nu}=\kappa\gamma^\rho{}_{\mu\nu}-\kappa^2h^{\rho\sigma}\gamma_{\sigma\mu\nu}+\order{\kappa^3}$,
+where $\gamma^\rho{}_{\mu\nu}=\eta^{\rho\sigma}\gamma_{\sigma\mu\nu}$. The contractions we need are
+\begin{equation}
+\eta^{\mu\nu}\gamma_{\sigma\mu\nu}=\partial^\nu h_{\sigma\nu}-\tfrac12\partial_\sigma h,\qquad
+\gamma^\rho{}_{\rho\mu}=\tfrac12\partial_\mu h,\qquad
+h^{\rho\sigma}\gamma_{\sigma\rho\mu}=\tfrac12h^{\rho\sigma}\partial_\mu h_{\rho\sigma}.
+\label{eq:t01-contr}
+\end{equation}
+In the last one, the first and third terms of $\gamma_{\sigma\rho\mu}$ cancel against each other because $h^{\rho\sigma}$ is symmetric.
+So $\tilde\Gamma^\rho_{\rho\mu}=\tfrac12\kappa\partial_\mu h-\tfrac12\kappa^2h^{\rho\sigma}\partial_\mu h_{\rho\sigma}+\order{\kappa^3}$.
+This agrees with $\partial_\mu\ln\tOnesg$ from \eqA{11}: $\ln\tOnesg=\tfrac12\kappa h-\tfrac14\kappa^2h^{\rho\sigma}h_{\rho\sigma}+\order{\kappa^3}$.
+
+\paragraph{First order.} \tD
+$R^{(1)}_{\mu\nu}=\partial_\rho\gamma^\rho{}_{\mu\nu}-\tfrac12\partial_\mu\partial_\nu h
+=\tfrac12\big(\partial_\mu\partial^\rho h_{\rho\nu}+\partial_\nu\partial^\rho h_{\rho\mu}-\partial^2h_{\mu\nu}-\partial_\mu\partial_\nu h\big)$,
+and
+\begin{equation}
+\tOneRone=\eta^{\mu\nu}R^{(1)}_{\mu\nu}=\partial_\mu\partial_\nu h^{\mu\nu}-\partial^2h
+=-h^{,\mu}{}_\mu+h^{\mu\nu}{}_{,\mu\nu}.
+\label{eq:t01-R1}
+\end{equation}
+
+\paragraph{Second order.} \tD\ From the definition of $R_{\mu\nu}$ and the expansions above,
+\begin{equation}
+R^{(2)}_{\mu\nu}=-\partial_\rho\big(h^{\rho\sigma}\gamma_{\sigma\mu\nu}\big)
++\tfrac12\partial_\nu\big(h^{\rho\sigma}\partial_\mu h_{\rho\sigma}\big)
++\tfrac12\partial_\lambda h\,\gamma^\lambda{}_{\mu\nu}
+-\gamma^\rho{}_{\nu\lambda}\gamma^\lambda{}_{\rho\mu}.
+\label{eq:t01-Ric2}
+\end{equation}
+Since $\tilde g^{\mu\nu}=\eta^{\mu\nu}-\kappa h^{\mu\nu}+\dots$,
+\begin{equation}
+\tOneR=\kappa\,\tOneRone+\kappa^2\,\tOneRtwo+\order{\kappa^3},\qquad
+\tOneRtwo=\underbrace{\eta^{\mu\nu}R^{(2)}_{\mu\nu}}_{\rm (i)+(ii)+(iii)+(iv)}\;\underbrace{-\,h^{\mu\nu}R^{(1)}_{\mu\nu}}_{\rm (v)} .
+\label{eq:t01-R2def}
+\end{equation}
+The five pieces, with \eqref{eq:t01-contr}, are:
+\begin{align*}
+{\rm (i)}\;&-\partial_\rho\big[h^{\rho\sigma}(\partial^\nu h_{\sigma\nu}-\tfrac12\partial_\sigma h)\big]
+=-\tOneS6-\tOneS1+\tfrac12\tOneS5+\tfrac12\tOneS3,\\
+{\rm (ii)}\;&\tfrac12\partial^\mu\big(h^{\rho\sigma}\partial_\mu h_{\rho\sigma}\big)=\tfrac12\tOneS4+\tfrac12\tOneS2,\\
+{\rm (iii)}\;&\tfrac12\partial_\lambda h\,\big(\partial_\nu h^{\lambda\nu}-\tfrac12\partial^\lambda h\big)=\tfrac12\tOneS5-\tfrac14\tOneS8,\\
+{\rm (iv)}\;&-\gamma_{\rho\nu\lambda}\gamma^{\lambda\rho\nu}=-\tfrac14\big(2\tOneS7-\tOneS4\big),\\
+{\rm (v)}\;&-\tfrac12h^{\mu\nu}\big(\partial_\mu\partial^\rho h_{\rho\nu}+\partial_\nu\partial^\rho h_{\rho\mu}-\partial^2h_{\mu\nu}-\partial_\mu\partial_\nu h\big)
+=-\tOneS1+\tfrac12\tOneS2+\tfrac12\tOneS3 .
+\end{align*}
+In (iv) write $A_{\rho\nu\lambda}\equiv\partial_\rho h_{\nu\lambda}$. Then $\gamma_{\rho\nu\lambda}=\tfrac12(A_{\nu\rho\lambda}+A_{\lambda\rho\nu}-A_{\rho\nu\lambda})$
+and $\gamma_{\lambda\rho\nu}=\tfrac12(A_{\rho\lambda\nu}+A_{\nu\lambda\rho}-A_{\lambda\rho\nu})$. Of the nine products, six are of the type
+$\pm\tOneS7$ ($+,-,+,+,-,+$) and three of the type $\pm\tOneS4$ ($+,-,-$), so the sum is $\tfrac14(2\tOneS7-\tOneS4)$.
+
+\begin{center}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+ & $\tOneS1$ & $\tOneS2$ & $\tOneS3$ & $\tOneS4$ & $\tOneS5$ & $\tOneS6$ & $\tOneS7$ & $\tOneS8$ & $\tOneS9$ & $\tOneS{10}$\\
+\midrule
+(i)   & $-1$ & & $\frac12$ & & $\frac12$ & $-1$ & & & & \\
+(ii)  & & $\frac12$ & & $\frac12$ & & & & & & \\
+(iii) & & & & & $\frac12$ & & & $-\frac14$ & & \\
+(iv)  & & & & $\frac14$ & & & $-\frac12$ & & & \\
+(v)   & $-1$ & $\frac12$ & $\frac12$ & & & & & & & \\
+\midrule
+$\tOneRtwo$ & $-2$ & $1$ & $1$ & $\frac34$ & $1$ & $-1$ & $-\frac12$ & $-\frac14$ & $0$ & $0$\\
+$\tfrac12h\,\tOneRone$ & & & & & & & & & $-\frac12$ & $\frac12$\\
+$(\tOnesg\,\tOneR)^{(2)}$ & $-2$ & $1$ & $1$ & $\frac34$ & $1$ & $-1$ & $-\frac12$ & $-\frac14$ & $-\frac12$ & $\frac12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Hence, pointwise and for every $D$, \tD
+\begin{equation}
+\boxed{\;\tOneR=\kappa\,\tOneRone+\kappa^2\Big(-2\tOneS1+\tOneS2+\tOneS3+\tfrac34\tOneS4+\tOneS5-\tOneS6-\tfrac12\tOneS7-\tfrac14\tOneS8\Big)+\order{\kappa^3}\;}
+\label{eq:t01-Rtilde}
+\end{equation}
+Multiplying by \eqA{11}, only $\tfrac12\kappa h\times\kappa\tOneRone$ adds at $\order{\kappa^2}$, and
+$h\,\tOneRone=\tOneS{10}-\tOneS9$:
+\begin{equation*}
+\boxed{\;\tOnesg\,\tOneR=\kappa\,\tOneRone+\kappa^2\Big(-2\tOneS1+\tOneS2+\tOneS3+\tfrac34\tOneS4+\tOneS5-\tOneS6
+-\tfrac12\tOneS7-\tfrac14\tOneS8-\tfrac12\tOneS9+\tfrac12\tOneS{10}\Big)+\order{\kappa^3}\;}
+\tag{A.12$'$}
+\end{equation*}
+
+\paragraph{Integrated cross-check (by hand).} Integrate by parts:
+$\tOneS1\cong-\tOneS6$, $\tOneS2\cong-\tOneS4$, $\tOneS3\cong-\tOneS5$, $\tOneS9\cong-\tOneS8$,
+$\tOneS{10}\cong-\tOneS5$, $\tOneS7\cong\tOneS6$. Then $\int(\tOnesg\tOneR)^{(2)}\cong\int\big[-\tfrac14\tOneS4+\tfrac12\tOneS6
+-\tfrac12\tOneS5+\tfrac14\tOneS8\big]$. This is the massless Fierz--Pauli Lagrangian with the correct sign for
+$\tfrac1{16\pi G}\sqrt{-g}R$ and $\kappa^2=16\pi G$. The check confirms the overall normalization only. It is not
+pointwise, and it cannot see the $\tOneS9$, $\tOneS{10}$ difference discussed below.
+
+\paragraph{Comparison with \eqA{12} $=$ \eqB{12}.} \tP\ \PA{} prints (p.~3; \PB{} p.~3 is identical):
+\begin{multline*}
+\tOneR=\kappa\big(-h^{,\mu}{}_\mu+h^{\mu\nu}{}_{,\mu\nu}\big)
++\kappa^2\Big(-2h^{\mu\nu}h_{\lambda\nu,\mu}{}^{\lambda}+h^{\mu\nu}h_{\mu\nu,\lambda}{}^{\lambda}+h^{\mu\nu}h_{,\mu\nu}\\
++\tfrac34h^{\mu\nu}{}_{,\lambda}h_{\mu\nu}{}^{,\lambda}+h^{\mu\nu}{}_{,\mu}h_{,\nu}
+-h^{\mu\nu}{}_{,\mu}h_{\lambda\nu}{}^{,\lambda}-\tfrac12h^{\mu\nu}{}_{,\lambda}h^{\lambda}{}_{\nu,\mu}\\
+-\tfrac14h_{,\mu}h^{,\mu}-\tfrac12hh^{,\mu}{}_\mu+\tfrac12hh^{\mu\nu}{}_{,\mu\nu}\Big)+\order{\kappa^3}.
+\end{multline*}
+Term by term, the printed structures are $\tOneS1,\dots,\tOneS{10}$ in this order, with coefficients
+\begin{equation*}
+(-2,\;1,\;1,\;\tfrac34,\;1,\;-1,\;-\tfrac12,\;-\tfrac14,\;-\tfrac12,\;\tfrac12).
+\end{equation*}
+For $\tOneS7$ this uses
+$\partial_\lambda h^{\mu\nu}\partial_\mu h^\lambda{}_\nu=\tOneS7$: the derivative index of each factor is an index of the other.
+The linear part equals $\tOneRone$. The printed bracket is therefore \emph{exactly} $(\tOnesg\tOneR)^{(2)}$ of (A.12$'$).
+As an expansion of $\tOneR$ it is wrong by $+\tfrac12h\tOneRone=\tfrac12(\tOneS{10}-\tOneS9)$.
+This difference is not a total derivative. At $h_{\mu\nu}=\sigma\eta_{\mu\nu}$, for example, it equals
+$\tfrac12D(1-D)\sigma\partial^2\sigma\cong\tfrac12D(D-1)(\partial\sigma)^2$.
+
+\begin{discbox}[Finding T01-1: \eqA{12} $=$ \eqB{12} is labelled $\tOneR$ but is $\tOnesg\,\tOneR$]
+The printed bracket contains the cross term $\tfrac12h\,\tOneRone$ of $\tOnesg$ with the linear part of $\tOneR$.
+Its last two terms $-\tfrac12hh^{,\mu}{}_\mu+\tfrac12hh^{\mu\nu}{}_{,\mu\nu}$ do not belong to $\tOneR$.
+The correct $\tOneR$ is \eqref{eq:t01-Rtilde}, with eight terms. \PA{} and \PB{} then reuse the same
+bracket as the expansion of $\tOnep^{\,2}\tOneR\tOnesg$ in \eqA{15} $=$ \eqB{15}, which is the correct use.
+Had the printed bracket been taken literally as $\tOneR$ and multiplied by $\tOnesg$, the coefficients of
+$\tOneS9$, $\tOneS{10}$ in \eqA{15} would be $-1$, $+1$. The printed $-\tfrac12$, $+\tfrac12$ show that this did not happen.
+\textbf{Classification: typo} (a wrong label, which does not propagate).
+\end{discbox}
+
+\paragraph{The conformal-coupling Lagrangian \eqA{15} $=$ \eqB{15}.} \tD\ With (In1) and (A.12$'$):
+\begin{equation*}
+\begin{split}
+\mathcal L_{\rm CC}\equiv-\tfrac{D-2}{8(D-1)}\tOnep^{\,2}\tOneR\tOnesg
+={}&-\tfrac{D-2}{8(D-1)}\,\kappa\,\tOnep^{\,2}\big(-h^{,\mu}{}_\mu+h^{\mu\nu}{}_{,\mu\nu}\big)\\
+&-\tfrac{D-2}{8(D-1)}\,\kappa^2\tOnep^{\,2}\Big(-2\tOneS1+\tOneS2+\tOneS3+\tfrac34\tOneS4+\tOneS5-\tOneS6\\
+&\hspace{9.5em}-\tfrac12\tOneS7-\tfrac14\tOneS8-\tfrac12\tOneS9+\tfrac12\tOneS{10}\Big)+\order{\kappa^3}.
+\end{split}
+\tag{A.15}
+\end{equation*}
+This agrees with the printed \eqA{15} $=$ \eqB{15} in the prefactor, the linear term and all ten $\order{\kappa^2}$
+coefficients. \textbf{Verdict: confirmed.}
+
+% ---------------------------------------------------------------------
+\subsubsection{(d) The cubic and quartic vertices}
+\label{sec:t01-vert}
+
+\paragraph{Conformal cubic vertex.} \tD\ The $\order{\kappa}$ part of (A.15) is
+\begin{equation*}
+\mathcal L_{\rm 3pt}=-\tfrac{D-2}{8(D-1)}\kappa\,\phi^2\big(-h^{,\mu}{}_\mu+h^{\mu\nu}{}_{,\mu\nu}\big)
+=-\tOnek\,\phi^2\big(-h^{,\mu}{}_\mu+h^{\mu\nu}{}_{,\mu\nu}\big),\qquad \tOnek\equiv\tfrac{D-2}{8(D-1)}\kappa ,
+\tag{A.22, B.19}
+\end{equation*}
+in the notation of \eqA{16} ($\phi\equiv\tOnep$). We have $\tOnek=\kappa/12$ at $D=4$.
+This is identical to the printed \eqA{22} $=$ \eqB{19}, and to the definitions of $\tOnek$ after \eqA{19} and after \eqB{19}.
+\textbf{Verdict: confirmed.}
+
+\paragraph{Kinetic term and kinetic cubic vertex.} \tD\ By (In6) with $a^{D-2}\to1$,
+\begin{equation*}
+\begin{split}
+\mathcal L_{\rm K}\equiv-\tfrac12\partial_\mu\tOnep\,\partial_\nu\tOnep\,\tOneg^{\mu\nu}\tOnesg
+={}&-\tfrac12\partial_\mu\tOnep\,\partial_\nu\tOnep\Big\{\eta^{\mu\nu}+\kappa\big(\tfrac12\eta^{\mu\nu}h-h^{\mu\nu}\big)\\
+&+\kappa^2\big(\tfrac18\eta^{\mu\nu}h^2-\tfrac14\eta^{\mu\nu}h^{\rho\sigma}h_{\rho\sigma}-\tfrac12hh^{\mu\nu}+h^{\mu\rho}h_\rho{}^\nu\big)+\order{\kappa^3}\Big\},
+\end{split}
+\tag{B.14}
+\end{equation*}
+and its $\order{\kappa}$ part is
+\begin{equation*}
+\mathcal L_{\rm K3pt}=-\tfrac12\kappa\,\partial_\mu\phi\,\partial_\nu\phi\big(-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h\big).
+\tag{A.28, B.21}
+\end{equation*}
+Both agree with the printed equations. The coupling of the kinetic cubic vertex is $\kappa$, not $\tOnek$.
+(The use of $\tOnek$ in \eqB{26}--\eqB{27} belongs to task T18.) \textbf{Verdict: confirmed} for \eqB{14} and \eqA{28} $=$ \eqB{21}.
+The \KW{} misprints of the corresponding Feynman rules are not inherited. The sign of the (I.7) left-hand side (C3) is printed
+correctly here, since $\mathcal L_{\rm K3pt}=+\tfrac12\kappa h^{\mu\nu}\partial_\mu\phi\partial_\nu\phi-\tfrac14\kappa h(\partial\phi)^2$.
+The quartic kinetic term \eqB{14} has the correct $-\tfrac14\eta^{\mu\nu}h^{\rho\sigma}h_{\rho\sigma}$, which underlies
+the \KW{} Table~II $U_2$ issue (C5); its use in \eqB{17} belongs to task T13. The left-hand side of \eqB{14} carries both scalar fields,
+so (C2) is not inherited either.
+
+\paragraph{Weyl-mode test of the relative normalization.} \tD\ For $h_{\mu\nu}=\sigma\eta_{\mu\nu}$ the rescaled metric
+$\tOneg=(1+\kappa\sigma)\eta$ is conformally flat. Apply (A.8$'$) to $\tOneg=\hat\Omega^2\eta$ with $\hat\Omega=(1+\kappa\sigma)^{1/2}$:
+\begin{equation}
+\mathcal L_{\rm Mat}\big(\tOnep,(1+\kappa\sigma)\eta\big)\cong-\tfrac12\partial_\mu\hat\phi\,\partial^\mu\hat\phi,\qquad
+\hat\phi\equiv(1+\kappa\sigma)^{\frac{D-2}{4}}\tOnep ,
+\label{eq:t01-weylmode}
+\end{equation}
+where $\cong$ means equality up to a total derivative.
+\emph{Cubic order.} The right-hand side gives $-\tfrac{D-2}{4}\kappa\,\partial\tOnep\cdot\partial(\sigma\tOnep)\cong c\,\sigma\tOnep\partial^2\tOnep$
+with $c=\tfrac{D-2}{4}\kappa$. On the left, $h=D\sigma$ and $\partial_\mu\partial_\nu h^{\mu\nu}=\partial^2\sigma$, so (A.22) gives
+$\tOnek(D-1)\tOnep^{\,2}\partial^2\sigma=\tfrac{D-2}{8}\kappa\tOnep^{\,2}\partial^2\sigma$ and (A.28) gives
+$-\tfrac{D-2}{4}\kappa\,\sigma(\partial\tOnep)^2$. With $\tOnep^{\,2}\partial^2\sigma\cong2\sigma\tOnep\partial^2\tOnep+2\sigma(\partial\tOnep)^2$
+the sum is $\cong\tfrac{D-2}{4}\kappa\,\sigma\tOnep\partial^2\tOnep$. This agrees with the right-hand side. The factor $(D-1)$
+inside $\tOnek$ is what cancels the trace factor $(1-D)$. This tests $\xi$, $\tOnek$ and the relative sign of the two vertices:
+reversing either sign leaves an uncancelled $\sigma(\partial\tOnep)^2$.
+\emph{Quartic order.} At $h=\sigma\eta$, the $\order{\kappa^2}$ bracket of (B.14) becomes $\tfrac18(D-2)(D-4)\sigma^2\eta^{\mu\nu}$.
+The bracket of (A.15) becomes $-\tfrac12(D-1)(D-4)\sigma\partial^2\sigma-\tfrac14(D-1)(D-6)(\partial\sigma)^2$, which is also the
+$\order{\kappa^2}$ term of $\sqrt{-g}R$ obtained directly from \eqref{eq:t01-weylR}.
+Reduce modulo total derivatives to the basis $P=\sigma^2(\partial\tOnep)^2$, $Q=\tOnep^{\,2}(\partial\sigma)^2$, $X=\sigma\tOnep\,\partial\sigma\cdot\partial\tOnep$,
+using $\tOnep^{\,2}\sigma\partial^2\sigma\cong-Q-2X$. The two quartic vertices then give
+$-\tfrac{(D-2)(D-4)}{16}P-\tfrac{(D-2)(D-4)}{8}X-\tfrac{(D-2)^2}{32}Q$.
+This equals the $\order{\kappa^2}$ part of \eqref{eq:t01-weylmode}, $-\tfrac12[p(2p-1)P+2p(2p-1)X+p^2Q]$ with $p=\tfrac{D-2}{4}$.
+The quartic vertices of \PB{} and \PA{} are therefore mutually normalized as Weyl invariance requires, at every $D$.
+This test probes only the trace sector of the ten coefficients. The full set is fixed by (A.12$'$) and by code check (1).
+
+% ---------------------------------------------------------------------
+\subsubsection{(e) The 1PI effective action, the diagram definitions and the definition sign}
+\label{sec:t01-defs}
+
+\paragraph{Definition (derived item (c)).} \tA\ We use the convention (In7) for the rescaled field.
+Here $\tilde S=\int d^Dx\,\tilde{\mathcal L}$, and $\delta/\delta\tOnep(x)$ refers to the coordinate measure $d^Dx$:
+\begin{equation}
+\tOneG[\tOnep]=\tilde S[\tOnep]-\tfrac12\int d^Dx\!\int d^Dx'\,\tOnep(x)\,\tOneM(x;x')\,\tOnep(x')+\order{\tOnep^{\,3}},
+\qquad
+\boxed{\;-i\tOneM(x;x')\equiv\frac{\delta^2\,(i\tOneG_1)}{\delta\tOnep(x)\,\delta\tOnep(x')}\;}
+\label{eq:t01-defsign}
+\end{equation}
+where $\tOneG_1=\tOneG-\tilde S$. Then $\delta\tOneG/\delta\tOnep(x)=\delta\tilde S/\delta\tOnep(x)-\int d^Dx'\tOneM(x;x')\tOnep(x')$,
+so $\tOneM$ enters the effective equation like $+m^2$. This is the sign of \eqA{2}, \eqB{1}, \eqC{9} and \KW{} (I.168).
+
+\paragraph{One loop at $\order{\kappa^2}$.} \tD\ Start from $e^{i\tOneG[\tOnep]}=\int[dh][d\varphi]_{\rm 1PI}\,e^{i\tilde S[\tOnep+\varphi,h]+iS_{\rm grav}[h]}$.
+Split $\tilde S=\tilde S_0+\tilde S_3+\tilde S_4+\dots$, where $\tilde S_3=\int V(\Phi,\Phi;h)$ is linear in $h$ and is a symmetric bilinear form in the scalar,
+and $\tilde S_4$ is quadratic in $h$. The cumulant expansion
+$\ln\langle e^{iS_{\rm int}}\rangle=\langle iS_{\rm int}\rangle+\tfrac12\langle(iS_{\rm int})^2\rangle_c+\dots$
+gives two 1PI terms of order $\kappa^2$ that are bilinear in $\tOnep$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item $\langle i\tilde S_4[\tOnep,h]\rangle_0$, with one graviton loop. Varying twice gives
+$-i\tOneM_{\rm 4pt}(x;x')=\big\langle i\,\delta^2\tilde S/\delta\tOnep(x)\delta\tOnep(x')\big\rangle_0$, which is \eqA{14}.
+\item $\tilde S_3[\tOnep+\varphi]\supset2V(\tOnep,\varphi;h)=\int d^Dz\,\tOnep(z)E(z)$, where
+$E(z)\equiv\delta\tilde S_3/\delta\tOnep(z)$ is evaluated on the quantum fields. The term
+$\tfrac12\langle(i\!\int\!\tOnep E)^2\rangle_0=\tfrac12\iint\tOnep(z)\tOnep(z')\langle iE(z)\,iE(z')\rangle_0$ then gives
+$-i\tOneM_{\rm 3pt}(x;x')=\big\langle i\,\delta\tilde S/\delta\tOnep(x)\;i\,\delta\tilde S/\delta\tOnep(x')\big\rangle_0$, which is \eqA{13}.
+\end{itemize}
+Several terms drop out. The product $V(\tOnep,\tOnep;h)\,V(\varphi,\varphi;h)$ is a graviton tadpole, which is one-particle reducible and excluded.
+The disconnected part $\langle E\rangle_0\langle E\rangle_0$ vanishes, because $E$ is odd in $\varphi$.
+The factor $\tfrac12$ of the cumulant cancels against the two orderings $z\leftrightarrow z'$. No symmetry factor is needed for the gravitons,
+because expectation values are taken directly. The expectation value $\langle\cdot\rangle_0$ is time ordered, consistent with the Feynman
+$i\delta$ of $y$ in \eqA{33}. With the definition sign \eqref{eq:t01-defsign}, neither diagram carries an extra sign. The opposite convention
+$\Gamma=S+\tfrac12\phi M^2\phi$ would reverse both.
+For derivative couplings (the kinetic vertices), $\delta S/\delta\phi(x)$ in \eqA{13} contains the integration by parts. In \eqA{14} the
+second variation follows Lemma~A of prior Ch.~2 Task~3: one derivative goes onto the whole expression as $-\partial$, the other acts on
+$\delta^D$ as $+\partial=-\partial'$. This rule is needed for \eqB{17}, which belongs to task T13.
+
+\paragraph{Comparison.} \tP\ \eqA{13}, \eqA{14} and the first two lines of \eqB{13} print exactly these definitions.
+They are written with $S[\phi,h]$ and $\phi$, because the tilde is dropped only in \eqA{16}, but the text says they ``derive from expanding
+the matter part'' \eqA{8} in $\tOnep$. So the computed $-iM^2$ of \PA{} and \PB{} is $-i\tOneM$.
+In \eqA{13}, $\delta S/\delta\phi$ must be read as the variation of the cubic interaction $\tilde S_3$ only, and only connected
+$\order{\kappa^2}$ terms are kept. The free part $\delta\tilde S_0/\delta\tOnep$ would give a $\kappa$-independent term that is not 1PI.
+This reading is implicit in the printed definition, and \eqA{23} uses it.
+The same holds for \eqA{14}, where $\delta^2S/\delta\phi\delta\phi'$ means the second variation of the quartic interaction
+$\tilde S_4$. The free part would give the tree inverse propagator $\partial^2\delta^D(x-x')$. The cubic part gives
+$-2\tOnek\,\delta^D(x-x')\,\tOneRone(x)$, which is linear in $h$ and so has a vanishing free expectation value.
+\textbf{Verdict: confirmed}, with the definition sign. The code check (5) reproduces both formulas exactly from the one-loop Hessian
+formula in a finite-dimensional model.
+
+\paragraph{Consequence for task T04 (no T01 verdict).} With (A.22), $\delta\tilde S_3/\delta\tOnep(x)=-2\tOnek\,\tOnep(x)\,\tOneRone(x)$.
+Then \eqA{13} gives
+$-i\tOneM_{\rm 3pt}=\big(i\cdot(-2\tOnek)\big)^2\langle\tOnep\tOnep'\rangle_0\langle\tOneRone\tOneRone{}'\rangle_0=-4\tOnek^2\,i\Delta_{\rm cf}\,\langle\tOneRone(x)\tOneRone(x')\rangle_0$,
+i.e.\ the prefactor of the bracket of \eqA{26} implied by \eqA{13} and \eqA{22} is $-4\tOnek^2$. Deciding this is the job of T04.
+
+% ---------------------------------------------------------------------
+\subsubsection{(f) Effective field equations in the two frames and the frame map of the kernel}
+\label{sec:t01-frame}
+
+\paragraph{Kernel map (derived item (d)).} \tD\ Write the physical-frame effective action of the scalar as
+$\Gamma[\phi]=S[\phi]-\tfrac12\iint\phi M^2\phi+\dots$, with the same definition sign and the same coordinate measure.
+The rescaling $\phi(x)=\Lambda(x)\tOnep(x)$, $\Lambda\equiv a^{1-D/2}$, is linear and field independent. The source term transforms as
+$\int d^DxJ\phi=\int d^Dx(\Lambda J)\tOnep$, so $\tilde W[\Lambda J]=W[J]$, and the Legendre transforms satisfy $\tOneG[\tOnep]=\Gamma[\Lambda\tOnep]$.
+The Jacobian of the redefinition is field independent; in dimensional regularization it equals one, since $\delta^D(0)=0$.
+The total derivative of (A.8$'$) contributes nothing. Hence
+$\delta\tOneG/\delta\tOnep(x)=\Lambda(x)\,\delta\Gamma/\delta\phi(x)$ and
+$\delta^2\tOneG/\delta\tOnep(x)\delta\tOnep(x')=\Lambda(x)\Lambda(x')\,\delta^2\Gamma/\delta\phi(x)\delta\phi(x')$, so
+\begin{equation}
+\boxed{\;M^2(x;x')=(aa')^{\frac D2-1}\,\tOneM(x;x')\;}\qquad(M^2=aa'\,\tOneM\ \text{at }D=4),
+\label{eq:t01-map}
+\end{equation}
+where both kernels are defined with respect to the same coordinate measure $d^Dx'$.
+One could instead normalize kernels covariantly, $M^2_{\rm cov}\equiv M^2/(\sqrt{-\hat g}\sqrt{-\hat g'})$. Then
+$M^2_{\rm cov}=(aa')^{-\frac D2-1}\tOneM$. The free two-point functions transform inversely,
+$\langle\tOnep\tOnep'\rangle_0=(aa')^{\frac D2-1}\langle\phi\phi'\rangle_0$. Code check (6) verifies this for the de Sitter
+conformal propagator (a cross-check only; the propagators are task T02's). The same map holds for each Schwinger--Keldysh
+polarity, $M^2_{\pm\pm}=(aa')^{\frac D2-1}\tOneM_{\pm\pm}$, because the action \eqC{19} transforms in the same way.
+
+\paragraph{Rescaled frame.} \tD\ From \eqref{eq:t01-defsign},
+$\partial_\mu(\tOnesg\,\tOneg^{\mu\nu}\partial_\nu\tOnep)-\xi\tOnesg\tOneR\,\tOnep-\int d^Dx'\,\tOneM(x;x')\tOnep(x')=0$. Linearized on the
+background $\tOneg=\eta$, where $\tOneR=0$:
+\begin{equation*}
+\partial^2\tOnep(x)-\int d^Dx'\,\tOneM(x;x')\,\tOnep(x')=0 .
+\tag{C.9}
+\end{equation*}
+\eqC{9} prints $\partial_\mu(\tOnesg\,\tOneg^{\mu\nu}\partial_\nu)\tOnep-\tfrac16\tOnep\tOneR-\int d^4x'M^2\tOnep'=0$.
+The missing $\tOnesg$ on the $\tOneR$ term is immaterial on $\tOneg=\eta$. Its $M^2$ is the $\tOneM$ computed in \PA{} and \PB{},
+and $\tfrac16=\xi|_{D=4}$. \textbf{Verdict: confirmed.}
+
+\paragraph{Physical frame.} \tD\ Here $\sqrt{-\hat g}\hat g^{\mu\nu}=a^{D-2}\eta^{\mu\nu}$ and
+$\xi\sqrt{-\hat g}\hat R=\tfrac14D(D-2)H^2a^D$, which is $2H^2a^4$ at $D=4$:
+\begin{equation*}
+\partial_\mu\big(\sqrt{-\hat g}\,\hat g^{\mu\nu}\partial_\nu\phi\big)-\xi\sqrt{-\hat g}\,\hat R\,\phi-\int d^Dx'\,M^2(x;x')\phi(x')=0,
+\tag{A.2$'$, B.1$'$}
+\end{equation*}
+with $M^2=(aa')^{\frac D2-1}\tOneM$ from \eqref{eq:t01-map}.
+This is $a^{D/2-1}$ times (C.9), term by term. For the tree part, take any $f(\eta,\vec x)$. Then
+$a^{D-2}\partial_0(a^{1-D/2}f)=a^{D/2-1}\big(\partial_0f-\tfrac{D-2}{2}Haf\big)$, and so
+\begin{equation*}
+-\partial_0\Big[a^{\frac D2-1}\big(\partial_0f-\tfrac{D-2}{2}Haf\big)\Big]
+=-a^{\frac D2-1}\Big[\partial_0^2f-\tfrac{D(D-2)}{4}H^2a^2f\Big].
+\end{equation*}
+The spatial part gives $a^{D-2}\nabla^2(a^{1-D/2}f)=a^{D/2-1}\nabla^2f$, and the curvature term
+$-\tfrac14D(D-2)H^2a^D\,a^{1-D/2}f$ cancels the $H^2a^2$ term. Altogether
+\begin{equation}
+\Big[\partial_\mu\big(a^{D-2}\eta^{\mu\nu}\partial_\nu\big)-\tfrac14D(D-2)H^2a^D\Big]\big(a^{1-\frac D2}f\big)=a^{\frac D2-1}\,\partial^2f .
+\label{eq:t01-tree}
+\end{equation}
+For the kernel part, \eqref{eq:t01-map} gives $\int d^Dx'(aa')^{\frac D2-1}\tOneM\,a'^{\,1-\frac D2}\tOnep'=a^{\frac D2-1}\int d^Dx'\,\tOneM\tOnep'$.
+
+\begin{discbox}[Finding T01-2: \eqA{2} (and its restatement), \eqB{1}]
+\PA{} prints
+$\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\nu\phi)-\tfrac16R\phi-\int d^4x'M^2(x;x')\phi(x')=0$, both as \eqA{2} on p.~1 and as the
+restatement on p.~2. \PB{} prints the same with $\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\mu\phi)$. Comparing with (A.2$'$, B.1$'$):
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item The curvature term lacks $\sqrt{-g}$. Without it, \eqref{eq:t01-tree} fails at $D=4$ by $2H^2(a^3-a^{-1})f$
+(code check (6)), and the equation is not conformally covariant. \textbf{Typo}.
+\item \eqB{1} has the repeated index $\partial_\mu\ldots\partial_\mu$, which should be $\partial_\nu\phi$. \textbf{Typo}.
+($g$ and $R$ should also carry hats, since this is the background equation.)
+\item The frame is not stated. These are physical-frame equations, in $\phi$ with the de Sitter metric. Their kernel must be
+$M^2=(aa')^{D/2-1}\tOneM$ ($aa'\tOneM$ at $D=4$), whereas \PA{} and \PB{} compute $\tOneM$ and call it $M^2$.
+\textbf{Convention}: an unstated frame. It has no numerical consequence in \PA{} and \PB{}, which do not solve the equation.
+\PC{} works consistently in the rescaled frame. The measure $d^4x'$ (coordinate measure) is consistent with the definitions \eqA{13}, \eqA{14}.
+\end{itemize}
+\end{discbox}
+
+\paragraph{\eqC{57}.} \tD\ At $D=4$, $\Lambda=a^{-1}$, so $\phi=\tOnep/a$. The mode function
+$\Phi(x;\vec k)=\langle\Omega_{\rm in}|[\phi(x),\alpha^\dagger(\vec k)]|\Omega_{\rm in}\rangle$ is linear in the field,
+so $\Phi=a^{-1}\tilde\Phi$ and $u=\tilde u/a$. For general $D$ the map is $u=a^{1-D/2}\tilde u$.
+Because the physical equation is $a^{D/2-1}$ times the rescaled one, solutions map into solutions at every loop order.
+At tree order, $\tilde u_0=e^{-ik\eta}/\sqrt{2k}$ gives $u_0=\tilde u_0/a$. This agrees with the tree mode of \eqB{2}
+up to the constant phase $e^{ik\eta_i}$, since $\int_{t_i}^tdt'/a=\eta-\eta_i$. \textbf{Verdict: confirmed.}
+
+% ---------------------------------------------------------------------
+\subsubsection{(g) Corollary: the mode equations in cosmic time (a pointer for task T29)}
+\label{sec:t01-modes}
+
+Let $t=-\ln(-H\eta)/H$, so that $a=e^{Ht}$ and $\partial_\eta=a\partial_t$. For plane waves $u(t)e^{i\vec k\cdot\vec x}$ at $D=4$: \tD
+\begin{align*}
+\partial^2\big(\tilde ue^{i\vec k\cdot\vec x}\big)&=-a^2\big(\partial_t^2+H\partial_t+k^2/a^2\big)\tilde u\;e^{i\vec k\cdot\vec x},\\
+\big[\partial_\mu(a^2\partial^\mu)-2H^2a^4\big]\big(ue^{i\vec k\cdot\vec x}\big)&=-a^4\big(\partial_t^2+3H\partial_t+2H^2+k^2/a^2\big)u\;e^{i\vec k\cdot\vec x}.
+\end{align*}
+The second operator acting on $u=\tilde u/a$ equals $a$ times the first acting on $\tilde u$. The one-loop mode equations are therefore
+$(\partial_t^2+H\partial_t+k^2/a^2)\tilde u_1=-a^{-2}\int d\eta'\tilde u_0\!\int d^3x'\,\tOneM_1e^{i\vec k\cdot(\vec x'-\vec x)}$ in the rescaled frame and
+$(\partial_t^2+3H\partial_t+2H^2+k^2/a^2)u_1=-a^{-4}\int d\eta'u_0\!\int d^3x'M_1^2e^{i\vec k\cdot(\vec x'-\vec x)}$ in the physical frame.
+\eqC{27} prints $[\partial_t^2+3H\partial_t+k^2/a^2]\tilde u_1=-a^{-2}\int\dots$. It uses the rescaled-frame field and source with
+$3H\partial_t$ and no $2H^2$, which matches neither frame. It is also not the transcription of the printed \eqC{26}.
+\eqC{27} is a target of task T29. This paragraph only records what the frame map implies; it gives no verdict.
+
+% ---------------------------------------------------------------------
+\subsubsection{(h) \eqA{1} (literature statement)}
+\label{sec:t01-A1}
+
+Take the massless de Sitter mode $u=\tfrac{H}{\sqrt{2k^3}}(1+ik\eta)e^{-ik\eta}$ with the canonical Wronskian
+$u\dot u^*-u^*\dot u=i/a^3$. Its late-time limit is $|u|^2\to H^2/(2k^3)$. Then
+$\tfrac{k^3}{2\pi^2}\times64\pi G\times|u|^2\to\tfrac{16GH^2}{\pi}$, and with $|v|^2\to H^2/(2k^3\epsilon)$,
+$\tfrac{k^3}{2\pi^2}\times4\pi G\times|v|^2\to\tfrac{GH^2}{\pi\epsilon}$. These are the standard
+$\Delta^2_h=2H^2/(\pi^2M_P^2)$ and $\Delta^2_{\mathcal R}=H^2/(8\pi^2\epsilon M_P^2)$ with $M_P^2=1/(8\pi G)$.
+\PA{} does not state the normalization of $u$ and $v$, and \eqA{1} is never used later.
+\textbf{Verdict: confirmed} as a literature statement (code check (6f)).
+
+% ---------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{sec:t01-comp}
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+Target & Printed & Derived here\\
+\midrule
+\endhead
+\eqA{1} & $\Delta^2_{\mathcal R}\simeq GH^2/(\pi\epsilon)$, $\Delta^2_h\simeq16GH^2/\pi$ & same (standard conventions)\\
+\eqA{2}, restatement & $-\tfrac16R\phi$; frame not stated & $-\xi\sqrt{-\hat g}\hat R\phi$; physical frame, $M^2=(aa')^{\frac D2-1}\tOneM$\\
+\eqA{7}--\eqA{9} & $g=\Omega^2\tOneg$, $\phi=\Omega^{\frac{2-D}2}\tOnep$; Weyl invariance; $\tOneg=\eta+\kappa h$ & same; invariance up to $\partial_\mu V^\mu$ (A.8$'$)\\
+\eqA{10}, \eqA{11} & $(1,-1,1)$; $(1,\tfrac12,\tfrac18,-\tfrac14)$ & same\\
+\eqA{12} & label $\tOneR$; $\kappa$: $\tOneRone$; $\kappa^2$: $(-2,1,1,\tfrac34,1,-1,-\tfrac12,-\tfrac14,-\tfrac12,\tfrac12)$ &
+$\tOneR$: $(-2,1,1,\tfrac34,1,-1,-\tfrac12,-\tfrac14,0,0)$; $\tOnesg\tOneR$: printed values\\
+\eqA{13}, \eqA{14} & $\langle i\delta S\,i\delta S\rangle_0$, $\langle i\delta^2S\rangle_0$ & same, with the definition sign\\
+\eqA{15} & prefactor $-\tfrac{D-2}{8(D-1)}$; bracket as in \eqA{12} & same (all ten coefficients)\\
+\eqA{16} & $\tOneg=\eta+\kappa h$, $\tOnep\equiv\phi$ & notation\\
+\eqA{22} & $-\tOnek\phi^2(-h^{,\mu}{}_\mu+h^{\mu\nu}{}_{,\mu\nu})$, $\tOnek=\tfrac{D-2}{8(D-1)}\kappa$ & same\\
+\eqA{28} & $-\tfrac12\kappa\partial\phi\partial\phi(-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h)$ & same\\
+\eqB{1} & as \eqA{2}, with $\partial_\mu\ldots\partial_\mu\phi$ & as (A.2$'$); index $\partial_\nu\phi$\\
+\eqB{7}--\eqB{12} & identical to \eqA{7}--\eqA{12} & as above\\
+\eqB{13} & 3-pt, 4-pt, counterterm & as \eqA{13}, \eqA{14}\\
+\eqB{14} & $(1;\tfrac12,-1;\tfrac18,-\tfrac14,-\tfrac12,1)$ & same\\
+\eqB{15}, \eqB{16}, \eqB{19}, \eqB{21} & identical to \eqA{15}, \eqA{16}, \eqA{22}, \eqA{28} & same\\
+\eqC{6}--\eqC{8} & as \eqA{7}--\eqA{9} (inverse form) & same; (C.6$'$) with $\partial_\mu V^\mu$\\
+\eqC{9} & rescaled frame, $-\tfrac16\tOnep\tOneR$ & same (on $\tOneg=\eta$)\\
+\eqC{57} & $\phi=\tOnep/a$, $u=\tilde u/a$ & same; $a^{1-D/2}$ for general $D$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Inherited and new errors (sequential pass)}
+\label{sec:t01-errors}
+
+\paragraph{Inherited errors.} None. The ledger handed to T01 is empty (Sec.~\ref{sec:t01-seq}).
+
+\paragraph{New errors (ledger entries added by T01).} Every entry below is owned by T01, i.e.\ the printed item is a
+T01 target. The corrected values are those of Sec.~\ref{sec:t01-der}.
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Item & Printed & Corrected & Kind & Downstream effect\\
+\midrule
+\endhead
+T01-1: \eqA{12} $=$ \eqB{12}, label &
+$\tOneR=\kappa\tOneRone+\kappa^2(\dots-\tfrac12\tOneS9+\tfrac12\tOneS{10})$ &
+the bracket is $(\tOnesg\tOneR)^{(2)}$; $\tOneR^{(2)}$ has no $\tOneS9$, $\tOneS{10}$ terms \eqref{eq:t01-Rtilde};
+printed $-\,\tOneR^{(2)}=\tfrac12h\tOneRone$ &
+typo & none: \eqA{15} $=$ \eqB{15} use the bracket correctly\\
+T01-2a: \eqA{2}, restatement, \eqB{1}, curvature term &
+$-\tfrac16R\phi$ &
+$-\xi\sqrt{-\hat g}\hat R\phi=-\tfrac14D(D-2)H^2a^D\phi$ ($-2H^2a^4\phi$ at $D=4$) &
+typo & none numerically; the reader flags report the same omission in \eqA{130}, \eqB{177} (owner T29; not checked here)\\
+T01-2b: \eqB{1}, index &
+$\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\mu\phi)$ &
+$\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\nu\phi)$ &
+typo & none\\
+T01-2c: \eqA{2}, restatement, \eqB{1}, frame of $M^2$ &
+physical-frame equation with the $M^2$ that \PA, \PB{} compute; frame not stated &
+the computed kernel is $\tOneM$; the kernel of these equations is $M^2=(aa')^{\frac D2-1}\tOneM$ ($aa'\tOneM$ at $D=4$),
+both w.r.t.\ $d^Dx'$ &
+convention & none in \PA, \PB; \PC{} uses the rescaled frame consistently; physical-frame statements (T29, T32, T33, G11)
+must use \eqref{eq:t01-map}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\paragraph{Imprecisions that are not ledger entries.} These have no consequence, and their verdicts stay ``confirmed''.
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item \eqA{8} $=$ \eqB{8} $=$ \eqC{6} hold only up to the total derivative $\partial_\mu V^\mu$ of (A.8$'$).
+\item \eqC{9} omits $\tOnesg$ on the $\tOneR$ term, which is immaterial on $\tOneg=\eta$.
+\item \eqA{13}, \eqA{14} must be read as variations of the interaction parts (Sec.~\ref{sec:t01-defs}).
+\item \eqA{1} does not state the normalization of $u$ and $v$.
+\end{itemize}
+
+\paragraph{Consequences for printed items owned by other tasks.} These are pointers, not T01 verdicts.
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item T04: \eqA{13} with \eqA{22}, i.e.\ with \eqA{24}--\eqA{25}, gives the prefactor $-4\tOnek^2$, whereas \eqA{26} and
+\eqB{20} print $-\tOnek^2$.
+\item T18: the kinetic cubic coupling is $\kappa$, so the cross part scales as $\kappa\tOnek$; \eqB{26}--\eqB{28} use
+$\tOnek$ and $\tOnek^2$. \eqA{29} lists only one of the two orderings.
+\item T29: the rescaled-frame mode operator is $\partial_t^2+H\partial_t+k^2/a^2$; \eqC{27} prints $3H\partial_t$.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Corrected outputs for later tasks}
+\label{sec:t01-outputs}
+
+\begin{resultbox}[T01 corrected outputs (use these; with an empty ledger they coincide with the printed Feynman rules)]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{Frame.} Every self-mass in \PA, \PB{} and \PC{} is the kernel $\tOneM$ of $\tOnep=a^{\frac D2-1}\phi$ on
+$\tOneg=\eta+\kappa h$. The free propagator is $\langle\tOnep\tOnep'\rangle_0=(aa')^{\frac D2-1}F(y)$, which is the flat
+massless one.
+\item \textbf{Expansions.} \eqA{10} and \eqA{11} hold as printed. The bracket printed in \eqA{12}/\eqA{15} is
+$(\tOnesg\tOneR)^{(2)}$, as in (A.12$'$). The true $\tOneR^{(2)}$ is \eqref{eq:t01-Rtilde}, and $\tOneRone=\partial_\mu\partial_\nu h^{\mu\nu}-\partial^2h$.
+\item \textbf{Vertices.}
+\begin{itemize}[leftmargin=1em,itemsep=0pt]
+\item Conformal cubic: $\mathcal L_{\rm 3pt}=-\tOnek\tOnep^{\,2}\tOneRone$ with $\tOnek=\frac{D-2}{8(D-1)}\kappa$, so
+$\delta\tilde S_3/\delta\tOnep=-2\tOnek\tOnep\,\tOneRone$.
+\item Kinetic cubic: $\mathcal L_{\rm K3pt}=-\frac12\kappa\partial_\mu\tOnep\partial_\nu\tOnep(-h^{\mu\nu}+\frac12\eta^{\mu\nu}h)$,
+with coupling $\kappa$, so $\delta\tilde S_{\rm K3}/\delta\tOnep=-\kappa\,\partial_\mu[(h^{\mu\nu}-\frac12\eta^{\mu\nu}h)\partial_\nu\tOnep]$.
+\item Quartic: \eqA{15} $=$ \eqB{15} and \eqB{14} hold as printed.
+\end{itemize}
+\item \textbf{Definitions and sign.} $\tOneG=\tilde S-\frac12\iint\tOnep\tOneM\tOnep$ and
+$-i\tOneM=\langle i\,\delta\tilde S_3/\delta\tOnep(x)\,i\,\delta\tilde S_3/\delta\tOnep(x')\rangle_0+\langle i\,\delta^2\tilde S_4/\delta\tOnep(x)\delta\tOnep(x')\rangle_0$.
+Only the interaction parts enter, and mixed vertices appear in both orderings. Lemma~A applies to derivative couplings.
+The effective equation is $\partial^2\tOnep-\int d^Dx'\,\tOneM\tOnep'=0$. Consequences:
+\begin{itemize}[leftmargin=1em,itemsep=0pt]
+\item the conformal--conformal exchange is $-4\tOnek^2\langle\tOnep\tOnep'\rangle_0\langle\tOneRone\tOneRone{}'\rangle_0$;
+\item the cross exchange scales as $\kappa\tOnek=\frac{D-2}{8(D-1)}\kappa^2$;
+\item the kinetic--kinetic exchange scales as $\kappa^2$.
+\end{itemize}
+\item \textbf{Frame map.} $M^2=(aa')^{\frac D2-1}\tOneM$ ($aa'\tOneM$ at $D=4$), with $d^Dx'$ in both frames and for each
+Schwinger--Keldysh polarity. Also $\phi=a^{1-\frac D2}\tOnep$ and $u=a^{1-\frac D2}\tilde u$ ($\tilde u/a$ at $D=4$).
+The physical equation is \eqref{eq:t01-tree} plus the kernel term, $a^{\frac D2-1}$ times \eqC{9}.
+\item \textbf{Mode operators} ($D=4$, $t$ cosmic time).
+\begin{itemize}[leftmargin=1em,itemsep=0pt]
+\item Rescaled: $(\partial_t^2+H\partial_t+k^2/a^2)\tilde u_1=-a^{-2}\!\int\! d\eta'\tilde u_0\!\int\! d^3x'\tOneM_1e^{i\vec k\cdot(\vec x'-\vec x)}$.
+\item Physical: $(\partial_t^2+3H\partial_t+2H^2+k^2/a^2)u_1=-a^{-4}\!\int\! d\eta'u_0\!\int\! d^3x'M_1^2e^{i\vec k\cdot(\vec x'-\vec x)}$.
+\end{itemize}
+\end{enumerate}
+Machine-readable form (in \texttt{code/T01/derived.py}):\\
+\texttt{NEW\_LEDGER\_ENTRIES} and \texttt{corrected\_outputs()}.
+\end{resultbox}
+
+% ---------------------------------------------------------------------
+\subsection{Code checks}
+\label{sec:t01-code}
+
+All scripts are in \texttt{code/T01/}, with outputs in \texttt{expected\_output/}. They use sympy~1.14 and mpmath~1.3,
+and they are separate from the analytic work. No printed target is used as an input: printed values are read from
+\texttt{printed\_inputs.py} only for comparison. \texttt{derived.py} contains \texttt{assemble(inputs)}, which
+recomputes every T01 target from the inputs dictionary, including the variant in which \eqA{12} is read literally as $\tOneR$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \tC\ \texttt{check\_curvature\_bracket.py}. Computes the exact $R$ and $\sqrt{-g}R$ of $g=\eta+\kappa h$ at a point from the
+2-jet of $h$, using the textbook definitions (In5) with the exact inverse (adjugate/determinant) and the exact $\sqrt{-\det g}$, and
+Taylor-expands them in $\kappa$. Cases: $D=3$ with a fully symbolic jet (60 symbols, exact); $D=4,5$ with three random rational jets each;
+$D=6$ with one. In every case $R^{(1)}=\tOneRone$, $R^{(2)}$ equals \eqref{eq:t01-Rtilde}, $(\sqrt{-g}R)^{(2)}$ equals (A.12$'$), and the
+printed bracket of \eqA{12}/\eqA{15} equals $(\sqrt{-g}R)^{(2)}$ but \emph{not} $R^{(2)}$, the difference being exactly
+$\tfrac12(\tOneS{10}-\tOneS9)$. A fit of the ten coefficients from exact data alone (14 jets at $D=4,5$, rank~10) returns the unique
+solutions $(-2,1,1,\tfrac34,1,-1,-\tfrac12,-\tfrac14,0,0)$ for $R^{(2)}$ and $(\dots,-\tfrac12,\tfrac12)$ for $(\sqrt{-g}R)^{(2)}$,
+with zero residual on fresh jets. The curvature routine was validated on de Sitter ($R=D(D-1)H^2$ for $D=3,4,5$) and against direct
+symbolic differentiation of a random polynomial metric at $D=3$. \emph{Status:} exact; symbolic at $D=3$, exact rational
+spot checks at $D=4,5,6$.
+\item \tC\ \texttt{check\_weyl\_identity.py}. Checks (A.8$'$) by direct symbolic curvature. Cases: (a) conformally flat $g=e^{2w}\eta$
+with arbitrary functions $w(x)$, $\tOnep(x)$, $D=3,4,5,6$; (b) a diagonal $\tOneg$ with arbitrary functions, $D=3,4$;
+(c) a non-diagonal polynomial $\tOneg$ at $D=3$, exact at two points; (d) the de Sitter case at symbolic $D$. All residuals vanish.
+Negative controls: dropping $\partial_\mu V^\mu$ gives a nonzero residual, and the coupling $\tfrac1{12}$ at $D=5$ gives a nonzero
+residual; $\tfrac1{12}$ at $D=4$ gives zero, as it should.
+\item \tC\ \texttt{check\_vertices.py} (A)--(C). Compares \eqB{14} and \eqA{28} with the exact $\tOnesg\tOneg^{\mu\nu}$ (adapted from the prior
+\texttt{check\_eq6.py}) at $D=2,3$ (symbolic) and $D=4,5$ (random rational). Polarization tests with distinct legs $(p,q;h_3,h_4)$
+at $D=3,4$ check the $\phi\phi h$ and $\phi\phi hh$ vertices. The conformal cubic vertex with $\tOnek=\tfrac{D-2}{8(D-1)}\kappa$ is checked
+from the exact curvature at $D=3,4,5$. The quartic conformal vertex is checked in momentum space with two plane-wave gravitons of distinct
+momenta at $D=3,4$, where the exact $s_3s_4$ coefficient equals the printed bracket's bilinear form. All agree.
+\item \tC\ \texttt{check\_vertices.py} (D). Weyl-mode tests at $h=\sigma\eta$: cubic, with $c=\tfrac{D-2}{4}\kappa$, and quartic.
+They are done at symbolic $D$, by reduction modulo total derivatives, and at $D=3$--$6$, with the Euler--Lagrange operator on arbitrary
+$\sigma(x)$, $\tOnep(x)$. All Euler--Lagrange expressions vanish. Negative controls ($\tOnek\to\kappa/12$ at $D\neq4$; the sign of the
+conformal vertex flipped) give nonzero expressions.
+\item \tC\ \texttt{check\_definitions.py}. A finite-dimensional ``lattice'' model with exact rational $K$, $Q$, $V_a$, $W_{ab}$ and cell
+volume $\epsilon$. The one-loop kernel from $i\Gamma_1=-\tfrac12\ln\det(-iS'')$ equals the sum of the diagram formulas \eqA{13} and
+\eqA{14} exactly, at $\order{g^2}$ and $\order{\lambda}$ separately. The opposite sign convention fails.
+The rescaled-frame computation gives $\tOneM_{ij}=\Lambda_i\Lambda_j M^2_{ij}$, with the same cell volume in both frames;
+a variant with site weights fails. The effective equation follows from \eqref{eq:t01-defsign}.
+\item \tC\ \texttt{check\_frame\_map.py}. (a) \eqref{eq:t01-tree} at symbolic $D$. (b) The printed curvature term of \eqA{2}/\eqB{1}
+leaves the residual $2H^2(a^3-a^{-1})f$. (c) The kernel term with \eqref{eq:t01-map}, checked numerically at $D=4$ for a sample
+nonlocal kernel. The two sides agree to $10^{-31}$; the variant with the covariant measure fails.
+(d) \eqC{57} and the tree modes, consistent with \eqB{2} up to a phase. (e) The map of the free two-point functions. (f) \eqA{1}. (g) The cosmic-time operators of
+Sec.~\ref{sec:t01-modes}.
+\item \tC\ \texttt{verify\_independent.py} (added at verification; it imports nothing from the scripts above). It uses different routes:
+(V1) $R$ from the fully covariant Riemann tensor, which needs $g^{-1}$ only at the point, with exact arithmetic over the field
+$\mathbb Q(\kappa)$, at $D=3,4,5$ and $7$ (15 random integer jets with $h\,\tOneRone\neq0$); it gives the same eight and ten
+coefficients, the printed bracket equals $(\sqrt{-g}R)^{(2)}$ and never $R^{(2)}$, and a fit from the $D=3,4,5$ data has rank~10 and zero residual.
+(V2) The Weyl identity (A.8$'$) at a point, exactly, for a generic non-diagonal $\tOneg$ and generic $\Omega$, $\tOnep$ at $D=3$--$7$,
+with $\tOnesg$ removed by Jacobi's formula; negative controls as in check (2).
+(V3) \eqA{10}, \eqA{11}, \eqB{14} from the exact metric at $D=4,5,7$.
+(V4) The exact $(\sqrt{-g}R)^{(1),(2)}$ of $g=(1+\kappa\sigma)\eta$ at $D=3$--$7$, against the trace-sector values used in the Weyl-mode test.
+(V5)--(V6) The tree identity \eqref{eq:t01-tree} at symbolic $D$, the residual of the printed curvature term, and the cosmic-time operators.
+(V7) A 0-dimensional model in which $\delta^2(i\Gamma_1)$ from $-\tfrac12\ln\det(-iS'')$ equals the diagram formulas \eqA{13}+\eqA{14}
+(the opposite sign fails), and in which a field-independent rescaling $F=L\tilde F$ gives $\tilde M=LML$.
+All checks agree with this chapter. \emph{Status:} exact rational spot checks; symbolic $D$ for (V5).
+\item \tC\ \texttt{check\_seq\_T01.py} (sequential pass; it shares no code with checks (1)--(7), and its curvature part uses
+plain \texttt{fractions.Fraction} arithmetic with truncated power series in $\kappa$, without sympy). Runtime about 1\,s.
+\begin{itemize}[leftmargin=1em,itemsep=0pt]
+\item[(P1)] $\tOneR$ and $\tOnesg\tOneR$ to $\order{\kappa^2}$ at a point, from exact random rational 2-jets: two jets each
+at $D=3,4,5$. The inverse metric is solved order by order from $g\,g^{-1}=1$, and $\det g$ is expanded by permutations.
+Every jet reproduces $\tOneRone$, \eqref{eq:t01-Rtilde} and (A.12$'$). The printed bracket equals $(\tOnesg\tOneR)^{(2)}$,
+never $\tOneR^{(2)}$, and the difference is $\tfrac12h\tOneRone$. A fit of the ten coefficients from 14 exact jets alone
+($D=4,5$) has rank 10 and returns $(-2,1,1,\tfrac34,1,-1,-\tfrac12,-\tfrac14,0,0)$ and $(\dots,-\tfrac12,\tfrac12)$.
+The routine is validated on $h=\sigma\eta$ against the Weyl formula at $D=3,4,5$.
+\item[(P2)] \eqA{10}, \eqA{11}, from the generic series.
+\item[(P3)] The two Weyl obstructions vanish only at $c_\xi=-\frac{D-2}{8(D-1)}$, and the coefficient of $V^\mu$ is
+$\frac{D-2}{4}$ (symbolic $D$).
+\item[(P4)] The Weyl-mode tests at symbolic $D$: the bracket at $h=\sigma\eta$ agrees with the direct Weyl formula; the
+cubic $c=\frac{D-2}{4}\kappa$ with leftover 0; the quartic $(P,X,Q)$ as in Sec.~\ref{sec:t01-vert}. Negative control: a
+kinetic coupling $\tOnek$ leaves a nonzero term.
+\item[(P5)] A finite-dimensional model with two scalar and two graviton sites. The Hessian formula with the definition
+sign equals \eqA{13}$+$\eqA{14}; the opposite sign fails; $\tOneM=LM^2L$.
+\item[(P6)] The tree identity \eqref{eq:t01-tree} at symbolic $D$. The printed curvature term leaves $2H^2(a^3-a^{-1})f$.
+The kernel map gives ratio 1. Also \eqC{57} and the cosmic-time operators.
+\item[(P7)] \eqA{1}.
+\end{itemize}
+Every line agrees with this chapter. \emph{Status:} exact; symbolic $D$ for (P3), (P4), (P6).
+\end{enumerate}
+\noindent\emph{Re-runs in the sequential pass.} To keep the load on the shared machine low, only the new
+script (8), \texttt{derived.py} and \texttt{printed\_inputs.py} (both updated) were run, one at a time. Checks (1)--(7) were
+not re-run: their inputs are unchanged, the verifier had already reproduced their outputs, and check (8) repeats the
+facts they establish with independent code. Their expected outputs from the first pass are kept unchanged.
+
+% ---------------------------------------------------------------------
+\subsection{Verdicts}
+\label{sec:t01-verdicts}
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Target & Verdict & Origin & Comment\\
+\midrule
+\endhead
+\eqA{1} & confirmed & -- & literature statement, standard conventions; never used later\\
+\eqA{2} and restatement: curvature term & typo & new (T01-2a) & $\sqrt{-g}$ missing on $\tfrac16R\phi$\\
+\eqA{2} and restatement: kernel & convention & new (T01-2c) & physical frame; $M^2=(aa')^{\frac D2-1}\tOneM$ not stated\\
+\eqA{7} $=$ \eqB{7}, \eqC{7} & confirmed & -- & definitions (\eqC{7} is the inverse form)\\
+\eqA{8} $=$ \eqB{8}, \eqC{6} & confirmed & -- & up to the omitted total derivative $\partial_\mu V^\mu$ of (A.8$'$)\\
+\eqA{9} $=$ \eqB{9}, \eqC{8} & confirmed & -- & $\Omega=a$\\
+\eqA{10} $=$ \eqB{10}, \eqA{11} $=$ \eqB{11} & confirmed & -- & \KW{} (I.4), (I.5) with $a\to1$\\
+\eqA{12} $=$ \eqB{12} & typo & new (T01-1) & the bracket is $\tOnesg\tOneR$; as $\tOneR$ it is off by $+\frac12h\tOneRone$; used correctly in (15)\\
+\eqA{13}, \eqA{14}, \eqB{13} & confirmed & -- & $\order{\kappa^2}$ 1PI two-point function, definition sign\\
+\eqA{15} $=$ \eqB{15} & confirmed & -- & prefactor, linear term, all ten coefficients\\
+\eqA{16} $=$ \eqB{16} & confirmed & -- & notation\\
+\eqA{22} $=$ \eqB{19} & confirmed & -- & $\tOnek=\frac{D-2}{8(D-1)}\kappa$\\
+\eqA{28} $=$ \eqB{21} & confirmed & -- & coupling $\kappa$\\
+\eqB{1}: index & typo & new (T01-2b) & $\partial_\mu\phi\to\partial_\nu\phi$\\
+\eqB{1}: curvature term, kernel & typo; convention & new (T01-2a, 2c) & as \eqA{2}\\
+\eqB{14} & confirmed & -- & \KW{} (I.6) with $a^{D-2}\to1$\\
+\eqC{9} & confirmed & -- & rescaled frame; its $M^2$ is $\tOneM$\\
+\eqC{57} & confirmed & -- & $D=4$; $a^{1-D/2}$ in general\\
+\bottomrule
+\end{longtable}
+No verdict is inherited (the ledger handed to T01 is empty), and no verdict changed in the sequential pass.
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Independent verification and reader flags}
+\label{sec:t01-verify}
+
+\paragraph{Re-check.} A verifier redid the derivation by hand: the pieces (i)--(v) and the coefficient table of Sec.~\ref{sec:t01-ricci};
+the Weyl identity, its total derivative and the uniqueness of $\xi$; the cubic and quartic Weyl-mode reductions at general $D$; the
+cumulant derivation of \eqA{13}, \eqA{14}; the kernel map \eqref{eq:t01-map}; the tree identity; and the cosmic-time operators. The verifier
+re-read the printed equations from fresh renders of A pp.~1--5, B pp.~1--5 and C pp.~2, 4, 5, 8, at 150--400\,dpi. The verifier also re-ran
+every script; each one reproduces its expected output, apart from timing lines. Finally, the verifier ran the separate-route checks of
+check (7). Everything agrees with this chapter. No verdict changed.
+
+\paragraph{Sequential-pass re-check.} The sequential pass repeated the re-check adversarially, as described in
+Sec.~\ref{sec:t01-seq}. It added check (8), and it re-read the printed context items that support the frame
+identification and the pointers: \eqA{23}--\eqA{29}, the text after \eqB{22}, \eqB{26}--\eqB{32}, \eqC{19}, \eqC{20},
+\eqC{24}, \eqC{26} and \eqC{27}. These are listed in \texttt{printed\_inputs.CONTEXT}; none is a T01 target.
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item \eqC{19} is the Schwinger--Keldysh effective action of $\tOnep_\pm$ with the definition sign, and \eqC{20},
+\eqC{24}, \eqC{26} follow from it in the rescaled frame. This confirms that \PC{} works with $\tOneM$ throughout.
+\item The text after \eqB{22} and \eqB{32} state explicitly that $\langle\tOnep\tOnep'\rangle_0=(aa')^{D/2-1}F(y)$, the
+propagator of the rescaled field.
+\end{itemize}
+The rulings below are those of the sequential pass. They agree with the first-pass rulings.
+
+\paragraph{Rulings on the reader flags that concern T01.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{A, item 12} (\eqA{12} labelled $\tOneR$; ``either (12) is mislabelled or (15) lacks the cross term''; the ten coefficients
+unverified). \textbf{Confirmed error in \eqA{12} $=$ \eqB{12}}, classified as a typo (wrong label). \eqA{15} $=$ \eqB{15} is correct. All ten
+coefficients are now verified (Sec.~\ref{sec:t01-ricci}; checks (1) and (7)).
+\item \emph{A, item 13; B, ``Frame of $M^2$''; B, ``(1): index''}. For \eqA{2} (and its restatement) and \eqB{1}, these are
+\textbf{confirmed}. The missing $\sqrt{-g}$ on $\tfrac16R\phi$ is a typo, the index $\partial_\mu\phi\to\partial_\nu\phi$ in \eqB{1} is a
+typo, and the unstated frame, with $M^2=(aa')^{D/2-1}\tOneM$, is a convention (Finding T01-2). The flag's concern that this ``matters for
+Paper~C'' is not borne out within T01. \PC{} uses the rescaled-frame equation \eqC{9} with the rescaled kernel, which is consistent. \eqA{130}
+and \eqB{177} are targets of T29.
+\item \emph{A, item 20, last entry; C, ``(6) holds only up to a total derivative''}. \textbf{Confirmed, but no error with consequences.}
+The omitted term is $\partial_\mu V^\mu$ of (A.8$'$), and it does not change the vertices.
+\item \emph{A, item 1; B, ``(20), input from Paper~A''} (factor 4 in \eqA{26}). These are not T01 targets (owner: T04). T01 confirms the
+premise: \eqA{13} with \eqA{22}, i.e.\ with the printed \eqA{24}--\eqA{25}, gives the prefactor $-4\tOnek^2$ in front of the
+$\langle\tOneRone\tOneRone{}'\rangle$ bracket (Sec.~\ref{sec:t01-defs}). \eqA{26} and \eqB{20} print $-\tOnek^2$.
+\item \emph{A, item 21} (\eqA{29} lacks the mirror terms). This is not a T01 target. By \eqA{13} both orderings occur; \eqA{29} lists one ordering,
+and \PA{} never evaluates it. \eqB{23} lists both orderings. Pointer for T18.
+\item \emph{A, item 24, first entry} ($i\Delta_{\rm cf}$ denotes both the de Sitter form \eqA{34} and the flat form \eqA{27}/\eqA{63}).
+This is not a T01 target (owner: T02), but it supports the frame identification. \PA{} computes with \eqA{63}, $(aa')^{D/2-1}F(y)$, which is
+the propagator of $\tOnep$ (code check (6e)). Hence the computed kernel is $\tOneM$.
+\item \emph{B, ``$\kappa$ vs $\tilde\kappa$ in the kinetic vertex''}. T01 \textbf{confirms that \eqB{21} $=$ \eqA{28} has the coupling
+$\kappa$}, from the exact metric (checks (3) and (7)). The Weyl-mode test also requires it: with a kinetic coupling $\tOnek$ the cubic
+identity leaves $\tfrac{D-2}{4}(\kappa-\tOnek)\,\sigma(\partial\tOnep)^2\neq0$. \eqB{26}--\eqB{27} are targets of T18. Item~3 of \PE{} fixes
+the normalization of \PC's cross Table~III as $\tilde{\tilde\kappa}{}^2=\tfrac{D-2}{8(D-1)}\kappa^2=\kappa\tOnek$, which is consistent with
+this.
+\item \emph{C, ``(27)''} ($3H\partial_t$ versus $H\partial_t$). This is not a T01 target (owner: T29). The frame map confirms the premise
+(Sec.~\ref{sec:t01-modes}; checks (6g), (7) and (8)). Transcribing \eqC{26} gives $\partial_t^2+H\partial_t+k^2/a^2$ with the source
+$-a^{-2}\!\int\!\dots$, and the physical frame gives $\partial_t^2+3H\partial_t+2H^2+k^2/a^2$ with $-a^{-4}\!\int\!\dots$. \eqC{27} matches
+neither.
+\end{itemize}
+
+\paragraph{Flags read but owned by other tasks.} These flags were read, but they concern printed items that are not
+T01 targets, so T01 gives no ruling on them:
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item A, item 10, and the entries for \eqA{18}, \eqA{51}, \eqA{58} in item 20 (4-point part, T03);
+\item B, the index of \eqB{18} (graviton two-point notation, T02 and T13);
+\item C, the gauge-fixing term \eqC{4} written with the full metric (T02). For orientation only:
+$\sqrt{-g}g^{\mu\nu}=a^{D-2}\eta^{\mu\nu}+\order{\kappa h}$, so the difference from \eqA{35} is cubic in $h$ and does not
+enter the one-loop scalar self-mass;
+\item C, the counterterms \eqC{10} written with the de Sitter $\Box$ acting on $\tOnep$ (T10);
+\item C, the sign and normalization bookkeeping of the local parts across \PA, \PB, \PC{} (T28, G11).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Calculation record}
+\label{sec:t01-record}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Derived by hand (this chapter):} the Weyl identity with $V^\mu$ for general $D$ and general $\Omega$; the uniqueness of
+$\xi$; $\hat R$ from the Weyl formula; $\tOneR$ and $\tOnesg\tOneR$ to $\order{\kappa^2}$ pointwise, with every intermediate piece;
+the vertices \eqA{22}, \eqA{28}, \eqB{14}, \eqA{15}; the Weyl-mode tests at general $D$ (cubic and quartic); the diagram definitions
+from the 1PI effective action; the kernel map \eqref{eq:t01-map}; the effective equations in both frames, including \eqref{eq:t01-tree};
+\eqC{57}; the cosmic-time operators; \eqA{1}.
+\item \textbf{Reused, not re-derived:} \KW{} (I.4)--(I.6) (prior Ch.~1 Task~1, with $a\to1$); the definition sign and Lemma~A (prior Ch.~2
+Task~3). Both are also re-checked by code in this task.
+\item \textbf{Checked by code} (Sec.~\ref{sec:t01-code}): every item above except the general-$\Omega$ statement of uniqueness. That
+statement is checked only through \texttt{assemble()} (the two obstruction coefficients vanish at the coupling of (In1)) and through the
+negative controls (the coupling $\tfrac1{12}$ fails at $D=5$). Fully symbolic: the $D=3$ curvature; the Weyl identity for arbitrary functions,
+at $D=3$--$6$ for a conformally flat metric and at $D=3,4$ for a diagonal $\tOneg$; the operator identity and the Weyl-mode reductions at
+symbolic $D$. Exact rational spot checks: the curvature at $D=4,5,6$ (and $D=3,4,5,7$ by a second route, check (7), and
+$D=3,4,5$ by a third, pure-\texttt{Fraction} implementation, check (8)); the Weyl identity for a
+generic non-diagonal $\tOneg$ at $D=3$ (check (2)) and $D=3$--$7$ (check (7)); the polarization tests. Numerical (30 digits): the
+nonlocal kernel-map example.
+\item \textbf{Inputs:} (In1)--(In7), recorded in \texttt{printed\_inputs.py}. No printed input of this task looks wrong, so no variant
+of an input was needed. A variant of the target \eqA{12} (read literally as $\tOneR$) is propagated in \texttt{assemble()}, because
+downstream tasks might use it.
+\item \textbf{Sequential pass (this revision).}
+\begin{itemize}[leftmargin=1em,itemsep=0pt]
+\item Ledger in: empty. Corrected inputs: none. Inherited errors: none.
+\item Re-done: every printed target and input re-read from fresh renders (Sec.~\ref{sec:t01-goal}); the whole derivation
+of Sec.~\ref{sec:t01-der} redone by hand; check (8) written and run, about 1\,s.
+\item Updated, then re-run:
+\begin{itemize}[leftmargin=1em,itemsep=0pt]
+\item \texttt{printed\_inputs.py}: the empty ledger list, the context items and the page list;
+\item \texttt{derived.py}: the new ledger entries, an origin column in the verdict table, and the function
+\texttt{corrected\_outputs()}.
+\end{itemize}
+\item Outcome: four new ledger entries (T01-1, T01-2a, T01-2b, T01-2c; Sec.~\ref{sec:t01-errors}), none with a numerical
+downstream effect; corrected outputs in Sec.~\ref{sec:t01-outputs}; no first-draft verdict changed.
+\item One clarification was added: in Sec.~\ref{sec:t01-defs}, \eqA{14} must also be read as the second variation of
+the interaction part only.
+\end{itemize}
+\item \textbf{\KW{} inheritance:} C1 (the index slip in (I.1)) is not inherited in \eqA{3}/\eqB{3}/\eqC{1}, but an index slip of the same
+kind occurs in \eqB{1}. C2 and C3 are not inherited. For C5, the Lagrangian \eqB{14} is correct, and its use belongs to T13. For S1, the
+definitions \eqA{13}, \eqA{14}, \eqB{13} carry the definition sign; whether the printed results do is for T03, T04, T13, T14, T18 and G11.
+\item \textbf{Notes for other tasks:} T04: \eqA{13} with \eqA{22} implies the prefactor $-4\tOnek^2$ for \eqA{26}. T13: Lemma~A for \eqB{17}.
+T18: the kinetic cubic coupling is $\kappa$. T29: the cosmic-time operator in the rescaled frame is $\partial_t^2+H\partial_t+k^2/a^2$, with
+source $-a^{-2}\int\tOneM\dots$ (Sec.~\ref{sec:t01-modes}). G11 and T32: convert physical-frame statements with \eqref{eq:t01-map}.
+\item \textbf{Caveat.} This task establishes internal consistency only. As in \KW{}, a one-loop mode function in a non-de Sitter-invariant
+gauge is gauge dependent. That is not addressed here.
+\end{itemize}

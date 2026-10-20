@@ -1,0 +1,50 @@
+Table XI alpha
+  f(A) = 2*Iop(X(y)*Derivative(F(y), (y, 2)), 2)
+  f(B) = 0
+  f(C) = 2*Iop(X(y)*Derivative(F(y), (y, 2)), 2)
+  C row uses A: False
+Table XII beta2
+  f(A) = D*(1 - D/2)*F(y)*X(y)/4 + (D/4 - 1/2)*(D - 1)*Iop(F(y)*Derivative(X(y), y), 1) - (D/2 - 1/2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  f(B) = (1 - D)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  f(C) = D*(1 - D/2)*F(y)*X(y)/4 + (D/4 - 1/2)*(D - 1)*Iop(F(y)*Derivative(X(y), y), 1) - (D/2 - 1/2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  C row uses A: False
+Table XIII gamma1
+  f(A) = D*(1 - D/2)*(D**2 - 4*D + 4)*F(y)*X(y)/2 + y*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) - (D/4 - 1/4)*(D**2 - 4*D + 4)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + (D/2 - 1)*(D - 1)*(D**2 - 4*D + 4)*Iop(F(y)*Derivative(X(y), y), 1) + (D/2 - 1)*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + (-2*D + (2 - y)*((D/2 - 1)**2 - 1) + 2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  f(B) = (1/4 - D/4)*(D**2 - 4*D + 4)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  f(C) = D*(1 - D/2)*(D**2 - 4*D + 4)*F(y)*X(y)/2 + y*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) - (D/4 - 1/4)*(D**2 - 4*D + 4)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + (D/2 - 1)*(D - 1)*(D**2 - 4*D + 4)*Iop(F(y)*Derivative(X(y), y), 1) + (D/2 - 1)*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + (-2*D + (2 - y)*((D/2 - 1)**2 - 1) + 2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  C row uses A: False
+Table XIV gamma2
+  f(A) = D*y*(1 - D/2)*Derivative(F(y)*X(y), y)/4 + y*(1 - y/2)*Derivative(F(y), y)*Derivative(X(y), y) + y*(D/2 - 1)*(D - 1)*F(y)*Derivative(X(y), y)/2 - y*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) - y*(D*(2 - y)*Derivative(F(y), y)*Derivative(X(y), y) + (-y**2 + 4*y)*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y))/2
+  f(B) = y*(1 - D)*Derivative(F(y), y)*Derivative(X(y), y)
+  f(C) = D*y*(1 - D/2)*Derivative(F(y)*X(y), y)/4 + y*(1 - y/2)*Derivative(F(y), y)*Derivative(X(y), y) + y*(D/2 - 1)*(D - 1)*F(y)*Derivative(X(y), y)/2 - y*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) - y*(D*(2 - y)*Derivative(F(y), y)*Derivative(X(y), y) + (-y**2 + 4*y)*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y))/2
+  C row uses A: False
+Table XV gamma3
+  f(A) = D*(1 - D/2)*(y**2*Derivative(F(y)*X(y), (y, 2)) + y*(D - 1)*Derivative(F(y)*X(y), y))/4 - 2*y*Derivative(F(y), y)*Derivative(X(y), y) + (1 - y/2)*(y**2*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y) + y*(D - 1)*Derivative(F(y), y)*Derivative(X(y), y)) + (D/2 - 1)*(D - 1)*(y**2*Derivative(F(y)*Derivative(X(y), y), y) + y*(D - 1)*F(y)*Derivative(X(y), y))/2 - (D/2 - 1/2)*(y**2*Derivative(F(y), y)*Derivative(X(y), y) + y*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1))
+  f(B) = (1 - D)*(y**2*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y) + y*(D - 1)*Derivative(F(y), y)*Derivative(X(y), y))
+  f(C) = D*(1 - D/2)*(y**2*Derivative(F(y)*X(y), (y, 2)) + y*(D - 1)*Derivative(F(y)*X(y), y))/4 - 2*y*Derivative(F(y), y)*Derivative(X(y), y) + (1 - y/2)*(y**2*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y) + y*(D - 1)*Derivative(F(y), y)*Derivative(X(y), y)) + (D/2 - 1)*(D - 1)*(y**2*Derivative(F(y)*Derivative(X(y), y), y) + y*(D - 1)*F(y)*Derivative(X(y), y))/2 - (D/2 - 1/2)*(y**2*Derivative(F(y), y)*Derivative(X(y), y) + y*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1))
+  C row uses A: False
+Table XVI delta
+  f(A) = C_Ai*Iop(X(y)*Derivative(F(y), (y, 2)), 2) + (D/8 - 1/4)*Iop(X(y)*Derivative(F(y), y), 2) - Iop(X(y)*Derivative(F(y), (y, 2)), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/4
+  f(B) = -3*Iop(X(y)*Derivative(F(y), (y, 2)), 2)/2
+  f(C) = (D/8 - 1/4)*Iop(X(y)*Derivative(F(y), y), 2) - Iop(X(y)*Derivative(F(y), (y, 2)), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/4
+  C row uses A: False
+Table XVII eps1
+  f(A) = -2*C_Ai*(D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) - C_Ai*((D/2 - 1)*(D - 1)*Iop(X(y)*Derivative(F(y), y), 1) + (D - 1)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2)) + D*(1 - D/2)*(-F(y)*X(y) + Iop(F(y)*X(y), 1)/2)/4 + (-D/4 + (D/2 - 1)**2/2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 3) + (D/16 - 1/8)*(D**2 - 4*D + 4)*Iop(X(y)*Derivative(F(y), y), 2) + (D/2 - 1)*(D - 1)*(-Iop(F(y)*Derivative(X(y), y), 1) + Iop(F(y)*Derivative(X(y), y), 2)/2) - (D - 1)*(-Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/2) + Iop(y*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y), 2) - 2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) + 2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) - Iop(y*Derivative(F(y), y)*Derivative(X(y), y), 2)/2
+  f(B) = D*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2)/2 - (D/2 - 1)**2*F(y)*X(y) - (D/2 - 1)**2*Iop(X(y)*Derivative(F(y), (y, 2)), 2) + (D/2 - 1)*Iop(X(y)*Derivative(F(y), y), 1) - (2*D - 2)*(-Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 2)/2) + (2*D - 2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)
+  f(C) = D*(1 - D/2)*(-F(y)*X(y) + Iop(F(y)*X(y), 1)/2)/4 + (-D/4 + (D/2 - 1)**2/2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 3) + (D/16 - 1/8)*(D**2 - 4*D + 4)*Iop(X(y)*Derivative(F(y), y), 2) + (D/2 - 1)*(D - 1)*(-Iop(F(y)*Derivative(X(y), y), 1) + Iop(F(y)*Derivative(X(y), y), 2)/2) - (D - 1)*(-Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/2) + Iop(y*Derivative(Derivative(F(y), y)*Derivative(X(y), y), y), 2) - 2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) + 2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2) - Iop(y*Derivative(F(y), y)*Derivative(X(y), y), 2)/2
+  C row uses A: False
+Table XVIII eps2
+  f(A) = -C_Ai*D*((D/2 - 1)*Iop(X(y)*Derivative(F(y), y), 1) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 2))/2 + y*(D/8 - 1/4)*Iop(X(y)*Derivative(F(y), y), 1) + Iop(X(y)*Derivative(F(y), y), 2)/4
+  f(B) = -D*(2 - y)*X(y)*Derivative(F(y), y)/2 + D*Iop(Derivative(F(y), y)*Derivative(X(y), y), 2)/2 - y*F(y)*X(y)/2 - y*Iop(X(y)*Derivative(F(y), (y, 2)), 1)/2 - (-y**2 + 4*y)*X(y)*Derivative(F(y), (y, 2))/2 - Iop(X(y)*Derivative(F(y), y), 1) - Iop(y*X(y)*Derivative(F(y), (y, 2)), 1)
+  f(C) = y*(D/8 - 1/4)*Iop(X(y)*Derivative(F(y), y), 1) + Iop(X(y)*Derivative(F(y), y), 2)/4
+  C row uses A: False
+Table XIX eps3
+  f(A) = -C_Ai*(y*(D/2 - 1)*X(y)*Derivative(F(y), y) + y*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)) + y**2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)/4 + y*(D/2 - 1/2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)/2 + (D/4 - 1/2)*(y**2*X(y)*Derivative(F(y), y)/2 + y*(D/2 - 1/2)*Iop(X(y)*Derivative(F(y), y), 1))
+  f(B) = -2*y**2*X(y)*Derivative(F(y), (y, 2)) - y*(D - 1)*X(y)*Derivative(F(y), y)/2 - y*(D - 1)*Iop(X(y)*Derivative(F(y), (y, 2)), 1)/2 - y*X(y)*Derivative(F(y), y) + y*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1) - (D/2 - 1)*(Iop(X(y)*Derivative(F(y), y), 1) + Iop(y*X(y)*Derivative(F(y), (y, 2)), 1))
+  f(C) = y**2*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)/4 + y*(D/2 - 1/2)*Iop(Derivative(F(y), y)*Derivative(X(y), y), 1)/2 + (D/4 - 1/2)*(y**2*X(y)*Derivative(F(y), y)/2 + y*(D/2 - 1/2)*Iop(X(y)*Derivative(F(y), y), 1))
+  C row uses A: True
+Table XX zeta
+  f(A) = C_Ai*(-2*Iop(X(y)*Derivative(F(y), (y, 2)), 2) + Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/2) - C_Ai*Iop(X(y)*Derivative(F(y), (y, 2)), 2) + (D/4 - 1/2)*(-Iop(X(y)*Derivative(F(y), y), 2) + Iop(X(y)*Derivative(F(y), y), 3)/2) + (D/4 - 1/2)*Iop(X(y)*Derivative(F(y), y), 2) + Iop(X(y)*Derivative(F(y), (y, 2)), 2) - Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/2
+  f(B) = -(D/4 - 1/2)*Iop(X(y)*Derivative(F(y), y), 2) + 4*Iop(X(y)*Derivative(F(y), (y, 2)), 2) - Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/2
+  f(C) = (D/4 - 1/2)*(-Iop(X(y)*Derivative(F(y), y), 2) + Iop(X(y)*Derivative(F(y), y), 3)/2) + (D/4 - 1/2)*Iop(X(y)*Derivative(F(y), y), 2) + Iop(X(y)*Derivative(F(y), (y, 2)), 2) - Iop(Derivative(F(y), y)*Derivative(X(y), y), 3)/2
+  C row uses A: False

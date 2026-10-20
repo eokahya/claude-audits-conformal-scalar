@@ -1,0 +1,22 @@
+our k^0 (= (54)) a ln a and a coefficients vs printed Tables VIII-X (comparison only)
+--- Table I rows 5-8 (weight included)
+   row 5: ours a[1/20 ln a + -9/40]   printed a[1/20 ln a + -9/40]   agree
+   row 6: ours a[11/40 ln a + -43/40]   printed a[11/40 ln a + -43/40]   agree
+   row 7: ours a[-1/2 ln a + 101/48]   printed a[-101/24 ln a + 101/48]   DIFFER
+   row 8: ours a[3/20 ln a + -83/120]   printed a[3/20 ln a + -83/120]   agree
+   Total: ours a[-1/40 ln a + 9/80]   printed a[-1/40 ln a + 9/80]   agree
+   (sum of the printed rows: a[-56/15 ln a + 9/80])
+--- Table II rows 5-8 (weight included)
+   row 5: ours a[4/3 ln a + -6]   printed a[4/3 ln a + -6]   agree
+   row 6: ours a[-14/3 ln a + 58/3]   printed a[-14/3 ln a + 58/3]   agree
+   row 7: ours a[-2/3 ln a + 2/3]   printed a[-4/3 ln a + 26/3]   DIFFER
+   row 8: ours a[4 ln a + -17/2]   printed a[4 ln a + -17/2]   agree
+   Total: ours a[0 ln a + 11/2]   printed a[-2/3 ln a + 51/2]   DIFFER
+   (sum of the printed rows: a[-2/3 ln a + 27/2])
+--- Table III rows 5-8 (weight NOT included)
+   row 5: ours a[-8 ln a + 36]   printed a[-8 ln a + 36]   agree
+   row 6: ours a[112 ln a + -452]   printed a[112 ln a + -452]   agree
+   row 7: ours a[-356 ln a + 1298]   printed a[-712 ln a + 2952]   DIFFER
+   row 8: ours a[252 ln a + -690]   printed a[128 ln a + -702]   DIFFER
+   Total: ours a[0 ln a + 192]   printed a[-352 ln a + 1834]   DIFFER
+   (sum of the printed rows: a[-480 ln a + 1834])

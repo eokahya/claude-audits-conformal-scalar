@@ -1,0 +1,30 @@
+== (a) tree-level operator identity, symbolic D ==
+  [d(a^(D-2) d) - xi R^ a^D](a^(1-D/2) f) - a^(D/2-1) d^2 f = 0
+  -> delta S/delta phi = a^{D/2-1} delta S~/delta phi~ at tree level (background), for all D
+== (b) printed curvature term of A (2)/B (1) (no sqrt(-g)), D = 4 ==
+  with sqrt(-g):    residual = 0
+  as printed:       residual = 2*(H*eta - 1)*(H*eta + 1)*(H**2*eta**2 + 1)*f(eta, x1)/(H*eta**3)  ;  equals 2H^2(a^3 - 1/a) f: True
+== (c) nonlocal term with the mapped kernel, D = 4, numerical (mpmath, 30 digits) ==
+  int d^4x' M^2 phi'        = 12.81154256248194754496546
+  a^(D/2-1) int M~^2 phi~'  = 12.81154256248194754496546
+  relative difference       = 1.2315e-31
+  with sqrt(-g') d^4x' (wrong measure): 88575.37428123954193908608  (differs)
+== (d) C (57): mode functions ==
+  rescaled tree equation (d_0^2 + k^2) u~0 = 0
+  physical tree equation on u0 = a^(1-D/2) u~0 (symbolic D): 0
+  D = 4: u0 = a^(1-D/2) u~0 -> 1 * u~0 / a  (i.e. u = u~/a)
+  B (2) u0 divided by (u~0/a): exp(I*eta_i*k)  (a constant phase)
+== (e) free 2-point functions transform with (aa')^{D/2-1} (inverse of the kernel map) ==
+  (aa')^(D/2-1) * dS conformal propagator - flat propagator = 0
+== (f) A (1): tree-order power spectra (literature check) ==
+  canonical Wronskian residual: 0;  late-time |u|^2 = H**2/(2*k**3)
+  Delta^2_h = k^3/(2 pi^2) * 64 pi G * |u|^2 -> 16*G*H**2/pi
+  Delta^2_R = k^3/(2 pi^2) * 4 pi G * |v|^2, |v|^2 = |u|^2/eps -> G*H**2/(pi*epsilon)
+== (g) corollary: plane-wave mode operators in cosmic time t (a = e^{Ht}, d/deta = a d/dt), D = 4 ==
+  rescaled: (-d_eta^2 - k^2) u~ + a^2 (u~_tt + H u~_t + k^2 u~/a^2) = 0
+  physical: [d(a^2 d) - 2H^2 a^4](u e^{ikx})/e^{ikx} + a^4 (u_tt + 3H u_t + 2H^2 u + k^2 u/a^2) = 0
+  physical operator on u = u~/a equals a x rescaled operator on u~: True
+  -> rescaled-frame one-loop mode equation: u~_tt + H u~_t + k^2 u~/a^2 = -(1/a^2) int d^4x' M~^2 u~0' e^{ik.(x'-x)}
+     physical-frame:                       u_tt + 3H u_t + 2H^2 u + k^2 u/a^2 = -(1/a^4) int d^4x' M^2 u0' e^{ik.(x'-x)}
+     (C (27), owned by task T29, prints 3H with u~ and 1/a^2; noted here, no T01 verdict)
+total runtime 7.6 s

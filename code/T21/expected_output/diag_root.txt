@@ -1,0 +1,12 @@
+=== label 3A (printed set, typo-corrected headers) ===
+  H0 exact           residual nonzero   offsets [-2, -1, 0]
+  H1 outer frozen    residual nonzero   offsets [-3, -2, -1, 0]
+  H2 inner frozen    residual nonzero   offsets [-3, -2, -1, 0]
+  H3 both frozen     residual nonzero   offsets [-3, -2, -1, 0]
+  (H0 - H3) offsets: [-3, -2, -1]
+=== label 4A (printed set, typo-corrected headers) ===
+  H0 exact           residual nonzero   offsets [-3, -2, -1, 0, 1]
+  H1 outer frozen    residual nonzero   offsets [-3, -2, -1, 0, 1]
+  H2 inner frozen    residual nonzero   offsets [-3, -2, -1, 0, 1]
+  H3 both frozen     residual nonzero   offsets [-3, -2, -1, 0, 1]
+  (H0 - H3) offsets: [-3, -2, -1, 0]

@@ -1,0 +1,10 @@
+D = 3: R(a^2 eta) = 6*H**2   (expected D(D-1)H^2 = 6*H**2)
+   g (eta - kappa eta h eta) - 1 has no O(kappa^0, kappa^1) part: True
+   O(kappa) of sqrt(-g) g^{mu nu} == 1/2 h eta^{mu nu} - h^{mu nu} : True
+   O(kappa) of sqrt(-g) R == h^{mu nu}_{,mu nu} - d^2 h : True
+D = 4: R(a^2 eta) = 12*H**2   (expected D(D-1)H^2 = 12*H**2)
+   g (eta - kappa eta h eta) - 1 has no O(kappa^0, kappa^1) part: True
+   O(kappa) of sqrt(-g) g^{mu nu} == 1/2 h eta^{mu nu} - h^{mu nu} : True
+   O(kappa) of sqrt(-g) R == h^{mu nu}_{,mu nu} - d^2 h : True
+Couplings: kinetic cubic vertex ~ kappa; conformal cubic vertex ~ (D-2)/(8(D-1)) kappa = kt.
+Cross diagram ~ kappa*kt = ktt^2 = (D - 2)/(8*(D - 1)) kappa^2;  B computed kt^2 = (D - 2)**2/(64*(D - 1)**2) kappa^2;  ratio kappa/kt = 8*(D - 1)/(D - 2) (D=4: 12)

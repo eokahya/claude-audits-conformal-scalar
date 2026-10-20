@@ -1,0 +1,394 @@
+% T15: Paper B -- kinetic logarithm terms (B.68)-(B.75) and Table I
+\providecommand{\TfifL}{L}
+\providecommand{\TfifG}{G}
+\providecommand{\TfifX}{\mathcal X}
+\providecommand{\TfifY}{\mathcal Y}
+\providecommand{\TfifI}[1]{I\!\left[#1\right]}
+
+\section{T15: Paper B: kinetic logarithm terms and Table I}
+\label{sec:T15}
+
+\begin{resultbox}[Summary of findings (T15)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{Derived result.} The $k\ln(aa')$ part of $i\Delta_A$ in terms 1--4 of \eqB{62} was evaluated exactly, as distributions, at general $D$. At $D=4$:
+\[
+\begin{aligned}
+-iM^2_{\rm 3ptK,log}={}&\kappa^2\frac{H^2}{8\pi^2}\Big\{2H^2(aa')^2\nabla^2F-(aa')\nabla^4I[F]\Big\}\\
+&+i\kappa^2\frac{H^2}{8\pi^2}\Big\{\ln(aa')\big[3a^2\square+6Ha\partial_0-4\nabla^2\big]+3H^2a^2\Big\}\delta^4 .
+\end{aligned}
+\]
+The nonlocal $\ln(aa')$ terms cancel among the four terms. At general $D$ their coefficient is $-2(D-4)/(D-3)$, as in KW07. No $(aa')^3H^4$ or $(aa')(a^2+a'^2)H^2\nabla^2$ structure survives.
+\item \textbf{Confirmed:} \eqB{68}; the local parts of \eqB{70} and \eqB{71}; \eqB{73} and \eqB{74} (= KW07 \textup{(I.86)}, \textup{(I.88)}); \eqB{75}. Setting $D=4$ from the start is legitimate.
+\item \textbf{\eqB{69}, \eqB{70}, \eqB{71}: substantive.} Their nonlocal parts disagree pointwise with brute-force differentiation of \eqB{62}. In \eqB{70} and \eqB{71} the non-$\delta$ part of $\partial_0'^2F$ is dropped, and the sign of the term in which $\partial'_0$ acts on $\ln(aa')$ is reversed. The local part of \eqB{69} has $-6\ln(aa')H^2a^2-3\ln(aa')\nabla^2$, where the derivation gives $+3H^2a^2-6\ln(aa')\nabla^2$.
+\item \textbf{\eqB{72}: substantive.} It is the correct sum of the printed \eqB{68}--\eqB{71}, so it inherits their errors. Local part: the derivation gives $-4\ln(aa')\nabla^2$ (printed $-1$) and no $\ln(aa')H^2a^2$ (printed $-6$). These differences do not depend on the convention used for the local terms.
+\item \textbf{Table I: substantive.} It inherits the errors of \eqB{72}, and it also evaluates \eqB{72} with $d/dx$ and $\int dx$ ($x=y/4$) while keeping the explicit factors of $y$, which contradicts \eqB{84}. The correct entries (unit $\kappa^2H^4/(4\pi)^4$) are: $(aa')^3H^4\colon 0$; $(aa')^2H^2\nabla^2\colon 4/x$; $(aa')(a^2+a'^2)H^2\nabla^2\colon 0$; $(aa')\nabla^4\colon -8\ln x$. Every printed $\ln(aa')$ entry should be zero.
+\item \textbf{Sequential pass.} No ledger entry from T01--T14 changes a T15 input value (Sec.~\ref{sec:T15:seq}), so the corrected-input result is the result above. All discrepancies listed here are \emph{new} errors made in \eqB{69}--\eqB{72} and Table~I; none is inherited from an earlier ledger item.
+\item \textbf{With the corrected 4-point part (T13, \eqB{57$'$}) the kinetic $\ln(aa')$ terms cancel.} The local $\ln(aa')$ and $H^2a^2$ terms of \eqB{72$'$} plus those of \eqB{57$'$} sum to $-\frac{(D-4)(D+1)}{4(D-3)}\,i\kappa^2k\{(D-1)[\ln(aa')\partial^2+H^2a^2]-4\ln(aa')\nabla^2\}\delta^D\to0$. Together with the nonlocal cancellation, the kinetic sector has no surviving $\ln(aa')$ term at $D=4$, which is the KW07 pattern. The finite $\ln(aa')$ terms of \eqB{152} and \eqB{174} that come from \eqB{57} and \eqB{72}, and the $\ln(aa')$ entries of Tables~I and VI, should all be zero.
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and scope}
+\label{sec:T15:goal}
+
+\paragraph{Targets \tP.}
+The targets are \eqB{68}--\eqB{72}: the logarithm parts of terms 1--4 of \eqB{62}, local and nonlocal, together with the claim that $D=4$ may be set from the start. Also: \eqB{73}--\eqB{74} (citation plus check), \eqB{75}, and all entries of Table~I, including whether the derivatives were taken with respect to $y$ or to $x=y/4$. Source: arXiv:1704.05880v3, pp.~6--12, read from page images rendered at 200\,dpi.
+
+\paragraph{Inputs \tP.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(I1)] \eqB{62}, terms 1--4, with their printed coefficients $-1,+C_A,-1,-1$, and \eqB{63}: $C_A=\frac{D-1}{D-3}$. Only the replacement $i\Delta_A\to k\ln(aa')$ is made:
+\begin{equation}
+\begin{aligned}
+\mathcal T_1&=-\kappa^2\partial_i\partial'_i\big[kL\,\partial_i\partial'_i G\big], &
+\mathcal T_2&=+\kappa^2C_A\,\partial_0\partial'_0\big[kL\,\partial_0\partial'_0 G\big],\\
+\mathcal T_3&=-\kappa^2\partial_i\partial'_0\big[kL\,\partial_i\partial'_0 G\big], &
+\mathcal T_4&=-\kappa^2\partial_0\partial'_i\big[kL\,\partial_0\partial'_i G\big],
+\end{aligned}
+\label{eq:T15:terms}
+\end{equation}
+with $L\equiv\ln(aa')$ and $G\equiv i\Delta_{\rm cf}(x;x')$. Repeated indices $i$ are summed.
+\item[(I2)] \eqB{45}: $i\Delta_A=A(y)+k\ln(aa')$, with $k=\frac{H^{D-2}}{(4\pi)^{D/2}}\frac{\Gamma(D-1)}{\Gamma(D/2)}\to\frac{H^2}{8\pi^2}$.
+\item[(I3)] \eqB{58}: $G=\frac{\Gamma(D/2-1)}{(4\pi)^{D/2}}\big(\frac{4}{\Delta x^2}\big)^{D/2-1}=(aa')^{D/2-1}F(y)$. It is a \emph{flat} function of $\Delta x=x-x'$, the massless flat propagator, and it obeys $\partial^2G=i\delta^D(x-x')$. This is also the $\delta$ term of \eqB{60} applied to $i\Delta_{\rm cf}$: $(aa')^{D/2-1}\,i a^{2-D}\delta^D=i\delta^D$.
+\item[(I4)] \eqB{56}: $\partial'_i=-\partial_i$ and $\nabla'^2=\nabla^2$ on functions of $\Delta x$; $\partial^2=-\partial_0^2+\nabla^2$. Also $\partial'_0=-\partial_0$ on $G$.
+\item[(I5)] \eqB{55}: $\square=-a^{-2}\partial_0^2-(D-2)Ha^{-1}\partial_0+a^{-2}\nabla^2$; $a=-1/(H\eta)$, so $\partial_0a=Ha^2$.
+\item[(I6)] \eqB{73}, \eqB{74} (= KW07 \textup{(I.86)}, \textup{(I.88)}, verified in the prior audit and re-checked here), and \eqB{84}: $I[f](y)=\int^y dy'f(y')$.
+\item[(I7)] Prior audit, ch.~04, Task~10 (KW07 \textup{(I.60)}--\textup{(I.67)}). From it come the distributional tools (D1)--(D3) and the structure of the computation. The script \texttt{check\_60\_67.py}, part (d), was adapted.
+\end{itemize}
+Not used as inputs: \eqB{68}--\eqB{72}, \eqB{75} and Table~I.
+
+\paragraph{Ledger status of the inputs (sequential pass) \tA.}
+The ledger entries that touch these inputs change none of their values:
+T02-2 ($i\Delta_{\rm cf}$ inside \eqB{62} is $(aa')^{D/2-1}F(y)$, which is the flat $G$ of (I3); this is the reading used here);
+T02-4 ($i\Delta_A=A(y)+k\ln(aa')$, the $k\ln(aa')$ piece being exactly what this task inserts);
+T14-5 (index reading of term 1 of \eqB{62}; irrelevant here, because $L$ is spatially constant).
+T14 confirmed terms 1--4 of \eqB{62}, with their coefficients and the definition sign of \eqB{13} (T14 corrected output (2)). The corrected inputs are therefore the printed ones, and \texttt{derived.py} has \texttt{CORRECTED\_INPUTS = INPUTS}.
+
+\paragraph{Conventions \tA.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(C1)] $l\equiv\ln a(\eta)$, $l'\equiv\ln a(\eta')$, $L=l+l'$. Then $\partial_0L=Ha$, $\partial'_0L=Ha'$, $\partial_0\partial'_0L=0$, and $\nabla L=0$.
+\item[(C2)] \emph{Kernel convention for local terms.} ``$L\,\mathcal O\,\delta^D$'' denotes the kernel $L(\eta,\eta')\,\mathcal O_x\delta^D(x-x')$. On a test function $g(x')$ it acts as $l\,\mathcal Og+\mathcal O(lg)$, the convention of the prior audit (I7). The alternative ``coincident-left'' (CL) convention places $L|_{x'=x}=2\ln a$ to the left of $\mathcal O$. The two conventions differ only by terms without $L$, so the coefficients of $L$-structures do not depend on the convention.
+\item[(C3)] Nonlocal terms are written as \emph{spatial} external operators ($\nabla^2$, $\nabla^4$) times powers of $a,a'$, acting on locally integrable functions of $y$: $F$, $yF'$ and $I[F]$. With these operators the split into local and nonlocal parts is unambiguous.
+\item[(C4)] Primes on functions of $y$ denote $d/dy$, and $I$ integrates in $y$, as \eqB{84} defines.
+\end{itemize}
+
+% ===================================================================
+\subsection{Derivation \texorpdfstring{\tD}{}}
+\label{sec:T15:der}
+
+\subsubsection{Step 1: exact decomposition of the four structures (general \texorpdfstring{$D$}{D})}
+Define $V_1\equiv\partial_i\partial'_i[L\partial_i\partial'_iG]$, $W\equiv\partial_0\partial'_0[L\partial_0\partial'_0G]$, $V_3\equiv\partial_i\partial'_0[L\partial_i\partial'_0G]$ and $V_4\equiv\partial_0\partial'_i[L\partial_0\partial'_iG]$. Then $\mathcal T_1=-\kappa^2kV_1$, $\mathcal T_2=\kappa^2kC_AW$, $\mathcal T_3=-\kappa^2kV_3$ and $\mathcal T_4=-\kappa^2kV_4$. By (I3) and (I4),
+\begin{equation}
+\partial_0\partial'_0G=-\partial_0^2G=i\delta^D-\nabla^2G,\qquad \partial_0'^2G=\partial_0^2G=\nabla^2G-i\delta^D ,
+\label{eq:T15:flat}
+\end{equation}
+exactly, as distributions.
+
+\emph{$V_1$.} $L$ does not depend on $\vec x,\vec x'$, and $\partial_i\partial'_iG=-\nabla^2G$. Hence
+\begin{equation}
+V_1=L\,\nabla^4G .
+\label{eq:T15:V1}
+\end{equation}
+The index pairing of the $T^A$ contraction in \eqB{62} ($\partial_i\partial'_i[\cdots\partial_j\partial'_j]$ versus $\partial_i\partial'_j[\cdots\partial_j\partial'_i]$) does not matter here, because $L$ is spatially constant.
+
+\emph{$W$.} Insert \eqref{eq:T15:flat}: $W=\partial_0\partial'_0[L\,i\delta^D]-\partial_0\partial'_0[L\nabla^2G]$. By (C1),
+$\partial_0\partial'_0(LG)=Ha\,\partial'_0G+Ha'\,\partial_0G+L\,\partial_0\partial'_0G$, and \eqref{eq:T15:flat} can be used once more. So
+\begin{equation}
+W=i\,\partial_0\partial'_0\big[L\delta^D\big]-iL\nabla^2\delta^D+L\nabla^4G-\TfifX,\qquad
+\TfifX\equiv H\big(a'\partial_0+a\partial'_0\big)\nabla^2G .
+\label{eq:T15:W}
+\end{equation}
+
+\emph{$V_3$, $V_4$.} The outer $\partial_i$ passes through $L$ and meets the inner one: $V_3=\partial'_0[L\nabla^2\partial'_0G]=Ha'\partial'_0\nabla^2G+L\nabla^2\partial_0'^2G$. With \eqref{eq:T15:flat}, and the mirror computation for $V_4$:
+\begin{equation}
+V_3=-iL\nabla^2\delta^D+L\nabla^4G+Ha'\partial'_0\nabla^2G,\qquad
+V_4=-iL\nabla^2\delta^D+L\nabla^4G+Ha\,\partial_0\nabla^2G .
+\label{eq:T15:V34}
+\end{equation}
+Since $G$ depends only on $\eta-\eta'$, $(\partial_0+\partial'_0)G=0$, and therefore
+\begin{equation}
+\TfifY\equiv H\big(a\partial_0+a'\partial'_0\big)\nabla^2G=-\TfifX ,\qquad
+Ha'\partial'_0\nabla^2G+Ha\partial_0\nabla^2G=-\TfifX .
+\label{eq:T15:XY}
+\end{equation}
+
+\subsubsection{Step 2: the local term \texorpdfstring{$\partial_0\partial'_0[L\delta^D]$}{d0 d0'[L delta]}}
+\textbf{Lemma.} In the kernel convention (C2),
+\begin{equation}
+\partial_0\partial'_0\big[L\,\delta^D\big]=-L\,\partial_0^2\delta^D+H^2a^2\delta^D
+=L\big[a^2\square+(D-2)Ha\partial_0-\nabla^2\big]\delta^D+H^2a^2\delta^D .
+\label{eq:T15:lemma}
+\end{equation}
+\emph{Proof.} Let the kernel act on $g(x')$ and integrate $\partial'_0$ by parts:
+$\int\! d^Dx'\,\partial_0\partial'_0[L\delta^D]g=-\partial_0\big[L(\eta,\eta)\partial_0g\big]=-2l\,\partial_0^2g-2Ha\,\partial_0g$.
+The kernel $-L\partial_0^2\delta^D$ acts as $-l\partial_0^2g-\partial_0^2(lg)=-2l\partial_0^2g-2Ha\partial_0g-H^2a^2g$.
+The difference is $H^2a^2g$. The second form follows from (I5): $-\partial_0^2=a^2\square+(D-2)Ha\partial_0-\nabla^2$.~$\blacksquare$\\
+In the CL convention, the same distribution reads $2\ln a\,[a^2\square+(D-2)Ha\partial_0-\nabla^2]\delta^D-2Ha\partial_0\delta^D$.
+Finally, $L\nabla^2\delta^D$ acts as $2l\nabla^2g$ in either convention (prior audit, (D3)).
+
+\subsubsection{Step 3: assembly at general \texorpdfstring{$D$}{D}}
+The logarithm contribution is $-iM^2_{\rm 3ptK,log}=\kappa^2k\,[-V_1+C_AW-V_3-V_4]$. From \eqref{eq:T15:V1}--\eqref{eq:T15:lemma}, with \eqref{eq:T15:XY}:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+structure $/\kappa^2k$ & $-V_1$ & $C_AW$ & $-V_3-V_4$ & total & $D=4$\\
+\midrule
+$L\,a^2\square\,i\delta^D$ & --- & $C_A$ & --- & $\frac{D-1}{D-3}$ & $3$\\
+$L\,Ha\partial_0\,i\delta^D$ & --- & $C_A(D-2)$ & --- & $\frac{(D-1)(D-2)}{D-3}$ & $6$\\
+$L\,\nabla^2\,i\delta^D$ & --- & $-2C_A$ & $+2$ & $-\frac{4}{D-3}$ & $-4$\\
+$H^2a^2\,i\delta^D$ & --- & $C_A$ & --- & $\frac{D-1}{D-3}$ & $3$\\
+$L\,\nabla^4G$ & $-1$ & $C_A$ & $-2$ & $-\frac{2(D-4)}{D-3}$ & $0$\\
+$\TfifX$ & --- & $-C_A$ & $+1$ & $-\frac{2}{D-3}$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(For the $\TfifX$ row, $-V_3-V_4\supset-(Ha'\partial'_0+Ha\partial_0)\nabla^2G=+\TfifX$.)
+
+\subsubsection{Step 4: the \texorpdfstring{$F$}{F} basis}
+With $G=(aa')^nF(y)$, $n=\frac D2-1$, we have $(a'\partial_0+a\partial'_0)(aa')^n=2nHaa'(aa')^n$. Then \eqB{73} gives
+\begin{equation}
+\TfifX=(aa')^{\frac D2-1}\Big[\big(2n-(D-1)\big)H^2aa'\nabla^2F+\tfrac12\nabla^4I[F]\Big]
+=(aa')^{\frac D2-1}\Big[-H^2aa'\nabla^2F+\tfrac12\nabla^4I[F]\Big],
+\label{eq:T15:XF}
+\end{equation}
+since $2n-(D-1)=-1$ for every $D$. Cross-check: \eqB{74} gives
+$\TfifY=(aa')^n\{H^2(a^2+a'^2)\nabla^2[yF'+nF]+H^2aa'\nabla^2[2yF'+(D-1)F]-\frac12\nabla^4I[F]\}$.
+Because $F\propto y^{1-D/2}$, $yF'=-nF$, and this reduces to $-\TfifX$, as \eqref{eq:T15:XY} requires. The structure $(aa')^n(a^2+a'^2)H^2\nabla^2$ therefore drops out identically.
+\emph{Distributional validity of \eqB{73} here.} \eqB{73} is a pointwise identity for $x\neq x'$. Applied to $f=F$ at $D=4$, both sides are of degree $-3$ in $\Delta x$ (times smooth functions of $\eta,\eta'$), while any difference supported at $x=x'$ would have to be built from $\delta^4$ (degree $-4$) and its derivatives. Hence no $\delta$ term is lost, and the conversion may be done under the outer $\nabla^2$. The same counting applies to \eqB{74}.
+The general-$D$ result is
+\begin{equation}
+\begin{aligned}
+-iM^2_{\rm 3ptK,log}={}&\kappa^2k\Big\{-\frac{2(D-4)}{D-3}\,\ln(aa')\nabla^4G+\frac{2}{D-3}(aa')^{\frac D2-1}\Big[H^2aa'\nabla^2F-\tfrac12\nabla^4I[F]\Big]\Big\}\\
+&+i\kappa^2k\Big\{\ln(aa')\Big[\tfrac{D-1}{D-3}a^2\square+\tfrac{(D-1)(D-2)}{D-3}Ha\partial_0-\tfrac{4}{D-3}\nabla^2\Big]+\tfrac{D-1}{D-3}H^2a^2\Big\}\delta^D .
+\end{aligned}
+\label{eq:T15:genD}
+\end{equation}
+These coefficients have the same pattern as the KW07 result (prior audit, Task~10, eq.~(I.67) at general $D$): $\frac{D-1}{D-3}$, $-\frac4{D-3}$, $-\frac{2(D-4)}{D-3}$, $\frac2{D-3}$.
+
+\subsubsection{Step 5: is \texorpdfstring{$D=4$}{D=4} from the start legitimate?}
+Yes. Every nonlocal term in \eqref{eq:T15:genD} is a smooth function of $\eta,\eta'$ times spatial derivatives of a \emph{single} locally integrable function, $G\sim\Delta x^{2-D}$ or $I[F]$. Such terms are finite distributions, analytic near $D=4$. No product of two propagators occurs, so no pole can arise.
+$I[F]=\frac{c_D}{2-D/2}y^{2-D/2}$ contains a $y$-independent $1/(D-4)$ term, but $\nabla^4$ annihilates it. The only coefficient that vanishes at $D=4$, $-\frac{2(D-4)}{D-3}$, multiplies the finite distribution $\ln(aa')\nabla^4G$. The local coefficients have no poles. Setting $D=4$ before the derivatives therefore changes the result only at $\order{D-4}$; with $C_A=3$ the $\ln(aa')\nabla^4G$ terms cancel exactly. This confirms the claim of \PB\ stated before \eqB{68}.
+
+\subsubsection{Step 6: the result at \texorpdfstring{$D=4$}{D=4}, term by term}
+At $D=4$, $n=1$, $C_A=3$ and $k=\frac{H^2}{8\pi^2}$. From \eqref{eq:T15:V1}--\eqref{eq:T15:XF}, with $P_3\equiv H^2(aa')a'^2\nabla^2F$, $Q_3\equiv H(aa')a'\partial'_0\nabla^2F$ and $P_4,Q_4$ ($a'\leftrightarrow a$):
+\begin{equation*}
+\mathcal T_1=-\kappa^2\frac{H^2}{8\pi^2}\ln(aa')(aa')\nabla^4F(y)+\order{D-4}\qquad\text{(no local part)}
+\tag{B.68}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\mathcal T_2={}&\kappa^2\frac{H^2}{8\pi^2}\Big\{3\ln(aa')(aa')\nabla^4F+3H^2(aa')^2\nabla^2F-\tfrac32(aa')\nabla^4I[F]\Big\}\\
+&+i\kappa^2\frac{H^2}{8\pi^2}\Big\{\ln(aa')\big[3a^2\square+6Ha\partial_0-6\nabla^2\big]+3H^2a^2\Big\}\delta^4
+\end{aligned}
+\tag{B.69$'$}
+\end{equation*}
+\begin{equation*}
+\mathcal T_3=-\kappa^2\frac{H^2}{8\pi^2}\Big\{P_3+Q_3+\ln(aa')(aa')\nabla^4F\Big\}+i\kappa^2\frac{H^2}{8\pi^2}\ln(aa')\nabla^2\delta^4
+\tag{B.70$'$}
+\end{equation*}
+\begin{equation*}
+\mathcal T_4=-\kappa^2\frac{H^2}{8\pi^2}\Big\{P_4+Q_4+\ln(aa')(aa')\nabla^4F\Big\}+i\kappa^2\frac{H^2}{8\pi^2}\ln(aa')\nabla^2\delta^4
+\tag{B.71$'$}
+\end{equation*}
+Using $P_3+P_4+Q_3+Q_4=\TfifY|_{D=4}=H^2(aa')^2\nabla^2F-\frac12(aa')\nabla^4I[F]$, the sum is
+\begin{resultbox}[Result of T15 (\eqB{72} corrected)]
+\begin{equation*}
+\begin{aligned}
+-iM^2_{\rm 3ptK,log}={}&\kappa^2\frac{H^2}{8\pi^2}\Big\{2H^2(aa')^2\nabla^2F(y)-(aa')\nabla^4I[F](y)\Big\}\\
+&+i\kappa^2\frac{H^2}{8\pi^2}\Big\{\ln(aa')\big[3a^2\square+6Ha\partial_0-4\nabla^2\big]+3H^2a^2\Big\}\delta^4(x-x')+\order{D-4}
+\end{aligned}
+\tag{B.72$'$}
+\end{equation*}
+Local part in the CL convention: $i\kappa^2\frac{H^2}{8\pi^2}\{2\ln a\,[3a^2\square+6Ha\partial_0-4\nabla^2]-6Ha\partial_0\}\delta^4$.
+\end{resultbox}
+
+\subsubsection{Step 7: \texorpdfstring{\eqB{75}}{(B.75)} and Table I}
+At $D=4$, \eqB{58} gives $F=\frac{H^2}{16\pi^2}\frac4y=\frac{H^2}{(4\pi)^2}\frac1x$ with $x=y/4$. This is \eqB{75}, confirmed.
+By \eqB{84}, $I[F]=\int dy\,F=\frac{H^2}{4\pi^2}\ln y=\frac{H^2}{4\pi^2}\ln x+\text{const}$; the constant is annihilated by $\nabla^4$. Also $yF'=-F$.
+Since $\kappa^2kF=2\frac{\kappa^2H^4}{(4\pi)^4}\frac1x$ and $\kappa^2kI[F]=8\frac{\kappa^2H^4}{(4\pi)^4}\ln x$, \eqB{72$'$} gives:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+External operator & Table I, derived (coef.\ of $\frac{\kappa^2H^4}{(4\pi)^4}$) & Table I, printed\\
+\midrule
+$(aa')^3H^4$ & $0$ & $-\frac{48}{x}-\ln(aa')\frac{30}{x}$\\
+$(aa')^2H^2\nabla^2$ & $\frac{4}{x}$ & $12\ln x-\frac{10}{x}+\ln(aa')[9\ln x+\frac{20}{x}]$\\
+$(aa')(a^2+a'^2)H^2\nabla^2$ & $0$ & $-\frac6x+\ln(aa')\frac{12}{x}$\\
+$(aa')\nabla^4$ & $-8\ln x$ & $-\ln x+\ln(aa')[2\ln x-\frac2x]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===================================================================
+\subsection{Comparison with the printed values}
+\label{sec:T15:comp}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Item & Derived (units $\kappa^2\frac{H^2}{8\pi^2}$; local: $i\kappa^2\frac{H^2}{8\pi^2}$) & Printed\\
+\midrule
+\eqB{68} & $-L(aa')\nabla^4F$ & same\\
+\eqB{69} nonlocal & $3L(aa')\nabla^4F+3H^2(aa')^2\nabla^2F-\frac32(aa')\nabla^4I[F]$ & $-[24+15L]H^4(aa')^3F+[6+\frac92L]H^2(aa')^2\nabla^2I[F]$\\
+\eqB{69} local & $L[3a^2\square+6Ha\partial_0-6\nabla^2]+3H^2a^2$ & $L[3a^2\square+6Ha\partial_0-6H^2a^2-3\nabla^2]$\\
+\eqB{70} nonlocal & $-[P_3+Q_3]-L(aa')\nabla^4F$ & $+[1-2L][P_3+Q_3]$ (with $\nabla^2$ on the whole bracket; as printed, $Q_3$ lacks $\nabla^2$)\\
+\eqB{70}, \eqB{71} local & $L\nabla^2$ each & same\\
+\eqB{71} nonlocal & mirror of \eqB{70} & mirror of \eqB{70}\\
+\eqB{72} nonlocal & $2H^2(aa')^2\nabla^2F-(aa')\nabla^4I[F]$ & $-15[\frac85+L]H^4(aa')^3F+\frac92[\frac43+L]H^2(aa')^2\nabla^2I[F]$ $-[-\frac12+L]H^2(aa')^2\nabla^2[6F+4yF']-[-\frac12+L]H^2(aa')(a^2+a'^2)\nabla^2[2F+2yF']$ $+[-\frac12+L](aa')\nabla^4I[F]-L(aa')\nabla^4F$\\
+\eqB{72} local & $L[3a^2\square+6Ha\partial_0-4\nabla^2]+3H^2a^2$ & $L[3a^2\square+6Ha\partial_0-6H^2a^2-\nabla^2]$\\
+\eqB{73}, \eqB{74} & verified for generic $f(y)$, $D=3,\dots,6$ & same\\
+\eqB{75} & $F\to\frac{H^2}{(4\pi)^2x}$ & same\\
+Table I & see Step 7 & see Step 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebox}[Diagnosis (printed versus printed, and printed versus derived)]
+\begin{itemize}[leftmargin=12pt,itemsep=2pt]
+\item \textbf{\eqB{72} is the correct sum of the printed \eqB{68}--\eqB{71}.} Nonlocal: \eqB{70} plus \eqB{71}, converted with \eqB{74}, gives exactly the $[-\frac12+L]$ terms. Local: $-3+1+1=-1$. The errors are therefore in \eqB{69}--\eqB{71}.
+\item \textbf{\eqB{70}, \eqB{71}.} The exact third term is $-\kappa^2k\{(1+2L)[P_3+Q_3]+L(aa')\nabla^2\partial_0'^2F|_{\rm naive}\}$; the printed one is $-\kappa^2k(-1+2L)[P_3+Q_3]$. So the printed result (i) drops the non-$\delta$ part of $\partial_0'^2F$ and (ii) reverses the sign of the term in which $\partial'_0$ acts on $\ln(aa')$ (\texttt{check\_diagnosis.py}). The dropped piece in (i) is the one that carries the $\ln(aa')\nabla^4F$ needed for the cancellation.
+\item \textbf{\eqB{69}.} The intermediate line of \eqB{69} (rendered page 10) writes $\partial_0\partial'_0[(aa')F]=H^2(aa')^2F+H(aa')(a'\partial_0+a\partial'_0)F+(aa')\partial_0\partial'_0F$ and then replaces $(aa')\partial_0\partial'_0F$ by $i\delta^4$ alone. Its regular part is not zero: by \eqref{eq:T15:flat} the three pieces must add up to $\partial_0\partial'_0G=i\delta^4-\nabla^2G$, so the dropped regular part is $-\nabla^2G-H^2(aa')^2F-H(aa')(a'\partial_0+a\partial'_0)F$. This is the origin of the missing $3\ln(aa')(aa')\nabla^4F$ and, through the outer $\partial_0\partial'_0$, of the missing second local term $-iL\nabla^2\delta$. The final nonlocal part contains no $\ln(aa')(aa')\nabla^4F$. The printed $(aa')^3H^4F$ and $\nabla^2I[F]$ coefficients were not reconstructed: the one rule tried by hand (keep only the $\delta$ part of every $\partial_0\partial'_0F$ and use \eqB{73}) does not reproduce them. Its local part misses the second $\delta$ term $-iL\nabla^2\delta$ of \eqref{eq:T15:W}, and has $-2LH^2a^2$ (per unit $C_A$) where the Lemma \eqref{eq:T15:lemma} gives $+H^2a^2$.
+\item \textbf{Table I $=$ printed \eqB{72} evaluated with $x$-calculus.} The printed Table I is reproduced exactly from the printed \eqB{72} if $yF'\to y\,dF/dx=-4F$ and $I[F]\to\int dx\,F=\frac{H^2}{16\pi^2}\ln x$ (\texttt{derived.py}). With the $y$-calculus that \eqB{84} prescribes, the printed \eqB{72} would instead give $(aa')^3H^4\colon-\frac{48}x-\frac{30L}x$; $(aa')^2H^2\nabla^2\colon 48\ln x+\frac2x+L[36\ln x-\frac4x]$; $(aa')(a^2+a'^2)H^2\nabla^2\colon0$; $(aa')\nabla^4\colon-4\ln x+L[8\ln x-\frac2x]$. Under the $x$-calculus, even the correct \eqB{72$'$} would give $-2\ln x$ instead of $-8\ln x$ in the last row.
+\item \textbf{Consequences.} Table~I enters Table~VI. The local $\ln(aa')$ terms of \eqB{72} enter the finite $\ln(aa')$ terms of \eqB{152}, \eqB{165} and \eqB{174}, and through them \PC. All of these inherit the discrepancies found here. With the corrected 4-point part of T13 the local $\ln(aa')$ terms cancel at $D=4$ (Sec.~\ref{sec:T15:T13}); Table~VI, \eqB{152}--\eqB{174} and \PC\ themselves are not re-derived here.
+\end{itemize}
+\end{notebox}
+
+% ===================================================================
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{sec:T15:seq}
+\paragraph{Corrected inputs.} As stated in Sec.~\ref{sec:T15:goal}, the ledger (T01--T14) changes no T15 input value, so the derivation above already uses our corrected inputs. Two corrected outputs of earlier tasks were compared with it:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item T02 hand-off (inner-$\delta$ localization of \eqB{69}, with $L=2\ln a$ on the left): $[3L,\,6L-6,\,-3L,\,0]$ in the basis $[a^2\square,Ha\partial_0,\nabla^2,H^2a^2]\delta^4$. This is $C_A\,i\partial_0\partial'_0[L\delta^4]$ of \eqref{eq:T15:lemma} in the CL convention, i.e.\ only the first $\delta$ term of $W$. Our full local part of $\mathcal T_2$ adds the second $\delta$ term $-iC_AL\nabla^2\delta$ (from writing the nonlocal remainder as $L\nabla^4G$, the representation used by \eqB{72} and Table~I), giving $-6L\nabla^2$. Consistent.
+\item T14 corrected outputs (6) and (8) (the $\delta\times k\ln(aa')$ piece of term 2 and the canonical split of terms 1--4) agree with \eqref{eq:T15:genD} term by term: local $C_A[L(\partial^2-2\nabla^2)+H^2a^2]+2L\nabla^2$, nonlocal $(C_A-3)L\nabla^4G+(C_A-1)H(a-a')\partial_0\nabla^2G$, with $H(a-a')\partial_0\nabla^2G=-\TfifX$.
+\end{itemize}
+
+\paragraph{Inherited versus new.} No discrepancy of this task is inherited from a ledger item. Within the task, the errors propagate as follows:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.6cm}p{2.3cm}p{9.4cm}@{}}
+\toprule
+Item & Status & Origin\\
+\midrule
+\eqB{69} & new & regular part of $(aa')\partial_0\partial'_0F$ dropped in the intermediate line; local $\ln(aa')H^2a^2$ term wrong\\
+\eqB{70}, \eqB{71} & new & non-$\delta$ part of $\partial_0'^2F$ dropped; sign of the $\partial'_0\ln(aa')$ term reversed; $\nabla^2$ missing on the $\partial'_0$ term (typo)\\
+\eqB{72} & new (within T15) & correct sum of the printed \eqB{68}--\eqB{71}: it carries their errors, counted once here as the result that propagates\\
+Table I & new, two causes & (i) carries \eqB{72}; (ii) independent $x$-calculus error (contradicts \eqB{84})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===================================================================
+\subsection{Combination with the corrected kinetic 4-point part (T13)}
+\label{sec:T15:T13}
+T13 replaced the printed \eqB{57} by \eqB{57$'$}. Its finite terms that are not $\pi\cot$ poles are, in the same kernel convention (C2) and units $i\kappa^2k$,
+$-\frac{D(D-1)}4\ln(aa')\partial^2+D\ln(aa')\nabla^2-\frac{D(D-1)}4H^2a^2$, plus an $\order{D-4}$ term without $\ln(aa')$, where $\partial^2=a^2\square+(D-2)Ha\partial_0$. Adding the local part of \eqref{eq:T15:genD}:
+\begin{equation}
+\begin{aligned}
+&\Big[\tfrac{D-1}{D-3}-\tfrac{D(D-1)}4\Big](L\partial^2+H^2a^2)+\Big[D-\tfrac4{D-3}\Big]L\nabla^2\\
+&\qquad=-\frac{(D-4)(D+1)}{4(D-3)}\Big\{(D-1)\big[L\partial^2+H^2a^2\big]-4L\nabla^2\Big\}\ \to\ 0 .
+\end{aligned}
+\label{eq:T15:cancel}
+\end{equation}
+The $\ln(aa')$ terms \emph{and} the non-log $H^2a^2$ terms cancel exactly at $D=4$, with the same factor $(D-4)(D+1)/(4(D-3))$ as in the audited KW07 cancellation of (I.44) against (I.63)--(I.67) (prior audit, Ch.~4, Task~10, as also noted in T14 output (8)). The nonlocal $\ln(aa')$ terms cancel among terms 1--4 by themselves (Step~3), and the 4-point part is purely local. Hence the kinetic sector of \PB\ contains \emph{no} $\ln(aa')$ term at $D=4$. In the basis and units ($i\kappa^2/(4\pi)^2$) of \eqB{152}: \eqB{72$'$} gives $(6,12,0,-8)$, \eqB{57$'$} gives $(-6,-12,0,8)$, and the sum is zero (\texttt{check\_kinetic\_log\_total.py}).
+For comparison: printed \eqB{72} plus \eqB{57$'$} leaves $i\kappa^2k\{3L\nabla^2-6LH^2a^2-3H^2a^2\}\delta^4$ (T13 observation (8), reproduced), and printed \eqB{72} plus printed \eqB{57} gives the $(11/4,11/2,-6,-3/2)$ of \eqB{152}, up to the factor-2 issue ruled on below.
+
+% ===================================================================
+\subsection{Reader flags}
+\label{sec:T15:flags}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.6cm}p{2.2cm}p{8.5cm}@{}}
+\toprule
+Flag (Paper B) & Ruling & Reason\\
+\midrule
+$x$ vs $y$ derivatives in Tables I and II & confirmed (Table I) & The printed Table~I is reproduced exactly from the printed \eqB{72} only with $yF'\to-4F$ and $I[F]\to\frac{H^2}{16\pi^2}\ln x$ (\texttt{derived.py}). \eqB{84} prescribes $y$; with it the printed \eqB{72} gives other entries (Diagnosis). Table~II belongs to another task.\\
+Table~I term missing from Table~VI & confirmed as printed-vs-printed & Table~VI's $(aa')^2H^2\nabla^2$ row (p.~23) has no $12\ln x$, while its $(aa')\nabla^4$ row contains Table~I's $-\ln x$ and all $\ln(aa')$ parts are copied verbatim. Moot after correction: the corrected Table~I has no $\ln x$ in that row ($4/x$), and Table~VI must receive $4/x$ ($\epsilon_1$) and $-8\ln x$ ($\zeta$) and no $\ln(aa')$ entries (owner of Table~VI: T24).\\
+$\ln(aa')$ terms do not cancel & confirmed as printed; resolved & In the correct computation they cancel: nonlocal ones among terms 1--4 (coefficient $-2(D-4)/(D-3)$), local ones against \eqB{57$'$}, Eq.~\eqref{eq:T15:cancel}. The survival in \PB\ is caused by the errors in \eqB{69}--\eqB{71} (this task) and in \eqB{57} (T13-7b), not by a relative sign between the 3- and 4-point parts.\\
+Factor 2 in the $\ln(aa')$ coefficients of \eqB{152}/\eqB{174} & confirmed as printed-vs-printed & $(11/4,11/2,-6,-3/2)$ is exactly printed \eqB{57} $+$ printed \eqB{72}, but with $i\kappa^2/(4\pi)^2$ instead of $i\kappa^2/(8\pi^2)$. Moot after correction (corrected sum zero). Owner T23/T27.\\
+Equation typos: \eqB{69} intermediate shows only the $\delta$ part & not a typo & It is the origin of the substantive error in \eqB{69} (Diagnosis).\\
+Equation typos: \eqB{70}--\eqB{71} $\nabla^2$ misplaced & confirmed (typo) & $H(aa')a'\partial'_0F$ lacks $\nabla^2$ (dimensions); \eqB{72} uses it with $\nabla^2$. The content of \eqB{70}--\eqB{71} is in addition substantively wrong.\\
+Distributional content of external operators & ruled for T15 & Here the nonlocal parts are spatial operators acting on locally integrable functions ($G$, $F$, $I[F]$), understood as distributions (C3); the local part \eqref{eq:T15:genD} is defined relative to exactly this representation and is verified as a full distribution (scripts (a), (b)). No double counting arises in T15. For the other tables the question stays open.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Paper~A flag~14 concerns A's 3-point part and \eqB{64} organization; it is not a T15 item.
+
+% ===================================================================
+\subsection{Code checks \texorpdfstring{\tC}{}}
+\label{sec:T15:code}
+The scripts are in \texttt{code/T15/} (SymPy 1.14, mpmath 1.3). All were run, and their outputs are in \texttt{expected\_output/}. They are independent of the analytic derivation above: only \texttt{derived.py} encodes it, and the brute-force checks start from \eqB{62} directly.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item[(a)] \texttt{check\_generic\_identity.py}: the decompositions \eqref{eq:T15:V1}--\eqref{eq:T15:XY} hold \emph{exactly} for an arbitrary smooth $G(\eta-\eta',\vec x-\vec x')$, with $i\delta^D$ replaced by $S\equiv\partial^2G$, in $D=3$ and $4$. Two perturbed variants fail, as they must. Since the identities hold for every smooth $G$, they hold for distributions, and $S=i\delta^D$ for the propagator.
+\item[(b)] \texttt{check\_local\_testfunction.py}: test-function check of the local parts. The $\delta$ function is replaced by a Gaussian of width $\epsilon$, and a test function $h_t(\eta')e^{i\vec q\cdot\vec x'}$ is used. The exact action of the local part of $W$ converges to the Lemma \eqref{eq:T15:lemma} in both conventions, with differences of $1.1\times10^{-8}$ (kernel) and $5.6\times10^{-8}$ (CL) at $\epsilon=10^{-4}$, falling like $\epsilon^2$. The printed local part of \eqB{69} differs by $0.23$ (kernel) and $1.02$ (CL), independent of $\epsilon$. The $V_3$ local term acts as $2q^2\ln a\,h$.
+\item[(c)] \texttt{check\_73\_74.py}: \eqB{73} and \eqB{74} hold for generic $f(y)$ at $D=3,4,5,6$; a sign-flipped \eqB{74} fails. $G$ is flat. \eqref{eq:T15:XF} and $\TfifY=-\TfifX$ hold at 40 digits.
+\item[(d)] \texttt{check\_pointwise.py} (adapted from part (d) of the prior audit's \texttt{check\_60\_67.py}): brute-force differentiation of $\mathcal T_1$--$\mathcal T_4$ from \eqB{62}, at three spacelike points with 30 digits. Relative differences are exactly $0$ for the derived nonlocal parts, term by term in both the $G$ and the $F$ forms, and $\le4\times10^{-31}$ for the sum and for the derived Table~I. The printed \eqB{68} agrees. For \eqB{69}--\eqB{72} and the printed Table~I the relative differences are $0.06$--$1.0$. At $D=5$ the general-$D$ formula \eqref{eq:T15:genD} agrees exactly; omitting its $\order{D-4}$ term $\ln(aa')\nabla^4G$ does not.
+\item[(e)] \texttt{check\_diagnosis.py}: the exact decomposition of $\mathcal T_3$ quoted in the Diagnosis, and the two separate defects of \eqB{70}. Their sum accounts for the whole difference, to $10^{-33}$.
+\item[(f)] \texttt{derived.py}: \texttt{assemble(inputs)} recomputes \eqref{eq:T15:genD}, the $D=4$ term-by-term forms and Table~I (in the $y$- and the $x$-calculus) from \texttt{printed\_inputs.INPUTS}; \texttt{compare()} prints the comparisons and the printed-versus-printed bookkeeping; \texttt{corrected\_outputs()} returns the final results (with \texttt{CORRECTED\_INPUTS = INPUTS}).
+\item[(g)] \texttt{check\_kinetic\_log\_total.py} (sequential pass): exact-in-$D$ sum \eqref{eq:T15:cancel} of the local part of \eqB{72$'$} and the finite terms of \eqB{57$'$} (T13); printed \eqB{57}$+$\eqB{72} $=$ printed \eqB{152} coefficients (factor-2 flag); the remainder of printed \eqB{72} $+$ \eqB{57$'$}.
+\end{itemize}
+Extract of the actual output, reformatted to fit the page; ``rel'' is the relative difference to the brute force (full text in \texttt{expected\_output/check\_pointwise.txt} and \texttt{check\_local\_testfunction.txt}):
+{\scriptsize
+\begin{verbatim}
+ point 0: eta=-13/10, eta'=-7/10, x=(9/10, -1/2, 7/5)
+   T1: brute=-0.00047227685078253  rel(derived G)=0  rel(derived F)=0  rel(printed (68))=0
+   T2: brute= 0.0017191251386202   rel(derived G)=0  rel(derived F)=0  rel(printed (69))=1.0
+   T3: brute=-0.00069060071864608  rel(derived G)=0  rel(derived F)=0  rel(printed (70))=0.67
+   T4: brute=-0.00035471784500985  rel(derived G)=0  rel(derived F)=0  rel(printed (71))=1.0
+   sum: brute=0.00020152972418174  rel(derived 2B3-B5)=4.2e-31  rel(printed (72))=1.0
+   Table I: rel(der, y-calc)=4.2e-31  rel(der, x-calc)=0.10  rel(printed Table I)=1.0
+ D = 5, point 0: rel(general-D formula)=0  rel(without the O(D-4) term)=1.0
+ local W:  eps    |ex-der(kern)|  |ex-der(CL)|  |ex-pr(kern)|  |ex-pr(CL)|
+           1e-02  1.1e-4          5.6e-4        0.230         1.023
+           1e-03  1.1e-6          5.6e-6        0.230         1.023
+           1e-04  1.1e-8          5.6e-8        0.230         1.023
+\end{verbatim}
+}
+\noindent Limits of the checks: the pointwise checks test the nonlocal parts at separated points only. The local parts are covered by (a), which is exact and holds for every smooth $G$, together with the test-function check (b), which is numerical with a nascent $\delta$. The propagator equation $\partial^2G=i\delta^D$ itself is an input and was not re-checked.
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T15:verdicts}
+\begin{center}
+\small
+\begin{tabular}{p{3.4cm}p{2.3cm}p{8.4cm}}
+\toprule
+Target & Verdict & Evidence\\
+\midrule
+\eqB{68} & confirmed & derived; pointwise exact\\
+\eqB{69} nonlocal & substantive & pointwise brute force; $\ln(aa')(aa')\nabla^4F$ missing; $H^4(aa')^3F$, $\nabla^2I[F]$ spurious\\
+\eqB{69} local & substantive & $L\nabla^2$: $-6$ vs $-3$; $LH^2a^2$: $0$ vs $-6$ (convention independent); non-$L$ $+3H^2a^2$ is absorbable ($c_3$ form)\\
+\eqB{70}, \eqB{71} nonlocal & substantive & dropped naive $\partial_0'^2F$; sign of the $\partial'_0\ln(aa')$ term\\
+\eqB{70} printed form & typo & $H(aa')a'\partial'_0F$ lacks $\nabla^2$ (dimensions); \eqB{72} uses it with $\nabla^2$\\
+\eqB{70}, \eqB{71} local & confirmed & $+i\kappa^2kL\nabla^2\delta^4$ each\\
+\eqB{72} nonlocal & substantive & carries the errors of \eqB{69}--\eqB{71} (correct sum of the printed terms)\\
+\eqB{72} local & substantive & $L\nabla^2$: $-4$ vs $-1$; $LH^2a^2$: $0$ vs $-6$; not of counterterm form\\
+$D=4$ from the start & confirmed & general-$D$ result \eqref{eq:T15:genD}; only $-\frac{2(D-4)}{D-3}L\nabla^4G$ vanishes\\
+\eqB{73}, \eqB{74} & confirmed & prior audit (KW07 \textup{(I.86)}, \textup{(I.88)}); symbolic, $D=3$--$6$\\
+\eqB{75} & confirmed & from \eqB{58}\\
+Table I, all entries & substantive & carries \eqB{72}, plus $x$-calculus with explicit $y$ (contradicts \eqB{84}); correct: $0$, $4/x$, $0$, $-8\ln x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No printed \emph{input} was found to be wrong; terms 1--4 of \eqB{62} are confirmed by T14. All non-confirmed verdicts above are new errors made in this step (Sec.~\ref{sec:T15:seq}); none is inherited from the ledger. Additional sequential-pass result: kinetic $\ln(aa')$ total with \eqB{57$'$} $=0$ at $D=4$, Eq.~\eqref{eq:T15:cancel}.
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T15:record}
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item Read \PB\ pp.~6--12 from page images at 200\,dpi: \eqB{45}, \eqB{47}--\eqB{51}, \eqB{55}--\eqB{75}, Table~I and \eqB{84}--\eqB{89}.
+\item Derived by hand: the exact decompositions \eqref{eq:T15:V1}--\eqref{eq:T15:XY}; the Lemma \eqref{eq:T15:lemma} in two conventions; the general-$D$ assembly \eqref{eq:T15:genD}; the $F$-basis forms via \eqB{73} and \eqB{74}; the $D\to4$ argument; the term-by-term forms \eqB{68}, \eqB{69$'$}--\eqB{71$'$}; \eqB{72$'$}; Table~I.
+\item Compared with the printed targets only afterwards. Found that the printed \eqB{72} is the correct sum of the printed \eqB{68}--\eqB{71}, and that the printed Table~I is the printed \eqB{72} evaluated in the $x$-calculus.
+\item Code: wrote and ran seven scripts (a)--(f) plus \texttt{run\_all.py}. All outputs are as described.
+\item Reused: the prior audit, ch.~04, Task~10 (tools (D1)--(D3) and the check strategy); the prior verification of KW07 \textup{(I.86)} and \textup{(I.88)}.
+\item Resumed session: reran \texttt{run\_all.py} (all seven outputs unchanged) and repeated, with a separate throw-away script, the brute-force $D=4$ check of the nonlocal part of \eqB{72$'$} at two further spacelike points (relative difference exactly 0). The chapter compiles standalone; the remaining overfull boxes are below 12\,pt.
+\item Sequential pass (2026-10-19): read the ledger (T01--T14) and the corrected outputs; established that no input value changes (Sec.~\ref{sec:T15:seq}). Re-read \PB\ pp.~10--12 and 22--23 from 150\,dpi renders (\eqB{68}--\eqB{75}, Table~I, \eqB{84}, Table~VI, \eqB{152}); transcriptions in \texttt{printed\_inputs.py} confirmed. Re-checked by hand the Lemma \eqref{eq:T15:lemma} and the origin of the \eqB{69} error. Compared with T02 and T14 hand-offs (consistent). Combined with T13's \eqB{57$'$}: cancellation \eqref{eq:T15:cancel}. Ruled on the reader flags (Sec.~\ref{sec:T15:flags}). Added the script \texttt{check\_kinetic\_log\_total.py} and the function \texttt{corrected\_outputs()}; reran \texttt{run\_all.py} (scripts run one at a time): all eight outputs as stored.
+\item Sequential pass, resumed after an interruption: re-read \eqB{68}--\eqB{75} and Table~I from fresh 130\,dpi renders of pp.~10--11 (transcriptions unchanged); re-derived the Lemma \eqref{eq:T15:lemma} by hand once more; checked that T14 output (8), $(C_A-1)H(a-a')\partial_0\nabla^2G$, equals $-\frac{2}{D-3}\TfifX$ (since $\partial'_0G=-\partial_0G$); reran \texttt{run\_all.py} (all eight outputs identical to \texttt{expected\_output/}); recompiled in \texttt{compile/T15\_seq/} (no errors; overfull boxes $7.5$ and $11.7$\,pt).
+\item Not done: the propagation into Table~VI, \eqB{152}, \eqB{165}, \eqB{174} and \PC\ (owners T23, T24, T27, T28).
+\end{enumerate}

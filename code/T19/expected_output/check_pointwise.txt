@@ -1,0 +1,31 @@
+== D = 4: brute force vs derived (G form, basis) vs printed, term by term ==
+ point 0 (spacelike): eta=-13/10, eta'=-7/10, x=(9/10, -1/2, 7/5),  y=2.9230769
+   T2: brute=-0.00072118926524368  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (109))=0.0e+00
+   T5: brute=0.0016772612728374  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (110))=4.3e-01
+   T6: brute=0.00048630652289368  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (111))=3.4e-01
+   sum: brute=0.0014423785304874  rel(derived 8 E2)=6.7e-32  rel(printed (112))=1.0e+00
+   Table II: rel(derived)=6.7e-32  rel(printed Table II)=1.0e+00  rel(printed (112) as y-table)=1.0e+00  rel(printed (112), its y-table)=0.0e+00
+ point 1 (spacelike): eta=-21/10, eta'=-3/2, x=(2, 3/10, -4/5),  y=1.3873016
+   T2: brute=-0.000058765378941626  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (109))=0.0e+00
+   T5: brute=0.00011673663114080  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (110))=1.5e-01
+   T6: brute=0.000059559505684081  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (111))=5.5e-01
+   sum: brute=0.00011753075788325  rel(derived 8 E2)=5.1e-32  rel(printed (112))=1.0e+00
+   Table II: rel(derived)=5.1e-32  rel(printed Table II)=1.0e+00  rel(printed (112) as y-table)=1.0e+00  rel(printed (112), its y-table)=0.0e+00
+ point 2 (spacelike): eta=-2/5, eta'=-9/10, x=(-1/5, 11/10, 3/5),  y=3.7777778
+   T2: brute=-0.0088307707102424  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (109))=0.0e+00
+   T5: brute=0.0043698659184705  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (110))=1.0e+00
+   T6: brute=0.022122446212257  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (111))=5.0e-01
+   sum: brute=0.017661541420485  rel(derived 8 E2)=8.7e-32  rel(printed (112))=1.0e+00
+   Table II: rel(derived)=8.7e-32  rel(printed Table II)=1.0e+00  rel(printed (112) as y-table)=1.0e+00  rel(printed (112), its y-table)=0.0e+00
+ point 3 (timelike): eta=-3, eta'=-1/2, x=(1/2, -1/3, 1/4),  y=-3.8842593
+   T2: brute=0.00050118875797750  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (109))=0.0e+00
+   T5: brute=-0.0014629293476100  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (110))=5.7e-01
+   T6: brute=-0.000040636926322500  rel(derived G)=0.0e+00  rel(derived basis)=0.0e+00  rel(printed (111))=1.0e+00
+   sum: brute=-0.0010023775159550  rel(derived 8 E2)=9.6e-32  rel(printed (112))=1.0e+00
+   Table II: rel(derived)=9.6e-32  rel(printed Table II)=1.0e+00  rel(printed (112) as y-table)=1.0e+00  rel(printed (112), its y-table)=0.0e+00
+== D = 5: brute-force sum vs the general-D formula 8/(D-3) k H^2 (aa')^(D/2-1)(a^2+a'^2) Lap F ==
+   point 0: brute=0.00014278504482667  rel(general-D formula)=0.0e+00
+   point 1: brute=0.0000093028416355363  rel(general-D formula)=0.0e+00
+== D = 6: brute-force sum vs the general-D formula 8/(D-3) k H^2 (aa')^(D/2-1)(a^2+a'^2) Lap F ==
+   point 0: brute=0.000024018659756264  rel(general-D formula)=0.0e+00
+   point 1: brute=0.0000012725392700183  rel(general-D formula)=0.0e+00

@@ -1,0 +1,50 @@
+== (i) second variation and coefficients ==
+  lattice Hessian of sum_j c_j phi_j^2 == diag(2 c_j): True
+  term  1: 2*LCC*c_i =    (D - 2)/(2*(D - 1))  vs  (21):    (D - 2)/(2*(D - 1))   equal: True
+  term  2: 2*LCC*c_i =   -(D - 2)/(4*(D - 1))  vs  (21):   -(D - 2)/(4*(D - 1))   equal: True
+  term  3: 2*LCC*c_i =   -(D - 2)/(4*(D - 1))  vs  (21):   -(D - 2)/(4*(D - 1))   equal: True
+  term  4: 2*LCC*c_i = -3*(D - 2)/(16*(D - 1))  vs  (21): -3*(D - 2)/(16*(D - 1))   equal: True
+  term  5: 2*LCC*c_i =   -(D - 2)/(4*(D - 1))  vs  (21):   -(D - 2)/(4*(D - 1))   equal: True
+  term  6: 2*LCC*c_i =    (D - 2)/(4*(D - 1))  vs  (21):    (D - 2)/(4*(D - 1))   equal: True
+  term  7: 2*LCC*c_i =    (D - 2)/(8*(D - 1))  vs  (21):    (D - 2)/(8*(D - 1))   equal: True
+  term  8: 2*LCC*c_i =   (D - 2)/(16*(D - 1))  vs  (21):   (D - 2)/(16*(D - 1))   equal: True
+  term  9: 2*LCC*c_i =    (D - 2)/(8*(D - 1))  vs  (21):    (D - 2)/(8*(D - 1))   equal: True
+  term 10: 2*LCC*c_i =   -(D - 2)/(8*(D - 1))  vs  (21):   -(D - 2)/(8*(D - 1))   equal: True
+== (ii) index structure and derivative placement, (15) vs printed (21) read literally ==
+  term  1: (15) same  | (21) cross | same structure: False
+            (15): -2 h^{mu nu} h_{lambda nu,mu}^{lambda}
+            (21): d^lambda d'_mu i[^{mu nu} Delta_{lambda nu}]
+  term  2: (15) same  | (21) cross | same structure: False
+            (15): +h^{mu nu} h_{mu nu,lambda}^{lambda}
+            (21): d^lambda d'_lambda i[^{mu nu} Delta_{mu nu}]
+  term  3: (15) same  | (21) cross | same structure: False
+            (15): +h^{mu nu} h_{,mu nu}
+            (21): d_mu d'_nu i[^{mu nu} Delta^alpha_alpha]
+  term  4: (15) cross | (21) cross | same structure: True
+            (15): +3/4 h^{mu nu}_{,lambda} h_{mu nu}^{,lambda}
+            (21): d^lambda d'_lambda i[^{mu nu} Delta_{mu nu}]
+  term  5: (15) cross | (21) cross | same structure: True
+            (15): +h^{mu nu}_{,mu} h_{,nu}
+            (21): d_mu d'_nu i[^alpha_alpha Delta^{mu nu}]
+  term  6: (15) cross | (21) cross | same structure: False   (printed structure is that of (15) term [7])
+            (15): -h^{mu nu}_{,mu} h_{lambda nu}^{,lambda}
+            (21): d^lambda d'_mu i[^{mu nu} Delta_{lambda nu}]
+  term  7: (15) cross | (21) cross | same structure: True
+            (15): -1/2 h^{mu nu}_{,lambda} h^{lambda}_{nu,mu}
+            (21): d^mu d'_lambda i[^{lambda nu} Delta_{mu nu}]
+  term  8: (15) cross | (21) cross | same structure: True
+            (15): -1/4 h_{,mu} h^{,mu}
+            (21): d_mu d'^mu i[^alpha_alpha Delta^beta_beta]
+  term  9: (15) same  | (21) cross | same structure: False
+            (15): -1/2 h h^{,mu}_{mu}
+            (21): d^lambda d'_lambda i[^alpha_alpha Delta^beta_beta]
+  term 10: (15) same  | (21) cross | same structure: False
+            (15): +1/2 h h^{mu nu}_{,mu nu}
+            (21): d_mu d'_nu i[^alpha_alpha Delta^{mu nu}]
+  (19) d^lambda d_mu i[^{mu nu} Delta_{lambda nu}] has the structure of (15) term 1: True
+== (iii) (59) with each reading of the primes ==
+  placement of (15)                 : values [8, 20, -16, -32, 16, -8, -8, 64, -40, -16]  bracket 6  ->  -iM^2_4pt = 2 i kappa^2 (H^4 a^2/16 pi^2) delta^4
+  literal primes of (21)            : values [-8, -32, 16, -32, 16, -8, -8, 64, 64, 16]  bracket 18  ->  -iM^2_4pt = 6 i kappa^2 (H^4 a^2/16 pi^2) delta^4
+  all derivatives on one leg        : values [8, 20, -16, 20, -16, 8, 8, -40, -40, -16]  bracket 3/2  ->  -iM^2_4pt = 1/2 i kappa^2 (H^4 a^2/16 pi^2) delta^4
+  one derivative per leg everywhere : values [-8, -32, 16, -32, 16, -8, -8, 64, 64, 16]  bracket 18  ->  -iM^2_4pt = 6 i kappa^2 (H^4 a^2/16 pi^2) delta^4
+  printed (59) values: [8, 20, -16, -32, 16, -8, -8, 64, -40, -16]  printed final: 2 i kappa^2 (H^4 a^2/16 pi^2) delta^4

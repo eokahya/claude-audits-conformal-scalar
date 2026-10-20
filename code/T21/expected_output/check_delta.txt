@@ -1,0 +1,20 @@
+X = y^0  T34 : rows 0                            exact 0              OK
+X = y^0  T56 : rows 0                            exact 0              OK
+X = y^1  T34 : rows -4*D*a2 + 4*a2               exact a2*(4 - 4*D)   OK
+X = y^1  T56 : rows 4*a2                         exact 4*a2           OK
+X = y^2  T34 : rows 0                            exact 0              OK
+X = y^2  T56 : rows 0                            exact 0              OK
+X = y^3  T34 : rows 0                            exact 0              OK
+X = y^3  T56 : rows 0                            exact 0              OK
+
+-iM^2 > +i kappa kappa~ Y P delta with Y (P = k H^2 a^2):  terms 3+4: 8*(D - 1)*(D**2 - 2*D + 2)/(D*(D - 2))   terms 5+6: 8*(D - 1)/(D - 2)
+T18 prediction X/P (-iM^2 > -i kappa kappa~ X delta):  3+4: -8*(D - 1)*(D**2 - 2*D + 2)/(D*(D - 2))   5+6: -8*(D - 1)/(D - 2)
+agreement (rows = exact, and exact = T18): True
+
+printed row sets (typo-corrected), reading R:
+X = y^1  printed (3A): -4*D*a2 + 4*a2                           exact a2*(4 - 4*D)   OK
+X = y^1  printed (4A): 4*a2                                     exact 4*a2           OK
+X = y^2  printed (3A): 0                                        exact 0              OK
+X = y^2  printed (4A): 0                                        exact 0              OK
+X = y^3  printed (3A): 0                                        exact 0              OK
+X = y^3  printed (4A): 0                                        exact 0              OK

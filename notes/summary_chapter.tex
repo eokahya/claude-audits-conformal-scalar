@@ -1,0 +1,1535 @@
+% =====================================================================
+% Summary of findings: built from the canonical findings list of the audit (FINDINGS.md).
+% Identifiers S1--S43, B1--B19, C1--C73, K1--K19 are fixed.
+% =====================================================================
+\chapter{Summary of findings}
+\label{ch:summary}
+\providecommand{\SMt}{\tilde M^2}
+\providecommand{\SMp}{\tilde\phi}
+\providecommand{\SMk}{\tilde\kappa}
+\providecommand{\SMu}{\tilde u}
+\providecommand{\SMcf}{i\Delta_{\rm cf}}
+\providecommand{\SMpc}{\pi\!\cot}
+\providecommand{\SMfield}[1]{\par\textbf{#1}\ }
+
+This chapter collects the results of the 33 sequential tasks (Chapters~\ref{ch:ch01}--\ref{ch:ch10}) and the twelve global tests
+(Chapter~\ref{ch:ch11}). Each item names the tasks (Txx) and tests (Gxx) where it is derived; these identifiers are linked to the corresponding
+sections, and the scripts quoted are in the code folder of the task or test cited. In the tables, ``A (26)'' stands for \eqA{26}, and so on.
+
+\section{Conventions and counting}
+\label{sec:sum-conv}
+
+Unless an entry says otherwise:
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Frame.} Rescaled field $\SMp=a^{D/2-1}\phi$ on $\tilde g=\eta+\kappa h$, with kernel $\SMt$. The physical kernel is $M^2=(aa')^{D/2-1}\SMt$
+($aa'\SMt$ at $D=4$). Modes: $u=a^{1-D/2}\SMu$ ($u_{\rm CC}=\SMu/a$ at $D=4$).
+\item \textbf{Sign.} The definition sign, $-i\SMt=\langle i\delta S_3/\delta\SMp(x)\;i\delta S_3/\delta\SMp(x')\rangle_0+\langle i\delta^2S_4/\delta\SMp(x)\delta\SMp(x')\rangle_0$.
+The effective equation is $\partial^2\SMp-\int d^Dx'\,\SMt\,\SMp'=0$ \eqC{9}. Counterterm vertices are added: $c_1=-d_1+\Delta c_1$,
+$c_2=-d_2+(D-2)d_1+\Delta c_2$, $c_{3,4}=-d_{3,4}+\Delta c_{3,4}$.
+\item \textbf{Couplings.} $\kappa^2=16\pi G$; $\SMk=(D-2)\kappa/(8(D-1))\to\kappa/12$; $\kappa\SMk\to\kappa^2/12$; $4\SMk^2\to\kappa^2/36$.
+\item \textbf{Local structures} acting on $\delta^D(x-x')$ (T10): $S_1=a^2\square^2$, $S_2=H^2a^2\square$, $S_3=H^4a^2$, $S_4=H^2\nabla^2$,
+$S_5=Ha\partial_0\square$, $S_6=H^3a\partial_0$, $S_7=\nabla^2\square$, $S_8=a^{-2}\nabla^4$, $S_9=Ha^{-1}\nabla^2\partial_0$. The counterterm
+structures are $V[P_1],\dots,V[P_4]$, with $V[P_2]=H^2\partial^2=S_2+(D-2)S_6$.
+\item \textbf{Units.} $K=H^{D-4}/(4\pi)^{D/2}$ for the $d_i$; $H^4/(4\pi)^4$ for nonlocal tables; $x=y/4$, $\lambda=\ln x/x$, $\omega=1/x$;
+$U=H^{2D-4}\pi^{-D}\Gamma(D/2-1)^2$ for Totals; $k=H^2/(8\pi^2)$ in the kinetic and cross $\ln(aa')$ terms; $\SMpc$ stands for
+$\pi\cot(\pi D/2)$. Results are exact in $D$ unless ``at $D=4$'' is stated.
+\item \textbf{Representations.} \PA: booking V5 or V5b. Kinetic Table VI: representation R or canonical. Cross Table X: R2, R3 or canonical.
+Single rows and single Totals depend on the representation; kernels at $x\neq x'$ do not (K18).
+\end{itemize}
+
+\paragraph{Counting.} One row per error. Sub-steps and items with the same root were merged, following the ledger's own ``counted once''
+notes: T10-5 $\to$ T10-4; T13-3a $\to$ T13-4b; T13-6 $\to$ T13-7b; T15-1, T15-2 $\to$ T15-3; T19-1 $\to$ T19-2; T11-2 $\to$ T11-3; T31-2 $\to$ T31-3;
+T31-4, T31-5 $\to$ T31-6. Duplicates of the same omission or root were merged too: T29-6 $\to$ T01-2a; T14-6 $\to$ T03-6. G11's sign of
+\eqC{44} is counted in T32-1. Errors copied into \PC's tables and local source are counted at their origin in \PA{} or \PB.
+The result is $169+1-12=158$ canonical items: the 169 ledger entries of the sequential pass, plus G12-1 from the global tests, minus 12 merges.
+They are 43 substantive errors (Table~S), 19 absorbable errors (Table~B), 73 typographical errors (Table~C), 14 conventions (Table~K), and the
+nine Erratum classifications of Table~E (four \texttt{fixed-by-erratum}, five \texttt{erratum-wrong}). The global tests changed no classification.
+
+% ---------------------------------------------------------------------
+\section{What is right, what is wrong, and the corrected physics}
+\label{sec:sum-narrative}
+
+\paragraph{What is right.} The foundations of the three papers hold up:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item the rescaled-frame Feynman rules, and the graviton propagator, coincidence limits and $\delta$ rules (all identical to KW07);
+\item the conformal 4-point result $2i\kappa^2(H^4a^2/16\pi^2)\delta^4(x-x')$;
+\item the kinetic 3-point expression \eqB{22}/\eqB{62}, exactly, sign included;
+\item the structure of the conformal--conformal and cross 3-point expressions;
+\item the derivative-extraction identities and most identity tables of \PA, and the localization identities;
+\item \PC's Schwinger--Keldysh key integrals (Tables IV--VII, at their printed order) and the counterterm choice \eqC{40}--\eqC{42};
+\item \PC's statement that the minimally coupled scalar gets no significant one-loop correction.
+\end{itemize}
+KW07's overall-sign error is not inherited.
+
+\paragraph{What is wrong.} The errors sit in three layers.
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Normalizations.}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item \PA's CC--CC 3-point part is $\frac14$ of its definition value (S1).
+  \item \PB{} puts $\SMk$ instead of $\kappa$ at the kinetic vertex, so every cross object is $\frac1{12}$ of its value (S26).
+  \item \PB's final result weights Table X by $(8(D-1)/(D-2))^2$, which is 12 or 1728 times too much (S38).
+  \item \PC's late-time step reverses the sign of its own result (T32-1).
+  \end{itemize}
+\item \textbf{Nonlocal coefficient functions.}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item \PA{} drops $D=4$ logarithms, has a sign error in Table VII and uses a wrong $(1/y)^D$ localization formula; its nonzero Table IV is therefore an
+  artifact (S3--S5).
+  \item In \PB, every row group of the kinetic decomposition (Tables XI--XX) is wrong, and so is every cross row group except (1A) and (7A)
+  (Tables XXI--XXXI). Many Totals are the Totals of no row set, logarithms are dropped, and Tables I, II, VI and X contain further slips (S11--S37).
+  \end{itemize}
+\item \textbf{Local terms and late time.}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item An asymmetric $c_2$ vertex hides an uncollected $H^3a\partial_0$ divergence (S2).
+  \item A ``physical'' $\frac9{40}$ term does not exist (S6).
+  \item The local $\ln(aa')$ terms are wrong (S9, S10, S20).
+  \item \PC{} uses the wrong mode operator and late-time rules, and builds wrong late-time tables (S39--S42).
+  \end{itemize}
+\end{itemize}
+
+\paragraph{Corrected physics.}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item At $D=4$ and $x\neq x'$ the CC--CC 3-point kernel vanishes identically. \PA's one-loop result, for the rescaled-frame CC--CC part it defines,
+therefore reduces to the arbitrary finite counterterm family.
+\item Once the $c_2$ vertex is written as $H^2\partial^2$, the four counterterms of \eqA{93}/\eqA{102} remove all divergences. No local $\ln(aa')$ or
+$H^3a\partial_0$ remnant survives.
+\item The complete corrected nonlocal kernel (rescaled frame, $x\neq x'$) is
+\begin{equation*}
+-i\SMt_{\rm nl}=-\frac{2\kappa^2}{\pi^4}\Big[\frac{H^2}{\Delta x^6}+\frac{1}{aa'\Delta x^8}+\frac{15}{4}\,\frac{H^2\Delta\eta^2}{\Delta x^8}\Big].
+\end{equation*}
+It is a polynomial in $(\eta,\eta')$ times flat powers, with no $\ln(aa')$ and no $\ln y$, and it produces no secular growth.
+\item The late-time mode function is
+\begin{equation*}
+\SMu\to\frac1{\sqrt{2k}}\Big\{1+\frac{\kappa^2H^2}{2^4\pi^2}\Big(16\pi^2c_3+\frac23\Big)\ln a\Big\},\qquad
+u_{\rm CC}\to\frac1{\sqrt{2k}}\Big\{\frac1a+\frac{GH^2}{\pi}\Big(16\pi^2c_3+\frac23\Big)\frac{\ln a}{a}\Big\}.
+\end{equation*}
+This is a de Sitter mass shift. Its size is fixed by the free finite counterterm $c_3$, and it vanishes if one demands that gravity induce no mass.
+\end{itemize}
+
+\paragraph{\PC{} and the Erratum.}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Three claims of \PC{} do not survive (S43): the non-redshifting $GH^2\ln a$ growth in \eqC{56} and \eqC{58} ($=$ \eqE{6} and \eqE{7}); the statement
+that the counterterm ambiguity is negligible; the call for a nonperturbative resummation.
+\item The Erratum is right in what it fixes: the cross weight $\kappa\SMk$, $d_1$, $d_5$ and the factor $(4\pi)^4$.
+\item It is wrong in $d_2$--$d_4$, in (6)/(7), and in its stated reason for item~2.
+\item Its claim that the conclusion is unaffected holds only for its own changes.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Table S: substantive errors (S1--S43)}
+\label{sec:sum-S}
+
+Each row is one error, counted once at its origin; merged ledger identifiers are given in brackets. Errors copied into \PC's Tables I--III are
+not counted again under \PC. For each error the row gives its origin, the printed and the corrected form (in the conventions of
+Sec.~\ref{sec:sum-conv}), the consequence, and the evidence (tasks, tests and scripts).
+
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.89\textwidth}@{}}
+\caption{Table S: substantive errors.}\label{tab:sum-S}\\
+\toprule
+ID / ledger & Origin; printed; corrected; consequence; evidence\\
+\midrule
+\endfirsthead
+\toprule
+ID / ledger & Origin; printed; corrected; consequence; evidence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{@{}l}{\textit{Paper A (and equations shared by A and B, first printed in A)}}\\
+\midrule
+S1\newline T04-1 &
+\SMfield{Origin.} A (26) $=$ B (20); repeated in A (60), (66), (91) and in the multipliers of A Tables I--IV.
+\SMfield{Printed.} $-i\SMt_{\rm 3pt}=-\SMk^2\,\SMcf\{\ldots\}$.
+\SMfield{Corrected.} $-4\SMk^2=i\cdot i\cdot(2\SMk)^2=-\xi^2\kappa^2$, $\xi=(D-2)/(4(D-1))$: $-i\SMt_{\rm 3pt}=-\xi^2\,\SMcf\langle\tilde R_1(x)\tilde R_1(x')\rangle_0$
+(a factor 2 from $\delta\SMp^2/\delta\SMp$ at each vertex).
+\SMfield{Consequence.} Every CC--CC 3-point number of \PA{} is $\frac14$ of its value: $d_i\to4d_i$, ``$+$Table IV'' $\to-4\times$Table IV, the
+$\frac9{40}$ term $\to-\frac9{10}$. Moot after S5/S6: the nonlocal part it multiplies is zero and the local part is absorbed. C Table I keeps
+$+\SMk^2$ (correct $-4\SMk^2\to-\kappa^2/36$; moot).
+\SMfield{Evidence.} \tk{T04} (\scr{check_normalization_toy.py}, \scr{check_seq_T04.py}); \tk{G02} (Euler--Lagrange vertex from (22): definition
+$=+4\times$(26) off shell at six pairs; \scr{check_G02_direct.py}); \tk{G07} (Ward identities fix $\lambda_{\rm CC}=4$ exactly in $D$;
+\scr{check_G07_formal.py}); \tk{G11} E1 (\scr{check_G11_direct.py}). Invisible on shell (G01, G02).\\
+\addlinespace
+S2\newline T10-4\newline{[}+T10-5{]} &
+\SMfield{Origin.} A (95) $=$ B (133) ($c_2$ vertex); A p.~12 and the Table III discussion; A (123)/(129); B p.~19 after (134), (136).
+\SMfield{Printed.} $ic_2\kappa^2H^2a^2\square\delta^D$ (kernel not $x\leftrightarrow x'$ symmetric). $Ha\partial_0\square$ and $H^3a\partial_0$
+divergences called ``non-permitted'', their cancellation in Table III ``amazing'', the finite $H^3a\partial_0$ term kept as physical;
+$d_5=2(D-2)d_1$ called ``a nontrivial check''.
+\SMfield{Corrected.} $ic_2\kappa^2H^2\partial^2\delta^D=ic_2\kappa^2[H^2a^2\square+(D-2)H^3a\partial_0]\delta^D$. Allowed divergences:
+$\mathrm{span}\{V[P_1],V[P_2],S_3,S_4\}$, i.e.\ $d_5=2(D-2)d_1$ and $d_6=(D-2)[d_2-(D-2)d_1]$, both symmetry identities.
+\SMfield{Consequence.} B and C never collect the divergent $H^3a\partial_0$ term. With the printed vertex an $S_6$ pole survives:
+$\Phi_6=\frac{245}{18}$ (B (165)--(167), first forms), $-\frac{331}{18}$ (second forms), $\frac{128}9$ (C (34)--(36)), units $K/(D-4)$. With
+corrected $d_i$, ${\rm Res}\,d_6=\frac{50}3$, which only the corrected vertex removes. B (174) and C (11) $=$ (43) lack $2\Delta c_2H^3a\partial_0$.
+This is the source of the $\frac7{40}$ part of \PA's $\frac9{40}$ (S6). $d_5=2(D-2)d_1$ holds in every printed version, so it tests nothing. The
+misconception goes back to KW07's remark after (I.145), which holds only for the shift-symmetric MMC scalar.
+\SMfield{Evidence.} \tk{T10} (\scr{check_03_vertices.py}, \scr{check_05_allowed_structures.py}, \scr{check_07_consequences.py}); \tk{G05}
+(two independent routes, exact-$D$ operator algebra and sympy \texttt{euler\_equations} at $D=4,5,6$ for 8 Lagrangians; \scr{check_G05_basis.py},
+\scr{check_G05_collect.py}).\\
+\addlinespace
+S3\newline T07-1 &
+\SMfield{Origin.} A Table VII, $\epsilon_1$ row, 2nd term (copied into Table XVI (3a), (3c)).
+\SMfield{Printed.} $+4(D-1)(I^3[F'A'']+I^4[F'A'''])$.
+\SMfield{Corrected.} $-4(D-1)(I^3[F'A'']+I^4[F'A'''])$.
+\SMfield{Consequence.} Table XVI Total: the $(1/y)^{D-2}$ coefficient goes from $\frac35$ to $-\frac25$ ($D=4$), the $1/y$ part from $\frac{27}{32}$ to
+$-\frac{21}{32}$ ($H^4/\pi^4$). Table II $\epsilon_1$ entry goes from $\frac{96}5$ to $-\frac{64}5$, so \PA's $d_4$ pole disappears (absorbable). Table IV
+R9, R10 change by $32\lambda+80\omega$ and $-16\lambda$ (finite nonlocal, but Table IV is zero after S5).
+\SMfield{Evidence.} \tk{T07} (\scr{check_symbolic.py}: exact, generic powers, symbolic $D$; \scr{check_coords.py}: $D=4,5$); \tk{T08}
+(\scr{seq_check.py}); \tk{G01} (individually necessary: undoing it leaves $2\times10^{-3}$ to $5\times10^2$; \scr{check_G01.py}); \tk{G02}
+($-\frac25$ and $-\frac{21}{32}$ follow uniquely from the $D=4$ kernel identity, given the other nine printed Totals; \scr{check_G02_tableIV.py}).\\
+\addlinespace
+S4\newline T09-2 &
+\SMfield{Origin.} A (114) $=$ B (147), nonlocal part of $(1/y)^D$.
+\SMfield{Printed.} $-4^{-D}\{\frac1{12}\mathcal B^3L+\mathcal B^2[\frac L3-\frac Z{12}]-\frac L3+\frac Z6\}$, $\mathcal B=\square/H^2$,
+$L=(4/y)\ln(y/4)$, $Z=4/y$.
+\SMfield{Corrected.} $-4^{-D}\{\frac1{12}\mathcal B^3L-\mathcal B^2[\frac L3-\frac Z{12}]+\mathcal B[\frac L3-\frac Z6]\}+\order{D-4}$
+$=\frac1{24}\mathcal B\times$ the nonlocal part of (113).
+\SMfield{Consequence.} At $D=4$ the print leaves $[y^2(15-10\ln(y/4))+56y+128]/(384y^3)$ instead of $y^{-4}$; no local shift repairs it.
+A Table IV used the form without the last $\mathcal B$; the two sign slips are print-only. As a result R3, R4, R7, R8 are off by
+$\pm\frac{12h}5$, $\pm\frac{9h}5$, $h=(1-2\ln x)/x$. C Table VIII's Total $a[-\ln a/40+\frac9{80}]$ is entirely this artifact. No B Total has
+$(1/y)^D$, but the corrected cross Totals need the corrected (147).
+\SMfield{Evidence.} \tk{T09} (\scr{check_04_pointwise_D4.py}, \scr{check_07_independent.py}, \scr{check_08_sphere.py}); \tk{T12}
+(\scr{check_06_attribution.py}); \tk{G02} (only (A.114$'$) reproduces $y^{-4}$; its omission accounts for $-1300.30$, $-1761.76$, $-4.660$ of the
+printed failure at P1--P3).\\
+\addlinespace
+S5\newline T08-1\newline (decisive test: T12) &
+\SMfield{Origin.} Totals of A Tables IX--XIX; Table IV; A (123), (129).
+\SMfield{Printed.} The Totals keep only $(1/y)^D$, $(1/y)^{D-1}$, $(1/y)^{D-2}$ and the $D=4$ $1/y$ part. Table IV is presented as the finite
+nonlocal physical part of the CC--CC kernel.
+\SMfield{Corrected.} At $D=4$, $f_{\epsilon_1}\supset+\frac9{32}\ln y$ and $f_\zeta\supset-\frac1{32}\ln y$ ($H^4/\pi^4$), so Table IV needs
+$+72\ln x$ (R9) and $-8\ln x$ (R13). Moreover $\langle R_1(x)R_1(x')\rangle=0$ identically at $D=4$ for $x\neq x'$: the CC--CC 3-point kernel has no
+nonlocal part. The corrected Table IV (T12 V5) is a null combination; its contact content is local and of counterterm form,
+$L_{\rm hid}({\rm V5})=\frac{31}{60}V[P_2]+\frac{161}{60}S_3-\frac{37}{90}S_4$ (units $i\kappa^2/16\pi^2$; G09).
+\SMfield{Consequence.} \PA's claimed physical result does not exist. With S6, \PA's whole one-loop result is the arbitrary $\Delta c$ family
+(A.129$'$). \PA's total local part, 4-point term included, is $\frac16V[P_2]+\frac73S_3-\frac29S_4$ (G09). C Table I ($=$ A Table IV) has zero
+correct content.
+\SMfield{Evidence.} \tk{T08} (\scr{check_D4_direct.py}, \scr{check_D4_endtoend.py}, \scr{check_RR_D4.py}); \tk{T11} (\scr{check_bracket_D4.py},
+exact); \tk{T12} (\scr{check_02_tableIV_exact_yu.py}, \scr{check_07_direct_D4_bracket.py}, \scr{check_08_independent_jets.py},
+\scr{check_09_independent_bracket_cartesian.py}); \tk{G01} side check S2 (third code path, $\le8\times10^{-31}$; 1\,\% control
+$4$--$8\times10^{-3}$); \tk{G02} (definition (13) with the Euler--Lagrange vertex, exact rationals, 3 spacelike $+$ 1 timelike point: kernel 0,
+corrected Table IV 0, printed Table IV 28--53\,\% of its largest row); \tk{G09} (\scr{check_G09_content.py}).\\
+\addlinespace
+S6\newline T11-4 &
+\SMfield{Origin.} A Table III column 2 ($H^3a\partial_0$): $\gamma_2$ entry and Total. The finite $+\frac{9i\kappa^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$
+is kept as physical in A (123)/(129) and copied into C (11), (34), (43).
+\SMfield{Printed.} $\gamma_2=(D^4+12D^3-5D^2-64D-232)/((D-2)(D+1))$.
+\SMfield{Corrected.} $\gamma_2=(D^4+12D^3-17D^2-40D-136)/((D-2)(D+1))$; the print exceeds this by $12(D-4)(D+2)/((D-2)(D+1))$. The $H^2$ sector is
+exactly $d_2V[P_2]$. By $x\leftrightarrow x'$ symmetry and the absence of $H^0$ local terms, no counterterm-independent $H^3a\partial_0\delta^4$ term exists in
+any representation.
+\SMfield{Consequence.} The $\frac9{40}$ term does not exist and must be dropped from C's local source. G05: $\frac9{40}=\frac7{40}+\frac1{20}$, where
+$\frac7{40}=(D-2)\times$\PA's $d_2$ is the $S_6$ image of the $c_2$ counterterm that A (95) omits (S2), and $\frac1{20}$ comes from this entry.
+Counterterm-independent $\Phi_6$: $\frac25$ with the signs of A (123)/C (34), $\frac1{20}$ with consistent signs, $-\frac15$ in the T04-1
+normalization, 0 corrected.
+\SMfield{Evidence.} T10-5 row test; \tk{T11} (\scr{check_symmetry.py}, \scr{check_error_mechanism.py}); \tk{G05} (\scr{check_G05_collect.py}); \tk{G09}
+($s_6=2s_2$ in every contact content: no hidden term produces or cancels it).\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Paper B, kinetic--kinetic sector}}\\
+\midrule
+S7\newline T13-4b\newline{[}+T13-3a{]} &
+\SMfield{Origin.} B (52) line 3 ($i\Delta_A$ part printed without $\bar\eta$); B (53), finite $\ln a$ part.
+\SMfield{Printed.} (52): $-\frac4{D-3}\,i\Delta_A+\ldots$; (53): $-i\kappa^2\frac{H^2}{4\pi^{D/2}}[\frac{D(D-1)}4-D]\,\partial^\mu[\ln a\,\partial_\mu]\delta^D$.
+\SMfield{Corrected.} (52): $-\frac4{D-3}\bar\eta^{\rho\sigma}\Lambda+\frac{4c}{(D-2)(D-3)}[(D-3)\delta^\rho_0\delta^\sigma_0+\bar\eta^{\rho\sigma}]$,
+$\Lambda=i\Delta_A(x;x)$; (53): $-2i\kappa^2k\{\frac{D(D-1)}4\partial^\mu[\ln a\,\partial_\mu]-D\ln a\,\nabla^2\}\delta^D$.
+\SMfield{Consequence.} Printed $-$ derived $=-i\kappa^2\frac{H^2}{4\pi^2}D[\frac12\ln(aa')\partial_0^2-\frac12H^2a^2]\delta^4$, not of counterterm form.
+It reaches later results only through (57), which (B.57$'$) supersedes. The pole part of the same slip is B3.
+\SMfield{Evidence.} \tk{T13} (\scr{check_03_contractions.py}, \scr{check_06_chain_57.py}).\\
+\addlinespace
+S8\newline T13-7a &
+\SMfield{Origin.} B (57), divergent part ($\SMpc$ coefficients; powers $a^{D/2}$, $a^{D/2-1}$).
+\SMfield{Printed.} Units $i\kappa^2k/H^2$: $\SMpc\{\frac{D(D-5)}4H^2a^{D/2}\square+(D-2)H^3a^{D/2-1}\partial_0-\frac{D(D-5)}4H^2\nabla^2\}\delta^D$.
+\SMfield{Corrected.} $\SMpc\{\frac{D(D-1)}4H^2\partial^2-DH^2\nabla^2\}\delta^D$ ($3,6,-4$ at $D=4$; printed $-1,2,1$). The $\frac{D(D-5)}4$ is S7's
+$\eta$-for-$\bar\eta$ coefficient.
+\SMfield{Consequence.} As printed, no local counterterm can cancel it: it is not $x\leftrightarrow x'$ symmetric for any $D$. Even with B's $S_6$
+poles restored, (57) alone leaves ${\rm Res}\,\Phi_6=16$ in units $K$ (8 in units $k/H^2$; G05). With (B.57$'$), $c_2$ (corrected vertex) and $c_4$
+remove all kinetic 4-point poles; B's $d_2$ and $d_4$ must be rebuilt.
+\SMfield{Evidence.} \tk{T13} (\scr{check_04_kernel_components.py}, \scr{check_07_symmetry.py}); \tk{G05} (\scr{check_G05_kinetic.py}:
+$\langle Q^{\mu\nu}\rangle$ by explicit components reproduces (B.57$'$)).\\
+\addlinespace
+S9\newline T13-7b\newline{[}+T13-6{]} &
+\SMfield{Origin.} B (54) second line; B (57) finite part.
+\SMfield{Printed.} (54): $\partial^\mu[\ln a\,\partial_\mu]\delta=-[Ha\partial_0+\frac12\ln(aa')a^2\square+\frac{D-2}2\ln(aa')Ha\partial_0-\ln(aa')\nabla^2]\delta$
+(not symmetric). (57): $-\frac14\ln(aa')H^2a^{D/2}\square+[-\frac12-\frac12\ln(aa')]H^3a^{D/2-1}\partial_0-\frac12\ln(aa')H^2\nabla^2$
+(units $i\kappa^2k/H^2$).
+\SMfield{Corrected.} (54): $\frac12\ln(aa')\partial^2\delta+\frac12H^2a^2\delta$. (57): $i\kappa^2k\{-\frac{D(D-1)}4\ln(aa')\partial^2+D\ln(aa')\nabla^2\}\delta^D$,
+i.e.\ $(-3,-6,+4)$ at $D=4$; no finite $H^3a\partial_0$ constant.
+\SMfield{Consequence.} In B (152)'s units $i\kappa^2/(4\pi)^2$, $(-6,-12,0,+8)$ for ($\ln H^2a^2\square$, $\ln H^3a\partial_0$, $\ln H^4a^2$,
+$\ln H^2\nabla^2$) replaces $(-\frac14,-\frac12,0,-\frac12)$. With S10 the kinetic $\ln(aa')$ sector is $\order{D-4}$. The spurious
+$-\frac12H^3a\partial_0$, which sits inside B's $d_3$ constant $-\frac92$, must be dropped.
+\SMfield{Evidence.} \tk{T13} (\scr{check_05_identity_54.py}, \scr{check_06_chain_57.py}, \scr{check_09_reconstruction.py}); \tk{G05}
+(constant-metric Ward identity); \tk{G08} (complete $\ln(aa')$ sector by brute force and with test functions; \scr{check_G08_sector.py},
+\scr{check_G08_testfunction.py}).\\
+\addlinespace
+S10\newline T15-3\newline{[}+T15-1, T15-2{]} &
+\SMfield{Origin.} B (69), (70)--(71) $\to$ (72): $\ln$ part of kinetic 3-point terms 1--4 ($i\Delta_A\to k\ln(aa')$).
+\SMfield{Printed.} (72) $=\kappa^2\frac{H^2}{8\pi^2}\{-15[\frac85+L]H^4(aa')^3F+\frac92[\frac43+L]H^2(aa')^2\nabla^2I[F]-\ldots-L(aa')\nabla^4F
++L[3a^2\square+6Ha\partial_0-6H^2a^2-\nabla^2]i\delta^4\}$, $L=\ln(aa')$.
+\SMfield{Corrected.} $D=4$: $\kappa^2k\{2H^2(aa')^2\nabla^2F-(aa')\nabla^4I[F]\}+i\kappa^2k\{L[3a^2\square+6Ha\partial_0-4\nabla^2]+3H^2a^2\}\delta^4$,
+$k=H^2/8\pi^2$ (exact-$D$ form: T15 (1)). No nonlocal $\ln(aa')$, no $(aa')^3H^4$ structure, no $(aa')(a^2+a'^2)H^2\nabla^2$ structure.
+\SMfield{Consequence.} Origins: (69) drops the regular part of $\partial_0\partial_0'G$ and a $\delta$ term; (70)--(71) drop the non-$\delta$ part of
+$\partial_0'^2F$ and reverse a sign (plus a missing $\nabla^2$). The local $L\nabla^2$ coefficient is $-4$ (printed $-1$); the printed
+$-6LH^2a^2$ is spurious. Together with S9 the sector is $-\frac{(D-4)(D+1)}{4(D-3)}i\kappa^2k\{(D-1)[L\partial^2+H^2a^2]-4L\nabla^2\}\delta^D\to0$.
+This is the KW07 pattern, explained by a constant-metric Ward identity (G05). The kinetic $\ln(aa')$ lines of B (152), (165), (174) and of C must
+be 0. The nonlocal part feeds S11.
+\SMfield{Evidence.} \tk{T15} (\scr{check_pointwise.py}, \scr{check_diagnosis.py}, \scr{check_local_testfunction.py}, \scr{check_kinetic_log_total.py});
+\tk{G03} (\scr{check_G03b.py}); \tk{G05} (\scr{check_G05_kinetic.py}); \tk{G08} (printed (72)/direct $=56.5$, $2.21$, $-35.4$; \scr{check_G08_printed.py}).\\
+\addlinespace
+S11\newline T15-4 &
+\SMfield{Origin.} B Table I (unit $\kappa^2H^4/(4\pi)^4$).
+\SMfield{Printed.} $(aa')^3H^4$: $-\frac{48}x-\frac{30L}x$; $(aa')^2H^2\nabla^2$: $12\ln x-\frac{10}x+L[9\ln x+\frac{20}x]$;
+$(aa')(a^2+a'^2)H^2\nabla^2$: $-\frac6x+\frac{12L}x$; $(aa')\nabla^4$: $-\ln x+L[2\ln x-\frac2x]$.
+\SMfield{Corrected.} $0$; $\frac4x$; $0$; $-8\ln x$; no $\ln(aa')$ entries ($y$-calculus of B (84): $yF'=-F$, $I[F]=\frac{H^2}{4\pi^2}\ln y$).
+\SMfield{Consequence.} Two causes. It inherits S10, and it evaluates (72) with $d/dx$ and $\int dx$ while keeping the explicit $y$, contradicting
+B (84); even the corrected (72$'$) would give $-2\ln x$ that way. Its nonzero $\ln(aa')$ kernel ($-3.1\times10^5\,\kappa^2H^8/(4\pi)^4$ at P1) is copied
+into B Table VI rows 4, 9, 12, 14 and into C Table II.
+\SMfield{Evidence.} \tk{T15} (\scr{check_pointwise.py}, \scr{check_diagnosis.py}); \tk{T24} (\scr{check_direct_D4.py}); \tk{G03} (ledger Table I
+$=$ direct $k\ln(aa')$ part exactly; the printed Table I and the $y$-calculus version of the printed (72) both fail; \scr{check_G03b.py}); \tk{G08}
+(Table I/direct $=53.4$, $-2.91$, $-28.7$).\\
+\addlinespace
+S12\newline T16-10 &
+\SMfield{Origin.} B Tables XI--XX: term-2 rows ($C_A$ part of $f(A)$) and $f(C)$ rows.
+\SMfield{Printed.} Rows as printed ($f(C)=$ term-2 $f(A)$ with $A\to C$).
+\SMfield{Corrected.} Derived rows (T16 Step 10; \scr{code/T16/derived.py}), e.g.\ $f_\alpha=G$ and
+$f_{\beta_2}=-\frac{n_0D}4[AF]+\frac{n_0(D-1)}2I[A'F]+\frac g2+\frac{n_0D}4G$. Printed $=U_2-R-Q_m+$ one slip per row, where $R$ are the
+commutation terms of $(aa')^{D/2-1}$ and $Q_m$ the conformal-mass terms.
+\SMfield{Consequence.} Fails pointwise ($D=4,5$) and exactly in $D$. Feeds every Total of Tables XI--XX (on top of the new Total errors S15--S19),
+Tables III--V and B's $d_i$ (absorbable parts), and Table VI and C Table II (finite nonlocal).
+\SMfield{Evidence.} \tk{T16} (\scr{bruteforce.py}, \scr{check_canonical.py}, \scr{check_pointwise.py}, \scr{diag_term2.py}); \tk{G03} (term-2 and $C$
+groups fail under every reading, residuals $0.09$--$4\times10^2$; \scr{check_G03a.py}).\\
+\addlinespace
+S13\newline T16-11 &
+\SMfield{Origin.} B Tables XVI--XX, $C_A^{-1}$ part of $f(A)$ (terms 1, 3, 4).
+\SMfield{Printed.} $\delta$: $G$; $\epsilon_1$: $-2(D-1)K-(D-1)W$; $\epsilon_2$: $-\frac D2W$; $\epsilon_3$: $-yW'$; $\zeta$: $-3G+\frac12I^3[A'F']$.
+\SMfield{Corrected.} $\epsilon_1$ += $n_0(D-1)G_A$; $\epsilon_3$ += $n_0yG_A'$; $\zeta$ += $-\frac{n_0}2I[G_A]$, with $W_X=n_0I[XF']+I^2[X'F']$. The missing
+terms come from $-n_0H(a\partial_0+a'\partial_0')G$, which vanishes only for KW07's $(aa')^{D-2}$.
+\SMfield{Consequence.} As S12.
+\SMfield{Evidence.} \tk{T16} (\scr{check_canonical.py}); \tk{G03} (exact in 12/12 cases, only with the Table XVIII glyph read as $I$).\\
+\addlinespace
+S14\newline T16-12 &
+\SMfield{Origin.} B Tables XVII--XX, $f(B)$ rows $\epsilon_1,\epsilon_2,\epsilon_3,\zeta$ (terms 6 $+$ 7).
+\SMfield{Printed.} Rows as printed.
+\SMfield{Corrected.} Printed $-$ derived $=n_0\{\epsilon_1[I^2[B'F']+(D-1)G_B]+\epsilon_2[I^2[B'F']]+\epsilon_3[yG_B'-I^2[B'F']]-\frac12\zeta[I[G_B]]\}$
+(exact; not a null combination).
+\SMfield{Consequence.} As S12.
+\SMfield{Evidence.} \tk{T16} (\scr{check_canonical.py}); \tk{G03} (exact in 12/12 cases only with $\frac12$ in XIII (T16-13) and $y[BF']$ in XVIII
+(T16-9)).\\
+\addlinespace
+S15\newline T17-1 &
+\SMfield{Origin.} B Table XII ($\beta_2$) Total, $(1/y)^{D-2}$ coefficient (unit $U$).
+\SMfield{Printed.} $-(D-2)(D(D-4)-4)/512$ ($+\frac1{64}$ at $D=4$).
+\SMfield{Corrected.} $(D-2)(D^3-6D^2-4D+12)/(512(D-1))$ ($-\frac3{64}$). The print is $-1\times$ the Total of its own printed rows.
+\SMfield{Consequence.} Table III $\beta_2$ and B's $d_i$ (absorbable); Table VI and C (finite nonlocal, in the per-operator localization). Not testable
+pointwise from printed data alone.
+\SMfield{Evidence.} \tk{T17} (\scr{check_totals.py}, \scr{compare_seq.py}, \scr{diagnose_groups.py}).\\
+\addlinespace
+S16\newline T17-2 &
+\SMfield{Origin.} Table XIII ($\gamma_1$) Total.
+\SMfield{Printed.} $(1/y)^{D-1}$: $(D-4)/(8(D-1))$; $(1/y)^{D-2}$: $(D-2)(D^5-9D^4+16D^3+84D^2-136D+32)/(1024(D-1))$.
+\SMfield{Corrected.} $D(D-2)^3(3D-2)/(128(D-1))$ [$\frac56$]; $(D-2)^2(3D^4-43D^3+48D^2+20D-24)/(1024(D-1))$ [$-\frac{145}{96}$]. The print is the
+Total of no version of the rows.
+\SMfield{Consequence.} As S15; it also makes the $\frac14$ vs $\frac12$ of T16-13 undecidable.
+\SMfield{Evidence.} \tk{T17} (\scr{diagnose_groups.py}).\\
+\addlinespace
+S17\newline T17-3 &
+\SMfield{Origin.} Tables XIV ($\gamma_2$), XV ($\gamma_3$), XVII ($\epsilon_1$) Totals, $(1/y)^{D-2}$.
+\SMfield{Printed.} $\gamma_2$: $-(\frac D2-1)^2(D^2-17D+12)/64$; $\gamma_3$: $-(\frac D2-1)^2(2D^3-8D^2+9D+14)/64$; $\epsilon_1$: $-(D-2)(D^3-16D+16)/(256(D-1))$.
+\SMfield{Corrected.} $-(D-2)^2(D^3-6D^2-4D+12)/(512(D-1))$ [$\frac3{32}$]; $0$; $-(D-2)(D^3-D^2-14D+16)/(256(D-1))$ [$-\frac1{48}$]. The
+redundancy-invariant combinations also differ.
+\SMfield{Consequence.} As S15.
+\SMfield{Evidence.} \tk{T17} (\scr{compare_seq.py}).\\
+\addlinespace
+S18\newline T17-4 &
+\SMfield{Origin.} Table XIX ($\epsilon_3$) Total.
+\SMfield{Printed.} $-\frac{(D-2)^2}{64}U(1/y)^{D-1}-\frac{5H^4}{384\pi^4y}$; no $(1/y)^{D-2}$.
+\SMfield{Corrected.} $(1/y)^{D-1}$: 0; $(1/y)^{D-2}$: $(D-2)^2(2D-1)/(128(D-1))$ [$\frac7{96}$]; finite part $\frac5{192}\frac{H^4}{\pi^4y}$.
+\SMfield{Consequence.} Pointwise and representation independent: the $(1/y)^{D-1}$ term alone puts a $y^{-5}$ term $(12,0,-3)$ into
+$(\Phi_{pp},\Phi_{ps},\Phi_{ss})$ that the true kernel lacks. It also enters Table V (C55), Table VI and C.
+\SMfield{Evidence.} \tk{T17} (\scr{check_canon_D4.py}).\\
+\addlinespace
+S19\newline T17-5 &
+\SMfield{Origin.} Finite $D=4$ $1/y$ parts of Totals XI--XX (unit $H^4/\pi^4$).
+\SMfield{Printed.} $0$, $0$, $-\frac3{128}$, $\frac3{256}$, $\frac3{256}$, $\frac1{96}$, $-\frac1{192}$, $-\frac1{96}$, $-\frac5{384}$, $-\frac1{48}$; no $\ln(y/4)/y$.
+\SMfield{Corrected.} $[c+l\ln(y/4)]/y$ with $(c;l)$: $\alpha$ $(-\frac3{16};-\frac3{32})$, $\beta_2$ $(-\frac3{64};0)$, $\gamma_1$ $(\frac9{32};\frac38)$,
+$\gamma_2$ $(\frac3{64};0)$, $\gamma_3$ $(\frac3{64};0)$, $\delta$ $(\frac{25}{192};\frac1{16})$, $\epsilon_1$ $(\frac{11}{192};0)$, $\epsilon_2$
+$(-\frac{61}{192};-\frac18)$, $\epsilon_3$ $(\frac5{192};0)$, $\zeta$ $(-\frac1{96};0)$.
+\SMfield{Consequence.} No finite-part prescription reproduces the print; the $\zeta$ constant is proven wrong pointwise. Finite nonlocal: Table VI
+and C.
+\SMfield{Evidence.} \tk{T17} (\scr{check_finite_prescriptions.py}, \scr{check_D4_seq.py}, \scr{check_canon_D4.py}); \tk{T24}.\\
+\addlinespace
+S20\newline T23-4 &
+\SMfield{Origin.} B (152) $=$ (165) $=$ (174) $=$ C (11) $=$ (43): finite $\ln(aa')$ line.
+\SMfield{Printed.} $+i\kappa^2(4\pi)^{-2}a^2(\frac{11}4\ln(aa')H^2\square+\frac{11}2\ln(aa')H^3\partial_0/a-6\ln(aa')H^4-\frac32\ln(aa')H^2\nabla^2/a^2)\delta^4$.
+\SMfield{Corrected.} The coefficients are sums of the printed (57) and (72) brackets, which carry $i\kappa^2/(8\pi^2)=2i\kappa^2/(4\pi)^2$. The print is
+therefore half of its own inputs, which give $(\frac{11}2,11,-12,-3)$. With corrected inputs (S9, S10) the line is exactly 0.
+\SMfield{Consequence.} Superseded (corrected line 0); matters only when printed lines are rebuilt. It feeds the $-\frac34$ of C (44) (B19). It is not
+a counterterm-basis artifact but the sum of the errors of (57) and (72) (G05).
+\SMfield{Evidence.} \tk{T23} (\scr{compare_seq.py}); \tk{T15} (\scr{check_kinetic_log_total.py}); \tk{G05}; \tk{G08} (\scr{check_G08_printed.py}); \tk{G11}.\\
+\addlinespace
+S21\newline T24-1 &
+\SMfield{Origin.} B Table VI row 2, $(aa')^3\square^2$ (unit $\kappa^2H^4/(4\pi)^4$).
+\SMfield{Printed.} $-\frac{3\lambda}2$ ($\gamma_3$ only).
+\SMfield{Corrected.} From the paper's own inputs: $-\frac{13\lambda}6+\frac\omega3$; $\alpha$'s $-\frac13(aa')^3\square^2[2\lambda-\omega]$, displayed in (151), is
+omitted. Corrected (representation R): $-\frac{28\lambda}3-\frac{35\omega}3$.
+\SMfield{Consequence.} Finite nonlocal: (152), (165), (174); C Table II row 2 (C sets the $(aa')^3$ rows to 0 at late times).
+\SMfield{Evidence.} \tk{T24} (\scr{check_pointwise_tableVI.py}, \scr{check_diagnosis.py}).\\
+\addlinespace
+S22\newline T24-2 &
+\SMfield{Origin.} Table VI row 8, $(aa')^2(a^2+a'^2)H^4$.
+\SMfield{Printed.} $-4\lambda-\frac{7\omega}2$.
+\SMfield{Corrected.} From the paper's own inputs: $-4\lambda+\frac{7\omega}2$ (no Total gives $-\frac72$; a sign slip is the minimal explanation).
+Corrected (R): $3\lambda+\frac{9\omega}2$.
+\SMfield{Consequence.} (152), (174); C Table II/IX row 8 $\to$ C (56), (58).
+\SMfield{Evidence.} \tk{T24} (\scr{check_diagnosis.py}).\\
+\addlinespace
+S23\newline T24-3 &
+\SMfield{Origin.} Table VI $\nabla^2$ rows 9, 10, 12, 13, 14.
+\SMfield{Printed.} R9: $4\lambda-14\omega+\ln(aa')[9\ln x+20\omega]$; R10: $\frac{8\lambda}3+\frac\omega3$; R12: $\frac{22\lambda}3-\frac{67\omega}6+12\ln(aa')\omega$;
+R13: $-\frac{11\lambda}3+\frac{4\omega}6$; R14: $-\ln x+\frac{16\omega}3+\ln(aa')[2\ln x-2\omega]$.
+\SMfield{Corrected.} No choice of the 30 Total coefficients reproduces this block in the paper's scheme. Corrected (R): R9 $\frac{16\lambda}3+\frac{25\omega}3$;
+R10 $-\frac{10\lambda}3+\frac\omega3$; R12 $-\frac{26\lambda}3-\frac{55\omega}3$; R13 $\frac{14\lambda}3+\frac{49\omega}6+6\ln x$; R14 $-16\ln x-\frac{2\omega}3$.
+\SMfield{Consequence.} (152), (174). C drops the $\nabla^2$ rows; that truncation is representation dependent (in R these rows carry
+$\Phi_{ps}=96/y^3-2432/y^4$, $\Phi_{ss}=0$).
+\SMfield{Evidence.} \tk{T24} (\scr{check_localization.py}, \scr{check_diagnosis.py}, \scr{canon.py}).\\
+\addlinespace
+S24\newline T24-4 &
+\SMfield{Origin.} Table VI: missing row $(aa')(a^2+a'^2)\nabla^2\square^2/H^2$.
+\SMfield{Printed.} Absent.
+\SMfield{Corrected.} $-\frac\lambda6$ (from $\delta$; the paper's own inputs give the same).
+\SMfield{Consequence.} Without this row the $H^0$ kernel of Table VI is Lorentz violating, $\Psi_{\rm lead}=-1280/y^4-2048w/y^5$ with
+$w=aa'H^2\Delta\eta^2$ (G06). Locally it cancels the non-counterterm $-\frac{37}{36}(S_7+4S_9)$ that row 11 leaves (G09). Enters (152), (174).
+\SMfield{Evidence.} \tk{T24}; \tk{G03} (individually necessary); \tk{G06} (flat-space Lorentz invariance alone requires a companion row at $-\frac12$ of
+row 11; \scr{check_G06b_tables.py}); \tk{G09} (\scr{check_G09_rows.py}).\\
+\addlinespace
+S25\newline T24-6 &
+\SMfield{Origin.} Table VI and the Totals format of XI--XX: dropped $y^0$ logarithms.
+\SMfield{Printed.} Terms of $f_X$ beyond $1/y$ not carried.
+\SMfield{Corrected.} $f_\delta\supset\frac3{128}\ln y$ and $f_\zeta\supset-\frac1{32}\ln y$ ($H^4/\pi^4$), i.e.\ $+6\ln x$ in row 13 and $-8\ln x$ in row 14.
+\SMfield{Consequence.} Without them the kernel gets a spurious $\Phi_{ss}\neq0$, the leading structure at late times ($\to$ C). Same type as S5.
+\SMfield{Evidence.} \tk{T24} (\scr{check_direct_D4.py}, \scr{check_dropped_logs_exactD.py}, \scr{rows_D4.py}); \tk{G03} (individually necessary: ratios
+$0.15$--$0.9$ without it).\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Paper B, kinetic--conformal (cross) sector and final result}}\\
+\midrule
+S26\newline T18-1 &
+\SMfield{Origin.} B (26)--(27) (coupling of the kinetic vertex); carried into (28), (104), (109)--(130), (158)--(170), (174) and Tables II,
+VII--X, XXI--XXXI.
+\SMfield{Printed.} $\SMk$ at the kinetic vertex, hence the prefactor $\SMk^2=((D-2)/(8(D-1)))^2\kappa^2$ on every cross object.
+\SMfield{Corrected.} Coupling $\kappa$ (the $\order{\kappa}$ term of B (14)). The cross part is $\propto\kappa\SMk=(D-2)\kappa^2/(8(D-1))\to\kappa^2/12$.
+True/printed $=8(D-1)/(D-2)=12-2(D-4)+\ldots$, to be applied before the $1/(D-4)$ poles are expanded (a pole $p/(D-4)$ gains $-2p$).
+\SMfield{Consequence.} Every printed cross object of B is $\frac1{12}$ of its value at $D=4$, so the finite nonlocal cross part is 12 times larger
+relative to the kinetic part. This is the root cause of the 2017 errors of C that Erratum items 1 ($d_1$, $d_5$) and 3 (Table III weight) fix.
+B v3 (24 Sep 2018) still prints $\SMk^2$.
+\SMfield{Evidence.} \tk{T18} (\scr{check_vertices_EL.py}, \scr{check_contractions.py}, \scr{check_gateaux_lattice.py}, \scr{check_weyl_mode.py});
+\tk{G04} (definition $=\kappa\SMk\times$(104) for each $T^I$ part; \scr{check_G04a.py}); \tk{G06} (only $\kappa\SMk$ gives the flat cross kernel;
+B (160)/(166) $=(\SMk/\kappa)\times$ flat $d_1$ exactly in $D$; \scr{check_G06a_flat.py}); \tk{G07} ($\lambda_{3K}=\lambda_{K3}=8(D-1)/(D-2)$ exactly in
+$D$; $\SMk$ excluded for every $D>2$); \tk{G11} (unique weight fit to the direct kernel; \scr{check_G11_assemblies.py}).\\
+\addlinespace
+S27\newline T19-2\newline{[}+T19-1{]} &
+\SMfield{Origin.} B (110)--(111) last line $\to$ (112): $\ln$ part of the cross terms.
+\SMfield{Printed.} (110): $\SMk^2\frac{3H^2}{2\pi^2}[2H^4(aa')^3+2(aa')^2H^3a\partial_0+(aa')H^2a^2]F$; (112):
+$\SMk^2\frac{H^2}{8\pi^2}\{24H^4(aa')^3[5F+2yF']+24H^4(aa')^2(a^2+a'^2)yF'-12H^2(aa')^2\nabla^2I[F]-4H^2(aa')(a^2+a'^2)\nabla^2F\}$.
+\SMfield{Corrected.} (110$'$): $a'$ instead of $a$ in the 2nd term, $a'^2\partial_0^2$ instead of $a^2$ in the 3rd. The nonlocal part is exactly
+$\kappa\SMk kH^2\frac8{D-3}(aa')^{D/2-1}(a^2+a'^2)\nabla^2F$, i.e.\ $\frac{\kappa^2}{12}\frac{H^2}{8\pi^2}8H^2(aa')(a^2+a'^2)\nabla^2F$ at $D=4$. No
+$(aa')^3H^4$, $\partial_0$, $\nabla^2I[F]$ or $\ln(aa')$ structure.
+\SMfield{Consequence.} Finite nonlocal (printed/derived $-0.46$ to $-2.31$ pointwise). Table X must receive only $16/x$ (unit $\kappa\SMk H^4/(4\pi)^4$),
+in the $(aa')(a^2+a'^2)H^2\nabla^2$ row. The term needs no localization and must not be treated with (145).
+\SMfield{Evidence.} \tk{T19} (\scr{check_pointwise.py}, \scr{check_diagnosis.py}, \scr{check_generic_identity.py}); \tk{G04} (ledger Table II $=$ log part
+exactly; printed $12K_{\log}/T=-0.80$, $-2.89$, $-0.77$; \scr{check_G04b.py}); \tk{G08} ((112)/direct $=-0.039$, $-0.058$, $-0.038$).\\
+\addlinespace
+S28\newline T19-4 &
+\SMfield{Origin.} B Table II (entries; derivative convention).
+\SMfield{Printed.} Unit $\SMk^2H^4/(4\pi)^4$: $(aa')^3H^4$ $-\frac{144}x$; $(aa')^2(a^2+a'^2)H^4$ $-\frac{192}x$; $(aa')^2H^2\nabla^2$ $-24\ln x$;
+$(aa')(a^2+a'^2)H^2\nabla^2$ $-\frac8x$.
+\SMfield{Corrected.} Unit $\kappa\SMk H^4/(4\pi)^4$: $0$, $0$, $0$, $\frac{16}x$ ($=\frac4{3x}$ in $\kappa^2$ units).
+\SMfield{Consequence.} Inherits S27. Separately, the rows are the printed (112) evaluated with $d/dx$ and $\int dx$ at fixed explicit $y$, the mixed
+calculus of S11 (found independently). Moot after correction, since the corrected entry has no derivative.
+\SMfield{Evidence.} \tk{T19} (\scr{check_diagnosis.py}); \tk{G04}; \tk{G08} (Table II/direct with $\SMk^2$ weight $-0.050$, $-0.48$, $-0.16$).\\
+\addlinespace
+S29\newline T20-3 &
+\SMfield{Origin.} B rows (2A) of Tables XXIV, XXV, XXVII--XXXI (header $-C_1$).
+\SMfield{Printed.} $f_{\epsilon_1}(2A)\supset-4(D-5)I^3[F'A'']$; $f_{\gamma_1}(2A)=-16(D-1)yI[F'A'']-48(D-1)I^2[F'A'']+16(D-1)I[yF'A'']$; $f_{\gamma_2}(2A)=0$.
+\SMfield{Corrected.} Derived rows (T20 (4)). Minimal fix: $-4(D-5)\to-4(D+3)$ in $f_{\epsilon_1}(2A)$ and $-48(D-1)\to+16(D-1)$ in $f_{\gamma_1}(2A)$.
+Printed $-$ correct $=-512H^6(aa')^{D/2+2}\|\Delta\vec x\|^2I[F'A'']$.
+\SMfield{Consequence.} Totals XXIV and XXVIII change, and with them the cross local tables and $d_i$ (absorbable), Table X (finite nonlocal) and C.
+\SMfield{Evidence.} \tk{T20} (\scr{check_rows_pointwise.py}, \scr{check_exact_P.py}); \tk{G04} (the minimal fixes make (2A) exact; printed (2A) residual
+$0.13$--$140$; \scr{check_G04a.py}).\\
+\addlinespace
+S30\newline T20-4 &
+\SMfield{Origin.} B rows (B) of Tables XXIV, XXVI--XXXI (header $+C_1$).
+\SMfield{Printed.} Rows as printed.
+\SMfield{Corrected.} Exact in the $u^2$ sector only. $f_{\epsilon_1}(B)$ += $-2(D-2)I^2[F'B']+4(D-14)I^3[F'B'']$; $f_{\gamma_1}(B)$ += $-4(D^2-1)yI[F'B'']-8(D-1)(D-14)I^2[F'B'']$;
+other rows kept.
+\SMfield{Consequence.} As S29.
+\SMfield{Evidence.} \tk{T20} (\scr{check_exact_P.py}, \scr{diag_B_root.py}); \tk{G04} ((B) residual $0.98$--$35$; the minimal fix is exact).\\
+\addlinespace
+S31\newline T21-1 &
+\SMfield{Origin.} B rows (3A)/(3C) of Tables XXIII--XXXI.
+\SMfield{Printed.} Rows as printed (only $f_{\beta_2}$ and $f_\delta$ agree).
+\SMfield{Corrected.} Derived rows of $T_{34}[X]=\partial_0[\partial_0G\nabla'^2X]+\partial_0'[\partial_0'G\nabla^2X]$ (T21 (R34)). No change of the 35 printed
+coefficients repairs the set (rank 27 vs 28).
+\SMfield{Consequence.} Totals XXIII--XXXI change (e.g.\ XXIV gains $+\frac14(D-2)^2(D^2+3D-24)U(1/y)^D$), and with them the cross local tables, $d_i$,
+Table X and C. The $\delta$ content is unaffected.
+\SMfield{Evidence.} \tk{T21} (\scr{check_printed.py}, \scr{check_freefit.py}, \scr{diag_root.py}, \scr{check_derived.py}); \tk{G04} (labels 3 and 4 fail by
+1 to $2.1\times10^4$).\\
+\addlinespace
+S32\newline T21-2 &
+\SMfield{Origin.} B rows (4A)/(4C) of Tables XXI--XXXI.
+\SMfield{Printed.} Rows as printed.
+\SMfield{Corrected.} Derived rows of $T_{56}[X]=\partial_0[\partial_0G\partial_0'^2X]+\partial_0'[\partial_0'G\partial_0^2X]$ (T21 (R56)). A residual from
+offset $-3$ survives the obvious typo fixes; any repair changes at least 4 of the 102 atoms.
+\SMfield{Consequence.} As S31; enters through the subleading terms of $A-C$.
+\SMfield{Evidence.} \tk{T21} (\scr{check_printed.py}, \scr{check_freefit.py}); \tk{G04}.\\
+\addlinespace
+S33\newline T22-1 &
+\SMfield{Origin.} Divergent coefficients of Totals XXV ($\gamma_2$), XXVI ($\gamma_3$), XXIX ($\epsilon_2$), XXX ($\epsilon_3$).
+\SMfield{Printed.} E.g.\ XXV: $(D-2)^2(D^2+6D-2)/32$ at $(1/y)^{D-1}$ and $(D-2)(D^4-3D^3+4D^2-212D-304)/256$ at $(1/y)^{D-2}$ (all four Totals in
+T22-1).
+\SMfield{Corrected.} These are the Totals of no tested row set (256 combinations; 512 for XXX). Corrected values: the R2 Totals of T22 (2).
+\SMfield{Consequence.} Cross local tables and $d_i$ (absorbable); Table X and C (finite nonlocal). An error relative to the Totals of every tested row
+set; it cannot be proven pointwise from printed data, because single Totals are representation dependent.
+\SMfield{Evidence.} \tk{T22} (\scr{check_totals.py}, \scr{compare_seq.py}, \scr{check_hand.py}, \scr{check_independent.py}).\\
+\addlinespace
+S34\newline T22-2 &
+\SMfield{Origin.} Finite $D=4$ $1/y$ parts of Totals XXII, XXIV, XXVIII, XXIX, XXX (unit $H^4/\pi^4$).
+\SMfield{Printed.} $-\frac32$, $\frac3{32}$, $0$, $\frac34$, $\frac98$; no $\ln y/y$.
+\SMfield{Corrected.} Reproduced by no tested row set. R2: $\frac32$, $-3$, $\frac58$, $-\frac16$, $-\frac1{12}$, with no logarithm. XXII's $-\frac32$ drops the
+integer-family term $+\frac34$.
+\SMfield{Consequence.} Finite nonlocal: Table X and C. Representation dependent, as S33.
+\SMfield{Evidence.} \tk{T22} (\scr{compare_seq.py}).\\
+\addlinespace
+S35\newline T22-3 &
+\SMfield{Origin.} The printed Totals XXI--XXXI together; Table XXXI ($\zeta$) $1/y$ term.
+\SMfield{Printed.} $\zeta$: $-\frac1{16}\frac{H^4}{\pi^4y}$. Every divergent coefficient that reaches $y^{-5}$ is printed as 0.
+\SMfield{Corrected.} The canonical form built from the printed Totals has a $y^{-5}$ term $(-96,96,-24)H^4/\pi^4$ in $(\Phi_{pp},\Phi_{ps},\Phi_{ss})$;
+the true kernel has none. The R2 value $-\frac1{16}$ needs compensating terms that are absent from every printed Total.
+\SMfield{Consequence.} Proven from printed data, independently of the representation: the printed cross Totals add a finite nonlocal $y^{-5}$ term
+(Table X $\zeta$ row, C).
+\SMfield{Evidence.} \tk{T22} (\scr{check_canon.py}).\\
+\addlinespace
+S36\newline T26-1 &
+\SMfield{Origin.} B Table X: assembly from the printed Totals XXI--XXXI and Table II (unit $\SMk^2H^4/(4\pi)^4$; $L=\lambda$, $W=\omega$).
+\SMfield{Printed.} R2 $-27L$; R3 $-378L-59W$; R4 $608L-436W$; R6 $-28L+W$; R7 $178L-26W$; R8 $-252L-66W$; R9 $-24\ln x-\frac{142L}3+\frac{508W}3$;
+R11 $-24L+58W$; R12 $12L+4W$; R13 $4W$.
+\SMfield{Corrected.} From the paper's own inputs (V0): R2 $42L$; R3 $-410L-54W$; R4 $652L-464W$; R6 $-13L+W$; R7 $194L-11W$; R8 $-344L-20W$;
+R9 $-24\ln x-\frac{152L}3+\frac{508W}3$; R11 $-24L+124W$; R12 $12L-4W$; R13 $-4W$. Corrected (canonical, unit $\kappa\SMk H^4/(4\pi)^4$):
+$(aa')^3\square^3/H^2$ $2L$; $(aa')^3\square^2$ $4L+2W$; $(aa')^3H^2\square$ $-40L+8W$; $(aa')^3H^4$ $48L-24W$; all other rows 0 (R3 and R2 in
+T26 (3), (4)).
+\SMfield{Consequence.} The printed $(aa')^3$ and $(aa')^2\nabla^2$ families violate the $\ln x/x$-content identity ($-240$, $\frac{10}3$), so no Totals
+can produce them; the printed table is not even a rational kernel (it has $\ln y$ terms). The correct cross kernel is
+$-1536\kappa\SMk H^8(aa')^3(y+4)/((4\pi)^4y^4)$, purely of $p^2$ type. C Table III $=$ B Table X with row 1 $=0$, so it inherits every row error.
+\SMfield{Evidence.} \tk{T26} (\scr{check_05_diagnosis.py}, \scr{check_06_direct_kernel.py}, \scr{check_08_corrected_tableX.py},
+\scr{check_09_rows_explicit.py}); \tk{G04} (every printed version fails pointwise with a nonzero $\ln(y/4)$ component; ablations show each correction
+is necessary); \tk{G06} (V0 carries exactly the flat $H^0$ content, in row 5).\\
+\addlinespace
+S37\newline T26-2 &
+\SMfield{Origin.} Totals format XXI--XXXI as used for Table X: dropped $y^0$ logarithm of $f_\zeta$.
+\SMfield{Printed.} Row 13 ($(aa')\nabla^4$) has no $\ln x$.
+\SMfield{Corrected.} In R2, $f_\zeta\supset-\frac1{24}\frac{H^4}{\pi^4}\ln y$, i.e.\ $-\frac{32}3\ln x$ in row 13 (unit $\kappa\SMk H^4/(4\pi)^4$). R3 and the
+canonical form have none. In the paper's own R1, $y^0$ logs occur in $\zeta$ ($\frac3{16}$) and $\epsilon_1$ ($-\frac18+\frac32\ln2$).
+\SMfield{Consequence.} Finite nonlocal: Table X row 13, (165), (174), C Table III. Same type as S5 and S25.
+\SMfield{Evidence.} \tk{T26} (\scr{check_07_dropped_log_exactD.py}, \scr{rows_D4.py}); \tk{G04} (dropping it leaves $2.8\times10^{-3}$,
+$7.6\times10^{-4}$, $0.41$).\\
+\addlinespace
+S38\newline T27-1 &
+\SMfield{Origin.} B (165) and (174): factor in front of Table X.
+\SMfield{Printed.} $+(8(D-1)/(D-2))^2\,$Table X.
+\SMfield{Corrected.} Table VI and Table X each carry their own header unit. With corrected inputs, Table X$'$ (unit $\kappa\SMk H^4/(4\pi)^4$) enters with
+$(D-2)/(8(D-1))\to\frac1{12}$ in $\kappa^2$ units.
+\SMfield{Consequence.} Too large by 12 (literal reading) or 1728 (common-unit reading); 24 and 3456 with B's printed row 1 (G06). B's final physical
+cross part is overweighted. Corrected (174$'$) $=$ Table VI$'$ $+\frac1{12}$Table X$'$, which at $x\neq x'$ is
+$-\frac{2\kappa^2}{\pi^4}[\frac{H^2}{\Delta x^6}+\frac1{aa'\Delta x^8}+\frac{15}4\frac{H^2\Delta\eta^2}{\Delta x^8}]$. C does not inherit this error.
+\SMfield{Evidence.} \tk{T27} (\scr{check_06_tableX_weight.py}, \scr{check_10_nonlocal_total.py}); \tk{G06} (\scr{check_G06b_tables.py}); \tk{G11}
+(weight fit).\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Paper C}}\\
+\midrule
+S39\newline T29-1 &
+\SMfield{Origin.} C (27), physical-time equation for $\SMu_1$.
+\SMfield{Printed.} $[\partial_t^2+3H\partial_t+k^2/a^2]\SMu_1=-a^{-2}\int d\eta'\,\SMu_0\int d^3x'\,M^2_1e^{i\vec k\cdot(\vec x'-\vec x)}$ (KW08's operator for the
+minimally coupled field in the physical frame).
+\SMfield{Corrected.} $[\partial_t^2+H\partial_t+k^2/a^2]\SMu_1=-a^{-2}\int d\eta'\,\SMu_0\int d^3x'\,\SMt_1e^{i\vec k\cdot(\vec x'-\vec x)}$ (exact, from
+$\partial_\eta=a\partial_t$; the prefactor is confirmed). In the physical frame, $u=\SMu/a$:
+$[\partial_t^2+3H\partial_t+2H^2+k^2/a^2]u_1=-a^{-4}\int\ldots M^2_1\ldots$, with $M^2=aa'\SMt$.
+\SMfield{Consequence.} The printed operator does not annihilate the tree mode. Correct late-time rules ($c=1$): $a\to a/(2H^2)$; $1\to\ln a/H^2$;
+$1/a\to-\ln a/(H^2a)$; $a\ln a\to a\ln a/(2H^2)-3a/(4H^2)$; $\ln a\to\ln^2a/(2H^2)-\ln a/H^2$; $\ln a/a\to-\ln^2a/(2H^2a)-\ln a/(H^2a)$. A constant
+source has coefficient 1, not $\frac13$. C (44) follows the correct operator; (56) and (58) do not.
+\SMfield{Evidence.} \tk{T29} (\scr{check_mode_equation.py}, \scr{check_particular_symbolic.py}, \scr{check_ode_numeric.py}, \scr{check_massive_exact.py});
+\tk{T32} (\scr{check_operator.py}); \tk{G10} (exact particular solutions; numerical Green's-function solution $\le2\times10^{-7}$;
+\scr{check_G10c_totals_56.py}); \tk{G12} (exact Hankel mode: $-0.99955$ and $-0.999995$ per unit $\ln a$; \scr{check_G12a_chain_local.py}).\\
+\addlinespace
+S40\newline T29-2 &
+\SMfield{Origin.} C (31), subleading term.
+\SMfield{Printed.} $a\ln a\to{\rm const}+a\ln a/(4H^2)-a/(4H^2)$.
+\SMfield{Corrected.} For the printed operator: $a\ln a/(4H^2)-5a/(16H^2)$ (the print solves $a\ln a+a/4$). For the derived operator:
+$a\ln a/(2H^2)-3a/(4H^2)$.
+\SMfield{Consequence.} Enters the $a$ coefficient (the 50033 term) of (56); superseded by S39.
+\SMfield{Evidence.} \tk{T29} (\scr{check_particular_symbolic.py}); \tk{T32} (\scr{check_rules.py}); \tk{G10}; \tk{G12} (only (31) fails for its own operator:
+$-\frac5{16}$, not $-\frac14$; \scr{check_G12d_printed_erratum.py}).\\
+\addlinespace
+S41\newline T31-3\newline{[}+T31-2{]} &
+\SMfield{Origin.} C Table IX row 7 and Total (unit $\SMu_0(0,k)H^4/(4\pi)^2$).
+\SMfield{Printed.} Row 7: $a[-\frac43\ln a+\frac{26}3]$; Total: $a[-\frac23\ln a+\frac{51}2]$.
+\SMfield{Corrected.} From the paper's own inputs: row 7 $a[-\frac23\ln a+\frac23]$; Total $\frac{11a}2$ (the printed Total is also 12 above its own row
+sum). Corrected: 0 in the paper's format. Exactly, $C_T-9/(a-1)^2$ for all $a$ ($\to C_T-9/a^2$), with $C_T=-\frac{265}6$ (representation R) or
+$\frac52$ (canonical) (G12).
+\SMfield{Consequence.} New in this step: $-\frac23a\ln a+20a$ (row 7 by the $\square^2$ rule with $\beta\to-\beta$, and the $+12$). Inherited: $\frac{11a}2$,
+the spurious $1/y$ tail of the printed kinetic kernel (S11--S25). Enters (56), (58).
+\SMfield{Evidence.} \tk{T31} (\scr{check_rows.py}, \scr{check_variants.py}, \scr{check_tails.py}); \tk{G10} (independent engine and transcription;
+\scr{check_G10b_resulttables.py}).\\
+\addlinespace
+S42\newline T31-6\newline{[}+T31-4, T31-5{]} &
+\SMfield{Origin.} C Table X rows 7, 8 and Total (raw, per $\kappa\SMk$).
+\SMfield{Printed.} Row 7: $a[-712\ln a+2952]$; row 8: $a[128\ln a-702]$; Total: $a[-352\ln a+1834]$.
+\SMfield{Corrected.} From the paper's own inputs: row 7 $a[-356\ln a+1298]$ (the print applies row 6's $\square^2$ rule); row 8 $a[252\ln a-690]$ (the
+printed constant uses $\alpha=-256$, and the Total uses $256\ln a$ while the row prints 128); Total $192a$ raw ($16a$ with $\nu=\frac1{12}$).
+Corrected: 0 in the paper's format. Exactly, $C_T+2(3a^2-10a+4)/(3(a-1)^4)$ for all $a$ ($\to C_T+2/a^2$), with $C_T=0$ (canonical, R3) or
+$\frac{797}{72}$ (R2), $\nu$ included (G12).
+\SMfield{Consequence.} New in this step: $-352a\ln a+1642a$ raw. Inherited: $192a$ raw, the $1/y$ tail of the printed cross kernel (S27--S37).
+Enters (56), (58) through X/12.
+\SMfield{Evidence.} \tk{T31} (\scr{check_rows.py}, \scr{check_variants.py}); \tk{G10} (the printed X Total's $\ln a$ coefficient differs from its row sum
+by 128).\\
+\addlinespace
+S43\newline G12-1 &
+\SMfield{Origin.} Conclusion level; the cause is entirely inherited. C abstract; text after (56); Discussion after (58); Erratum preamble.
+\SMfield{Printed.} ``Secular growth effect, proportional to a logarithm of the scale factor''; $\SMu_1$ grows like $a\ln a$ and dominates the local
+$\ln a$, so the counterterm arbitrariness is negligible; $u_{\rm CC}$ gains a non-decaying $GH^2[\frac{3603}{2^5\cdot15\pi}\ln a-\ldots]$; perturbation
+theory breaks down and a stochastic resummation is needed. Erratum: the corrections do not affect the conclusion.
+\SMfield{Corrected.} $\SMu\to\frac1{\sqrt{2k}}\{1+\frac{\kappa^2H^2}{2^4\pi^2}(16\pi^2c_3+\frac23)\ln a\}$ and
+$u_{\rm CC}\to\frac1{\sqrt{2k}}\{\frac1a+\frac{GH^2}\pi(16\pi^2c_3+\frac23)\frac{\ln a}a\}$. There is no $a\ln a$, $a$ or $\ln^2a$ term at any $k$. The
+only secular term is an exactly resummable de Sitter mass shift, fixed by the free finite counterterm $c_3$.
+\SMfield{Consequence.} \PC's headline result does not survive. The counterterm arbitrariness is the whole late-time effect, and no breakdown follows
+(Sec.~\ref{sec:sum-late}). The Erratum's statement holds only for its own changes. Causes: S4, S5, S11--S25, S27--S37, S39--S42 and the sign T32-1.
+\SMfield{Evidence.} \tk{G12} (\scr{check_G12b_fullk_source.py}, \scr{check_G12c_endtoend.py}, \scr{check_G12d_printed_erratum.py}); \tk{T30}--\tk{T33};
+\tk{G10}.\\
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------
+\section{Table B: finite errors absorbed into counterterms (B1--B19)}
+\label{sec:sum-B}
+
+All rows are local terms of counterterm form. After renormalization ($c_i=-d_i+\Delta c_i$, with the corrected vertices) nothing physical depends on
+them.
+
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.89\textwidth}@{}}
+\caption{Table B: finite errors absorbed into counterterms.}\label{tab:sum-B}\\
+\toprule
+ID / ledger & Origin; printed; corrected; absorbed by / consequence; evidence\\
+\midrule
+\endfirsthead
+\toprule
+ID / ledger & Origin; printed; corrected; absorbed by / consequence; evidence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B1\newline T10-3 &
+\SMfield{Origin.} A (94), $c_1$ vertex.
+\SMfield{Printed.} $ic_1\kappa^2a^2\square^2\delta^D$ (not symmetric).
+\SMfield{Corrected.} $ic_1\kappa^2[a^2\square^2+(D-2)H^2a^2\square+2(D-2)Ha\partial_0\square]\delta^D$ $=$ B (132), the literal flat-measure variation of
+$\frac12c_1\kappa^2a^2(\square\SMp)^2$.
+\SMfield{Absorbed by / consequence.} No effect on divergences ($d_1=0$). \PA's $\Delta c_1$ family (129) lacks $2\Delta c_1H^2a^2\square+4\Delta c_1Ha\partial_0\square$
+at $D=4$. B (132) corrects it, and C uses B (132).
+\SMfield{Evidence.} \tk{T10} (\scr{check_03_vertices.py}); \tk{G05}.\\
+\addlinespace
+B2\newline T13-3b &
+\SMfield{Origin.} B (52) line 3, finite part.
+\SMfield{Printed.} $[2\delta^\rho_0\delta^\sigma_0+\bar\eta^{\rho\sigma}]H^2/16\pi^2$.
+\SMfield{Corrected.} $[2\delta^\rho_0\delta^\sigma_0+2\bar\eta^{\rho\sigma}]H^2/16\pi^2$ (trace identity).
+\SMfield{Absorbed by / consequence.} If used, a finite $\frac i2\kappa^2\frac{H^2}{16\pi^2}\nabla^2\delta^4$ ($c_4$ form); the printed (53) does not show
+whether it was used.
+\SMfield{Evidence.} \tk{T13} (\scr{check_03_contractions.py}).\\
+\addlinespace
+B3\newline T13-4a &
+\SMfield{Origin.} B (53), pole part ($\eta$ instead of $\bar\eta$; the same slip as S7).
+\SMfield{Printed.} $i\kappa^2k\SMpc[\frac{D(D-1)}4-D]\partial^2\delta^D$.
+\SMfield{Corrected.} $i\kappa^2k\SMpc\{\frac{D(D-1)}4\partial^2-D\nabla^2\}\delta^D$; the difference is $i\kappa^2\frac k{H^2}\SMpc(V[P_4]-V[P_2])\delta^D$.
+\SMfield{Absorbed by / consequence.} Absorbed by $c_2$ (corrected vertex) and $c_4$; with the printed B (133) an $H^3a\partial_0$ pole would remain.
+Superseded by (B.57$'$).
+\SMfield{Evidence.} \tk{T13} (\scr{check_06_chain_57.py}).\\
+\addlinespace
+B4\newline T13-5 &
+\SMfield{Origin.} B (53), finite $\frac14\partial_0^2$ term.
+\SMfield{Printed.} $-i\kappa^2\frac{H^2}{16\pi^2}\partial_0^2\delta^4$.
+\SMfield{Corrected.} Absent: the B- and C-type parts give $i\kappa^2k\frac{D-4}{2(D-2)(D-3)}\{D\partial_0^2+(D-2)\nabla^2\}\delta^D=\order{D-4}$. Two
+diagnoses remain open: a factor-2 slip in one $\delta^0\delta^0$ finite part of (52), or $\frac14$ of KW07's (I.40) finite part.
+\SMfield{Absorbed by / consequence.} Counterterm form ($16\pi^2\chi\partial_0^2=V[P_4]-V[P_2]$); superseded by (B.57$'$).
+\SMfield{Evidence.} \tk{T13} (\scr{check_06_chain_57.py}).\\
+\addlinespace
+B5\newline T13-7c &
+\SMfield{Origin.} B (57), missing finite $H^4a^2$.
+\SMfield{Printed.} Absent.
+\SMfield{Corrected.} $-\frac{D(D-1)}4H^4a^2$ (units $i\kappa^2k/H^2$; $-6$ in units $i\kappa^2/(4\pi)^2$ at $D=4$), from the $\frac12H^2a^2$ of (B.54$'$).
+\SMfield{Absorbed by / consequence.} $V[P_3]$ form, absorbed by $c_3$; affects only the $d_3$ bookkeeping.
+\SMfield{Evidence.} \tk{T13}; \tk{G05}.\\
+\addlinespace
+B6\newline T14-1 &
+\SMfield{Origin.} B (64), (66), (67): extra $H^4a^2$ terms.
+\SMfield{Printed.} (64): $-\frac{(D-2)(3D-8)}4H^4a^{D/2}$ in the $\SMpc$ bracket; (66): $+8H^2a^2$; (67): $-[\SMpc\,C_A\frac{(D-2)(3D-8)}4+4]H^4a^{D/2}$.
+\SMfield{Corrected.} 0. The inner-$\delta$ local part has no $H^4a^2$ term. The printed terms are $\delta$ content of outer derivatives that the normal
+parts (77), (82) contain again (double counting).
+\SMfield{Absorbed by / consequence.} $S_3$ form, absorbed by $c_3$. It enters B's $d_3$ (155) as $\frac14(D-2)(3D-8)C_A\SMpc$; the correct share is 0.
+\SMfield{Evidence.} \tk{T14} (\scr{check_03_local_delta.py}, \scr{check_04_local_engine.py}); \tk{G05} (the $S_3$ pole 24 of (67) is spurious).\\
+\addlinespace
+B7\newline T16-14 &
+\SMfield{Origin.} B's combination of (64)--(67) with the localized Totals.
+\SMfield{Printed.} Adds the inner-$\delta$ local part to $\kappa^2\sum_XX[f_X]$.
+\SMfield{Corrected.} In reading R the rows already contain the inner $\delta$. The correct addition is $i\kappa^2k\{2mXH^2a^2+\nabla^2/(D-2)\}\delta^D$,
+with $X=C_A\pi\cot(\pi D/2)+2/(D-3)^2$, $m=D(D-2)/4$ ($2mX=24/\epsilon+10$).
+\SMfield{Absorbed by / consequence.} All of counterterm form ($S_2$, $S_3$, $S_4$, $S_6$ with $d_6=(D-2)d_2$); the bookkeeping depends on the
+representation of the rows.
+\SMfield{Evidence.} \tk{T16} (\scr{check_delta_content.py}); \tk{T23}; \tk{G05} (the corrected kinetic shares reproduce T23 (5), finite parts included).\\
+\addlinespace
+B8\newline T19-3 &
+\SMfield{Origin.} B (112) and text (``only nonlocal''; (106)--(108): zero local cross part): omitted local term of the cross $\ln$ part.
+\SMfield{Printed.} 0.
+\SMfield{Corrected.} $-i\kappa^2kH^2\frac{D-2}{D-3}a^2\delta^D=-4\frac{i\kappa^2}{16\pi^2}H^4a^2\delta^4$ at $D=4$, from the scalar-line kink of terms 5, 6
+($\partial_0^2G=\nabla^2G-i\delta^D$).
+\SMfield{Absorbed by / consequence.} $S_3$ form, absorbed by $c_3$. The cross $d_3$ share is $-2$ in units $k/H^2$; together with T18's normal-part
+$\delta$ the total cross hidden-$\delta$ $d_3$ is $\frac32$. Within the $\ln$ sector it cancels the conformal 4-point $\ln$ share at $D=4$ (G08).
+\SMfield{Evidence.} \tk{T19} (\scr{check_local_testfunction.py}, \scr{seq_check.py}); \tk{T18} (\scr{check_seq2_delta_sources.py}); \tk{G08}.\\
+\addlinespace
+B9\newline T11-3\newline{[}+T11-2{]} &
+\SMfield{Origin.} A (119) term 6; A Table I $\alpha$, $\gamma_1$, $\gamma_2$ entries and Total; A (126) $d_3$.
+\SMfield{Printed.} (119) term 6: $-(D-2)^2D^2H^4a^2$; $\alpha$: $D^2(D+2)(D+4)/(32(D-2)(D+1))$; Total $\frac{54}5$ at $D=4$;
+$d_3=\frac3{40(D-4)}+\frac{1021}{3600}-\frac{3\gamma}{80}$.
+\SMfield{Corrected.} (119) term 6: $+D^2(D-2)^3H^4a^2$. $\alpha=-D^2(D+2)(D+4)/(32(D+1))$; $\gamma_1=G_1/(64(D-2)(D+1))$;
+$\gamma_2=-G_2/(8(D-2)^2(D+1))$ ($G_1$, $G_2$ in T11 (2)). Total $(D-4)Z_7/(64(D-2)^2(D+1))\to0$. $d_3$ is finite, $\frac{47}{80}$ in the printed
+normalization ($\frac{47}{20}$ with T04-1), with no pole.
+\SMfield{Absorbed by / consequence.} Absorbed by $c_3$. \PA{} contributes no pole to C's $d_3$; the printed $d_3$ pole is spurious.
+\SMfield{Evidence.} \tk{T11} (\scr{check_operator_identities.py}, \scr{compare_tables.py}, \scr{check_numeric_distribution.py}); \tk{G05}.\\
+\addlinespace
+B10\newline T23-1 &
+\SMfield{Origin.} B (151), local part ($\alpha$ on the Table XI Total).
+\SMfield{Printed.} $\{-\frac D{D^2-3D+2}H^2a^2\square^2+\frac{D(D-4)}{2(D-1)}H^2a^2\square-\frac{2D}{D-1}Ha\partial_0\square+\frac D{D-1}H^2\nabla^2-\frac{D(D-2)}{D-1}H^3a\partial_0+H^4a^2\}\delta^D$.
+\SMfield{Corrected.} $\{-\frac D{(D-1)(D-2)}a^2\square^2+\frac{D(D-4)}{2(D-1)}H^2a^2\square-\frac{2D}{D-1}Ha\partial_0\square-\frac{D^2}{D-1}H^2\nabla^2
++\frac{D(D-2)^2}{2(D-1)}H^3a\partial_0-\frac{D^3(D-2)}{16(D-1)}H^4a^2\}\delta^D$ ($=P_\alpha\times$(149) at $n=1-\frac D2$).
+\SMfield{Absorbed by / consequence.} The $H^2\nabla^2$ slip is copied into Table V ($\alpha$) and (156); absorbed by $c_4$. The $H^3a\partial_0$ term obeys
+the row relation and is removed by $c_1$ and $c_2$ with $V[P_2]=H^2\partial^2$.
+\SMfield{Evidence.} \tk{T23} (\scr{check_independent.py}, \scr{check_identities.py}).\\
+\addlinespace
+B11\newline T23-2 &
+\SMfield{Origin.} B Tables III--V, counterterm columns.
+\SMfield{Printed.} $D=4$: III $\beta_2$ $\frac73$, $\gamma_1$ 38, $\gamma_2$ $-11$, Total $-\frac{148}3$ (not the row sum); IV $\beta_2$ $\frac{13}3$, $\gamma_1$ 3,
+Total $\frac{19}3$; V $\epsilon_1$ $\frac83$, $\epsilon_2$ $-\frac43$, Total $\frac{34}3$ (not the row sum).
+\SMfield{Corrected.} From the printed Totals: III $\beta_2$ 1, $\gamma_1$ $-38$, $\gamma_2$ $-9$, Total $-\frac{146}3$; IV $\beta_2$ $-\frac{13}3$, $\gamma_1$ 3,
+Total $-\frac73$; V $\epsilon_1$ $-\frac43$, $\epsilon_2$ $-\frac83$ (exact forms in T23-2).
+\SMfield{Absorbed by / consequence.} Affects only the brackets of $d_2$--$d_4$ in (154)--(156); absorbed by $c_2$--$c_4$.
+\SMfield{Evidence.} \tk{T23} (\scr{compare_seq.py}); \tk{G05} (the printed kinetic row sums differ from the $S_3$, $S_4$ Totals).\\
+\addlinespace
+B12\newline T23-5 &
+\SMfield{Origin.} B (154) bracket; B (155) constant.
+\SMfield{Printed.} (154): $(D^5+3D^4-\ldots)/(4(D-2)(D-1)^3)=\frac{83}9$; (155): $-\frac92$.
+\SMfield{Corrected.} (154) is miscopied: the printed Table IV Total is $(D^5-3D^4-\ldots)/(4(D-2)(D-1)^2)=\frac{19}3$, and the printed Totals give
+$-\frac73$. (155): $-\frac92=-\frac12-4$ conflates the $H^3a\partial_0$ constants of (57) and (67); the $H^4a^2$ constant of (67) is $+4$.
+\SMfield{Absorbed by / consequence.} Affects the $d_2$ pole and finite part and the $d_3$ finite part.
+\SMfield{Evidence.} \tk{T23} (\scr{compare_seq.py}, \scr{check_laurent.py}).\\
+\addlinespace
+B13\newline T23-6 &
+\SMfield{Origin.} B (154)--(156), second forms and $\gamma$ coefficients.
+\SMfield{Printed.} Second forms with $\gamma$ coefficients $\frac{205}{18}$, $\frac{98}3$, $-\frac{65}3$.
+\SMfield{Corrected.} The first forms give $d_2=-\frac{61}{9\epsilon}-\frac{989}{54}+\frac{61\gamma}{18}$, $d_3=-\frac{76}{3\epsilon}-\frac{919}{18}+\frac{38\gamma}3$,
+$d_4=\frac{82}{3\epsilon}+\frac{67}{18}-\frac{41\gamma}3$ ($\epsilon=D-4$). The second forms of $d_2$ and $d_4$ are off by $\mp8(1-\gamma)$; the second-form $d_3$
+has residue $-\frac{248}3$, which no input gives. Corrected $\gamma$ coefficients: $-\frac92$, $0$, $5$.
+\SMfield{Absorbed by / consequence.} Absorbed by $c_2$--$c_4$.
+\SMfield{Evidence.} \tk{T23} (\scr{check_laurent.py}, 50 digits).\\
+\addlinespace
+B14\newline T25-4 &
+\SMfield{Origin.} B Table VIII, $H^2a^2\square$ column, and (161).
+\SMfield{Printed.} $\beta_1$ $-\frac{32}{D-2}$; $\beta_2$ $-\frac{2D^3-6D^2-36D+96}{D-2}$; $\gamma_2$ $\frac{2(D^2+4D+2)}{D-2}$; Total $\frac{2D^3-8D^2-48D+168}{D-2}$.
+\SMfield{Corrected.} $\beta_1$ $-\frac{32(D-1)}{D-2}$ (as in (158)); $\beta_2$ $-\frac{2(D^3-5D^2+10D-32)}{D-2}$; $\gamma_2$ $\frac{2(D^2+6D-2)}{D-2}$; Total
+$-\frac{2(D^3-6D^2+18D-24)}{D-2}=-16$ (the printed Total is minus the sum of the printed entries). (161) residue: $-\frac19$ in the printed weight.
+\SMfield{Absorbed by / consequence.} Affects only the $c_2$ structure; the corrected $d_2$ residue is $-\frac43$ ($\kappa\SMk$ weight, R2 $=$ R3).
+\SMfield{Evidence.} \tk{T25} (\scr{check_tables_vs_printed.py}); \tk{G05} ((158)'s $\beta_1$ $S_2$ is the symmetric partner of its $S_6$).\\
+\addlinespace
+B15\newline T25-5 &
+\SMfield{Origin.} B Table IX, $H^2\nabla^2$ Total.
+\SMfield{Printed.} $-(D-2)(9D^4-71D^3+256D^2-400D+184)/(2(D-3)(D-1))$.
+\SMfield{Corrected.} $-2(9D^4-71D^3+256D^2-400D+184)/((D-3)(D-2)(D-1))$, the sum of the four confirmed entries (the print is this $\times(D-2)^2/4$).
+\SMfield{Absorbed by / consequence.} Affects only the $d_4$ finite part.
+\SMfield{Evidence.} \tk{T25} (\scr{check_tables_vs_printed.py}).\\
+\addlinespace
+B16\newline T25-6 &
+\SMfield{Origin.} B (163).
+\SMfield{Printed.} The rational parts lack the factor $1/((D-3)(D-1))$; residue $-\frac{55}{18}$.
+\SMfield{Corrected.} Residue $-\frac{55}{54}$ in the printed weight; the $\gamma$ coefficient $\frac{55}{108}$ belongs to the form with the factor.
+\SMfield{Absorbed by / consequence.} Affects only the $c_4$ pole; (169) may inherit it; the corrected $d_4$ residue is $-\frac83$.
+\SMfield{Evidence.} \tk{T25} (\scr{check_laurent.py}).\\
+\addlinespace
+B17\newline T27-2 &
+\SMfield{Origin.} B (168), first-form bracket of the total $d_3$.
+\SMfield{Printed.} $(100D^7-853D^6+\ldots)/(2^6(D-2)(D-1)^2)$.
+\SMfield{Corrected.} $r_{3K}+r_{3X}$; the print is $r_{3K}+(D-2)r_{3X}$. Correct step: $d_3=K\{-\frac{439}{18}[\frac1{D-4}-\frac\gamma2]-\frac{10765}{216}\}$
+(printed $-\frac{211}9$, $-\frac{5149}{108}$).
+\SMfield{Absorbed by / consequence.} $c_3$ form; the corrected total $d_3$ has no pole. C did not copy this bracket.
+\SMfield{Evidence.} \tk{T27} (\scr{check_01_sums_and_brackets.py}, \scr{check_02_laurent_both_forms.py}).\\
+\addlinespace
+B18\newline T27-3 &
+\SMfield{Origin.} B (167)--(169), expanded forms.
+\SMfield{Printed.} Residues $\frac{329}{36}$, $-\frac{427}9$, $\frac{149}{18}$ (the $\SMpc$ parts are dropped).
+\SMfield{Corrected.} Correct expansions of the printed first forms: $d_2=K\{-\frac{247}{36}[\frac1{D-4}-\frac\gamma2]-\frac{989}{54}\}$;
+$d_3=K\{-\frac{211}9[\ldots]-\frac{5149}{108}\}$; $d_4=K\{\frac{437}{18}[\ldots]-\frac{29}{27}\}$.
+\SMfield{Absorbed by / consequence.} Absorbed by $c_2$--$c_4$; C did not copy them.
+\SMfield{Evidence.} \tk{T27} (\scr{check_02_laurent_both_forms.py}, \scr{check_03_numeric_mpmath.py}).\\
+\addlinespace
+B19\newline T29-3 &
+\SMfield{Origin.} C (44), late-time local correction; the sentence after (56); local term of (58).
+\SMfield{Printed.} $\SMu_{\rm local}\sim\frac1{\sqrt{2k}}\{1-\frac{\kappa^2H^2}{2^4\pi^2}(\Delta c_4-\frac34)\ln a\}$.
+\SMfield{Corrected.} From C's own (43) with the derived operator: $(16\pi^2\Delta c_3-\frac34)\ln a$, without the $-6\ln(aa')H^4$ that C drops (with it:
+$(16\pi^2\Delta c_3+\frac{45}4)\ln a-6\ln^2a$). C uses $\Delta c_4$ for $16\pi^2\Delta c_3$ (the $\Delta c_4$ term falls like $k^2/a^2$), and the whole
+response carries the $-1$ of T32-1 (G11; counted there). The $-\frac34$ is inherited from S9, S10, S20. Corrected local part (T28 bookkeeping):
+$(16\pi^2\Delta c_3+2)\ln a$; $\Delta c_2$ drops out.
+\SMfield{Absorbed by / consequence.} The printed and the corrected (44) belong to the same family $\{1+C\kappa^2H^2\ln a\}$ with $C$ arbitrary, so nothing
+physical changes until a renormalization condition is imposed. Then the sign matters: $c_3=0$ gives growth, C's sign gives decay.
+\SMfield{Evidence.} \tk{T29} (\scr{check_local_source.py}, \scr{check_massive_exact.py}); \tk{G11} (\scr{check_G11_ledger.py}, chain (c7)); \tk{G12}
+(\scr{check_G12a_chain_local.py}).\\
+\end{longtable}
+}
+
+\noindent Not counted separately: the pole part of S7, listed as B3 only because the ledger classifies it apart from the finite part; and the finite
+$d_i$ of all papers, which are absorbed by construction.
+
+% ---------------------------------------------------------------------
+\section{Table E: the Erratum items}
+\label{sec:sum-E}
+
+The Erratum is Phys.\ Rev.\ D \textbf{98}, 029903(E) (2018); all its items are already in \PC{} v3.
+
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\caption{Table E: status of the Erratum items.}\label{tab:sum-E}\\
+\toprule
+Item & Content & Status & Evidence and remarks\\
+\midrule
+\endfirsthead
+\toprule
+Item & Content & Status & Evidence and remarks\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1, $d_1$ and $d_5$ & E (1), (5) $=$ C v3 (35), (39) & confirmed: \texttt{fixed-by-erratum} (T28-1) &
+Equal to $8(D-1)/(D-2)\times$ B (166), (170) exactly in $D$, and equal to the corrected $d_1$, $d_5$ (A and the kinetic part give 0): residues $-\frac13$,
+$-\frac43$; finite parts $\frac5{18}$, $\frac49$ (R3; $\frac{65}{432}$, $-\frac7{108}$ in R2); $\gamma$ coefficients $\frac16$, $\frac23$. C (35) equals the
+flat-space $d_1$ through $\order{1}$ (G06). Root cause of the 2017 error: S26. [\tk{T28}, \tk{G06}]\\
+\addlinespace
+1, $d_2$ & E (2) & \texttt{erratum-wrong} (T28-2) &
+Printed [residue; finite; $\gamma$] $=[-\frac{70}9;-\frac{57749}{2160};-\frac{98}9]$. Corrected $[\frac{23}3;\frac{4487}{180};-\frac{23}6]$ (R3 $+$ A V5;
+$\frac{229}9$ with \PA's hidden term, G09). New in C's step: the cross rational part is weighted $4(D-1)$ instead of $8(D-1)/(D-2)$, and the kinetic
+$\gamma$ sign is reversed; the print violates $\gamma=-{\rm residue}/2$. No consequence, since $c_2=-d_2+(D-2)d_1+\Delta c_2$ uses the actual $d_2$.
+[\tk{T28}, \tk{G09}]\\
+\addlinespace
+1, $d_3$ & E (3) & \texttt{erratum-wrong} (T28-3) &
+Printed $[-\frac{563}{80};-\frac{64621}{3600};\frac{2163}{80}]$. Corrected $[0;\frac{803}{20};0]$ ($\frac{257}6$ with \PA's hidden term). C silently corrects
+two B misprints, then halves its whole rational part. No consequence. [\tk{T28}]\\
+\addlinespace
+1, $d_4$ & E (4) & \texttt{erratum-wrong} (T28-4) &
+Printed $[\frac{4120}9;-\frac{42091}{540};-\frac{2327}9]$. Corrected $[-\frac{38}3;-\frac{257}{10};\frac{19}3]$ ($-\frac{235}9$ with \PA's hidden term). The
+cross part has the sign of $256D^2$ flipped and a wrong prefactor (cross pole $\frac{1292}3$ instead of $-\frac{110}3$); the $\gamma$ coefficient follows
+no rule. No consequence. [\tk{T28}]\\
+\addlinespace
+2 & (56), (58) $\to$ E (6), (7) & \texttt{erratum-wrong} (T32-1, T32-3) &
+The stated reason (item 1) cannot be right: the $d_i$ cancel against $c_i=-d_i+\Delta c_i$, and (56) $=$ E (6) is reproduced only with item 3's weight
+$\frac1{12}$; the 2017 weight $\frac1{144}$ gives $[-\frac{1129}{23040},\frac{29869}{46080}]$ (T32-3). The outer sign is opposite to what its own inputs give
+(T32-1), and the same $-1$ multiplies (44) (G11). The coefficients also carry S39--S42 and the inherited input errors; the corrected bracket is $[0,0]$
+(G12). E (7) has $\Delta c_4$ for $c_3$ and the constant $-\frac34$ (B19), and lacks $1/\pi$ (C71). [\tk{T32}, \tk{G11}, \tk{G12}]\\
+\addlinespace
+3 & Appendix-A sentence and Table III header $\tilde{\tilde\kappa}^2=\kappa\SMk$; Table III row 1 $\to0$ & confirmed but incomplete; \texttt{fixed-by-erratum} (T28-5; row~1: T26-3) &
+The weight $(D-2)/(8(D-1))\to\frac1{12}$ is right (S26; G06; unique weight fit in G11). Row 1 $=0$ is consistent with the printed inputs and restores the
+flat $H^0$ part (G06). Not repaired: Table III's inherited content (S27--S37); with row 1 $=0$, $K/T=-0.644$, $1.68$, $0.053$ at three points (G04).
+The Table I half keeps $+\SMk^2$ (correct $-4\SMk^2$, moot), and C Table X row 1 still lists $2\ln x/x$ (C69). [\tk{T28}, \tk{T26}, \tk{G04}, \tk{G06}, \tk{G11}]\\
+\addlinespace
+4 & Captions of Tables VIII, X: $(4\pi)^4$ & confirmed: \texttt{fixed-by-erratum} (T31-11) &
+Required by the column unit; with $(4\pi)^2$ the entries would be $16\pi^2$ too large. [\tk{T31}]\\
+\addlinespace
+5 & Acknowledgment (ITU-BAP 39955) & confirmed (non-technical; not an error class) & Present in v3.\\
+\addlinespace
+Preamble & ``the corrections do not affect the conclusion'' & true only for the Erratum's own changes &
+With item 3 the $a\ln a$ term keeps its printed sign; after complete correction it vanishes (S43).\\
+\end{longtable}
+}
+
+\paragraph{Errors still present after the Erratum} (C v3 $=$ PRD 96, 105003 $+$ Erratum).
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Inherited from \PA, via C Table I and C (11)/(34)/(43): S1 (the header $+\SMk^2$); S3, S4, S5 (Table I has zero content); S2 (no $d_6$ in (34);
+the $\Delta c$ family lacks $2\Delta c_2H^3a\partial_0$); S6 (the $\frac9{40}$ term).
+\item Inherited from \PB: C Table II $=$ B Table VI (S10--S25, C56); C Table III $=$ B Table X (S27--S37; item 3 repairs only S26's weight); the local
+$\ln(aa')$ line (S9, S10, S20).
+\item C's own: S39--S43; T32-1, the common sign of (44), (56), (58); B19; the item-1 slips T28-2--T28-4 (no consequence); typos C61--C73;
+conventions K11--K14.
+\item Not inherited by C: B's Table X factor (S38) and B's slips in the total $d_i$ (B17, B18).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Table C: typographical errors (C1--C73)}
+\label{sec:sum-C}
+
+Following the ledger convention, ``typo'' includes statement-level items without numerical consequence. The one exception is G12-1 (S43).
+
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\caption{Table C: typographical errors.}\label{tab:sum-C}\\
+\toprule
+ID / ledger & Location & Printed $\to$ corrected & Effect; evidence\\
+\midrule
+\endfirsthead
+\toprule
+ID / ledger & Location & Printed $\to$ corrected & Effect; evidence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\textit{Paper A (29)}}\\
+\midrule
+C1\newline T01-1 & A (12) $=$ B (12) & The bracket labelled $\tilde R$ is the expansion of $\sqrt{-\tilde g}\tilde R$. The true $\tilde R^{(2)}$ has no $S_9$, $S_{10}$ terms;
+the difference is $\frac12hR_1$ & None: A (15) $=$ B (15) use it correctly. \tk{T01} (\scr{check_curvature_bracket.py}, \scr{check_seq_T01.py})\\
+C2\newline T01-2a\newline{[}+T29-6{]} & A (2), its restatement after A (3), B (1); A (130) $=$ B (177); C (9), (20) &
+$-\frac16R\phi$ without $\sqrt{-g}$ $\to$ $-\xi\sqrt{-\hat g}\hat R\phi=-\frac14D(D-2)H^2a^D\phi$ ($a^4(\square-R/6)\phi$ at $D=4$). Cosmetic in C (9), (20),
+where $\sqrt{-\tilde g_0}=1$ and $\tilde R_0=0$ & None: A and B never solve these equations, and C solves the rescaled (20). \tk{T01}
+(\scr{check_frame_map.py}); \tk{T29} (\scr{check_mode_equation.py})\\
+C3\newline T09-1 & A (114), local part & $\square^2/H^2\to\square^2/H^4$ (B (147) is right) & None (T11 used $\square^2/H^4$). \tk{T09} (\scr{check_03_powers.py});
+\tk{T11} (\scr{check_localization_inputs.py})\\
+C4\newline T10-1 & A (92) & The list of four-derivative invariants is incomplete without shift symmetry ($\phi^2{\rm Riem}^2$, $\phi^2\square R$, explicit $\Lambda$
+terms). On de Sitter all reduce to three structures, so ``three invariant counterterms'' holds & None. \tk{T10} (\scr{check_01_background_invariants.py})\\
+C5\newline T10-8 & A (102) $=$ B (135) & $\Delta L_4=-\frac12\kappa^2H^2\nabla\phi\cdot\nabla\phi\to-\frac12c_4\kappa^2H^2\nabla\SMp\cdot\nabla\SMp$ & None ((103) $=$ (136)
+carry $c_4$). \tk{T10} (\scr{check_09_input_variants.py})\\
+C6\newline T10-9 & A (94)--(96), (103), B (132)--(134), (136); A (99); text before A (93) & $i\delta\Delta S_k/\delta\phi\delta\phi'\to i\delta^2\Delta S_k/\delta\SMp(x)\delta\SMp(x')$;
+$x'^i=kx^j\to x'^i=kx^i$ with $k>0$; ``$\SMp=\phi=a\varphi$'' $\to\SMp=a^{D/2-1}\varphi$ exactly in $D$ & None. \tk{T10}\\
+C7\newline T03-1 & A (18) & $\partial^\lambda\partial_\mu h_{\mu\nu}\to\partial^\lambda\partial_\mu h_{\lambda\nu}$ & None ((19) is right). \tk{T03}
+(\scr{check_terms_21_vs_15.py})\\
+C8\newline T03-2 & A (21) & Derivative placements: terms 1, 2, 3, 9, 10 have both derivatives on one leg; term 6 $=\partial_\mu\partial'^\lambda\,i[{}^{\mu\nu}\Delta_{\lambda\nu}]$.
+Read literally, the result would be 6 instead of 2 in $i\kappa^2(H^4a^2/16\pi^2)\delta^4$ & None on printed results ((19), (51), (58), (59) use the right
+placement). \tk{T03} (\scr{seq_check.py}); \tk{G07} (the printed placement is off by $\frac{(D-2)(D-4)}8\kappa^2(G_{11}-G_2)$; the Weyl mode is blind at
+$D=4$)\\
+C9\newline T03-3 & A (51) & $\delta^D(x-x')$ restored on the right side & None. \tk{T03}\\
+C10\newline T03-4 & A (58) & The propagator's factor $i$ restored; the value $P(D^4-6D^3+9D^2+4D-16)/(D-2)^2$ is confirmed & None. \tk{T03}
+(\scr{check_coincidence_explicit.py})\\
+C11\newline T03-5 & A (59) & Prefactor $i\SMk^2/3\to i\kappa^2/3=48i\SMk^2$ & None: the final $2i\kappa^2(H^4a^2/16\pi^2)\delta^4$ is right. \tk{T03}
+(\scr{check_components.py})\\
+C12\newline T03-6\newline{[}+T14-6{]} & A Sec.~V p.~18 (``adding these two results will suffice''); A p.~5 introducing (30); abstract; conclusion &
+KW07's results (minimally coupled scalar, physical-frame vertices) are not the kinetic part of the CC scalar, because the kinetic/conformal split is frame
+dependent: $(aa')^{1-D/2}$KW07 $+$ (59) $=$ full $-\,\Delta$, with $\Delta\supset24i\kappa^2(H^4a^2/16\pi^2)\ln a\,\delta^4$ at $D=4$ &
+None (statement level): B computes its kinetic parts with the rescaled vertices (14), (21) and $\SMcf$. \tk{T03} (\scr{derived.py}); \tk{T14}\\
+C13\newline T04-2 & A (67) & $C_{1c}=2(D-2)^2/((D-3)(D-2))\to2(D-1)^2/((D-3)(D-2))$ ($4\to9$); $C_{3c}=(D-1)/((D-3)(D-2))\to-2(D-1)/((D-3)(D-2))$
+($\frac32\to-3$) & None: the appendix used the values of (60). \tk{T04} (\scr{check_contraction_components.py}); \tk{T05} (\scr{check_totals_leading.py});
+\tk{T08}; \tk{G01}; \tk{G02} (with the printed (67) the $D=4$ kernel identity fails)\\
+C14\newline T05-1 & A (77), last line & $8(D^2-1)[H^2aa']^2\{\ldots\}\to4(D^2-1)[H^2aa']^2\{\ldots\}$ & None ((78) and Table V use $4(D^2-1)$). \tk{T05}
+(\scr{check_75_78_symbolicD.py}, \scr{check_reused_identities.py})\\
+C15\newline T05-2 & A Table V, 3rd row & $\delta:I^4[FA^{(4)}]\to\zeta\,(=\nabla^4):I^4[FA^{(4)}]$ & None. \tk{T05} (\scr{check_totals_leading.py}); \tk{G01}\\
+C16\newline T05-3 & A Table XV caption & $\delta=(a^2+a'^2)H^2\nabla^2\square\to(a^2+a'^2)\nabla^2\square$ & None. \tk{T05}\\
+C17\newline T05-4 & A Table XIV caption & $\gamma_3=aa'(a+a)^2H^4\to aa'(a+a')^2H^4$ & None. \tk{T05} (\scr{derived.py})\\
+C18\newline T06-1 & A Table VI & The $\beta_1$ and $\beta_2$ rows are exchanged ($\beta_1$: $-(D-2)(D-1)I^4[FA^{(4)}]$; $\beta_2$: $\frac12(D-2)^2I^4[FA^{(4)}]$) &
+None (Tables X, XI use the right assignment). \tk{T06} (\scr{check_exact.py}, \scr{seq_check.py}); \tk{G01}\\
+C19\newline T06-2 & A Table VI $\gamma_1$, $\gamma_2$ (copied into Tables XII, XIII rows (1a), (1c)) & $yI^2[FA^{(3)}]\to yI^2[F'A^{(3)}]$;
+$I^2[FA^{(3)}]\to I^2[F'A^{(3)}]$ & None: the Totals of XII, XIII used $F'$ (T08). \tk{T06}; \tk{T08} (\scr{seq_check.py}); \tk{G01}\\
+C20\newline T06-3 & A Table VI $\gamma_2$, $\zeta$ & Stray ``]'' and ``)'' & None. \tk{T06}\\
+C21\newline T07-2 & A Table VIII title & $F\nabla^2(\partial_0\partial_0'^2)B\to F\nabla^2\partial_0\partial_0'B$ & None. \tk{T07} (\scr{check_symbolic.py})\\
+C22\newline T07-3 & A appendix headings & Tables VI--VIII are identity tables and belong to Appendix A; ``Indentities'' $\to$ ``Identities'' & None. \tk{T07}\\
+C23\newline T08-2 & A Table XV header; Table XIII (1c) row & $C_{1a}f_\delta(1c)\to C_{1c}f_\delta(1c)$; $\frac12(D-2)^2yI^3[FB^{(4)}]\to FC^{(4)}$ &
+None: the Totals used $C_{1c}$ and $C$. G01: with generic $B\neq C$ the XIII row is a genuine identity error (residual $1.9\times10^{-3}$ to
+$1.6\times10^2$), but no Total is affected. \tk{T08} (\scr{check_totals.py}); \tk{G01}\\
+C24\newline T11-1 & A (119), term 5 & $16(D-2)DH^2\nabla^2\to16D(D-2)^2H^2\nabla^2$ & None (Table II uses the right value). \tk{T11}
+(\scr{check_operator_identities.py})\\
+C25\newline T11-5 & A (123)/(129); captions of Tables I--III & The captions' ``$+i\SMk^2\ldots$'', ``$+$Table IV'' and ``$+(9i\kappa^2/40)\ldots$'' are wrong:
+the entries are $+$bracket coefficients that enter $-i\SMt$ with $-4\SMk^2\times$unit. The $d_i$ and 4-point terms carry the definition sign; ``$+$Table IV''
+and ``$+\frac9{40}$'' carry the opposite sign & None after correction (Table IV is zero and the $\frac9{40}$ term absent). \tk{T11}
+(\scr{check_table_IV_sign.py}); \tk{T12} (\scr{check_05_eq129_assembly.py}); \tk{G02}; \tk{G11}\\
+C26\newline T11-6 & A p.~14, reason given for $d_1=0$ & The Poincar\'e argument is invalid, since $V[P_1]\to(\partial^2)^2$ is Poincar\'e invariant. The real
+reason: the flat CC--CC part is the contact term $8\SMk^2\frac{D-1}{D-2}G\,i\partial^2\delta$, which is zero in dimensional regularization & None ($d_1=0$ holds
+exactly in $D$). \tk{T11} (\scr{check_flat_limit.py}); \tk{G06}\\
+C27\newline T12-1 & A p.~18, ``the last check is getting zero for $\nabla^4$ in Table IV'' & Not a check: the corrected Table IV is a null combination with
+$\nabla^4$ row $-8\ln x$; $\zeta[f]=\gamma_1[P^2f]+\gamma_2[QPf]+\epsilon_2[Qf]$ holds pointwise; and the quoted argument constrains divergences only &
+None (statement level). \tk{T12} (\scr{check_06_attribution.py}); \tk{G02} (21 non-trivial null directions)\\
+C28\newline T18-3 & A (29) & Only the conformal-at-$x$ ordering $\to$ both orderings ($3K+K3$) & None in A (A never evaluates it; B (23) restores both
+orderings). G04: on shell at $D=4$, $3K=K3$, so the omission is a factor 2 in the physical kernel. G07: without $K3$ no prefactor satisfies the mixed Ward
+identity. \tk{T18} (\scr{check_gateaux_lattice.py}); \tk{G04} (\scr{check_G04b.py}); \tk{G07}\\
+C29\newline T29-7 & A (133) & $\exp[-ick\int_t^{t_i}dt'/a]$ (negative-frequency mode) $\to u_0=\exp[-ik\int_{t_i}^tdt'/a]/(a\sqrt{2k})$ ($=$ B (2)) & None
+(A (133) is not used). \tk{T29} (\scr{check_mode_equation.py})\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Paper B (31)}}\\
+\midrule
+C30\newline T01-2b & B (1) & $\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\mu\phi)\to\ldots\partial_\nu\phi$ & None. \tk{T01}\\
+C31\newline T02-1 & B (29) & $\hat g=\eta$, $\hat R=0\to\hat g=a^2\eta$, $\hat R=D(D-1)H^2$ & None (B uses the de Sitter operators throughout). \tk{T02}
+(\scr{check_rescaled.py})\\
+C32\newline T10-7 & B text after (134) & The claim that KW07 (130) lacks the extra terms is wrong: KW07 (I.130) is exact for $\frac12\alpha_1\kappa^2a^D(\square\varphi)^2$ &
+None. \tk{T10} (\scr{check_03_vertices.py})\\
+C33\newline T13-1 & B (17), third coefficient & $-\frac i4\kappa^2\to-\frac i2\kappa^2$ & None ((53) used $-\frac i2$). G07: required by Weyl invariance for every $D$
+($-\frac i4$ gives $(D^2-4D+8)/8$ instead of $(D-2)(D-4)/8$). \tk{T13} (\scr{check_01_vertex_17.py}); \tk{G07} (\scr{check_G07_fourpoint.py})\\
+C34\newline T13-2 & B (17) indices and arguments; (52) line 4 & Coincident propagators $(x;x)$, with the indices $\partial^\mu\ldots\partial_\mu$,
+$\partial_\rho\ldots\partial_\sigma$ and $\partial^\alpha[i[{}_{\alpha\rho}\Delta^{\rho\sigma}]\ldots\partial_\sigma]$; (52) line 4: $i[{}_{\alpha\rho}\Delta^{\rho\sigma}]$ &
+None ((52) uses coincidence limits). G07 confirms only for $D\neq4$. \tk{T13}; \tk{G07}\\
+C35\newline T14-2 & B (64), (67) & Powers $a^{D/2}$, $a^{D/2-1}\to a^2$, $a$ & None (B (152)--(156) collect with $a^2$). \tk{T14} (\scr{compare_targets.py})\\
+C36\newline T14-3 & B (66), first term & $-4H^2a^2\square\to-4a^2\square$ & None ((67) uses the right form). \tk{T14} (\scr{check_04_local_engine.py})\\
+C37\newline T14-4 & B text below (22) & ``Dividing by $(aa')^{D-2}$'' $\to$ $W=(aa')^{D-2}\to1$ inside the outer derivatives, with $i\Delta_A\to\SMcf$; ``minimally
+conformally coupled'' $\to$ minimally coupled & None ((22) is right). \tk{T14} (\scr{check_01_vertex_22.py})\\
+C38\newline T16-1 & B (80), third term & $\ldots\partial'_iF\to\ldots\partial_iF$ & None. \tk{T16} (\scr{check_identities.py})\\
+C39\newline T16-2 & B (82), left side & $+\kappa^2C_C\to-\kappa^2C_C$ & None. \tk{T16}\\
+C40\newline T16-3 & B (83), first term & $\frac12(a+a')^2[\ldots]\to\frac12(a+a')^2H^2[\ldots]$ & None ((102) uses $\gamma_3$ with $H^2$). \tk{T16}
+(\scr{check_identities.py})\\
+C41\newline T16-4 & B (87) & $I[F'A']\to I[f'A']$ & None. \tk{T16}\\
+C42\newline T16-5 & B (102), $\gamma_2$ entry & $y[B'F']'\to y[B'F']$ & None (Table XIV is right). \tk{T16}\\
+C43\newline T16-6 & B (103), overall sign & $-\kappa^2\{\ldots\}\to+\kappa^2\sum_XX[f_X]$ (the tables and Sec.~V use $+\kappa^2$) & None. \tk{T16}; \tk{T23};
+\tk{T24}; \tk{G03} (exact in 12/12 cases only with $+\kappa^2$); \tk{G11}\\
+C44\newline T16-7 & Headers of Tables XI--XX & $C_Af(A)+f(B)+C_Cf(C)\to C_Af_X(A)+[C_A^{-1}$ unit-coefficient $A$ terms$]+f_X(B)-C_Cf_X(C)$ & None (the Totals use
+$-C_C$). \tk{T16}; \tk{T17}; \tk{G03} ($+C_C$ leaves a residual of $2.0$--$2.3$)\\
+C45\newline T16-8 & Table XI & $f_\alpha(A)=2I^2[AF'']$ and $f_\alpha(C)=2I^2[CF'']\to$ coefficient 1 & None (the Total uses 1). \tk{T16}; \tk{T17}\\
+C46\newline T16-9 & Tables XII, XIV, XIX, XVIII & ``$f_{\beta_2}(A)$'' for the $B$ term $\to f_{\beta_2}(B)$; $(aa')^{D2}\to(aa')^{D/2}$; the XIX $f(C)$ row written
+with $A\to C$; $f_{\epsilon_2}(B)$ $-\frac12y[BF]\to-\frac12y[BF']$ & None. G03: the literal $y[BF]$ fails ($0.2$--$33$). \tk{T16}; \tk{T17}; \tk{G03}\\
+C47\newline T16-13 & Table XIII, $f_{\gamma_1}(B)$ & $-(D-1)\frac14(D-2)^2I[B'F']\to-\frac12(D-1)(D-2)^2I[B'F']$ (as in (102)) & Undecidable from the printed
+Total (S16); typo by default. G03: the literal $\frac14$ fails ($2\times10^{-3}$ to $0.65$). \tk{T16}; \tk{T17}; \tk{G03}\\
+C48\newline T18-2 & B (23), second line & In the labels 3c, 3d, K3a, K3b the letters a, b $\leftrightarrow$ c, d are interchanged & None. \tk{T18}\\
+C49\newline T18-5 & B (114), (118) & Stray ``)'' & None. \tk{T18}\\
+C50\newline T18-6 & B (106)--(108) & (108) $=0$ is right, but the argument is incomplete. The unmixed $\delta$ rule has the opposite sign; term 2's inner $\delta$
+and the outer--inner pairs of terms 7, 8 are not discussed; every graviton-line $\delta$ multiplies $\SMcf$ at coincidence, which is 0 in dim reg. The
+scalar-line kinks of terms 3--6 belong to the normal and log parts: hidden $-i\SMt\supset+3i\kappa^2H^4a^2\delta^4/(16\pi^2)$ at $D=4$ ($c_3$ form) &
+None on (108). G08: the log share of this $\delta$ cancels the conformal 4-point $\ln$ share at $D=4$. \tk{T18} (\scr{check_seq2_delta_sources.py});
+\tk{T19}; \tk{T21} (\scr{check_delta.py}); \tk{G08}\\
+C51\newline T20-1 & B (130), overall sign & $-\SMk^2\{\ldots\}\to+\kappa\SMk\sum_OO[f_O]$. The sign follows from (129) and every (1A), (7A) row; the magnitude is S26
+& None (Sec.~V uses $+$). \tk{T20} (\scr{check_worked_example.py}); \tk{T25}; \tk{T26}; \tk{G04}; \tk{G06}; \tk{G11}\\
+C52\newline T20-2 & Table XXVIII header & $-C_2f_{\epsilon_1}(2A)\to-C_1f_{\epsilon_1}(2A)$ & None (the Total uses $-C_1$, T22). \tk{T20}; \tk{T22}
+(\scr{compare_seq.py})\\
+C53\newline T20-5 & Table XXVII caption & $\delta$ with an extra $H^2\to\delta=(aa')^{D/2-1}(a^2+a'^2)\nabla^2\square$ & None. \tk{T20}\\
+C54\newline T21-3 & Tables XXVIII, XXX, XXXI & XXVIII $+C_2f_{\epsilon_1}(3A)\to-C_2$ (the Total uses $-C_2$); XXX $+C_4f_{\epsilon_3}(4A)$ restored; XXXI
+$+C_4f_\delta(4A)\to f_\zeta(4A)$ (the Total confirms); XXXI rows (4A), (4C) $I^3[FX^{(2)}]\to I^3[FX^{(3)}]$; XXVIII (4C) $A''\to C''$. The last three are
+undecidable from the Totals & None on their own (the row sets are wrong anyway, S31, S32). G04: the readings change residuals only marginally. \tk{T21};
+\tk{T22}; \tk{G04}\\
+C55\newline T23-3 & B Table V, $\nabla^2\square$ column; missing $\epsilon_3$ row & The $\delta$ and $\epsilon_1$ signs are reversed (the Total 0 is unaffected).
+Dropping the $\epsilon_3$ row is consistent only with S18; the corrected $\epsilon_3$ row is $2(D-2)(2D-1)/(D-1)H^2\nabla^2$ & None (with corrected Totals the
+non-counterterm columns vanish). \tk{T23} (\scr{check_symmetry.py}); \tk{G05}\\
+C56\newline T24-5 & B Table VI row 11 (copied into C Table II) & $(aa')^2H^2\nabla^2\square^2$ (dimension 8) $\to(aa')^2\nabla^2\square^2/H^2$; the coefficient
+$\lambda/3$ is right & None numerically. G06: in either reading the printed Table VI fails the flat limit without the S24 row. \tk{T24}; \tk{G06}\\
+C57\newline T25-1 & B (158) & $H^4a\to H^4a^2$; the $1/y$ term of the second line carries the $H^2$ of $\beta_1$ & None. \tk{T25} (\scr{check_tables_vs_printed.py})\\
+C58\newline T25-2 & B Table VII $\beta_2$, $\gamma_3$ & $\beta_2$ exceeds $-D(D+2)(D^3-6D^2+8D+4)/(2(D-2))$ by $D^2(D-1)$; $\gamma_3$: $-253D^3\to-256D^3$ & None (the
+Total and (162) contain the right values). \tk{T25} (\scr{check_tables_vs_printed.py})\\
+C59\newline T25-3 & Table VII $\gamma_2$, Total, (162) bracket vs the Table XXV Total & The Table VII entries equal the localization of XXV with $+304$, while XXV
+prints $-304$ (re-read at 500 dpi). Which of the two places is wrong cannot be decided & None after correction (XXV is wrong anyway, S33; the corrected
+$d_3$ residue is 0). If the slip is in Table VII, the printed $d_3$ pole changes (absorbable). \tk{T25} (\scr{check_tables_vs_printed.py})\\
+C60\newline T25-7 & B (162), $\gamma_E$ coefficient & $-\frac{17\gamma}9\to-\frac{17\gamma}{36}$ ((168) uses $-\frac{17}{36}$) & None. \tk{T25} (\scr{check_laurent.py})\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Paper C (13)}}\\
+\midrule
+C61\newline T28-6 & C p.~2, after (10) & ``A divergent part $-d_i$'' holds for $c_1$, $c_3$, $c_4$; the divergent part of $c_2$ is $-d_2+(D-2)d_1$, as C (41) itself
+states & None. \tk{T28} (\scr{check_04_renormalization.py})\\
+C62\newline T29-4 & C below (20); also A before (131) and B after (177) & The $\pm$ rule is stated without its sign and without deleting local terms. Correct:
+$-i\SMt_{+-}=-[\text{nonlocal part of }-i\SMt_{++}]_{y\to y_{+-}}$ (K17). Read literally, $M^2_{++}+M^2_{+-}=2M^2_{++}\neq0$ for $\eta'>\eta$ & None
+(C (49), (50), (55) use the complete rule). \tk{T29} (\scr{check_sk_rules.py})\\
+C63\newline T29-5 & C (15)--(18) & $y_{\pm\pm}(x;x)\to y_{\pm\pm}(x;x')$ & None. \tk{T29} (\scr{check_sk_rules.py})\\
+C64\newline T30-1 & C (51) & The printed $-\frac14H^2aa'(\Delta\eta^2-\Delta x^2)$ is the value of $x_{+-}=y_{+-}/4$; $y_{+-}\to-H^2aa'(\Delta\eta^2-\Delta x^2)\mp i0$ &
+None ((50), (52), (53) use the right $\frac14$). \tk{T30} (\scr{check_sk_diff.py})\\
+C65\newline T30-2 & C (52) & $\sin(k\Delta x)/(k\Delta x)\to\sin(kr)/(kr)$ & None. \tk{T30} (\scr{check_sk_diff.py})\\
+C66\newline T30-3 & C Tables IV, V, VII, $\order{\cdot}$ remainders & Each remainder is understated by one power of $\ln a$: IV $\ln^2x$ $(\ln a-2)/a^2$; V $1/x$
+$(\ln a+1)/a^2$, $\ln x/x$ $(\frac12\ln^2a-1-\frac{\pi^2}3)/a^2$, $\ln x$ $(\frac12\ln a+\frac14)/a^2$, $\ln^2x$ $(\frac12\ln^2a-\ln a+\frac14-\frac{\pi^2}3)/a^2$;
+VII $\ln x/x$ $(\ln a-1)/a$. Every retained term is right & None (still subleading). \tk{T30} (\scr{tables.py}, \scr{numcheck.py}); \tk{G10} (three routes;
+\scr{check_G10a_keyintegrals.py})\\
+C67\newline T30-4 & C Appendix C, (C1), (C2) & $f(4/y_{++})\to f(y_{++}/4)$; $\int d^4\eta'\to\int d\eta'$; $f(\ln x_{++}/x_{++})\to f(x_{++})$ with $f=\ln x/x$ & None.
+\tk{T30} (\scr{check_appC.py})\\
+C68\newline T31-1 & C Table VIII row 7 & $a\ln a$ coefficient $-\frac{101}{24}\to-\frac12$. The Total uses $-\frac12$, and differs from the row sum by
+$\frac{89}{24}=\frac{101}{24}-\frac12$ & None (Table VIII$'$ $=0$ anyway). \tk{T31} (\scr{check_rows.py}); \tk{G10}\\
+C69\newline T31-7 & C Table X row 1, first column (v3) & $2\ln x/x\to0$ (the v3 Table III row 1 after Erratum item 3) & None (the row result is $\order{\ln^2a}$
+either way). \tk{T31} (\scr{check_variants.py})\\
+C70\newline T31-9 & C (E1) & $\mathcal D^2$ is used where $\square^3/H^2=H^4\mathcal D^3$: $H^4[-\frac23\ln^2a+4\ln a-\frac{17}3+\frac{4\pi^2}9]\to
+H^4[-\frac43\ln^2a+\frac{28}3\ln a-14+\frac{8\pi^2}9]$ & None ($\order{\ln^2a}$, set to 0 either way). \tk{T31} (\scr{check_variants.py}); \tk{G10}\\
+C71\newline T32-2 & C (58) $=$ E (7), local term & $-GH^2(\Delta c_4-\frac34)\ln(a)/a\to-\frac{GH^2}\pi(\ldots)\ln(a)/a$: the $1/\pi$ is missing. The content of the
+term is B19 & None (superseded). \tk{T32} (\scr{check_56_58.py}); \tk{G12}\\
+C72\newline T32-4 & C (59), remainder & $\{H/k+\order{G^2H^4}\}\to(H/k)\{1+\frac{GH^2}\pi\tilde C+\order{GH^2\ln a/a^2}\}$ & None (the leading term and the conclusion
+are confirmed). \tk{T32} (\scr{check_mmc_59.py})\\
+C73\newline T32-5 & C Discussion p.~8, breakdown criterion & ``$GH^2\ln a\sim1$'' is wrong: by C's own (58) the printed result breaks down at $GH^2a\ln a\sim1$
+($N_*=19.6$ e-folds for $GH^2=10^{-10}$, 23.9 for $10^{-12}$). After correction the $\ln a$ resums into a power law and nothing breaks down & None
+(statement level; see S43). \tk{T32} (\scr{check_claims.py}); \tk{G12}\\
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------
+\section{Table K: conventions and clarifications}
+\label{sec:sum-K}
+
+K1--K14 are the 14 ledger entries classified as conventions; K15--K19 are clarifications and are not counted as findings.
+
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\caption{Table K: conventions (K1--K14) and clarifications (K15--K19).}\label{tab:sum-K}\\
+\toprule
+ID / ledger & Topic / location & Convention or statement & Evidence\\
+\midrule
+\endfirsthead
+\toprule
+ID / ledger & Topic / location & Convention or statement & Evidence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+K1\newline T01-2c & Frame of the kernel: A (2), its restatement, B (1), A (130) $=$ B (177) & A and B compute the rescaled-frame $\SMt$ of
+$\SMp=a^{D/2-1}\phi$ on $\tilde g=\eta+\kappa h$, with free propagator $(aa')^{D/2-1}F(y)$. The physical kernel is $M^2=(aa')^{D/2-1}\SMt$ ($aa'\SMt$ at
+$D=4$), with measure $d^Dx'$ in both frames and the same map for each SK polarity; $u=a^{1-D/2}\SMu$. C works consistently in the rescaled frame &
+\tk{T01} (\scr{check_frame_map.py}); \tk{T29}; \tk{G07} (the equation-of-motion form of the Ward identity requires the flat rescaled propagator)\\
+K2\newline T02-2 & $\SMcf$ in A (49)--(50), B (47)--(48) & Inside the $B$- and $C$-type series $\SMcf=F(y)$ (A (34)); in A (27), (63), B (32), (58) it is the
+rescaled $(aa')^{D/2-1}F$. No numerical consequence & \tk{T02} (\scr{check_rescaled.py}); \tk{G07}\\
+K3\newline T02-3 & B (18) $=$ A (20) & With $\nu$ repeated, it is the $\nu$-trace of $\langle h^{\mu\nu}(x)h_{\rho\sigma}(x')\rangle_0$ & \tk{T02}\\
+K4\newline T02-4 & A (64) $=$ B (59): $i\Delta_A\equiv A(y)$ & $i\Delta_A=A(y)+k\ln(aa')$. Dropping the log is exact in A's 3-point part but must be undone in B (61);
+dropping $2k\ln a$ in B (64) is consistent with B's local/log/normal split (G08) & \tk{T02}; \tk{G08}\\
+K5\newline T10-2 & A (93) $=$ B (131) $=$ C (10) & The printed $P_1=\frac12a^2(\square\SMp)^2$ is not de Sitter invariant ($P_1+D(D-2)P_4$ is). $\{P_1,\dots,P_4\}$ still
+spans the allowed space. The dS-breaking coefficient is $c_4-D(D-2)c_1$, not $c_4$ & \tk{T10} (\scr{check_02_rescaled_invariants.py}); \tk{G05}\\
+K6\newline T10-6 & A (128) with (123), (129) & A subtracts the counterterm vertices, while the definition (and B (171)--(172), C (40)--(41), KW07) adds them:
+$\Delta c\to-\Delta c$ & \tk{T10} (\scr{check_06_sign_and_bookkeeping.py}); \tk{G11}\\
+K7\newline T04-3 & A (26) $=$ B (20), middle bracket & $-\partial_\mu\partial_\nu\partial'^2\,i[{}^{\mu\nu}\Delta^\beta{}_\beta]-\partial'_\mu\partial'_\nu\partial^2\,i[{}^\alpha{}_\alpha\Delta^{\mu\nu}]$.
+This coincides with the print for the pair-symmetric $T^A$, $T^B$, $T^C$. For a general two-point function only the contraction reading is consistent with
+diffeomorphism invariance & \tk{T04}; \tk{G01}; \tk{G02}; \tk{G07}\\
+K8\newline T18-4 & B (28), slots in the $3K$ half & By B (18) the first pair belongs to $x$. The printed placement gives the same function for the actual
+propagator; only the contraction reading satisfies the Ward identities for a pair-asymmetric two-point function & \tk{T18}; \tk{G07}\\
+K9\newline T14-5 & B (62), first term & $-\sum_i\sum_j\partial_i\partial'_i[i\Delta_A\,\partial_j\partial'_j\,\SMcf]=-\nabla\cdot\nabla'[i\Delta_A\,\nabla\cdot\nabla'\,\SMcf]$
+(the reading used in (68), (101)) & \tk{T14}\\
+K10\newline T27-4 & B (174), copied into C (43) & With the $c_1$ vertex (132) the $H^2a^2\square$ coefficient is $\Delta c_2+(D-2)\Delta c_1\to\Delta c_2+2\Delta c_1$. The print
+drops $2\Delta c_1$, which amounts to a relabelling of the arbitrary $\Delta c_2$ & \tk{T10}; \tk{T27}\\
+K11\newline T30-5 & C (55) & (55) must be multiplied by $\nu c$, with $c$ the table coefficient and $\nu=1$ (Table II) or $\frac1{12}$ (Table III). $N$ is the power
+of $\square/H^2$, and scale factors stand to the left of $\square$. In table units (55) $=\nu c\,u_0(0,k)\frac{H^4}{(4\pi)^2}a^{4-K}\mathcal D^NS_K[f]$; the SK
+sign reversal is implicit. Table I's printed header implies $\nu=+\frac1{144}$; the correct value is $-\frac1{36}$ (moot) & \tk{T30}; \tk{G11}\\
+K12\newline T30-6 & C (47) under (54) & $\square/H^2\to-[a^2\partial_a^2+4a\partial_a+k^2/(a^2H^2)]$ is right, but under (54) the $\nabla^2$ and $k^2$ terms drop. The
+consistent external operator is $\mathcal D=-(a^2\partial_a^2+4a\partial_a)$ & \tk{T30} (\scr{check_identities.py})\\
+K13\newline T31-8 & Weights implicit in Tables VIII--X & VIII includes $\SMk^2/\kappa^2=\frac1{144}$; X is raw (per $\kappa\SMk$); (56) applies X/12 correctly. The
+correct weights are $(-\frac1{36},1,\frac1{12})$ & \tk{T31} (\scr{check_captions.py}); \tk{G10}; \tk{G11} (c5)\\
+K14\newline T31-10 & Captions of Tables VIII--X & (Ext.\ opr) must be read as the dimensionless $c\,a^pa'^K(\square/H^2)^N$. With the listed operators the caption has
+dimension $\frac{15}2$ instead of $\frac72$ & \tk{T31} (\scr{check_captions.py})\\
+\midrule
+K15 & Definition and signs & $-i\SMt$ is as defined in Sec.~\ref{sec:sum-conv}, with both vertex orderings for mixed products. KW07's overall sign error is not
+inherited: B (17), (22) and A (26) carry the definition sign. Every printed total adds the 4-point and 3-point parts with relative sign $+1$, which the
+$\ln(aa')$ Ward identity forces. A Tables I--IV list $+$bracket coefficients (factor $-4\SMk^2\times$unit). B Tables I, III--VI enter with $+\kappa^2$,
+B Tables II, VII--X with $+\kappa\SMk$ & \tk{T01}, T11-5, T16-6, T20-1; \tk{G07}, \tk{G08}, \tk{G11}\\
+K16 & $\kappa$ versus $\SMk$ & $\kappa^2=16\pi G$. The conformal cubic vertex is $-\SMk\SMp^2R_1$ with $\SMk=(D-2)\kappa/(8(D-1))$; the kinetic cubic vertex has
+coupling $\kappa$ (A (28) $=$ B (21)). The exchange prefactors are CC--CC $-4\SMk^2$, cross $\kappa\SMk$, KK $\kappa^2$ (Weyl-mode relation
+$-4\SMk^2:\kappa\SMk:\kappa^2$); C's $\tilde{\tilde\kappa}^2\equiv\kappa\SMk$. At $D=4$: $\SMk^2=\kappa^2/144$, $\kappa\SMk=\kappa^2/12$, $4\SMk^2=\kappa^2/36$.
+The weights of C Tables I--III in $\kappa^2$ units are $(-\frac1{36},1,\frac1{12})$ & \tk{T01}, \tk{T18}; \tk{G07}, \tk{G11}\\
+K17 & Schwinger--Keldysh rule (stated incompletely, C62) & $-i\SMt_{+-}(x;x')=-[\text{nonlocal part of }-i\SMt_{++}]_{y\to y_{+-}}$, with no $\delta$ terms.
+$\SMt_{\rm ret}=\SMt_{++}+\SMt_{+-}=i[T(y_{++})-T(y_{+-})]$ is real and retarded. All local terms (the $\Delta c$ family, the 4-point constant, the hidden
+$\delta$'s) sit in $\SMt_{++}$ & \tk{T29} (\scr{check_sk_rules.py}); \tk{T32}; \tk{G11}\\
+K18 & Representations & The eleven operators are linearly dependent ($\gamma_3=2\gamma_1+\gamma_2$, $\epsilon_3=2\epsilon_1+\epsilon_2$,
+$\epsilon_1[g]=\gamma_1[Pg]+\gamma_2[Qg]$). Only kernels at $x\neq x'$, and a table together with its paired local part, are meaningful.
+Kinetic: R pairs with T23's local part; the canonical form pairs with finite $(d_2,d_3,d_4,d_6)=(\frac34,-\frac52,\frac32,\frac{21}2)$ (G09).
+Cross: R2 pairs with T25's R2 local part, including the finite non-counterterm $d_7=\frac{25}{216}$ and $d_9=\frac{25}{54}$, which the R2 table compensates
+(G09); R3 equals the canonical form as distributions and has a pure counterterm local part.
+Bookkeeping (L): the $D=4$ $1/y$ slots stay nonlocal. Truncating single rows, as C does, is not well defined & \tk{T22}, \tk{T24}, \tk{T25}, \tk{T26};
+\tk{G09}\\
+K19 & Dimensional regularization & $\delta^D(0)=0$ and $F\partial^{\le2}\delta^D=0$ at coincidence (analytic continuation from ${\rm Re}\,D<0$; an assumption, checked at
+sample points). The nonlocal tables are exact only as distributions. The local tables contain only the explicit $\delta^D$ terms, so nothing is double counted
+at the $D=4$ localization step; the only $D$-dimensional double counting is B7 & \tk{T03}, \tk{T04}, \tk{T09}; \tk{G09}\\
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------
+\section{Table D: printed results confirmed}
+\label{sec:sum-D}
+
+The following agree with the print, as printed or up to the typos of Table~C.
+
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\caption{Table D: printed results confirmed.}\label{tab:sum-D}\\
+\toprule
+Area & Confirmed & Evidence\\
+\midrule
+\endfirsthead
+\toprule
+Area & Confirmed & Evidence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Feynman rules & A (7)--(11), (13)--(16) and B (7)--(11), (13)--(16): expansions, diagram definitions in the definition sign, and the Weyl identity up to a total
+derivative. A (12) $=$ B (12) up to C1. A (15) $=$ B (15) (prefactor and all ten $\order{\kappa^2}$ coefficients); A (22) $=$ B (19) ($\SMk$); A (28) $=$ B (21)
+($\kappa$); B (14); C (6)--(9) & \tk{T01} (\scr{check_curvature_bracket.py}, \scr{check_vertices.py}, \scr{check_definitions.py}, \scr{verify_independent.py});
+\tk{G07} (\scr{check_G07_vertices.py}); \tk{G08} (\scr{check_G08_vertex.py})\\
+Graviton sector & A (31)--(50) $=$ B (30)--(48) $=$ KW07 (I.9)--(I.28) term by term (the operator A (37) is used as given); A (48) first coefficient
+$\Gamma(D/2-1)$; the tensor algebra; $T^A+T^B+T^C=$ flat de Donder tensor (A (134), B (179)); A (62) $=$ B (55); A (63) $=$ B (32) $=$ B (58), B (175)--(176);
+$\delta$ rule B (60) & \tk{T02} (\scr{check_series.py}, \scr{check_tensor.py}, \scr{check_delta.py}); \tk{G06} (\scr{check_G06a_flat.py})\\
+Coincidence limits & A (52)--(58), exact in $D$; B (49)--(51) ($=$ KW07 (I.34)--(I.36)); B (52) lines 1, 2, 4 & \tk{T03} (\scr{check_coincidence_explicit.py});
+\tk{T13} (\scr{check_02_coincidence.py}, \scr{check_03_contractions.py})\\
+Conformal 4-point part & A (59): $2i\kappa^2(H^4a^2/16\pi^2)\delta^4$, finite, no $\ln a$. Exact in $D$:
+$-\frac{D(D^2-9D+16)}{16}\frac{\Gamma(D-1)}{\Gamma(D/2)}\frac{i\kappa^2H^Da^2}{(4\pi)^{D/2}}\delta^D$. It has $S_3$ form (in the physical frame a de Sitter-invariant mass
+term $m^2=-\kappa^2H^4/(8\pi^2)$) and is removable by $\Delta c_3$. Its $\ln(aa')$ share is $\frac{D(D-2)}4i\kappa^2kH^2a^2\delta^D$ ($+4$ at $D=4$) & \tk{T03}
+(\scr{check_components.py}, \scr{seq_check.py}); \tk{G07} (\scr{check_G07_fourpoint.py}); \tk{G08}\\
+Formal 3-point parts & A (26): structure and every sign (the factor is S1); A (60) bracket; A (61), (64)--(66); A (67) $C_{1a}$, $C_{2a}$, $C_{3a}$, $C_b$, $C_{2c}$;
+B (22) exactly (normalization 1, sign); B (62)--(63), nine terms; B (28): structure, weights $(2,-1,-2,1)$, both orderings, sign; B (104)--(105),
+(113)--(120) per prefactor & \tk{T04}, \tk{T14}, \tk{T18}; \tk{G02}, \tk{G03}, \tk{G04}, \tk{G07}, \tk{G11}\\
+\PA{} appendix & A (68)--(79) (A (74) exactly, all index choices; (77) up to C14); Table V; Table VI after C18, C19; Table VII, six rows; Table VIII, all rows;
+Totals of Tables IX--XV and XVII--XIX (42 of 44 numbers; XVI inherits S3) & \tk{T05}, \tk{T06}, \tk{T07}, \tk{T08} (\scr{seq_check.py}); \tk{G01}\\
+Localization & A (105)--(113) $=$ B (138)--(146); B (147) local part; A (115), (116) $=$ B (148), (149); B (150); A (120)--(122) $\alpha$ example & \tk{T09}
+(\scr{check_01_box_on_y.py}, \scr{check_06_move_a.py}, \scr{check_08_sphere.py}); \tk{T12} (\scr{check_04_alpha_example.py})\\
+A local tables & Table II columns 1--2 and column 3 $\alpha$, $\gamma_1$, $\gamma_2$, $\epsilon_2$, $\epsilon_3$; Table III column 1 and column 2 $\alpha$, $\beta_1$,
+$\beta_2$, $\gamma_1$; A (124) $d_1=0$ exactly in $D$; A (125) $d_2=\frac7{80}$ in the printed normalization; A (126), (127) are correct expansions of their printed
+closed forms & \tk{T11}\\
+B kinetic part & B (17) sign pattern; B (61); B (64) $\square$, $\partial_0$, $\nabla^2$ coefficients; (65); (66) $-8Ha\partial_0$, $+4\nabla^2$; (67) $\square$, $\partial_0$,
+$\nabla^2$ coefficients (KW07's B2 slip is not inherited); (68); local parts of (70), (71); (73)--(76); (76)--(102) up to C38--C42; $f(B)$ rows $\beta_2$,
+$\gamma_2$, $\gamma_3$, $\delta$; $C_A^{-1}$ entries $\delta$, $\epsilon_2$; term-2 rows $\alpha$, $\delta$, $\epsilon_3$; Totals XI $\alpha$, XII $\beta_2$ and XVII $\epsilon_1$
+at $(1/y)^{D-1}$, XVI $\delta$, XX $\zeta$ (divergent parts); (151) method and finite part; 11 of 21 entries of Tables III--V; (153) $d_1=0$ and (157) $d_5=0$;
+Table VI rows 1, 5 and the row-11 coefficient & \tk{T13}--\tk{T17}, \tk{T23}, \tk{T24}; \tk{G03}\\
+B cross part & (108): local cross part 0 (argument completed, C50); (109); (110) second line; (121)--(129); rows (1A), (7A); (2A) $f_\delta$, $f_{\epsilon_3}$;
+(3A)/(3C) $f_{\beta_2}$, $f_\delta$; Totals XXI, XXIII, XXVII and the divergent parts of XXII, XXXI; (158) as a step; Table VII $\beta_1$, $\gamma_1$; Table VIII
+$a^2\square^2$ entry and Total $-8/(D-2)$; Table IX entries; (160), (164) given the printed weight ($\times8(D-1)/(D-2)$ they equal the flat $d_1$ exactly);
+the sign of (159); (171)--(173); Table X rows 5, 10 ($=$ V0) & \tk{T18}--\tk{T22}, \tk{T25}--\tk{T27}; \tk{G04}, \tk{G06}\\
+\PC{} equations & C (9), (12)--(26): (14) at tree level, the $i\delta$ assignments of (15)--(18), reality and causality of (19)--(20) with the complete rule, the
+tree mode (23). C (27) prefactor $-1/a^2$; (28)--(30), (32), (33) for the printed operator; (35), (39); (40)--(42); the constant 2 (4-point) in (11)/(34)/(43);
+Tables I--III as faithful copies of A IV, B VI, B X; (45)--(50), (53); (55) with its implicit factors; Tables IV--VII (all 16 retained entries; VI, VII $=$ KW08
+Tables 2, 3); (C1)--(C3); (E2); (57); (58) $=$ (56)/$a$ & \tk{T28}--\tk{T32} (\scr{check_sk_rules.py}, \scr{numcheck.py}, \scr{tables.py}); \tk{G10}
+(\scr{check_G10a_keyintegrals.py})\\
+Conclusions confirmed & C (59): the leading $H/k$ and ``no significant one-loop correction'' for the minimally coupled scalar. A p.~18: the $H^4a^2\delta^4$ term
+is removable by $\Delta c_3$. B Discussion: ``four possible BPHZ counterterms'', and ``the 4-point simply adds'' in the rescaled-frame split & \tk{T29}, \tk{T32}
+(\scr{check_mmc_59.py}); \tk{T27}\\
+Erratum & Items 1 ($d_1$, $d_5$), 3, 4, 5 (Table E) & \tk{T28}, \tk{T31}, \tk{T32}; \tk{G06}, \tk{G11}, \tk{G12}\\
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------
+\section{The corrected late-time CC mode function}
+\label{sec:sum-late}
+
+This section compares the corrected late-time mode function with \eqC{56}/\eqC{58} $=$ \eqE{6}/\eqE{7}.
+Conventions: $D=4$; rescaled field $\SMp=a\phi$ in the definition sign; derived operator $\partial_t^2+H\partial_t+k^2/a^2$ (S39); SK rule K17; table weights
+$(-\frac1{36},1,\frac1{12})$ (K16); $\kappa^2=16\pi G$; physical frame $u_{\rm CC}=\SMu/a$.
+
+\subsection{Corrected self-mass that enters}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Nonlocal part, $x\neq x'$} (\tk{T24}, \tk{T26}, \tk{T27}, \tk{T28} (8); \tk{G02}--\tk{G04}, \tk{G11}), as $-i\SMt_{\rm nl}$:
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item CC--CC: 0.
+  \item Kinetic: $-\frac{\kappa^2H^2}{(4\pi)^4}\big[\frac{384}{\Delta x^6}+\frac{1920\,\Delta\eta^2}{\Delta x^8}\big]$.
+  \item Cross: $-\frac{\kappa^2}{2\pi^4}\big[\frac{H^2}{\Delta x^6}+\frac4{aa'\Delta x^8}\big]$.
+  \item Total: $-\frac{2\kappa^2}{\pi^4}\big[\frac{H^2}{\Delta x^6}+\frac1{aa'\Delta x^8}+\frac{15}4\frac{H^2\Delta\eta^2}{\Delta x^8}\big]$.
+  \item Canonical form, in units $\kappa^2H^8/(4\pi)^4\times aa'$: $\Phi_{pp}=3328/y^4-512/y^3$, $\Phi_{ps}=-1920/y^4$, $\Phi_{ss}=0$. No $\ln(aa')$, no $\ln y$.
+  \item In the physical frame, covariantly normalized ($(aa')^{-3}\SMt$): cross $128(y+4)/y^4$ (de Sitter invariant); kinetic $384/y^3+1920(u-2)/y^4$ with
+  $u=a/a'+a'/a$.
+  \end{itemize}
+\item \textbf{Local part, vertices added} (\tk{T28} (6), \tk{G05}, \tk{G09}):
+$i\kappa^2[\Delta c_1(a^2\square^2+2H^2a^2\square+4Ha\partial_0\square)+\Delta c_2(H^2a^2\square+2H^3a\partial_0)+\Delta c_3H^4a^2+\Delta c_4H^2\nabla^2]\delta^4$, plus the
+4-point term $2i\kappa^2(H^4a^2/16\pi^2)\delta^4$. There is no $\frac9{40}$ term, no $\ln(aa')$ term and no $H^3a\partial_0$ remnant.
+\item \textbf{Divergences} (\tk{T27}, \tk{T28}, \tk{G05}): the residues of $d_1,\dots,d_6$ are $(-\frac13,\frac{23}3,0,-\frac{38}3,-\frac43,\frac{50}3)$ in units
+$K/(D-4)$. The pole part is therefore $\frac K{D-4}[-\frac13V[I_1]+\frac{23}3V[I_2]-14V[I_3]-10V[N_3]]$; $d_3$ has no pole.
+\end{itemize}
+
+\subsection{Result}
+Within \eqC{54}, and also with the full $k$ dependence:
+\begin{resultbox}[Corrected late-time mode function]
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item Rescaled frame: $\displaystyle\SMu\to\frac1{\sqrt{2k}}\Big\{1+\frac{\kappa^2H^2}{2^4\pi^2}\Big(16\pi^2c_3+\frac23\Big)\ln a\Big\}+C(k)+\text{falling terms}$.
+\item Physical frame: $\displaystyle u_{\rm CC}\to\frac1{\sqrt{2k}}\Big\{\frac1a+\frac{GH^2}\pi\Big(16\pi^2c_3+\frac23\Big)\frac{\ln a}a+\order{\frac{GH^2}a}\Big\}$.
+\item Resummed: $\SMu\propto a^{\nu-1/2}$ and $u_{\rm CC}\propto a^{\nu-3/2}$, with $\nu=\sqrt{\frac14+\kappa^2H^2[c_3+2/(3(4\pi)^2)]}$. This is a de Sitter-invariant
+mass shift $\delta m^2=-\kappa^2H^4[c_3+2/(3(4\pi)^2)]$, added to $\xi R=2H^2$ in the physical-frame equation.
+\end{itemize}
+\end{resultbox}
+
+\subsection{Comparison}
+G12 reproduced each printed value from the printed inputs.
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\caption{Late-time results: \PC{} (as printed), \PC's own inputs with correct steps, and the corrected result.}\label{tab:sum-late}\\
+\toprule
+Late-time quantity & C (56), (44), (58) $=$ E (6), (7), as printed & From C's own inputs, with correct steps & Corrected\\
+\midrule
+\endfirsthead
+\toprule
+Late-time quantity & As printed & From C's own inputs & Corrected\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\SMu_1$: coefficient of $a\ln a$ [$\kappa^2H^2/\pi^2$] & $+\frac{3603}{2^9\cdot15}\approx+0.469$ & $-0.469$ with C's Totals and rules (sign, T32-1);
+$-\frac{3603}{2^8\cdot15}$ with the derived operator; $-\frac1{1280}$ with the step Totals of the printed inputs & 0\\
+$\SMu_1$: coefficient of $a$ [$\kappa^2H^2/\pi^2$] & $-\frac{50033}{2^{10}\cdot15}\approx-3.257$ & $+3.257$ with C's Totals and rules; $\frac{13409}{2^7\cdot15}$ with the
+derived operator; $\frac{433}{640}$ with the step Totals & 0\\
+$\SMu_1$: coefficient of $\ln a$ [$\kappa^2H^2/16\pi^2$] & $-(\Delta c_4-\frac34)$ (C (44)) & $16\pi^2\Delta c_3+\frac{45}4$ from all printed local terms of (43);
+$16\pi^2\Delta c_3-\frac34$ without the $-6\ln(aa')H^4$ that C drops & $16\pi^2c_3+\frac23$ (total; every representation, every $k$)\\
+$\SMu_1$: coefficient of $\ln^2a$ [$\kappa^2H^2/16\pi^2$] & 0 & $-6$ & 0\\
+$u_{\rm CC}$, leading late-time term & $\frac1a+GH^2[2.389\ln a-16.59]$, non-redshifting & $\frac1a-GH^2[2.389\ln a-16.59]$ &
+$\frac1a+\frac{GH^2}\pi(16\pi^2c_3+\frac23)\frac{\ln a}a$\\
+Behaviour & secular growth until perturbation theory breaks down (claimed) & decay of the non-redshifting term & redshifting mode with a resummable mass
+shift\\
+\end{longtable}
+}
+
+\subsection{What is physical}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Counterterm independent} (within the papers' gauge and dimensional regularization).
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item The non-falling source is constant and independent of $k$. There is no $a\ln a$, $a$, $\ln^2a$, $k$-dependent or growing term. Hence $\SMu_1$ has no
+  $a\ln a$, $a$ or $\ln^2a$ term, and $u_{\rm CC}$ keeps redshifting.
+  \item In the flat representation the nonlocal source only falls (\tk{T33}, \tk{G12}). Under (54), for all $a$, it is $-9/(a-1)^2$ (kinetic) and
+  $2(3a^2-10a+4)/(3(a-1)^4)$ (cross). At finite $k$ it is $c_2(k)/a^2$, with $c_2(0)=-7$.
+  \end{itemize}
+\item \textbf{Counterterm dependent:} the only secular term, the relative $\ln a$, is not a prediction.
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item $c_3$ is the finite coefficient of $\Delta L_3=\frac12c_3\kappa^2H^4\SMp^2a^2$. Since $d_3$ has no pole, $c_3$ is a free renormalized parameter, and a
+  renormalization condition must fix it.
+  \item $c_3=0$ (no $c_3$ counterterm) gives $+\frac{2GH^2}{3\pi}\ln a$, i.e.\ $\delta m^2=-\frac{2GH^4}{3\pi}$, an enhancement relative to the tree mode.
+  \item The no-induced-mass condition, $c_3=-\frac1{24\pi^2}$, gives no $\ln a$ at all.
+  \end{itemize}
+\item \textbf{The value $\frac23$ at $c_3=0$} is the sum 4-point $2$ $+$ kinetic $0$ $+$ cross $-\frac53$ $+$ CC--CC $\frac13$.
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item It is booking independent (V5 $=$ V5b, R2 $=$ R3).
+  \item The kinetic 0 is protected by the shift symmetry of the rescaled kinetic vertex.
+  \item The cross and CC--CC pairings rest on T25, T11 and G09; they were not re-derived by an independent dimensional-regularization computation (G12 limit).
+  \end{itemize}
+\item \textbf{Bookkeeping.}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item In T28's split the local part is $(16\pi^2\Delta c_3+2)\ln a$ and the nonlocal part $-\frac{2489}{60}\ln a$.
+  \item Here $c_3=-\frac{803}{20}+\Delta c_3$ (\PA's hidden $S_3$ term excluded; with it $d_3=\frac{257}6$, G09), so $S_{\rm tot}=(4\pi)^2\Delta c_3-\frac{2369}{60}$.
+  \item Only the total, $(4\pi)^2c_3+\frac23$, is independent of the representation.
+  \end{itemize}
+\item \textbf{Not fixed by the late-time analysis:} the homogeneous constant $C(k)$.
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item It is not defined for data at $\eta_i$: under (54) it diverges like $-\frac23(a_0-1)^{-3}$.
+  \item At finite $k$ it depends on $a_0$; for example it changes by $-20.0-46.2i$ between $a_0=1.25$ and $1.67$ at $k=1$.
+  \item Fixing it needs initial-state corrections, which C itself mentions before (27).
+  \item The secular coefficient does not depend on $a_0$.
+  \end{itemize}
+\item \textbf{Minimally coupled scalar:} C (59) is confirmed. The CC result differs from it only by the allowed mass counterterm, which shift symmetry forbids for
+the MMC scalar.
+\end{itemize}
+
+\subsection{Status of the simplification \texorpdfstring{\eqC{54}}{(C.54)}}
+\eqC{54} replaces $\SMu_0(\eta',k)$ by $\SMu_0(0,k)$ and drops the phase $e^{i\vec k\cdot(\vec x'-\vec x)}$ in the source integral. Consistently, $\nabla^2\to0$ and
+$\square/H^2\to-(a^2\partial_a^2+4a\partial_a)$ (K12).
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{With corrected inputs, (54) is exact for every non-falling term at every $k$.}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item \tk{T33}: flat representation and polynomial kernel, checked order by order through $k^8$ and $a^{-3}$ in all seven representations.
+  \item \tk{G12}: the exact-in-$k$ E-route checked to $10^{-29}$ and $2\times10^{-25}$; the all-$a$ identity between the flat and table sources ($\le5\times10^{-33}$ at nine
+  values of $a$); an end-to-end solution of C (26) at $k=0.3$, 1, 3, with growth coefficient $1\pm5\times10^{-8}$ per unit local constant and $\le10^{-8}$ for the
+  nonlocal part.
+  \item The dropped pieces change only falling terms and $C(k)$.
+  \end{itemize}
+\item \textbf{With the printed inputs it is not harmless.} The printed kernels are not polynomial in $(\eta,\eta')$: they carry $y^{-1}$, $y^{-2}$, $\ln y/y$ and
+$\ln(aa')$ tails, and these tails generate the printed $a\ln a$ and $a$ terms (T33 (7)).
+\item \textbf{Row truncations.} Dropping the $\nabla^2$ rows is exact under (54) for complete tables. Truncating single rows is representation dependent; C drops
+the $\nabla^2$ rows and sets the $(aa')^3$ rows to 0.
+\item \textbf{First $k/H$ correction.} For the CC mode it is $\order{k/H}$ ($ik/(Ha')$), and it gives 0 through $\order{a^0}$ (\tk{T30}).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Methodological notes and limitations}
+\label{sec:sum-limits}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Procedure.}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item Blind audit: nobody indicated where errors were, and reader flags served only as orientation.
+  \item Sequential pass T01--T33, in paper order. Each task re-derived its printed equations from their inputs, never from the target, by hand (LaTeX notes) and
+  with independent code (sympy/mpmath, with stored expected outputs). Corrected outputs were passed forward through the ledger (169 entries).
+  \item Twelve global tests G01--G12 followed, with engines written for the test; G05, G06, G08 and G11 share no code with the T tasks. All twelve passed, none
+  overturned a ledger entry, and G12 added G12-1.
+  \item Parallelism was kept low, per the author's standing preference.
+  \end{itemize}
+\item \textbf{Counting rule.} One row per error; the merges are listed in Sec.~\ref{sec:sum-conv}. Result: $169+1-12=158$ canonical items. The global tests
+changed no classification.
+\item \textbf{Fully re-derived} (analytically and in code; symbolic in $D$ wherever the paper keeps $D$):
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item Feynman rules and definitions, coincidence limits, 4-point parts;
+  \item the formal 3-point expressions and their contractions;
+  \item every identity table (generic powers, symbolic $D$) and every Total (exact-$D$ series engines);
+  \item the localization identities, the local tables and the $d_i$ (Laurent data at 50--120 digits);
+  \item the allowed counterterm space;
+  \item the corrected kernels (at least two independent implementations each);
+  \item the late-time key integrals (three routes) and the late-time tables;
+  \item the mode operator, the late-time rules and the corrected late-time solution (symbolic solutions, numerical ODE, exact Hankel mode).
+  \end{itemize}
+\item \textbf{Established only by the global tests, or only numerically:}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item the vanishing of $\langle R_1R_1'\rangle$ at $D=4$ (exact rational and symbolic evaluations at sample points by three independent code paths; no analytic
+  explanation for this gauge; the $\order{D-4}$ behaviour away from $D=4$ was checked at one point only);
+  \item the absolute normalizations (G02 and G11 pointwise; G07 symbolic in $D$);
+  \item the flat-space normalization of the cross part (G06);
+  \item \PA's hidden local terms (G09: canonical only for null combinations and for $\square^k$ acting on $1/x$; the absolute $V[P_2]$ and $S_4$ parts are checked
+  only through V5 $-$ V5b and the validated engine);
+  \item the R2 compensation of $d_7$, $d_9$ (G09);
+  \item G12's all-$a$ identity (numerical at nine values of $a$, not simplified symbolically).
+  \end{itemize}
+\item \textbf{Pointwise versus distributional.} The kernel tests (G01--G04, G08, G11) are pointwise at $x\neq x'$, typically at three spacelike points and one timelike
+point, in exact rationals at $D=4,5$. Contact terms and finite local parts rest on G05, G09 and the T tasks.
+\item \textbf{Representation dependence.} Rows and per-operator Totals are not unique.
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item S15--S17, S33 and S34 are errors relative to the Totals of the rows; they cannot be proven pointwise from printed data alone.
+  \item S18, S19 (the $\zeta$ constant) and S35 are proven independently of the representation.
+  \item All corrected tables reproduce the direct kernels pointwise.
+  \end{itemize}
+\item \textbf{Inherited assumptions,} re-derived neither here nor in the prior KW07/KW08 audit:
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item the graviton kinetic operator A (37) $=$ KW07 (I.16) and the constant $-\pi\cot(\pi D/2)$ term of A (48);
+  \item the dimensional-regularization coincidence rule (K19; numerical evidence at sample points with ${\rm Re}\,D<0$);
+  \item C (14) beyond tree level (taken from KW08).
+  \end{itemize}
+\item \textbf{Open points:}
+  \begin{itemize}[leftmargin=14pt,itemsep=0pt]
+  \item The gauge dependence of the late-time mass shift (in this non-de Sitter-invariant gauge) is not addressed.
+  \item $C(k)$ needs initial-state corrections.
+  \item The cross ($-\frac53$) and CC--CC ($\frac13$) local $d_3$ pairings were not re-derived independently; they fix only the $c_3=0$ value $\frac23$.
+  \item No slip mechanism was found for A Table I $\gamma_2$, the nonlocal coefficients of B (69), the rows (2A), (B), (3A), (4A), T28-4's $\gamma$ coefficient
+  $-\frac{2327}9$, the $+12$ of C Table IX's Total, the $\pm304$ of C59, or T13-5 (two diagnoses remain).
+  \item Some glyph readings are undecided: Table XIX $f(A)$, the XXX header, XXXI $I^3[FX^{(2)}]$, XXVIII (4C).
+  \item The 2017 PRD print of C was not available. What Erratum items 1 and 2 changed is inferred from the 2017 header quoted in item 3.
+  \item G07 tested no second-order gauge identity, and its 4-point Weyl test is blind at $D=4$ to C8 and C34.
+  \end{itemize}
+\item \textbf{Scope.} All physics statements are internal to the papers' gauge and regularization scheme. All statements about \PC{} refer to v3, which equals
+PRD 96, 105003 plus the Erratum.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Summary for non-experts}
+\label{sec:sum-nonexpert}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\caption{Summary for non-experts.}\label{tab:sum-nonexpert}\\
+\toprule
+Topic & What the papers say & What the audit finds & Verdict\\
+\midrule
+\endfirsthead
+\toprule
+Topic & What the papers say & What the audit finds & Verdict\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Late-time behaviour of the conformally coupled scalar's mode function (\PC{} and Erratum) & Quantum gravity makes it grow like $GH^2\ln a$ without redshifting,
+until perturbation theory breaks down & No such growth. The only late-time effect is a tiny $\ln(a)/a$ correction, equivalent to a small mass. Its size is set by a
+free counterterm, and it is zero if gravity is required to induce no mass & Headline conclusion does not survive\\
+\addlinespace
+\PA: conformal--conformal part & A finite nonlocal physical correction (Table IV) and a physical local term ($\frac9{40}$) & In four dimensions the nonlocal part is
+exactly zero and everything is absorbed by counterterms; the overall factor is also off by 4 & No physical one-loop content\\
+\addlinespace
+\PB: kinetic part & Tables of nonlocal terms & Most rows, totals and logarithms are wrong; the correct result is a short closed formula & The physical part changes\\
+\addlinespace
+\PB: kinetic--conformal cross part & Coupling $\SMk^2$ & The coupling is $\kappa\SMk$ (12 times larger); the tables are wrong; the final combination is overweighted by 12
+(or 1728) & The physical part changes\\
+\addlinespace
+Divergences and counterterms & Some divergences are ``not permitted''; local $\ln(aa')$ and $H^3a\partial_0$ terms survive & Once one vertex is written correctly, four
+standard counterterms remove all divergences; no local effect survives & Renormalization works; the claimed local effects are artifacts\\
+\addlinespace
+Erratum & Fixes the cross weight and the $d_i$; the conclusion is unaffected & The cross weight, $d_1$, $d_5$ and a $4\pi$ factor are right. The new $d_2$--$d_4$ and
+the new (6), (7) are wrong. The conclusion fails for reasons the Erratum does not touch & Partly right\\
+\addlinespace
+Minimally coupled scalar (\PC{} (59)) & No significant one-loop correction & Confirmed & Unchanged\\
+\addlinespace
+Building blocks (Feynman rules, propagators, 4-point term, key integrals) & --- & Confirmed, apart from typos & Reliable\\
+\end{longtable}
+}
+
+% ---------------------------------------------------------------------
+\section{Post-audit comparison}
+\label{sec:sum-postaudit}
+
+\paragraph{Provenance.} Two later papers bear directly on the flat-space limit tested in \tk{G06}: M.\,B.~Fr\"ob, Class.\ Quantum Grav.\ \textbf{35},
+035005 (2018), arXiv:1706.01891, Eqs.~(58)--(61), and D.~Glavan, S.\,P.~Miao, T.~Prokopec, R.\,P.~Woodard, Phys.\ Rev.\ D \textbf{101}, 106016 (2020),
+arXiv:2003.02549, Eq.~(101). \emph{Neither paper was used in the audit.} The task plan, the 33 tasks, the twelve global tests (including G06), the
+findings list and the draft of the accompanying paper were produced from \PA, \PB, \PC, the Erratum and the KW07/KW08 audit only. Neither paper, nor
+any result taken from them, was given to the model or to any of its agents, and no agent had web access during the audit (the session logs were checked).
+\PC{} lists Fr\"ob's preprint as its reference [36], without citing it in the text, and thanks him in its acknowledgments; no agent opened that preprint.
+The order of events, in local time (UTC$+3$) on 20 October 2026, was: G06 completed at 07:31; findings list finalized at 10:17; draft of the paper completed
+at 15:23; at 16:20 the author supplied the two papers and asked for the comparison below. We cannot exclude that the underlying language model met
+these public papers during its training. The numbers on our side, however, come from explicit computations with the scripts of \tk{G06} and \tk{T25},
+not from recall, and the comparison was made only afterwards. Nothing in the preceding chapters, or in the tables of this chapter, was changed as a result of it.
+
+\paragraph{Fr\"ob.} In Feynman gauge (the $H\to0$ form of the papers' gauge) he finds the nonlocal term $i\frac{\kappa^2}{384\pi^4}\partial^2[\ln(\mu^2x^2)/x^2]$ and the
+counterterm $\frac{\kappa^2}{192\pi^2}\frac2{n-4}$ (his (58), (59)). His conversion of the flat limit of \PA{} and \PB{} gives
+$i\frac{\kappa^2}{32\pi^4}(\frac16+18)\partial^2[\ln(\mu^2x^2)/x^2]$ and $\frac{\kappa^2}{2304\pi^2}\frac2{n-4}$ (his (60), (61)); he leaves the cause of the discrepancy open.
+\begin{itemize}[leftmargin=14pt,itemsep=0pt]
+\item The factor 12 in the counterterm is S26: $\SMk^2$ in place of $\kappa\SMk$, with $\SMk/\kappa=\frac1{12}$ at $D=4$. G06 finds B (160), (166) $=(\SMk/\kappa)\times$ flat, exactly in $D$.
+\item $\frac16$ in place of $\frac1{12}$ is the doubled row~1 entry $2\ln x/x$ of B Table X (\tk{T26}, T26-3; Erratum item 3 removes it from C Table III).
+\item The $+18$ is not verified: we did not repeat his conversion. A plausible origin is the spurious, Lorentz-violating $H^0$ kernel of the printed B Table VI (S24, C56).
+\end{itemize}
+
+\paragraph{Glavan, Miao, Prokopec and Woodard.} Their flat-space limit, Eq.~(101), is
+\[
+\lim_{H\to0}\big[-iM^2\big]=-\frac{\kappa^2\mu^{D-4}\Gamma(\frac D2)\,\partial^4 i\delta^D(x-x')}{16\pi^{D/2}(D-1)(D-3)(D-4)}
++\frac{\kappa^2}{384\pi^4}\,\partial^6\Big[\frac{\ln(\mu^2\Dx^2)}{\Dx^2}\Big],
+\]
+entirely from the cross part. G06 agrees in every respect.
+\begin{itemize}[leftmargin=14pt,itemsep=0pt]
+\item \emph{Origin.} The CC--CC and KK flat parts vanish in dimensional regularization; the limit is the cross term $-4\kappa\SMk\,\partial^2(\partial G\cdot\partial G)$.
+\item \emph{Nonlocal term.} With $s=\Dx^2$ and $\partial^2f(s)=4sf''+8f'$ at $D=4$: $\partial^2[\ln(\mu^2s)/s]=-4/s^2$, $\partial^2s^{-2}=8s^{-3}$, $\partial^2s^{-3}=24s^{-4}$, so
+$\partial^6[\ln(\mu^2\Dx^2)/\Dx^2]=-768/\Dx^8$ for $x\neq x'$, and the second term of (101) is $-2\kappa^2/(\pi^4\Dx^8)$. Ours is
+$-6144\kappa\SMk/((4\pi)^4\Dx^8)=-2\kappa^2/(\pi^4\Dx^8)$.
+\item \emph{Pole.} Our pole $-i\kappa\SMk\,\Gamma(\frac D2-1)\mu^{D-4}\partial^4\delta^D/(4\pi^{D/2}(D-3)(D-4))$ becomes the first term of (101) exactly in $D$ once
+$\SMk=(D-2)\kappa/(8(D-1))$ and $(D-2)\Gamma(\frac D2-1)=2\Gamma(\frac D2)$ are used; (101) prints $16\pi^{D/2}$, so the agreement is exact as printed.
+\item \emph{Late times.} They note that the result of \PC{} grows, whereas with their own result the free finite constant $\delta_{\rm fin}$ of the $H^4a^2$ counterterm
+can be chosen to absorb any such enhancement. For their result this is confirmed below; the growth printed in \PC{} cannot be absorbed by any finite counterterm.
+\end{itemize}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\caption{Flat-space limit of the self-mass: \PA--\PB{} as converted by Fr\"ob, the two later computations, and this work. Both later papers were consulted only
+after the audit was complete.}\label{tab:sum-postaudit}\\
+\toprule
+Quantity & \PA--\PB{} (via Fr\"ob (60), (61)) & Fr\"ob (58), (59) & Glavan et al.\ (101) & This work (G06)\\
+\midrule
+\endfirsthead
+\toprule
+Quantity & \PA--\PB{} (via Fr\"ob (60), (61)) & Fr\"ob (58), (59) & Glavan et al.\ (101) & This work (G06)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+nonlocal coefficient & $\frac{\kappa^2}{32\pi^4}(\frac16+18)$ & $\frac{\kappa^2}{384\pi^4}=\frac{\kappa^2}{32\pi^4}\cdot\frac1{12}$ & $\frac{\kappa^2}{384\pi^4}$ & $\frac{\kappa^2}{384\pi^4}$\\
+kernel at $x\neq x'$ & --- & --- & $-2\kappa^2/(\pi^4\Dx^8)$ & $-2\kappa^2/(\pi^4\Dx^8)$\\
+counterterm & $\frac{\kappa^2}{2304\pi^2}\frac2{n-4}$ & $\frac{\kappa^2}{192\pi^2}\frac2{n-4}$ & pole of (101) & equal to (101); $d_1$ residue $-\frac13$\\
+origin of the difference & S26 (factor 12), T26-3 (factor 2), B Table VI (S24, C56) & --- & --- & ---\\
+\end{longtable}
+}
+Fr\"ob's results and Eq.~(101) test only the flat-space content, and confirm the corrected result there. The $H^2$-suppressed errors (S4, the CC--CC tables,
+S39 and the result tables of \PC), which decide the late-time conclusion, are invisible to such a test. Glavan et al.'s full result, their Eq.~(115), tests them.
+
+\paragraph{Glavan et al.'s full de Sitter result, Eq.~(115), and the late-time mode function.} The same provenance applies. This comparison was made at the
+author's request after 16:20; its scripts produced their stored outputs between 17:24 and 18:58 on 20 October 2026 (a referee re-check followed at about 20:00). Nothing in the preceding chapters, or in the
+tables of this chapter, was changed because of it. On the audit side it uses only results, stored outputs and unmodified engines (\tk{T24}, \tk{T26}, \tk{T27},
+\tk{T33}, \tk{G02}--\tk{G04}, \tk{G10}--\tk{G12}). Glavan et al.'s derivation was not repeated; their equations were transcribed from page renders. The full account
+is docs page 14 of the repository that contains these notes, with the code in \texttt{code/post\_audit\_glavan} (folders K1--K3, E and W).
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{Nonlocal kernel (K1).} At $x\neq x'$ the three nonlocal terms of (115) give, in units $\kappa^2/\pi^4$ on the structures
+$(H^2/\Dx^6,\ 1/(aa'\Dx^8),\ H^2\Dl\eta^2/\Dx^8)$, the coefficients $(\frac16,-2,0)$, $(-\frac23,0,-\frac92)$ and $(-\frac32,0,-3)$. Their sum $(-2,-2,-\frac{15}2)$ is the
+corrected kernel of Sec.~\ref{sec:sum-late}, identically in $\eta,\eta',\vec x-\vec x',H,\mu$ and so to all orders in $H$. Diagram by diagram: their (60) is the kinetic
+part, (81) the cross part with $\kappa\SMk=\kappa^2/12$, and (98) is local, as the vanishing CC--CC kernel requires (S5).
+\item \emph{The definition (K3).} The audit's engines (\tk{G02}, \tk{G03}, \tk{G04}) at 13 point pairs (6 spacelike, 7 timelike) equal both closed forms exactly, also part by
+part; the printed cross weight $\SMk^2$ and a single cross ordering fail.
+\item \emph{Divergences and local terms (K2).} Their counterterms span the same space exactly in $D$: $\kappa^2c_1=-\alpha$, $\kappa^2[c_2+(D-1)(D-2)c_1]=-\beta$,
+$\kappa^2c_3=-\delta$, $\kappa^2[c_4-D(D-2)c_1]=\gamma$. Their poles give the corrected residues $(-\frac13,\frac{23}3,0,-\frac{38}3,-\frac43,\frac{50}3)$, not those of \PB{}
+or the Erratum. Their three local $\ln(aa')$ terms are $-\frac12\times$ residue $\times\ln(aa')$, from the factor $(aa')^{(4-D)/2}$ they keep on each pole. They compensate
+the non-covariant logarithms of their nonlocal part under the de Sitter dilatation and vanish when these are written in $y$. The two complete results agree up to the
+finite counterterm family. The statement ``no $\ln(aa')$ term'' of Sec.~\ref{sec:sum-late} holds in the de Sitter representation of the papers and of the audit, not
+in every representation.
+\item \emph{Late-time mode function (E).} The corrected mode equation was solved exactly in $k$ for the complete (115) and for the corrected result, and in \PC's own
+framework for \PC; Table~\ref{tab:sum-postaudit-late} gives the result. Order by order in $k/a$ the complete sources differ only by the two counterterm structures
+that act on the tree mode ($H^4a^2$ and $H^2\nabla^2$). The counterterm-independent coefficients agree: $-\frac{19i}3$ at order $k/a$ (kinetic $-9i$ plus cross
+$\frac{8i}3$), $-10$ at order $(k/a)^2\ln a$, and $0$ at orders $(k/a)^3$, $(k/a)^4$. With corresponding constants ($c_3=-\delta_{\rm fin}-\frac1{24\pi^2}$, and the free $H^2\nabla^2$
+constants matched, since their map was not worked out) the two mode functions coincide to $10^{-21}$.
+\end{itemize}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\caption{Late-time one-loop mode function from three inputs (post-audit). $\SMu_1/\SMu_0$ in units $\kappa^2H^2/(4\pi)^2=GH^2/\pi$ ($\SMu_1$ is the one-loop
+part of $\SMu$ and contains $\kappa^2$), with the free constants of \PC{} set to 0; $C(k)$, in the same units, is fixed by the initial state; breakdown times for
+$GH^2=10^{-10}$.}\label{tab:sum-postaudit-late}\\
+\toprule
+Input & $\SMu_1/\SMu_0$ at late times & $u_{\rm CC}\sqrt{2k}$ at late times & Growth removable?\\
+\midrule
+\endfirsthead
+\toprule
+Input & $\SMu_1/\SMu_0$ at late times & $u_{\rm CC}\sqrt{2k}$ at late times & Growth removable?\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\PC{} (56) $=$ E (6), with (44), as printed & $\frac{1201}{160}a\ln a-\frac{50033}{960}a+\frac34\ln a$ & $\frac1a+GH^2(2.389\ln a-16.59)$ & no; 19.6 e-folds\\
+\PC's printed Tables VIII--X, corrected sign and operator & $-\frac{1201}{80}a\ln a+\frac{13409}{120}a-6\ln^2a+\frac{45}4\ln a$ & $\frac1a+GH^2(-4.779\ln a+35.57)$ & no; 19.0 e-folds\\
+\PC's printed Tables I--III, later steps corrected ($k\to0$) & $-\frac1{80}a\ln a+\frac{433}{40}a+\frac{4349}{240}\ln^3a+\dots$ & $\frac1a+GH^2(-0.00398\ln a+3.446)$ & no; 21.8 e-folds\\
+Glavan et al.\ (115) & $-16\pi^2\delta_{\rm fin}\ln a+C(k)$ & $\frac{1+(GH^2/\pi)C}a-16\pi GH^2\delta_{\rm fin}\frac{\ln a}a$ & yes, $\delta_{\rm fin}=0$\\
+Corrected (this audit) & $(16\pi^2c_3+\frac23)\ln a+C(k)$ & $\frac{1+(GH^2/\pi)C}a+\frac{GH^2}\pi(16\pi^2c_3+\frac23)\frac{\ln a}a$ & yes, $c_3=-\frac1{24\pi^2}$\\
+\end{longtable}
+}
+
+\paragraph{What changes.} No finding, classification or conclusion of the audit changes. With no bare $\phi^2R^2$ counterterm, Glavan et al.'s finite terms give
+$\frac23$, diagram by diagram $2+0-\frac53+\frac13$ (4-point, kinetic, cross, CC--CC). This bears on the open point of Sec.~\ref{sec:sum-limits} about the cross and
+CC--CC pairings, which the audit itself did not re-derive. Two minor slips in the audit's records came to light; neither affects a finding.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \tk{G10}'s code weights the printed entry $\gamma\ln(aa')/x$ of C Table II by $\ln a'$ only. In its stored output \scr{check_G10b_resulttables.txt}, the Table IX
+line ``complete non-falling source \dots{} beyond paper format'' should read $\frac{131}3\ln^2a-\frac{13}6\ln a-\frac{461}{12}+\frac{8\pi^2}9$, not
+$\frac{41}3\ln^2a+\frac{167}6\ln a-\frac{461}{12}+\frac{8\pi^2}9$; \tk{T33}'s independent engine gives the former. No result uses this line.
+\item The example of Sec.~\ref{sec:sum-late} (``What is physical''), a change of $C(k)$ by $-20.0-46.2i$ between $a_0=1.25$ and $1.67$ at $k=1$ (from \tk{G12}c), uses
+the flat representation and the paired constant only. With the falling contact terms of the complete source it is $-19.6-47.4i$, or $-20.7-48.3i$ with the
+$H^2\nabla^2$ constant used in the figure of task E. The statement that $C(k)$ depends on $a_0$ stands.
+\end{itemize}
+The figure of task E, \texttt{code/post\_audit\_glavan/E\_evolution/mode\_evolution.pdf}, shows the three behaviours: the variants of \PC{} reach the tree level after
+about 20 e-folds for $GH^2=10^{-10}$, while (115) and the corrected result stay at the level set by $C(k)$ and coincide for corresponding constants.

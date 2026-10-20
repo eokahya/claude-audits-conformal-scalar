@@ -1,0 +1,30 @@
+(E1) residues of x^-s: Taylor/E-recursion engine vs de Sitter-invariant recursion
+   Res_{s=2} x^-s: engine - 4^s (dS recursion) = 0                                                  OK
+   Res_{s=3} x^-s: engine - 4^s (dS recursion) = 0                                                  OK
+   Res_{s=4} x^-s: engine - 4^s (dS recursion) = 0                                                  OK
+   Res_{s=5} x^-s: engine - 4^s (dS recursion) = 0                                                  OK
+   Res_{s=6} x^-s: engine - 4^s (dS recursion) = 0                                                  OK
+(E2) transposition of residues
+   Res a^b a'^a x^-s = transpose(Res a^a a'^b x^-s) for a, b <= 4, s0 = 2..5 (failures: 0)          OK
+(E3) A (105)/(109) at D = 4
+   engine: Box[1/x] contact content = {(0, 0): 16*I*pi**2/(H**2*a**4)}
+   engine = 16 pi^2 i H^-2 a^-4 delta^4                                                             OK
+   (109) at D = 4: H^2 * c109 * i a^-4 = engine                                                     OK
+   (105) at D = 4 with f = 4/y gives the same                                                       OK
+(E4) T10 invariant images V[I1], V[I2], S3 from (aa')^3 Box^k [1/x]
+   k = 1: {'S3': 16}                                                                                OK
+   k = 2: {'S2': 16, 'S3': 64, 'S6': 32}                                                            OK
+   k = 3: {'S1': 16, 'S2': 32, 'S3': 192, 'S4': 128, 'S5': 64}                                      OK
+(E5) pole cancellation for every row type (exception raised inside row_content if it fails)
+   42 row types, pole check failures: 0                                                             OK
+(E6) pointwise engine vs explicit coordinates (nu = 7/10)
+   (aa')^3 Box^3          relative difference 0                                                     OK
+   (aa')^2 s Box^2        relative difference 0                                                     OK
+   (aa')^2 Lap Box^2      relative difference 0                                                     OK
+   (aa') s Lap Box        relative difference 0                                                     OK
+   aa' Lap^2              relative difference 0                                                     OK
+(E7) S basis: symmetric subspace from the transposition matrix
+   K = K^T  <=> {k1: k5/4, k2: k5/2 + k6/2, k7: k9/4}
+   symmetric kernels: k5 = 4 k1, k6 = 2 k2 - 4 k1, k9 = 4 k7 (T10, D = 4), 6-dimensional            OK
+
+ALL ENGINE CHECKS PASSED: True

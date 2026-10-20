@@ -1,0 +1,397 @@
+% T33: Paper C -- validity of the simplification (54) for the CC mode (full k dependence).
+%      Sequential pass (corrected inputs from the ledger).
+\providecommand{\TTTG}[2]{G_{#1}\!\left[#2\right]}
+\providecommand{\TTTDk}{\mathcal{D}_{k}}
+\providecommand{\TTTsinc}{\operatorname{sinc}}
+\providecommand{\TTTL}{L}
+\providecommand{\TTTLam}{\Lambda}
+\providecommand{\TTTP}{\mathcal{P}}
+\providecommand{\TTTJ}{\mathcal{J}}
+\providecommand{\TTTS}{S_{\rm tot}}
+\providecommand{\TTTu}{\tilde u}
+\providecommand{\TTTell}{\ell}
+
+\section{T33: Paper C: validity of the simplification (54) for the CC mode (full \texorpdfstring{$k$}{k} dependence)}
+\label{sec:T33}
+
+\begin{resultbox}[Summary of findings (T33, sequential pass)]
+\begin{itemize}[leftmargin=12pt,itemsep=1pt]
+\item \textbf{What \eqC{54} drops.} Four pieces at once: the time dependence of the tree mode, $\TTTu_0(\eta',k)/\TTTu_0(0,k)=e^{ik/(Ha')}$ (first order in $k/(Ha')$); the spatial phase, i.e.\ $\sin(kr)/(kr)$; the $-k^2/(a^2H^2)$ part of \eqC{47}; and all $\nabla^2$ rows of Tables I--III. We keep all four.
+\item \textbf{Key structural fact} \tD\tC. With the corrected inputs (T27 (5)) the complete nonlocal kernel is, in conformal coordinates, a \emph{polynomial in $(\eta,\eta')$ times flat functions of $\Delta x^2$}:
+$-i\mathcal M^2_{\rm nl}=-\frac{\kappa^2H^2}{(4\pi)^4}\big[\frac{512}{\Delta x^6}+\frac{512\,\eta\eta'}{\Delta x^8}+\frac{1920\,\Delta\eta^2}{\Delta x^8}\big]$. Every corrected table satisfies this; every printed table violates it.
+\item \textbf{Exact-in-$k$ nonlocal source} \tD\tC. In a flat representation of this kernel the right-hand side of the corrected mode equation (C.27$'$) is a sum of \emph{initial-time boundary terms}, $R_{\rm nl}=\frac{\eta^2}{16}S(\eta,k)$ with $S$ smooth at $\eta=0$. Hence $R_{\rm nl}=c_2(k)/a^2+\order{a^{-3}}$ for \emph{every} $k$, with $c_2$ in closed form (Si/Ci-type) and $c_2(0)=-7$ (kinetic $-9$, cross $+2$), exactly T31's falling coefficients under \eqC{54}.
+\item \textbf{Representation independence} \tD\tC. Any representation of the kernel (tables, local parts) differs from the flat one by contact terms, whose source is $\sum_n(k\eta)^n[A_n+B_n\ln(\mu^2\eta^2)]$. So the non-falling source is $k$-independent in every representation. Verified with the first draft's engine for all seven corrected representations (I$'$ V5, V5b; II$'$ R, canonical; III$'$ canonical, R3, R2), all rows including the $\nabla^2$ rows, exactly through $\khat^8$ and $a^{-3}$: every representation-independent coefficient agrees with the flat route, and the non-falling part is T31's \eqC{54} constant at every order.
+\item \textbf{Result.} With the corrected inputs, \eqC{54} gives the \emph{exact} non-falling late-time source for every $k$: the constant $\TTTS=(4\pi)^2c_3+\frac23$ (T32). There is no $a\ln a$, $a$, $\ln^2a$ or $\ln a$ term and no $k$-dependent constant. The dropped pieces change only falling terms ($c_2(k)/a^2$; in table representations also $(k/a)^n$ contact terms) and the non-growing constant of $\TTTu_1$. The secular term $\TTTu_1\supset\TTTu_0(0,k)\frac{H^2}{(4\pi)^2}\TTTS\ln a$ is $k$-independent (derived operator; $\TTTS/3$ with the printed operator, inherited T29-1).
+\item \textbf{Single pieces.} Single rows of each table have growing and $k$-dependent non-falling terms; they cancel in every complete table. The time piece ($\TTTu_0(\eta')$ exact) and the spatial piece (phase, $k^2$ part of \eqC{47}, $\nabla^2$ rows) each give exactly the \eqC{54} constant. In the paper's own representations (II$'$ R, III$'$ R2) the $\nabla^2$ rows as a group give no non-falling term at any order checked.
+\item \textbf{Step with the printed inputs} (first draft, kept for reference). Applied to the printed tables, \eqC{54} would change the growth coefficients at $\order{k/H}$: $A=-\frac F{40}$, $B=\frac{1723}{80}F+\frac h{40}$. This is \textbf{inherited}: the printed kernel violates the polynomial structure (T08-1/T12, T24, T26; T28 (8)).
+\item \textbf{New errors in this step: none.} \eqC{54} and the sentences after it are correct for the corrected chain; \PC\ does not justify \eqC{54}, but its use is valid. Inherited: (27) operator (T29-1), Table II row 11 (T24-5), \eqC{51}, \eqC{52} (T30-1, T30-2), (55) conventions (T30-5).
+\end{itemize}
+\end{resultbox}
+
+% ===================================================================
+\subsection{Goal, inputs and notation}
+\label{sec:T33:goal}
+
+\paragraph{Goal.} Determine what \eqC{54} drops and whether the dropped pieces change the late-time behaviour of the one-loop CC mode function. We do this for the full right-hand side of the mode equation, with all rows of Tables I--III, the exact tree mode, the exact spatial phase and the full operator \eqC{47}, and give the size and form of the corrections to the non-falling terms of the source ($a\ln a$, $a$, $\ln^2a$, $\ln a$, constants) and to $\TTTu_1$, for the printed and for the derived left-hand operator. In this sequential pass the step is redone with our corrected inputs; the first draft (printed inputs) is summarized in \S\ref{sec:T33:printed}.
+
+\paragraph{Printed inputs \tP} (read from 150--300\,dpi renders of arXiv:1708.01831v3, pp.~4--8 and 10--11; the Erratum changes none of them except the Table~III header and row~1, already in v3):
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \eqC{20}: SK equation with $M^2_{++}+M^2_{+-}$, $\int_{\eta_i}^0d\eta'\int d^3x'$, $\eta_i=-1/H$, $a(\eta_i)=1$.
+\item \eqC{23}: $\TTTu_0(\eta,k)=e^{-ik\eta}/\sqrt{2k}$. \eqC{26}: $(-\partial_\eta^2-k^2)\TTTu_1=\int_{\eta_i}^0d\eta'\,\TTTu_0(\eta',k)\int d^3x'\,\mathcal M_1^2(x;x')e^{i\vec k\cdot(\vec x\,'-\vec x)}$. \eqC{27}.
+\item \eqC{45}--\eqC{53}: identities, SK differences, angular and $z$ integrals; \eqC{55}.
+\item \eqC{54} and the two sentences after it (the targets):
+\[
+-\frac1{a^2}\int_{\eta_i}^0\!d\eta'\!\int\! d^3x'\,\mathcal M_1^2(x;x')\,\TTTu_0(\eta',k)\,e^{i\vec k\cdot(\vec x\,'-\vec x)}\longrightarrow-\frac{\TTTu_0(0,k)}{a^2}\int_{\eta_i}^0\!d\eta'\!\int\! d^3x'\,\mathcal M_1^2(x;x'),
+\]
+introduced as ``a simplification made in Ref.~[23]'' (KW08 (II.44)), which ``results in only elementary functions in the $z$ integration'' and ``grants us neglecting any contribution from Tables I, II, and III which contains a factor of $\nabla^2$''. \eqC{56} is \emph{not} used.
+\end{itemize}
+
+\paragraph{Corrected inputs (sequential pass) \tP\tD.} Ledger entries that change T33's inputs, and the corrected outputs used (\texttt{corrected\_inputs.py}; every complete table is re-checked pointwise in \texttt{check\_corrected\_inputs.py}):
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{C Table I$'$} (T04-1, T08-1, T12): the CC--CC nonlocal content is zero at $D=4$; T12's corrected rows (bookings V5, V5b) are null combinations, weight $\nu_{\rm I}=-\frac1{36}$ (moot). Used as a test of the machinery.
+\item \textbf{C Table II$'$} (T15-4, T16-10..12, T17-1..5, T24-1..6): T24's corrected Table VI, representation R (paper's rows, incl.\ 7 $\nabla^2$ rows) and canonical (no $\nabla^2$ rows), weight $\nu_{\rm II}=1$.
+\item \textbf{C Table III$'$} (T18-1, T19-2..4, T20-3..4, T21-1..2, T22-1..3, T26-1..3): T26's corrected Table X, canonical, R3 and R2 (paper's row structure, incl.\ 7 $\nabla^2$ rows and $1/x^2$ entries), weight $\nu_{\rm III}=\frac1{12}$ ($\kappa\tilde\kappa$; T18-1, T28-5, T30-5, T31-8).
+\item \textbf{Closed-form kernel} (T27 (5), T24 (1), T26 (1)): at $x\neq x'$, $D=4$, $-i\mathcal M^2_{\rm nl}=-\frac{\kappa^2H^8}{(4\pi)^4}\big[512\frac{(aa')^3}{y^3}+512\frac{(aa')^3}{y^4}+1920\frac{(aa')^2(a-a')^2}{y^4}\big]$.
+\item \textbf{Mode operator} (T29-1): $[\partial_t^2+H\partial_t+k^2/a^2]\TTTu_1=R$, with $R$ as in \eqC{27}. \textbf{SK rule} (T29-4): $\mathcal M^2_{\rm ret}=i[T(y_{++})-T(y_{+-})]$, $T$ = nonlocal part of $-i\mathcal M^2$; local terms only in $\mathcal M^2_{++}$.
+\item \textbf{Local source} (T29 (4), T29-3): per $\TTTu_0(\eta)$, $H^4(\Delta c_3+\frac2{(4\pi)^2})+\frac{k^2H^2}{a^2}(8\Delta c_1-\Delta c_4)$; its only non-falling part is $k$-independent (T29 hand-off to T33).
+\item \textbf{Pairing} (T31 (4), T32 (4)--(5)): table constants plus local $d_3$ give the regulated constant source $\TTTS=(4\pi)^2c_3+\frac23$, independent of the bookkeeping.
+\item \textbf{Entry rule under \eqC{54}} (T30-6): $\square/H^2\to\Dop=-(a^2\partial_a^2+4a\partial_a)$; with full $k$ it is \eqC{47} including $-k^2/a^2$.
+\end{itemize}
+
+\paragraph{Reused \tP\tC.} From the prior KW08 audit (Ch.~9: light-cone master formulas, S4, E9) and from the first draft of this task: the engine \texttt{engine\_cc.py} and the $k$-expansion \texttt{kexp\_cc.py} (adapted from the prior \texttt{engine.py}, \texttt{kexp.py}; they reproduce the verified KW08 result exactly when switched back to the MMC tree mode), and \texttt{check\_blocks\_quadrature.py} (adapted \texttt{numcheck\_k.py}).
+
+\paragraph{Conventions \tA.} Scale factors stand to the left of $\square$ and $\nabla^2$ (implied by \eqC{55}). Units $H=1$ in intermediate steps, $\khat\equiv k/H$, $\TTTL\equiv\ln a$, $\eta=-1/a$, $\eta_i=-1$. $R$ is quoted in units of $\TTTu_0(0,k)H^4/(4\pi)^2$ and $\TTTu_1$ in units of $\TTTu_0(0,k)H^2/(4\pi)^2$, with $\kappa^2$ counted once ($\TTTu=\TTTu_0+\kappa^2\TTTu_1$). $\Delta x^2\equiv s=r^2-(|\Delta\eta|-i\epsilon)^2$ ($++$), $y=aa'H^2s$, $x=y/4$; $p=aa'$, $\sigma=a^2+a'^2$.
+
+% ===================================================================
+\subsection{The mode equation and the full source}
+\label{sec:T33:source}
+
+\paragraph{Operator \tD\ (inherited T29-1).} From \eqC{26} with $\partial_\eta=a\partial_t$: $[\partial_t^2+H\partial_t+k^2/a^2]\TTTu_1=R$,
+\begin{equation*}
+R(a,k)=-\frac1{a^2}\int_{\eta_i}^0\!d\eta'\,\TTTu_0(\eta',k)\int d^3x'\,\mathcal M_1^2(x;x')\,e^{i\vec k\cdot(\vec x\,'-\vec x)} .
+\tag{C.27$'$}
+\end{equation*}
+The source prefactor agrees with \eqC{27}; the printed friction $3H$ is T29-1 and is not counted here.
+
+\paragraph{Table rule with full $k$ \tD} (first draft, unchanged). A row term $c\,a^pa'^q(\square/H^2)^n(\nabla^2/H^2)^l f(x)$ of a table with weight $\nu_T$ contributes, in units $\TTTu_0(0,k)H^4/(4\pi)^2$,
+\begin{equation}
+\begin{gathered}
+R\supset c\,\nu_T\,a^{p-2}\,\TTTDk^{\,n}(-\khat^2)^l\,\TTTG qf,\\
+\TTTG qf\equiv-\frac{iH^4}{16\pi^2}\int_{\eta_i}^0\!d\eta'\,a'^q\frac{\TTTu_0(\eta')}{\TTTu_0(0)}\int\!d^3x'\,e^{i\vec k\cdot(\vec x\,'-\vec x)}\Big[f\Big(\frac{y_{++}}4\Big)-f\Big(\frac{y_{+-}}4\Big)\Big],
+\end{gathered}
+\label{eq:T33:rule}
+\end{equation}
+with $\TTTDk=\Dop-\khat^2/a^2$ \eqC{47}, $\nabla^2\to-\khat^2$ \eqC{48}, $\TTTu_0(\eta')/\TTTu_0(0)=e^{i\khat/a'}$, and the light-cone master formulas of \eqC{49}--\eqC{53} with $\sin(kr)/(kr)$. \eqC{54} is $\TTTG qf\to\TTTG qf|_{k=0}$, $\TTTDk\to\Dop$, $(-\khat^2)^l\to0$; at $k=0$ \eqref{eq:T33:rule} is \eqC{55} with $a^{4-K}=a^{p-2}$. New for the corrected Table III$'$ (R3, R2): $1/x^2=-\frac{\square}{H^2}\frac{\ln x}x+2\frac{\ln x}x-\frac1x$, which follows from $\frac{\square}{H^2}g(x)=(x-x^2)g''+(2-4x)g'$ and fixes the extension of $1/x^2$ in the same way as \eqC{45}--\eqC{46}.
+
+% ===================================================================
+\subsection{The corrected kernel in conformal coordinates}
+\label{sec:T33:poly}
+
+\paragraph{Polynomial form \tD\tC.} With $y=aa'H^2\Delta x^2$, $1/(aa')=H^2\eta\eta'$ and $(a-a')/(aa')=H(\eta-\eta')$:
+$\frac{(aa')^3}{y^3}=\frac1{H^6\Delta x^6}$, $\frac{(aa')^3}{y^4}=\frac{H^2\eta\eta'}{H^8\Delta x^8}$, $\frac{(aa')^2(a-a')^2}{y^4}=\frac{H^2\Delta\eta^2}{H^8\Delta x^8}$. Hence, at $x\neq x'$,
+\begin{equation}
+\begin{gathered}
+T\equiv-i\mathcal M^2_{\rm nl}=-\frac{\kappa^2H^2}{(4\pi)^4}\Big[\frac{c_3}{s^3}+\frac{c_{4p}\,\eta\eta'}{s^4}+\frac{c_{4d}\,\Delta\eta^2}{s^4}\Big],\\
+(c_3,c_{4p},c_{4d})=\underbrace{(384,0,1920)}_{\rm kinetic}+\underbrace{(128,512,0)}_{\rm cross,\ \nu=1/12}=(512,512,1920).
+\end{gathered}
+\label{eq:T33:poly}
+\end{equation}
+\texttt{check\_corrected\_inputs.py} confirms \eqref{eq:T33:poly} against the canonical forms at three exact points in explicit coordinates (residual 0), and confirms that every complete corrected table (I$'$: V5, V5b; II$'$: R, canonical; III$'$: canonical, R3, R2) reproduces its closed form exactly.
+
+\paragraph{Why this is general, and the criterion \tD.} At $D=4$ the rescaled-frame vertices are flat, the $\tilde\phi$ propagator is flat, and the graviton propagators are, in conformal coordinates, polynomials in $(\eta,\eta')$ times functions of $\Delta x^2$: $iD_B=iD_C=\frac{H^2\eta\eta'}{4\pi^2\Delta x^2}$ and $iD_A=\frac{H^2\eta\eta'}{4\pi^2\Delta x^2}-\frac{H^2}{8\pi^2}\ln(H^2\Delta x^2)+$const (the $k\ln(aa')$ part cancels the $\ln(aa')$ inside $\ln y$). So the $D=4$ nonlocal one-loop kernel must have this form; local terms from dimensional regularization need not. In canonical form, $p^3y^{-n}$, $p^2\sigma y^{-n}$ and $p\sigma^2y^{-n}$ are polynomial times flat iff $n\ge3$, $4$, $5$ respectively, and $\ln y$, $\ln p$ are excluded (\texttt{check\_corrected\_inputs.py} (C)). The corrected kernel, $\Phi_{pp}=\frac{3328}{y^4}-\frac{512}{y^3}$, $\Phi_{ps}=-\frac{1920}{y^4}$, $\Phi_{ss}=0$, satisfies it. The printed Tables I, II, III each violate it, by $y^{-1}$, $y^{-2}$, $\ln y/y$ and $\ln p$ terms (\texttt{check\_printed\_polynomial.py}; 10, 26 and 15 violating terms). In representation R the rows \emph{without} $\nabla^2$ alone also violate it ($\Phi_{pp}\supset-24/y^2$, $\Phi_{ps}\supset-96/y^3$); the $\nabla^2$ rows restore it.
+
+% ===================================================================
+\subsection{Exact-in-\texorpdfstring{$k$}{k} source in a flat representation}
+\label{sec:T33:flat}
+
+\paragraph{Flat representation \tA.} The functions $s^{-n}$, $n\ge2$, are not locally integrable in four dimensions. We define them as distributions by
+\begin{equation}
+\frac1{s^2}\equiv-\frac14\,\partial^2\Big[\frac{\ln(\mu^2s)}s\Big],\qquad\frac1{s^3}\equiv\frac18\,\partial^2\frac1{s^2},\qquad\frac1{s^4}\equiv\frac1{24}\,\partial^2\frac1{s^3},
+\label{eq:T33:flatdef}
+\end{equation}
+with $\partial^2=-\partial_0^2+\nabla^2$ acting on $x$, and the polynomial factors of \eqref{eq:T33:poly} outside. Pointwise these are identities ($\partial^2f(s)=4sf''+8f'$). Any other extension, including the tables with their local parts, differs by contact terms at $x=x'$ (\S\ref{sec:T33:rep}). The $+-$ branch has no contact terms and is unambiguous (T29-4).
+
+\paragraph{Retarded Fourier transform \tD\tC.} For $\Delta\eta>0$, $s_{++}=s+i\epsilon'$ and $s_{+-}=s-i\epsilon'$. Writing $\frac{\ln s}s=\frac{d}{ds}\frac12\ln^2s$ and using $\ln^2(s+i\epsilon)-\ln^2(s-i\epsilon)=4\pi i\ln|s|\,\theta(-s)$, the pairing with the test function $\varphi(s)=\frac{2\pi}k\sin(k\sqrt{s+\Delta\eta^2})$ (the angular integral) gives
+\begin{equation}
+\begin{gathered}
+\int\!d^3r\,e^{i\vec k\cdot\vec r}\,i\Big[\frac{\ln(\mu^2s_{++})}{s_{++}}-\frac{\ln(\mu^2s_{+-})}{s_{+-}}\Big]=4\pi^2\theta(\Delta\eta)\,\TTTLam(\Delta\eta,k),\\
+\TTTLam(D,k)=\int_0^D\!dr\,\cos(kr)\,\ln\!\big(\mu^2(D^2-r^2)\big).
+\end{gathered}
+\label{eq:T33:FT}
+\end{equation}
+With $1/s$ instead of $\ln(\mu^2s)/s$ the same steps give $4\pi^2\sin(k\Delta\eta)/k$, the retarded Green function of $\partial^2$. In Fourier space $\partial^2\to-\TTTP$, $\TTTP\equiv\partial_{\Delta\eta}^2+k^2$, and for $D>0$
+\begin{equation}
+\begin{gathered}
+\TTTP\TTTLam=\frac{2\cos kD}D,\qquad \TTTP^2\TTTLam=\frac{4(kD\sin kD+\cos kD)}{D^3},\\
+\TTTLam=\sum_{m\ge0}\frac{(-1)^m(kD)^{2m}D}{(2m+1)!}\big[\ln(4\mu^2D^2)-2O_m\big],
+\end{gathered}
+\label{eq:T33:PLam}
+\end{equation}
+$O_m=\sum_{j=0}^m\frac1{2j+1}$; $\TTTP\TTTLam$ equals the direct transform of $1/s^2$ divided by $\pi^2$. So $G_n\equiv{\rm FT}_{\rm ret}[s^{-n}]$ are $G_2=\pi^2\TTTP[\theta\TTTLam]$, $G_3=-\frac{\pi^2}8\TTTP^2[\theta\TTTLam]$, $G_4=\frac{\pi^2}{192}\TTTP^3[\theta\TTTLam]$. Checks (\texttt{check\_flat\_numeric.py}): \eqref{eq:T33:FT} with a finite $i\epsilon$ converges linearly in $\epsilon$ to $4\pi^2\TTTLam$ (error $4.8\times10^{-6}$ at $\epsilon=10^{-7}$; the Richardson extrapolation agrees to $10^{-12}$); $\TTTP\TTTLam$ to $10^{-17}$--$10^{-31}$.
+
+\paragraph{The source as boundary terms \tD.} Insert \eqref{eq:T33:poly} in (C.27$'$), pull the $x$-derivatives out of the $\eta'$ integral (as in \PC's Step~2; the convolution commutes with derivatives), and let $U(\eta')=\TTTu_0(\eta')/\TTTu_0(0)=e^{-ik\eta'}$, $\TTTJ[g](\eta)=\int_{\eta_i}^\eta d\eta'\,g(\eta')\TTTLam(\eta-\eta')$. In units $\TTTu_0(0,k)H^4/(4\pi)^2$:
+\begin{equation}
+\begin{aligned}
+R_{\rm nl}&=\frac{\eta^2}{16}\,S(\eta,k),\\
+S&=-\frac{c_3}8\TTTP^2\TTTJ[U]+\frac{c_{4p}}{192}\,\eta\,\TTTP^3\TTTJ[\eta'U]\\
+&\quad+\frac{c_{4d}}{192}\Big(\eta^2\TTTP^3\TTTJ[U]-2\eta\,\TTTP^3\TTTJ[\eta'U]+\TTTP^3\TTTJ[\eta'^2U]\Big),
+\end{aligned}
+\label{eq:T33:Sdef}
+\end{equation}
+with $\TTTP=\partial_\eta^2+k^2$ now acting on $\eta$. Substituting $u=\eta-\eta'$ and differentiating,
+\begin{equation}
+\TTTP^n\TTTJ[g]=\TTTJ[\TTTP^ng]+\sum_{j=0}^{n-1}\TTTP^{\,n-1-j}\beta[\TTTP^jg],\qquad
+\beta[h](\eta)=h(\eta_i)\,\TTTLam'(\eta-\eta_i)+h'(\eta_i)\,\TTTLam(\eta-\eta_i).
+\label{eq:T33:bdry}
+\end{equation}
+Because $\TTTP U=0$, $\TTTP^2(\eta U)=0$ and $\TTTP^3(\eta^2U)=0$, every bulk term $\TTTJ[\TTTP^ng]$ in \eqref{eq:T33:Sdef} vanishes, and $S$ is a sum of \emph{initial-time boundary terms}. They involve $\TTTLam$, $\TTTLam'$ and the elementary $\TTTP^m\TTTLam$ at $\Delta_i=\eta-\eta_i=1+\eta$, all smooth at $\eta=0$. Therefore, for every $k$,
+\begin{equation}
+\boxed{\;R_{\rm nl}(a,k)=\frac{c_2(k)}{a^2}+\order{a^{-3}},\qquad\text{no }a\ln a,\ a,\ \ln^2a,\ \ln a,\ \text{constant}\;}
+\label{eq:T33:Rnl}
+\end{equation}
+The radius of convergence of the expansion in $\eta$ is $|\eta|<1$ (set by $\Delta_i=0$). At fixed $k$ the statement is asymptotic in $a\gg\khat$, i.e.\ after horizon exit; for $k|\eta|\gtrsim1$ the terms $(k\eta)^n$ are not small. The identity \eqref{eq:T33:bdry} was checked by quadrature and numerical differentiation ($10^{-30}$, $n=1,2$).
+
+\paragraph{The coefficient $c_2(k)$ \tD\tC.} From $S(0,k)/16$, with $\TTTLam\equiv\TTTLam(1,k)$, $\TTTLam'\equiv\partial_D\TTTLam(1,k)$:
+\begin{equation}
+\begin{aligned}
+c_2^{\rm kin}&=-9\big(e^{i\khat}\cos\khat+i\khat\big)+\tfrac{15}2\khat^2-5\khat^2e^{i\khat}\big(\TTTLam'-i\khat\TTTLam\big),\\
+c_2^{\rm cross}&=2\big(e^{i\khat}\cos\khat+i\khat\big),\\
+c_2&=-7\big(e^{i\khat}\cos\khat+i\khat\big)+\tfrac{15}2\khat^2-5\khat^2e^{i\khat}\big(\TTTLam'-i\khat\TTTLam\big)\\
+&=-7-14i\khat+\big(\tfrac{29}2-5\TTTell\big)\khat^2-\tfrac{16}3i\khat^3+\tfrac83\khat^4+\tfrac{58}{45}i\khat^5+\dots
+\end{aligned}
+\label{eq:T33:c2}
+\end{equation}
+with $\TTTell=\ln(4\mu^2/H^2)$. At $k=0$, $c_2=-7$ (kinetic $-9$, cross $+2$): these are exactly T31's falling coefficients under \eqC{54} ($\frac52-\frac9{a^2}$ and $\frac2{a^2}$), computed there from the corrected tables with a different method, a non-trivial check of normalization and sign. The $\mu$ dependence of the whole source is $-5\khat^2\eta^2\ln\mu^2\,e^{-ik\eta}$, a pure contact term. At $k=0$ the source is known for all $a$:
+$R_{\rm nl}(a,0)=\frac{\eta^2}{16}\big[\frac{88}{\Delta^2}-\frac{80}{\Delta^3}-\frac{120}{\Delta^4}-\eta\big(\frac{208}{\Delta^4}+\frac{208}{3\Delta^3}\big)-\frac{120\eta^2}{\Delta^4}\big]$, $\Delta=1-\frac1a$, i.e.\ $-\frac7{a^2}-\frac{50}{3a^3}+\dots$ It diverges like $\Delta^{-4}$ at the initial time (sudden switch-on), which affects only the non-growing constant of $\TTTu_1$. Numerically (\texttt{flat\_rep.py}, $\mu=\frac12$): $c_2=-5.674-4.341i$, $9.693-18.210i$, $170.3-84.1i$ at $\khat=0.3,1,3$, and $a^2R_{\rm nl}(10^4)$ approaches these values to $\order{c_3/a}$.
+
+% ===================================================================
+\subsection{Representation independence}
+\label{sec:T33:rep}
+
+\paragraph{Contact terms \tD.} Let $K_{\rm rep}$ be any distributional extension of \eqref{eq:T33:poly}: a set of corrected table rows with their paired local parts, or the flat one. Both are boundary values of the same analytic function of the complexified coordinates. On the light cone away from $x=x'$ they coincide, and for $r>0$ the $|\Delta\eta|$ in $s_{++}$ produces no $\delta(\Delta\eta)$ terms. So $K_{\rm rep}-K_{\rm flat}=\sum_\alpha c_\alpha(\eta)\partial^\alpha\delta^4(x-x')$, by spatial translation and rotation invariance. The tables are dilatation covariant ($K(\lambda x,\lambda x')=\lambda^{-6}K(x,x')$); the flat form is covariant up to $\mu\to\lambda\mu$. Hence $c_\alpha=\eta^{|\alpha|-2}[A_\alpha+B_\alpha\ln(\mu^2\eta^2)]$, and acting on $\TTTu_0(\eta)e^{i\vec k\cdot\vec x}$ gives, relative to $\TTTu_0(0,k)$,
+\begin{equation}
+R_{\rm rep}-R_{\rm flat}=\sum_{n\ge0}(k\eta)^n\big[A_n+B_n\ln(\mu^2\eta^2)\big].
+\label{eq:T33:contact}
+\end{equation}
+Consequences:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item[(P1)] every coefficient of $a^{-m}\khat^n$ with $m\ne n$ is representation independent and equals the flat one;
+\item[(P2)] on the diagonal $m=n$ the $\ln a$ coefficient is $2\times$ the $\TTTell$ coefficient of the flat form, and there is no $\ln^2a$. Since $B_0=B_1=0$ (no $\TTTell$ at $n=0,1$), no $\ln a$ occurs in non-falling or $1/a$ terms;
+\item[(P3)] the non-falling part is the $k$-independent constant $A_0$, the same as under \eqC{54}.
+\end{itemize}
+The local terms of the true kernel obey the same rule (T29 (4): only $H^4a^2\delta^4$ gives a non-falling source, and it is $k$-independent). So the \emph{total} non-falling source is $k$-independent and equals its \eqC{54} value $\TTTS$. In units $\TTTu_0(0,k)H^4/(4\pi)^2$:
+\begin{equation}
+\boxed{\;R_{\rm total}\ \xrightarrow{a\to\infty}\ \TTTS=(4\pi)^2c_3+\tfrac23\quad\text{for every }k,\;}
+\label{eq:T33:Stot}
+\end{equation}
+with the pairing of T31/T32 (\texttt{derived.py corrected}: II$'$ $\frac52-\frac52=-\frac{265}6+\frac{265}6=0$; III$'$ $0-\frac53=\frac{797}{72}-\frac{917}{72}=-\frac53$; I$'$ $\frac{161}{60}-\frac{47}{20}=-\frac{277}{180}+\frac{337}{180}=\frac13$; 4-point $2$; total $\frac23$).
+
+% ===================================================================
+\subsection{Corrected tables with the full \texorpdfstring{$k$}{k} dependence (code)}
+\label{sec:T33:tables}
+
+\paragraph{Method \tC.} \texttt{derived.assemble\_corrected} feeds every row of every corrected representation through \eqref{eq:T33:rule} with all four pieces kept, exactly through $\khat^8$, keeping all powers $a^{-m}$, $m\le3$, and $\ln^ja$ (engine exact through $a^{-3}$; \texttt{ORDER}$=4$ gives no difference). \texttt{check\_rep\_independence.py} tests (P1)--(P3) against \texttt{flat\_rep.series\_coeffs}.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}l l l >{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\caption{Corrected tables, all rows, full $k$ dependence through $\khat^8$ (units $\TTTu_0(0,k)H^4/(4\pi)^2$, $\nu$ included) \tC. ``(P1)--(P3)'': number of violations. Diagonal: the representation-dependent coefficients of $a^{-n}\khat^n$, $n=0,1,2,3$.}\label{tab:T33:reps}\\
+\toprule
+table [rep.] & non-falling & (P1)--(P3) & diagonal $n=0;1;2;3$\\
+\midrule
+\endfirsthead
+\toprule
+table [rep.] & non-falling & (P1)--(P3) & diagonal $n=0;1;2;3$\\
+\midrule
+\endhead
+I$'$ [V5] & $\frac{161}{60}$ & 0 & $\frac{161}{60};\ \frac{161i}{60};\ -\frac{67}{72};\ -\frac{13i}{360}$\\
+I$'$ [V5b] & $-\frac{277}{180}$ & 0 & $-\frac{277}{180};\ -\frac{277i}{180};\ \frac{37}{72};\ \frac{i}{1080}$\\
+II$'$ [R] & $-\frac{265}6$ & 0 & $-\frac{265}6;\ -\frac{319i}6;\ \frac{269}{12}-10\TTTL;\ \frac{259i}{36}-10i\TTTL$\\
+II$'$ [canonical] & $\frac52$ & 0 & $\frac52;\ -\frac{13i}2;\ \frac{97}4-10\TTTL;\ \frac{295i}{12}-10i\TTTL$\\
+III$'$ [canonical] & $0$ & 0 & $0;\ \frac{8i}3;\ -4;\ -\frac{8i}9$\\
+III$'$ [R3] & $0$ & 0 & $0;\ \frac{8i}3;\ -4;\ -\frac{8i}9$\\
+III$'$ [R2] & $\frac{797}{72}$ & 0 & $\frac{797}{72};\ \frac{989i}{72};\ -\frac{457}{48};\ -\frac{425i}{144}$\\
+flat [kinetic], $\mu=\frac12$ & $0$ & -- & $0;\ 0;\ \frac{33}2;\ \frac{41i}2$\\
+flat [cross] & $0$ & -- & $0;\ 0;\ -2;\ -\frac{2i}9$\\
+\bottomrule
+\end{longtable}
+}
+\noindent In every representation the non-falling part is exactly T31's \eqC{54} constant at $\khat^0$ and zero at $\khat^1,\dots,\khat^8$; there is no growing term. The predicted diagonal logarithm $-10\TTTL$ (kinetic; $2\times(-5)$) appears exactly where (P2) puts it. III$'$ canonical and R3 coincide also in the contact terms (T26: equal as distributions). The representation-independent coefficients (P1) of the kinetic part are
+$a^{-2}$: $-9,\,-18i,\,\cdot,\,-4i,\,2,\,\frac{46i}{45},\,-\frac{13}{30},\,-\frac{16i}{105},\,\frac{43}{945}$ and
+$a^{-3}$: $-18,\,-27i,\,28,\,\cdot,\,0,\,-\frac{16i}{15},\,\frac{32}{45},\,\frac{23i}{70},\,-\frac{38}{315}$ ($\khat^0,\dots,\khat^8$; $\cdot$ = diagonal); those of the cross part are
+$a^{-2}$: $2,\,4i,\,\cdot,\,-\frac{4i}3,\,\frac23,\,\frac{4i}{15},\,-\frac4{45},\,-\frac{8i}{315},\,\frac2{315}$ and
+$a^{-3}$: $\frac43,\,2i,\,-\frac43,\,\cdot,\,0,\,-\frac{2i}{45},\,\frac4{135},\,\frac{4i}{315},\,-\frac4{945}$. The table route and the flat route agree on all of them exactly.
+
+\paragraph{Single rows \tC.} Individually, rows are far from harmless. Each $(aa')^2\sigma$ row (rows 5--8) has growing terms $a\ln a$, $a$ at every order in $\khat$. For example, II$'$ R row 5 gives $a(\frac43\TTTL-6)$ at $\khat^0$, $ia(\frac23\TTTL-\frac83)$ at $\khat^1$ and $a(\frac{32}{27}-\frac8{27}\TTTL)$ at $\khat^2$. Each $(aa')^3$ row has $\ln^2a$, $\ln a$, $\pi^2$ terms at $\khat^0$ and $k$-dependent $\ln a$, constant terms at every order. The $(aa')\sigma\nabla^2$ rows of II$'$ R have non-falling $\khat^2\ln a$ and $\khat^2$ terms. All of these cancel in every complete table (\texttt{expected\_output/check\_rep\_independence.txt}).
+
+\paragraph{The $\nabla^2$ rows \tC.} Under \eqC{54} they vanish exactly, since the $x'$ integral no longer depends on $\vec x$. Beyond \eqC{54}, as a group, they give \emph{no} non-falling term at any order $\le\khat^8$ in the paper's own representations II$'$ R and III$'$ R2. In the null table I$'$ (V5 and V5b) they give $\frac16\khat^2+\frac i9\khat^3-\frac1{20}\khat^4+\dots$, cancelled exactly by the other rows. This contrasts with KW08 (prior S4), where the $\nabla^2$ rows grew like $\khat^2a$ and cancelled only in the sum.
+
+\paragraph{Which dropped piece does what \tC} (\texttt{mechanisms.py corrected}, through $\khat^6$, representations I$'$ V5, II$'$ R, II$'$ canonical, III$'$ canonical). Consistent pieces:
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item the \emph{time piece} ($\TTTu_0(\eta')$ exact; kernel at spatial momentum 0);
+\item the \emph{spatial piece} (phase, $k^2$ part of \eqC{47}, $\nabla^2$ rows; kernel at momentum $k$ convolved with 1);
+\item the full calculation.
+\end{itemize}
+Each gives exactly the \eqC{54} constants ($\frac{161}{60}$, $-\frac{265}6$, $\frac52$, $0$). The contact argument applies to each consistent piece separately. The formal single pieces (phase alone, $k^2$ of \eqC{47} alone, $\nabla^2$ rows alone) also give the \eqC{54} constant for II$'$ and III$'$. Only for the null table I$'$ do they give $k$-dependent constants ($-\frac1{12}\khat^2$, $-\frac1{12}\khat^2$, $+\frac16\khat^2$, \dots), which cancel in the spatial piece.
+
+% ===================================================================
+\subsection{Late-time \texorpdfstring{$\tilde u_1$}{u1}: derived and printed operator}
+\label{sec:T33:u1}
+
+\paragraph{\tD\tC.} With $\theta=a\partial_a$, $\partial_t^2+fH\partial_t=H^2(\theta^2+f\theta)$; $f=1$ derived (T29-1), $f=3$ printed. The non-falling source is the constant $\TTTS$ at $\khat^0$ and zero at $\khat^n$, $n\ge1$ \eqref{eq:T33:Stot}. Hence, in units $\TTTu_0(0,k)H^2/(4\pi)^2$,
+\begin{equation}
+\TTTu_1=\TTTS\ln a+C(k)+\order{\tfrac{\ln a}a}\ (f=1),\qquad \TTTu_1=\tfrac13\TTTS\ln a+C'(k)+\dots\ (f=3),
+\label{eq:T33:u1}
+\end{equation}
+with vanishing non-falling residual including $k^2/a^2$ (\texttt{derived.py corrected}). The secular coefficient is $k$-independent and \eqC{54} gives it exactly. It is the de Sitter-invariant mass shift of T32 (5), $\TTTu\to\TTTu_0(0,k)\{1+\frac{\kappa^2H^2}{16\pi^2}(16\pi^2c_3+\frac23)\ln a\}$. The falling sources ($c_2/a^2$, local $(k/a)^n$, $\TTTS(e^{-ik\eta}-1)$) give falling terms; for example $1/a\to-\ln a/a$ (resonant, but falling) and $a^{-2}\to a^{-2}/2$ for $f=1$. The constant $C(k)$ depends on the whole history, including the initial-time singularity of the source, and is not fixed by the late-time analysis (as in \PC\ and KW08). The factor $\frac13$ of the printed operator is inherited (T29-1).
+
+% ===================================================================
+\subsection{Numerical checks with the exact \texorpdfstring{$k$}{k} dependence}
+\label{sec:T33:num}
+
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{Engine building blocks} (first draft, re-run unchanged; \texttt{check\_blocks\_quadrature.py}): $\TTTG q{\ln x}$, $\TTTG q{\ln^2x}$, $\TTTG q{\ln x}$ with a $\ln a'$ weight, and $\TTTDk\TTTG q{\ln x}$ against the direct light-cone formula for $\TTTG q{1/x}$. Comparison of the $\khat^8$ series with 25-digit quadrature using the exact $e^{ik/a'}$ and $\sin(kr)/(kr)$ at $a=200$: $|\Delta|\le9\times10^{-11}$ ($\khat=0.3$) and $\le4\times10^{-6}$ ($\khat=1$), the $\khat^9$ truncation level.
+\item \emph{Full corrected source at $a=200$} (\texttt{check\_flat\_numeric.py} (4)). The exact-in-$k$ flat route ($\TTTLam$ by quadrature) plus the contact terms of each representation (the diagonal entries of Table~\ref{tab:T33:reps}) is compared with the $\khat^8$ table series:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{$\khat=0.3$} & \multicolumn{2}{c}{$\khat=1$}\\
+representation & $|\Delta|$ & $k$-dep.\ part & $|\Delta|$ & $k$-dep.\ part\\
+\midrule
+II$'$ canonical & $1.7\times10^{-8}$ & $9.9\times10^{-3}$ & $2.8\times10^{-7}$ & $3.3\times10^{-2}$\\
+II$'$ R & $1.7\times10^{-8}$ & $8.0\times10^{-2}$ & $2.8\times10^{-7}$ & $2.7\times10^{-1}$\\
+III$'$ canonical & $2.6\times10^{-9}$ & $4.0\times10^{-3}$ & $3.2\times10^{-8}$ & $1.3\times10^{-2}$\\
+III$'$ R2 & $2.6\times10^{-9}$ & $2.1\times10^{-2}$ & $3.2\times10^{-8}$ & $6.9\times10^{-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The agreement is at the $\khat^9$ truncation level. At $a=200$ the $k$-dependent part of each table source is dominated by its contact term $A_1k/a$.
+\item \emph{Flat route} (\texttt{check\_flat\_numeric.py} (1)--(3), (5)): \eqref{eq:T33:FT} with finite $i\epsilon$ (linear convergence, $\le10^{-5}$ at $\epsilon=10^{-7}$, Richardson-extrapolated $\le7\times10^{-12}$); $\TTTP\TTTLam=2\cos(kD)/D$ ($\le10^{-17}$); \eqref{eq:T33:bdry} for $n=1,2$ ($\le10^{-30}$); $a^2R_{\rm nl}(10^4)\to c_2(k)$ with the expected $\order{1/a}$ remainder ($1.6\times10^{-3}$, $1.2\times10^{-3}$, $0.06$ at $\khat=0.3,1,3$).
+\end{itemize}
+
+% ===================================================================
+\subsection{Step with the printed inputs (first draft, for reference)}
+\label{sec:T33:printed}
+
+With the printed Tables I--III (weights $\frac1{144}$, $1$, $\frac1{12}$; printed (27) and derived operator), the first draft found by hand, exactly in $k$, and confirmed through $\khat^8$ with the same engine:
+\begin{equation}
+\begin{gathered}
+R_{\rm printed}\supset-\frac{F(\khat)}{40}\,a\ln a+\Big(\frac{1723}{80}F(\khat)+\frac{h(\khat)}{40}\Big)a,\\
+F(\khat)=\int_0^1\!dv\,e^{i\khat v}\frac{\sin\khat v}{\khat v}=\frac{\mathrm{Si}(2\khat)}{2\khat}+i\frac{\gamma+\ln2\khat-\mathrm{Ci}(2\khat)}{2\khat},
+\end{gathered}
+\label{eq:T33:printedAB}
+\end{equation}
+with $h(\khat)=\sum_{n,m\ge0}\frac{i^n}{n!}\frac{(-1)^m}{(2m+1)!}\khat^{n+2m}[\frac1{(p+1)^2}+\frac{2O_m}{p+1}]_{p=n+2m}=3+\frac54i\khat+\dots$ Thus $A=-\frac1{40}$, $B=\frac{1729}{80}$ at $k=0$, changed by $\delta A=-\frac{i\khat}{80}$, $\delta B=\frac{54}5i\khat$ at first order ($|F|=0.908$ at $\khat=1$, $0.19$ at $\khat=10$). The growth comes from rows 5--8 through the tails $P_T(2)$, $P'_T(2)-Q_T(2)$ of their coefficient polynomials, and is set in the first $e$-folds after $\eta_i$. For KW08 the analogous non-falling total vanished at every order (prior E9).
+
+\paragraph{Classification \tD.} This is \textbf{inherited}, not an error of \eqC{54}. The printed kernel violates the polynomial structure of \S\ref{sec:T33:poly} (\texttt{check\_printed\_polynomial.py}; T28 (8) found the printed $\Phi_{ss}$ with $\ln(aa')$ terms). Its non-polynomial large-$y$ tails ($y^{-1}$, $\ln y/y$ in the $p^2\sigma$ part, T31 (1)) are exactly what produces the early-time-dominated, $k$-dependent growth. For the corrected tables $P_T(2)=P'_T(2)-Q_T(2)=0$ (e.g.\ II$'$ R: $c_\ell=(-\frac16,\frac{17}{12},-\frac{11}3,3)$, $c_1=(0,-\frac16,-\frac{23}{12},\frac92)$ for $n=3,2,1,0$). So $A(\khat)=B(\khat)=0$ identically, consistent with \eqref{eq:T33:Rnl}. The first draft's verdict ``\eqC{54} substantive'' is withdrawn. Its side observations on Tables VIII--X are T31's (T31-1..T31-6) and are not counted here.
+
+% ===================================================================
+\subsection{Comparison: printed, step from the printed inputs, corrected inputs}
+\label{sec:T33:comp}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\caption{Printed statements, the step with the printed inputs, and the result with the corrected inputs.}\label{tab:T33:comp}\\
+\toprule
+printed (C v3) & step, printed inputs & corrected inputs & status\\
+\midrule
+\endfirsthead
+\toprule
+printed (C v3) & step, printed inputs & corrected inputs & status\\
+\midrule
+\endhead
+\eqC{54}: $\TTTu_0(\eta')\to\TTTu_0(0,k)$, phase dropped; implies a $k$-independent late-time source & growth $\propto F(\khat)$, \eqref{eq:T33:printedAB}; corrections from $\order{\khat}$ & non-falling source exactly the \eqC{54} constant for every $k$; nonlocal part $\order{a^{-2}}$ & confirmed; first-draft discrepancy inherited\\
+After \eqC{54}: ``only elementary functions in the $z$ integration'' & true & true; beyond \eqC{54} Si, Ci and $\TTTLam$ appear & confirmed\\
+After \eqC{54}: neglect of the $\nabla^2$ rows & exact under \eqC{54}; beyond: $\order{\khat^2}$ $\ln a$, constants & exact under \eqC{54}; beyond, the group of $\nabla^2$ rows of II$'$ R, III$'$ R2 gives no non-falling term ($\le\khat^8$) & confirmed\\
+\eqC{47} incl.\ $k^2/(a^2H^2)$ & correct & correct; its $k^2$ part enters only the consistent spatial piece, which gives the \eqC{54} constant & confirmed\\
+\eqC{55} & $k=0$ limit of \eqref{eq:T33:rule} & same & confirmed (conventions T30-5)\\
+late-time growth $a\ln a$ & growth law unchanged, coefficients $k$-dependent & no growth at any $k$ & inherited (T24, T26, T08-1/T12)\\
+$\TTTu_1$ secular term (via (28), (31)) & $k$-dependent $a\ln a$, $a$ & $\TTTS\ln a$, $k$-independent ($f=1$) & inherited (T29-1, T29-2, tables)\\
+\bottomrule
+\end{longtable}
+}
+
+% ===================================================================
+\subsection{Inherited versus new errors}
+\label{sec:T33:errors}
+
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \textbf{New in this step: none.} With the corrected inputs \eqC{54} and the two sentences after it are correct. \PC\ adopts \eqC{54} from KW08 without examining it; the examination here shows that the use is valid for the non-falling terms. The validity is a property of the correct kernel (polynomial in $(\eta,\eta')$ in conformal coordinates), not of the argument given.
+\item \textbf{Inherited, not counted again:} the $k$-dependent growth of the printed chain (T08-1/T12, T15-4, T16--T17, T19, T22, T24, T26 via the printed tables; T28 (8)); the operator of \eqC{27} and the factor $\frac13$ in $\TTTu_1$ (T29-1); rule \eqC{31} (T29-2); Table II row 11 (T24-5); \eqC{51}, \eqC{52} (T30-1, T30-2); the implicit weights and $N$ of \eqC{55} (T30-5, T31-8).
+\end{itemize}
+
+% ===================================================================
+\subsection{Reader flags concerning T33: rulings}
+\label{sec:T33:flags}
+
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \emph{``(54) is inherited from KW08 (II.44) \dots\ for the CC tree mode the correction is first order in $k/(Ha')$ \dots\ KW08's $k=0$ cancellation mechanism does not apply \dots\ whether the dropped pieces give contributions $\propto a$ or $\propto a\ln a$ is never examined.''} The facts are \textbf{upheld}: the tree-mode correction is first order, there is no derivative-coupling mechanism, and \PC\ does not examine the question. \textbf{Answered:} with the corrected inputs the dropped pieces give no non-falling contribution at all, for every $k$. The mechanism is the conformal-coordinate polynomial structure, \S\ref{sec:T33:poly}--\S\ref{sec:T33:rep}; the check covers seven representations through $\khat^8$. With the printed inputs they would change the growth coefficients at $\order{k/H}$; that growth is itself an inherited artifact (\S\ref{sec:T33:printed}). No error is counted.
+\item \emph{Table II rows with $\ln(aa')$ (rows 4, 9, 12, 14) need a $\ln a'$ weight.} \textbf{Upheld} for the printed chain; the first draft implemented the weight (no growing term from these rows). \textbf{Moot} after correction: Tables II$'$, III$'$ have no $\ln(aa')$ (T15-3, T15-4, T19-2).
+\item \emph{Table II row 11 has mass dimension 8.} Inherited (T24-5). In representation R it is $(aa')^2\nabla^2\square^2/H^2\cdot\frac{\ln x}{3x}$; it is included in the $\nabla^2$ group above.
+\item \emph{(55): $K=1$ never contributes under (54) since every $K=1$ operator contains $\nabla^2$.} \textbf{Upheld} under \eqC{54}. Beyond it, the $K=1$ monomials enter from $\khat^2$ on, and their non-falling terms cancel in every complete table.
+\item \emph{(51), (52) typos; (55) $N$ undefined.} Inherited (T30-1, T30-2, T30-5); the corrected forms are used.
+\end{itemize}
+
+% ===================================================================
+\subsection{Code checks}
+\label{sec:T33:code}
+
+\begingroup\sloppy
+All scripts are in \texttt{code/T33/} (sympy, mpmath; \texttt{README.md}); outputs in \texttt{expected\_output/}. Run one at a time; \texttt{run\_all.py} runs them in sequence.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item \texttt{corrected\_inputs.py} (new): corrected tables (7 representations), weights, closed-form kernel \eqref{eq:T33:poly}, pairing constants, friction.
+\item \texttt{check\_corrected\_inputs.py} (new): each complete corrected table reproduces its closed form exactly; \eqref{eq:T33:poly} in explicit coordinates; the polynomial criterion.
+\item \texttt{flat\_rep.py} (new): \eqref{eq:T33:Sdef}--\eqref{eq:T33:c2} symbolically and numerically; exact series of $R_{\rm nl}$ through $\khat^8$, $a^{-4}$; $\mu$ only on the diagonal.
+\item \texttt{check\_rep\_independence.py} (new): (P1)--(P3) for all seven representations through $\khat^8$, $a^{-3}$: zero violations; single rows; $\nabla^2$ group; engine order 3 versus 4.
+\item \texttt{derived.py}: \texttt{assemble} (printed inputs, first draft) and \texttt{assemble\_corrected}, \texttt{contact\_test}, \texttt{corrected\_outputs} (sequential pass); \texttt{python3 derived.py corrected 8} gives the pairing and $\TTTu_1$.
+\item \texttt{check\_flat\_numeric.py} (new): exact-$k$ checks of \S\ref{sec:T33:num}.
+\item \texttt{mechanisms.py} (\texttt{corrected} mode new): consistent and formal splits.
+\item \texttt{check\_printed\_polynomial.py} (new): the printed tables violate the polynomial criterion.
+\item First draft, re-run with identical output (one $10^{-16}$ round-off line excepted): \texttt{kexp\_cc.py}, \texttt{derived.py} (printed), \texttt{check\_kw08\_regression.py} (KW08 reproduced exactly), \texttt{check\_blocks\_quadrature.py}, \texttt{check\_leading\_closed\_form.py}, \texttt{mechanisms.py}, \texttt{compare\_k0\_with\_printed.py}.
+\end{itemize}
+\endgroup
+\textbf{What was checked how.} The structural results (polynomial form, boundary terms, contact rule) were derived by hand. They were checked symbolically: the kernel at exact points, $\TTTP^ng=0$, and the full series through $\khat^8$ and $a^{-3}$ against the engine. They were checked numerically for the Fourier transform, the boundary identity, and the exact-$k$ source at $a=200$, $\khat=0.3,1$. The claim ``no non-falling $k$-dependence'' is proved for the flat representation by \eqref{eq:T33:bdry}. It is verified for the table representations order by order through $\khat^8$, and follows for all orders from \eqref{eq:T33:contact}.
+
+% ===================================================================
+\subsection{Verdicts}
+\label{sec:T33:verdicts}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\caption{Verdicts of T33 (sequential pass).}\label{tab:T33:verd}\\
+\toprule
+target & verdict & evidence\\
+\midrule
+\endfirsthead
+\toprule
+target & verdict & evidence\\
+\midrule
+\endhead
+\eqC{54} for the CC source: all non-falling terms ($a\ln a$, $a$, $\ln^2a$, $\ln a$, constants) & confirmed (corrected inputs) & Flat route: $R_{\rm nl}=\order{a^{-2}}$ for every $k$; contact rule; 7 representations, $\khat^8$: $k$-dependent non-falling part $0$, \eqC{54} constants of T31 reproduced.\\
+\eqC{54} with the printed tables (first draft) & inherited & $k$-dependent growth \eqref{eq:T33:printedAB} from the non-polynomial printed kernel (T08-1/T12, T24, T26; T28 (8)).\\
+\eqC{54}: $\TTTu_0(\eta')-\TTTu_0(0)$ & confirmed & time piece alone gives exactly the \eqC{54} constant ($\le\khat^6$, 4 representations).\\
+\eqC{54}: phase, $k^2$ part of \eqC{47}, $\nabla^2$ rows & confirmed & spatial piece gives the \eqC{54} constant; $\nabla^2$ group of II$'$ R, III$'$ R2 gives no non-falling term ($\le\khat^8$).\\
+Text after \eqC{54} (elementary functions; neglect of $\nabla^2$ rows) & confirmed & exact under \eqC{54}.\\
+\eqC{47} incl.\ $k^2$ part & confirmed & first draft: direct $\delta(y)$ formula vs $\TTTDk$ ($10^{-12}$, $10^{-7}$).\\
+\eqC{55} & confirmed & $k=0$ limit of \eqref{eq:T33:rule}; conventions T30-5 inherited.\\
+Late-time growth & refuted (inherited) & none at any $k$ with corrected inputs.\\
+$\TTTu_1$ secular term beyond \eqC{54} & confirmed (corrected) & $\TTTS\ln a$, $k$-independent ($f=1$); $\frac13\TTTS\ln a$ ($f=3$, inherited T29-1).\\
+Falling terms beyond \eqC{54} & new information & $c_2(k)/a^2$ \eqref{eq:T33:c2}; table contact terms $(k/a)^n$ (Table~\ref{tab:T33:reps}).\\
+(27) operator; Table II row 11; (51), (52) & inherited & T29-1; T24-5; T30-1, T30-2.\\
+\bottomrule
+\end{longtable}
+}
+
+% ===================================================================
+\subsection{Calculation record}
+\label{sec:T33:record}
+\begingroup\sloppy
+\begin{enumerate}[leftmargin=16pt,itemsep=1pt]
+\item First draft (printed inputs): \S\ref{sec:T33:printed}; scripts \texttt{kexp\_cc.py}, \texttt{derived.py} (printed), \texttt{check\_*} of the first draft.
+\item Sequential pass: re-rendered C v3 pp.~7--8 at 170\,dpi; re-read \eqC{45}--\eqC{55} and the text around \eqC{54} from the image.
+\item Read the ledger and corrected outputs of T24, T26, T27, T29--T32, T12; transcribed the corrected tables (via T31's transcription) and checked them pointwise.
+\item By hand: polynomial form \eqref{eq:T33:poly} and criterion; flat representation, \eqref{eq:T33:FT}, \eqref{eq:T33:PLam}, \eqref{eq:T33:Sdef}, \eqref{eq:T33:bdry}; $c_2(0)=-7$ ($-9$, $+2$) and the $k=0$ closed form, before any code; contact rule \eqref{eq:T33:contact} with the predictions (P1)--(P3), including the diagonal $-10\TTTL$.
+\item Code: \texttt{flat\_rep.py}, then the engine on all corrected representations (\texttt{check\_rep\_independence.py}): all predictions held on the first run. A display artifact (\texttt{sympy.nsimplify} turned the exact $-\frac{571}{1428840}$ into radicals) was found and fixed by removing \texttt{nsimplify} from all exact paths; the totals were unaffected, and the first-draft outputs are unchanged.
+\item Runtimes: \texttt{check\_rep\_independence.py} 45\,s, \texttt{derived.py corrected 8} 44\,s, \texttt{check\_flat\_numeric.py} 48\,s, \texttt{mechanisms.py corrected} 22\,s, \texttt{flat\_rep.py} 10\,s; Python 3, sympy 1.14, mpmath 1.3.
+\item Open: the constant $C(k)$ of $\TTTu_1$ (history- and initial-state dependent; the nonlocal source diverges like $\Delta_i^{-4}$ at $\eta_i$); the representation dependence of the falling contact terms beyond $S_3$ (not needed).
+\end{enumerate}
+\endgroup

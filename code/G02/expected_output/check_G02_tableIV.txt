@@ -1,0 +1,107 @@
+G02 part (b): Table IV of Paper A at D = 4, x != x' (units kappa_t^2 H^4/(4 pi)^4); H = 3/2
+   P1: a = 2, a' = 6/5, y = 2.54733333333, x = y/4 = 0.636833333333, u = 2.26666666667
+   P2: a = 1, a' = 6/5, y = 0.543416666667, x = y/4 = 0.135854166667, u = 2.03333333333
+   P3: a = 1/3, a' = 6/5, y = 5.15347222222, x = y/4 = 1.28836805556, u = 3.87777777778
+
+Row bookkeeping (exact): V1u == V0: True ; V3 == V3T (T12 corrected rows): True
+Rows of V1 (printed Totals + (A.114')) that differ from the printed table: ['R3', 'R4', 'R7', 'R8']
+Rows of V3 (corrected) that differ from the printed table: ['R3', 'R4', 'R7', 'R8', 'R9', 'R10', 'R13']
+
+V0 (printed Table IV)
+   P1: S = 23018.3224466051097586389562397   exact zero: False   rho = 0.525
+   P2: S = 212947.87990473029326763703506   exact zero: False   rho = 0.3387
+   P3: S = 26.4897233604094583343102696261   exact zero: False   rho = 0.2809
+V1 (printed Totals, recomposed (A.114') = T12 variant, T09-2 only)
+   P1: S = 24318.6178398479365427922057977   exact zero: False   rho = 0.5921
+   P2: S = 214709.638869788329140166472681   exact zero: False   rho = 0.3415
+   P3: S = 31.1493738896993465920176365912   exact zero: False   rho = 0.3608
+V1u (printed Totals, form T1+T2+T3)
+   P1: S = 23018.3224466051097586389562397   exact zero: False   rho = 0.525
+   P2: S = 212947.87990473029326763703506   exact zero: False   rho = 0.3387
+   P3: S = 26.4897233604094583343102696261   exact zero: False   rho = 0.2809
+V1p (printed Totals, (114) as printed)
+   P1: S = 35621.5552201631281819746462793   exact zero: False   rho = 0.4854
+   P2: S = 261075.530937609084865488406279   exact zero: False   rho = 0.4152
+   P3: S = 63.5746896919914068982729466209   exact zero: False   rho = 0.5079
+V2 (corrected Totals T07-1, (A.114'), no T08-1 logs)
+   P1: S = -3162.555061537119800627372821   exact zero: False   rho = 0.07701
+   P2: S = -1636.56921061355205702685975014   exact zero: False   rho = 0.002603
+   P3: S = -4.44728317309149188601532640257   exact zero: False   rho = 0.05151
+V3 (corrected Totals + T08-1 logs + (A.114') = T12 corrected table)
+   P1: S = 0.0   exact zero: True   rho = 0.0
+   P2: S = 0.0   exact zero: True   rho = 0.0
+   P3: S = 0.0   exact zero: True   rho = 0.0
+V3T (T12 corrected rows, transcribed)
+   P1: S = 0.0   exact zero: True   rho = 0.0
+   P2: S = 0.0   exact zero: True   rho = 0.0
+   P3: S = 0.0   exact zero: True   rho = 0.0
+LOO-T09-2 (V3 but form T1+T2+T3 instead of (A.114'))
+   P1: S = -1300.29539324282678415324955803   exact zero: False   rho = 0.02966
+   P2: S = -1761.75896505803587252943762166   exact zero: False   rho = 0.002802
+   P3: S = -4.65965052928988825770736696505   exact zero: False   rho = 0.04941
+LOO-T07-1 (V3 but printed Table XVI Total)
+   P1: S = 27481.1729013850563434195786187   exact zero: False   rho = 0.6691
+   P2: S = 216346.208080401881197193332431   exact zero: False   rho = 0.3441
+   P3: S = 35.5966570627908384780329629938   exact zero: False   rho = 0.4123
+
+DIR-printed (sum_X (aa')X[Total_X(y)], printed Totals, no localization)
+   P1: S = 24318.6178398479365427922057977   exact zero: False
+   P2: S = 214709.638869788329140166472681   exact zero: False
+   P3: S = 31.1493738896993465920176365912   exact zero: False
+DIR-corrected (same, corrected Totals + T08-1 logs)
+   P1: S = 0.0   exact zero: True
+   P2: S = 0.0   exact zero: True
+   P3: S = 0.0   exact zero: True
+   DIR-printed == V1 exactly at all points: True
+
+Comparison with part (a): (a) = 0 exactly at P1, P2, P3 (check_G02_direct.py).
+   kernel (b) = c * kappa_t^2 U * S; residual (b) - (a) = (b); no constant c can make a nonzero S vanish.
+   variant    point  c = -1 (eq. 91)                      c = +1 (eq. 129 as printed)          c = -4 (T04-1)                      
+   V0         P1     -23018.3224466051097586389562397     23018.3224466051097586389562397      -92073.2897864204390345558249588    
+   V0         P2     -212947.87990473029326763703506      212947.87990473029326763703506       -851791.519618921173070548140239    
+   V0         P3     -26.4897233604094583343102696261     26.4897233604094583343102696261      -105.958893441637833337241078505    
+   V1         P1     -24318.6178398479365427922057977     24318.6178398479365427922057977      -97274.4713593917461711688231909    
+   V1         P2     -214709.638869788329140166472681     214709.638869788329140166472681      -858838.555479153316560665890725    
+   V1         P3     -31.1493738896993465920176365912     31.1493738896993465920176365912      -124.597495558797386368070546365    
+   V2         P1     3162.555061537119800627372821        -3162.555061537119800627372821       12650.220246148479202509491284      
+   V2         P2     1636.56921061355205702685975014      -1636.56921061355205702685975014     6546.27684245420822810743900056     
+   V2         P3     4.44728317309149188601532640257      -4.44728317309149188601532640257     17.7891326923659675440613056103     
+   V3         P1     0.0                                  0.0                                  0.0                                 
+   V3         P2     0.0                                  0.0                                  0.0                                 
+   V3         P3     0.0                                  0.0                                  0.0                                 
+
+(att) attribution of the printed failure, S(V0) = [V0-V1] + [V1-V2] + [V2-V3] + S(V3):
+   P1: S(V0) = 23018.322446605109759 = -1300.2953932428267842 [T09-2 assembly] + 27481.172901385056343 [T07-1] + -3162.5550615371198006 [T08-1 logs] + 0.0
+       ratios S(V0)/[T08-1 part] = -7.27839420934, S(V0)/S(V1) = 0.946530867757
+   P2: S(V0) = 212947.87990473029327 = -1761.7589650580358725 [T09-2 assembly] + 216346.2080804018812 [T07-1] + -1636.569210613552057 [T08-1 logs] + 0.0
+       ratios S(V0)/[T08-1 part] = -130.118468882, S(V0)/S(V1) = 0.991794690847
+   P3: S(V0) = 26.489723360409458334 = -4.6596505292898882577 [T09-2 assembly] + 35.596657062790838478 [T07-1] + -4.447283173091491886 [T08-1 logs] + 0.0
+       ratios S(V0)/[T08-1 part] = -5.95638333099, S(V0)/S(V1) = 0.850409496326
+
+(cf) closed forms of T12 (Sec. "decisive test") and T08 output (2), in units (aa')^3 H^4 U, vs this engine:
+   P1: S(V1)/norm = 347.48825216975217968 ; S(V2)/norm = -45.189687093294464458 ; |differences| = 6.84e-49, 4.28e-50, 0.0
+   P2: S(V1)/norm = 24543.854466139498073 ; S(V2)/norm = -187.07924218261911946 ; |differences| = 4.38e-47, 1.61e-47, 0.0
+   P3: S(V1)/norm = 96.140042869442427753 ; S(V2)/norm = -13.726182632998431747 ; |differences| = 0.0, 4.28e-50, 2.14e-50
+   max |difference| = 4.38e-47
+
+(inv) inverse problem: all other printed Totals fixed; unknowns = Table XVI (1/y^2, 1/y) and the ln y
+      coefficients of eps1 and zeta (units U); equations S_direct = 0 (ln part and rational part).
+      All four unknown images are rational (no ln y), so each point gives one non-trivial equation;
+      P1-P3 alone leave a one-parameter family, so the extra points E0-E2 are added.
+      P1-P3: rank of the 4 unknown columns = 3; solution (units U): {(-20001643766028362106818784*u4/32957894614143864895219565 - 3534901558616558662125033728/32957894614143864895219565, 45136791812469273234785774*u4/6591578922828772979043913 - 746290924535479674601091192/6591578922828772979043913, 270751063982779281703961736/6591578922828772979043913 - 25480327307611546598400000*u4/6591578922828772979043913, u4)}
+      P1-P3 + E0-E2: rank of the 4 unknown columns = 4; solution (units U): {(-512/5, -168, 72, -8)}
+      unique solution = ledger values (-512/5, -168, 72, -8) in U, i.e. (-2/5, -21/32, 9/32, -1/32) in H^4/pi^4: True
+      printed values in U: (768/5, 216, 0, 0)
+
+(rank) all 55 D = 4 Total coefficients free; linear map to S at 40 spacelike points (ln and rational parts):
+      matrix 80 x 55, rank = 24, null space dimension = 31
+      basis images that vanish identically (single coefficients invisible to the test): []
+      corrected Totals + logs are in the kernel (S = 0 at all 40 points): True
+      printed Totals are in the kernel: False
+      of which trivial (gamma3 = 2 gamma1 + gamma2, eps3 = 2 eps1 + eps2): 10; non-trivial: 21
+      cross-check in the (y, u) reduction: 27 monomials, rank = 24
+      T12-1 zeta relation in (y, u), residuals for the five basis functions: [0, 0, 0, 0, 0]
+
+RESULT (b): printed Table IV and every partially corrected variant are nonzero at x != x'; the fully corrected
+            Table IV (T12, V5) and the direct corrected sum vanish exactly, as (a) does: True
+runtime 115.0 s

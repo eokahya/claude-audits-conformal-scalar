@@ -1,0 +1,69 @@
+Check 2: Laurent data of the printed d_i (units K = H^(D-4)/(4pi)^(D/2))
+-- kinetic (153)-(157)
+  d1K        first : A=0          B=0            C=0           C=-A/2:True
+             second: A=0          B=0            C=0           C=-A/2:True   forms consistent: True
+  d2K        first : A=-61/9      B=-989/54      C=61/18       C=-A/2:True
+             second: A=-61/9      B=-1421/54     C=205/18      C=-A/2:False   forms consistent: False
+             first-second: dA=0 dB=8 dC=-8
+  d3K        first : A=-76/3      B=-919/18      C=38/3        C=-A/2:True
+             second: A=-248/3     B=673/18       C=98/3        C=-A/2:False   forms consistent: False
+             first-second: dA=172/3 dB=-796/9 dC=-20
+  d4K        first : A=82/3       B=67/18        C=-41/3       C=-A/2:True
+             second: A=82/3       B=211/18       C=-65/3       C=-A/2:False   forms consistent: False
+             first-second: dA=0 dB=-8 dC=8
+  d5K        first : A=0          B=0            C=0           C=-A/2:True
+             second: A=0          B=0            C=0           C=-A/2:True   forms consistent: True
+-- cross (160)-(164)
+  d1X        first : A=-1/36      B=1/54         C=1/72        C=-A/2:True
+             second: A=-1/36      B=1/54         C=1/72        C=-A/2:True   forms consistent: True
+  d2X        first : A=-1/12      B=0            C=1/24        C=-A/2:True
+             second: A=-1/12      B=0            C=1/24        C=-A/2:True   forms consistent: True
+  d3X        first : A=17/18      B=263/216      C=-17/36      C=-A/2:True
+             second: A=17/18      B=263/216      C=-17/9       C=-A/2:False   forms consistent: False
+             first-second: dA=0 dB=0 dC=17/12
+  d4X        first : A=-55/18     B=-259/54      C=55/36       C=-A/2:True
+             second: A=-55/18     B=-259/54      C=55/108      C=-A/2:False   forms consistent: False
+             first-second: dA=0 dB=0 dC=55/54
+  d5X        first : A=-1/9       B=1/54         C=1/18        C=-A/2:True
+             second: A=-1/9       B=1/54         C=1/18        C=-A/2:True   forms consistent: True
+-- printed totals (166)-(170)
+  d1T        first : A=-1/36      B=1/54         C=1/72        C=-A/2:True
+             second: A=-1/36      B=1/54         C=1/72        C=-A/2:True   forms consistent: True
+  d2T        first : A=-247/36    B=-989/54      C=247/72      C=-A/2:True
+             second: A=329/36     B=-719/54      C=823/72      C=-A/2:False   forms consistent: False
+             first-second: dA=-16 dB=-5 dC=-8
+  d3T        first : A=-211/9     B=-5149/108    C=211/18      C=-A/2:True
+             second: A=-427/9     B=-9253/108    C=1159/36     C=-A/2:False   forms consistent: False
+             first-second: dA=24 dB=38 dC=-737/36
+  d4T        first : A=437/18     B=-29/27       C=-437/36     C=-A/2:True
+             second: A=149/18     B=-164/27      C=-2285/108   C=-A/2:False   forms consistent: False
+             first-second: dA=16 dB=5 dC=487/54
+  d5T        first : A=-1/9       B=1/54         C=1/18        C=-A/2:True
+             second: A=-1/9       B=1/54         C=1/18        C=-A/2:True   forms consistent: True
+-- pi cot contributions R*(c0 + c P) of the kinetic part (first forms):
+   d2: c(4)=-4  A=-16 B=-9 C=8
+       G-part of printed total (168-style bracket): A=329/36 B=-503/54 C=-329/72 ; printed second-form pole=329/36
+   d3: c(4)=6  A=24 B=29 C=-12
+       G-part of printed total (168-style bracket): A=-427/9 B=-8281/108 C=427/18 ; printed second-form pole=-427/9
+   d4: c(4)=4  A=16 B=10 C=-8
+       G-part of printed total (168-style bracket): A=149/18 B=-299/27 C=-149/36 ; printed second-form pole=149/18
+-- derived totals: sum of printed first forms (kinetic + cross)
+   d1 derived: A=-1/36      B=1/54          C=1/72       | printed second form: A=-1/36      B=1/54          C=1/72      
+   d2 derived: A=-247/36    B=-989/54       C=247/72     | printed second form: A=329/36     B=-719/54       C=823/72    
+   d3 derived: A=-439/18    B=-10765/216    C=439/36     | printed second form: A=-427/9     B=-9253/108     C=1159/36   
+   d4 derived: A=437/18     B=-29/27        C=-437/36    | printed second form: A=149/18     B=-164/27       C=-2285/108 
+   d5 derived: A=-1/9       B=1/54          C=1/18       | printed second form: A=-1/9       B=1/54          C=1/18      
+-- reconstruction of the printed total gamma coefficients from the printed part gamma coefficients:
+   d1: C(K,second)+C(X,second) = 1/72 ; printed total C = 1/72
+   d2: C(K,second)+C(X,second) = 823/72 ; printed total C = 823/72
+   d3: C(K,second)+C(X,second) = 277/9 ; printed total C = 1159/36
+   d4: C(K,second)+C(X,second) = -2285/108 ; printed total C = -2285/108
+   d5: C(K,second)+C(X,second) = 1/18 ; printed total C = 1/18
+   d3 with the cross gamma coefficient -17/36 (consistent with (162) first form): 1159/36
+-- the printed total second forms equal [G-part of the printed first form] + kinetic constant + summed gammas?
+   d2: pole of G-part=329/36, printed second-form pole=329/36 (pi cot pole omitted: True)
+   d3: pole of G-part=-427/9, printed second-form pole=-427/9 (pi cot pole omitted: True)
+   d4: pole of G-part=149/18, printed second-form pole=149/18 (pi cot pole omitted: True)
+-- hypothesis for (154), (156): second form = first form with Gamma(D-1)/Gamma(D/2) -> Gamma(D-1) in the pi-cot part
+   d2K: predicted first-second = [0, 8, -8] ; observed = [0, 8, -8] ; match: True
+   d4K: predicted first-second = [0, -8, 8] ; observed = [0, -8, 8] ; match: True

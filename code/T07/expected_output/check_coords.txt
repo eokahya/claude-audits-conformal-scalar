@@ -1,0 +1,11 @@
+H = 13/10, p = -37/100, q = -113/100, working precision 40 digits
+D=4  derived Table VII                        rel. residuals at 3 points: 1.1698e-40, 3.0992e-41, 8.6793e-41
+D=4  printed Table VII                        rel. residuals at 3 points: 0.73049, 0.11671, 1.433
+D=4  printed VII, eps1 sign corrected         rel. residuals at 3 points: 1.1698e-40, 3.0992e-41, 8.6793e-41
+D=4  derived Table VIII                       rel. residuals at 3 points: 6.6078e-41, 5.8762e-42, 1.525e-39
+D=4  printed Table VIII                       rel. residuals at 3 points: 6.6078e-41, 5.8762e-42, 1.525e-39
+D=5  derived Table VII                        rel. residuals at 3 points: 7.6585e-40, 6.5574e-41, 2.1832e-40
+D=5  printed Table VII                        rel. residuals at 3 points: 1.6342, 0.74189, 0.5675
+D=5  printed VII, eps1 sign corrected         rel. residuals at 3 points: 7.6585e-40, 6.5574e-41, 2.1832e-40
+D=5  derived Table VIII                       rel. residuals at 3 points: 1.2584e-39, 4.7365e-41, 2.2005e-40
+D=5  printed Table VIII                       rel. residuals at 3 points: 1.2584e-39, 4.7365e-41, 2.2005e-40

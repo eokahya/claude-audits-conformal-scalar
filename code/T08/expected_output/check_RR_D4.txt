@@ -1,0 +1,8 @@
+propagator (42)-(46)
+   y = 0.396825:  <R1 R1'>/F^0 = 6.5685866E-47   largest term = 53549.833   ratio = 1.227E-51
+   y = 0.135204:  <R1 R1'>/F^0 = 4.0900399E-44   largest term = 2565457.4   ratio = 1.594E-50
+   y = 7.43935:  <R1 R1'>/F^0 = 2.4589435E-49   largest term = 18.140983   ratio = 1.355E-50
+control: C tensor x 1.01
+   y = 0.396825:  <R1 R1'>/F^0 = 1768.1660   largest term = 54085.332   ratio = 0.03269
+   y = 0.135204:  <R1 R1'>/F^0 = 97104.385   largest term = 2591112.0   ratio = 0.03748
+   y = 7.43935:  <R1 R1'>/F^0 = -0.40236392   largest term = 18.140983   ratio = 0.02218

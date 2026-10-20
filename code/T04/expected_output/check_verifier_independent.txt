@@ -1,0 +1,48 @@
+V1  (26) -> (66) for ARBITRARY f(y): Faa di Bruno, exact rationals, random spacelike points
+  D=4: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=4: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=4: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=4: every d_m d_n d'_r d'_s [ln a + ln a'] == 0: True
+  D=5: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=5: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=5: every d_m d_n d'_r d'_s [ln a + ln a'] == 0: True
+  D=6: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=6: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=6: every d_m d_n d'_r d'_s [ln a + ln a'] == 0: True
+  D=7: derived (67) == bracket (all f): True;  printed (67) per type A,B,C: True,True,False;  printed-(67) defect == C1c,C3c terms: True;  printed index placement same: True;  (f-vector of C part nonzero: True)
+  D=7: every d_m d_n d'_r d'_s [ln a + ln a'] == 0: True
+
+V2  overall factor via the one-loop fluctuation determinant (N=3, exact):
+  -iM^2 == -4 kappa_t^2 (G o W): True;   == printed -kappa_t^2 (G o W): False;   ratio derived/printed = 4
+
+V3  leading-power test of the printed Table totals, general D (residual = printed total - prediction,
+    in units of H^(2D-4) pi^-D Gamma(D/2-1)^2; 0 = consistent):
+  with the derived C1c, C3c:
+     IX                                : 0
+     X                                 : 0
+     XI                                : 0
+     XV                                : 0
+     XV literal header                 : -(D + 2)*(D + 4)*(3*D - 5)/(128*(D - 3)*(D - 2)*(D + 1))
+     XIX lead                          : 0
+     XIX next (I5 part)                : 0
+     XIX next (I4-subleading part)     : 0
+  with the printed C1c, C3c:
+     IX                                : (D + 2)*(D + 4)*(2*D - 3)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))
+     X                                 : -(D + 2)*(D + 4)*(2*D - 3)/(128*(D - 3)*(D + 1))
+     XI                                : (D - 2)*(D + 2)*(D + 4)*(2*D - 3)/(256*(D - 3)*(D - 1)*(D + 1))
+     XV                                : -(D + 2)*(D + 4)/(256*(D - 2)*(D - 1)*(D + 1))
+     XV literal header                 : -(D + 2)*(D + 4)*(6*D - 13)/(256*(D - 3)*(D - 2)*(D + 1))
+     XIX lead                          : -D*(D + 2)*(D + 4)/(128*(D - 3)*(D - 2)*(D - 1)*(D + 1))
+     XIX next (I5 part)                : (D + 2)*(D + 4)/(512*(D - 3)*(D - 1)*(D + 1))
+     XIX next (I4-subleading part)     : D*(D - 6)*(D - 4)*(D + 2)/(1024*(D - 3)**2*(D - 2)*(D - 1))
+  C1c solved from the Table IX total             : 2*(D - 1)**2/((D - 3)*(D - 2))
+  C3c solved from the Table XIX total (lead) + C1c: -2*(D - 1)/((D - 3)*(D - 2))
+
+V4  normalization chain Tables I-III -> d_i and 9i kappa^2/40 term of (123) (ratio 1 = no extra factor 4):
+  d3 / (kt^2/k^2 * TableI * mult)                      = 1
+  d4 / (kt^2/k^2 * TableII_H2nabla2 * mult)            = 1
+  d2(D=4) / lim (kt^2/k^2 * TableII_H2a2Box * mult)    = 1
+  (9/40) / lim (kt^2/k^2 * TableIII_H3ad0 * mult)      = 1
+  observation (outside T04): (123) has -i kappa^2 a^2 d_i (d_i = + kappa_t^2/kappa^2 x Table totals x mult),
+  i.e. the Table totals enter with -i kappa_t^2 (the sign of (66)), while +9 i kappa^2/40 equals +i kappa_t^2 x Table III;
+  the Table captions say +i kappa_t^2.  Relative sign to be settled by T11/T12.

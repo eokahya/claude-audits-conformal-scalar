@@ -1,0 +1,61 @@
+== (i) A (119) against 16(D-2) x image(k=2) ==
+  A (119) braces:
+     S1 a^2Box^2   printed 16*(D - 2)                       derived 16*(D - 2)                       agree
+     S2 H^2a^2Box  printed -8*(D - 4)*(D - 2)**2            derived -8*(D - 4)*(D - 2)**2            agree
+     S3 H^4a^2     printed -D**2*(D - 2)**2                 derived D**2*(D - 2)**3                  DIFFER
+     S4 H^2Lap     printed 16*D*(D - 2)                     derived 16*D*(D - 2)**2                  DIFFER
+     S5 Ha d0 Box  printed 32*(D - 2)**2                    derived 32*(D - 2)**2                    agree
+     S6 H^3a d0    printed -8*(D - 2)**4                    derived -8*(D - 2)**4                    agree
+
+== (ii) A Tables I-III ==
+  row alpha against the image:
+     S1 a^2Box^2   printed -(D + 2)*(D + 4)/(2*(D - 2)**2*(D + 1)) derived -(D + 2)*(D + 4)/(2*(D - 2)**2*(D + 1)) agree
+     S2 H^2a^2Box  printed (D - 4)*(D + 2)*(D + 4)/(4*(D - 2)*(D + 1)) derived (D - 4)*(D + 2)*(D + 4)/(4*(D - 2)*(D + 1)) agree
+     S3 H^4a^2     printed D**2*(D + 2)*(D + 4)/(32*(D - 2)*(D + 1)) derived -D**2*(D + 2)*(D + 4)/(32*(D + 1)) DIFFER
+     S4 H^2Lap     printed -D*(D + 2)*(D + 4)/(2*(D - 2)*(D + 1)) derived -D*(D + 2)*(D + 4)/(2*(D - 2)*(D + 1)) agree
+     S5 Ha d0 Box  printed -(D + 2)*(D + 4)/((D - 2)*(D + 1)) derived -(D + 2)*(D + 4)/((D - 2)*(D + 1)) agree
+     S6 H^3a d0    printed (D - 2)*(D + 2)*(D + 4)/(4*(D + 1)) derived (D - 2)*(D + 2)*(D + 4)/(4*(D + 1)) agree
+  symmetric-kernel constraints row by row (S5 - 2(D-2)S1, S6 - (D-2)(S2-(D-2)S1)):
+     alpha   0      0
+     beta1   0      0
+     beta2   0      0
+     gamma1  0      0
+     gamma2  0      12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+  transcription test: row sums = printed totals for S1..S6: [True, True, True, True, True, True]
+  totals: S5 total = 0 | S6 total - (D-2)(S2 total - (D-2) S1 total) = 12*(D - 4)*(D + 2)/((D - 2)*(D + 1))
+  finite excess at D = 4 in units i k^2 H^3 a d0 delta/16pi^2: 1/20
+
+== (iii) B (151) against -D/((D-1)(D-2)) x image(k=2) ==
+  B (151) braces:
+     S1 a^2Box^2   printed -D/((D - 2)*(D - 1))             derived -D/((D - 2)*(D - 1))             agree
+     S2 H^2a^2Box  printed D*(D - 4)/(2*(D - 1))            derived D*(D - 4)/(2*(D - 1))            agree
+     S3 H^4a^2     printed 1                                derived -D**3*(D - 2)/(16*(D - 1))       DIFFER
+     S4 H^2Lap     printed D/(D - 1)                        derived -D**2/(D - 1)                    DIFFER
+     S5 Ha d0 Box  printed -2*D/(D - 1)                     derived -2*D/(D - 1)                     agree
+     S6 H^3a d0    printed -D*(D - 2)/(D - 1)               derived D*(D - 2)**2/(2*(D - 1))         DIFFER
+  B Table III alpha (H^4 a^2): printed -D**3*(D - 2)/(16*(D - 1)) derived -D**3*(D - 2)/(16*(D - 1)) agree
+  B Table V alpha (H^2 Lap)  : printed D/(D - 1)                  derived -D**2/(D - 1)              DIFFER
+  B (151) local part symmetric?  S5-2(D-2)S1 = 0 | S6-(D-2)(S2-(D-2)S1) = -D**2*(D - 2)/(2*(D - 1))
+
+== (iii-b) B (158) against 16(D-1) x H^2 image(k=1) (cross part, beta1 example) ==
+  B (158) braces:
+     S1 a^2Box^2   printed 0                                derived 0                                agree
+     S2 H^2a^2Box  printed 16*(D - 1)                       derived 16*(D - 1)                       agree
+     S3 H^4a^2     printed 4*D*(D - 2)*(D - 1)              derived 4*D*(D - 2)*(D - 1)              agree
+     S4 H^2Lap     printed 0                                derived 0                                agree
+     S5 Ha d0 Box  printed 0                                derived 0                                agree
+     S6 H^3a d0    printed 16*(D - 2)*(D - 1)               derived 16*(D - 2)*(D - 1)               agree
+  B (158) local part symmetric?  S5-2(D-2)S1 = 0 | S6-(D-2)(S2-(D-2)S1) = 0
+  conversion factor (158) -> Tables VII-IX units, from Table VII beta1 (S3): -2/(D - 2)  [= -Gamma(D/2-1)/Gamma(D/2): True ]
+  Table VIII beta1 (H^2 a^2 Box): printed -32/(D - 2)  from (158): -32*(D - 1)/(D - 2) -> DIFFER
+  beta1 H^3 a d0 entry implied by (158) (no column in Tables VII-IX): -32*(D - 1)
+
+== (iv) B tables: S6 totals required by the symmetric-kernel constraint (tables print no S6 column) ==
+  kinetic  S5 total - 2(D-2) S1 total = 0 ;  required S6 total = (D**5 - 3*D**4 - 14*D**3 + 82*D**2 - 60*D + 24)/(4*(D - 1)**2)  (at D = 4: 38/3)
+           caveat: H^2 a^2 Box column, sum of printed rows = (D**5 - 3*D**4 - 14*D**3 + 82*D**2 - 60*D + 24)/(4*(D - 2)*(D - 1)**2), printed total = (D**5 - 3*D**4 - 14*D**3 + 82*D**2 - 60*D + 24)/(4*(D - 2)*(D - 1)**2)  (equal)
+  cross    S5 total - 2(D-2) S1 total = 0 ;  required S6 total = 2*(D**3 - 4*D**2 - 20*D + 76)  (at D = 4: -8)
+           caveat: H^2 a^2 Box column, sum of printed rows = -2*(D**3 - 4*D**2 - 24*D + 84)/(D - 2), printed total = 2*(D**3 - 4*D**2 - 24*D + 84)/(D - 2)  (total = -(row sum))
+
+== (v) residue at D = 4 of d2 - (D-2) d1 (units H^(D-4)/(4pi)^(D/2)/(D-4)) ==
+  C (35), (36):  res d1 = -1/3, res d2 = -70/9, res[d2 - (D-2) d1] = -64/9  -> required res d6 = -128/9
+  B (166), (167): res d1 = -1/36, res d2 = -247/36, res[d2 - (D-2) d1] = -245/36  -> required res d6 = -245/18

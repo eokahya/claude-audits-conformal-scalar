@@ -1,0 +1,55 @@
+K2c. The ln(aa') mechanism
+
+A. Limits (100) and the expansion of a pole times (aa')^{(4-D)/2}
+   lim (D-4) A0 = H**2/(4*pi**2),  lim (D-4) A1 = H**2/(4*pi**2)
+  [ok]   GMPW (100): both limits equal H^2/(4 pi^2)
+   A0 [(aa')^{(4-D)/2} - 1] -> -H**2*log(P)/(8*pi**2)
+  [ok]   A0 [(aa')^{(4-D)/2} - 1] -> -(H^2/(8 pi^2)) ln(aa')
+   A1 [(aa')^{(4-D)/2} - 1] -> -H**2*log(P)/(8*pi**2)
+  [ok]   A1 [(aa')^{(4-D)/2} - 1] -> -(H^2/(8 pi^2)) ln(aa')
+
+B. The ln(aa') coefficients of (115) from the poles of (99)
+   d^2 d'^2[ln(aa') i delta/(aa')]:  1/(96*pi**2)        (115): +1/(96 pi^2)
+   H^2 d.d'[ln(aa') i delta]:          19/(96*pi**2)     (115): +19/(96 pi^2)
+   H^2 grad.grad'[ln(aa') i delta]:    -5/(16*pi**2) = -1/(8*pi**2) (A0) + -3/(16*pi**2) (A1)     (115): -5/(16 pi^2)
+   H^4 a^2 i delta:                    0  (no pole in delta)      (115): none
+  [ok]   alpha structure: 1/(96 pi^2)
+  [ok]   beta structure: 19/(96 pi^2)
+  [ok]   gamma structure: -5/(16 pi^2) = -2/(16 pi^2) [A0] - 3/(16 pi^2) [A1]
+   Rule: every local ln(aa') coefficient of (115) is exactly -(1/2) x (pole residue of the same structure).
+
+C. The A0 part is the coincident A-propagator of GMPW (31): -k_D[pi cot(pi D/2) - 2 ln a] vs -A0 a^{4-D}
+   difference at D -> 4: 0
+  [ok]   -A0 a^{4-D} reproduces the coincident propagator including its 2 k ln a (difference O(D-4))
+
+D. The audit primitive renormalized with GMPW's counterterm Lagrangian (105), exactly in D
+   primitive i kappa^2 sum d_j S_j  +  (-i alpha V[J1] - i beta V[P2] + i gamma S4 - i delta S3):
+   remainder per structure S1..S6 = [0, 0, 0, 0, 0, 0]
+  [ok]   exact cancellation in D: no pole, no a-power, hence no ln(aa') is generated
+   With the T27 residues (-1/3, 23/3, 0, -38/3) the poles are alpha = -1/3, beta = 19/3, gamma = 10, delta = 0
+   (units kappa^2 K/(D-4)), i.e. exactly GMPW (111)-(114) (see check_K2b).
+   finite family: -i alpha_f V[J1] - i beta_f V[P2] + i gamma_f S4 - i delta_f S3 = i kappa^2 [Dc1 V[P1] + Dc2 V[P2] + Dc3 S3 + Dc4 S4]
+     with (D = 4)  kappa^2 Dc1 = -alpha_f,  kappa^2 Dc2 = 6 alpha_f - beta_f,  kappa^2 Dc3 = -delta_f,  kappa^2 Dc4 = gamma_f - 8 alpha_f   (check_K2a part E at D = 4)
+
+E. GMPW primitive (99) renormalized with either counterterm Lagrangian
+  [ok]   the audit counterterm vertices that cancel GMPW's poles are the same operator as GMPW's (107)-(110), exactly in D
+   X0  d^2 d'^2[. i delta/(aa')]    remainder = kappa2/(96*pi**2) x ln(aa')    (115): kappa2/(96*pi**2)
+  [ok]   X0: remainder equals the (115) coefficient for either counterterm Lagrangian
+   X1  H^2 d.d'[. i delta]          remainder = 19*kappa2/(96*pi**2) x ln(aa')    (115): 19*kappa2/(96*pi**2)
+  [ok]   X1: remainder equals the (115) coefficient for either counterterm Lagrangian
+   X2  H^2 grad.grad'[. i delta]    remainder = -5*kappa2/(16*pi**2) x ln(aa')    (115): -5*kappa2/(16*pi**2)
+  [ok]   X2: remainder equals the (115) coefficient for either counterterm Lagrangian
+   => the counterterm Lagrangian is not the source of the local ln(aa') terms; their source is the factor
+      (aa')^{(4-D)/2} that GMPW keep on the poles of the primitive (99).
+
+F. Covariant scale: mu^{D-4} (aa')^{(4-D)/2} = (mu^2/aa')^{(D-4)/2}; with mu^2 = mu_hat^2 aa' it is constant
+  [ok]   (mu^2/aa')^{(D-4)/2} -> mu_hat^{D-4} for mu^2 = mu_hat^2 aa'
+   then the pole terms are of exact counterterm form (no ln(aa') remainder) and the nonlocal logs read
+   ln(mu_hat^2 aa' Dx^2) = ln(y) + const, i.e. the de Sitter (y-calculus) representation used by the audit.
+
+G. Notation (no effect): in (111)-(114) the finite constants are added to coefficients of order kappa^2;
+   in (115) they appear as kappa^2 alpha_fin, kappa^2 beta_fin, kappa^2 gamma_fin, kappa^2 delta_fin.
+   So alpha_fin(115) = alpha_fin(111)/kappa^2 etc.  We use the (115) normalization below:
+   bare delta = kappa^2 [1/(24 pi^2) + delta_fin(115)].
+
+K2c: ALL CHECKS PASSED

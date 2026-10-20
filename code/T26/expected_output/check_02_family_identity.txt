@@ -1,0 +1,43 @@
+== exact family test: cN sum_X X f_X(D=4) + Table II  vs  sum of rows (x = y/4) ==
+-- derived Table X (V0, cN = +1) --
+   family (aa')                Lap^2 : pass
+   family (aa')(a^2+a'^2)      Lap^1 : pass
+   family (aa')^2              Lap^1 : pass
+   family (aa')^2(a^2+a'^2)    Lap^0 : pass
+   family (aa')^3              Lap^0 : pass
+   all families pass: True
+-- printed Table X of Paper B (cN = +1) --
+   family (aa')                Lap^2 : FAIL, residual = 32/y
+   family (aa')(a^2+a'^2)      Lap^1 : FAIL, residual = -200/y
+   family (aa')^2              Lap^1 : FAIL, residual = -40*(-log(y) + 2*log(2))/(3*y)
+   family (aa')^2(a^2+a'^2)    Lap^0 : FAIL, residual = 64*(19*y + 30)/y**3
+   family (aa')^3              Lap^0 : FAIL, residual = 8*(-120*y**3*log(y) + 119*y**3 + 240*y**3*log(2) + 440*y**2 + 976*y - 768)/y**4
+   all families pass: False
+-- C Table III (row 1 = 0) (cN = +1) --
+   family (aa')                Lap^2 : FAIL, residual = 32/y
+   family (aa')(a^2+a'^2)      Lap^1 : FAIL, residual = -200/y
+   family (aa')^2              Lap^1 : FAIL, residual = -40*(-log(y) + 2*log(2))/(3*y)
+   family (aa')^2(a^2+a'^2)    Lap^0 : FAIL, residual = 64*(19*y + 30)/y**3
+   family (aa')^3              Lap^0 : FAIL, residual = 8*(-128*y**2*log(y) + 131*y**2 + 256*y**2*log(2) + 488*y + 1104)/y**3
+   all families pass: False
+-- printed Table X of Paper B tested with cN = -1 --
+   family (aa')                Lap^2 : pass
+   family (aa')(a^2+a'^2)      Lap^1 : FAIL, residual = 24*(29*y - 16)/y**2
+   family (aa')^2              Lap^1 : FAIL, residual = -8*(-5*y*log(y) - 432*y + 10*y*log(2) + 304)/(3*y**2)
+   family (aa')^2(a^2+a'^2)    Lap^0 : FAIL, residual = -128*(29*y**2 - 33*y + 48)/y**4
+   family (aa')^3              Lap^0 : FAIL, residual = 8*(-120*y**3*log(y) - 67*y**3 + 240*y**3*log(2) + 1408*y**2 - 368*y - 768)/y**4
+   all families pass: False
+-- derived V1 (cN = -1) --
+   family (aa')                Lap^2 : pass
+   family (aa')(a^2+a'^2)      Lap^1 : pass
+   family (aa')^2              Lap^1 : pass
+   family (aa')^2(a^2+a'^2)    Lap^0 : pass
+   family (aa')^3              Lap^0 : pass
+   all families pass: True
+-- derived V7 (delta, zeta with cN = -1) --
+   family (aa')                Lap^2 : pass
+   family (aa')(a^2+a'^2)      Lap^1 : pass
+   family (aa')^2              Lap^1 : pass
+   family (aa')^2(a^2+a'^2)    Lap^0 : pass
+   family (aa')^3              Lap^0 : pass
+   all families pass: True

@@ -1,0 +1,16 @@
+== Direct D = 4 bracket of (66) at exact spacelike points (units N = H^2/16pi^2) ==
+  point 0: y = 1276/375 ;  Br(corrected C) = 0 ;  F part = 1.12068046772 ;  ln part = -1.12068046772 ;  Br(printed (67)) = 5.55420854500
+  point 1: y = 31/100 ;  Br(corrected C) = 0 ;  F part = 2500.08391796 ;  ln part = -2500.08391796 ;  Br(printed (67)) = 760156.373481
+  point 2: y = 1364/525 ;  Br(corrected C) = 0 ;  F part = 1.49501330595 ;  ln part = -1.49501330595 ;  Br(printed (67)) = 6.79193981956
+  point 3: y = 2960/2079 ;  Br(corrected C) = 0 ;  F part = 10462.7887834 ;  ln part = -10462.7887834 ;  Br(printed (67)) = 35403.7830583
+  point 4: y = 75199/3240 ;  Br(corrected C) = 0 ;  F part = 14.7803921840 ;  ln part = -14.7803921840 ;  Br(printed (67)) = 29.7188198317
+== Symbolic: Br(corrected C) as a rational function of (eta, eta', r) ==
+  numerator after cancel: 0
+  F part alone (factored): 128*N*(r**2 + 3*s**2 - 6*s*sp + 3*sp**2)/((r - s + sp)**3*(r + s - sp)**3)
+== (5) contraction of the tensor factors (44)-(46), independent of (60)/(67) ==
+  D = 4: P_A - (60)_A = 0;  P_B - (60)_B = 0;  P_C - (60)_C = 0
+          P_A = -4*(k2**2 - 2*k2*p0**2 - 2*k2*q0**2 + 3*p0**2*q0**2);  P_B = 4*k2*p0*q0;  P_C = (-k2 + 3*p0**2)*(-k2 + 3*q0**2)
+  D = 5: P_A - (60)_A = 0;  P_B - (60)_B = 0;  P_C - (60)_C = 0
+          P_A = -3*k2**2 + 6*k2*p0**2 + 6*k2*q0**2 - 8*p0**2*q0**2;  P_B = 4*k2*p0*q0;  P_C = (-k2 + 4*p0**2)*(-k2 + 4*q0**2)/3
+  D = 4, point 0: Br from the contracted tensor factors = 0
+  D = 4, point 1: Br from the contracted tensor factors = 0

@@ -1,0 +1,15 @@
+== (1)-(2) one-loop kernel from the Hessian versus the diagram definitions (13), (14) ==
+  -iM^2 (Hessian) - [-iM^2_3pt - iM^2_4pt] (diagrams) == 0 : True
+  sample entry (0,1): Hessian = -5204495*g**2/32446232 + 3249*lambda/416
+                      diagrams = -5204495*g**2/32446232 + 3249*lambda/416
+  O(g^2) part equal: True ; O(lambda) part equal: True
+  opposite sign convention would require Hessian = -diagrams: False
+  [0.6 s]
+== (3) frame map: phi = Lambda phi~ ==
+  M~^2(x_i;x_j) == Lambda_i Lambda_j M^2(x_i;x_j)   (same cell volume eps in both frames): True
+  same relation if the phi~-frame kernel is divided by site weights w_i w_j (wrong measure): False
+  [1.1 s]
+== (4) effective equation from Gamma = S_0 - (eps^2/2) phi.M^2.phi ==
+  eps^{-1} dGamma/dphi_i == eps^{-1} dS_0/dphi_i - eps sum_j M^2_ij phi_j : True
+  -iM^2 == delta^2(i Gamma_1)/delta phi delta phi for this Gamma: True
+total runtime 1.1 s

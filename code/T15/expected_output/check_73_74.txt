@@ -1,0 +1,28 @@
+== D = 3 ==
+  (73) generic f                      : True
+  (74) generic f                      : True
+  control: (74) with +Lap I/(2H)       : False   (must be False)
+  G = (aa')^(D/2-1) F is flat         : True
+  X = (aa')^n[-H^2aa' Lap F + Lap^2 I[F]/2] (40-digit point): True   X = -1.47118512408755
+  Y = -X                               : True
+== D = 4 ==
+  (73) generic f                      : True
+  (74) generic f                      : True
+  control: (74) with +Lap I/(2H)       : False   (must be False)
+  G = (aa')^(D/2-1) F is flat         : True
+  X = (aa')^n[-H^2aa' Lap F + Lap^2 I[F]/2] (40-digit point): True   X = -0.269037331922066
+  Y = -X                               : True
+== D = 5 ==
+  (73) generic f                      : True
+  (74) generic f                      : True
+  control: (74) with +Lap I/(2H)       : False   (must be False)
+  G = (aa')^(D/2-1) F is flat         : True
+  X = (aa')^n[-H^2aa' Lap F + Lap^2 I[F]/2] (40-digit point): True   X = -0.0365255863632944
+  Y = -X                               : True
+== D = 6 ==
+  (73) generic f                      : True
+  (74) generic f                      : True
+  control: (74) with +Lap I/(2H)       : False   (must be False)
+  G = (aa')^(D/2-1) F is flat         : True
+  X = (aa')^n[-H^2aa' Lap F + Lap^2 I[F]/2] (40-digit point): True   X = -0.00381271689789468
+  Y = -X                               : True

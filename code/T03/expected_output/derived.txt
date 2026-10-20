@@ -1,0 +1,92 @@
+== sequential pass: ledger status of the T03 inputs ==
+   T01-1    : A (12) is labelled R~ but is the sqrt(-g~)R~ bracket; T03 uses (15), which T01 confirms -> no change
+   T01-2a   : A (2)/B (1) curvature term: not a T03 input -> no change
+   T01-2b   : B (1) index: not a T03 input -> no change
+   T01-2c   : frame: A computes the rescaled-frame kernel M~^2 of phi~; M^2_phys = (aa')^{D/2-1} M~^2 -> reading of the result only
+   T02-1    : B (29) background: Paper B only -> no change
+   T02-2    : i Delta_cf in (49)-(50) means F(y); its two derivatives vanish at coincidence under either reading -> no change (seq_check.py (B))
+   T02-3    : A (20) = B (18) is the nu-trace of <h h>; (19) uses exactly that trace -> no change (the (20) verdict is inherited, not counted)
+   T02-4    : i Delta_A = A(y) + k ln(aa'); T03 uses (47) with the log kept -> no change
+   T09-1/2  : A (114) = B (147): not used by T03 -> no change
+   T10-1..9 : counterterms: not T03 inputs; T10-6 (vertices added) and T10-2 (P3 = I3) fix only the phrasing of the c3 remark -> no change
+   CORRECTED_INPUTS has the same entries and values as the printed inputs: True -> assemble(CORRECTED_INPUTS) = assemble(printed inputs)
+== step 1: coincidence rules (units H^2 a^2), form alpha*eta_ab + beta*u_a u_b ==
+   lim y_same    : alpha = 2, beta = 0
+   lim y_cross   : alpha = -2, beta = 0
+   lim log_same  : alpha = 0, beta = 1
+   lim log_cross : alpha = 0, beta = 0
+== step 2: coincidence tensors in units of P (compare (55)-(57)) ==
+   S^A/P = {(('eta', 'i', 'j'),): (D - 1)/D, (('u', 'i'), ('u', 'j')): 1}
+   X^A/P = {(('eta', 'i', 'j'),): -(D - 1)/D}
+   S^A == printed (55): True
+   S^A+X^A (units K H^2 a^2) = {(('u', 'i'), ('u', 'j')): gamma(D - 1)/gamma(D/2)}
+   S^B/P = {(('eta', 'i', 'j'),): -1/D}
+   X^B/P = {(('eta', 'i', 'j'),): 1/D}
+   S^B == printed (56): True
+   S^B+X^B (units K H^2 a^2) = {}
+   S^C/P = {(('eta', 'i', 'j'),): 2/(D*(D - 2))}
+   X^C/P = {(('eta', 'i', 'j'),): -2/(D*(D - 2))}
+   S^C == printed (57): True
+   S^C+X^C (units K H^2 a^2) = {}
+== (52)-(54) and the other contractions ==
+   [^(i n) T^A_(j n)] = {(('eta', 'i', 'j'),): (D**2 - 3*D - 2)/(D - 3), (('u', 'i'), ('u', 'j')): (D**2 - 3*D - 2)/(D - 3)}   == printed: True
+   [^(i n) T^B_(j n)] = {(('u', 'i'), ('u', 'j')): 2 - D, (('eta', 'i', 'j'),): 1}   == printed: True
+   [^(i n) T^C_(j n)] = {(('u', 'i'), ('u', 'j')): -2*(D - 4)/(D - 3), (('eta', 'i', 'j'),): 2/((D - 3)*(D - 2))}   == printed: True
+   I=A: trace [^mn T_mn] = (D - 1)*(D**2 - 3*D - 2)/(D - 3);  single [^ij T^a_a] = {(('eta', 'i', 'j'),): -4/(D - 3), (('u', 'i'), ('u', 'j')): -4/(D - 3)};  double = -4*(D - 1)/(D - 3)
+   I=B: trace [^mn T_mn] = 2*(D - 1);  single [^ij T^a_a] = {};  double = 0
+   I=C: trace [^mn T_mn] = 2*(D**2 - 5*D + 8)/((D - 3)*(D - 2));  single [^ij T^a_a] = {(('u', 'i'), ('u', 'j')): 4/(D - 3), (('eta', 'i', 'j'),): 4/((D - 3)*(D - 2))};  double = 8/((D - 3)*(D - 2))
+== (19), (21): prefactors and relative coefficients ==
+   (19) prefactor, kappa^2 units  : (D - 2)/(2*(D - 1))   printed: (D - 2)/(2*D - 2)   equal: True
+   (19) prefactor, kappa~^2 units : 32*(D - 1)/(D - 2)   printed: (32*D - 32)/(D - 2)   equal: True
+   (21) prefactor                 : 32*(D - 1)/(D - 2)   printed: (32*D - 32)/(D - 2)   equal: True
+   (21) relative coefficients     : [1, -1/2, -1/2, -3/8, -1/2, 1/2, 1/4, 1/8, 1/4, -1/4]
+        printed                   : [1, -1/2, -1/2, -3/8, -1/2, 1/2, 1/4, 1/8, 1/4, -1/4]   equal: True
+   leg placement from (15)        : ['same', 'same', 'same', 'cross', 'cross', 'cross', 'cross', 'cross', 'same', 'same']
+   printed (21) placement (literal primes): ['cross', 'cross', 'cross', 'cross', 'cross', 'cross', 'cross', 'cross', 'cross', 'cross']
+== the ten terms, exact in D (units of P), and at D = 4 (units H^4 a^2/16 pi^2) ==
+   term  1 [same ]: (D**4 - 6*D**3 + 9*D**2 + 4*D - 16)/(D - 2)**2    D=4: 8
+   term  2 [same ]: (D**6 - 10*D**5 + 35*D**4 - 44*D**3 - 10*D**2 + 52*D - 8)/((D - 3)*(D - 2)**2)    D=4: 20
+   term  3 [same ]: -4*(D**2 - 3*D + 4)/(D - 2)**2    D=4: -16
+   term  4 [cross]: -D*(D**4 - 6*D**3 + 9*D**2 + 4*D - 16)/(D - 2)**2    D=4: -32
+   term  5 [cross]: 4*(D**2 - 3*D + 4)/(D - 2)**2    D=4: 16
+   term  6 [cross]: -(D**4 - 6*D**3 + 9*D**2 + 4*D - 16)/(D - 2)**2    D=4: -8
+   term  7 [cross]: -(D**4 - 6*D**3 + 9*D**2 + 4*D - 16)/(D - 2)**2    D=4: -8
+   term  8 [cross]: 4*D*(D**2 - 3*D + 4)/(D - 2)**2    D=4: 64
+   term  9 [same ]: -4*(D**4 - 7*D**3 + 18*D**2 - 20*D + 4)/((D - 3)*(D - 2)**2)    D=4: -40
+   term 10 [same ]: -4*(D**2 - 3*D + 4)/(D - 2)**2    D=4: -16
+   printed (59) values: [8, 20, -16, -32, 16, -8, -8, 64, -40, -16]   equal: True
+   (58): term 1 == printed (58): True   D=4: 8 printed 8
+== (59) ==
+   bracket sum (units H^4 a^2/16pi^2): 6    printed sum: 6
+   prefactor of the bracket: kappa^2 * 1/3  = kappa~^2 * 48   (printed: kappa~^2 * 1/3)
+   final: -iM^2_4pt =  2 * i kappa^2 H^4 a^2/(16 pi^2) delta^4    printed: 2
+   printed prefactor (kappa~^2/3) x printed bracket = kappa~^2 * 2 = kappa^2 * 1/72  (inconsistent with the printed final 2 kappa^2)
+== general D ==
+   (21) bracket Sigma(D), units of P : -D*(D - 1)*(D**2 - 9*D + 16)/(8*(D - 2))
+   -iM^2_4pt = [ -D*(D**2 - 9*D + 16)/16 ] * Gamma(D-1)/Gamma(D/2) * i kappa^2 H^D a^2/(4pi)^{D/2} delta^D
+   rational factor equals -D(D^2-9D+16)/16: True
+   in kappa~^2 units: [ -4*D*(D - 1)**2*(D**2 - 9*D + 16)/(D - 2)**2 ] * kappa~^2 P
+   expansion about D = 4: (3 - EulerGamma)*(D - 4) + 2
+   pole at D = 4: False
+   dS-invariant part only (k ln(aa') dropped): D=4 value -2 ; ln(aa') part: 4  (units i kappa^2 H^4a^2/16pi^2 delta^4)
+== readings of the primes in (21) ==
+   placement of (15) [same leg unprimed]   : values [8, 20, -16, -32, 16, -8, -8, 64, -40, -16], bracket 6, -iM^2 = 2 i kappa^2 H^4a^2/16pi^2 delta^4
+   literal primes of (21)                  : values [-8, -32, 16, -32, 16, -8, -8, 64, 64, 16], bracket 18, -iM^2 = 6 i kappa^2 H^4a^2/16pi^2 delta^4
+   all one-per-leg (all primed)            : values [-8, -32, 16, -32, 16, -8, -8, 64, 64, 16], bracket 18, -iM^2 = 6 i kappa^2 H^4a^2/16pi^2 delta^4
+   all on one leg (all unprimed)           : values [8, 20, -16, 20, -16, 8, 8, -40, -40, -16], bracket 3/2, -iM^2 = 1/2 i kappa^2 H^4a^2/16pi^2 delta^4
+   placement of (15) reproduces the printed (59) values and final result: True |  literal primes of (21) reproduce the printed (59) values: False
+== sequential pass: corrected outputs for later tasks (corrected_outputs()) ==
+   frame               : rescaled-frame kernel M~^2 of phi~ = a^{D/2-1} phi; M^2_phys = (aa')^{D/2-1} M~^2 (T01-2c)
+   definition_sign     : -iM~^2_4pt = < i delta^2 S_4/delta phi~ delta phi~' >_0 (T01 (4)); no free sign convention
+   coef_general_D      : -D*(D**2 - 9*D + 16)*gamma(D - 1)/(16*gamma(D/2))
+   D4                  : 2
+   series_about_D4     : (3 - EulerGamma)*(D - 4) + 2
+   has_pole            : False
+   structure           : pure S3 = H^4 a^2 delta^D (T10 notation); x<->x' symmetric; satisfies the T10 row test trivially
+   split_D4            : {"k ln(aa')": 4, 'dS-invariant (y/4)^1': -2}
+   physical_frame      : -iM^2_phys,4pt = coef_general_D * i kappa^2 H^D a^D/(4pi)^{D/2} delta^D -> 2 i kappa^2 (H^4/16 pi^2) a^4 delta^4
+   equivalent_mass     : m^2_4pt = -kappa^2 H^4/(8 pi^2) (finite, removable)
+   Delta_c3_removing   : {'vertices added (T10, B, C)': -1/(8*pi**2), 'subtracted, A (128)-(129)': 1/(8*pi**2)}
+   eq59_prefactor      : i kappa^2/3 = 48 i kappa~^2 (printed i kappa~^2/3 is a typo, T03-5)
+   frame_split_T03_6   : A (59) + KW07's physical-frame MMC 4-point is NOT the full 4-point; use A (59) + the rescaled kinetic 4-point from B (14)
+                         ln a term (x i kappa^2 K H^2 a^2 ln a delta^D): D**2*(D - 2)*(D - 1)*gamma(D - 1)/(8*gamma(D/2)) -> D=4: 24 (K H^2 a^2 = H^4 a^2/16 pi^2 at D=4)

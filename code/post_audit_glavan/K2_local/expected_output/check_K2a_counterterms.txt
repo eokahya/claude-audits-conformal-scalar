@@ -1,0 +1,54 @@
+K2a. Counterterm Lagrangians of GMPW (105) and of the audit, exactly in D
+
+A. GMPW (103): a^{D/2+1} (Box - xi R)(a^{1-D/2} F) = d^2 F, exactly in D
+  [ok]   conformal identity (103) holds exactly in D
+
+B. Powers of a in GMPW (105) evaluated on de Sitter (relative to (106))
+   alpha: [..]^2 sqrt(-g)              vs (d^2 phi~)^2 / a^2      extra power of a: 0
+  [ok]   no a^{D-4}-type factor in the alpha term
+   beta : [..] phi R sqrt(-g)          vs H^2 phi~ d^2 phi~       extra power of a: 0
+  [ok]   no a^{D-4}-type factor in the beta term
+   gamma: d_i phi d_j phi g^ij R sqrt(-g) vs H^2 (d_i phi~)^2     extra power of a: 0
+  [ok]   no a^{D-4}-type factor in the gamma term
+   delta: phi^2 R^2 sqrt(-g)            vs H^4 a^2 phi~^2         extra power of a: 0
+  [ok]   no a^{D-4}-type factor in the delta term
+   R/(D(D-1)) = H^2 and R^2/(D^2(D-1)^2) = H^4 exactly, so (106) holds exactly in D.
+
+C. Vertices (107)-(110) and the T10 decomposition of V[J1] = d^2 a^-2 d^2 (exact in D)
+   V[J1] = (1) S1 + (-(D - 2)**2) S2 + (D*(D - 2)) S4 + (2*(D - 2)) S5 + (-(D - 2)**2*(D - 1)) S6
+  [ok]   V[J1] equals T10: S1 + 2(D-2)S5 - (D-2)^2 S2 + D(D-2)S4 - (D-1)(D-2)^2 S6
+  [ok]   GMPW (108): -beta H^2 d^2 = -beta V[P2], V[P2] = S2 + (D-2) S6
+   (109): +gamma H^2 Lap = +gamma S4;  (110): -delta H^4 a^2 = -delta S3   (no factor of a^{D-4})
+
+D. Audit vertices (T10) in the same basis, exactly in D
+   V[P1] = (1) S1 + (D - 2) S2 + (2*(D - 2)) S5
+  [ok]   V[P1] = S1 + (D-2) S2 + 2(D-2) S5  (= B (132), T10 (A.94'))
+  [ok]   V[I1] = T10 (eq:T10-img)
+  [ok]   V[I2] = S2 + (D-2) S6 + D(D-2)/4 S3  (T10 (eq:T10-img1))
+  [ok]   V[J1] = V[P1] - (D-1)(D-2) V[P2] + D(D-2) S4 exactly in D (P1 = J1 + (D-1)(D-2)P2 - D(D-2)P4 + t.d.)
+  [ok]   V[I1] lies in span{V[J1], V[P2], S3, S4} with D-dependent constant coefficients
+   V[I1] = V[J1] + (D*(D - 2)/2) V[P2] + (D**2*(D - 2)**2/16) S3 + (0) S4
+  [ok]     coefficients are 2 xi R/H^2 and (xi R/H^2)^2 (I1 - J1 = (2xiR/H^2) P2 + (xiR/H^2)^2 P3 + t.d.)
+
+E. Dictionary GMPW (alpha, beta, gamma, delta) <-> audit printed basis (c1..c4), exactly in D
+  [ok]   the two vertex families coincide for a unique (c1..c4) given (alpha..delta)
+   kappa^2 c1 = -alpha
+   kappa^2 c2 = D**2*alpha - 3*D*alpha + 2*alpha - beta
+   kappa^2 c3 = -delta
+   kappa^2 c4 = -D**2*alpha + 2*D*alpha + gamma
+  [ok]   kappa^2 c1 = -alpha
+  [ok]   kappa^2 [c2 + (D-1)(D-2) c1] = -beta
+  [ok]   kappa^2 c3 = -delta  (P3 is untouched by the basis change; c3 and delta are the same bare parameter)
+  [ok]   kappa^2 [c4 - D(D-2) c1] = gamma
+   => GMPW (105) and the audit counterterms span the same four-dimensional space of local actions
+      for phi~, exactly in D, and neither carries a factor a^{D-4} or (aa')^{(D-4)/2}.
+
+F. Illustration only: an a^{D-4} would appear if phi = phi~/a (the D = 4 relation) were used in D dims
+  [ok]   (Box - xi R)(phi~/a) = a^-3 [d^2 phi~ + X] with X = O(D-4)
+   X = -(D - 4)*(D*f(eta) - 4*eta*Derivative(f(eta), eta) - 2*f(eta))/(4*eta**2)
+   wrong form: (1/2) sqrt(-g) [(Box - xi R)(phi~/a)]^2 = (1/2) [a**(D - 4)] a^-2 [d^2 phi~ + X]^2
+  [ok]   the wrong form carries exactly a^{D-4}
+   a pole r/(D-4) times a^{D-4} leaves r [a^{D-4} - 1]/(D-4) -> r ln a  (series: log(A))
+  [ok]   [A^eps - 1]/eps -> ln A
+
+K2a: ALL CHECKS PASSED

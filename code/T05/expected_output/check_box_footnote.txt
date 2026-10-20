@@ -1,0 +1,7 @@
+(62) residual: 0
+Box conformal-weight residual (0 = Box invariant): 0
+n = 3/2:  int_eps^1 r^3 r^(-2n) dr = 1 - eps
+n = 2:  int_eps^1 r^3 r^(-2n) dr = -log(eps)
+n = 5/2:  int_eps^1 r^3 r^(-2n) dr = (1 - eps)/eps
+D dims, y^(-D/2): -log(eps)
+PASS

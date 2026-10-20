@@ -1,0 +1,15 @@
+Wick routine: <p0 p1 p2 p2> = g01*g22 + 2*g02*g12   correct: True
+
+Variant 1 (ring, N=5): tadpole sum_j W_ij G_jj = 0 for all i : True
+  route 1 (propagator)       : Sigma == -4 kappa_t^2 (G o W)  : True
+  route 2 (Gateaux, 1PI)     : Sigma == -4 kappa_t^2 (G o W)  : True
+  printed normalization      : Sigma == -kappa_t^2 (G o W)    : False
+  Sigma_01 / printed_01 = 4
+
+Variant 2 (generic, N=3):
+  3-point class: Sigma_3pt == -4 kappa_t^2 (G o W)              : True
+  tadpole class: Sigma_tad == -2 kappa_t^2 delta_ab sum_j W_aj G_jj: True
+  total = 3-point + tadpole                                    : True
+  route 2 Hessian == 3-point + tadpole                          : True
+
+Conclusion: overall factor of the 3-point loop = i^2 (2 c3)^2 = -4 kappa_t^2; printed (26) has 1/4 of it.

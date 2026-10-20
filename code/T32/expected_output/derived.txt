@@ -1,0 +1,32 @@
+Default inputs: printed Totals, weights (1, 1, 1/12), printed operator c = 3, printed rules (28),(31),
+sign s = +1 (implied by (27), the captions of Tables VIII-X and the SK rule).
+A = -1201/40   B = 42827/240   B - A = 50033/240
+u~ ~ (1/sqrt(2k)) {1 + (kappa^2 H^2/pi^2) [ (-1201/2560) a ln a + (50033/15360) a ]}
+   b1 = -1201/2560 = -3603/(2^9*15)? True
+   b2 = 50033/15360 = 50033/(2^10*15)? True
+u_CC ~ (1/sqrt(2k)) {1/a + G H^2 [ (-1201/(160*pi)) ln a - (-50033/(960*pi)) - (1/pi) (Dc4-3/4) ln(a)/a ]}
+
+exact particular solution, printed operator c=3:
+   u~ ~ (1/sqrt(2k)) {1 + (kappa^2 H^2/pi^2) [ (-1201/2560) a ln a + (103669/30720) a ]}
+   u_CC ~ (1/sqrt(2k)) {1/a + G H^2 [ (-1201/(160*pi)) ln a - (-103669/(1920*pi)) - (1/pi) (Dc4-3/4) ln(a)/a ]}
+exact particular solution, derived operator c=1:
+   u~ ~ (1/sqrt(2k)) {1 + (kappa^2 H^2/pi^2) [ (-1201/1280) a ln a + (13409/1920) a ]}
+   u_CC ~ (1/sqrt(2k)) {1/a + G H^2 [ (-1201/(80*pi)) ln a - (-13409/(120*pi)) - (3/pi) (Dc4-3/4) ln(a)/a ]}
+
+SEQUENTIAL PASS: corrected inputs (corrected_inputs.py)
+decomposition of the (56) bracket, kappa^2 u~1 = s (kappa^2 H^2/pi^2)[b1 a ln a + b2 a] u~0:
+   printed (56) = Erratum (6)                 s = -1   b1 =     -1201/2560   b2 =      50033/15360
+   step from printed inputs (paper rules)     s = +1   b1 =     -1201/2560   b2 =      50033/15360
+   + T31 step Totals (T31-2..T31-6 new parts) s = +1   b1 =        -1/2560   b2 =        1731/5120
+   + T29 operator and rules (c=1)             s = +1   b1 =        -1/1280   b2 =          433/640
+   + corrected input tables: fully corrected  s = +1   b1 =              0   b2 =                0
+   regulated_constant: {'kinetic': 0, 'cross': -5/3, 'A': 1/3, 'four_point': 2, 'total': 2/3}
+   S_tot(c3): 16*pi**2*c_3 + 2/3
+   S_tot(Delta c3), T28 bookkeeping: 16*pi**2*Delta_c3 - 2369/60
+   nonlocal a ln a, a coefficients (56'): (0, 0)
+   u~ bracket (44')+(56'): H**2*L_a*c_3*kappa2 + H**2*L_a*kappa2/(24*pi**2) + 1
+   u_CC bracket (58'): 16*pi*G*H**2*L_a*c_3/a + 2*G*H**2*L_a/(3*pi*a) + 1/a
+   ln a coefficient in u~/u~0: H**2*c_3*kappa2 + H**2*kappa2/(24*pi**2)
+   mass shift delta m^2: -H**4*c_3*kappa2 - H**4*kappa2/(24*pi**2)
+   c3 = 0 scheme: ln a coefficient of u~/u~0 (G units): 2*G*H**2/(3*pi)
+   c3 for vanishing mass shift: -1/(24*pi**2)

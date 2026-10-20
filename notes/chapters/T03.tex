@@ -1,0 +1,976 @@
+% ======================================================================
+% T03 -- Paper A: the conformal 4-point contribution, Eqs. (A.17)-(A.21), (A.51)-(A.59)
+% SEQUENTIAL PASS (uses the corrected outputs of T01, T02, T09, T10; ledger entries T01-1 ... T10-9)
+% Paper A = arXiv:1409.7753v2, pp. 3-8 (uses of (59) in (123), (129); remarks in Sec. V, pp. 17-18)
+% Code: code/T03/
+% ======================================================================
+\providecommand{\tthreeP}{\mathcal{P}}
+\providecommand{\tthreeK}{K}
+\providecommand{\tthreekt}{\tilde\kappa}
+\providecommand{\tthreeT}{\mathcal{T}}
+\providecommand{\tthreeS}{\mathcal{S}}
+\providecommand{\tthreeD}{\mathcal{D}}
+\providecommand{\tthreeM}{\mathcal{M}}
+\providecommand{\tthreeh}{\tfrac{H^4a^2}{16\pi^2}}
+\providecommand{\tthreeg}{\mathfrak{g}}
+\providecommand{\tthreeMt}{\tilde M}
+
+\section{T03: Paper A: the conformal 4-point contribution}
+\label{t03:sec}
+
+\begin{discbox}[T03: summary of findings (sequential pass)]
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Ledger.} No ledger entry changes the value of a T03 input (Section~\ref{t03:seq}). Four entries matter only for
+how the inputs or the result are read:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item T01-2c: the result is the rescaled-frame kernel \(\tthreeMt^2_{\rm 4pt}\) of \(\tilde\phi=a^{D/2-1}\varphi\).
+\item T02-2: the meaning of \(i\Delta_{\rm cf}\) in \eqA{49}--\eqA{50} does not matter here, because either reading vanishes at coincidence.
+\item T02-3: the verdict on \eqA{20} is inherited and not counted again.
+\item T10-6: it changes only the sign of the \(\Delta c_3\) that removes the result.
+\end{itemize}
+\item \textbf{Result} (re-derived; unchanged from the first draft):
+\(-i\tthreeMt^2_{\rm 4pt}=2i\kappa^2\,\tthreeh\,\delta^4(x-x')\). In general \(D\) it is
+\(-\tfrac{D(D^2-9D+16)}{16}\tfrac{\Gamma(D-1)}{\Gamma(D/2)}\tfrac{H^Da^2}{(4\pi)^{D/2}}\,i\kappa^2\delta^D(x-x')\).
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item It is finite and contains no \(\ln a\).
+\item It is a pure \(H^4a^2\delta^D\) term, the \(c_3\) structure, and is de~Sitter invariant in the physical frame.
+\item By origin, \(k\ln(aa')\) contributes \(+4\) and the de~Sitter-invariant part \(-2\).
+\end{itemize}
+\item \textbf{Confirmed:}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \eqA{17} and \eqA{19};
+\item \eqA{20}, as a trace;
+\item the prefactor and the ten coefficients of \eqA{21};
+\item \eqA{52}--\eqA{57} and the value in \eqA{58};
+\item in \eqA{59}: the ten values, the bracket sum \(6\), the final result, finiteness and the \(c_3\) form.
+\end{itemize}
+\item \textbf{New errors} (ledger labels T03-1 to T03-6). None changes a printed result.
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item T03-1: \eqA{18}, index typo.
+\item T03-2: \eqA{21}, the derivative placement. Five same-leg terms are printed with a primed derivative, and term~6
+has the index structure of term~7. Read literally, \eqA{21} gives \(6i\kappa^2\tthreeh\delta^4\), not \(2i\kappa^2\tthreeh\delta^4\).
+\item T03-3: \eqA{51}, \(\delta^D\) dropped.
+\item T03-4: \eqA{58}, \(i\) missing.
+\item T03-5: \eqA{59}, the prefactor \(i\tthreekt^2/3\) must be \(i\kappa^2/3\).
+\item T03-6 (new in this pass): \PA{}, Sec.~V, states that ``adding'' the \KW{} minimal-coupling 4-point result and \eqA{59} suffices.
+This is wrong, because the split into kinetic and conformal parts depends on the frame. The two conformal 4-point kernels
+differ by a term that contains \(24i\kappa^2\tthreeh\ln a\,\delta^4\) (Section~\ref{t03:frame}). The remark has no
+numerical consequence: \PA{} adds nothing, and \PB{} builds its kinetic 4-point from the rescaled vertex \eqB{14}.
+\end{itemize}
+\item \textbf{Re-check in this pass.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item The printed equations were re-read from new renders.
+\item The whole chain was re-derived by hand.
+\item A new script, \texttt{seq\_check.py}, is independent of the other scripts and passes all 33 of its checks. It also contains a
+field-equation check of \eqA{55}--\eqA{57}.
+\item \texttt{derived.py} and the two scripts that depend on it were rerun, one at a time; outputs unchanged.
+\item The reader flags were ruled on (Section~\ref{t03:flags}).
+\end{itemize}
+\end{itemize}
+\end{discbox}
+
+% ----------------------------------------------------------------------
+\subsection{Goal, inputs and scope}
+\label{t03:goal}
+
+\paragraph{Goal.} Derive the seagull (4-point) contribution \(-i\tthreeMt^2_{\rm 4pt}(x;x')\) of the conformal coupling from
+the quartic \(\tilde\phi^2h^2\) part of \eqA{15}. The derivation fixes the placement of the derivatives, the tensor contractions
+and the coincidence limits. It is done in general \(D\), then set to \(D=4\), and compared with \eqA{17}--\eqA{21} and
+\eqA{51}--\eqA{59}. The sequential pass also checks the uses of \eqA{59} in \eqA{123} and \eqA{129}, and \PA's remarks about the
+4-point part in Sec.~V. All printed values were read from page renders of arXiv v2 (200\,dpi, with 300 and 400\,dpi crops). In
+this pass pp.~3, 4, 6, 7, 8 and 17 were re-rendered and re-read, including 400\,dpi crops of \eqA{18} and \eqA{21} and a 300\,dpi
+crop of \eqA{59}.
+
+\paragraph{Inputs (corrected inputs of the sequential pass).}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \tP{} \eqA{14}, read for the rescaled field as fixed by \eqA{16} and T01 (corrected output~4; ledger T01-2c):
+\(-i\tthreeMt^2_{\rm 4pt}(x;x')\equiv\bigl\langle i\,\delta^2S/\delta\tilde\phi(x)\delta\tilde\phi(x')\bigr\rangle_0\).
+\item \tP{} \eqA{15}, quartic part:
+\(\mathcal L_4=-\frac{D-2}{8(D-1)}\kappa^2\tilde\phi^2\sum_{i=1}^{10}c_iQ_i[h]\), with the ten terms of
+Table~\ref{t03:tab-terms}. T01 confirms the prefactor and all ten coefficients. The bracket is the \(\mathcal O(\kappa^2)\) part of
+\(\sqrt{-\tilde g}\tilde R\); the label \(\tilde R\) in \eqA{12} is wrong (ledger T01-1), but \eqA{12} is not a T03 input. By
+\eqA{16} the tildes are dropped; all fields are the rescaled ones.
+\item \tP{} \eqA{19}: \(\tthreekt\equiv\frac{D-2}{8(D-1)}\kappa\), used only as the definition of the symbol (the prefactors of
+\eqA{19} are targets).
+\item \tP{} \eqA{20}: \(i[{}^{\mu\nu}\Delta_{\lambda\nu}](x;x')=\langle h^{\mu\nu}(x)h_{\lambda\nu}(x')\rangle_0\). As printed, it is
+the \(\nu\)-trace of the full two-point function (ledger T02-3), and \eqA{19} uses exactly this trace.
+\eqA{42}: \(i[{}_{\mu\nu}\Delta_{\rho\sigma}]=\sum_{I}[{}_{\mu\nu}T^I_{\rho\sigma}]\,i\Delta_I\).
+\item \tP{} \eqA{4}, \eqA{31}--\eqA{33}, \eqA{38}--\eqA{40}, \eqA{43}--\eqA{50}, confirmed by T02:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \(a=-1/(H\eta)\), \(\hat R=D(D-1)H^2\) (ledger T02-1 fixes the background of \eqB{29} to this value), \(\bar\eta\),
+\(\bar\delta\), \(y\);
+\item the operators \(D_{A,B,C}\), the tensor factors \(T^{A,B,C}\);
+\item \(i\Delta_A=A(y)+k\ln(aa')\), with the \(\ln(aa')\) kept (ledger T02-4), and the series of \(A\), \(i\Delta_B\),
+\(i\Delta_C\).
+\end{itemize}
+The leading term \(i\Delta_{\rm cf}\) of \eqA{49}--\eqA{50} means \(F(y)\) (ledger T02-2); the coincidence limits below do not
+depend on this reading.
+\item \tD{} T02 (corrected output~5): the \(\delta\)-rule
+\(\partial_\mu\partial'_\nu G=\delta^0_\mu\delta^0_\nu\,ia^{2-D}\delta^D(x-x')+\dots\), for each
+\(G\in\{i\Delta_A,i\Delta_B,i\Delta_C\}\).
+\item \tD{} T01 (corrected outputs~1, 5): the Weyl identity
+\begin{equation*}
+\mathcal L_{\rm Mat}(\varphi,g)=\mathcal L_{\rm Mat}(\tilde\phi,\tilde g)
++\partial_\mu\Bigl[\tfrac{D-2}4\tilde\phi^2\sqrt{-\tilde g}\,\tilde g^{\mu\nu}\partial_\nu\ln a\Bigr]
+\end{equation*}
+and the frame map \(M^2_{\rm phys}=(aa')^{D/2-1}\tthreeMt^2\). Both are used only in Section~\ref{t03:frame} and in the
+physical-frame form of the result.
+\item \tD{} T10 (corrected outputs~1--3): counterterm vertices are added. The \(c_3\) vertex is \(ic_3\kappa^2H^4a^2\delta^D\)
+(\(=\)\eqA{96}), and \(P_3=I_3\) is the image of the de~Sitter-invariant \(\frac12H^4\sqrt{-\hat g}\varphi^2\). These are used
+only in the \(c_3\) remark.
+\end{itemize}
+
+\paragraph{Prior work reused \tP.} The dimensional-regularization coincidence rule of the prior audit (Ch.~2, Task~4):
+power-law terms \((y/4)^{p(D)}\) vanish at coincidence by analytic continuation. Also reused are the tensor contractions found
+there for \KW{} (I.37)--(I.39). Both are re-derived here in the form needed (two derivatives) and re-checked by code.
+
+\paragraph{Not used as inputs.} \eqA{17}--\eqA{21} and \eqA{51}--\eqA{59} (the targets). \eqA{123}, \eqA{129} and the text of
+Sec.~V are used only for comparisons and rulings.
+
+\paragraph{Notation \tA.} The metric is \(\eta=\mathrm{diag}(-1,1,\dots,1)\), and indices of \(h\) are moved with \(\eta\).
+Define \(u_\mu\equiv\delta^0_\mu\). Then \(u^\mu=-\delta^\mu_0\), \(u\cdot u=-1\),
+\(\bar\eta_{\mu\nu}=\eta_{\mu\nu}+u_\mu u_\nu\), \(\bar\delta^\mu_\nu=\eta^{\mu\alpha}\bar\eta_{\alpha\nu}\),
+\(\bar\eta_{\mu\nu}u^\nu=0\) and \(\bar\eta^\mu{}_\mu=D-1\) (as in prior Ch.~2, Task~4). Symmetrization has unit weight. Further
+abbreviations:
+\begin{equation}\label{t03:PK}
+\tthreeK\equiv\frac{H^{D-2}}{(4\pi)^{D/2}},\qquad k=\tthreeK\,\frac{\Gamma(D-1)}{\Gamma(\frac D2)},\qquad
+\tthreeP\equiv kH^2a^2=\frac{H^Da^2}{(4\pi)^{D/2}}\frac{\Gamma(D-1)}{\Gamma(\frac D2)}.
+\end{equation}
+\(\tthreeP\) is the unit of the printed \eqA{55}--\eqA{58}. At \(D=4\), \(\tthreeP=2\,\tthreeh\) and
+\(\tthreeK H^2a^2=\tthreeh\), the unit of \eqA{59}.
+
+% ----------------------------------------------------------------------
+\subsection{Sequential pass: corrected inputs, inherited and new errors}
+\label{t03:seq}
+This chapter belongs to the sequential pass. Each task uses the corrected results of the earlier tasks wherever they differ
+from the print, reports the errors it finds, and continues with its own corrected result. The ledger handed to T03 holds the
+entries T01-1, T01-2a--c, T02-1--4, T09-1--2 and T10-1--9.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.13\textwidth}p{0.33\textwidth}p{0.48\textwidth}@{}}
+\toprule
+ledger entry & content & effect on T03\\
+\midrule
+\endhead
+T01-1 & \eqA{12}: the bracket is that of \(\sqrt{-\tilde g}\tilde R\), not \(\tilde R\) & none: T03 uses \eqA{15}, which T01 confirms\\
+T01-2a, 2b & \eqA{2}, \eqB{1}: curvature term, index & not T03 inputs\\
+T01-2c & frame of \(M^2\) & reading only: \eqA{59} is \(\tthreeMt^2_{\rm 4pt}\); physical-frame form in Section~\ref{t03:sum}\\
+T02-1 & \eqB{29}: background \(a^2\eta\), \(\hat R=D(D-1)H^2\) & not a T03 input; the value of \(\hat R\) enters the field-equation check of Section~\ref{t03:coinc}\\
+T02-2 & \(i\Delta_{\rm cf}\) in \eqA{49}--\eqA{50} is \(F(y)\) & no effect: under either reading the term is a \(D\)-dependent power, and its two derivatives vanish at coincidence (Section~\ref{t03:coinc}; \texttt{seq\_check.py} (B))\\
+T02-3 & \eqA{20} = \eqB{18} is a \(\nu\)-trace & \eqA{19} needs exactly this trace; verdict on \eqA{20} inherited, not counted\\
+T02-4 & \(i\Delta_A=A(y)+k\ln(aa')\) & T03 uses \eqA{47} with the \(\ln(aa')\) kept; it gives \(+4\) of the final \(2\)\\
+T02, output 5 & \(\delta\)-term of \(\partial\partial'G\) & at coincidence it is \(\delta^D(0)=0\) in dimensional regularization, so the \(T\) and \(T^*\) readings agree (Section~\ref{t03:var})\\
+T09-1, 2 & \eqA{114} = \eqB{147} & not used by T03\\
+T10-1--9 & counterterms & not T03 inputs; T10-6 (vertices added) and T10-2 (\(P_3=I_3\)) fix the wording of the \(c_3\) remark\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inputs affected by the ledger: none in value.} The dictionary \texttt{LEDGER\_STATUS} in
+\texttt{printed\_inputs.py} records the status of each entry. \texttt{CORRECTED\_INPUTS} equals the printed inputs, so
+\texttt{assemble} gives the same output for both (\texttt{derived.py}).
+\item \textbf{Inherited errors (not counted again).} \eqA{20} is written as a \(\nu\)-trace (T02-3, convention). No T03 value
+depends on it.
+\item \textbf{New errors found in this step} (ledger labels T03-1 to T03-6; details in the derivation):
+\begin{itemize}[itemsep=1pt]
+\item T03-1, \eqA{18}: the differentiated field must be \(h_{\lambda\nu}\), not \(h_{\mu\nu}\) (typo; no effect).
+\item T03-2, \eqA{21}: placement of the derivatives (typo; no effect on the printed results). Terms 1, 2, 3, 9, 10 need both
+derivatives on one graviton field. Term~6 is printed with the structure of term~7. Read literally, the bracket is \(18\) instead
+of \(6\).
+\item T03-3, \eqA{51}: \(\delta^D\) dropped on the right-hand side (typo).
+\item T03-4, \eqA{58}: the \(i\) of the propagator is missing on the left-hand side (typo).
+\item T03-5, \eqA{59}: prefactor \(i\tthreekt^2/3\) instead of \(i\kappa^2/3=48\,i\tthreekt^2\) (typo; the final \(2i\kappa^2\) is
+right).
+\item T03-6, \PA{} Sec.~V: ``adding'' the \KW{} 4-point result and \eqA{59} does not give the full 4-point part, because the
+split into kinetic and conformal parts depends on the frame (Section~\ref{t03:frame}). This is an error at the level of a
+statement: no printed number depends on it.
+\end{itemize}
+\item \textbf{Adversarial re-check in this pass.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item Every printed input and target was re-read from new renders.
+\item Every hand derivation of Sections~\ref{t03:var}--\ref{t03:sum} was redone.
+\item A new field-equation check of the traces of \eqA{55}--\eqA{57} was added (Section~\ref{t03:coinc}).
+\item The frame question left open by the first-draft verifier was settled (Section~\ref{t03:frame}).
+\item The new script \texttt{seq\_check.py} recomputes the chain by its own route and shares no code with the other scripts.
+\end{itemize}
+\item \textbf{Hand-off.} Section~\ref{t03:out} collects the results later tasks must use.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsection{Derivation}
+\label{t03:der}
+
+\subsubsection{The quartic vertex and its second variation \texorpdfstring{\tD}{}}
+\label{t03:var}
+Table~\ref{t03:tab-terms} lists the ten bilinears of the printed bracket of \eqA{15}. The vertex carries no derivative on
+\(\tilde\phi\), so for any local function \(F(z)\)
+\begin{equation}\label{t03:var2}
+\frac{\delta^2}{\delta\tilde\phi(x)\delta\tilde\phi(x')}\int\!d^Dz\,\tilde\phi^2(z)F(z)=2\,\delta^D(x-x')\,F(x).
+\end{equation}
+With \eqA{14} this gives
+\begin{equation}\label{t03:M4gen}
+-i\tthreeMt^2_{\rm 4pt}(x;x')=i\cdot2\cdot\Bigl(-\frac{D-2}{8(D-1)}\Bigr)\kappa^2\,\delta^D(x-x')\sum_{i=1}^{10}c_i\,\bigl\langle Q_i[h](x)\bigr\rangle_0 .
+\end{equation}
+Since \(\kappa=\frac{8(D-1)}{D-2}\tthreekt\), we have \(\frac{D-2}{4(D-1)}\kappa^2=\frac{16(D-1)}{D-2}\tthreekt^2\). Normalizing
+to the first coefficient \(c_1=-2\) gives
+\begin{equation}\label{t03:M4r}
+-i\tthreeMt^2_{\rm 4pt}=\frac{32(D-1)}{D-2}\,\tthreekt^2\,i\delta^D(x-x')\sum_{i=1}^{10}r_i\,\langle Q_i\rangle_0,
+\qquad r_i\equiv\frac{c_i}{c_1}=-\frac{c_i}{2}.
+\end{equation}
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rlrrll@{}}
+\toprule
+\(i\) & \(Q_i\) in \eqA{15} & \(c_i\) & \(r_i\) & placement & propagator expression (first pair at \(x\))\\
+\midrule
+1 & \(h^{\mu\nu}\partial_\mu\partial^\lambda h_{\lambda\nu}\) & \(-2\) & \(1\) & same leg & \(\partial^\lambda\partial_\mu\, i[{}^{\mu\nu}\Delta_{\lambda\nu}]\)\\
+2 & \(h^{\mu\nu}\partial^\lambda\partial_\lambda h_{\mu\nu}\) & \(1\) & \(-\frac12\) & same leg & \(\partial^\lambda\partial_\lambda\, i[{}^{\mu\nu}\Delta_{\mu\nu}]\)\\
+3 & \(h^{\mu\nu}\partial_\mu\partial_\nu h\) & \(1\) & \(-\frac12\) & same leg & \(\partial_\mu\partial_\nu\, i[{}^{\alpha}{}_{\alpha}\Delta^{\mu\nu}]\)\\
+4 & \(\partial_\lambda h^{\mu\nu}\partial^\lambda h_{\mu\nu}\) & \(\frac34\) & \(-\frac38\) & one per leg & \(\partial^\lambda\partial'_\lambda\, i[{}^{\mu\nu}\Delta_{\mu\nu}]\)\\
+5 & \(\partial_\mu h^{\mu\nu}\partial_\nu h\) & \(1\) & \(-\frac12\) & one per leg & \(\partial_\mu\partial'_\nu\, i[{}^{\mu\nu}\Delta^{\alpha}{}_{\alpha}]\)\\
+6 & \(\partial_\mu h^{\mu\nu}\partial^\lambda h_{\lambda\nu}\) & \(-1\) & \(\frac12\) & one per leg & \(\partial_\mu\partial'^\lambda\, i[{}^{\mu\nu}\Delta_{\lambda\nu}]\)\\
+7 & \(\partial_\lambda h^{\mu\nu}\partial_\mu h^{\lambda}{}_{\nu}\) & \(-\frac12\) & \(\frac14\) & one per leg & \(\partial^\lambda\partial'_\mu\, i[{}^{\mu\nu}\Delta_{\lambda\nu}]\)\\
+8 & \(\partial_\mu h\,\partial^\mu h\) & \(-\frac14\) & \(\frac18\) & one per leg & \(\partial_\mu\partial'^\mu\, i[{}^{\alpha}{}_{\alpha}\Delta^{\beta}{}_{\beta}]\)\\
+9 & \(h\,\partial^\mu\partial_\mu h\) & \(-\frac12\) & \(\frac14\) & same leg & \(\partial^\mu\partial_\mu\, i[{}^{\alpha}{}_{\alpha}\Delta^{\beta}{}_{\beta}]\)\\
+10 & \(h\,\partial_\mu\partial_\nu h^{\mu\nu}\) & \(\frac12\) & \(-\frac14\) & same leg & \(\partial_\mu\partial_\nu\, i[{}^{\mu\nu}\Delta^{\alpha}{}_{\alpha}]\)\\
+\bottomrule
+\end{tabular}
+\caption{The ten quartic terms of \eqA{15} (\(h\equiv h^\alpha{}_\alpha\); the printed \(h^{,\mu}{}_{\mu}\) is \(\partial^2h\)),
+their coefficients, the relative coefficients of \eqA{21}, and the derived placement of the derivatives. Unprimed derivatives act
+on the leg at \(x\) (the first index pair), primed ones on the leg at \(x'\).}
+\label{t03:tab-terms}
+\end{table}
+
+\paragraph{Expectation values of the bilinears \tA.} \(\langle\cdot\rangle_0\) is the free-theory path-integral expectation
+value. Derivatives are therefore taken outside the time ordering (a \(T^*\) product). A composite operator at one point is
+defined as the coincidence limit of the propagator in dimensional regularization:
+\begin{equation}\label{t03:wick}
+\begin{aligned}
+\bigl\langle h_{A}(x)\,\partial_\alpha\partial_\beta h_{B}(x)\bigr\rangle_0&=\lim_{x'\to x}\partial_\alpha\partial_\beta\, i[{}_B\Delta_A](x;x'),\\
+\bigl\langle\partial_\alpha h_{A}(x)\,\partial_\beta h_{B}(x)\bigr\rangle_0&=\lim_{x'\to x}\partial_\alpha\partial'_\beta\, i[{}_A\Delta_B](x;x').
+\end{aligned}
+\end{equation}
+Here \(A,B\) stand for index pairs. The \(T^I\) are symmetric under exchange of the two pairs and
+\(i\Delta_I(x;x')=i\Delta_I(x';x)\), so \(i[{}_A\Delta_B](x;x')=i[{}_B\Delta_A](x;x')\) as functions. What matters is only whether
+both derivatives act on one field (``same leg'') or one acts on each field (``one per leg''). The \(T\) and \(T^*\) readings
+differ by the \(\delta\)-term of the T02 rule (corrected output~5),
+\(\partial_\alpha\partial'_\beta G\supset\delta^0_\alpha\delta^0_\beta\,ia^{2-D}\delta^D(x-x')\). At coincidence this term is
+\(\delta^D(0)\), which vanishes in dimensional regularization, so both readings give the same coincident values.
+
+\paragraph{The worked example, \eqA{17}--\eqA{19}.} Term~1 alone is
+\begin{equation*}
+\mathcal L_{4a}=-\frac{D-2}{8(D-1)}\kappa^2\phi^2\bigl(-2h^{\mu\nu}h_{\lambda\nu,\mu}{}^{\lambda}\bigr),
+\tag{A.17}
+\end{equation*}
+and by \eqref{t03:var2}
+\begin{equation*}
+\frac{\delta^2S_{4a}}{\delta\phi(x')\delta\phi(x)}=-\frac{D-2}{8(D-1)}\Bigl[-4\kappa^2\delta^D(x-x')\,h^{\mu\nu}(x')\,\partial^\lambda\partial_\mu h_{\lambda\nu}(x)\Bigr].
+\tag{A.18$'$}
+\end{equation*}
+In the last step \(\delta^D\) moves the underived field to \(x'\). In all three lines of \eqA{18} the paper prints \(h_{\mu\nu}\)
+for the differentiated field, so \(\mu\) appears three times (400\,dpi crop). The index \(\lambda\) of \(\partial^\lambda\) must be
+carried by that field (T03-1). Hence
+\begin{equation*}
+\begin{aligned}
+-i\tthreeMt^2_{4a}&=\frac{D-2}{2(D-1)}\,\kappa^2\,i\delta^D(x-x')\,\partial^\lambda\partial_\mu\bigl\langle h_{\lambda\nu}(x)h^{\mu\nu}(x')\bigr\rangle_0\\
+&=\frac{32(D-1)}{D-2}\,\tthreekt^2\,i\delta^D(x-x')\,\partial^\lambda\partial_\mu\, i[{}^{\mu\nu}\Delta_{\lambda\nu}](x;x').
+\end{aligned}
+\tag{A.19}
+\end{equation*}
+\eqA{19} prints \(\partial^\lambda\partial_\mu\langle h^{\mu\nu}(x)h_{\lambda\nu}(x')\rangle\), with the fields at \(x\) and \(x'\)
+swapped relative to \eqA{18}. This is the same expression: \(h_{\lambda\nu}\partial^\lambda\partial_\mu h^{\mu\nu}\) and
+\(h^{\mu\nu}\partial_\mu\partial^\lambda h_{\lambda\nu}\) differ only by relabelling. In both, one derivative is a divergence on
+the differentiated field and the other is contracted with the underived field. Both derivatives are unprimed, which is the
+correct same-leg placement. The prefactor identity \(\frac{D-2}{2(D-1)}\kappa^2=\frac{32(D-1)}{D-2}\tthreekt^2\) follows from
+\(\tthreekt=\frac{D-2}{8(D-1)}\kappa\). The object \(\langle h^{\mu\nu}(x)h_{\lambda\nu}(x')\rangle_0\) is the \(\nu\)-trace written
+in \eqA{20} (T02-3).
+
+\paragraph{All ten terms.} Equation~\eqref{t03:M4r} with Table~\ref{t03:tab-terms} gives
+\begin{equation*}
+\begin{aligned}
+-i\tthreeMt^2_{\rm 4pt}={}&\frac{32(D-1)}{D-2}\,\tthreekt^2\,i\delta^D(x-x')\Bigl\{\partial^\lambda\partial_\mu i[{}^{\mu\nu}\Delta_{\lambda\nu}]
+-\tfrac12\partial^\lambda\partial_\lambda i[{}^{\mu\nu}\Delta_{\mu\nu}]-\tfrac12\partial_\mu\partial_\nu i[{}^\alpha{}_\alpha\Delta^{\mu\nu}]\\
+&-\tfrac38\partial^\lambda\partial'_\lambda i[{}^{\mu\nu}\Delta_{\mu\nu}]
+-\tfrac12\partial_\mu\partial'_\nu i[{}^{\mu\nu}\Delta^\alpha{}_\alpha]
++\tfrac12\partial_\mu\partial'^\lambda i[{}^{\mu\nu}\Delta_{\lambda\nu}]+\tfrac14\partial^\lambda\partial'_\mu i[{}^{\mu\nu}\Delta_{\lambda\nu}]\\
+&+\tfrac18\partial_\mu\partial'^\mu i[{}^\alpha{}_\alpha\Delta^\beta{}_\beta]
++\tfrac14\partial^\mu\partial_\mu i[{}^\alpha{}_\alpha\Delta^\beta{}_\beta]-\tfrac14\partial_\mu\partial_\nu i[{}^{\mu\nu}\Delta^\alpha{}_\alpha]\Bigr\}.
+\end{aligned}
+\tag{A.21$'$}
+\end{equation*}
+The prefactor and the ten coefficients agree with \eqA{21}. The derivatives do not (T03-2). The 400\,dpi crop shows one primed
+derivative in every printed term:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item terms 1 and 6 are printed identically, as \(\partial^\lambda\partial'_\mu i[{}^{\mu\nu}\Delta_{\lambda\nu}]\);
+\item terms 2 and 4 are printed identically, as \(\partial^\lambda\partial'_\lambda i[{}^{\mu\nu}\Delta_{\mu\nu}]\);
+\item term~3 is printed as \(\partial_\mu\partial'_\nu i[{}^{\mu\nu}\Delta^\alpha{}_\alpha]\), the structure of term~5;
+\item terms 9 and 10 are printed with \(\partial^\lambda\partial'_\lambda\) and \(\partial_\mu\partial'_\nu\).
+\end{itemize}
+Read literally, terms 1, 2, 3, 9, 10 become one-per-leg terms. Printed term~6 has the structure of term~7, where each derivative
+is contracted with the other field; term~6 is divergence\(\times\)divergence. Section~\ref{t03:coinc} shows that one-per-leg limits
+are proportional to \(\eta_{\alpha\beta}\), so the term-6 slip has no numerical effect. The same-leg slips change the result if
+\eqA{21} is read literally (Section~\ref{t03:readings}). \eqA{19}, \eqA{51} and \eqA{58} write term~1 with both derivatives
+unprimed, which already makes the printed \eqA{21} internally inconsistent.
+
+\subsubsection{Coincidence rules for \texorpdfstring{\(y\)}{y} and \texorpdfstring{\(\ln(aa')\)}{ln(aa')} \texorpdfstring{\tD}{}}
+\label{t03:rules}
+Let \(\Delta x^\mu=x^\mu-x'^\mu\), \(\Delta x^2=\eta_{\mu\nu}\Delta x^\mu\Delta x^\nu\) and \(y=aa'H^2\Delta x^2\) (\eqA{33}; the
+\(i\delta\) does not affect the polynomial terms used below). With \(\partial_\alpha a=u_\alpha Ha^2\):
+\begin{align*}
+\partial_\alpha y&=H^2a'(\partial_\alpha a)\Delta x^2+2aa'H^2\Delta x_\alpha,\\
+\partial_\beta\partial_\alpha y&=H^2a'(\partial_\alpha\partial_\beta a)\Delta x^2+2H^2a'\bigl[(\partial_\alpha a)\Delta x_\beta+(\partial_\beta a)\Delta x_\alpha\bigr]+2aa'H^2\eta_{\alpha\beta},\\
+\partial'_\beta\partial_\alpha y&=H^2(\partial_\alpha a)(\partial'_\beta a')\Delta x^2-2H^2a'(\partial_\alpha a)\Delta x_\beta+2H^2a(\partial'_\beta a')\Delta x_\alpha-2aa'H^2\eta_{\alpha\beta}.
+\end{align*}
+At \(x'=x\), \(\Delta x\to0\) and \(a'\to a\), so
+\begin{equation}\label{t03:yrules}
+\lim\partial_\alpha y=0,\qquad \lim\partial_\alpha\partial_\beta y=2H^2a^2\eta_{\alpha\beta},\qquad \lim\partial_\alpha\partial'_\beta y=-2H^2a^2\eta_{\alpha\beta}.
+\end{equation}
+Since \(\partial_0\ln a=Ha\) and \(\partial_0^2\ln a=H\partial_0a=H^2a^2\), and \(\ln(aa')\) is a sum of a function of \(x\) and a
+function of \(x'\),
+\begin{equation}\label{t03:logrules}
+\partial_\alpha\partial_\beta\ln(aa')=H^2a^2u_\alpha u_\beta,\qquad \partial_\alpha\partial'_\beta\ln(aa')=0 .
+\end{equation}
+
+\subsubsection{Coincidence limits of two derivatives: \texorpdfstring{\eqA{55}--\eqA{57}}{(A.55)-(A.57)} and the mixed limits \texorpdfstring{\tD}{}}
+\label{t03:coinc}
+\paragraph{Dimensional-regularization rule \tA.} The propagators \eqA{48}--\eqA{50} are sums of \((y/4)^{p}\) with
+\(p\in\{1-\frac D2,\,2-\frac D2,\,n-\frac D2+2\ (n\ge0),\,0,\,n\ (n\ge1)\}\), plus \(k\ln(aa')\). Two derivatives of a
+\(D\)-dependent power give \(y^{p-1}\partial\partial y\) and \(y^{p-2}\partial y\,\partial y\). Since \(\partial y=O(\Delta x)\) and
+\(y=O(\Delta x^2)\), both behave like \(|\Delta x|^{2p-2}\). For \(\mathrm{Re}\,D<0\) all \(D\)-dependent exponents satisfy
+\(\mathrm{Re}(p)>1\), so these terms vanish literally at coincidence; for other \(D\) they are set to zero by analytic
+continuation. This is the prior rule (Ch.~2, Task~4), extended from \(\mathrm{Re}\,D<2\) to \(\mathrm{Re}\,D<0\) because there are
+two derivatives. The constant \(p=0\) (including the \(-\pi\cot(\pi D/2)\) pole of \(A\)) is annihilated by derivatives. For
+\(p=n\ge2\), every term of \(\partial\partial y^n\) contains \(y\) or \(\partial y\,\partial y\) and vanishes.
+
+The leading term \(i\Delta_{\rm cf}\) of \eqA{49}--\eqA{50} is \(F(y)\propto(4/y)^{D/2-1}\) (ledger T02-2), the power
+\(p=1-\frac D2\) listed above. Read instead as the flat form \((aa')^{D/2-1}F(y)\) of \eqA{27}/\eqA{63}, it equals
+\(\tthreeK\,\Gamma(\frac D2-1)\,(4/(H^2\Delta x^2))^{D/2-1}\). Its two derivatives, including those that act on
+\((aa')^{D/2-1}\), are homogeneous of degree \(-D\) in \(\Delta x\). Neither reading contributes. \texttt{seq\_check.py} (B)
+confirms numerically that both readings scale as \(|\Delta x|^{-D}\), at \(D=-1.3\) (where they tend to zero) and at \(D=3.3\).
+
+What survives is the \((y/4)^1\) terms and \(k\ln(aa')\). With the \(n=1\) coefficients of \eqA{48}--\eqA{50},
+\begin{equation}\label{t03:y1}
+\begin{aligned}
+A&\supset \tthreeK\frac{\Gamma(D)}{\Gamma(\frac D2+1)}\frac y4=\frac{k}{2}\,s_A\,y,&
+i\Delta_B&\supset -\tthreeK\frac{\Gamma(D-1)}{\Gamma(\frac D2+1)}\frac y4=\frac k2\,s_B\,y,&
+i\Delta_C&\supset \tthreeK\frac{2\Gamma(D-2)}{\Gamma(\frac D2+1)}\frac y4=\frac k2\,s_C\,y,\\
+s_A&=\frac{D-1}{D},& s_B&=-\frac1D,& s_C&=\frac{2}{D(D-2)}.
+\end{aligned}
+\end{equation}
+Here \(\frac{\Gamma(D)}{\Gamma(D/2+1)}=\frac{2(D-1)}{D}\frac{\Gamma(D-1)}{\Gamma(D/2)}\),
+\(\frac{\Gamma(D-1)}{\Gamma(D/2+1)}=\frac2D\frac{\Gamma(D-1)}{\Gamma(D/2)}\) and
+\(\frac{2\Gamma(D-2)}{\Gamma(D/2+1)}=\frac{4}{D(D-2)}\frac{\Gamma(D-1)}{\Gamma(D/2)}\).
+
+\paragraph{Result.} With \eqref{t03:yrules}, \eqref{t03:logrules} and \(\tthreeP=kH^2a^2\):
+\begin{equation}\label{t03:SX}
+\boxed{\;S^I_{\alpha\beta}\equiv\lim_{x'\to x}\partial_\alpha\partial_\beta\,i\Delta_I=\tthreeP\bigl(s_I\,\eta_{\alpha\beta}+\delta_{IA}\,u_\alpha u_\beta\bigr),\qquad
+X^I_{\alpha\beta}\equiv\lim_{x'\to x}\partial_\alpha\partial'_\beta\,i\Delta_I=-\tthreeP\,s_I\,\eta_{\alpha\beta}.\;}
+\end{equation}
+Raising \(\alpha\) with \(\eta\) (\(\eta^{\lambda\alpha}u_\alpha u_\mu=-\delta^\lambda_0\delta^0_\mu\)):
+\begin{equation*}
+\lim\partial^\lambda\partial_\mu i\Delta_A=\tthreeP\Bigl\{\frac{D-1}{D}\delta^\lambda_\mu-\delta^\lambda_0\delta^0_\mu\Bigr\},\tag{A.55}
+\end{equation*}
+\begin{equation*}
+\lim\partial^\lambda\partial_\mu i\Delta_B=\tthreeP\Bigl\{-\frac1D\delta^\lambda_\mu\Bigr\},\qquad
+\lim\partial^\lambda\partial_\mu i\Delta_C=\tthreeP\Bigl\{\frac{2}{D(D-2)}\delta^\lambda_\mu\Bigr\}.\tag{A.56, A.57}
+\end{equation*}
+These agree with the paper. The paper does not print the mixed limits \(X^I\), which terms 4--8 need.
+
+\paragraph{Analytic cross-checks \tC.}
+(i) For a function symmetric under \(x\leftrightarrow x'\), \(\partial_\alpha\partial_\beta[f(x;x)]=2S_{\alpha\beta}+2X_{\alpha\beta}\).
+The coincident values of \(i\Delta_B\) and \(i\Delta_C\) are constants, and that of \(i\Delta_A\) is \(\text{const}+2k\ln a\). Hence
+\(S^B+X^B=S^C+X^C=0\) and \(S^A+X^A=kH^2a^2u_\alpha u_\beta=\tthreeP u_\alpha u_\beta\). Equation~\eqref{t03:SX} satisfies all
+three.
+
+(ii) \emph{Field-equation check (new in this pass).} By \eqA{43} with \eqA{38}--\eqA{40} and \(\hat R=D(D-1)H^2\),
+\(D_I=a^D(\square-m_I^2)\) with \(m_A^2=0\), \(m_B^2=(D-2)H^2\), \(m_C^2=2(D-3)H^2\). At coincidence the source is \(\delta^D(0)=0\),
+so \(\lim\square_x i\Delta_I=m_I^2\,i\Delta_I(x;x)\). Insert
+\(\square=a^{-2}\eta^{\alpha\beta}\partial_\alpha\partial_\beta-(D-2)Ha^{-1}\partial_0\) (\eqA{62}) and the first-derivative limits
+\(\lim\partial_0 i\Delta_A=kHa\) (from \(k\ln(aa')\)) and \(\lim\partial_0 i\Delta_{B,C}=0\). This gives
+\begin{equation}\label{t03:trace}
+\tthreeP(Ds_A-1)=(D-2)kH^2a^2,\qquad \tthreeP\,Ds_B=(D-2)H^2a^2\,b_0,\qquad \tthreeP\,Ds_C=2(D-3)H^2a^2\,c_0 ,
+\end{equation}
+with the coincident values \(b_0=-k/(D-2)\) and \(c_0=k/((D-2)(D-3))\), \ie\ the \(n=0\) integer-power terms of \eqA{49},
+\eqA{50}. These agree with the Gauss value \({}_2F_1(a,b;c;1)\) of the closed forms. All three relations hold for the \(s_I\) of
+\eqref{t03:y1}. For \(I=B,C\) the limits are proportional to \(\eta\) by de~Sitter invariance, so the trace fixes them completely.
+For \(I=A\) the extra \(u_\alpha u_\beta\) is the \(k\ln(aa')\) term. In particular \(g^{\alpha\beta}X^A_{\alpha\beta}=-(D-1)kH^2\).
+This equals \(\frac12\square\langle\varphi^2\rangle\) for \(\langle\varphi^2\rangle=\text{const}+2k\ln a\) (with
+\(\langle\varphi\square\varphi\rangle=0\)), and at \(D=4\) it is \(-3H^4/(8\pi^2)\), as \(\frac12\square(H^3t/4\pi^2)\) gives. Code:
+\texttt{seq\_check.py} (C3).
+
+(iii) The \((y/4)^1\) coefficients also follow without the printed series. By \eqA{38}--\eqA{43}, for \(x\ne x'\),
+\((4y-y^2)f''+D(2-y)f'-m^2_If/H^2=\text{src}_I\), with \(\text{src}_A=(D-1)k\) from \(D_A\ln a=-(D-1)H^2a^D\). The \(z^0\)
+coefficient (\(z=y/4\)) gives \(\frac D2f_1=(m^2_I/H^2)f_0+\text{src}_I\). So \(a_1=\frac{2(D-1)}{D}k\) needs only \(k\), while
+\(b_1=\frac{2(D-2)}{D}b_0\) and \(c_1=\frac{4(D-3)}{D}c_0\) need only \(b_0,c_0\) (verified by Gauss's theorem in prior Ch.~2,
+Task~4). All three agree with \eqref{t03:y1}. Code (b), (c) and (e) of Section~\ref{t03:code} repeat this from the closed forms.
+
+\subsubsection{Tensor contractions: \texorpdfstring{\eqA{52}--\eqA{54}}{(A.52)-(A.54)} and the other nine terms \texorpdfstring{\tD}{}}
+\label{t03:contr}
+The \(T^I\) are constant, so every term is \(T^I\) contracted with \(S^I\) or \(X^I\), and only four contractions of \(T^I\) occur.
+Write out \eqA{44}--\eqA{46}:
+\(T^A_{\mu\nu\rho\sigma}=\bar\eta_{\mu\rho}\bar\eta_{\sigma\nu}+\bar\eta_{\mu\sigma}\bar\eta_{\rho\nu}-\frac{2}{D-3}\bar\eta_{\mu\nu}\bar\eta_{\rho\sigma}\),
+\(T^B_{\mu\nu\rho\sigma}=-[u_\mu\bar\eta_{\nu\rho}u_\sigma+u_\nu\bar\eta_{\mu\rho}u_\sigma+u_\mu\bar\eta_{\nu\sigma}u_\rho+u_\nu\bar\eta_{\mu\sigma}u_\rho]\),
+\(T^C_{\mu\nu\rho\sigma}=\frac{2}{(D-3)(D-2)}E_{\mu\nu}E_{\rho\sigma}\) with \(E_{\mu\nu}=(D-3)u_\mu u_\nu+\bar\eta_{\mu\nu}\).
+
+\paragraph{Mixed contraction \(\tthreeM^{I\mu}{}_\lambda\equiv[{}^{\mu\nu}T^I_{\lambda\nu}]\) (terms 1, 6, 7).}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \(T^A\):
+\(\bar\delta^\mu_\lambda\bar\delta^\nu_\nu+\bar\delta^\mu_\nu\bar\delta^\nu_\lambda-\frac{2}{D-3}\bar\eta^{\mu\nu}\bar\eta_{\lambda\nu}
+=(D-1+1-\frac{2}{D-3})\bar\delta^\mu_\lambda\).
+\item \(T^B\): of the four terms, only \(u^\mu u_\lambda\bar\delta^\nu_\nu=-(D-1)\delta^\mu_0\delta^0_\lambda\) and
+\((u\cdot u)\bar\delta^\mu_\lambda=-\bar\delta^\mu_\lambda\) survive.
+\item \(T^C\): \(E^{\mu\nu}E_{\lambda\nu}=(D-3)^2(u\cdot u)u^\mu u_\lambda+\bar\delta^\mu_\lambda\).
+\end{itemize}
+Hence
+\begin{equation*}
+[{}^{\mu\nu}T^A_{\lambda\nu}]=\frac{D^2-3D-2}{D-3}\bar\delta^\mu_\lambda,\quad
+[{}^{\mu\nu}T^B_{\lambda\nu}]=\bar\delta^\mu_\lambda+(D-1)\delta^\mu_0\delta^0_\lambda,\quad
+[{}^{\mu\nu}T^C_{\lambda\nu}]=\frac{2\,[(D-3)^2\delta^\mu_0\delta^0_\lambda+\bar\delta^\mu_\lambda]}{(D-3)(D-2)},
+\tag{A.52--A.54}
+\end{equation*}
+which agree with the paper.
+
+\paragraph{Full trace \(\tthreeT_I\equiv[{}^{\mu\nu}T^I_{\mu\nu}]\) (terms 2 and 4; also the traces of \(\tthreeM\)).}
+\(\tthreeT_A=\frac{(D-1)(D^2-3D-2)}{D-3}\), \(\tthreeT_B=2(D-1)\),
+\(\tthreeT_C=\frac{2[(D-3)^2+D-1]}{(D-3)(D-2)}=\frac{2(D^2-5D+8)}{(D-3)(D-2)}\).
+
+\paragraph{Single trace \(\tthreeS^{I\mu\nu}\equiv[{}^{\mu\nu}T^I{}^{\alpha}{}_{\alpha}]\) (terms 3, 5, 10).} Using
+\(\eta^{\rho\sigma}\bar\eta_{\rho\sigma}=D-1\), \(\eta^{\rho\sigma}u_\rho\bar\eta_{\nu\sigma}=0\) and
+\(\eta^{\rho\sigma}E_{\rho\sigma}=-(D-3)+(D-1)=2\):
+\(\tthreeS^{\mu\nu}_A=\bigl(2-\frac{2(D-1)}{D-3}\bigr)\bar\eta^{\mu\nu}=-\frac{4}{D-3}\bar\eta^{\mu\nu}\),
+\(\tthreeS_B=0\) and \(\tthreeS^{\mu\nu}_C=\frac{4}{(D-3)(D-2)}E^{\mu\nu}\).
+
+\paragraph{Double trace \(\tthreeD_I\equiv[{}^\alpha{}_\alpha T^I{}^\beta{}_\beta]\) (terms 8 and 9).}
+\(\tthreeD_A=-\frac{4(D-1)}{D-3}\), \(\tthreeD_B=0\), \(\tthreeD_C=\frac{8}{(D-3)(D-2)}\).
+
+All three parts (\(A\), \(B\), \(C\)) of \(\tthreeT\), \(\tthreeS\) and \(\tthreeD\) coincide with the tensor coefficients of the
+prior audit's \KW{} (I.38), (I.39) and (I.37) (prior Ch.~2, Task~4). Two contractions with the coincidence tensors are needed
+repeatedly: \(\tthreeM^{A\mu}{}_\lambda u^\lambda u_\mu=0\) and \(\tthreeS^{A\mu\nu}u_\mu u_\nu=0\), because \(\bar\eta\) is purely
+spatial.
+
+\subsubsection{The ten coincident values, exact in \texorpdfstring{\(D\)}{D} \texorpdfstring{\tD}{}}
+\label{t03:values}
+Write \(\langle Q_i\rangle_0=\tthreeP\,V_i\), and define
+\begin{equation}\label{t03:sigmas}
+\Sigma_T\equiv\sum_Is_I\tthreeT_I=\frac{D^4-6D^3+9D^2+4D-16}{(D-2)^2},\qquad
+\Sigma_D\equiv\sum_Is_I\tthreeD_I=-\frac{4(D^2-3D+4)}{(D-2)^2}.
+\end{equation}
+The individual pieces are
+\(\Sigma_T=\frac{(D-1)^2(D^2-3D-2)}{D(D-3)}-\frac{2(D-1)}{D}+\frac{4(D^2-5D+8)}{D(D-3)(D-2)^2}\)
+and \(\Sigma_D=-\frac{4(D-1)^2}{D(D-3)}+\frac{16}{D(D-3)(D-2)^2}\). The ten values follow from \eqref{t03:SX}. Each step's index
+contraction is written out below; a sum over \(I\) is implied.
+\begin{align*}
+V_1&=\tthreeM^{I\mu}{}_\lambda\,(s_I\delta^\lambda_\mu+\delta_{IA}u^\lambda u_\mu)=\Sigma_T,&
+V_2&=\tthreeT_I\,\eta^{\alpha\beta}(s_I\eta_{\alpha\beta}+\delta_{IA}u_\alpha u_\beta)=D\Sigma_T-\tthreeT_A,\\
+V_3&=\tthreeS^{I\mu\nu}(s_I\eta_{\mu\nu}+\delta_{IA}u_\mu u_\nu)=\Sigma_D,&
+V_4&=\tthreeT_I\,\eta^{\alpha\beta}(-s_I\eta_{\alpha\beta})=-D\Sigma_T,\\
+V_5&=\tthreeS^{I\mu\nu}(-s_I\eta_{\mu\nu})=-\Sigma_D,&
+V_6&=\tthreeM^{I\mu}{}_\lambda(-s_I\delta^\lambda_\mu)=-\Sigma_T,\\
+V_7&=\tthreeM^{I\mu}{}_{\lambda}(-s_I\delta^{\lambda}_{\mu})=-\Sigma_T,&
+V_8&=\tthreeD_I\,\eta^{\mu\nu}(-s_I\eta_{\mu\nu})=-D\Sigma_D,\\
+V_9&=\tthreeD_I\,\eta^{\mu\nu}(s_I\eta_{\mu\nu}+\delta_{IA}u_\mu u_\nu)=D\Sigma_D-\tthreeD_A,&
+V_{10}&=\tthreeS^{I\mu\nu}(s_I\eta_{\mu\nu}+\delta_{IA}u_\mu u_\nu)=\Sigma_D .
+\end{align*}
+Terms 6 and 7 differ only in which field carries which derivative index; since \(X\propto\eta\), they are equal. Explicitly,
+\begin{equation}\label{t03:Vexplicit}
+\begin{aligned}
+V_1&=-V_6=-V_7=-\tfrac1D V_4=\frac{D^4-6D^3+9D^2+4D-16}{(D-2)^2},\\
+V_3&=V_{10}=-V_5=-\tfrac1D V_8=-\frac{4(D^2-3D+4)}{(D-2)^2},\\
+V_2&=\frac{D^6-10D^5+35D^4-44D^3-10D^2+52D-8}{(D-3)(D-2)^2},\\
+V_9&=-\frac{4(D^4-7D^3+18D^2-20D+4)}{(D-3)(D-2)^2}.
+\end{aligned}
+\end{equation}
+\(V_1\) is the printed \eqA{58}:
+\begin{equation*}
+\begin{aligned}
+\lim_{x'\to x}\partial^\lambda\partial_\mu\,i[{}^{\mu\nu}\Delta_{\lambda\nu}](x;x')&=\frac{H^Da^2}{(4\pi)^{D/2}}\frac{\Gamma(D-1)}{\Gamma(\frac D2)}\,\frac{D^4-6D^3+9D^2+4D-16}{(D-2)^2}\\
+&\xrightarrow{D=4}\ 8\,\tthreeh .
+\end{aligned}
+\tag{A.58$'$}
+\end{equation*}
+The prime marks only that the paper's left-hand side lacks the \(i\) of the propagator (T03-4). At \(D=4\) we have
+\(\tthreeP\to2\tthreeh\), \(\Sigma_T=4\), \(\Sigma_D=-8\), \(\tthreeT_A=6\) and \(\tthreeD_A=-12\). The ten values in units of
+\(\tthreeh\) are then
+\begin{equation}\label{t03:V4}
+(2V_i)_{D=4}=(8,\ 20,\ -16,\ -32,\ 16,\ -8,\ -8,\ 64,\ -40,\ -16).
+\end{equation}
+
+\subsubsection{The sum, general \texorpdfstring{\(D\)}{D}, and \texorpdfstring{\(D=4\)}{D=4}: \texorpdfstring{\eqA{59}}{(A.59)} \texorpdfstring{\tD}{}}
+\label{t03:sum}
+With \(r=(1,-\frac12,-\frac12,-\frac38,-\frac12,\frac12,\frac14,\frac18,\frac14,-\frac14)\), the coefficient of \(\Sigma_T\) is
+\(1-\frac D2+\frac{3D}{8}-\frac12-\frac14=-\frac{D-2}{8}\), and that of \(\Sigma_D\) is
+\(-\frac12+\frac12-\frac D8+\frac D4-\frac14=\frac{D-2}{8}\). Only terms 2 and 9 contribute \(\tthreeT_A\) and \(\tthreeD_A\).
+Thus
+\begin{equation}\label{t03:Sigma}
+\begin{aligned}
+\Sigma(D)\equiv\sum_ir_iV_i&=-\frac{D-2}{8}\bigl(\Sigma_T-\Sigma_D\bigr)+\frac12\tthreeT_A-\frac14\tthreeD_A\\
+&=-\frac{D(D-1)(D^2-5D+8)}{8(D-2)}+\frac{D(D-1)}{2}=-\frac{D(D-1)(D^2-9D+16)}{8(D-2)},
+\end{aligned}
+\end{equation}
+using \(\Sigma_T-\Sigma_D=\frac{D(D-1)(D^2-5D+8)}{(D-2)^2}\). The term \(\frac12\tthreeT_A-\frac14\tthreeD_A=\frac{D(D-1)}2\) is the
+entire contribution of the de~Sitter-breaking \(k\ln(aa')\), which enters through \(u_\alpha u_\beta\) in \(S^A\). Inserting into
+\eqref{t03:M4r}:
+\begin{resultbox}[T03: the conformal 4-point contribution (rescaled frame), general \(D\)]
+\begin{equation}\label{t03:resultD}
+\begin{aligned}
+-i\tthreeMt^2_{\rm 4pt}(x;x')&=-\frac{4D(D-1)^2(D^2-9D+16)}{(D-2)^2}\,\tthreekt^2\,\tthreeP\;i\delta^D(x-x')\\
+&=-\frac{D(D^2-9D+16)}{16}\,\frac{\Gamma(D-1)}{\Gamma(\frac D2)}\,\frac{H^D}{(4\pi)^{D/2}}\;i\kappa^2a^2\,\delta^D(x-x')\\
+&\xrightarrow{D=4}\ 2i\kappa^2\,\tthreeh\,\delta^4(x-x').
+\end{aligned}
+\end{equation}
+\end{resultbox}
+\paragraph{Finiteness.} The rational factor and \(\Gamma(D-1)/\Gamma(D/2)\) are regular at \(D=4\), so there is no
+\(1/(D-4)\) pole. Expanding the coefficient of \(i\kappa^2a^2H^D(4\pi)^{-D/2}\delta^D\) gives
+\(2+(3-\gamma)(D-4)+O((D-4)^2)\). The propagators have \(D=4\) poles in only two places. One is the constant
+\(-\pi\cot(\pi D/2)\) of \(A\), which derivatives kill. The other is the coefficient \(1/(\frac D2-2)\) of \((4/y)^{D/2-2}\), which
+multiplies a \(D\)-dependent power that vanishes at coincidence. The tensor factors are singular only at \(D=2,3\).
+
+\paragraph{\(D=4\).} Here \(\frac{32(D-1)}{D-2}\tthreekt^2=48\tthreekt^2=\frac{\kappa^2}{3}\) (since
+\(\tthreekt^2=\kappa^2/144\)) and \(\tthreeP\,\Sigma(4)=2\tthreeh\times3\):
+\begin{equation*}
+\begin{aligned}
+-i\tthreeMt^2_{\rm 4pt}(x;x')&=\frac{i\kappa^2}{3}\,\delta^4(x-x')\,\tthreeh\times\Bigl\{1\times(8)-\tfrac12\times(20)-\tfrac12\times(-16)-\tfrac38\times(-32)\\
+&\qquad-\tfrac12\times(16)+\tfrac12\times(-8)+\tfrac14\times(-8)+\tfrac18\times(64)+\tfrac14\times(-40)-\tfrac14\times(-16)\Bigr\}\\
+&=2i\kappa^2\,\tthreeh\,\delta^4(x-x').
+\end{aligned}
+\tag{A.59$'$}
+\end{equation*}
+The bracket is \(8-10+8+12-8-4-2+8-10+4=6\). The paper prints the prefactor as \(i\tthreekt^2/3\) (T03-5). That would give
+\(2i\tthreekt^2(\dots)=\frac{i\kappa^2}{72}(\dots)\), which contradicts the paper's own final \(2i\kappa^2(\dots)\). The correct
+prefactor is \(i\kappa^2/3=48\,i\tthreekt^2\). \eqA{123} and \eqA{129} carry the result as \(+2i\kappa^2\tthreeh\delta^4(x-x')\),
+the same as \eqA{59}.
+
+\paragraph{Structure of the result and the \(c_3\) remark \tD.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \emph{The \(c_3\) form.} By \eqref{t03:var2}, a local term \(\frac12c\,\kappa^2H^4a^2\tilde\phi^2\) gives the vertex
+\(ic\,\kappa^2H^4a^2\delta^D\). This is the printed \(c_3\) counterterm \eqA{93}, with vertex \eqA{96}, which T10 confirms
+(\(\tilde{\mathcal V}[P_3]=H^4a^2\delta^D\)). It is also the rescaled image of the de~Sitter-invariant
+\(\frac12H^4\sqrt{-\hat g}\varphi^2\) (T10-2: \(P_3=I_3\)). So the result has exactly the \(c_3\) form, with \(c_3\to2/(16\pi^2)\)
+at \(D=4\).
+\item \emph{Physical frame} (ledger T01-2c):
+\begin{equation}\label{t03:phys}
+\begin{aligned}
+-iM^2_{\rm phys,4pt}&=(aa')^{D/2-1}\bigl(-i\tthreeMt^2_{\rm 4pt}\bigr)
+=-\frac{D(D^2-9D+16)}{16}\,\frac{\Gamma(D-1)}{\Gamma(\frac D2)}\,\frac{H^D}{(4\pi)^{D/2}}\;i\kappa^2a^D\delta^D(x-x')\\
+&\xrightarrow{D=4}2i\kappa^2\,\frac{H^4}{16\pi^2}\,a^4\delta^4(x-x').
+\end{aligned}
+\end{equation}
+This is a local, de~Sitter-invariant mass term, \(\propto\sqrt{-\hat g}\,\delta^D\). With
+\(\tilde\Gamma=\tilde S-\frac12\int\!\!\int\tilde\phi\tthreeMt^2\tilde\phi'\) (T01 (4)) it corresponds to
+\(m^2_{\rm 4pt}=-2\kappa^2H^4/(16\pi^2)=-\kappa^2H^4/(8\pi^2)\).
+\item \emph{Removal by \(\Delta c_3\).} The term is finite and needs no counterterm, but a finite \(\Delta c_3\) can remove it, as
+\PA{} remarks on p.~18. The sign depends on the insertion convention:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item with the counterterm vertices added (T10 corrected output~1, as in \PB{} and \PC), \(\Delta c_3=-1/(8\pi^2)\);
+\item in the subtracted convention of \eqA{128}--\eqA{129} (T10-6), \(\Delta c_3=+1/(8\pi^2)\).
+\end{itemize}
+\item It contains no \(\ln a\): the \(\ln(aa')\) of \(i\Delta_A\) enters only through \(\partial_0^2\ln a=H^2a^2\).
+\item It is a pure \(H^4a^2\delta^D\) term (\(\mathsf S_3\) in T10's notation) and is symmetric under \(x\leftrightarrow x'\). It
+therefore passes T10's row test trivially (\(d_1=d_2=d_5=d_6=0\)).
+\end{itemize}
+
+\paragraph{Split by origin.} The \(k\ln(aa')\) part contributes \(+4\) and the de~Sitter-invariant \((y/4)^1\) parts contribute
+\(-2\), in units of \(i\kappa^2\tthreeh\delta^4\). Without the \(\ln(aa')\) term the sign of the result would be reversed, so
+keeping it in \eqA{55} is essential. The paper does keep it.
+
+\subsubsection{Reading of the primes in \texorpdfstring{\eqA{21}}{(A.21)} \texorpdfstring{\tD}{}}
+\label{t03:readings}
+Table~\ref{t03:tab-readings} evaluates \eqA{21} under three readings. Only the placement derived from \eqA{15} reproduces the
+printed numbers. The paper therefore evaluated the correct placement, and the primes of \eqA{21} are a notational slip (T03-2).
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+reading & ten values & bracket & \(-i\tthreeMt^2_{\rm 4pt}\)\\
+\midrule
+placement of \eqA{15} & \(8,20,-16,-32,16,-8,-8,64,-40,-16\) & \(6\) & \(2\)\\
+literal primes of \eqA{21} & \(-8,-32,16,-32,16,-8,-8,64,64,16\) & \(18\) & \(6\)\\
+all on one leg & \(8,20,-16,20,-16,8,8,-40,-40,-16\) & \(\tfrac32\) & \(\tfrac12\)\\
+printed \eqA{59} & \(8,20,-16,-32,16,-8,-8,64,-40,-16\) & \(6\) & \(2\)\\
+\bottomrule
+\end{tabular}
+\caption{\eqA{59} recomputed with different readings of the derivative placement. The values and the bracket are in units of
+\(\tthreeh\); \(-i\tthreeMt^2_{\rm 4pt}\) is in units of \(i\kappa^2\tthreeh\delta^4(x-x')\). ``Placement of \eqA{15}'' means both
+derivatives unprimed in the same-leg terms. The first two rows were recomputed independently in this pass
+(\texttt{seq\_check.py} (C4)).}
+\label{t03:tab-readings}
+\end{table}
+
+\begin{notebox}[Propagation]
+\texttt{assemble(inputs)} in \texttt{code/T03/derived.py} recomputes everything above from the inputs. In the sequential pass
+it is run on \texttt{CORRECTED\_INPUTS}, which equal the printed inputs. A future correction of \eqA{15} or of the propagator
+data enters by changing one entry. Example: if the bracket were that of \(\tilde R\) alone (terms 9 and 10 absent), the result
+would be \(4i\kappa^2\tthreeh\delta^4\). T01 has established that \eqA{15} is the correct \(\sqrt{-\tilde g}\tilde R\) bracket
+(ledger T01-1), so this variant does not apply.
+\end{notebox}
+
+\subsubsection{Frame dependence of the kinetic/conformal split: \PA, Sec.~V (new item T03-6) \texorpdfstring{\tD}{}}
+\label{t03:frame}
+In Sec.~V (p.~18) \PA{} recalls that the minimally coupled case was treated in \KW{} ([15] there) and the conformal coupling in
+\PA. It then states, for the 4-point diagram of Fig.~2, ``adding these two results will suffice''. This would mean that the full
+4-point part is \KW's 4-point result plus \eqA{59}. The first-draft verifier left this as an open concern. It is settled here.
+
+\paragraph{The two splits.} Write \(\omega\equiv\ln a\) and
+\(\tthreeg^{\mu\nu}\equiv\sqrt{-\tilde g}\,\tilde g^{\mu\nu}=\eta^{\mu\nu}+\kappa\tthreeg_1^{\mu\nu}+\kappa^2\tthreeg_2^{\mu\nu}+\dots\).
+By \eqA{10}, \eqA{11},
+\begin{equation}\label{t03:g2}
+\tthreeg_2^{\mu\nu}=h^{\mu\alpha}h_\alpha{}^\nu-\tfrac12hh^{\mu\nu}+\eta^{\mu\nu}\bigl(\tfrac18h^2-\tfrac14h_{\alpha\beta}h^{\alpha\beta}\bigr).
+\end{equation}
+In the physical frame \(g=a^2\tilde g\) and \(\varphi=a^{1-D/2}\tilde\phi\), so \(\sqrt{-g}g^{\mu\nu}=a^{D-2}\tthreeg^{\mu\nu}\). The
+kinetic term becomes
+\begin{equation}\label{t03:kinsplit}
+-\tfrac12\sqrt{-g}\,g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi
+=-\tfrac12\tthreeg^{\mu\nu}\partial_\mu\tilde\phi\,\partial_\nu\tilde\phi
++\tfrac{D-2}{4}\tthreeg^{\mu\nu}\partial_\mu(\tilde\phi^2)\,\partial_\nu\omega
+-\tfrac{(D-2)^2}{8}\tilde\phi^2\,\tthreeg^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega .
+\end{equation}
+The Weyl identity of T01 (corrected output~1) says that the sum of the kinetic and conformal terms changes only by
+\(\partial_\mu[\frac{D-2}4\tilde\phi^2\tthreeg^{\mu\nu}\partial_\nu\omega]\). The conformal terms
+\(\mathcal L_c^{\rm phys}=-\frac{D-2}{8(D-1)}\varphi^2R\sqrt{-g}\) and \(\mathcal L_c^{\rm resc}=-\frac{D-2}{8(D-1)}\tilde\phi^2\tilde
+R\sqrt{-\tilde g}\) (\eqA{15}) therefore differ by
+\begin{equation}\label{t03:dLc}
+\Delta\mathcal L_c\equiv\mathcal L_c^{\rm phys}-\mathcal L_c^{\rm resc}
+=\tfrac{D-2}{4}\tilde\phi^2\,\partial_\mu\bigl(\tthreeg^{\mu\nu}\partial_\nu\omega\bigr)
++\tfrac{(D-2)^2}{8}\tilde\phi^2\,\tthreeg^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega .
+\end{equation}
+The kinetic terms differ by \(-\Delta\mathcal L_c\), up to a total derivative. Equation~\eqref{t03:dLc} is also what
+\(R[a^2\tilde g]=a^{-2}[\tilde R-2(D-1)\tilde\square\omega-(D-1)(D-2)(\tilde\partial\omega)^2]\) gives. The total is frame
+covariant: \(M^2_{\rm phys}=(aa')^{D/2-1}\tthreeMt^2\) (T01 (5)). The split into kinetic and conformal parts is not.
+
+\paragraph{The difference of the two conformal 4-point kernels.} The \(\kappa^2\tilde\phi^2h^2\) part of \(\Delta\mathcal L_c\)
+carries no derivative on \(\tilde\phi\), so by \eqref{t03:var2}
+\begin{equation}\label{t03:F}
+\Delta\bigl(-i\tthreeMt^2_{\rm 4pt}\bigr)=2i\kappa^2\delta^D(x-x')\,\langle F\rangle_0,\qquad
+F=\tfrac{D-2}{4}\partial_\mu\bigl(\tthreeg_2^{\mu\nu}\partial_\nu\omega\bigr)+\tfrac{(D-2)^2}{8}\tthreeg_2^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega .
+\end{equation}
+Here \(\Delta(-i\tthreeMt^2_{\rm 4pt})\) is the rescaled image \((aa')^{1-D/2}\times\)[physical-frame conformal 4-point] minus
+\eqA{59}. The coincident two-point function is \(\langle h_{\mu\nu}h_{\rho\sigma}\rangle_0(x)=\sum_IT^I_{\mu\nu\rho\sigma}\,i\Delta_I(x;x)\).
+By isotropy, \(\langle\tthreeg_2^{\mu\nu}\rangle_0=\sum_Ii\Delta_I(x;x)\,(g_I\bar\eta^{\mu\nu}+g'_Iu^\mu u^\nu)\), with
+\(g'_I=u_\mu u_\nu[T^{I\mu\alpha}{}_\alpha{}^\nu]-\frac12u_\mu u_\nu\tthreeS^{I\mu\nu}-\frac18\tthreeD_I+\frac14\tthreeT_I\). The three
+coefficients are:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \(A\): the first two terms vanish (\(\bar\eta u=0\)), and
+\(g'_A=\frac{D-1}{2(D-3)}+\frac{(D-1)(D^2-3D-2)}{4(D-3)}=\frac{D(D-1)}4\);
+\item \(B\): \(u_\mu u_\nu[T^{B\mu\alpha}{}_\alpha{}^\nu]=-(D-1)\) and \(\tthreeS_B=\tthreeD_B=0\), so
+\(g'_B=-(D-1)+\frac{D-1}2=-\frac{D-1}2\);
+\item \(C\): \(u_\mu u_\nu[T^{C\mu\alpha}{}_\alpha{}^\nu]=-\frac{2(D-3)}{D-2}\) and
+\(u_\mu u_\nu\tthreeS^{C\mu\nu}=\frac4{D-2}\), so \(g'_C=-2+\frac12=-\frac32\).
+\end{itemize}
+Only \(\partial_0\omega=Ha\) is nonzero, and \(\partial_0i\Delta_A(x;x)=2kHa\). Hence
+\begin{equation}\label{t03:Fval}
+\langle F\rangle_0=H^2a^2\Bigl[\tfrac{D(D-2)}8\sum_Ig'_I\,i\Delta_I(x;x)+\tfrac{D-2}2\,k\,g'_A\Bigr],
+\end{equation}
+with \(i\Delta_A(x;x)=-k\pi\cot(\pi D/2)+2k\ln a\), \(b_0=-k/(D-2)\) and \(c_0=k/((D-2)(D-3))\) (dimensional regularization). The
+result is
+\begin{equation}\label{t03:Delta}
+\begin{aligned}
+\Delta\bigl(-i\tthreeMt^2_{\rm 4pt}\bigr)=i\kappa^2kH^2a^2\,\delta^D(x-x')\Bigl\{&\tfrac{D^2(D-1)(D-2)}{8}\ln a
+-\tfrac{D^2(D-1)(D-2)}{16}\,\pi\cot\tfrac{\pi D}{2}\\
+&+\tfrac{D(2D^3-11D^2+18D-12)}{8(D-3)}\Bigr\}.
+\end{aligned}
+\end{equation}
+At \(D=4\) (\(kH^2a^2=2\tthreeh\)) this contains three pieces:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item the finite, de~Sitter-breaking term \(24\,i\kappa^2\tthreeh\ln a\,\delta^4(x-x')\), which is not of counterterm form;
+\item a divergence \(-12\,\pi\cot(\pi D/2)\,i\kappa^2\tthreeh\delta^D\), with \(\pi\cot(\pi D/2)\simeq2/(D-4)\), which is of the
+\(c_3\) form;
+\item finite constants of the \(c_3\) form.
+\end{itemize}
+\texttt{seq\_check.py} (D) checks \eqref{t03:kinsplit}, \eqref{t03:dLc} (symbolically), \(g'_I\) (explicit components, \(D=4\)--\(7\)),
+\eqref{t03:Fval} and \eqref{t03:Delta}.
+
+\paragraph{Consequences.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item The \KW{} 4-point result is the \emph{physical-frame kinetic} part. Its vertex
+\(-\frac12\kappa^2a^{D-2}\tthreeg_2^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi\) is the conformally coupled scalar's
+physical-frame kinetic vertex, and no scalar propagator enters the seagull. Its rescaled image is the rescaled kinetic 4-point
+minus \eqref{t03:F}.
+\item Therefore \((aa')^{1-D/2}\times\)[\KW{} 4-point] \(+\) \eqA{59} \(=\) [full 4-point] \(-\,\Delta(-i\tthreeMt^2_{\rm 4pt})\).
+At \(D=4\) the sum would carry the spurious, non-counterterm term \(-24i\kappa^2\tthreeh\ln a\,\delta^4\), plus a divergence and
+constants that are absorbable. ``Adding these two results'' is wrong as stated. The correct statement is: full 4-point part
+\(=\) \eqA{59} \(+\) the rescaled kinetic 4-point from \(-\frac12\kappa^2\tthreeg_2^{\mu\nu}\partial_\mu\tilde\phi\partial_\nu\tilde\phi\)
+(\eqB{14}).
+\item No printed number depends on the remark. \PA{} adds nothing. \PB{} computes its kinetic 4-point from the rescaled vertex
+\eqB{14} with the flat background (\PB, p.~4), as required. \PB's own statement in its Sec.~VI holds for that split. Whether
+\eqB{17}--\eqB{57} are evaluated correctly is T13's question.
+\item The finiteness of \eqA{59} and the absence of \(\ln a\) are properties of the rescaled-frame split. The physical-frame
+conformal 4-point is divergent and contains \(\ln a\). Any comparison of \(\ln(aa')\) terms with the \KW{} cancellation pattern
+(global test G08) must be made within one frame.
+\end{itemize}
+Classification: typo, \ie\ an error in a statement on which no printed number depends (ledger T03-6).
+
+\subsubsection{Inheritance of the \KW{} errors}
+\label{t03:kw}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item S1 (overall sign). Its 4-point origin in \KW{} was the rule for derivatives acting on \(\delta^D\) in (I.32). The conformal
+vertex has no derivative on \(\tilde\phi\), and its second variation is \(2\delta^D\) times a coincident graviton loop
+\eqref{t03:var2}. The mechanism cannot occur here. The sign of \eqA{19}/\eqA{59} follows directly from \eqA{14} and \eqA{15}, in
+the definition sign of T01 (4).
+\item B1 (finite part of (I.40)). The analogous contraction here is \eqA{52}--\eqA{54}, which is correct. The coincident objects
+needed here are differentiated limits, not the finite parts of \KW{} (I.35)--(I.36).
+\item \KW{} (I.14) first coefficient. \eqA{48} prints \(\Gamma(\frac D2-1)\) correctly (confirmed by T02); in any case this term
+does not enter.
+\item The other \KW{} items concern the 3-point reduction and renormalization, which T03 does not use.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsection{Comparison with the printed values}
+\label{t03:comp}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}p{0.13\textwidth}p{0.38\textwidth}p{0.43\textwidth}@{}}
+\toprule
+Eq. & printed & derived here\\
+\midrule
+\endhead
+\eqA{17} & \(-\frac{D-2}{8(D-1)}\kappa^2\phi^2(-2h^{\mu\nu}h_{\lambda\nu,\mu}{}^\lambda)\) & same\\
+\eqA{18} & \(\ldots h^{\mu\nu}(x')\partial^\lambda\partial_\mu h_{\mu\nu}(x)\) (all three lines) & \(\ldots h^{\mu\nu}(x')\partial^\lambda\partial_\mu h_{\lambda\nu}(x)\) (T03-1)\\
+\eqA{19} & \(\frac{D-2}{2(D-1)}\kappa^2\), \(\frac{32(D-1)}{D-2}\tthreekt^2\); \(\partial^\lambda\partial_\mu\) (both unprimed) & same\\
+\eqA{20} & \(i[{}^{\mu\nu}\Delta_{\lambda\nu}]=\langle h^{\mu\nu}(x)h_{\lambda\nu}(x')\rangle_0\) & the \(\nu\)-trace of \eqA{42}, exactly what \eqA{19} needs (T02-3, inherited)\\
+\eqA{21} prefactor & \(\frac{32(D-1)}{D-2}\tthreekt^2 i\delta^D\) & same\\
+\eqA{21} coefficients & \(1,-\frac12,-\frac12,-\frac38,-\frac12,\frac12,\frac14,\frac18,\frac14,-\frac14\) & same\\
+\eqA{21} placement & one primed derivative in every term; terms 1 and 6, and 2 and 4, printed identically & terms 1, 2, 3, 9, 10: both on one leg; term 6: \(\partial_\mu\partial'^\lambda\) (T03-2)\\
+\eqA{51} & \(\delta^D\partial\partial i[\Delta]=\lim\partial\partial i[\Delta]\) & \(\delta^D\partial\partial i[\Delta]=\delta^D\lim\partial\partial i[\Delta]\) (T03-3)\\
+\eqA{52}--\eqA{54} & as printed & same\\
+\eqA{55}--\eqA{57} & as printed & same; mixed limits \(X^I=-\tthreeP s_I\eta\) added; traces confirmed by the field equations\\
+\eqA{58} & \(\tthreeP\frac{D^4-6D^3+9D^2+4D-16}{(D-2)^2}\to8\tthreeh\); LHS without \(i\) & same value; LHS needs \(i\) (T03-4)\\
+\eqA{59} values & \(8,20,-16,-32,16,-8,-8,64,-40,-16\) & same\\
+\eqA{59} bracket & sums to \(6\) & \(6\)\\
+\eqA{59} prefactor & \(i\tthreekt^2/3\) & \(i\kappa^2/3=48i\tthreekt^2\) (T03-5)\\
+\eqA{59} final & \(2i\kappa^2\tthreeh\delta^4(x-x')\) & same; finite; \(c_3\) form\\
+\eqA{123}, \eqA{129} & \(+2i\kappa^2\tthreeh\delta^4(x-x')\) & \(=\)\eqA{59}, carried correctly\\
+Sec.~V, p.~18 & \KW{} 4-point result \(+\) \eqA{59} ``will suffice'' & frame mismatch: \eqA{59} \(+\) rescaled kinetic 4-point (\eqB{14}); the \KW{} sum misses \eqref{t03:Delta}, which contains \(24i\kappa^2\tthreeh\ln a\,\delta^4\) (T03-6)\\
+Sec.~V, p.~18 & the \(H^4a^2\delta^4\) term can be removed by \(a^2\Delta c_3H^4\delta^4\) & confirmed; \(\Delta c_3=\mp1/(8\pi^2)\) (added/subtracted vertices)\\
+general \(D\) & not printed & \eqref{t03:resultD}; physical frame \eqref{t03:phys}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ----------------------------------------------------------------------
+\subsection{Code checks \texorpdfstring{\tC}{}}
+\label{t03:code}
+The scripts are in \texttt{code/T03/}, and their outputs are stored in \texttt{expected\_output/}. They are independent of the
+analytic work above. Each is described by what it computes and how. In this pass the scripts were run one at a time:
+\texttt{printed\_inputs.py}, \texttt{derived.py} and the new \texttt{seq\_check.py} (outputs regenerated), and
+\texttt{check\_terms\_21\_vs\_15.py} and \texttt{check\_components.py}, which import the modified modules (outputs identical).
+The other scripts are unchanged, import no local module and have unchanged inputs. Their stored outputs are those of the first
+draft and its verification, in which every script was run.
+\begingroup\sloppy
+\begin{itemize}[leftmargin=1.2em]
+\item \texttt{seq\_check.py} (new in this pass; independent route; 33 checks, all True; about 1\,s). It does five things:
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item[(A)] \texttt{CORRECTED\_INPUTS} \(=\) printed inputs, with the ledger status of each entry.
+\item[(B)] Ledger T02-2: second derivatives of \(F(y)\) and of \((aa')^{D/2-1}F(y)\) along \(x'=x+\epsilon(0.3,1)\),
+\(\epsilon=10^{-2},10^{-4},10^{-6}\). The fitted power is \(\epsilon^{-D}\) at \(D=-1.3\) (\(\to0\)) and at \(D=3.3\), for
+both readings.
+\item[(C)] The \(y\) and \(\ln(aa')\) rules; \(s_I\) from the printed \((y/4)^1\) coefficients and \(k\); the field-equation trace
+relations \eqref{t03:trace} from \eqA{38}--\eqA{40} and the \(n=0\) coefficients; the ten values, \(\Sigma(D)\) and the result in
+explicit components with exact rationals at \(D=4,5,6,7\), from a fresh transcription of \eqA{15}; the printed \eqA{21} read
+literally (bracket 18).
+\item[(D)] T03-6: \eqref{t03:kinsplit} and \eqref{t03:dLc} symbolically; \(\langle\tthreeg_2^{\mu\nu}\rangle\) in components at
+\(D=4\)--\(7\) (structure \(g\bar\eta+g'uu\), \(g'_I\)); \eqref{t03:Fval} by explicit differentiation in \(\eta\);
+\eqref{t03:Delta} and its \(D=4\) value \(24\).
+\item[(E)] The physical-frame form, T10's row test, the expansion \(2+(3-\gamma)(D-4)\), and \(\Delta c_3\).
+\end{itemize}
+\item \texttt{check\_coincidence\_explicit.py} (symbolic, explicit coordinates, \(D=4,5,6,7\)). The surviving terms
+\(c_1(y/4)+k\ln(aa')\) and a \((y/4)^2\) control term are differentiated in coordinates, with \(y\) from \eqA{33} and the printed
+\(n=1,2\) coefficients; then \(x'\to x\). Results: \(S^I\) and \(X^I\) of \eqref{t03:SX} in every component; the printed
+\eqA{55}--\eqA{57}; \(S+X=\frac12\partial\partial[i\Delta(x;x)]\); the \(y^2\) term drops out. All True.
+\item \texttt{check\_coincidence\_hypergeometric.py}.
+(a) Symbolic in coordinates (\(D=4,5\)): \(a^{D-2}(\partial y)^2=a^DH^2(4y-y^2)\), \(D_Ay=a^DH^2D(2-y)\) and
+\(D_A\ln a=-(D-1)H^2a^D\), which give the ODEs.
+(b) Symbolic in \(D,n\): the printed coefficients of \eqA{48}--\eqA{50}, integer and non-integer powers, satisfy the recursions; the
+\(n=1\) coefficients are fixed by \(k\) or by \(b_0,c_0\).
+(c) Symbolic: the connection formula applied to the closed forms gives the leading \(\tthreeK\Gamma(\frac D2-1)(4/y)^{D/2-1}\) and the
+printed \((y/4)^0\), \((y/4)^1\) coefficients.
+(d) Numerical: series against closed forms at \(D=3.3, 4.7\) and \(y=0.4,1.2,2.8\); differences \(\le5\times10^{-29}\).
+(e) Numerical, at sample points: the coincidence limits from the closed forms at \(D=-0.6\) and \(-1.4\), where they exist
+literally. The maximal deviation from \eqref{t03:SX} falls as \(\epsilon^{0.6}\) and \(\epsilon^{1}\).
+\item \texttt{check\_components.py} (explicit components, hand-written index sums for each term, \(D=4,\dots,7\)): \eqA{52}--\eqA{54}
+component by component; the ten values against \eqref{t03:Vexplicit}; the printed \eqA{59} numbers at \(D=4\); the literal primes.
+\item \texttt{check\_terms\_21\_vs\_15.py} (symbolic). A lattice Hessian gives the factor 2 of \eqref{t03:var2}, and
+\(2\,\mathrm{LCC}\,c_i\kappa^2=\frac{32(D-1)}{D-2}\tthreekt^2r_i^{(21)}\) for all ten terms. A canonical-structure comparison of
+each printed \eqA{21} term with \eqA{15} gives three outcomes: terms 4, 5, 7, 8 match; terms 1, 2, 3, 9, 10 differ in placement;
+term 6 has the structure of term 7.
+\item \texttt{derived.py}: \texttt{assemble(inputs)} carries out the whole chain symbolically in \(D\) with an abstract
+\(\eta\)/\(u\) contraction engine (\texttt{tensor\_engine.py}). It is run on \texttt{CORRECTED\_INPUTS}, and
+\texttt{corrected\_outputs()} returns the hand-off of Section~\ref{t03:out}.
+\item \texttt{check\_input\_bracket15.py} (input sanity check, exact rationals). For random polynomial \(h\) in \(D=3,4,5\)
+(11--12 instances each), \(\sqrt{-g}R\) of \(g=\eta+\epsilon h\) to \(O(\epsilon^2)\) equals the ten-term bracket of \eqA{15}.
+\item \texttt{verify\_jet\_wick.py} (first-draft verifier; exact rationals, \(D=4,\dots,14\)). It builds \((\sqrt{-g}R)^{(2)}\) from
+the metric as a quadratic form in \(h,\partial h,\partial\partial h\), compares it with \eqA{15} monomial by monomial, and
+Wick-contracts it with \eqref{t03:SX} and \(T^I\). Each compared quantity times \(D(D-2)^2(D-3)\) is a polynomial of degree
+\(\le7\), so the 11 points prove the closed forms for all \(D\).
+\item \texttt{verify\_coincidence.py} (first-draft verifier). It re-derives \(S^I\) and \(X^I\) in explicit coordinates, checks the
+\((y/4)^1\) coefficients via the ODE and the \({}_2F_1\) closed forms, and checks numerical limits of \(i\Delta_B\) at
+\(D=-1.3\) (sample points).
+\end{itemize}
+\endgroup
+
+% ----------------------------------------------------------------------
+\subsection{Verdicts}
+\label{t03:verdicts}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.17\textwidth}p{0.15\textwidth}p{0.62\textwidth}@{}}
+\toprule
+target & verdict & evidence\\
+\midrule
+\endhead
+\eqA{17} & confirmed & first quartic term of \eqA{15}\\
+\eqA{18} & typo (T03-1) & \(h_{\mu\nu}\to h_{\lambda\nu}\) for the differentiated field, all three lines; no effect\\
+\eqA{19} & confirmed & both prefactors and the \(\tthreekt\) relation; both derivatives on one leg\\
+\eqA{20} & confirmed (as a trace) & the \(\nu\)-trace of \eqA{42}, exactly what \eqA{19} uses; the trace notation is the inherited item T02-3 (not counted)\\
+\eqA{21} prefactor, coefficients & confirmed & \eqref{t03:M4r}; \texttt{check\_terms\_21\_vs\_15.py}\\
+\eqA{21} placement & typo (T03-2) & same-leg terms 1, 2, 3, 9, 10 printed with one primed derivative; term 6 printed as term 7 (harmless); \eqA{19}, \eqA{51}, \eqA{58} and the printed \eqA{59} use the correct placement; read literally, \eqA{21} gives \(6i\kappa^2\tthreeh\delta^4\)\\
+\eqA{51} & typo (T03-3) & \(\delta^D\) dropped on the right-hand side\\
+\eqA{52}--\eqA{54} & confirmed & exact in \(D\); components \(D=4\)--\(7\)\\
+\eqA{55}--\eqA{57} & confirmed & exact in \(D\); explicit coordinates; closed forms at \(\mathrm{Re}\,D<0\); field-equation trace check; independent of the reading of \(i\Delta_{\rm cf}\)\\
+\eqA{58} value & confirmed & exact in \(D\) and at \(D=4\)\\
+\eqA{58} LHS & typo (T03-4) & \(i\) of the propagator missing\\
+\eqA{59} values & confirmed & all ten, with the correct placement\\
+\eqA{59} bracket sum & confirmed & \(6\)\\
+\eqA{59} prefactor & typo (T03-5) & \(i\tthreekt^2/3\) must be \(i\kappa^2/3\); final result unaffected\\
+\eqA{59} final & confirmed & \(2i\kappa^2\tthreeh\delta^4\) (rescaled frame, definition sign); general-\(D\) form \eqref{t03:resultD}\\
+finiteness & confirmed & no \(1/(D-4)\) pole; \(2+(3-\gamma)(D-4)\)\\
+\(c_3\) form & confirmed & \(\propto i\kappa^2H^4a^2\delta^D\), the vertex \eqA{96} (\(=\tilde{\mathcal V}[P_3]\), T10); de~Sitter invariant in the physical frame; removable by \(\Delta c_3=\mp1/(8\pi^2)\) (vertices added / subtracted)\\
+\eqA{123}, \eqA{129} (4-point term) & confirmed & carried as \(+2i\kappa^2\tthreeh\delta^4\), equal to \eqA{59}\\
+Sec.~V remark on adding \KW{} and \eqA{59} & typo (T03-6; statement-level) & frame mismatch, Section~\ref{t03:frame}; the \KW{} sum misses \eqref{t03:Delta}, which contains \(24i\kappa^2\tthreeh\ln a\,\delta^4\); no printed number depends on it; \PB{} uses the rescaled kinetic vertex\\
+input \eqA{15} & confirmed & T01; equal to \((\sqrt{-g}R)^{(2)}\) (random configurations, \(D=3,4,5\); exact jet identity, \(D=4\)--\(14\))\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ----------------------------------------------------------------------
+\subsection{Reader flags concerning T03: rulings}
+\label{t03:flags}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.18\textwidth}p{0.51\textwidth}@{}}
+\toprule
+flag & ruling & reason\\
+\midrule
+\endhead
+A1, 4-point part: \eqA{19}/\eqA{21} contain the factor 2 & not an error & \(\delta^2\tilde\phi^2/\delta\tilde\phi\delta\tilde\phi'=2\delta^D\) is included in both, as derived. The factor 4 of the 3-point part \eqA{26} is T04's; T01 (4) gives \(-4\tthreekt^2\) there.\\
+A2, as far as \eqA{59} is concerned & sign of \eqA{59} confirmed; relative sign not decided here & \(+2i\kappa^2\tthreeh\delta^4\) follows from \eqA{14}--\eqA{15} in the definition sign of T01 (4), with no free convention. \eqA{123} and \eqA{129} carry it unchanged. Its sign relative to the \(d_i\) terms and Table~IV is a question for T04, T11, T12 and G11 (see also T10-6).\\
+A10: primes in \eqA{21} not literal & confirmed (T03-2, typo) & \eqA{15} puts both derivatives on one leg in terms 1, 2, 3, 9, 10. Only this placement reproduces the printed \eqA{59} values. Read literally, the primes give 18, i.e.\ \(6i\kappa^2\tthreeh\delta^4\). Recomputed independently in this pass.\\
+A11: \eqA{59} prefactor \(i\tthreekt^2/3\) & confirmed (T03-5, typo) & \(\frac{32(D-1)}{D-2}\tthreekt^2\to48\tthreekt^2=\kappa^2/3\) at \(D=4\). The printed final \(2i\kappa^2\) needs \(i\kappa^2/3\).\\
+A12: \eqA{12} label vs \eqA{15} & \eqA{15} correct; \eqA{12} is ledger T01-1 & No effect on T03, which uses \eqA{15}. If the bracket were that of \(\tilde R^{(2)}\) alone, the result would be \(4i\kappa^2\tthreeh\delta^4\); that variant does not apply.\\
+A13: frame of \(M^2\) & ledger T01-2a, T01-2c & \eqA{59} is the rescaled-frame kernel \(\tthreeMt^2\). The physical-frame form is \eqref{t03:phys}, a de~Sitter-invariant mass term with \(m^2_{\rm 4pt}=-\kappa^2H^4/(8\pi^2)\).\\
+A20 (parts): \eqA{18} index, \eqA{51} \(\delta^D\), \eqA{58} \(i\) & confirmed (T03-1, T03-3, T03-4) & as in the verdict table; no effect.\\
+A24 (parts): \(i\Delta_{\rm cf}\) used for two objects; \(\delta^D\) and \(\delta^4\) mixed in \eqA{123} & no effect on T03 & The \(i\Delta_{\rm cf}\) reading is T02-2; both readings give zero at coincidence (Section~\ref{t03:coinc}). The 4-point term is finite and evaluated at \(D=4\), so \(\delta^4\) is appropriate for it in \eqA{123}.\\
+A25: 4-point term redundant with \(\Delta c_3\) & correct observation, not an error & The term is finite and exactly of the form of vertex \eqA{96} (\(\tilde{\mathcal V}[P_3]=I_3\), T10). It can be absorbed into the arbitrary \(\Delta c_3\), as \PA{} itself says (\(\Delta c_3=-1/(8\pi^2)\) with added vertices).\\
+\PB{} flag ``\(\ln(aa')\) terms do not cancel'' (against \PA's 4-point part?) & no \(\ln(aa')\) term in \eqA{59} (confirmed) & \(k\ln(aa')\) enters only through \(\partial_0^2\ln a=H^2a^2\), so the rescaled-frame conformal 4-point cannot cancel \PB's \(\ln(aa')\) terms. In the physical-frame split, the conformal 4-point would contain \(\frac{D^2(D-1)(D-2)}{8}i\kappa^2kH^2a^2\ln a\,\delta^D\) (Section~\ref{t03:frame}). Comparisons with the \KW{} cancellation must therefore be made within one frame (G08).\\
+\PB{} flag ``(20), input from Paper A: \(4\tthreekt^2\)'' & not a T03 target & It concerns the 3-point normalization \eqA{26} (T04).\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ----------------------------------------------------------------------
+\subsection{History: first draft and its adversarial verification}
+\label{t03:verify}
+The first draft derived T03 from the printed inputs. An adversarial verifier then re-derived the whole chain by hand and by a
+second route in code (\texttt{verify\_jet\_wick.py}). That route starts from \(\sqrt{-g}R\) for \(g=\eta+\epsilon h\), not from
+the printed bracket, so the placement follows from the jet structure, and it works in explicit components with exact
+rationals for \(D=4,\dots,14\). It reproduced all ten values, \(\Sigma(D)\), the general-\(D\) result and the split \(+4\)/\(-2\),
+and found \(\langle B\rangle=-6\,\tthreeP\) at \(D=4\). It also showed that \eqA{15} equals \((\sqrt{-g}R)^{(2)}\) monomial by
+monomial for each \(D\). The verifier made only precision edits, and no verdict changed. One concern stayed open: the frame
+question of Sec.~V. It is settled in this pass (Section~\ref{t03:frame}).
+
+\paragraph{What remains an assumption.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item The dimensional-regularization rule: analytic continuation from \(\mathrm{Re}\,D<0\), with \(\delta^D(0)=0\).
+\item The \(T^*\) convention of \eqref{t03:wick}, which in dimensional regularization coincides with the \(T\) convention.
+\end{itemize}
+The numerical evidence at \(\mathrm{Re}\,D<0\) consists of sample points: \(D=-0.6\) and \(-1.4\) (first draft), \(D=-1.3\)
+(verifier), and \(D=-1.3\) for the \(i\Delta_{\rm cf}\) term (this pass).
+
+% ----------------------------------------------------------------------
+\subsection{Calculation record}
+\label{t03:record}
+\begin{enumerate}[leftmargin=1.4em,nosep]
+\item \textbf{Printed equations re-read (this pass).} \PA{} pp.~3, 4, 6, 7, 8, 17 at 200\,dpi; 400\,dpi crops of \eqA{18} and
+\eqA{21}; 300\,dpi crop of \eqA{59}. All agree with \texttt{printed\_inputs.py} and \texttt{printed\_targets.py}. The Sec.~V
+text (p.~18) and the 4-point term of \eqA{123}, \eqA{129} were read for the comparisons.
+\item \textbf{Re-derived by hand (this pass), before reading the reader flags:}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item the factor \(2\delta^D\) and the prefactor chain;
+\item the structure of every printed term of \eqA{21}, which confirms the literal reading of the primes;
+\item the rules for \(y\) and \(\ln(aa')\);
+\item the \(n=1\) coefficients from the printed series via the ODE recursion, and the \(n=0\) coincident values \(b_0\), \(c_0\)
+via the Gauss value of \({}_2F_1\);
+\item the field-equation trace relations \eqref{t03:trace};
+\item \eqA{52}--\eqA{54} and the traces;
+\item all ten values at \(D=4\) and their general-\(D\) forms, \(\Sigma(4)=3\), and the final \(2\);
+\item the physical-frame form and \(m^2_{\rm 4pt}\);
+\item the frame split \eqref{t03:kinsplit}--\eqref{t03:Delta}, including \(g'_{A,B,C}\).
+\end{itemize}
+\item \textbf{Ledger entries checked against T03.} See the table of Section~\ref{t03:seq}. No input value changes. T01-2c, T02-2,
+T02-3 and the T02 \(\delta\)-rule change only readings, and the result is independent of them. T10-6 and T10-2 fix the wording of
+the \(c_3\) remark.
+\item \textbf{Code (this pass).} The new \texttt{seq\_check.py} (33/33 True). \texttt{LEDGER\_STATUS}, \texttt{CORRECTED\_INPUTS} and
+\texttt{corrected\_outputs()} were added. Scripts rerun one at a time (Section~\ref{t03:code}); Python 3.13.1, SymPy 1.14.0,
+mpmath 1.3.0.
+\item \textbf{Reader flags.} Ruled after the re-check (Section~\ref{t03:flags}).
+\item \textbf{Changes in this pass.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item New item T03-6, with its derivation.
+\item The from-memory remark on \(\langle\partial\varphi\partial\varphi\rangle\) was replaced by the field-equation check.
+\item Two notes were added, on \(i\Delta_{\rm cf}\) (T02-2) and on the \(\delta\)-term (T02).
+\item The \(c_3\) remark was stated with T10's insertion convention.
+\item The physical-frame form was added, now from ledger T01-2c rather than as an assumption.
+\item The verdicts on \eqA{20}, \eqA{123}/\eqA{129} and Sec.~V were added.
+\item Ledger labels T03-1 to T03-6 were attached.
+\end{itemize}
+\item \textbf{Not done.} The 3-point part and the counterterms were not examined beyond the \(c_3\) structure. The rescaled
+kinetic 4-point (\eqB{14}, \eqB{17}--\eqB{57}) was not evaluated; only its role in the frame split is stated (T13).
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\subsection{Corrected outputs for later tasks}
+\label{t03:out}
+\begin{resultbox}[T03 corrected outputs (layer L1)]
+Machine-readable form: \texttt{corrected\_outputs()} in \texttt{code/T03/derived.py}.
+\begin{enumerate}[leftmargin=14pt,itemsep=2pt]
+\item \textbf{Definition and frame.} \(-i\tthreeMt^2_{\rm 4pt}=\langle i\delta^2S_4/\delta\tilde\phi(x)\delta\tilde\phi(x')\rangle_0\) (T01 (4)),
+for the rescaled field \(\tilde\phi=a^{D/2-1}\varphi\) on \(\tilde g=\eta+\kappa h\). There is no free sign convention.
+\item \textbf{Result.}
+\(-i\tthreeMt^2_{\rm 4pt}=-\frac{D(D^2-9D+16)}{16}\frac{\Gamma(D-1)}{\Gamma(D/2)}\frac{H^D}{(4\pi)^{D/2}}\,i\kappa^2a^2\delta^D(x-x')\),
+which tends to \(2i\kappa^2\tthreeh\delta^4(x-x')\) at \(D=4\). It is finite, with coefficient \(2+(3-\gamma)(D-4)\). It contains no
+\(\ln a\). By origin, \(k\ln(aa')\) gives \(+4\) and the de~Sitter-invariant part \(-2\).
+\item \textbf{Structure.} A pure \(H^4a^2\delta^D\) term (\(\mathsf S_3\)), symmetric under \(x\leftrightarrow x'\). It adds only a
+finite piece to the \(H^4a^2\) coefficient, with no pole, and passes T10's row test trivially. \PA{} keeps it separate from
+\(d_3\) in \eqA{123} and \eqA{129}, with the sign of \eqA{59}.
+\item \textbf{Physical frame} (T01-2c): \eqref{t03:phys},
+\(2i\kappa^2\frac{H^4}{16\pi^2}a^4\delta^4=2i\kappa^2\frac{H^4}{16\pi^2}\sqrt{-\hat g}\,\delta^4\). This is a de~Sitter-invariant mass
+term, \(m^2_{\rm 4pt}=-\kappa^2H^4/(8\pi^2)\). It is removable: \(\Delta c_3=-1/(8\pi^2)\) with the vertices added (T10, \PB,
+\PC), or \(+1/(8\pi^2)\) in the subtracted convention of \eqA{128}--\eqA{129}.
+\item \textbf{Coincidence tensors} (units \(\tthreeP=kH^2a^2\); reusable, e.g.\ by T13):
+\(S^I_{\alpha\beta}=\tthreeP(s_I\eta_{\alpha\beta}+\delta_{IA}u_\alpha u_\beta)\) and
+\(X^I_{\alpha\beta}=-\tthreeP s_I\eta_{\alpha\beta}\), with \(s_A=\frac{D-1}D\), \(s_B=-\frac1D\), \(s_C=\frac2{D(D-2)}\). They do not
+depend on the reading of \(i\Delta_{\rm cf}\). The \(\delta\)-terms of \(\partial\partial'\) vanish at coincidence. The coincident
+values are \(i\Delta_A(x;x)=-k\pi\cot\frac{\pi D}2+2k\ln a\), \(b_0=-\frac{k}{D-2}\) and \(c_0=\frac{k}{(D-2)(D-3)}\).
+\item \textbf{Corrected printed items.}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \eqA{18}: the differentiated field is \(h_{\lambda\nu}\).
+\item \eqA{21}: the placement is that of (A.21\('\)).
+\item \eqA{51}: \(\delta^D\) appears on both sides.
+\item \eqA{58}: the propagator carries its \(i\).
+\item \eqA{59}: the prefactor is \(i\kappa^2/3\).
+\end{itemize}
+\item \textbf{Frame split} (T03-6; for T13, G05, G08, G11). The full 4-point part is \eqA{59} plus the rescaled kinetic 4-point
+from \eqB{14}; \KW's physical-frame 4-point is not the kinetic part. The rescaled image of the physical-frame conformal 4-point is
+\eqA{59}\({}+{}\)\eqref{t03:Delta}, with
+\(\langle\tthreeg_2^{\mu\nu}\rangle\) coefficients \(g'_A=\frac{D(D-1)}4\), \(g'_B=-\frac{D-1}2\), \(g'_C=-\frac32\). Its \(\ln a\) term
+is \(24i\kappa^2\tthreeh\ln a\,\delta^4\) at \(D=4\).
+\end{enumerate}
+\end{resultbox}

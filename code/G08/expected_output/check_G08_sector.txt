@@ -1,0 +1,80 @@
+====================================================================================================
+(b1) ln(aa') sector, diagram by diagram (per unit kappa^2 k; general u(eta); p^2 <-> -Lap)
+====================================================================================================
+  kinetic 4-point (B (17))
+      [d_eta^0 delta]  I*D*p**2*(D - 5)*u(eta)/2
+      [d_eta^1 delta]  I*D*(D - 1)*Derivative(u(eta), eta)/2
+      [d_eta^2 delta]  I*D*(D - 1)*u(eta)/2
+  conformal 4-point (A (21)/(59))
+      [d_eta^0 delta]  I*D*(D - 2)*Derivative(u(eta), (eta, 2))/4
+  kinetic-kinetic 3-point (B (22))
+      [d_eta^0 G~]  -2*p**4*(D - 4)*(u(eta) + u(etap))/(D - 3)
+      [d_eta^1 G~]  -2*p**2*(Derivative(u(eta), eta) - Derivative(u(etap), etap))/(D - 3)
+      [d_eta^0 delta]  -2*I*p**2*(D - 5)*u(eta)/(D - 3)
+      [d_eta^1 delta]  -2*I*(D - 1)*Derivative(u(eta), eta)/(D - 3)
+      [d_eta^2 delta]  -2*I*(D - 1)*u(eta)/(D - 3)
+  cross 3-point, both orderings (B (28))
+      [d_eta^0 G~]  -p**2*(D - 2)*(Derivative(u(eta), (eta, 2)) + Derivative(u(etap), (etap, 2)))/((D - 3)*(D - 1))
+      [d_eta^0 delta]  -I*(D - 2)*Derivative(u(eta), (eta, 2))/(D - 3)
+  CC-CC 3-point (A (26))
+      0
+  CC-CC 3-point identically zero: True  (T02-4: every i Delta_A term of A (60) carries Lap or d^2 d'^2)
+  4-point CC part (xi^2) zero: True
+
+====================================================================================================
+(b2) factorization and symmetry
+====================================================================================================
+  V1[A]_{x'} G~ = {('G', 0): kappa*pA, ('L', 0): I*kappa*tA/2} ; V1[A]_x G~ = {('G', 0): kappa*pA, ('L', 0): I*kappa*tA/2}
+    i.e. V1[A] G = (i kappa/2) trA delta^D - kappa A_ij d_i d_j G  (pAp <-> -A_ij d_i d_j): the constant-tensor vertex collapses on the propagator
+  3-point = -V1[B ln a]_x o (V1[A]_x' G) - V1[B ln a']_x' o (V1[A]_x G): True
+  normal part: c0 symmetric: True ; c1 antisymmetric: True
+  local part self-adjoint (f1 = f2'): True
+
+====================================================================================================
+(b3) comparison with the ledger (corrected) pieces, exact in D, after u -> ln a
+====================================================================================================
+  kinetic 4-point  == T13 (4) ln part                      : True
+  conformal 4-point = i kappa^2 k c H^2 a^2 delta, c = D*(D - 2)/4 ; D=4: 2  (T03 (2): +4 in i kappa^2 H^4 a^2/16pi^2 = 2 per i kappa^2 k H^2 a^2) -> True
+     T03 total -D*(D**2 - 9*D + 16)/16 -> dS-invariant share -D*(D**2 - 5*D + 8)/16 ; D=4: -1 (T03: -2 in 16pi^2 units = -1 here)
+  kinetic 3-point, local     == T15 (1) local               : True
+  kinetic 3-point, nonlocal  == T14 (8) = T15 (1) nonlocal  : True
+  cross 3-point, nonlocal    == T19 (1)                     : True
+  cross 3-point, local       == T19-3 = T18 (5) log share   : True
+     (in units kappa kappa~: multiply by 8(D-1)/(D-2); local -8i(D-1)/(D-3) k H^2 a^2, nonlocal 8/(D-3) k H^2 (a^2+a'^2) Lap G)
+
+====================================================================================================
+(b4) totals
+====================================================================================================
+  local parts, symmetric ln(aa') convention, exact in D:  -iM^2 >= i kappa^2 (k/H^2) delta^D x
+    { sum_j alpha_j ln(aa') S_j + beta_j S_j },  S2 = H^2a^2Box, S6 = H^3a d0, S3 = H^4a^2, S4 = H^2Lap
+   kinetic 4-point    alpha: (S2,S6,S3,S4) = (-D*(D - 1)/4, -D*(D - 2)*(D - 1)/4, 0, D)
+                      beta : (S2,S6,S3,S4) = (0, 0, -D*(D - 1)/4, 0)
+                      D=4, units i kappa^2/(4pi)^2 (x2): alpha = [-6, -12, 0, 8], beta = [0, 0, -6, 0]
+   conformal 4-point  alpha: (S2,S6,S3,S4) = (0, 0, 0, 0)
+                      beta : (S2,S6,S3,S4) = (0, 0, D*(D - 2)/4, 0)
+                      D=4, units i kappa^2/(4pi)^2 (x2): alpha = [0, 0, 0, 0], beta = [0, 0, 4, 0]
+   kinetic 3-point    alpha: (S2,S6,S3,S4) = ((D - 1)/(D - 3), (D - 2)*(D - 1)/(D - 3), 0, -4/(D - 3))
+                      beta : (S2,S6,S3,S4) = (0, 0, (D - 1)/(D - 3), 0)
+                      D=4, units i kappa^2/(4pi)^2 (x2): alpha = [6, 12, 0, -8], beta = [0, 0, 6, 0]
+   cross 3-point      alpha: (S2,S6,S3,S4) = (0, 0, 0, 0)
+                      beta : (S2,S6,S3,S4) = (0, 0, -(D - 2)/(D - 3), 0)
+                      D=4, units i kappa^2/(4pi)^2 (x2): alpha = [0, 0, 0, 0], beta = [0, 0, -4, 0]
+   TOTAL              alpha: (S2,S6,S3,S4) = (-(D - 4)*(D - 1)*(D + 1)/(4*(D - 3)), -(D - 4)*(D - 2)*(D - 1)*(D + 1)/(4*(D - 3)), 0, (D - 4)*(D + 1)/(D - 3))
+                      beta : (S2,S6,S3,S4) = (0, 0, -(D - 4)*(D + 1)/(4*(D - 3)), 0)
+                      D=4, units i kappa^2/(4pi)^2 (x2): alpha = [0, 0, 0, 0], beta = [0, 0, 0, 0]
+  TOTAL local == -(D-4)(D+1)/(4(D-3)) i kappa^2 k {(D-1) L d^2 + H^2 a^2 - 4 L Lap} delta^D : True
+     -> 0 at D = 4 (no pole multiplies it: the ln sector is finite)
+  kinetic (4pt+3pt) local: alpha = [-(D - 4)*(D - 1)*(D + 1)/(4*(D - 3)), -(D - 4)*(D - 2)*(D - 1)*(D + 1)/(4*(D - 3)), 0, (D - 4)*(D + 1)/(D - 3)]  beta_S3 = -(D - 4)*(D - 1)*(D + 1)/(4*(D - 3))
+  conformal 4pt + cross local: beta_S3 = (D - 4)*(D - 2)*(D + 1)/(4*(D - 3)) = (D-2)(D-4)(D+1)/(4(D-3)) -> True
+     i.e. at D=4 the conformal 4-point ln share (+2 = +4 in 16pi^2 units, T03) cancels the cross local log term (-2 = -4, T19-3).
+  prior D10 (KW07, MMC): kinetic local remainder proportional to (D-4)(D+1)/(4(D-3)); here kinetic part = -(D-4)(D+1)/(4(D-3)) x {(D-1)[L d^2 + H^2a^2] - 4 L Lap}: True
+  TOTAL nonlocal (general u; per unit k):
+      [d_eta^0 G~]  -p**2*(2*D**2*p**2*u(eta) + 2*D**2*p**2*u(etap) - 10*D*p**2*u(eta) - 10*D*p**2*u(etap) + D*Derivative(u(eta), (eta, 2)) + D*Derivative(u(etap), (etap, 2)) + 8*p**2*u(eta) + 8*p**2*u(etap) - 2*Derivative(u(eta), (eta, 2)) - 2*Derivative(u(etap), (etap, 2)))/((D - 3)*(D - 1))
+      [d_eta^1 G~]  -2*p**2*(Derivative(u(eta), eta) - Derivative(u(etap), etap))/(D - 3)
+  TOTAL nonlocal at D=4 after u -> ln a: {('G', 0): -2*p**2*(eta**2 + etap**2)/(3*eta**2*etap**2), ('G', 1): -2*p**2*(eta - etap)/(eta*etap)}
+  == kappa^2 k Lap{ 2H(a-a') d0 + (2/3) H^2 (a^2+a'^2) } G  : True
+  coefficient of ln(aa') in the nonlocal part: -2(D-4)/(D-3) Lap^2 G (kinetic only) -> 0 at D=4
+  => at D = 4 the complete ln sector carries no ln(aa') factor at all, local or nonlocal;
+     what survives is nonlocal and ln-free: kappa^2 k Lap{2H(a-a') d0 + (2/3)H^2(a^2+a'^2)} G,
+     of which 2H(a-a')d0 Lap G is kinetic (Table I' = 4/x, -8 ln x rows) and (2/3)H^2(a^2+a'^2)Lap G
+     is cross (Table II' = 16/x per kappa kappa~ = 4/(3x) per kappa^2).

@@ -1,0 +1,28 @@
+Part 1: exact-in-D identities on S^D (max relative residual over phi = c^0..c^5)
+  D = 3.37   norm A34: 1.8e-38  106: 1.4e-40  107: 3.4e-40  108: 1.9e-38  109: 1.8e-38  110: 1.0e-37  OK
+  D = 4.61   norm A34: 5.1e-40  106: 7.5e-41  107: 3.9e-41  108: 5.6e-40  109: 4.8e-40  110: 5.0e-40  OK
+  D = 5.23   norm A34: 1.3e-39  106: 5.1e-41  107: 4.0e-41  108: 8.3e-41  109: 1.3e-39  110: 4.6e-41  OK
+  D = 4.0007 norm A34: 1.8e-39  106: 1.4e-40  107: 4.3e-41  108: 5.2e-38  109: 1.8e-39  110: 5.2e-38  OK
+  control: (109) with the delta coefficient doubled, phi = 1: residual = 1.0 (must be O(1))
+
+Part 2: D -> 4 on S^D; entries are (pole, finite part - nonlocal part) for phi = c^0 .. c^5
+  (111) printed [(4/y)^(D-2)]                  all zero: True
+  (112) printed                                all zero: True
+  (113) printed                                all zero: True
+  (114') derived                               all zero: True
+  (147) printed (local ok, nonlocal printed)   all zero: False
+      phi = c^0: pole = 0,  finite difference = pi**2/(48*H**4)
+      phi = c^1: pole = 0,  finite difference = -163*pi**2/(432*H**4)
+      phi = c^2: pole = 0,  finite difference = -1921*pi**2/(1728*H**4)
+      phi = c^3: pole = 0,  finite difference = -1817*pi**2/(960*H**4)
+      phi = c^4: pole = 0,  finite difference = -11933*pi**2/(4320*H**4)
+      phi = c^5: pole = 0,  finite difference = -775013*pi**2/(211680*H**4)
+  A(114) printed local + derived nonlocal      all zero: False
+      phi = c^0: pole = 0,  finite difference = 0
+      phi = c^1: pole = pi**2*(H - 1)*(H + 1)/(6*H**4),  finite difference = pi**2*(H - 1)*(H + 1)*(-12*log(H) - 25 - 12*log(2) + 6*EulerGamma + 6*log(pi))/(72*H**4)
+      phi = c^2: pole = 5*pi**2*(H - 1)*(H + 1)/(6*H**4),  finite difference = pi**2*(H - 1)*(H + 1)*(-30*log(H) - 64 - 30*log(2) + 15*EulerGamma + 15*log(pi))/(36*H**4)
+      phi = c^3: pole = 2*pi**2*(H - 1)*(H + 1)/H**4,  finite difference = pi**2*(H - 1)*(H + 1)*(-48*log(H) - 103 - 48*log(2) + 24*EulerGamma + 24*log(pi))/(24*H**4)
+      phi = c^4: pole = 11*pi**2*(H - 1)*(H + 1)/(3*H**4),  finite difference = pi**2*(H - 1)*(H + 1)*(-66*log(H) - 142 - 66*log(2) + 33*EulerGamma + 33*log(pi))/(18*H**4)
+      phi = c^5: pole = 35*pi**2*(H - 1)*(H + 1)/(6*H**4),  finite difference = 5*pi**2*(H - 1)*(H + 1)*(-84*log(H) - 181 - 84*log(2) + 42*EulerGamma + 42*log(pi))/(72*H**4)
+
+Part 1 OK: True | Part 2 (111)-(113) and derived (114') OK: True

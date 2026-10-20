@@ -1,0 +1,44 @@
+CORRECTED_INPUTS differ from INPUTS only in: ['c104', 'pref130']
+C105 | B (105), p. 13
+     {'C1': 4, 'C2': (4*D - 8)/(D - 3), 'C3': 4/(D - 3), 'C4': (4*D - 4)/(D - 3)}
+c104 | B (104), p. 13
+     {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+     note: coefficients of A and C in the 3rd+4th terms (label 3) and 5th+6th terms (label 4); the outer d_0 (d'_0) acts on everything (kinetic vertex at x (x'))
+c113_120 | B (113)-(120), pp. 15-17 (second forms, after d^2 -> -d_0^2 + Lap)
+     {('113', 'T4', 'C'): 8/(D - 2), ('113', 'T6', 'C'): -8/(D - 2), ('114', 'T4', 'A'): (4 - 4*D)/(D - 3), ('114', 'T6', 'A'): (4*D - 4)/(D - 3), ('114', 'T4', 'C'): 8/((D - 3)*(D - 2)), ('114', 'T6', 'C'): -8/((D - 3)*(D - 2)), ('115', 'T6', 'C'): (12 - 4*D)/(D - 2), ('115', 'T4', 'C'): -4/(D - 2), ('116', 'T4', 'A'): 4/(D - 3), ('116', 'T4', 'C'): -4/((D - 3)*(D - 2)), ('116', 'T6', 'C'): -4/(D - 2), ('117', 'T5', 'C'): -8/(D - 2), ('117', 'T3', 'C'): 8/(D - 2), ('118', 'T5', 'A'): (4*D - 4)/(D - 3), ('118', 'T3', 'A'): (4 - 4*D)/(D - 3), ('118', 'T5', 'C'): -8/((D - 3)*(D - 2)), ('118', 'T3', 'C'): 8/((D - 3)*(D - 2)), ('119', 'T5', 'C'): (12 - 4*D)/(D - 2), ('119', 'T3', 'C'): -4/(D - 2), ('120', 'T3', 'A'): 4/(D - 3), ('120', 'T3', 'C'): -4/((D - 3)*(D - 2)), ('120', 'T5', 'C'): -4/(D - 2)}
+y31 | B (31), p. 5
+     y = a a' H^2 (|x-x'|^2 - (|eta-eta'| - i delta)^2)
+cf58 | B (58), p. 8
+     i Delta_cf = (a a')^(D/2-1) F(y)
+ABC59 | B (59), p. 8
+     i Delta_{A,B,C} -> A(y), B(y), C(y) (normal parts)
+box55 | B (55), p. 7
+     {'d0sq': -1, 'd0': 2 - D, 'lap': 1}
+     note: Box = -a^-2 d_0^2 - (D-2) H a^-1 d_0 + a^-2 Lap (coefficients of a^-2 d_0^2, H a^-1 d_0, a^-2 Lap)
+lap56 | B (56), p. 8
+     d'_i = -d_i, Lap' = Lap on functions of x - x'
+I84 | B (84), p. 12
+     I[f](y) = Int^y dy' f(y')
+id73 | B (73), p. 11
+     {'faa': 1 - D, 'lapI': 1/2}
+     note: (a' d_0 + a d'_0) f = -(D-1) H a a' f + Lap I[f]/(2H)
+id74 | B (74), p. 11
+     {'fy': 1, 'faa': D - 1, 'lapI': -1/2}
+     note: (a d_0 + a' d'_0) f = H (a+a')^2 y f' + (D-1) H a a' f - Lap I[f]/(2H)
+id83 | B (83), p. 12
+     d_0 d'_0[(aa')^n f] = (aa')^n{ 1/2 (a+a')^2 [(D-1) y f' + y^2 f''] + 1/2 (a^2+a'^2)[Box f + H^2 y f'] + [n^2 - (D-1)(n - (D-2)/2)] H^2 a a' f + 1/2 [n - (D-2)/2] Lap I[f] - Lap f }   (no H^2 on the first term, as printed)
+     note: checked in check_identities.py; not needed by the T21 derivation
+id86 | B (86), p. 12
+     {'c': 2*D - 2}
+     note: f Lap A = Lap I^2[f A''] + 2(D-1) H^2 a a' I[f' A']
+id87 | B (87), p. 12
+     f d'_0 d'_0 A = d'_0 d'_0 I^2[f A''] + (d'_0 d'_0 y) I[F' A']  (F' read as f')
+id85 | B (85), p. 12
+     f (A'' d_r y d'_s y + A' d_r d'_s y) = d_r d'_s I^2[f A''] + d_r d'_s y I[f' A']
+id121 | B (121), p. 17
+     F d_a d'_r d'_s A = d_a d'_r d'_s I^3[F A'''] + (d_a d'_r d'_s y)(I[F'A'] + I^2[F'A'']) + (d_a y d'_r d'_s y + 2 d'_(r y d'_s) d_a y) I[F' A'']
+ops90_100 | B (90)-(100), p. 12
+     {'alpha': "(aa')^(D/2+1) Box^2", 'beta1': "(aa')^(D/2+1) H^2 Box", 'beta2': "(aa')^(D/2) (a^2+a'^2) H^2 Box", 'gamma1': "(aa')^(D/2+1) H^4", 'gamma2': "(aa')^(D/2) (a^2+a'^2) H^4", 'gamma3': "(aa')^(D/2) (a+a')^2 H^4", 'delta': "(aa')^(D/2-1) (a^2+a'^2) Lap Box", 'eps1': "(aa')^(D/2) H^2 Lap", 'eps2': "(aa')^(D/2-1) (a^2+a'^2) H^2 Lap", 'eps3': "(aa')^(D/2-1) (a+a')^2 H^2 Lap", 'zeta': "(aa')^(D/2-1) Lap^2"}
+pref130 | B (130), p. 18
+     -kappa_t**2
+     note: -iM^2_3ptcross = -kappa~^2 Sum_ops op f_op  (prefactor as printed)

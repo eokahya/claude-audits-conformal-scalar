@@ -1,0 +1,13 @@
+alpha headers: {}
+beta1 headers: {'4A': C4, '4C': -C4}
+beta2 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+gamma1 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+gamma2 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+gamma3 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+delta headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+eps1 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+eps2 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+eps3 headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+zeta headers: {'3A': -C2, '3C': C3, '4A': C4, '4C': -C4}
+assemble(CORRECTED_INPUTS) rows == assemble(INPUTS) rows: True
+corrected_outputs keys: ['prefactor', 'headers', 'rows_label3_generic_powers', 'rows_label4_generic_powers', 'C_rows', 'printed_sets', 'typos_T21_3', 'leading_Total_shift_indicative_unit_U', 'hidden_delta_kink_convention']

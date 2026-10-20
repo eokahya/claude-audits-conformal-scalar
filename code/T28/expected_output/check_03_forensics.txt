@@ -1,0 +1,21 @@
+--- constants: c_C - (c_K - c_A) ---
+  d2: c_C = -327/80, c_K = -4, c_A = 7/80, residual c_C - (c_K - c_A) = 0
+  d3: c_C = -33421/3600, c_K = -9, c_A = 1021/3600, residual c_C - (c_K - c_A) = 0
+  d4: c_C = 2759/540, c_K = 5, c_A = -59/540, residual c_C - (c_K - c_A) = 0
+--- d2 ---
+  R_C2 - R_K2 - 4(D-1) R_X2 = 0
+  R_C2 - R_K2 - w8 R_X2 = (D - 2)*(D**3 - 4*D**2 - 24*D + 84)/(16*(D - 3)*(D - 1)) ;  value at D=4 (finite-part shift): -1/2
+  gamma: C2 = -98/9 ; -gamma_K2 + 12 gamma_X2 = -98/9 ; +gamma_K2 + 12 gamma_X2 = 107/9 (expansion) / 35/9 (closed K)
+--- d3 ---
+  2 R_C3 - (-R_A3 + R_K3' + w8 R_X3) = 0
+  R_C3 - (-R_A3 + R_K3' + w8 R_X3)   = -(45*D**6 - 650*D**5 + 3435*D**4 - 8520*D**3 + 10114*D**2 - 4456*D - 178)/(160*(D - 4)*(D - 3)*(D - 1))
+  gamma: C3 = 2163/80 ; -gamma_A3 + gamma_K3 + 12*(-17/36) = 2163/80 ; with printed -17/9: 803/80
+  C-like variant (B (155) with +1376, B (162) gamma -17/36): (-563/40, -95821/3600, 2163/80)
+  reconstruction  R/2 + (c_K - c_A) + gamma_CL * EG  minus printed C3  = 0
+  printed C3 Laurent: (-563/80, -64621/3600, 2163/80)  -> with the factor 1/2 removed (denominator 2^4*5): (-563/40, -95821/3600, 2163/80)
+--- d4 ---
+  R_C4 - (-R_A4 + R_K4 + Y4) = 0
+  w8 R_X4 = -(D - 2)**3*(9*D**4 - 71*D**3 + 256*D**2 - 400*D + 184)/(32*(D - 4)*(D - 3)*(D - 1))
+  poles at D=4:  Y4 -> 1292/3 ; w8 R_X4 -> -110/3 ; R_C4 -> 4120/9 ; -R_A4 + R_K4 + w8 R_X4 -> -86/9
+  gamma: C4 = -2327/9 ; candidates of the form (+-gA) + (+-gK) + w gX found: []
+  (for reference: -gA + gK + 12 gX = -139/9 (expansions), 43/9 (closed forms))

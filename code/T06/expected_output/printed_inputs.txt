@@ -1,0 +1,22 @@
+eq33_y   [Paper A Eq. (33) [= KW07 (I.11)]]
+         a*ap*H**2*(r2 - (eta-etap)**2), a=-1/(H eta)
+eq61     [Paper A Eq. (61)]
+         d'_i -> -d_i, Lap' -> Lap
+c62      [Paper A Eq. (62)]
+         D - 2
+box_fy   [KW07 (I.93) (prior-verified); Paper A (105) pointwise part]
+         (-y**2 + 4*y, D*(2 - y))
+I84      [KW07 (I.84) (prior-verified)]
+         y
+I86      [KW07 (I.86) (prior-verified)]
+         (1 - D, 1/2)
+I88      [KW07 (I.88) (prior-verified)]
+         (D - 1, -1/2)
+eq79     [Paper A Eq. (79) [= KW07 (I.74)], with (61)]
+         (1/2 - D/2, 1/4)
+eq74     [Paper A Eq. (74) (rho=sigma=alpha=beta=0); symmetrization of unit weight]
+         {'w4': 1, 'w2': (2, 2, 1, 2), 'w3': (4, 1, 1), 'J1': (1, 1, 1), 'J2': (1, 1), 'J3': (1,)}
+ops      [Paper A Eqs. (80)-(90)]
+         {'alpha': ('m**2', 'Box^2'), 'beta1': ('m**2*H**2', 'Box'), 'beta2': ('m*n*H**2', 'Box'), 'gamma1': ('m**2*H**4', '1'), 'gamma2': ('m*n*H**4', '1'), 'gamma3': ('m*(a+b)**2*H**4', '1'), 'delta': ('n', 'Lap Box'), 'eps1': ('m*H**2', 'Lap'), 'eps2': ('n*H**2', 'Lap'), 'eps3': ('(a+b)**2*H**2', 'Lap'), 'zeta': ('1', 'Lap^2')}
+
+SEQUENTIAL PASS: CORRECTIONS = none (no ledger entry changes a T06 input)

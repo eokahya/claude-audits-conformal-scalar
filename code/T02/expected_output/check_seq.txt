@@ -1,0 +1,13 @@
+(a) direct substitution of the truncated printed series (symbolic D, K = 5)
+    A: non-analytic tower closes: True;  analytic tower closes with source (D-1)Gamma(D-1)/Gamma(D/2): True
+    B: non-analytic tower closes: True;  analytic tower closes: True
+    C: non-analytic tower closes: True;  analytic tower closes: True
+(b) negative controls (expected False)
+    A with KW07 printed first coefficient: non-analytic tower closes: False
+    B without the F term (series alone): non-analytic tower closes: False
+    B series with mu = 0 instead of (D-2): closes: False
+(c) frame consistency with T01 output (5)
+    d(a^(D-2) d(a^(1-D/2) g)) - D(D-2)/4 H^2 a^D a^(1-D/2) g = a^(D/2-1) d^2 g : True
+(d) A (63) at random complex points, and the delta coefficients
+    A (63): Gamma(D/2-1)/(4pi)^(D/2) (4/Dx^2)^(D/2-1) = (aa')^(D/2-1) F(y) = B (175): True
+    coefficient of delta^D from d0 d0' on Gamma(D/2-1) N (4/y)^(D/2-1) f : I*a**(2 - D)*f ; = i a^(2-D) f: True ; with f = (aa')^(D/2-1) -> a^(D-2): i : True

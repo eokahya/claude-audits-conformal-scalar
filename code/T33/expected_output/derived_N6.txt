@@ -1,0 +1,63 @@
+T33 targets, printed inputs, NMAX = 6.  Source R in units u0(0,k) H^4/(4pi)^2, k = k/H, L = ln a
+weights: {'I': 1/144, 'II': 1, 'III': 1/12}
+--- Table I: non-falling source per order
+   k^0: [a ln a] -1/40,  [a] 9/80,  [ln^2 a] 7/240,  [ln a] -5/48,  [1] -29/48 - 7*pi**2/360
+   k^1: [a ln a] -I/80,  [a] I/20,  [ln a] 7*I/120,  [1] -13*I/80
+   k^2: [a ln a] 1/180,  [a] -1/45,  [ln a] -17/720,  [1] 217/2160
+   k^3: [a ln a] I/480,  [a] -49*I/5760,  [ln a] -I/108,  [1] 41*I/810
+   k^4: [a ln a] -1/1500,  [a] 251/90000,  [ln a] 23/7200,  [1] -8857/432000
+   k^5: [a ln a] -I/5400,  [a] 257*I/324000,  [ln a] 13*I/13500,  [1] -5599*I/810000
+   k^6: [a ln a] 1/22050,  [a] -613/3087000,  [ln a] -29/113400,  [1] 94991/47628000
+--- Table II: non-falling source per order
+   k^0: [a] 11/2,  [ln^2 a] 131/3,  [ln a] -13/6,  [1] -461/12 + 8*pi**2/9
+   k^1: [a] 11*I/4,  [ln a] 82*I/3,  [1] 181*I/2
+   k^2: [a] -11/9,  [ln a] -139/36,  [1] -5489/216
+   k^3: [a] -11*I/24,  [ln a] 25*I/54,  [1] -703*I/81
+   k^4: [a] 11/75,  [ln a] -311/360,  [1] 61603/21600
+   k^5: [a] 11*I/270,  [ln a] -322*I/675,  [1] 17471*I/20250
+   k^6: [a] -22/2205,  [ln a] 1049/5670,  [1] -282529/1190700
+--- Table III: non-falling source per order
+   k^0: [a] 16,  [ln^2 a] 32/3,  [ln a] -40,  [1] 23 - 64*pi**2/9
+   k^1: [a] 8*I,  [ln a] 64*I/3,  [1] -184*I/3
+   k^2: [a] -32/9,  [ln a] -64/9,  [1] 2267/108
+   k^3: [a] -4*I/3,  [ln a] -64*I/27,  [1] 1291*I/162
+   k^4: [a] 32/75,  [ln a] 32/45,  [1] -7573/2700
+   k^5: [a] 16*I/135,  [ln a] 128*I/675,  [1] -17851*I/20250
+   k^6: [a] -64/2205,  [ln a] -128/2835,  [1] 146791/595350
+--- TOTAL non-falling source per order
+   k^0: [a ln a] -1/40,  [a] 1729/80,  [ln^2 a] 4349/80,  [ln a] -2029/48,  [1] -749*pi**2/120 - 769/48
+   k^1: [a ln a] -I/80,  [a] 54*I/5,  [ln a] 1949*I/40,  [1] 6961*I/240
+   k^2: [a ln a] 1/180,  [a] -24/5,  [ln a] -2639/240,  [1] -1037/240
+   k^3: [a ln a] I/480,  [a] -10369*I/5760,  [ln a] -23*I/12,  [1] -89*I/135
+   k^4: [a ln a] -1/1500,  [a] 51851/90000,  [ln a] -359/2400,  [1] 3841/144000
+   k^5: [a ln a] -I/5400,  [a] 51857*I/324000,  [ln a] -1289*I/4500,  [1] -2311*I/90000
+   k^6: [a ln a] 1/22050,  [a] -121013/3087000,  [ln a] 1759/12600,  [1] 6631/588000
+--- structural (exact-in-k) leading coefficients: A = A_F F(k), B = B_h h(k) + B_F F(k)
+   Table I: {'P2': 18/5, 'dP2': -72/5, 'Q2': -99/5, 'A_F': -1/40, 'B_h': 1/40, 'B_F': 3/80}
+   Table II: {'P2': 0, 'dP2': 3, 'Q2': -5/2, 'A_F': 0, 'B_h': 0, 'B_F': 11/2}
+   Table III: {'P2': 0, 'dP2': 78, 'Q2': -114, 'A_F': 0, 'B_h': 0, 'B_F': 16}
+   TOTAL: A_F = -1/40, B_h = 1/40, B_F = 1723/80
+   F series: [1, I/2, -2/9, -I/12, 2/75, I/135, -4/2205]
+   h series: [3, 5*I/4, -5/9, -31*I/144, 161/2250, 167*I/8100, -403/77175]
+   structural formula vs k-expansion (tables, rows 5-8; other rows must have no a ln a, a): ALL DIFFERENCES ZERO
+   rows with a ln^2 a or pi^2 term at some order k^n, n >= 1: NONE (every row, every n <= NMAX)
+   non-falling terms outside {a ln a, a, ln^2 a, ln a, 1}: NONE
+--- total non-falling source coefficients summed through k^6 at k/H = 0.3 and 1
+   k=3/10: [a ln a] -0.024505367 - 0.0036942*I,  [a] 21.185138 + 3.1917842*I,  [ln^2 a] 54.362500,  [ln a] -43.261568 + 14.565054*I,  [1] -78.012265 + 8.6833876*I
+   k=1: [a ln a] -0.02006576 - 0.010601852*I,  [a] 17.349421 + 9.1598788*I,  [ln^2 a] 54.362500,  [ln a] -53.276647 + 46.521889*I,  [1] -81.906497 + 28.31923*I
+--- u1 (non-falling particular solution), printed operator (friction 3), units u0(0,k) H^2/(4pi)^2
+   k^0: [a ln a] -1/160,  [a] 3463/640,  [ln^3 a] 4349/720,  [ln^2 a] -6281/480,  [ln a] 203/60 - 749*pi**2/360    [non-falling residual incl. k^2/a^2: 0]
+   k^1: [a ln a] -I/320,  [a] 3461*I/1280,  [ln^2 a] 1949*I/240,  [ln a] 1021*I/240    [non-falling residual incl. k^2/a^2: 0]
+   k^2: [a ln a] 1/720,  [a] -3461/2880,  [ln^2 a] -2639/1440,  [ln a] -59/270    [non-falling residual incl. k^2/a^2: 0]
+   k^3: [a ln a] I/1920,  [a] -649*I/1440,  [ln^2 a] -23*I/72,  [ln a] -11*I/1620    [non-falling residual incl. k^2/a^2: 0]
+   k^4: [a ln a] -1/6000,  [a] 25963/180000,  [ln^2 a] -359/14400,  [ln a] 11021/432000    [non-falling residual incl. k^2/a^2: 0]
+   k^5: [a ln a] -I/21600,  [a] 12983*I/324000,  [ln^2 a] -1289*I/27000,  [ln a] 18847*I/810000    [non-falling residual incl. k^2/a^2: 0]
+   k^6: [a ln a] 1/88200,  [a] -10099/1029000,  [ln^2 a] 1759/75600,  [ln a] -186581/15876000    [non-falling residual incl. k^2/a^2: 0]
+--- u1 (non-falling particular solution), derived operator (friction 1), units u0(0,k) H^2/(4pi)^2
+   k^0: [a ln a] -1/80,  [a] 433/40,  [ln^3 a] 4349/240,  [ln^2 a] -36239/480,  [ln a] 5399/40 - 749*pi**2/120    [non-falling residual incl. k^2/a^2: 0]
+   k^1: [a ln a] -I/160,  [a] 1731*I/320,  [ln^2 a] 1949*I/80,  [ln a] -4733*I/240    [non-falling residual incl. k^2/a^2: 0]
+   k^2: [a ln a] 1/360,  [a] -577/240,  [ln^2 a] -2639/480,  [ln a] 267/40    [non-falling residual incl. k^2/a^2: 0]
+   k^3: [a ln a] I/960,  [a] -10387*I/11520,  [ln^2 a] -23*I/24,  [ln a] 679*I/540    [non-falling residual incl. k^2/a^2: 0]
+   k^4: [a ln a] -1/3000,  [a] 51941/180000,  [ln^2 a] -359/4800,  [ln a] 25381/144000    [non-falling residual incl. k^2/a^2: 0]
+   k^5: [a ln a] -I/10800,  [a] 51947*I/648000,  [ln^2 a] -1289*I/9000,  [ln a] 7823*I/30000    [non-falling residual incl. k^2/a^2: 0]
+   k^6: [a ln a] 1/44100,  [a] -121223/6174000,  [ln^2 a] 1759/25200,  [ln a] -226367/1764000    [non-falling residual incl. k^2/a^2: 0]

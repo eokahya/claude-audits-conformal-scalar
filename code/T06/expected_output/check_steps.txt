@@ -1,0 +1,18 @@
+===== D = 4 =====
+(S1) Eq.(74) temporal (0,0,0,0): True   mixed (0,1,0,2): True
+(S2) d0^2 = -a^2 Box - (D-2)Ha d0 + Lap : True
+(S3) Box f = H^2[(4y-y^2)f''+D(2-y)f'] : True    Box' f = Box f : True
+(S4) (I.84): True  (I.86): True  (I.88): True
+(S5) groups (1)-(6) reduced forms: [True, True, True, True, True, True]   sum == d0^2 d0'^2 g: True
+(S6) R projections [Y22, K2, K3]: [True, True, True]
+     n = m(u - y + 2): True    (79): u f = -(D-1)/2 I[f] + Lap I^2[f]/(4aa'H^2): True
+(S7) kernel: gamma2 f = gamma1[(2-y)f-(D-1)/2 I f] + eps1[I^2 f/4]: True
+===== D = 5 =====
+(S1) Eq.(74) temporal (0,0,0,0): True   mixed (0,1,0,2): True
+(S2) d0^2 = -a^2 Box - (D-2)Ha d0 + Lap : True
+(S3) Box f = H^2[(4y-y^2)f''+D(2-y)f'] : True    Box' f = Box f : True
+(S4) (I.84): True  (I.86): True  (I.88): True
+(S5) groups (1)-(6) reduced forms: [True, True, True, True, True, True]   sum == d0^2 d0'^2 g: True
+(S6) R projections [Y22, K2, K3]: [True, True, True]
+     n = m(u - y + 2): True    (79): u f = -(D-1)/2 I[f] + Lap I^2[f]/(4aa'H^2): True
+(S7) kernel: gamma2 f = gamma1[(2-y)f-(D-1)/2 I f] + eps1[I^2 f/4]: True

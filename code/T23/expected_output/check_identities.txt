@@ -1,0 +1,19 @@
+== (A) (148)-(150) on a test function, symbolic n and D ==
+  (148): True
+  (149): True
+  (150): True
+== (B) pointwise part of (138) ==
+  D=3: Box f(y) = H^2[(4y-y^2)f'' + D(2-y)f'] for f = Y**3 + exp(Y/3) at a random point: True
+  D=3: Box f(y) = H^2[(4y-y^2)f'' + D(2-y)f'] for f = Y**(-7/3) at a random point: True
+  D=4: Box f(y) = H^2[(4y-y^2)f'' + D(2-y)f'] for f = Y**3 + exp(Y/3) at a random point: True
+  D=4: Box f(y) = H^2[(4y-y^2)f'' + D(2-y)f'] for f = Y**(-7/3) at a random point: True
+== (C) (140), (141) pointwise ==
+  (140): True
+  (141): True
+  (142) pointwise: Box/H^2 (4/y)^{D/2-1} = D/2(D/2-1)(4/y)^{D/2-1}: True
+== (D) delta coefficients ==
+  residue of y^{D/2-2}(4/y)^{D/2-1}: 2**(D - 2) ;  (142) coefficient == (4pi)^{D/2} H^-D/Gamma(D/2-1): True
+  (143)->(144): 2/((D-4)(D-3)) x (142) == i H^-D (4pi)^{D/2}(D-2)/((D-4)(D-3)Gamma(D/2)): True
+  (145): 4^{2-D} x (144) == K 16(D-2): True
+  (146) local part: (1/4)[2/(D-2)^2 Box/H^2 - 2/(D-2)] x 16(D-2) = 8*B_*D/(D**2 - 4*D + 4) - 16*B_/(D**2 - 4*D + 4) - 8*D*one/(D - 2) + 16*one/(D - 2)  == 8/(D-2) Box/H^2 - 8: True
+  N K / U == 4/(D-2)^2: True

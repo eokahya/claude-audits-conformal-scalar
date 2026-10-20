@@ -1,0 +1,20 @@
+== n = 2 spatial dimensions (D = 3) ==
+  terms 1,3,4,7,8,9(=11,12) have no log part                    : True
+  term 2 = -C1 H^2 (a^2+a'^2) Lap G                             : True
+  term 5 = C4 H^2 a'^2 d0^2 G                                   : True
+  term 6 = C4 H^2 a^2 d0'^2 G                                   : True
+  sum = H^2{(C4-C1)(a^2+a'^2)Lap G - C4(a'^2 S + a^2 S')}       : True
+  S' = S for G = g(x - x')                                      : True
+  d0^2 L = H^2 a^2, d0'^2 L = H^2 a'^2, d0 d0' L = 0            : True
+  control (must be False): term 5 with a^2 instead of a'^2      : False
+  control (must be False): sum without the S terms              : False
+== n = 3 spatial dimensions (D = 4) ==
+  terms 1,3,4,7,8,9(=11,12) have no log part                    : True
+  term 2 = -C1 H^2 (a^2+a'^2) Lap G                             : True
+  term 5 = C4 H^2 a'^2 d0^2 G                                   : True
+  term 6 = C4 H^2 a^2 d0'^2 G                                   : True
+  sum = H^2{(C4-C1)(a^2+a'^2)Lap G - C4(a'^2 S + a^2 S')}       : True
+  S' = S for G = g(x - x')                                      : True
+  d0^2 L = H^2 a^2, d0'^2 L = H^2 a'^2, d0 d0' L = 0            : True
+  control (must be False): term 5 with a^2 instead of a'^2      : False
+  control (must be False): sum without the S terms              : False

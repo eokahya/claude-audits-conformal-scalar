@@ -1,0 +1,75 @@
+xi R = D*H**2*(D - 2)/4
+a^s Box a^-s - (a^-2 d^2 + xi R) = 0
+H^4 x image k=0: H^4 a^(D/2+1) Box^0 (a^(1-D/2) delta) = H^4 a^2: 1
+H^2 x image k=1: H^2 a^(D/2+1) Box^1 (a^(1-D/2) delta) = H^2 a^2 Box: 1, H^4 a^2: D*(D - 2)/4, H^3 a d0: D - 2
+H^0 x image k=2: H^0 a^(D/2+1) Box^2 (a^(1-D/2) delta) = a^2 Box^2: 1, H^2 a^2 Box: -(D - 4)*(D - 2)/2, H^4 a^2: D**2*(D - 2)**2/16, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**3/2
+
+V(J1) = a^2 Box^2: 1, H^2 a^2 Box: -(D - 2)**2, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**2*(D - 1)
+V(I1) = a^2 Box^2: 1, H^2 a^2 Box: -(D - 4)*(D - 2)/2, H^4 a^2: D**2*(D - 2)**2/16, H^2 Lap: D*(D - 2), H a d0 Box: 2*(D - 2), H^3 a d0: -(D - 2)**3/2
+V(I2) = H^2 a^2 Box: 1, H^4 a^2: D*(D - 2)/4, H^3 a d0: D - 2
+V(I3) = H^4 a^2: 1
+V(N1) = H^2 Lap: (D**2 - 2*D - 4)/4, Lap Box: 1, H a^-1 d0 Lap: D
+V(N2) = a^-2 Lap^2: 1
+V(N3) = H^2 Lap: 1
+
+closed form J1 = 1/2 a^-2 (d^2 pt)^2 (exact)                                            True
+closed form I1 = 1/2 a^-2 (d^2 pt + xiR a^2 pt)^2 (exact)                               True
+closed form I2 = -1/2 H^2 (d pt)^2 - s H^3 a pt d0 pt + 1/2 s^2 H^4 a^2 pt^2 (exact)    True
+closed form I2 - [-1/2 H^2 (d pt)^2 + 1/2 s(s+1) H^4 a^2 pt^2] = -d0(1/2 s H^3 a pt^2)  True
+closed form I3 = 1/2 H^4 a^2 pt^2 (exact)                                               True
+closed form N1 = 1/2 a^-2 (d^2 pt + xiR a^2 pt) Lap pt (exact)                          True
+closed form N2 = 1/2 a^-2 (Lap pt)^2 (exact)                                            True
+closed form N3 = -1/2 H^2 grad pt . grad pt (exact)                                     True
+closed form P1 = J1 + (D-1)(D-2) P2 - D(D-2) P4 + d0(J^0) + d_i(J^i)                    True
+
+literal V(P1) = a^2 Box^2: 1, H^2 a^2 Box: D - 2, H a d0 Box: 2*(D - 2)
+literal V(P2) = H^2 a^2 Box: 1, H^3 a d0: D - 2
+literal V(P3) = H^4 a^2: 1
+literal V(P4) = H^2 Lap: 1
+
+V(I1) = (1) V(P1) + (-(D - 2)**2/2) V(P2) + (D**2*(D - 2)**2/16) V(P3) + (D*(D - 2)) V(P4)
+V(J1) = (1) V(P1) + (-(D - 2)*(D - 1)) V(P2) + (D*(D - 2)) V(P4)
+V(I2) = (1) V(P2) + (D*(D - 2)/4) V(P3)
+V(I3) = (1) V(P3)
+V(N3) = (1) V(P4)
+coefficient map  sum c_i P_i = [c1] I1 + [(D**2*c1 - 4*D*c1 + 4*c1 + 2*c2)/2] I2 + [-(3*D**4*c1 - 16*D**3*c1 + 28*D**2*c1 + 4*D**2*c2 - 16*D*c1 - 8*D*c2 - 16*c3)/16] I3 + [-D**2*c1 + 2*D*c1 + c4] N3
+
+symmetric kernels in span(S1..S9): dim = 6  free: [k3, k4, k5, k6, k8, k9]
+   k1 = k5/(2*(D - 2))
+   k2 = (D*k5 - 2*k5 + 2*k6)/(2*(D - 2))
+   k7 = k9/D
+with the flat-space-limit condition: dim = 4  free: [k3, k4, k5, k6]
+   k1 = k5/(2*(D - 2))
+   k2 = (D*k5 - 2*k5 + 2*k6)/(2*(D - 2))
+   k7 = 0
+   k8 = 0
+   k9 = 0
+
+insertion sign (+1 = vertices added to -iM^2): {'from (14)': 1, 'from (2)': 1}
+A, printed vertices  sigma=+1: divergences cancel: False renormalized (S1..S6) = -
+A, printed vertices  sigma=-1: divergences cancel: True  renormalized (S1..S6) = [-Dc1, -Dc2, -Dc3, -Dc4, 0, 0]
+A, literal vertices  sigma=+1: divergences cancel: False renormalized (S1..S6) = -
+A, literal vertices  sigma=-1: divergences cancel: True  renormalized (S1..S6) = [-Dc1, -D*Dc1 + 2*Dc1 - Dc2, -Dc3, -Dc4, -2*Dc1*(D - 2), (D - 2)*(-Dc2 + d2)]
+B, printed vertices  sigma=+1: divergences cancel: True  renormalized (S1..S6) = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), 0]
+B, printed vertices  sigma=-1: divergences cancel: False renormalized (S1..S6) = -
+B, literal vertices  sigma=+1: divergences cancel: True  renormalized (S1..S6) = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), Dc2*(D - 2)]  [needs d6 = -(D - 2)*(D*d1 - 2*d1 - d2)]
+B, literal vertices  sigma=-1: divergences cancel: False renormalized (S1..S6) = -  [needs d6 = (D - 2)*(D*d1 - 2*d1 - d2)]
+C, printed vertices  sigma=+1: divergences cancel: True  renormalized (S1..S6) = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), 0]
+C, printed vertices  sigma=-1: divergences cancel: False renormalized (S1..S6) = -
+C, literal vertices  sigma=+1: divergences cancel: True  renormalized (S1..S6) = [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), Dc2*(D - 2)]  [needs d6 = -(D - 2)*(D*d1 - 2*d1 - d2)]
+C, literal vertices  sigma=-1: divergences cancel: False renormalized (S1..S6) = -  [needs d6 = (D - 2)*(D*d1 - 2*d1 - d2)]
+
+== sequential pass: corrected inputs ==
+  box          confirmed by T02 corrected output (3): Box = -a^-2 d0^2 - (D-2)H a^-1 d0 + a^-2 Lap; no ledger entry
+  sqrtg_pow    no ledger entry (T02-1 concerns B (29), which T10 does not use; A (31) is correct)
+  ginv_pow     no ledger entry
+  rescale_pow  no ledger entry; T01 (5), T02 (3) use the exact a^(D/2-1) (the D = 4 form "a" before A (93) is notation)
+  xi           no ledger entry; T02 (3): a^D (Box - xi R)(a^(1-D/2) phi~) = a^(D/2-1) d^2 phi~
+  Rhat         no ledger entry
+  Ric_coeff    no ledger entry
+  vertex_rule  T01-2c (frame): the definition A (13)-(14) is for phi~ and M~^2 (rescaled frame); value i unchanged
+  eq2_sign     T01-2a (A (2) lacks sqrt(-g) on R phi) and T01-2c (frame): use C (9) / T01 (4) in the rescaled frame; value -1 unchanged
+  assemble(CORRECTED_INPUTS) == assemble(INPUTS) for ['xiR', 'O_check', 'images', 'inv_vertices', 'closed_forms', 'printed_vertices', 'basis_change', 'coeff_map', 'symmetric', 'allowed', 'insertion_sign'] : True
+  corrected outputs: insertion rule: -iM~^2_ren = -iM~^2_reg + sum_k i delta^2 Delta S_k/delta phi~ delta phi~' (vertices ADDED); sign from A (13)-(14), Fig. 1, T01 (4); value {'from (14)': 1, 'from (2)': 1}
+    allowed (pole parts): d5 = d1*(2*D - 4) , d6 = (D - 2)*(-d1*(D - 2) + d2) , excluded: ['Lap Box', 'a^-2 Lap^2', 'H a^-1 d0 Lap'] | dims 6 4
+    renormalized family (B, C convention, literal vertices), coefficients of i k^2 S1..S6: [Dc1, D*Dc1 - 2*Dc1 + Dc2, Dc3, Dc4, 2*Dc1*(D - 2), Dc2*(D - 2)] | needs d6 = -(D - 2)*(D*d1 - 2*d1 - d2)

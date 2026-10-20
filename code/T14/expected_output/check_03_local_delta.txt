@@ -1,0 +1,27 @@
+== (a) normalization of (58): flux of the Euclidean Green function ==
+  c (D-2) Omega_{D-1} = 1   == 1 : True
+  (58) prefactor Gamma(D/2-1) 4^{D/2-1}/(4 pi)^{D/2} == c : True
+== (b) kink lemma and nascent delta for the Feynman prescription ==
+  jump of d_0 G at Delta eta = 0  == 4 i eps c (1-D/2)(r^2+eps^2)^{-D/2} : True
+  so d_0 d'_0 G contains 4 i eps c (D/2-1) (r^2+eps^2)^{-D/2} delta(Delta eta)
+  D = 3.3 : nascent-delta weight = 7.34511186665780686   pi^(D/2)/Gamma(D/2) = 7.34511186665780686   equal: True
+  D = 4.0 : nascent-delta weight = 9.86960440108935862   pi^(D/2)/Gamma(D/2) = 9.86960440108935862   equal: True
+  D = 5.5 : nascent-delta weight = 14.4803494386655545   pi^(D/2)/Gamma(D/2) = 14.4803494386655545   equal: True
+  coefficient of i delta^D in d_0 d'_0 iDcf = 1   == 1 : True
+== (c) the same coefficient from (60) applied to F, times (aa')^{D/2-1} of (58) ==
+  F and A have the same leading coefficient (so (60)'s delta term applies to F) : True
+  (aa')^{D/2-1} a^{2-D} at a'=a : 1    [(60) applied literally to iDcf would give a^{2-D} = a**(2 - D) ]
+== (d) outer derivatives on g(eta) delta^D(x-x'), acting on a test function ==
+  d_0 d'_0[delta]      == [a^2 Box + (D-2) H a d_0 - lap] delta : True
+  d_i d'_i[delta]      == - lap delta                           : True
+  d_0 d'_0[ln a delta] == [ln a (a^2 Box + (D-2)Ha d_0 - lap) - H a d_0] delta : True
+  d_0 d'_0[a^n delta]  == [a^{n+2} Box + (D-2-n) H a^{n+1} d_0 - a^n lap] delta : True
+  printed (64) bracket == d_0 d'_0[delta]  (expected False)  : False
+  printed - derived == (a^{D/2-2}-1) d^2 delta - (D-2)(3D-8)/4 H^2 a^{D/2} delta : True
+  flat d^2 == a^2 Box + (D-2) H a d_0 : True
+  (66)'s bracket at D=4, {a^2 Box + 2Ha d_0 - 2H^2a^2 - lap}, == d_0 d'_0[delta] (expected False): False ; difference == -2 H^2 a^2 delta : True
+== (e) D = 4 values of the constants ==
+  k(4) = H**2/(8*pi**2)  == H^2/(8 pi^2) : True
+  k'(4) = 1/(8*pi**2)  == 2/(4pi)^2 : True
+  B(0) = -k/(D-2) ->  -H**2/(16*pi**2)   == -H^2/(4pi)^2 : True
+  C(0) = k/((D-2)(D-3)) ->  H**2/(16*pi**2)   == H^2/(4pi)^2 : True

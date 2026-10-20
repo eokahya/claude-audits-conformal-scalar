@@ -1,0 +1,18 @@
+== n = 2 spatial dimensions (D = 3) ==
+  V1 = L Lap^2 G                                  : True
+  W  = d0d0'[L S] - L Lap S + L Lap^2 G - X       : True
+  V3 = -L Lap S + L Lap^2 G + H a' d0' Lap G      : True
+  V4 = -L Lap S + L Lap^2 G + H a d0 Lap G        : True
+  X + Y = 0                                       : True
+  control (must be False): W with +X              : False
+  control (must be False): V3 without H a' d0' Lap G: False
+  d0 d0' L = 0, d0 L = H a, d0' L = H a'          : True
+== n = 3 spatial dimensions (D = 4) ==
+  V1 = L Lap^2 G                                  : True
+  W  = d0d0'[L S] - L Lap S + L Lap^2 G - X       : True
+  V3 = -L Lap S + L Lap^2 G + H a' d0' Lap G      : True
+  V4 = -L Lap S + L Lap^2 G + H a d0 Lap G        : True
+  X + Y = 0                                       : True
+  control (must be False): W with +X              : False
+  control (must be False): V3 without H a' d0' Lap G: False
+  d0 d0' L = 0, d0 L = H a, d0' L = H a'          : True

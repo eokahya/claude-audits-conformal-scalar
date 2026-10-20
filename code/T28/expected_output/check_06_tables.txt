@@ -1,0 +1,21 @@
+C Table I    (13 rows) vs A Table IV: rows that differ: none
+     headers: 'Coeff. of kt^2 H^4/(4pi)^4'  vs  'Coef. of kt^2 H^4/(4pi)^4'
+C Table II   (14 rows) vs B Table VI: rows that differ: none
+     headers: 'Coeff. of kappa^2 H^4/(4pi)^4'  vs  'Coef. of kappa^2 H^4/(4pi)^4'
+C Table III  (13 rows) vs B Table X : rows that differ: [(1, "(aa')^3 Box^3/H^2", 0, 2*lnx/x)]
+     headers: 'Coeff. of ktt^2 H^4/(4pi)^4'  vs  'Coef. of kt^2 H^4/(4pi)^4'
+
+Normalizations (coefficient multiplying entry * H^4/(4pi)^4, in units of kappa^2):
+  Table I   kt^2/kappa^2  = (D - 2)**2/(64*(D - 1)**2) -> D=4: 1/144
+  Table II  1
+  Table III ktt^2/kappa^2 = (D - 2)/(8*(D - 1)) -> D=4: 1/12   [v3 = Erratum item 3]
+  Table III, 2017 header kt^2 (quoted by the Erratum):  (D - 2)**2/(64*(D - 1)**2) -> D=4: 1/144
+  B (165): (8(D-1)/(D-2))^2 x [kt^2 Table X] -> 1
+  ratios: B(165)/C(34) = 8*(D - 1)/(D - 2) -> D=4: 12 ;  C(34)/old-2017 = 8*(D - 1)/(D - 2) -> D=4: 12
+  vertex structure (check_07): conformal vertex ~ kt, kinetic vertex ~ kappa -> cross ~ kappa*kt; ratio to C = 1
+  B computed the cross diagram with kt at both vertices (B (26)-(28)); correction factor kappa/kt = 8*(D - 1)/(D - 2)
+
+Side remark (A (120)-(122), p.16; NOT an allowed T28 input, used only to locate the sign issue of A (123)):
+  alpha contribution in Table IV units: (aa')^3 Box^3/H^2 row: 3/5 ; (aa')^3 Box^2 row: -6/5 lnx/x -27/5 /x
+  => Table IV collects (aa')^{D/2-1} X f_X without the -kt^2 of (91); (123) adds it with "+".
+     The local d_i of (123) carry "-i kappa^2 a^2"; C (34) copies both choices (s_A = -1 and "+Table I").

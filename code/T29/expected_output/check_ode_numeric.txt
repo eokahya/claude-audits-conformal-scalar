@@ -1,0 +1,86 @@
+operator d_t^2 + 1 H d_t + k^2/a^2,  k/H = 0.0
+   source         Delta_derived at s=12,16,20                  Delta_printed at s=12,16,20                 
+   (28) a         -0.999997, -1, -1                            40687.7, 2.22153e+06, 1.21291e+08           
+   (29) 1         -0.999994, -1, -1                            7.00001, 9.66667, 12.3333                   
+   (30) 1/a       0.999994, 1, 1                               0.999923, 0.999998, 1                       
+   (31) a ln a    0.999998, 1, 1                               406888, 3.11014e+07, 2.18324e+09            
+   (32) ln a      0.999994, 1, 1                               38.3333, 72.1111, 116.556                   
+   (33) ln(a)/a   0.999994, 1, 1                               0.999516, 0.999985, 1                       
+operator d_t^2 + 1 H d_t + k^2/a^2,  k/H = 0.5
+   source         Delta_derived at s=12,16,20                  Delta_printed at s=12,16,20                 
+   (28) a         -1.04148, -1.04149, -1.04149                 40687.7, 2.22153e+06, 1.21291e+08           
+   (29) 1         -1.0207, -1.0207, -1.0207                    6.9793, 9.64596, 12.3126                    
+   (30) 1/a       0.986209, 0.986215, 0.986215                 0.986138, 0.986213, 0.986215                
+   (31) a ln a    0.958441, 0.958393, 0.958391                 406888, 3.11014e+07, 2.18324e+09            
+   (32) ln a      0.98961, 0.989616, 0.989616                  38.3229, 72.1007, 116.545                   
+   (33) ln(a)/a   0.995385, 0.995391, 0.995391                 0.994907, 0.995376, 0.995391                
+operator d_t^2 + 3 H d_t + k^2/a^2,  k/H = 0.0
+   source         Delta_derived at s=12,16,20                  Delta_printed at s=12,16,20                 
+   (28) a         -0.333333, -0.333333, -0.333333              -0.333333, -0.333333, -0.333333             
+   (29) 1         -0.111111, -0.111111, -0.111111              -0.111111, -0.111111, -0.111111             
+   (30) 1/a       0.333333, 0.333333, 0.333333                 0.333333, 0.333333, 0.333333                
+   (31) a ln a    0.333333, 0.333333, 0.333333                 -10171.8, -555382, -3.03228e+07             
+   (32) ln a      0.037037, 0.037037, 0.037037                 0.037037, 0.037037, 0.037037                
+   (33) ln(a)/a   0.333333, 0.333333, 0.333333                 0.333333, 0.333333, 0.333333                
+operator d_t^2 + 3 H d_t + k^2/a^2,  k/H = 0.5
+   source         Delta_derived at s=12,16,20                  Delta_printed at s=12,16,20                 
+   (28) a         -0.341642, -0.341642, -0.341642              -0.341642, -0.341642, -0.341642             
+   (29) 1         -0.115259, -0.115259, -0.115259              -0.115259, -0.115259, -0.115259             
+   (30) 1/a       0.33057, 0.33057, 0.33057                    0.33057, 0.33057, 0.33057                   
+   (31) a ln a    0.32501, 0.325008, 0.325008                  -10171.8, -555382, -3.03228e+07             
+   (32) ln a      0.0349583, 0.0349583, 0.0349583              0.0349583, 0.0349583, 0.0349583             
+   (33) ln(a)/a   0.33241, 0.33241, 0.33241                    0.33241, 0.33241, 0.33241                   
+
+settling test |Delta(20) - Delta(16)|:
+   c=1 k=0.0 (28) a         derived: 5.68e-08   printed: 1.19e+08   derived settles
+   c=1 k=0.0 (29) 1         derived: 1.10e-07   printed: 2.67e+00   derived settles
+   c=1 k=0.0 (30) 1/a       derived: 1.10e-07   printed: 1.81e-06   derived settles
+   c=1 k=0.0 (31) a ln a    derived: 2.24e-08   printed: 2.15e+09   derived settles
+   c=1 k=0.0 (32) ln a      derived: 1.10e-07   printed: 4.44e+01   derived settles
+   c=1 k=0.0 (33) ln(a)/a   derived: 1.10e-07   printed: 1.50e-05   derived settles
+   c=1 k=0.5 (28) a         derived: 2.54e-07   printed: 1.19e+08   derived settles
+   c=1 k=0.5 (29) 1         derived: 1.24e-07   printed: 2.67e+00   derived settles
+   c=1 k=0.5 (30) 1/a       derived: 1.04e-07   printed: 1.81e-06   derived settles
+   c=1 k=0.5 (31) a ln a    derived: 1.57e-06   printed: 2.15e+09   derived settles
+   c=1 k=0.5 (32) ln a      derived: 9.67e-08   printed: 4.44e+01   derived settles
+   c=1 k=0.5 (33) ln(a)/a   derived: 1.07e-07   printed: 1.50e-05   derived settles
+   c=3 k=0.0 (28) a         derived: 4.66e-09   printed: 4.66e-09   derived settles
+   c=3 k=0.0 (29) 1         derived: 8.88e-16   printed: 8.88e-16   derived settles
+   c=3 k=0.0 (30) 1/a       derived: 0.00e+00   printed: 0.00e+00   derived settles
+   c=3 k=0.0 (31) a ln a    derived: 1.56e-07   printed: 2.98e+07   derived settles
+   c=3 k=0.0 (32) ln a      derived: 0.00e+00   printed: 0.00e+00   derived settles
+   c=3 k=0.0 (33) ln(a)/a   derived: 5.55e-17   printed: 5.55e-17   derived settles
+   c=3 k=0.5 (28) a         derived: 2.33e-09   printed: 2.33e-09   derived settles
+   c=3 k=0.5 (29) 1         derived: 8.88e-15   printed: 8.88e-15   derived settles
+   c=3 k=0.5 (30) 1/a       derived: 5.55e-16   printed: 5.55e-16   derived settles
+   c=3 k=0.5 (31) a ln a    derived: 8.20e-08   printed: 2.98e+07   derived settles
+   c=3 k=0.5 (32) ln a      derived: 5.68e-14   printed: 5.68e-14   derived settles
+   c=3 k=0.5 (33) ln(a)/a   derived: 5.55e-16   printed: 5.55e-16   derived settles
+derived particular solutions confirmed numerically: True
+
+cross-check RK4 versus Green-function quadrature at s = 20:
+   c=1 k=0.0 (28) a         RK4 242582596.705+0i             quad 242582596.705                rel.diff 2.1e-12
+   c=1 k=0.0 (29) 1         RK4 19.0000000021+0i             quad 19.0000000021                rel.diff 9.3e-16
+   c=1 k=0.0 (30) 1/a       RK4 0.999999956716+0i            quad 0.999999956716               rel.diff 2.5e-14
+   c=1 k=0.0 (31) a ln a    RK4 4487778058.55+0i             quad 4487778058.54                rel.diff 2.1e-12
+   c=1 k=0.0 (32) ln a      RK4 180.999999998+0i             quad 180.999999998                rel.diff 2.0e-13
+   c=1 k=0.0 (33) ln(a)/a   RK4 0.999999544485+0i            quad 0.999999544485               rel.diff 1.0e-15
+   c=1 k=0.5 (28) a         RK4 242582596.664+0i             quad 242582596.663                rel.diff 2.1e-12
+   c=1 k=0.5 (29) 1         RK4 18.979296362+0i              quad 18.979296362                 rel.diff 3.2e-15
+   c=1 k=0.5 (30) 1/a       RK4 0.986214792929+0i            quad 0.986214792929               rel.diff 2.0e-14
+   c=1 k=0.5 (31) a ln a    RK4 4487778058.51+0i             quad 4487778058.5                 rel.diff 2.1e-12
+   c=1 k=0.5 (32) ln a      RK4 180.989615798+0i             quad 180.989615798                rel.diff 2.0e-13
+   c=1 k=0.5 (33) ln(a)/a   RK4 0.995390685116+0i            quad 0.995390685116               rel.diff 1.1e-15
+   c=3 k=0.0 (28) a         RK4 121291298.519+0i             quad 121291298.519                rel.diff 1.6e-12
+   c=3 k=0.0 (29) 1         RK4 6.55555555556+0i             quad 6.55555555556                rel.diff 5.9e-13
+   c=3 k=0.0 (30) 1/a       RK4 0.333333332303+0i            quad 0.333333332303               rel.diff 1.9e-14
+   c=3 k=0.0 (31) a ln a    RK4 2274211853.82+0i             quad 2274211853.82                rel.diff 1.5e-12
+   c=3 k=0.0 (32) ln a      RK4 64.4814814815+0i             quad 64.4814814815                rel.diff 2.0e-13
+   c=3 k=0.0 (33) ln(a)/a   RK4 0.333333312207+0i            quad 0.333333312207               rel.diff 1.3e-14
+   c=3 k=0.5 (28) a         RK4 121291298.511+0i             quad (121291298.511 + 0.0j)       rel.diff 1.6e-12
+   c=3 k=0.5 (29) 1         RK4 6.55140743279+0i             quad (6.55140743279 + 0.0j)       rel.diff 3.6e-13
+   c=3 k=0.5 (30) 1/a       RK4 0.330570386376+0i            quad (0.330570386376 + 0.0j)      rel.diff 1.2e-14
+   c=3 k=0.5 (31) a ln a    RK4 2274211853.81+0i             quad (2274211853.81 + 0.0j)       rel.diff 1.5e-12
+   c=3 k=0.5 (32) ln a      RK4 64.4794027889+0i             quad (64.4794027889 + 0.0j)       rel.diff 1.8e-13
+   c=3 k=0.5 (33) ln(a)/a   RK4 0.332410355453+0i            quad (0.332410355453 + 0.0j)      rel.diff 5.8e-15
+runtime 7.4 s

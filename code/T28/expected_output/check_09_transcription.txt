@@ -1,0 +1,27 @@
+(a) T11 A-convention d1 (closed form, booking V5)                      OK
+(a) T11 A-convention d2 (closed form, booking V5)                      OK
+(a) T11 A-convention d3 (closed form, booking V5)                      OK
+(a) T11 A-convention d4 (closed form, booking V5)                      OK
+(a) T11 A-convention d5 (closed form, booking V5)                      OK
+(a) T11 A-convention d6 (closed form, booking V5)                      OK
+(b) T03 4-point coefficient f4(D)                                      OK
+(c) T23 kinetic S1: T and s                                            OK
+(c) T23 kinetic S2: T and s                                            OK
+(c) T23 kinetic S3: T and s                                            OK
+(c) T23 kinetic S4: T and s                                            OK
+(c) T23 kinetic S5: T and s                                            OK
+(c) T23 kinetic S6: T and s                                            OK
+(d) T25 cross R3: brackets and shares S1..S9                           OK
+(d) T25 cross R2: brackets and shares S1..S9                           OK
+(e) T24 corrected Table VI (R), 15 rows                                OK
+(f) T26 corrected Table X R2        17 rows                            OK
+(f) T26 corrected Table X R3         6 rows                            OK
+(f) T26 corrected Table X canonical  4 rows                            OK
+(g) T27 kinetic T, s (S1..S9)                                          OK
+(g) T27 cross T, s (R3, R2; S1..S9)                                    OK
+(g) T27 vertices (corrected and printed c2)                            OK
+(g) T27 Table VI (R) = Table II'                                       OK
+(g) T27 Table X (canonical, R3, R2) = Table III'                       OK
+(g) T27 closed forms (kinetic, cross)                                  OK
+(g) T27 Table X weight = W_TABLE_III                                   OK
+ALL TRANSCRIPTIONS OK: True

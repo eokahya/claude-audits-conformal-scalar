@@ -1,0 +1,41 @@
+T14 printed inputs (Paper B arXiv v3 unless stated)
+  norm13       = 1      [B (13), p.3: -iM^2_3pt = < i dS/dphi(x) i dS/dphi(x') >_0]
+  cc21         = kappa/2      [B (21), p.4: -(1/2) kappa d phi d phi (-h^{mu nu}) -> +kappa/2]
+  cd21         = -kappa/4      [B (21), p.4: -(1/2) kappa d phi d phi (+eta h/2) -> -kappa/4]
+  tA           = (2, -2/(D - 3))      [B (42), p.6]
+  tB           = -4      [B (43), p.6]
+  tC           = (2/((D - 3)*(D - 2)), D - 3)      [B (44), p.6]
+  k            = H**(D - 2)*gamma(D - 1)/((4*pi)**(D/2)*gamma(D/2))      [B (45), p.6]
+  A0_over_k    = -Pc      [B (49), p.7 (the -pi cot part; = y^0 term of (46))]
+  lnA_over_k   = 2      [B (49), p.7 (the 2 ln a part)]
+  B0_over_k    = -1/(D - 2)      [B (50), p.7]
+  C0_over_k    = 1/((D - 3)*(D - 2))      [B (51), p.7]
+  box55        = (-1, 2 - D, 1)      [B (55), p.7]
+  cf_pow58     = D/2 - 1      [B (58), p.8 (= (32), p.5)]
+  loc_coef60   = 1      [B (60), p.8]
+  loc_pow60    = 2 - D      [B (60), p.8]
+  c_flat58     = 4**(D/2 - 1)*gamma(D/2 - 1)/(4*pi)**(D/2)      [B (58), p.8: Gamma(D/2-1)/(4pi)^{D/2} (4/Dx^2)^{D/2-1}]
+  KW07 (I.46) (prior-verified):
+      (-1, 'X^{ab rs}', ('a', 'r'), ('b', 's'))
+      (1/2, 'X^a_a^{rs}', ('m', 'r'), ('m', 's'))
+      (1/2, 'X^{ab}^r_r', ('a', 'n'), ('b', 'n'))
+      (-1/4, 'X^a_a^r_r', ('m', 'n'), ('m', 'n'))
+  sequential pass: ledger status of each input
+      norm13      : T01-2c / T01 (4): the definition is for phi~ and M~^2 (rescaled frame); value 1 unchanged
+      cc21        : no ledger entry; T01 (3) confirms B (21) as printed (coupling kappa, not kappa~)
+      cd21        : no ledger entry; T01 (3) confirms B (21) as printed
+      tA          : no ledger entry; T02 (1): tensor factors = KW07 (I.22)-(I.24), they invert the kinetic operator
+      tB          : no ledger entry; T02 (1)
+      tC          : no ledger entry; T02 (1)
+      k           : no ledger entry; T02-4 concerns the label A(y) in B (59); B (45) carries k ln(aa') explicitly
+      A0_over_k   : no ledger entry; T03 (5) confirms i Delta_A(x;x) = -k Pc + 2k ln a
+      lnA_over_k  : no ledger entry; T02-4: the delta x k ln(aa') piece belongs to the logarithm part (ii)
+      B0_over_k   : T02-2 (i Delta_cf = F(y) inside B (47)): reading only; value unchanged (T03 (5))
+      C0_over_k   : T02-2 (reading only); value unchanged (T03 (5))
+      box55       : T02-1 (B (29) must read g^ = a^2 eta, R^ = D(D-1)H^2) and T02 (3): (55) confirmed; value unchanged
+      cf_pow58    : T01-2c, T02-2, T02 (3): (58) is the rescaled-frame propagator (aa')^{D/2-1} F(y); unchanged
+      loc_coef60  : no ledger entry; T02 (5): B (60) = KW07 (I.52); on (aa')^{D/2-1} F the coefficient is i
+      loc_pow60   : no ledger entry; T02 (5)
+      c_flat58    : no ledger entry
+  CORRECTED_INPUTS == INPUTS : True
+  c_flat58 == Gamma(D/2-1)/(4 pi^{D/2}) : True

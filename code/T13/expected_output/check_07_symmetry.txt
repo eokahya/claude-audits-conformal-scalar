@@ -1,0 +1,17 @@
+== symmetry of the Laurent coefficients (pole part, finite part) ==
+  derived (57')  : pole part symmetric True;  finite part symmetric True
+  printed (53)   : pole part symmetric True;  finite part symmetric True
+  printed (57)   : pole part symmetric False;  finite part symmetric False
+       O^T - O (pole): {'M_t': -16*A_*H, 'M_0': -8*A_**2*H**2}
+       O^T - O (finite): {'M_t': -8*A_*H*L_ + A_*H, 'M_0': -4*A_**2*H**2*L_ - 7*A_**2*H**2/2}
+== symmetry of single structures (exact D) ==
+  printed (54) RHS                  : False
+  H a d_0 delta                     : False
+  a^2 Box delta                     : False
+  a^{D/2} Box delta                 : False
+  d^mu d_mu delta                   : True
+  ln(aa') d^2 delta                 : True
+  ln(aa') lap delta                 : True
+  H^2 a^2 delta                     : True
+  a^2 Box + (D-2) H a d_0           : True
+  ln a * d^2 delta (unsymmetrised)  : False

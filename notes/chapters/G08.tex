@@ -1,0 +1,260 @@
+% G08 -- global test: the ln(aa') sector of the complete one-loop self-mass (Papers A, B, C)
+% Paper A = arXiv:1409.7753v2: (55)-(59) pp. 7-8; (60)-(65) p. 8.
+% Paper B = arXiv:1704.05880v3: (13)-(15) p. 3; (49)-(55) p. 7; (56)-(63) p. 8; (64)-(67) p. 9; (68)-(72) p. 10;
+%   (73)-(75), Table I p. 11; (106)-(112) p. 14; Table II p. 15; Table VI, (152) p. 23; (165) p. 27; (174) p. 29.
+% Paper C = arXiv:1708.01831v3: (11) p. 2; (43), (44) p. 6.
+% Code: code/G08/ (check_G08_vertex.py, check_G08_sector.py, check_G08_pointwise.py, check_G08_testfunction.py,
+%   check_G08_printed.py; run one at a time)
+\providecommand{\GeL}{\mathcal L}
+\providecommand{\GeLn}{\ln(aa')}
+\providecommand{\GeG}{G}
+\providecommand{\GeGt}{\tilde G}
+\section{G08: The \texorpdfstring{$\ln(aa')$}{ln(aa')} sector of the complete one-loop self-mass}
+\label{G08:sec}
+
+\subsection{Summary}
+\label{G08:summary}
+
+\begin{resultbox}[G08 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} The graviton propagator enters each one-loop diagram linearly. G08 therefore replaces $i\Dl_A$ by its de~Sitter-breaking part $k\GeLn=k(\ln a+\ln a')$, sets the $B$ and $C$ parts to zero, and computes the complete $\ln(aa')$-sector self-mass directly. All six diagrams are included:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the conformal 4-point and the CC--CC 3-point of \PA;
+  \item the kinetic 4-point, the kinetic 3-point and the cross 3-point in both orderings of \PB.
+  \end{itemize}
+  The calculation is exact in $D$, local terms included. The result is compared with every printed $\ln$ piece and with the ledger.
+\item \textbf{Method (new).} In this sector the graviton is effectively a spatially homogeneous, purely spatial field $h_{ij}(\eta)$. Its correlator is reproduced exactly by $h=A+B\ln a$ with $\langle A\otimes B\rangle=kT^A$ and $\langle AA\rangle=\langle BB\rangle=0$. The self-mass is then the $A$--$B$ bilinear part of $iV_2+iV_1\,G\,iV_1$, evaluated in the mixed representation $(\eta,\eta';\vec p)$.
+\item \textbf{Ledger baseline: passed.} Diagram by diagram, the direct result equals the ledger exactly in $D$: T03~(2), T02-4, T13~(4), T15~(1) = T14~(8), and T19~(1) = T19-3 = T18~(5). Three further checks agree:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item a position-space brute force from the definition \eqB{13} at $D=4,5$, exact;
+  \item a numerical test-function check of the $\delta$ content, to $\le3\times10^{-15}$;
+  \item the ledger Tables I$'$ and II$'$, exactly.
+  \end{itemize}
+\item \textbf{Total.} The local part is $-\frac{(D-4)(D+1)}{4(D-3)}\,i\kap^2k\{(D-1)\GeL\partial^2+H^2a^2-4\GeL\nabla^2\}\delta^D$, which vanishes at $D=4$. The nonlocal part at $D=4$ is $\kap^2k\,\nabla^2\{2H(a-a')\partial_0+\frac23H^2(a^2+a'^2)\}G$. At $D=4$ no $\ln(aa')$ factor survives anywhere, local or nonlocal. The kinetic sector repeats the MMC pattern of prior D10 with the same factor $\frac{(D-4)(D+1)}{4(D-3)}$. New here: the conformal 4-point $\ln$ share ($+4$) cancels the cross local log term ($-4$) with the same factor.
+\item \textbf{Printed: fails.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The finite $\ln(aa')$ line of \eqB{152} = \eqB{165} = \eqB{174} = \eqC{11} = \eqC{43} is half of its own inputs \eqB{57} + \eqB{72}, which confirms T23-4. Its correct value is $0$.
+  \item The printed nonlocal $\ln$ pieces fail pointwise: \eqB{72} by ratios $56.5$, $2.21$ and $-35.4$; Table~I has a nonzero $\ln(aa')$ coefficient kernel, which is copied into B Table~VI and C Table~II.
+  \item No ledger entry is overturned.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+
+\subsection{Method}
+\label{G08:method}
+
+\paragraph{The $\ln$ correlator.} \tP\ \eqB{45} and \eqB{42} give the $\ln$ part of the graviton propagator:
+\begin{equation}
+\big\langle h_{\mu\nu}(x)h_{\rho\sigma}(x')\big\rangle_{\ln}=k\,[T^A]_{\mu\nu\rho\sigma}\,[u(\eta)+u(\eta')],\qquad
+u=\ln a,\qquad k=\frac{H^{D-2}\Gamma(D-1)}{(4\pi)^{D/2}\Gamma(D/2)}\to\frac{H^2}{8\pi^2},
+\label{G08:corr}
+\end{equation}
+with $[T^A]=2\bar\eta_{\mu(\rho}\bar\eta_{\sigma)\nu}-\frac{2}{D-3}\bar\eta_{\mu\nu}\bar\eta_{\rho\sigma}$, which is purely spatial.
+
+\tD\ Because $T^A$ is purely spatial and $u$ depends only on time, the vertices see only $h_{ij}(\eta)$. The correlator \eqref{G08:corr} is reproduced exactly by the formal decomposition
+\begin{equation}
+h_{ij}(\eta)=A_{ij}+B_{ij}\,u(\eta),\qquad \langle A_{ij}B_{kl}\rangle=\langle B_{ij}A_{kl}\rangle=k[T^A]_{ijkl},\qquad \langle AA\rangle=\langle BB\rangle=0 .
+\label{G08:AB}
+\end{equation}
+Indeed $\langle h(x)h(x')\rangle=k T^A(u'+u)$, where $u'$ stands for $u(\eta')$. The coincident values and derivatives used by the 4-point diagrams follow automatically, for example $\langle h\,\partial_0^2h\rangle=kT^Au''$ and $\langle\partial_0h\,\partial_0h\rangle=0$. These agree with \eqB{49} and \eqA{55}, whose $-\delta^\lambda_0\delta^0_\mu$ term is exactly the $\ln$ part.
+
+\paragraph{Definition and vertices.} \tP\ The definition \eqA{13} = \eqB{13} gives
+\begin{equation}
+-iM^2_{\ln}=\mathrm{Bilin}_{AB}\Big[\,iV_2[h]+\big(iV_1[h]\big)\,G\,\big(iV_1[h]\big)\Big],
+\label{G08:def}
+\end{equation}
+where $G=i\Dl_{\rm cf}$ is the flat massless propagator, $\partial^2G=i\delta^D$. The operators $V_{1,2}$ are the $\order{\kap}$ and $\order{\kap^2}$ parts of the rescaled-frame scalar operator
+$\mathcal K[h]=\partial_\mu(\sqrt{-\tilde g}\tilde g^{\mu\nu}\partial_\nu)-\xi\sqrt{-\tilde g}\tilde R$, with $\xi=\frac{D-2}{4(D-1)}$ (\eqB{14}, \eqB{15}).
+
+For $\tilde g={\rm diag}(-1,\delta+\kap h(\eta))$, with $t=\mathrm{tr}\,h$, \tD
+\begin{align}
+\sqrt\gamma&=1+\tfrac{\kap}{2}t+\kap^2\big(\tfrac{t^2}{8}-\tfrac{{\rm tr}h^2}{4}\big),\qquad
+\sqrt\gamma\gamma^{ij}=\delta+\kap\big(\tfrac t2\delta-h\big)+\kap^2\big(h^2-\tfrac t2h+(\tfrac{t^2}{8}-\tfrac{{\rm tr}h^2}{4})\delta\big),\nonumber\\
+\sqrt{-g}R&=\kap\,\ddot t+\kap^2\big(-{\rm tr}(h\ddot h)-\tfrac34{\rm tr}(\dot h^2)+\tfrac14\dot t^2+\tfrac12t\ddot t\big),
+\label{G08:vert}
+\end{align}
+and $\mathcal K=-\partial_0\sqrt\gamma\,\partial_0+\sqrt\gamma\gamma^{ij}\partial_i\partial_j-\xi\sqrt{-g}R$. \tC\ \texttt{check\_G08\_vertex.py} verifies:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item the first line by exact matrix series for $n=2,\dots,5$ spatial dimensions;
+\item the second line by an exact curvature computation with generic $h_{ij}(t)$ at $D=3,4$;
+\item the reduction of the \eqB{15} bracket term by term. On $h_{ij}(\eta)$, $S_1,S_3,S_5,S_6,S_7,S_{10}$ vanish.
+\end{itemize}
+The $T^A$ contractions of the six bilinear invariants, checked by explicit index sums at $D=4,\dots,9$, are
+\begin{equation}
+\begin{gathered}
+{\rm tr}A\,{\rm tr}B\to-\tfrac{4(D-1)}{D-3},\qquad {\rm tr}A\,p{\cdot}B{\cdot}p\to-\tfrac{4p^2}{D-3},\qquad
+p{\cdot}A{\cdot}p\;p{\cdot}B{\cdot}p\to\tfrac{2(D-4)}{D-3}p^4,\\
+{\rm tr}AB\to\tfrac{(D-1)(D^2-3D-2)}{D-3},\qquad p{\cdot}AB{\cdot}p\to\tfrac{D^2-3D-2}{D-3}p^2 ,
+\end{gathered}
+\label{G08:contr}
+\end{equation}
+each times $k$. The values for ${\rm tr}A\,{\rm tr}B$ and ${\rm tr}AB$ are the first two lines of \eqB{52}; the value for $p{\cdot}AB{\cdot}p$ is \eqA{52}.
+
+\paragraph{Mixed representation and canonical form.} \tD\ The graviton carries no spatial momentum, so the internal scalar line carries the external $\vec p$:
+\begin{equation}
+\tilde G(\eta-\eta';p)=\frac{e^{-ip|\eta-\eta'|}}{2p}\ \ (\text{every }D),\qquad (\partial_\eta^2+p^2)\tilde G=-i\delta(\eta-\eta'),\qquad \nabla^2\leftrightarrow-p^2 .
+\label{G08:mixed}
+\end{equation}
+$D$ enters only through $\xi$ and \eqref{G08:contr}. A kernel is written in the canonical form
+\begin{equation*}
+c_0(\eta,\eta')\tilde G+c_1(\eta,\eta')\partial_\eta\tilde G+\textstyle\sum_m f_m(\eta)\partial_\eta^m\delta(\eta-\eta') .
+\end{equation*}
+To reach it, $\partial_\eta^2\tilde G$ is reduced with \eqref{G08:mixed}, and the Taylor rule
+$c(\eta,\eta')\partial^m_\eta\delta=\sum_j\binom mj[\partial_{\eta'}^jc]_{\eta'=\eta}\,\partial_\eta^{m-j}\delta$ is applied. \tA\ The form is unique: at $x\ne x'$ the functions $\nabla^{2n}G$ and $\partial_0\nabla^{2n}G$ have strictly increasing leading powers of $1/\Dx^2$, so they are independent over functions of $(\eta,\eta')$. The local part is therefore fixed once the normal part has this form. This is the kink convention of T14~(7), T15, T18~(5) and T19. For comparison with the paper, $\GeL\,\mathcal O\,\delta$ with $\GeL=\ln(aa')$ means $l\,\mathcal Og+\mathcal O(lg)$ with $l=\ln a$ (symmetric convention, B~(54)).
+
+\paragraph{Factorization.} \tD\ In the 3-point diagram the bilinear part pairs $V_1[A]$ at one end with $V_1[Bu]$ at the other. The vertex with the constant tensor collapses on the propagator by $\partial^2G=i\delta^D$:
+\begin{equation}
+\begin{gathered}
+V_1[A]\,G=\tfrac{i\kap}{2}\,{\rm tr}A\;\delta^D-\kap\,A_{ij}\partial_i\partial_jG ,\\
+-iM^2_{3\rm pt,\ln}=-V_1[B\ln a]_x\big(V_1[A]_{x'}G\big)-V_1[B\ln a']_{x'}\big(V_1[A]_xG\big).
+\end{gathered}
+\label{G08:fact}
+\end{equation}
+The $\ln$ sector thus factorizes. Each half is a time-dependent local vertex at one end acting on the flat, time-independent structure $\{\delta^D,\partial_i\partial_jG\}$ at the other. The two halves are mirror images ($x\leftrightarrow x'$), and the whole sector is linear in $k$. \tC\ (b2) checks that \eqref{G08:fact} reproduces the full 3-point kernel, that the normal part has the correct $x\leftrightarrow x'$ parity ($c_0$ even, $c_1$ odd), and that the local part is self-adjoint.
+
+\subsection{Results: the complete ln sector}
+\label{G08:results}
+
+\tD\tC\ The canonical result of \texttt{check\_G08\_sector.py}~(b1) holds for a general $u(\eta)$. Table~\ref{G08:tab:diag} gives it in de~Sitter form, in units $\kap^2k$ and in the symmetric convention, with $C_A=\frac{D-1}{D-3}$ and $\partial^2=a^2\Box+(D-2)Ha\partial_0$.
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.3cm}p{6.1cm}p{5.2cm}@{}}
+\toprule
+diagram & local & nonlocal\\
+\midrule
+conformal 4-point & $i\frac{D(D-2)}{4}H^2a^2\delta^D$ & --\\
+CC--CC 3-point & $0$ & $0$\\
+kinetic 4-point & $i\{-\frac{D(D-1)}{4}[\GeL\partial^2+H^2a^2]+D\GeL\nabla^2\}\delta^D$ & --\\
+kinetic 3-point & $i\{C_A[\GeL\partial^2+H^2a^2]-\frac{4}{D-3}\GeL\nabla^2\}\delta^D$ & $-\frac{2(D-4)}{D-3}\GeL\nabla^4G+\frac{2}{D-3}H(a-a')\partial_0\nabla^2G$\\
+cross 3-point (both orderings) & $-i\frac{D-2}{D-3}H^2a^2\delta^D$ & $\frac{D-2}{(D-1)(D-3)}H^2(a^2+a'^2)\nabla^2G$\\
+\bottomrule
+\end{tabular}
+\caption{The $\ln(aa')$ sector, diagram by diagram, exact in $D$. Units $\kap^2k$; $G$ is the flat propagator; cross entries in units $\kap^2$ (multiply by $8(D-1)/(D-2)$ for units $\kap\tilde\kap$).}
+\label{G08:tab:diag}
+\end{table}
+
+\paragraph{Comparison with the ledger (b3).} \tC\ The following comparisons hold exactly in $D$ after $u\to\ln a$:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item kinetic 4-point = T13~(4), $\ln$ part;
+\item conformal 4-point: $\frac{D(D-2)}4\to2$ per $i\kap^2kH^2a^2$, i.e.\ $+4$ in units $i\kap^2H^4a^2/(16\pi^2)$, as in T03~(2). The exact-$D$ form is new; with T03's total, the dS-invariant share is $-\frac{D(D^2-5D+8)}{16}$;
+\item kinetic 3-point local = T15~(1), nonlocal = T14~(8) = T15~(1);
+\item cross nonlocal = T19~(1); cross local = T19-3 = T18~(5) log share;
+\item CC--CC = 0 = T02-4 (every $i\Dl_A$ term of \eqA{60} carries $\nabla^2$ or $\partial^2\partial'^2$).
+\end{itemize}
+
+\paragraph{Totals (b4).} \tD\tC\ Decomposing on the basis $\GeL S_j$, $S_j$ ($S_2=H^2a^2\Box$, $S_6=H^3a\partial_0$, $S_3=H^4a^2$, $S_4=H^2\nabla^2$; units $i\kap^2k/H^2$) gives
+\begin{equation}
+-iM^2_{\ln,\rm loc}=-\frac{(D-4)(D+1)}{4(D-3)}\;i\kap^2k\Big\{(D-1)\GeL\,\partial^2+H^2a^2-4\GeL\nabla^2\Big\}\delta^D\;\xrightarrow{D=4}\;0 .
+\label{G08:loc}
+\end{equation}
+The $\ln$ sector has no pole, so \eqref{G08:loc} vanishes at $D=4$. It splits into two parts:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item kinetic (4-point + 3-point): $-\frac{(D-4)(D+1)}{4(D-3)}\{(D-1)[\GeL\partial^2+H^2a^2]-4\GeL\nabla^2\}$, which is T15~(5) and the KW07 remainder of prior D10;
+\item conformal 4-point + cross: $+\frac{(D-2)(D-4)(D+1)}{4(D-3)}H^2a^2$. At $D=4$ the conformal 4-point $\ln$ share ($+4$ in $i\kap^2H^4a^2/(4\pi)^2$) cancels the cross local log term ($-4$, T19-3).
+\end{itemize}
+The nonlocal total is
+\begin{align}
+-iM^2_{\ln,\rm nonloc}&=\kap^2k\Big\{-\frac{2(D-4)}{D-3}\GeL\nabla^4+\frac{2}{D-3}H(a-a')\partial_0\nabla^2+\frac{D-2}{(D-1)(D-3)}H^2(a^2+a'^2)\nabla^2\Big\}G\nonumber\\
+&\xrightarrow{D=4}\kap^2k\,\nabla^2\Big\{2H(a-a')\partial_0+\tfrac23H^2(a^2+a'^2)\Big\}G .
+\label{G08:nonloc}
+\end{align}
+At $D=4$ the complete $\ln$ sector therefore carries no $\ln(aa')$ factor at all, local or nonlocal. What survives is nonlocal and $\ln$-free. The kinetic part $2\kap^2kH(a-a')\partial_0\nabla^2G$ is Table~I$'$ ($4/x$ and $-8\ln x$ rows). The cross part $\frac23\kap^2kH^2(a^2+a'^2)\nabla^2G$ is Table~II$'$ ($16/x$ per $\kap\tilde\kap$). This answers the last question of the test: as for the MMC scalar (prior D10), the local and nonlocal $\ln(aa')$ terms cancel in the total. In the CC case the cancellation extends to the conformal 4-point and cross parts.
+
+\paragraph{Independent checks.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \tC\ (c) \texttt{check\_G08\_pointwise.py} does not use the mixed representation. The vertex comes from sympy's \texttt{euler\_equations} applied to the $\order\kap$ terms of \eqB{14}+\eqB{15}, with all components and all four vertex orderings. The definition \eqB{13} is contracted at $x\ne x'$ with $\langle h_{ij}h'_{kl}\rangle=kT^A(\ln a+\ln a')$. The result equals \eqref{G08:nonloc} exactly (rational arithmetic), separately in its $\ln a$, $\ln a'$ and $\ln$-free parts, at $D=4$ (three spacelike points and one timelike point) and at $D=5$ (three spacelike points, where the $\GeL\nabla^4G$ term is present). The CC--CC ordering is exactly $0$.
+\item \tC\ (d) \texttt{check\_G08\_testfunction.py} applies the definition to a Gaussian $g(\eta')$ with $p=2$. The quadrature is numerical and the outer derivatives are taken by numerical differentiation; no reduction or Taylor rule is used. The result equals the canonical form to $3\times10^{-16}$--$3\times10^{-15}$ for KK + cross, KK alone and cross alone, at $D=4,5$. The controls fail at $\order{1}$: without the local part, or with the cross local term set to zero as in \eqB{108}, the relative difference is $0.8$--$1.0$.
+\end{itemize}
+
+\subsection{Comparison with the printed ln pieces}
+\label{G08:printed}
+
+\paragraph{Local terms.} \tP\tC\ The local terms (\texttt{check\_G08\_printed.py}~(e1)) are listed in Table~\ref{G08:tab:loc} at $D=4$, in units $i\kap^2k/H^2=i\kap^2/(8\pi^2)$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc|cc@{}}
+\toprule
+source & $\GeL S_2$ & $\GeL S_6$ & $\GeL S_3$ & $\GeL S_4$ & $S_6$ & $S_3$\\
+\midrule
+\eqB{57} kinetic 4-point & $-\frac14$ & $-\frac12$ & $0$ & $-\frac12$ & $-\frac12$ & $0$\\
+\eqB{72} = \eqB{69}+\eqB{70}+\eqB{71}, local & $3$ & $6$ & $-6$ & $-1$ & $0$ & $0$\\
+\eqB{108} cross local & $0$&$0$&$0$&$0$&$0$&$0$\\
+\eqA{59} conformal 4-point, $\ln$ share (implicit) & $0$&$0$&$0$&$0$&$0$&$2$\\
+\eqA{64} CC--CC (ln dropped) & $0$&$0$&$0$&$0$&$0$&$0$\\
+\midrule
+printed total & $\frac{11}{4}$ & $\frac{11}{2}$ & $-6$ & $-\frac32$ & $-\frac12$ & $2$\\
+direct: kin.\ 4pt / kin.\ 3pt & $\mp3$ & $\mp6$ & $0$ & $\pm4$ & $0$ & $\mp3$\\
+direct: conf.\ 4pt / cross & $0$&$0$&$0$&$0$&$0$& $+2/-2$\\
+direct total & $0$&$0$&$0$&$0$&$0$&$0$\\
+\bottomrule
+\end{tabular}
+\caption{Local $\ln$-sector terms at $D=4$ (units $i\kap^2k/H^2$; symmetric convention).}
+\label{G08:tab:loc}
+\end{table}
+
+\begin{discbox}[Factor 2 of \eqB{152}/\eqB{174} (T23-4 confirmed)]
+The line $i\kap^2\frac{1}{(4\pi)^2}a^2(\frac{11}{4}\GeL H^2\Box+\frac{11}{2}\GeL\frac{H^3}{a}\partial_0-6\GeL H^4-\frac32\GeL\frac{H^2}{a^2}\nabla^2)\delta^4$ appears in five places: \eqB{152}, \eqB{165}, \eqB{174}, \eqC{11} and \eqC{43}. Its coefficients are exactly the sum of the printed \eqB{57} and \eqB{72} coefficients. However, those sources carry $i\kap^2k/H^2=2i\kap^2/(4\pi)^2$, so the inputs give $(\frac{11}{2},11,-12,-3)$ in units $i\kap^2/(4\pi)^2$. The printed line is $\frac12$ of its own inputs. With the direct result the line is $0$ (\eqref{G08:loc}). The factor therefore multiplies nothing, and the item is superseded, as T23-4 says.
+\end{discbox}
+
+\paragraph{Other printed local items.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \tC\ \eqB{64} uses only the $-\pi\cot$ part of \eqB{49}; the $2k\ln a$ is dropped. This agrees with \PB's split into local, log and normal parts, because the inner $\delta$ of term~2 with $i\Dl_A\to k\GeL$ belongs to the log part. G08 verifies
+$\kap^2C_A\partial_0\partial_0'[k\GeL\,i\delta^D]=i\kap^2C_Ak\{-\GeL\partial_0^2+H^2a^2\}\delta^D$ (T14~(6)), which at $D=4$ is $(3,6,0,-3\,|\,S_3{:}+3)$. The $\delta$ term of the printed \eqB{69} is $(3,6,-6,-3\,|\,0)$: the $-6\GeL S_3$ is spurious, and $+3S_3$ is missing (T15-1). The canonical split adds the kink term $-3\GeL S_4$.
+\item \eqB{108}, which states that the cross local part vanishes, omits the log-part $\delta$ $-i\frac{D-2}{D-3}\kap^2kH^2a^2$ (T19-3). The test-function control (d) excludes \eqB{108} at $\order1$.
+\item \eqC{11} and \eqC{43} contain the bracket $[2-6\GeL]H^4$. The ``2'' is the full conformal 4-point \eqA{59}, and it is correct (T03). Within the $\ln$ sector, however, its $\ln$ share ($+4$ in these units) is cancelled by the cross term that \PB{} omits, so the printed papers carry an uncompensated $+4\,i\kap^2H^4a^2/(4\pi)^2$ from the $\ln$ sector. This term has $c_3$ form and is absorbable (T19-3, T28).
+\end{itemize}
+
+\paragraph{Nonlocal terms (e2).} \tC\ The comparison is pointwise at $D=4$, at three spacelike points P1--P3 ($H=\frac32$, 30 digits). The direct kernel is \eqref{G08:nonloc}. The ledger T15~(2), Table~I$'$ and Table~II$'$ (weight $\frac1{12}$) equal it exactly. Table~\ref{G08:tab:non} gives the printed objects.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc|l@{}}
+\toprule
+printed object & P1 & P2 & P3 & $\ln(aa')$-coefficient kernel\\
+\midrule
+\eqB{72} nonlocal, ratio to direct kinetic & $56.5$ & $2.21$ & $-35.4$ & $\ne0$ ($-3.2\times10^5$ at P1)\\
+Table I, ratio to direct kinetic & $53.4$ & $-2.91$ & $-28.7$ & $\ne0$ ($-3.1\times10^5$ at P1)\\
+\eqB{112}, $\tilde\kap^2$ weight, ratio to direct cross & $-0.039$ & $-0.058$ & $-0.038$ & $0$\\
+\eqB{112}, $\kap\tilde\kap$ weight & $-0.47$ & $-0.70$ & $-0.45$ & $0$\\
+Table II, $\tilde\kap^2$ weight & $-0.050$ & $-0.48$ & $-0.16$ & $0$\\
+Table I + Table II$/144$, ratio to direct total & $50.2$ & $-2.42$ & $-22.0$ & $\ne0$\\
+\bottomrule
+\end{tabular}
+\caption{Printed nonlocal $\ln$ pieces against the direct $\ln$ sector at $D=4$. The direct $\ln(aa')$-coefficient kernel is $0$.}
+\label{G08:tab:non}
+\end{table}
+
+The printed $\ln(aa')$ entries of Table~I are copied verbatim into B Table~VI, rows 4, 9, 12 and 14 (render of p.~23), and from there into C Table~II (T28: faithful copy). The nonzero $\ln(aa')$ kernel therefore sits in \eqB{152}, \eqB{174}, \eqC{11} and \eqC{43}. The direct value is zero. These results confirm T15-3, T15-4, T19-2 and T19-4 by an independent route: the printed ratios are point dependent and change sign, so no normalization repairs them.
+
+\subsection{Verdict}
+\label{G08:verdict}
+
+\begin{resultbox}[Verdict: passed with the ledger baseline; the printed ln sector fails]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Every corrected $\ln$ piece of the ledger is reproduced exactly in $D$ by a method that shares no step with T03, T13--T15, T18, T19, G03--G05:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item the $A$--$B$ decomposition of the $\ln$ correlator and the vertices from the geometry of ${\rm diag}(-1,\delta+\kap h(\eta))$;
+  \item the mixed representation;
+  \item an independent position-space brute force;
+  \item a numerical $\delta$-content test.
+  \end{itemize}
+\item The complete $\ln$ sector factorizes as in \eqref{G08:fact}. It has no local term at $D=4$ (exactly $\propto(D-4)$ in $D$), and its nonlocal part carries no $\ln(aa')$. The MMC cancellation of prior D10 thus holds for the CC scalar too, and in the CC case it also covers the conformal 4-point/cross pair.
+\item Printed: the local $\ln(aa')$ line of \eqB{152}/\eqB{165}/\eqB{174}/\eqC{11}/\eqC{43} should be absent, and as printed it is also half of its inputs. The printed nonlocal pieces \eqB{72}, Table~I, \eqB{112} and Table~II fail pointwise. Table~I's spurious $\ln(aa')$ kernel propagates into B Table~VI and C Table~II.
+\item Limits:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The $\ln$ sector alone is tested. The de~Sitter-invariant parts $A(y)$, $B$ and $C$ are not tested here; they are covered by G01--G05.
+  \item The numerical $\delta$ test uses three times and one momentum per $D$.
+  \item The ``implicit'' $\ln$ share of \eqA{59} is inferred from the correct printed total and the correct \eqA{55}; \PA{} does not print it separately.
+  \end{itemize}
+\end{itemize}
+\end{resultbox}
+
+\paragraph{Ledger.} No entry is overturned. Refinements:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item T03/T19-3/T18-6: the exact-$D$ $\ln$ share of the conformal 4-point is $\frac{D(D-2)}4i\kap^2kH^2a^2\delta^D$. Together with the cross log $\delta$ $-\frac{D-2}{D-3}i\kap^2kH^2a^2\delta^D$ it sums to $\frac{(D-2)(D-4)(D+1)}{4(D-3)}i\kap^2kH^2a^2\delta^D\to0$. The printed papers keep the first term and omit the second (\eqB{108}), so their $\ln$-sector local content has an extra $+4\,i\kap^2H^4a^2/(4\pi)^2$. It is absorbable and is not a new error.
+\item T15-3 and T23-4: confirmed, including the factor 2. The total $\ln$ line, kinetic plus conformal plus cross, is exactly \eqref{G08:loc}.
+\item T02-4 and T14-2: \eqB{64} drops the $2k\ln a$ of \eqB{49} consistently, because \eqB{69} is meant to carry it. The errors lie in \eqB{69} (T15-1), not in the drop.
+\end{itemize}

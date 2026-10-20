@@ -1,0 +1,98 @@
+unit conversion  NORM*LOCAL_FACTOR/U = 4/(D - 2)**2
+
+== rows (local part of (aa')^(D/2-1) X f_X, unit U) ==
+  alpha {'H4a2': -D**2*(D + 2)*(D + 4)/(32*(D + 1)), 'a2Box2': -(D + 2)*(D + 4)/(2*(D - 2)**2*(D + 1)), 'H2a2Box': (D - 4)*(D + 2)*(D + 4)/(4*(D - 2)*(D + 1)), 'H2Lap': -D*(D + 2)*(D + 4)/(2*(D - 2)*(D + 1)), 'Ha_d0Box': -(D + 2)*(D + 4)/((D - 2)*(D + 1)), 'H3a_d0': (D - 2)*(D + 2)*(D + 4)/(4*(D + 1))}  unmapped: none
+  beta1 {'H4a2': D*(D - 1)*(D + 2)*(D + 4)/(8*(D + 1)), 'H2a2Box': (D - 1)*(D + 2)*(D + 4)/(2*(D - 2)*(D + 1)), 'H3a_d0': (D - 1)*(D + 2)*(D + 4)/(2*(D + 1))}  unmapped: none
+  beta2 {'H4a2': -(D + 2)*(D + 4)*(D**2 - 2*D - 4)/(8*(D + 1)), 'H2a2Box': -(D + 2)*(D + 4)/(2*(D + 1)), 'H3a_d0': -(D - 2)*(D + 2)*(D + 4)/(2*(D + 1))}  unmapped: none
+  gamma1 {'H4a2': (D**7 - 49*D**6 + 164*D**5 + 908*D**4 - 5632*D**3 + 7424*D**2 + 3904*D - 7680)/(64*(D - 2)*(D + 1)), 'a2Box2': (D - 20)*(D + 2)/(2*(D - 2)**2*(D + 1)), 'H2a2Box': (D**5 - 37*D**4 + 116*D**3 - 172*D**2 - 496*D + 576)/(8*(D - 2)**2*(D + 1)), 'H2Lap': D*(D - 20)*(D + 2)/(2*(D - 2)*(D + 1)), 'Ha_d0Box': (D - 20)*(D + 2)/((D - 2)*(D + 1)), 'H3a_d0': (D**5 - 37*D**4 + 112*D**3 - 92*D**2 - 480*D + 256)/(8*(D - 2)*(D + 1))}  unmapped: none
+  gamma2 {'H4a2': -(D**7 - 57*D**6 + 506*D**5 - 2146*D**4 + 4576*D**3 - 1864*D**2 - 5712*D + 4480)/(8*(D - 2)**2*(D + 1)), 'a2Box2': 12*(D + 2)/((D - 2)**2*(D + 1)), 'H2a2Box': (D**4 + 12*D**3 - 5*D**2 - 40*D - 184)/((D - 2)**2*(D + 1)), 'H2Lap': 12*(D + 2)*(D**2 - 2*D + 4)/((D - 2)**2*(D + 1)), 'Ha_d0Box': 24*(D + 2)/((D - 2)*(D + 1)), 'H3a_d0': (D**4 + 12*D**3 - 17*D**2 - 40*D - 136)/((D - 2)*(D + 1))}  unmapped: none
+  gamma3 0  unmapped: none
+  delta 0  unmapped: none
+  eps1 {'H2Lap': (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/((D - 2)*(D - 1)*(D + 1))}  unmapped: none
+  eps2 {'H2Lap': -(13*D**2 + 6*D - 16)/((D - 1)*(D + 1))}  unmapped: none
+  eps3 {'H2Lap': 2*(D - 2)*(D + 2)*(D + 4)/((D - 1)*(D + 1))}  unmapped: none
+  zeta 0  unmapped: none
+
+== totals ==
+  H4a2 (D - 4)*(D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)/(64*(D - 2)**2*(D + 1))
+  a2Box2 0
+  H2a2Box (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)**2*(D + 1))
+  H2Lap (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)/((D - 2)**2*(D - 1)*(D + 1))
+  Ha_d0Box 0
+  H3a_d0 (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)*(D + 1))
+
+== (119) ==  prefactor -(D + 2)*(D + 4)/(32*(D - 2)**3*(D + 1))
+   brace H4a2 D**2*(D - 2)**3
+   brace a2Box2 16*(D - 2)
+   brace H2a2Box -8*(D - 4)*(D - 2)**2
+   brace H2Lap 16*D*(D - 2)**2
+   brace Ha_d0Box 32*(D - 2)**2
+   brace H3a_d0 -8*(D - 2)**4
+
+== d_i (units H^(D-4)/(4 pi)^(D/2)) ==
+  d1 = 0    Laurent: {-1: 0, 0: 0}
+  d2 = (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1))    Laurent: {-1: 0, 0: 7/80}
+  d3 = (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(4096*(D - 3)*(D - 1)**2*(D + 1))    Laurent: {-1: 0, 0: 47/80}
+  d4 = (3*D**5 - 3*D**4 - 34*D**3 + 96*D**2 + 112*D - 192)*gamma(D/2)/(64*(D - 4)*(D - 3)*(D - 1)**3*(D + 1))    Laurent: {-1: 2/9, 0: -59/540 - EulerGamma/9}
+
+== finite d_0 term ==
+  exact D (unit i kappa^2 H^(D-4)/(4pi)^(D/2) H^3 a d_0 delta^D): -(D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(512*(D - 3)*(D - 1)**2*(D + 1))
+  D=4 coefficient of i kappa^2 (H^3 a/16 pi^2) d_0 delta^4: -7/40
+  [d0-term] - s91*kt2*gfac*(D-2)*T2b_total = 0
+
+== symmetry defects (must be 0,0) ==
+  alpha (0, 0)
+  beta1 (0, 0)
+  beta2 (0, 0)
+  gamma1 (0, 0)
+  gamma2 (0, 0)
+  gamma3 (0, 0)
+  delta (0, 0)
+  eps1 (0, 0)
+  eps2 (0, 0)
+  eps3 (0, 0)
+  zeta (0, 0)
+  Total (0, 0)
+
+== signs in (123) given (91) ==  d-terms: -1   Table IV: -1   4-point coefficient (from (59)): 2
+
+
+######## SEQUENTIAL PASS: corrected inputs (T04-1 norm91 = 4; T07-1/T08 Table XVI Total) ########
+rows that differ from the printed-input rows:
+  eps1 H2Lap: (D**4 - 12*D**3 + 4*D**2 + 24*D - 32)/((D - 2)*(D - 1)*(D + 1))   (printed inputs: (D**4 + 12*D**3 - 24*D**2 - 20*D + 16)/((D - 2)*(D - 1)*(D + 1)))
+Totals (unit U):
+  H4a2      (D - 4)*(D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)/(64*(D - 2)**2*(D + 1))
+  a2Box2    0
+  H2a2Box   (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)**2*(D + 1))
+  H2Lap     3*(D - 4)*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)/((D - 2)**2*(D - 1)*(D + 1))
+  Ha_d0Box  0
+  H3a_d0    (D - 4)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)/(8*(D - 2)*(D + 1))
+d_j, A convention (-i kappa^2 sum d_j S_j), units H^(D-4)/(4pi)^(D/2):
+  d1 = 0   Laurent {-1: 0, 0: 0}
+  d2 = (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1))   Laurent {-1: 0, 0: 7/20}
+  d3 = (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(1024*(D - 3)*(D - 1)**2*(D + 1))   Laurent {-1: 0, 0: 47/20}
+  d4 = 3*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)*gamma(D/2)/(16*(D - 3)*(D - 1)**3*(D + 1))   Laurent {-1: 0, 0: -17/90}
+  d5 = 0   Laurent {-1: 0, 0: 0}
+  d6 = (D - 2)*(D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1))   Laurent {-1: 0, 0: 7/10}
+all poles zero: True ;  d6 - (D-2) d2 = 0
+counterterms with the corrected vertices (T10): c = {'c1': 0, 'c2': (D**4 - 23*D**3 + 124*D**2 + 260*D + 208)*gamma(D/2)/(128*(D - 3)*(D - 1)**2*(D + 1)), 'c3': (D**7 - 55*D**6 + 496*D**5 - 1480*D**4 + 3872*D**3 - 2448*D**2 - 6336*D + 4864)*gamma(D/2)/(1024*(D - 3)*(D - 1)**2*(D + 1)), 'c4': 3*(D**4 - 5*D**3 - 6*D**2 + 4*D + 8)*gamma(D/2)/(16*(D - 3)*(D - 1)**3*(D + 1))}
+   remainder: {'a2Box2': 0, 'H2a2Box': 0, 'H4a2': 0, 'H2Lap': 0, 'Ha_d0Box': 0, 'H3a_d0': 0}
+counterterms with the printed vertices (94)-(96),(103): remainder S6 at D=4 (coefficient of i kappa^2 H^3 a d0 delta/16pi^2): {-1: 0, 0: -7/10}
+Table IV in -iM^2: -4 kappa~^2 H^4/(4 pi)^4 x [Table IV entries] (entries = bracket coefficients); moot: the correct Table IV is zero pointwise (T08-1)
+booking comparison V5 vs V5b (T08):
+   H4a2 {'V5_minus_V5b': (D - 4)*(6*D**5 - 15*D**4 + 17*D**3 - 24*D**2 - 4*D + 48)/((D - 2)**2*(D + 1)), 'same_pole': True}
+   a2Box2 {'V5_minus_V5b': 0, 'same_pole': True}
+   H2a2Box {'V5_minus_V5b': 4*(D - 4)*(D + 3)*(2*D - 3)*(3*D + 4)/(D*(D - 2)**2*(D + 1)), 'same_pole': True}
+   H2Lap {'V5_minus_V5b': -4*(D - 4)*(D + 2)*(2*D - 3)*(3*D + 4)/(D*(D - 2)**2*(D + 1)), 'same_pole': True}
+   Ha_d0Box {'V5_minus_V5b': 0, 'same_pole': True}
+   H3a_d0 {'V5_minus_V5b': 4*(D - 4)*(D + 3)*(2*D - 3)*(3*D + 4)/(D*(D - 2)*(D + 1)), 'same_pole': True}
+   d_D4 {'d1': ({-1: 0, 0: 0}, {-1: 0, 0: 0}), 'd2': ({-1: 0, 0: 7/20}, {-1: 0, 0: -77/180}), 'd3': ({-1: 0, 0: 47/20}, {-1: 0, 0: -337/180}), 'd4': ({-1: 0, 0: -17/90}, {-1: 0, 0: 43/90}), 'd5': ({-1: 0, 0: 0}, {-1: 0, 0: 0}), 'd6': ({-1: 0, 0: 7/10}, {-1: 0, 0: -77/90})}
+
+######## SEQUENTIAL PASS (resumed): T08-1 and the classification of the local terms ########
+nonlocal_part_D4: zero (T08-1; bracket of (66) = 0 identically for x != x' at D = 4, exact: check_bracket_D4.py).  The corrected Table IV vanishes pointwise; as a distribution it is a local term L_hidden
+classification_of_local_terms: the complete D = 4 kernel of the CC-CC 3-point part (L_T11 + L_hidden) lies in span{V[P2] = H^2 d^2 delta, V[P3] = H^4 a^2 delta, V[P4] = H^2 Lap delta}: x<->x' symmetry + no H^0 (flat) local part + dilatation/E(3) covariance (check_bracket_D4.py (B), seq_check.py (2), check_flat_limit.py).  All are absorbed by finite shifts of c2, c3, c4: no divergence, no nonlocal term and no counterterm-independent finite term (no H^3 a d0 delta^4 term) survives
+finite_parts_representation_dependent: d2, d3, d4 (finite) depend on the operator decomposition of the bracket (booking V5 vs V5b: -77/180, -337/180, 43/90 with norm 4) and omit the local terms hidden in the distributional content of the D = 4 remainders (corrected Table IV, Delta of T08-1); only the poles (all zero) are representation independent
+paper_A_total_after_renormalization: only the arbitrary Delta c family (the 4-point term (59) is of c3 form)
+share_in_paper_C: A contributes no pole to the d_i of C (35)-(39) (A's poles 3/(40(D-4)) of d3 and 2/(9(D-4)) of d4 are absent after T11-3 and T07-1), no H^3 a d0 delta^4 term (T11-4) and no nonlocal source (C Table I = A Table IV = 0, T08-1)
+eq123_corrected: -iM~^2_reg = -i kappa^2 [d2 H^2 d^2 + d3 H^4 a^2 + d4 H^2 Lap] delta^D + L_hidden + 2 i kappa^2 H^4 a^2/(16 pi^2) delta^4 + O(D-4), d^2 = a^2 Box + (D-2) H a d0; d1 = d5 = 0; d2 = 7/20, d3 = 47/20, d4 = -17/90 (units 1/16pi^2, booking V5, no poles); L_hidden in span{H^2 d^2, H^4 a^2, H^2 Lap} delta^4 (finite, not computed: G09); no nonlocal term
+eq129_corrected: vertices added (T10-6): -iM~^2_ren = i kappa^2 [Dc1 V[P1] + Dc2 H^2 d^2 + Dc3 H^4 a^2 + Dc4 H^2 Lap] delta^4 with all finite local terms (d_i parts, L_hidden, 4-point term) absorbed into the arbitrary Dc2, Dc3, Dc4 (A's subtraction convention: Dc -> -Dc); nothing else

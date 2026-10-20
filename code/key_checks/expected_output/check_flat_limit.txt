@@ -1,0 +1,22 @@
+PASS  (a) sqrt(-g) g^{mu nu} = eta^{mu nu} - kappa hbar^{mu nu} + O(kappa^2): the kinetic vertex is +(kappa/2) hbar d phi d phi, coupling kappa (not kappa~)
+   at Dx = (1/2, 1, 2/3, -1/3): 3K = -20155392/(4879681*pi**4),  K3 = -20155392/(4879681*pi**4),  -4 d^2(dG.dG) = -40310784/(4879681*pi**4)   (per kappa kappa~)
+PASS  (b) 3K = K3 and 3K + K3 = -4 kappa kappa~ d^2(dG.dG) at x != x' (brute-force index sums)
+PASS  (c) -4 kappa kappa~ d^2(dG.dG) = -24/pi**4 kappa kappa~/Dx^8 = -6144 kappa kappa~/((4pi)^4 Dx^8)
+PASS  (c) with kappa kappa~ = kappa^2/12:  cross kernel = -2 kappa^2/(pi^4 Dx^8)
+PASS  (d) the radial formula d^2 f(Dx^2) = 4 s f'' + 2D f' agrees with explicit coordinates (D = 4)
+PASS  (d) step 1: dG.dG = cD^2 (D-2)^2 s^{1-D} and s^{1-D} = d^4 s^{3-D}/(4 (D-2)^2 (D-3)(D-4)), exactly in D
+PASS  (d) pole: -i kappa kappa~ Gamma(D/2-1) mu^{D-4} d^4 delta^D/(4 pi^{D/2} (D-3)(D-4))
+PASS  (d) finite part (kappa kappa~/(32 pi^4)) d^6[ln(mu^2 Dx^2)/Dx^2]; d^6[ln Dx^2/Dx^2] = -768/Dx^8 gives (c) back
+PASS  (e) [S26] Paper B's kappa~^2 / kappa kappa~ = (D - 2)/(8*(D - 1)) -> 1/12: every printed cross object is 1/12 of its value (with this weight alone the flat kernel would be -kappa^2/(6 pi^4 Dx^8))
+      (B's printed Table X also doubles its H^0 row 1 (T26-3): with its kappa~^2 header it carries 1/6 of
+       the flat kernel, and 24 times it with the weight of B (165), (174) (S38); see ../G06/README.md)
+      true/printed = 8(D-1)/(D-2) = 12 - 2*eps + O(eps^2), D = 4 + eps: it must be applied before the 1/(D-4) poles are expanded
+
+(f) POST-AUDIT COMPARISON (made after the audit; neither paper was used in the audit)
+PASS  Glavan et al. Eq. (101), pole term: equal to ours exactly in D (their 16 pi^2 read as 16 pi^{D/2}; at D = 4 the two readings differ by a finite local term only)
+PASS  Glavan et al. Eq. (101), nonlocal term kappa^2/(384 pi^4) d^6[ln(mu^2 Dx^2)/Dx^2]: equal to ours
+PASS  Froeb Eqs. (59) vs (61): the factor 12 in the counterterm is kappa/kappa~ at D = 4, i.e. the coupling error S26
+      Froeb (58) vs (60): 1/12 vs (1/6 + 18) in units kappa^2/(32 pi^4).  The factor 2 (1/6) is the doubled
+      row 1 of B Table X (T26-3); the +18 was NOT verified (plausibly the spurious H^0 kernel of B Table VI,
+      S24/C56).
+ALL CHECKS PASS

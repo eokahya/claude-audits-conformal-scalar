@@ -1,0 +1,30 @@
+Printed inputs of T03 (Paper A, arXiv:1409.7753v2)
+  (15) prefactor            : (2 - D)/(8*D - 8)
+  (15) term  1: coef    -2   -2 h^{mu nu} h_{lambda nu,mu}^{lambda}
+  (15) term  2: coef     1   +h^{mu nu} h_{mu nu,lambda}^{lambda}
+  (15) term  3: coef     1   +h^{mu nu} h_{,mu nu}
+  (15) term  4: coef   3/4   +3/4 h^{mu nu}_{,lambda} h_{mu nu}^{,lambda}
+  (15) term  5: coef     1   +h^{mu nu}_{,mu} h_{,nu}
+  (15) term  6: coef    -1   -h^{mu nu}_{,mu} h_{lambda nu}^{,lambda}
+  (15) term  7: coef  -1/2   -1/2 h^{mu nu}_{,lambda} h^{lambda}_{nu,mu}
+  (15) term  8: coef  -1/4   -1/4 h_{,mu} h^{,mu}
+  (15) term  9: coef  -1/2   -1/2 h h^{,mu}_{mu}
+  (15) term 10: coef   1/2   +1/2 h h^{mu nu}_{,mu nu}
+  (19) kappa~/kappa         : (D - 2)/(8*D - 8)
+  (44) T^A params           : 1 -2/(D - 3)
+  (45) T^B coefficient      : -4
+  (46) T^C params           : 2/((D - 3)*(D - 2)) D - 3
+  (47) k / K                : gamma(D - 1)/gamma(D/2)
+  (48)-(50) (y/4)^1 coefficients / K : gamma(D)/gamma(D/2 + 1) , -gamma(D - 1)/gamma(D/2 + 1) , 2*gamma(D - 2)/gamma(D/2 + 1)
+Sequential pass: ledger entries checked against the T03 inputs
+  T01-1    : A (12) is labelled R~ but is the sqrt(-g~)R~ bracket; T03 uses (15), which T01 confirms -> no change
+  T01-2a   : A (2)/B (1) curvature term: not a T03 input -> no change
+  T01-2b   : B (1) index: not a T03 input -> no change
+  T01-2c   : frame: A computes the rescaled-frame kernel M~^2 of phi~; M^2_phys = (aa')^{D/2-1} M~^2 -> reading of the result only
+  T02-1    : B (29) background: Paper B only -> no change
+  T02-2    : i Delta_cf in (49)-(50) means F(y); its two derivatives vanish at coincidence under either reading -> no change (seq_check.py (B))
+  T02-3    : A (20) = B (18) is the nu-trace of <h h>; (19) uses exactly that trace -> no change (the (20) verdict is inherited, not counted)
+  T02-4    : i Delta_A = A(y) + k ln(aa'); T03 uses (47) with the log kept -> no change
+  T09-1/2  : A (114) = B (147): not used by T03 -> no change
+  T10-1..9 : counterterms: not T03 inputs; T10-6 (vertices added) and T10-2 (P3 = I3) fix only the phrasing of the c3 remark -> no change
+  CORRECTED_INPUTS identical to the printed inputs: True

@@ -1,0 +1,265 @@
+K3: arbitration by the definition, D = 4, x != x' (post-audit comparison)
+units kappa^2 N^2 = kappa^2 H^4/(4 pi)^4; kappa = 1, kappa~ = kappa/12; H = 3/2
+
+engines loaded: G02 (CC vertex from A (22): 18 terms), G03 (KK vertex from B (21): 50 terms),
+                G04 (B (19): 18 terms, B (21): 50 terms), G11 Engine4   [1 s]
+T27 canon: symbolic direct kernels of B (62) and B (104) built, both free of logarithms   [1 s]
+(115) nonlocal part (printed and V1-V3) and the parts (60), (81), (98) built; each is free of ln, of ln mu^2,
+of ln(H^2/4) and of i pi   [0 s]
+
+P1 (spacelike; audit point): a = 2, a' = 6/5, Deta = 2/9, |Dx_vec|^2 = 469/900, Dx^2 = 3821/8100, y = 2.54733333333
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 131.985)
+     KK  [G03, B (13)+(21)]        = -2476.812959745548273805003
+     3K  [G04, B (13)+(19)+(21)]   = -696.4662451371765904208592
+     K3  [G04]                     = -696.4662451371765904208592
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -3869.745450019901454646721
+         exact -824879572992000000/213161197201681
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -3869.745450019901454646721   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -3869.745450019901454646721   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [2 s]
+
+P2 (spacelike; audit point): a = 1, a' = 6/5, Deta = -1/9, |Dx_vec|^2 = 769/3600, Dx^2 = 6521/32400, y = 0.543416666667
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 6105.52)
+     KK  [G03, B (13)+(21)]        = -27353.78955353023848094649
+     3K  [G04, B (13)+(19)+(21)]   = -29170.20616218796956968438
+     K3  [G04]                     = -29170.20616218796956968438
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -85694.20187790617762031526
+         exact -154955943641088000000/1808243034480481
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -85694.20187790617762031526   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -85694.20187790617762031526   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+P3 (spacelike; audit point, x earlier than x'): a = 1/3, a' = 6/5, Deta = -13/9, |Dx_vec|^2 = 125/16, Dx^2 = 7421/1296, y = 5.15347222222
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 0.0769419)
+     KK  [G03, B (13)+(21)]        = -2.565141939179212514171836
+     3K  [G04, B (13)+(19)+(21)]   = -0.2690983867398978093158475
+     K3  [G04]                     = -0.2690983867398978093158475
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -3.103338712659008132803531
+         exact -9411934700961792/3032841585280081
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -3.103338712659008132803531   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -3.103338712659008132803531   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+S4 (spacelike; near the light cone): a = 2, a' = 6/5, Deta = 2/9, |Dx_vec|^2 = 2321/44100, Dx^2 = 1289/396900, y = 0.017537414966
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 6.51129e+13)
+     KK  [G03, B (13)+(21)]        = -383779232712.9930838239656
+     3K  [G04, B (13)+(19)+(21)]   = -190228836777.1304218481654
+     K3  [G04]                     = -190228836777.1304218481654
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -764236906267.2539275202964
+         exact -2109792169317353472000000/2760652033441
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -764236906267.2539275202964   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -764236906267.2539275202964   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+S5 (spacelike; large separation, y > 4): a = 1/10, a' = 6/5, Deta = -55/9, |Dx_vec|^2 = 61, Dx^2 = 1916/81, y = 6.38666666667
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 0.00577918)
+     KK  [G03, B (13)+(21)]        = -0.1146876939488984290418491
+     3K  [G04, B (13)+(19)+(21)]   = -0.003495167090592957229567921
+     K3  [G04]                     = -0.003495167090592957229567921
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -0.1216780281300843435009849
+         exact -6405517422/52643172481
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -0.1216780281300843435009849   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -0.1216780281300843435009849   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+S6 (spacelike; second x'): a = 3/4, a' = 5/2, Deta = -28/45, |Dx_vec|^2 = 109/144, Dx^2 = 11981/32400, y = 1.56002604167
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 3902.57)
+     KK  [G03, B (13)+(21)]        = -21044.46453489763483635506
+     3K  [G04, B (13)+(19)+(21)]   = -2004.925592483509603055732
+     K3  [G04]                     = -2004.925592483509603055732
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -25054.31571986465404246653
+         exact -516243763888128000000/20604983574898321
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -25054.31571986465404246653   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -25054.31571986465404246653   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+T1 (timelike; G02 timelike point, future): a = 2, a' = 6/5, Deta = 2/9, |Dx_vec|^2 = 1/80, Dx^2 = -239/6480, y = -0.199166666667
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 1.48197e+7)
+     KK  [G03, B (13)+(21)]        = -19370473.87255831409329653
+     3K  [G04, B (13)+(19)+(21)]   = -10819095.19137135324265558
+     K3  [G04]                     = -10819095.19137135324265558
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -41008664.25530102057860769
+         exact -133803424088064000/3262808641
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -41008664.25530102057860769   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -41008664.25530102057860769   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [0 s]
+
+P4 (timelike; G11 timelike point, future): a = 3, a' = 6/5, Deta = 1/3, |Dx_vec|^2 = 469/14400, Dx^2 = -377/4800, y = -0.6361875
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 440733.0)
+     KK  [G03, B (13)+(21)]        = -2139337.378451187635566848
+     3K  [G04, B (13)+(19)+(21)]   = -310415.7622965803684126843
+     K3  [G04]                     = -310415.7622965803684126843
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -2760168.903044348372392217
+         exact -501814919168000000/181805873769
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -2760168.903044348372392217   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -2760168.903044348372392217   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+T2 (timelike; past): a = 1/2, a' = 6/5, Deta = -7/9, |Dx_vec|^2 = 769/3600, Dx^2 = -12679/32400, y = -0.528291666667
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 5903.1)
+     KK  [G03, B (13)+(21)]        = -19164.59590801501157286815
+     3K  [G04, B (13)+(19)+(21)]   = -3119.226793817307148421738
+     K3  [G04]                     = -3119.226793817307148421738
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -25403.04949564962586971162
+         exact -656486593855488000000/25842826231075681
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -25403.04949564962586971162   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -25403.04949564962586971162   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+T3 (timelike; future): a = 4, a' = 6/5, Deta = 7/18, |Dx_vec|^2 = 3889/44100, Dx^2 = -6256/99225, y = -0.680925170068
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 3.32909e+6)
+     KK  [G03, B (13)+(21)]        = -7486127.96532593386069357
+     3K  [G04, B (13)+(19)+(21)]   = -553207.6974751067841701526
+     K3  [G04]                     = -553207.6974751067841701526
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -8592543.360276147429033875
+         exact -102825001126804359375/11966771282432
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -8592543.360276147429033875   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -8592543.360276147429033875   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+T4 (timelike; near the light cone): a = 2, a' = 6/5, Deta = 2/9, |Dx_vec|^2 = 661/14400, Dx^2 = -451/129600, y = -0.0187916666667
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 4.37908e+13)
+     KK  [G03, B (13)+(21)]        = -283297760529.3485404099921
+     3K  [G04, B (13)+(19)+(21)]   = -142998815180.7174220399713
+     K3  [G04]                     = -142998815180.7174220399713
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -569295390890.7833844899348
+         exact -23552870011895808000000/41371966801
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -569295390890.7833844899348   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -569295390890.7833844899348   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+T5 (timelike; large separation, past): a = 1/10, a' = 6/5, Deta = -55/9, |Dx_vec|^2 = 9, Dx^2 = -2296/81, y = -7.65333333333
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 0.00111004)
+     KK  [G03, B (13)+(21)]        = -0.04187058542336965062283021
+     3K  [G04, B (13)+(19)+(21)]   = 0.0005961774316524168820981359
+     K3  [G04]                     = 0.0005961774316524168820981359
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -0.04067823056006481685863394
+         exact -2207901159/54277217288
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -0.04067823056006481685863394   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -0.04067823056006481685863394   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+T6 (timelike; second x', future): a = 5, a' = 5/2, Deta = 2/15, |Dx_vec|^2 = 469/90000, Dx^2 = -377/30000, y = -0.3534375
+   definition, part by part (exact):
+     CC  [G02, A (13)+(22)]        = 0   (largest single term of the double sum: 1.86918e+8)
+     KK  [G03, B (13)+(21)]        = -522299164.6609344813395626
+     3K  [G04, B (13)+(19)+(21)]   = -147879578.6001951876243838
+     K3  [G04]                     = -147879578.6001951876243838
+     constant of iDelta_A drops out (G03, G04): True;  G11 log placeholders cancel: True
+     second routes agree part by part (G04 pair_kernel, T27 canon, G11, T24/T26 closed forms; 3K = K3): True
+   DEF = CC + KK + 3K + K3 = -818058321.8613248565883303
+         exact -16525312000000000000/20200652641
+         totals of the other routes equal DEF exactly (G04 alone, T27 canon + G04 CC, G11): True
+   (i)  audit, T27 (5)          = -818058321.8613248565883303   rel. residual vs DEF: exactly 0
+   (ii) Glavan et al. (115)     = -818058321.8613248565883303   rel. residual vs DEF: exactly 0
+   part by part against Glavan et al. Sec. 3.2: KK vs (60) aa: exactly 0;  3K + K3 vs (81) ab+ba: exactly 0;
+                                                CC = 0 vs (98) bb (local only, nonlocal part 0): True
+   all checks at this point: True   [1 s]
+
+SUMMARY: definition (DEF) versus (i) and (ii), relative residuals |DEF - X|/|DEF|
+  pt   kind      y              DEF (kappa^2 N^2)           (i) audit   (ii) (115) 
+  P1   spacelike 2.5473333      -3869.74545001990145        exactly 0   exactly 0  
+  P2   spacelike 0.54341667     -85694.2018779061776        exactly 0   exactly 0  
+  P3   spacelike 5.1534722      -3.10333871265900813        exactly 0   exactly 0  
+  S4   spacelike 0.017537415    -764236906267.253928        exactly 0   exactly 0  
+  S5   spacelike 6.3866667      -0.121678028130084344       exactly 0   exactly 0  
+  S6   spacelike 1.560026       -25054.315719864654         exactly 0   exactly 0  
+  T1   timelike  -0.19916667    -41008664.2553010206        exactly 0   exactly 0  
+  P4   timelike  -0.6361875     -2760168.90304434837        exactly 0   exactly 0  
+  T2   timelike  -0.52829167    -25403.0494956496259        exactly 0   exactly 0  
+  T3   timelike  -0.68092517    -8592543.36027614743        exactly 0   exactly 0  
+  T4   timelike  -0.018791667   -569295390890.783384        exactly 0   exactly 0  
+  T5   timelike  -7.6533333     -0.0406782305600648169      exactly 0   exactly 0  
+  T6   timelike  -0.3534375     -818058321.861324857        exactly 0   exactly 0  
+  exact agreement: (i) at 13 of 13 points, (ii) at 13 of 13 points; (i) = (ii) at every point: True
+  part by part (KK = (60), 3K + K3 = (81), CC = 0 = nonlocal part of (98)) exactly at 13 of 13 points
+
+CONTROLS (must fail): relative residual vs DEF, smallest and largest over the 13 points
+  c1 cross with kappa~^2         min 2.687e-02  max 6.241e-01  (zero at 0 points)
+  c2 one ordering (3K only)      min 1.466e-02  max 3.404e-01  (zero at 0 points)
+  c3 KK alone                    min 2.931e-02  max 6.808e-01  (zero at 0 points)
+  c4 cross alone                 min 3.192e-01  max 1.029e+00  (zero at 0 points)
+  g1 (115) V1                    min 7.244e-04  max 4.668e-02  (zero at 0 points)
+  g2 (115) V2                    min 1.392e-01  max 5.081e-01  (zero at 0 points)
+  g3 (115) V3                    min 4.175e-01  max 1.524e+00  (zero at 0 points)
+
+SYMBOLIC (T27 canon, H = 1): canonical form of KK + (1/12) cross, units kappa^2 H^4/(4 pi)^4 x aa':
+  Phi_pp = -512/Y**3 + 3328/Y**4;  Phi_ps = -1920/Y**4;  Phi_ss = 0
+  equals (i) (Phi_pp, Phi_ps, Phi_ss) = (3328/y^4 - 512/y^3, -1920/y^4, 0) identically: True   [0 s]
+
+VERDICT: at all 13 points the definition (G02 + G03 + G04; the same totals from G04 alone, T27 canon and G11;
+         exact rationals) equals both (i) and (ii) exactly, and part by part (60), (81), (98); all internal checks
+         pass and every control fails: True
+runtime 14 s

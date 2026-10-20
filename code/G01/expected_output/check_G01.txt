@@ -1,0 +1,217 @@
+check_G01.py -- global test G01: pointwise test of Paper A's operator decomposition (appendix).
+generic powers: F = y^-7/10, A = y^-11/7, B = y^-9/13, C = y^-13/9;  H = 7/10;  seed = 20261019;  mp.dps = 30
+
+==================== D = 4 ====================
+coefficients (67) printed : {'1a': '-12', '2a': '-4', '3a': '8', 'b': '4', '1c': '4', '2c': '1', '3c': '3/2'}
+coefficients from (60)    : {'1a': '-12', '2a': '-4', '3a': '8', '1c': '9', '2c': '1', '3c': '-3', 'b': '4'}
+exact identity of the f_X of (ii.5) and of (iii-a) (printed-row assembly vs identity-table assembly): True
+
+-- point 1: y = 3.31250000000  (x = ['-13/10', '-2/5', '-4/5', '7/5'], x' = ['-8/5', '-1/2', '8/5', '3/10'])
+   LHS = F x bracket(26) = 0.67932678744920385787   [largest single term of (26) x F: 1.01332]
+   middle-term placement (24)-(25) vs literal (26): rel. diff = 0.0
+   level 0: (26) vs (60) direct           rel. res. = 1.45e-31
+   level 0: (26) vs (66) with (60) values  rel. res. = 7.26e-31
+   level 0: (26) vs (66) with printed (67) rel. res. = 1.81
+   side S1: OpNum Box, Box^2 vs closed form  max rel. diff = 9.79e-31
+   level 1 (literal   Tables V-VIII): 1a:44.0  2a:1.1  3a:1.0  b:1.2e-29  1c:61.0  2c:1.2  3c:1.2
+   level 1 (corrected Tables V-VIII): 1a:1.7e-29  2a:3.4e-31  3a:3.2e-30  b:1.2e-29  1c:7.1e-30  2c:1.3e-31  3c:0.0
+   level 1 (T06-derived Table VI):         1a:8.6e-30  1c:1.5e-29
+   level 2: LHS(26) vs sum_X X[f_X]      rel. residual  |RHS-LHS|/|LHS|
+     (i)    printed rows, printed slots, (67)               33.1
+     (ii)   printed rows, printed slots, (60)               19.7
+     (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]              3.55
+     (ii.2)  + XII prime restored      [T06-2]              2.37
+     (ii.3)  + XIII prime restored     [T06-2]              1.99
+     (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]              1.99
+     (ii.5)  + XVI (3a),(3c) sign      [T07-1]          1.45e-31
+     (iii-a) ledger-corrected rows, (60)                1.45e-31
+     (iii-b) T05/T06/T07 derived tables, (60)           1.89e-30
+     LOO: C1c printed (67)             [T04-2]             0.257
+     LOO: C3c printed (67)             [T04-2]              1.55
+     LOO: C1c, C3c printed = (67)      [T04-2]              1.81
+     LOO: XV (1c) slot C1a             [T08-2]              16.1
+     LOO: XII unprimed                 [T06-2]              5.92
+     LOO: XIII unprimed                [T06-2]              4.36
+     LOO: XIII (1c) FB4                [T08-2]           0.00186
+     LOO: XVI sign as printed          [T07-1]              1.99
+     LOO: X/XI rows = literal Table VI [T06-1]              1.01
+
+-- point 2: y = 7.77678571429  (x = ['-7/5', '17/10', '-2/5', '8/5'], x' = ['-8/5', '-9/5', '8/5', '1/2'])
+   LHS = F x bracket(26) = 0.020560960171989808455   [largest single term of (26) x F: 0.0696193]
+   middle-term placement (24)-(25) vs literal (26): rel. diff = 0.0
+   level 0: (26) vs (60) direct           rel. res. = 1.35e-30
+   level 0: (26) vs (66) with (60) values  rel. res. = 8.99e-31
+   level 0: (26) vs (66) with printed (67) rel. res. = 2.38
+   side S1: OpNum Box, Box^2 vs closed form  max rel. diff = 7.1e-30
+   level 1 (literal   Tables V-VIII): 1a:2.0e+2  2a:1.8  3a:2.0  b:3.2e-29  1c:2.2e+2  2c:2.1  3c:2.4
+   level 1 (corrected Tables V-VIII): 1a:2.0e-29  2a:8.5e-31  3a:6.8e-30  b:3.2e-29  1c:6.6e-30  2c:9.0e-31  3c:3.2e-30
+   level 1 (T06-derived Table VI):         1a:1.5e-29  1c:9.2e-31
+   level 2: LHS(26) vs sum_X X[f_X]      rel. residual  |RHS-LHS|/|LHS|
+     (i)    printed rows, printed slots, (67)              217.0
+     (ii)   printed rows, printed slots, (60)               18.0
+     (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]              1.34
+     (ii.2)  + XII prime restored      [T06-2]              9.37
+     (ii.3)  + XIII prime restored     [T06-2]            0.0456
+     (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]              3.17
+     (ii.5)  + XVI (3a),(3c) sign      [T07-1]           4.5e-31
+     (iii-a) ledger-corrected rows, (60)                 4.5e-31
+     (iii-b) T05/T06/T07 derived tables, (60)           8.99e-31
+     LOO: C1c printed (67)             [T04-2]             0.916
+     LOO: C3c printed (67)             [T04-2]              1.47
+     LOO: C1c, C3c printed = (67)      [T04-2]              2.38
+     LOO: XV (1c) slot C1a             [T08-2]              16.6
+     LOO: XII unprimed                 [T06-2]              10.7
+     LOO: XIII unprimed                [T06-2]              9.42
+     LOO: XIII (1c) FB4                [T08-2]              3.13
+     LOO: XVI sign as printed          [T07-1]              3.17
+     LOO: X/XI rows = literal Table VI [T06-1]             0.943
+
+-- point 3: y = 14.1411764706  (x = ['-1/2', '-11/10', '9/10', '9/5'], x' = ['-17/10', '-11/10', '-1/5', '-17/10'])
+   LHS = F x bracket(26) = 0.0031714626539835037382   [largest single term of (26) x F: 0.0703838]
+   middle-term placement (24)-(25) vs literal (26): rel. diff = 0.0
+   level 0: (26) vs (60) direct           rel. res. = 1.28e-29
+   level 0: (26) vs (66) with (60) values  rel. res. = 8.09e-29
+   level 0: (26) vs (66) with printed (67) rel. res. = 18.8
+   side S1: OpNum Box, Box^2 vs closed form  max rel. diff = 1.51e-29
+   level 1 (literal   Tables V-VIII): 1a:4.2e+2  2a:3.7  3a:2.9  b:3.2e-28  1c:3.9e+2  2c:4.2  3c:4.2
+   level 1 (corrected Tables V-VIII): 1a:4.2e-29  2a:1.2e-30  3a:1.8e-29  b:3.2e-28  1c:1.3e-30  2c:3.2e-31  3c:8.7e-30
+   level 1 (T06-derived Table VI):         1a:3.4e-29  1c:5.5e-30
+   level 2: LHS(26) vs sum_X X[f_X]      rel. residual  |RHS-LHS|/|LHS|
+     (i)    printed rows, printed slots, (67)            3.97e+3
+     (ii)   printed rows, printed slots, (60)              509.0
+     (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]             691.0
+     (ii.2)  + XII prime restored      [T06-2]             217.0
+     (ii.3)  + XIII prime restored     [T06-2]             134.0
+     (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]              23.0
+     (ii.5)  + XVI (3a),(3c) sign      [T07-1]          6.84e-29
+     (iii-a) ledger-corrected rows, (60)                6.84e-29
+     (iii-b) T05/T06/T07 derived tables, (60)           1.21e-28
+     LOO: C1c printed (67)             [T04-2]              11.8
+     LOO: C3c printed (67)             [T04-2]              7.01
+     LOO: C1c, C3c printed = (67)      [T04-2]              18.8
+     LOO: XV (1c) slot C1a             [T08-2]             182.0
+     LOO: XII unprimed                 [T06-2]             473.0
+     LOO: XIII unprimed                [T06-2]              83.0
+     LOO: XIII (1c) FB4                [T08-2]             157.0
+     LOO: XVI sign as printed          [T07-1]              23.0
+     LOO: X/XI rows = literal Table VI [T06-1]               6.5
+
+==================== D = 5 ====================
+coefficients (67) printed : {'1a': '-8', '2a': '-3', '3a': '6', 'b': '4', '1c': '3', '2c': '1/3', '3c': '2/3'}
+coefficients from (60)    : {'1a': '-8', '2a': '-3', '3a': '6', '1c': '16/3', '2c': '1/3', '3c': '-4/3', 'b': '4'}
+exact identity of the f_X of (ii.5) and of (iii-a) (printed-row assembly vs identity-table assembly): True
+
+-- point 1: y = 2.42292490119  (x = ['-23/10', '-9/10', '-8/5', '-1/10', '-19/10'], x' = ['-11/10', '13/10', '-17/10', '3/2', '-3/2'])
+   LHS = F x bracket(26) = 3.7437255005171162809   [largest single term of (26) x F: 4.06577]
+   middle-term placement (24)-(25) vs literal (26): rel. diff = 0.0
+   level 0: (26) vs (60) direct           rel. res. = 1.05e-31
+   level 0: (26) vs (66) with (60) values  rel. res. = 2.11e-31
+   level 0: (26) vs (66) with printed (67) rel. res. = 0.706
+   side S1: OpNum Box, Box^2 vs closed form  max rel. diff = 1.38e-29
+   level 1 (literal   Tables V-VIII): 1a:35.0  2a:0.26  3a:0.47  b:8.5e-31  1c:29.0  2c:0.2  3c:0.51
+   level 1 (corrected Tables V-VIII): 1a:1.5e-29  2a:0.0  3a:2.4e-31  b:8.5e-31  1c:1.3e-29  2c:6.9e-31  3c:2.3e-30
+   level 1 (T06-derived Table VI):         1a:1.7e-29  1c:1.6e-29
+   level 2: LHS(26) vs sum_X X[f_X]      rel. residual  |RHS-LHS|/|LHS|
+     (i)    printed rows, printed slots, (67)               8.04
+     (ii)   printed rows, printed slots, (60)               6.65
+     (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]              1.54
+     (ii.2)  + XII prime restored      [T06-2]             0.436
+     (ii.3)  + XIII prime restored     [T06-2]              1.03
+     (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]             0.965
+     (ii.5)  + XVI (3a),(3c) sign      [T07-1]          1.37e-30
+     (iii-a) ledger-corrected rows, (60)                1.37e-30
+     (iii-b) T05/T06/T07 derived tables, (60)           3.16e-31
+     LOO: C1c printed (67)             [T04-2]            0.0723
+     LOO: C3c printed (67)             [T04-2]             0.778
+     LOO: C1c, C3c printed = (67)      [T04-2]             0.706
+     LOO: XV (1c) slot C1a             [T08-2]              5.11
+     LOO: XII unprimed                 [T06-2]              1.98
+     LOO: XIII unprimed                [T06-2]              1.47
+     LOO: XIII (1c) FB4                [T08-2]            0.0658
+     LOO: XVI sign as printed          [T07-1]             0.965
+     LOO: X/XI rows = literal Table VI [T06-1]              1.08
+
+-- point 2: y = 5.20784313725  (x = ['-3/2', '6/5', '6/5', '19/10', '1/5'], x' = ['-17/10', '6/5', '-1', '-9/10', '1'])
+   LHS = F x bracket(26) = 0.066367855308204086303   [largest single term of (26) x F: 0.150422]
+   middle-term placement (24)-(25) vs literal (26): rel. diff = 0.0
+   level 0: (26) vs (60) direct           rel. res. = 3.71e-31
+   level 0: (26) vs (66) with (60) values  rel. res. = 9.29e-31
+   level 0: (26) vs (66) with printed (67) rel. res. = 0.812
+   side S1: OpNum Box, Box^2 vs closed form  max rel. diff = 2.47e-30
+   level 1 (literal   Tables V-VIII): 1a:1.4e+2  2a:3.6  3a:2.1  b:3.4e-29  1c:1.6e+2  2c:4.4  3c:2.4
+   level 1 (corrected Tables V-VIII): 1a:4.2e-29  2a:5.2e-30  3a:1.9e-29  b:3.4e-29  1c:4.1e-29  2c:3.3e-30  3c:1.8e-29
+   level 1 (T06-derived Table VI):         1a:3.6e-29  1c:3.7e-29
+   level 2: LHS(26) vs sum_X X[f_X]      rel. residual  |RHS-LHS|/|LHS|
+     (i)    printed rows, printed slots, (67)               76.2
+     (ii)   printed rows, printed slots, (60)               29.8
+     (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]              20.9
+     (ii.2)  + XII prime restored      [T06-2]              6.49
+     (ii.3)  + XIII prime restored     [T06-2]              1.64
+     (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]               2.7
+     (ii.5)  + XVI (3a),(3c) sign      [T07-1]           2.1e-29
+     (iii-a) ledger-corrected rows, (60)                 2.1e-29
+     (iii-b) T05/T06/T07 derived tables, (60)           2.19e-29
+     LOO: C1c printed (67)             [T04-2]             0.312
+     LOO: C3c printed (67)             [T04-2]               0.5
+     LOO: C1c, C3c printed = (67)      [T04-2]             0.812
+     LOO: XV (1c) slot C1a             [T08-2]              8.91
+     LOO: XII unprimed                 [T06-2]              27.4
+     LOO: XIII unprimed                [T06-2]              8.13
+     LOO: XIII (1c) FB4                [T08-2]              1.06
+     LOO: XVI sign as printed          [T07-1]               2.7
+     LOO: X/XI rows = literal Table VI [T06-1]              3.81
+
+-- point 3: y = 2.85416666667  (x = ['-9/5', '11/10', '17/10', '-3/10', '-2/5'], x' = ['-8/5', '1/10', '-1/5', '-8/5', '-9/5'])
+   LHS = F x bracket(26) = 0.57297318949309587697   [largest single term of (26) x F: 0.887467]
+   middle-term placement (24)-(25) vs literal (26): rel. diff = 0.0
+   level 0: (26) vs (60) direct           rel. res. = 3.44e-31
+   level 0: (26) vs (66) with (60) values  rel. res. = 8.6e-31
+   level 0: (26) vs (66) with printed (67) rel. res. = 0.599
+   side S1: OpNum Box, Box^2 vs closed form  max rel. diff = 1.34e-30
+   level 1 (literal   Tables V-VIII): 1a:77.0  2a:2.1  3a:1.3  b:1.6e-29  1c:1.1e+2  2c:2.5  3c:1.4
+   level 1 (corrected Tables V-VIII): 1a:3.8e-29  2a:4.4e-30  3a:8.8e-30  b:1.6e-29  1c:2.3e-29  2c:5.9e-30  3c:5.5e-30
+   level 1 (T06-derived Table VI):         1a:3.3e-29  1c:1.3e-29
+   level 2: LHS(26) vs sum_X X[f_X]      rel. residual  |RHS-LHS|/|LHS|
+     (i)    printed rows, printed slots, (67)               19.7
+     (ii)   printed rows, printed slots, (60)               12.9
+     (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]              5.64
+     (ii.2)  + XII prime restored      [T06-2]              1.84
+     (ii.3)  + XIII prime restored     [T06-2]              1.89
+     (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]               1.8
+     (ii.5)  + XVI (3a),(3c) sign      [T07-1]          3.27e-30
+     (iii-a) ledger-corrected rows, (60)                3.27e-30
+     (iii-b) T05/T06/T07 derived tables, (60)           2.93e-30
+     LOO: C1c printed (67)             [T04-2]            0.0792
+     LOO: C3c printed (67)             [T04-2]             0.519
+     LOO: C1c, C3c printed = (67)      [T04-2]             0.599
+     LOO: XV (1c) slot C1a             [T08-2]              7.25
+     LOO: XII unprimed                 [T06-2]              7.48
+     LOO: XIII unprimed                [T06-2]              3.73
+     LOO: XIII (1c) FB4                [T08-2]            0.0935
+     LOO: XVI sign as printed          [T07-1]               1.8
+     LOO: X/XI rows = literal Table VI [T06-1]              2.14
+
+==================== summary: max relative residual over the three points ====================
+  (i)    printed rows, printed slots, (67)          D=4:   3.97e+3   D=5:      76.2
+  (ii)   printed rows, printed slots, (60)          D=4:     509.0   D=5:      29.8
+  (ii.1)  + XV (1c) slot C1a->C1c   [T08-2]         D=4:     691.0   D=5:      20.9
+  (ii.2)  + XII prime restored      [T06-2]         D=4:     217.0   D=5:      6.49
+  (ii.3)  + XIII prime restored     [T06-2]         D=4:     134.0   D=5:      1.89
+  (ii.4)  + XIII (1c) FB4 -> FC4    [T08-2]         D=4:      23.0   D=5:       2.7
+  (ii.5)  + XVI (3a),(3c) sign      [T07-1]         D=4:  6.84e-29   D=5:   2.1e-29
+  (iii-a) ledger-corrected rows, (60)               D=4:  6.84e-29   D=5:   2.1e-29
+  (iii-b) T05/T06/T07 derived tables, (60)          D=4:  1.21e-28   D=5:  2.19e-29
+  LOO: C1c printed (67)             [T04-2]         D=4:      11.8   D=5:     0.312
+  LOO: C3c printed (67)             [T04-2]         D=4:      7.01   D=5:     0.778
+  LOO: C1c, C3c printed = (67)      [T04-2]         D=4:      18.8   D=5:     0.812
+  LOO: XV (1c) slot C1a             [T08-2]         D=4:     182.0   D=5:      8.91
+  LOO: XII unprimed                 [T06-2]         D=4:     473.0   D=5:      27.4
+  LOO: XIII unprimed                [T06-2]         D=4:      83.0   D=5:      8.13
+  LOO: XIII (1c) FB4                [T08-2]         D=4:     157.0   D=5:      1.06
+  LOO: XVI sign as printed          [T07-1]         D=4:      23.0   D=5:       2.7
+  LOO: X/XI rows = literal Table VI [T06-1]         D=4:       6.5   D=5:      3.81
+
+==================== side check S2: bracket of (26) at D = 4 with the actual propagators ====================
+  point 1 (y = 2.9062500): |bracket(26)| / largest term = 0.0   control (C -> 1.01 C): 0.00414
+  point 2 (y = 4.9821429): |bracket(26)| / largest term = 5.13e-31   control (C -> 1.01 C): 0.0057
+  point 3 (y = 0.49259259): |bracket(26)| / largest term = 8.03e-31   control (C -> 1.01 C): 0.00805

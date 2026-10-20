@@ -1,0 +1,24 @@
+== (a) tensor algebra for symbolic D (rotation blocks) ==
+  P_A T^A X = {'00': -xt/(D - 3), 't': xt, 'v': 0, 'S': xs}
+  P_B T^B X = {'00': 0, 't': 0, 'v': xv, 'S': 0}
+  P_C T^C X = {'00': (x0*(D - 3) + xt)/(D - 3), 't': 0, 'v': 0, 'S': 0}
+  P_I T^J = 0 for I != J (symbolic D): True
+  sum_I P_I T^I = identity (symbolic D): True
+  T^A + T^B + T^C = flat de Donder tensor of B (179) (symbolic D): True
+  negative control (2/(D-2) in T^A): identity holds? False
+== (b) A (48)-(50) against closed forms (mpmath, 40 digits) ==
+  B, C series (iDelta_cf -> F) vs 2F1 Bunch-Davies forms, max relative difference over 4 D x 3 z: 7.46e-40
+  D=4.37: [massive - pole/mu - A/N] at z = 0.05, 0.31, 0.77 (mu=1e-14): ['-5.107627235', '-5.107627235', '-5.107627235']  spread 5.4e-14
+           same with the KW07-printed first coefficient: ['-0.0952744', '-4.53078', '-4.91137']
+  D=3.21: [massive - pole/mu - A/N] at z = 0.05, 0.31, 0.77 (mu=1e-14): ['-1.957389734', '-1.957389734', '-1.957389734']  spread 2.0e-14
+           same with the KW07-printed first coefficient: ['-7.86742', '-3.9171', '-3.08755']
+== (c) delta coefficients from the mode Wronskian ==
+  physical CC mode:  W / a^(2-D) = I
+  rescaled mode:     W = I
+  B-type Bunch-Davies mode, D=4.3: W/(i a^(2-D)) = (1.0 + 0.0j);  D_B mode-equation residual 1.05e-30
+  B-type Bunch-Davies mode, D=3.6: W/(i a^(2-D)) = (1.0 + 0.0j);  D_B mode-equation residual 2.76e-32
+== (d) hand-off bookkeeping (T14/T15): inner-delta localization, D = 4 ==
+  d0 d0'[phi(eta,eta') delta] = -phi_d d0^2 delta - phi_d' d0 delta (test functions): True
+  9th term, inner delta only  [a^2Box, Had0, Lap, H^2a^2]: [-4, -8, 4, 0]    printed B (66): [-4, -8, 4, 8] (printed -4 H^2 a^2 Box read as -4 a^2 Box)
+  2nd term (pi cot part), inner delta only, unit -i kappa^2 C_A k pi cot: [1, 2, -1, 0]    printed B (64) at D=4 (a^{D/2} -> a^2): [1, 2, -1, -2]
+  B (69) delta term, inner delta only, unit i kappa^2 H^2/(8 pi^2): [3*L, 6*L - 6, -3*L, 0]    printed B (69): [3*L, 6*L, -3*L, -6*L]

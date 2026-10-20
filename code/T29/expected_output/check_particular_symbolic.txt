@@ -1,0 +1,39 @@
+operator d_t^2 + 3 H d_t, candidates: PRINTED (28)-(33)
+   (28)  source a           u~1 = a/(4*H**2)                           residual = 0
+   (29)  source 1           u~1 = log(a)/(3*H**2)                      residual = 0
+   (30)  source 1/a         u~1 = -1/(2*H**2*a)                        residual = 0
+   (31)  source a*log(a)    u~1 = a*log(a)/(4*H**2) - a/(4*H**2)       residual = a/4
+   (32)  source log(a)      u~1 = log(a)**2/(6*H**2) - log(a)/(9*H**2) residual = 0
+   (33)  source log(a)/a    u~1 = -log(a)/(2*H**2*a) - 1/(4*H**2*a)    residual = 0
+operator d_t^2 + 1 H d_t, candidates: PRINTED (28)-(33)
+   (28)  source a           u~1 = a/(4*H**2)                           residual = -a/2
+   (29)  source 1           u~1 = log(a)/(3*H**2)                      residual = -2/3
+   (30)  source 1/a         u~1 = -1/(2*H**2*a)                        residual = -1/a
+   (31)  source a*log(a)    u~1 = a*log(a)/(4*H**2) - a/(4*H**2)       residual = a*(1 - 2*log(a))/4
+   (32)  source log(a)      u~1 = log(a)**2/(6*H**2) - log(a)/(9*H**2) residual = 2/9 - 2*log(a)/3
+   (33)  source log(a)/a    u~1 = -log(a)/(2*H**2*a) - 1/(4*H**2*a)    residual = (1/2 - log(a))/a
+operator d_t^2 + 1 H d_t, candidates: derived, c = 1
+   (28)  source a           u~1 = a/(2*H**2)                           residual = 0
+   (29)  source 1           u~1 = log(a)/H**2                          residual = 0
+   (30)  source 1/a         u~1 = -log(a)/(H**2*a)                     residual = 0
+   (31)  source a*log(a)    u~1 = a*log(a)/(2*H**2) - 3*a/(4*H**2)     residual = 0
+   (32)  source log(a)      u~1 = log(a)**2/(2*H**2) - log(a)/H**2     residual = 0
+   (33)  source log(a)/a    u~1 = -log(a)**2/(2*H**2*a) - log(a)/(H**2*a) residual = 0
+operator d_t^2 + 3 H d_t, candidates: derived, c = 3
+   (28)  source a           u~1 = a/(4*H**2)                           residual = 0
+   (29)  source 1           u~1 = log(a)/(3*H**2)                      residual = 0
+   (30)  source 1/a         u~1 = -1/(2*H**2*a)                        residual = 0
+   (31)  source a*log(a)    u~1 = a*log(a)/(4*H**2) - 5*a/(16*H**2)    residual = 0
+   (32)  source log(a)      u~1 = log(a)**2/(6*H**2) - log(a)/(9*H**2) residual = 0
+   (33)  source log(a)/a    u~1 = -log(a)/(2*H**2*a) - 1/(4*H**2*a)    residual = 0
+printed solve printed operator: False (expected False: only (31) fails)
+printed solve derived operator: False (expected False)
+derived c=1 pass: True ; derived c=3 pass: True
+k^2/a^2 term (derived operator, derived solutions): residual / source at large a
+   (28)  residual = k**2/(2*H**2*a)                       residual/source -> 0
+   (29)  residual = k**2*log(a)/(H**2*a**2)               residual/source -> 0
+   (30)  residual = -k**2*log(a)/(H**2*a**3)              residual/source -> 0
+   (31)  residual = k**2*(2*log(a) - 3)/(4*H**2*a)        residual/source -> 0
+   (32)  residual = k**2*(log(a) - 2)*log(a)/(2*H**2*a**2)  residual/source -> 0
+   (33)  residual = k**2*(-log(a) - 2)*log(a)/(2*H**2*a**3)  residual/source -> 0
+runtime 0.3 s

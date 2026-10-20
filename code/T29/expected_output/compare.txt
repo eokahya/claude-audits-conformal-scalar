@@ -1,0 +1,37 @@
+target                                                     | printed                              | derived                                                    | agree                  | verdict                                          | new / inherited
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+C (23) tree mode                                           | exp(-I*k*eta)/sqrt(2*k)              | sqrt(2)*exp(-I*eta*k)/(2*sqrt(k))                          | True                   | confirmed                                        | -
+C (27) coefficient of H d_t                                | 3                                    | 1                                                          | False                  | substantive                                      | NEW T29-1
+C (27) source prefactor                                    | -1/a**2                              | -1/a**2                                                    | True                   | confirmed                                        | -
+C (28) source a                                            | a/(4*H**2)                           | c=1: a/(2*H**2) | c=3: a/(4*H**2)                          | c=1: False, c=3: True  | substantive (consequence of (27))                | counted in T29-1
+C (29) source 1                                            | L/(3*H**2)                           | c=1: L/H**2 | c=3: L/(3*H**2)                              | c=1: False, c=3: True  | substantive (consequence of (27))                | counted in T29-1
+C (30) source 1/a                                          | -1/(2*H**2*a)                        | c=1: -L/(H**2*a) | c=3: -1/(2*H**2*a)                      | c=1: False, c=3: True  | substantive (consequence of (27))                | counted in T29-1
+C (31) source a ln a                                       | L*a/(4*H**2) - a/(4*H**2)            | c=1: L*a/(2*H**2) - 3*a/(4*H**2) | c=3: L*a/(4*H**2) - 5*a/(16*H**2) | c=1: False, c=3: False | substantive (wrong also for the printed operator) | NEW T29-2 (+ T29-1)
+C (32) source ln a                                         | L**2/(6*H**2) - L/(9*H**2)           | c=1: L**2/(2*H**2) - L/H**2 | c=3: L**2/(6*H**2) - L/(9*H**2) | c=1: False, c=3: True  | substantive (consequence of (27))                | counted in T29-1
+C (33) source ln(a)/a                                      | -L/(2*H**2*a) - 1/(4*H**2*a)         | c=1: -L**2/(2*H**2*a) - L/(H**2*a) | c=3: -L/(2*H**2*a) - 1/(4*H**2*a) | c=1: False, c=3: True  | substantive (consequence of (27))                | counted in T29-1
+C (44) sqrt(2k) u~1 (late), corrected inputs               | -H**2*L*epsilon*(Delta_c4 - 3/4)     | L*(Delta_c3*H**2 + 2*H**2*epsilon)                         | False                  | absorbable                                       | NEW T29-3 (label Dc4, sign); constant: inherited
+C (44) sqrt(2k) u~1 (late), printed inputs                 | -H**2*L*epsilon*(Delta_c4 - 3/4)     | -6*H**2*L**2*epsilon + L*(Delta_c3*H**2 + 45*H**2*epsilon/4) | False                  | (first draft reference)                          | ln^2 a: inherited (T13-7b, T15-3, T23-4)
+C (15)-(18), A (131)-(132), B (178)                        | y++, y+-, y-+, y--                   | from Wightman function                                     | True                   | confirmed; C prints "(x;x)"                      | NEW T29-5 (typo)
+C below (20), A before (131), B after (177): +- rule       | {'sign': 1, 'local_terms': 'not stated'} | {'sign': -1, 'local_terms': 0}                             | False                  | typo (omission; C (49)-(55) use the full rule)   | NEW T29-4
+A (130) = B (177) [C (9), (20)]: factor of -(1/6) R phi    | 1                                    | sqrt(-g) = a^4                                             | False                  | typo (same omission as T01-2a)                   | NEW T29-6
+A (130) = B (177): frame of the kernel                     | unstated                             | (aa')^{(D-2)/2} M~^2                                       | False                  | convention                                       | inherited T01-2c
+A (133) limits                                             | ('t', 't_i')                         | ('t_i','t') (positive frequency)                           | False                  | typo                                             | NEW T29-7
+B (2) limits                                               | ('t_i', 't')                         | ('t_i','t')                                                | True                   | confirmed                                        | -
+
+paper form u~_local ~ (1/sqrt(2k)){1 - kappa^2 H^2/(2^4 pi^2) [bracket]},  Delta_c3hat = 16 pi^2 Delta c3:
+   printed (44)                         : bracket = (Delta c4 - 3/4)*L
+   corrected inputs, derived operator   : bracket = L*(-Delta_c3hat - 2)
+   corrected inputs, printed operator   : bracket = L*(-Delta_c3hat/3 - 2/3)
+   printed inputs (first draft), c = 1  : bracket = 6*L**2 + L*(-Delta_c3hat - 45/4)
+   step reference V0 printed inputs, c=1                : bracket = 6*L**2 + L*(-Delta_c3hat - 45/4)
+   step reference V0 printed inputs, c=3                : bracket = 2*L**2 + L*(-Delta_c3hat/3 - 13/12)
+   step reference V3 V0 without -6 ln(aa') H^4, c=1     : bracket = L*(3/4 - Delta_c3hat)
+   step reference V3 V0 without -6 ln(aa') H^4, c=3     : bracket = L*(1/4 - Delta_c3hat/3)
+   step reference V4 V3 with reversed sign, c=1         : bracket = L*(Delta_c3hat - 3/4)
+   step reference V4 V3 with reversed sign, c=3         : bracket = L*(Delta_c3hat/3 - 1/4)
+   step reference V4 with reading S, c=1                : bracket = L*(Delta_c3hat + 2)
+   step reference V4 with reading R, c=1                : bracket = L*(Delta_c3hat - 7/2)
+   step reference V6 V0 without any ln(aa') term, c=1   : bracket = L*(-Delta_c3hat - 2)
+   corrected bracket: degree in ln a = 1, coefficient depends on the arbitrary Delta c3: True
+   printed bracket  : degree in ln a = 1, coefficient depends on the arbitrary Delta c4 (whose term falls as k^2/a^2 at late times)
+   => equal families {1 + C kappa^2 H^2 ln a, C arbitrary}; the printed label (Delta c4), the sign in front of the counterterm and the constant (-3/4 vs +2) differ: absorbable into Delta c3 (T29-3).

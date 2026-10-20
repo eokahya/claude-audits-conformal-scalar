@@ -1,0 +1,150 @@
+=== (a) (151): local part of alpha f_alpha (units U); the Table XI Total is unchanged by the ledger ===
+  B2   P -D/((D - 2)*(D - 1))     S -D/((D - 2)*(D - 1))       C = S: True | D=4: -2/3 / -2/3 | step-ok / no-upstream-change
+  HB   P D*(D - 4)/(2*(D - 1))    S D*(D - 4)/(2*(D - 1))      C = S: True | D=4: 0 / 0 | step-ok / no-upstream-change
+  dB   P -2*D/(D - 1)             S -2*D/(D - 1)               C = S: True | D=4: -8/3 / -8/3 | step-ok / no-upstream-change
+  L    P D/(D - 1)                S -D**2/(D - 1)              C = S: True | D=4: 4/3 / -16/3 | NEW / no-upstream-change
+  H3d  P -D*(D - 2)/(D - 1)       S D*(D - 2)**2/(2*(D - 1))   C = S: True | D=4: -8/3 / 8/3 | NEW / no-upstream-change
+  H4   P 1                        S -D**3*(D - 2)/(16*(D - 1)) C = S: True | D=4: 1 / -8/3 | NEW / no-upstream-change
+  printed B2 term written "H^2 a^2 Box^2": one H^2 too many (dimension) -> typo; its coefficient is right
+
+=== (b) Tables III-V in the printed layout (gamma3 folded into gamma1, gamma2; eps3 separate) ===
+  Table III H4   alpha   step-ok / no-upstream-change               D=4: P -8/3 | S -8/3 | C -8/3
+       S = -D**3*(D - 2)/(16*(D - 1)) ;  C = -D**3*(D - 2)/(16*(D - 1))
+  Table III H4   beta2   NEW / INHERITED                            D=4: P 7/3 | S 1 | C -3
+       S = -(D**2 - 4*D - 4)*(D**4 - 6*D**3 + 8*D**2 + 8*D - 8)/(16*(D - 2)*(D - 1)) ;  C = (D + 2)*(D**5 - 11*D**4 + 34*D**3 - 20*D**2 - 40*D + 48)/(16*(D - 2)*(D - 1))
+  Table III H4   gamma1  NEW / INHERITED                            D=4: P 38 | S -38 | C -145/3
+       S = -(15*D**7 - 163*D**6 + 748*D**5 - 1820*D**4 + 2288*D**3 - 944*D**2 - 640*D + 384)/(16*(D - 2)**2*(D - 1)) ;  C = (3*D**5 - 46*D**4 + 118*D**3 - 60*D**2 - 64*D + 48)/(16*(D - 1))
+  Table III H4   gamma2  NEW / INHERITED                            D=4: P -11 | S -9 | C 6
+       S = -(4*D**4 - 22*D**3 + 13*D**2 + 78*D - 100)/4 ;  C = -(D - 2)*(D**3 - 6*D**2 - 4*D + 12)/(4*(D - 1))
+  Table IV  B2   alpha   step-ok / no-upstream-change               D=4: P -2/3 | S -2/3 | C -2/3
+       S = -D/((D - 2)*(D - 1)) ;  C = -D/((D - 2)*(D - 1))
+  Table IV  B2   beta2   step-ok / no-upstream-change               D=4: P 2/3 | S 2/3 | C 2/3
+       S = D/((D - 2)*(D - 1)) ;  C = D/((D - 2)*(D - 1))
+  Table IV  HB   alpha   step-ok / no-upstream-change               D=4: P 0 | S 0 | C 0
+       S = D*(D - 4)/(2*(D - 1)) ;  C = D*(D - 4)/(2*(D - 1))
+  Table IV  HB   beta2   NEW / INHERITED                            D=4: P 13/3 | S -13/3 | C -25/3
+       S = -(D**4 - 5*D**3 + 2*D**2 + 36*D - 8)/(4*(D - 2)*(D - 1)) ;  C = (D**4 - 10*D**3 + 16*D**2 - 12*D - 24)/(4*(D - 2)*(D - 1))
+  Table IV  HB   gamma1  NEW / INHERITED                            D=4: P 3 | S 3 | C 16/3
+       S = (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/((D - 2)**3*(D - 1)) ;  C = D**2*(3*D - 4)/(4*(D - 2)*(D - 1))
+  Table IV  HB   gamma2  step-ok / INHERITED                        D=4: P -1 | S -1 | C 0
+       S = -1 ;  C = 0
+  Table V   L    alpha   NEW / no-upstream-change                   D=4: P 4/3 | S -16/3 | C -16/3
+       S = -D**2/(D - 1) ;  C = -D**2/(D - 1)
+  Table V   L    beta2   step-ok / no-upstream-change               D=4: P 8 | S 8 | C 8
+       S = D*(D**2 - 2*D + 4)/((D - 2)*(D - 1)) ;  C = D*(D**2 - 2*D + 4)/((D - 2)*(D - 1))
+  Table V   L    delta   step-ok / no-upstream-change               D=4: P 2/3 | S 2/3 | C 2/3
+       S = D*(D**2 - 2*D - 4)/(4*(D - 2)*(D - 1)) ;  C = D*(D**2 - 2*D - 4)/(4*(D - 2)*(D - 1))
+  Table V   L    eps1    NEW / INHERITED                            D=4: P 8/3 | S -4/3 | C -2/3
+       S = -(D**3 + D**2 - 20*D + 16)/(4*(D - 1)) ;  C = -(D**3 - 18*D + 16)/(4*(D - 1))
+  Table V   L    eps2    NEW / INHERITED                            D=4: P -4/3 | S -8/3 | C -6
+       S = -(2*D**2 - 7*D + 4)/(D - 1) ;  C = -(D - 2)*(5*D - 2)/(2*(D - 1))
+  Table V   dB   alpha   step-ok / no-upstream-change               D=4: P -8/3 | S -8/3 | C -8/3
+       S = -2*D/(D - 1) ;  C = -2*D/(D - 1)
+  Table V   dB   beta2   step-ok / no-upstream-change               D=4: P 8/3 | S 8/3 | C 8/3
+       S = 2*D/(D - 1) ;  C = 2*D/(D - 1)
+  Table V   LB   delta   NEW / no-upstream-change           (sign)  D=4: P -2/3 | S 2/3 | C 2/3
+       S = D/((D - 2)*(D - 1)) ;  C = D/((D - 2)*(D - 1))
+  Table V   LB   eps1    NEW / no-upstream-change           (sign)  D=4: P 2/3 | S -2/3 | C -2/3
+       S = -D/((D - 2)*(D - 1)) ;  C = -D/((D - 2)*(D - 1))
+  Table V   Ld   delta   step-ok / no-upstream-change               D=4: P 8/3 | S 8/3 | C 8/3
+       S = D**2/((D - 2)*(D - 1)) ;  C = D**2/((D - 2)*(D - 1))
+  Table V   Ld   eps1    step-ok / no-upstream-change               D=4: P -8/3 | S -8/3 | C -8/3
+       S = -D**2/((D - 2)*(D - 1)) ;  C = -D**2/((D - 2)*(D - 1))
+  printed entries equal to the step values: 11 of 21
+  entries absent from the printed tables (S ; C), incl. the H^3 a d0 column and the eps3 row:
+     alpha   H3d  S D*(D - 2)**2/(2*(D - 1)) (D=4 8/3) ; C D*(D - 2)**2/(2*(D - 1)) (D=4 8/3)
+     beta2   H3d  S -(D**4 - 5*D**3 + 6*D**2 + 28*D - 8)/(4*(D - 1)) (D=4 -34/3) ; C (D**4 - 10*D**3 + 12*D**2 - 4*D - 24)/(4*(D - 1)) (D=4 -58/3)
+     gamma1  H3d  S (D**4 - 3*D**3 - 2*D**2 + 16*D - 24)/((D - 2)**2*(D - 1)) (D=4 6) ; C D**2*(3*D - 4)/(4*(D - 1)) (D=4 32/3)
+     gamma2  H3d  S 2 - D (D=4 -2) ; C 0 (D=4 0)
+     eps3    L    S -(D**2 - 6*D + 6)/(2*(D - 2)) (D=4 1/2) ; C 2*(D - 2)*(2*D - 1)/(D - 1) (D=4 28/3)
+     eps3    LB   S -2/(D - 2) (D=4 -1) ; C 0 (D=4 0)
+     eps3    Ld   S -2*D/(D - 2) (D=4 -4) ; C 0 (D=4 0)
+
+  Column Totals (sum over all ten operators):
+   H4   printed Total = printed row sum: False | NEW / INHERITED | D=4: P -148/3 | S -146/3 | C -48
+        S = -(16*D**7 - 171*D**6 + 705*D**5 - 1290*D**4 + 508*D**3 + 1744*D**2 - 2528*D + 960)/(8*(D - 2)**2*(D - 1)) ;  C = (2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1))
+   B2   printed Total = printed row sum: True | step-ok / no-upstream-change | D=4: P 0 | S 0 | C 0
+        S = 0 ;  C = 0
+   HB   printed Total = printed row sum: True | NEW / INHERITED | D=4: P 19/3 | S -7/3 | C -3
+        S = -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**3*(D - 1)) ;  C = (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1))
+   L    printed Total = printed row sum: False | NEW / INHERITED | D=4: P 34/3 | S -1/6 | C 6
+        S = -(D**4 + 8*D**3 - 78*D**2 + 140*D - 76)/(4*(D - 2)*(D - 1)) ;  C = -(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1))
+   dB   printed Total = printed row sum: True | step-ok / no-upstream-change | D=4: P 0 | S 0 | C 0
+        S = 0 ;  C = 0
+   LB   printed Total = printed row sum: True | NEW / INHERITED | D=4: P 0 | S -1 | C 0
+        S = -2/(D - 2) ;  C = 0
+   Ld   printed Total = printed row sum: True | NEW / INHERITED | D=4: P 0 | S -4 | C 0
+        S = -2*D/(D - 2) ;  C = 0
+   H3d  printed: (column absent) | S -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**2*(D - 1)) (D=4 -14/3) | C (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 1)) (D=4 -6) | INHERITED from T10-4 (omission)
+
+  Diagnostics of the NEW errors in the tables:
+   Table III Total == alpha + beta2 - gamma1 + gamma2 of the printed entries: True
+   Table V H^2 Lap Total == row sum with eps1 entry -D(D^2-7D+4)/(4(D-1)) (4 -> D): True
+   Table V Lap Box: printed delta, eps1 = -1 x step values (both):  True True
+   alpha H^2 Lap: printed D/(D-1) = P_alpha*2n: True ; correct P_alpha*4n(n-1) = -D**2/(D - 1)
+   alpha H^3 a d0 in (151): printed -D(D-2)/(D-1) = P_alpha*4n^2: True ; correct P_alpha*4n^3 = D*(D - 2)**2/(2*(D - 1))
+   gamma1 folded row with t1(XIII) = (D-4)D^2(D-2)^2/(128(D-1)): HB equals printed: True ; H4 equals -printed: True
+   beta2: t2(XII) reproducing the printed HB entry: [(D**5 - 4*D**4 - 5*D**3 + 74*D**2 - 44*D + 8)/(512*(D - 1)**2)] ; the printed H4 entry: [(D**6 - 10*D**5 + 24*D**4 + 24*D**3 - 88*D**2 + 16*D + 32)/(512*(D - 1)*(D**2 - 2*D - 4))] ; one common value: False
+   beta2 with t2 -> -t2: HB, H4 equal printed: False False
+   eps2 entry -D/(D-1) corresponds to t2(XVIII) = -D(D-2)/(128(D-1)): True
+   eps3: printed Table XIX Total has t1 = -(D-2)^2/64, t2 = 0 -> step row {'L': -(D**2 - 6*D + 6)/(2*(D - 2)), 'LB': -2/(D - 2), 'Ld': -2*D/(D - 2)} ; printed Table V has no eps3 row; corrected row (t1 = 0, T17-4): {'L': 2*(D - 2)*(2*D - 1)/(D - 1)}
+
+=== (c) d1-d6: printed first form (P1), Laurent of P1, printed second form (P2); step (S); corrected (C) ===
+  B2: Tables bracket  P 0 | S 0 | C 0
+      bracket step-ok / no-upstream-change ; D=4: P 0 | S 0 | C 0
+      local share (units k') P 0 | S 0 | C 0 | step-ok / no-upstream-change
+      Laurent: printed 0 ; S (0, 0) ; C (0, 0)
+  HB: Tables bracket  P (D**5 + 3*D**4 - 14*D**3 + 82*D**2 - 60*D + 24)/(4*(D - 2)*(D - 1)**3) | S -(D**6 - 11*D**5 + 46*D**4 - 80*D**3 + 48*D**2 - 32*D + 96)/(4*(D - 2)**3*(D - 1)) | C (D**4 - 5*D**3 + 4*D - 24)/(4*(D - 2)*(D - 1))
+      bracket NEW / INHERITED ; D=4: P 83/9 | S -7/3 | C -3
+      local share (units k') P (pi*D**3*cot(pi*D/2) - 8*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 8*D + 4*pi*cot(pi*D/2) + 24)/(4*(D - 3)) | S (pi*D**3*cot(pi*D/2) - 8*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 8*D + 4*pi*cot(pi*D/2) + 24)/(4*(D - 3)) | C D*(pi*D**3*cot(pi*D/2) - 6*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 2*D - 6*pi*cot(pi*D/2) + 8)/(4*(D - 3)*(D - 2)) | step-ok / INHERITED
+      Laurent P1: pole -61/9  finite -989/54 + 61*EulerGamma/18  gamma 61/18
+      Laurent P2: pole -61/9  finite -1421/54 + 205*EulerGamma/18  gamma 205/18   (P1 - P2: pole 0, finite 8 - 8*EulerGamma)
+      Laurent S : pole -55/3  finite -65/9 + 55*EulerGamma/6  gamma 55/6
+      Laurent C : pole 9  finite 143/6 - 9*EulerGamma/2  gamma -9/2
+      P1 with Gamma(D-1)/Gamma(D/2) -> Gamma(D-1): pole -61/9, finite -1421/54 + 205*EulerGamma/18; equals P2: True
+  H4: Tables bracket  P -(15*D**6 - 130*D**5 + 406*D**4 - 434*D**3 - 372*D**2 + 1112*D - 608)/(8*(D - 2)*(D - 1)) | S -(16*D**7 - 171*D**6 + 705*D**5 - 1290*D**4 + 508*D**3 + 1744*D**2 - 2528*D + 960)/(8*(D - 2)**2*(D - 1)) | C (2*D**6 - 33*D**5 + 133*D**4 - 174*D**3 - 20*D**2 + 200*D - 96)/(8*(D - 2)*(D - 1))
+      bracket NEW / INHERITED ; D=4: P -148/3 | S -146/3 | C -48
+      local share (units k') P (3*pi*D**3*cot(pi*D/2) - 17*pi*D**2*cot(pi*D/2) + 30*pi*D*cot(pi*D/2) - 18*D - 16*pi*cot(pi*D/2) + 54)/(4*(D - 3)) | S (3*pi*D**3*cot(pi*D/2) - 17*pi*D**2*cot(pi*D/2) + 30*pi*D*cot(pi*D/2) + 16*D - 16*pi*cot(pi*D/2) - 48)/(4*(D - 3)) | C (2*pi*D**4*cot(pi*D/2) - D**4 - 12*pi*D**3*cot(pi*D/2) + 7*D**3 + 22*pi*D**2*cot(pi*D/2) - 7*D**2 - 12*pi*D*cot(pi*D/2) - 15*D + 12)/(4*(D - 3)**2) | NEW / INHERITED
+      Laurent P1: pole -76/3  finite -919/18 + 38*EulerGamma/3  gamma 38/3
+      Laurent P2: pole -248/3  finite 98*EulerGamma/3 + 673/18  gamma 98/3   (P1 - P2: pole 172/3, finite -796/9 - 20*EulerGamma)
+      Laurent S : pole -74/3  finite -292/9 + 37*EulerGamma/3  gamma 37/3
+      Laurent C : pole 0  finite 265/6  gamma 0
+      P1 with Gamma(D-1)/Gamma(D/2) -> Gamma(D-1): pole -76/3, finite -703/18 + 2*EulerGamma/3; equals P2: False
+  L: Tables bracket  P -D*(D**3 - 14*D**2 + 28*D - 20)/(4*(D - 2)*(D - 1)) | S -(D**4 + 8*D**3 - 78*D**2 + 140*D - 76)/(4*(D - 2)*(D - 1)) | C -(D**4 - 9*D**3 + 12*D**2 - 16)/(4*(D - 2)*(D - 1))
+      bracket NEW / INHERITED ; D=4: P 34/3 | S -1/6 | C 6
+      local share (units k') P -(pi*D**3*cot(pi*D/2) - 8*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 10*D + 4*pi*cot(pi*D/2) + 30)/(4*(D - 3)) | S -(pi*D**3*cot(pi*D/2) - 8*pi*D**2*cot(pi*D/2) + 11*pi*D*cot(pi*D/2) - 10*D + 4*pi*cot(pi*D/2) + 30)/(4*(D - 3)) | C -(pi*D**3*cot(pi*D/2) - 5*pi*D**2*cot(pi*D/2) - D**2 + 6*pi*D*cot(pi*D/2) + 4*D - 1)/((D - 3)*(D - 2)) | step-ok / INHERITED
+      Laurent P1: pole 82/3  finite 67/18 - 41*EulerGamma/3  gamma -41/3
+      Laurent P2: pole 82/3  finite 211/18 - 65*EulerGamma/3  gamma -65/3   (P1 - P2: pole 0, finite -8 + 8*EulerGamma)
+      Laurent S : pole 95/6  finite 67/18 - 95*EulerGamma/12  gamma -95/12
+      Laurent C : pole -10  finite -71/3 + 5*EulerGamma  gamma 5
+      P1 with Gamma(D-1)/Gamma(D/2) -> Gamma(D-1): pole 82/3, finite 211/18 - 65*EulerGamma/3; equals P2: True
+  dB: Tables bracket  P 0 | S 0 | C 0
+      bracket step-ok / no-upstream-change ; D=4: P 0 | S 0 | C 0
+      local share (units k') P 0 | S 0 | C 0 | step-ok / no-upstream-change
+      Laurent: printed 0 ; S (0, 0) ; C (0, 0)
+  H3d (d6, not in (152)): S (-62/3, -142/9 + 31*EulerGamma/3) ; C (18, 170/3 - 9*EulerGamma)   [omission: T10-4]
+  (154) bracket = printed Table IV Total: False | with -3D^4 and (D-1)^2 it would be: True
+  (155) bracket = printed Table III Total: True | (156) bracket = printed Table V Total: True
+  (155) constant -9/2 = sum of the H^3 a d0 constants of (57), (67) (-1/2 + -4 = -9/2): True ; the H^4 a^2 constant of (67) is +4
+  (155) second form pole -248/3 vs first form pole -76/3; bracket needed at D=4: -320/3
+  printed gamma coefficients 205/18, 98/3, -65/3; Laurent of the printed first forms gives [61/18, 38/3, -41/3]
+
+=== (d) finite ln(aa') line of (152) ===
+  HB   P 11/4 [x i kappa^2/(4pi)^2] | S 11/4 [x i kappa^2/(8pi^2)] | C 0
+  H3d  P 11/2 [x i kappa^2/(4pi)^2] | S 11/2 [x i kappa^2/(8pi^2)] | C 0
+  H4   P -6 [x i kappa^2/(4pi)^2] | S -6 [x i kappa^2/(8pi^2)] | C 0
+  L    P -3/2 [x i kappa^2/(4pi)^2] | S -3/2 [x i kappa^2/(8pi^2)] | C 0
+  prefactor: P i kappa^2/(4pi)^2 ; S i kappa^2 k'(4) = i kappa^2/(8pi^2) = 2 i kappa^2/(4pi)^2  -> NEW (factor 2)
+  coefficients: P = S (11/4, 11/2, -6, -3/2) ; C = 0 (exactly O(D-4): T13 + T15)  -> INHERITED (T13-7b, T15-3)
+
+=== (e) counterterm structure after the corrected vertices (T10-4: V[P2] = H^2 d^2), Laurent (pole, finite) ===
+  S: {'S6 (H^3 a d0) left by c1, c2': (16, 17 - 8*EulerGamma), 'S5 (H a d0 Box) left by c1': (0, 0), 'LB': (-1, EulerGamma/2 + 1), 'Ld': (-4, 2*EulerGamma + 3)}
+  C: {'S6 (H^3 a d0) left by c1, c2': (0, 0), 'S5 (H a d0 Box) left by c1': (0, 0), 'LB': (0, 0), 'Ld': (0, 0)}
+  d3 pole (shift symmetry requires 0): S -74/3 | C 0 | printed -76/3
+
+=== (f) diagnostic variants of the PRINTED inputs (variant_inputs.py) ===
+  [printed]  poles: d2 -55/3, d3 -74/3, d4 95/6, LapBox -1, HLapd0 -4 | ln(aa') (units i kappa^2/8pi^2): {'HB': 11/4, 'H3d': 11/2, 'L': -3/2, 'H4': -6}
+  [printed_eps3_0]  poles: d2 -55/3, d3 -74/3, d4 46/3, LapBox 0, HLapd0 0 | ln(aa') (units i kappa^2/8pi^2): {'HB': 11/4, 'H3d': 11/2, 'L': -3/2, 'H4': -6}
+  [printed_literal_a]  poles: d2 -55/3, d3 -74/3, d4 95/6, LapBox -1, HLapd0 -4 | ln(aa') (units i kappa^2/8pi^2): {'HB': 3/4, 'H3d': 7/2, 'L': -3/2, 'H4': -3}
+  [printed_sign103]  poles: d2 -41/3, d3 218/3, d4 97/6, LapBox 1, HLapd0 4 | ln(aa') (units i kappa^2/8pi^2): {'HB': 11/4, 'H3d': 11/2, 'L': -3/2, 'H4': -6}
+  printed first forms: poles d2 -61/9, d3 -76/3, d4 82/3 (Tables with +kappa^2: (155), (156) contain the printed Table III, V Totals with + sign; with -kappa^2 they would enter with the opposite sign)

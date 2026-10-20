@@ -1,0 +1,9 @@
+box       = {'c_tt': -1, 'c_t': 2 - D, 'c_lap': 1}    [Paper A (62), p. 8; Paper B (55), p. 7]
+dota_pow  = 2    [Paper A text after (4): a = -1/(H eta), d_0 a = H a^2]
+NF        = H**(D - 2)*gamma(D/2 - 1)/(4*pi)**(D/2)    [Paper A (34) (= KW07 (I.26)); Paper A (63) F(y)]
+pF        = D/2 - 1    [Paper A (34)]
+xiR       = D*H**2*(D - 2)/4    [Paper A (3): xi = (D-2)/(4(D-1)), R = D(D-1)H^2]
+src_rhs   = I    [propagator normalization, KW07 (I.147) / Paper A (27),(63)]
+ledger status: {'T02-2': 'consistent: i Delta_cf = F(y) (A (34)); src_rhs = i with sqrt(-g) = a^D', 'other entries': 'do not touch the T09 inputs'}
+CORRECTED_INPUTS == INPUTS: True
+KW153     = -B**2*Lg/2 + B*(2*Lg - Z/2) - 2*Lg + Z    [KW07 (I.153), prior audit Ch. 8 Task 16]

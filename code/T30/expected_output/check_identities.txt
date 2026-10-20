@@ -1,0 +1,14 @@
+(a) Box f(y) - H^2[(4y-y^2) f'' + D(2-y) f'] for f = exp(c y):
+    D = 3: residual = 0
+    D = 4: residual = 0
+    D = 5: residual = 0
+(b) (45) residual in explicit coordinates: 0
+    (46) residual in explicit coordinates: 0
+    general D: Box ln(y/4)/H^2 = (2*D + y*(1 - D) - 4)/y  (D = 4: 4/y - 3)
+(c) (47) residual (incl. k^2 term): 0
+    (48) residual: 0
+(d) Dop properties:
+    Dop a^n + n(n+3) a^n = 0
+    Dop ln a + 3 = 0
+    Dop(ln a/a) - (2 ln a - 1)/a = 0
+    Dop ln^2 a - (-2 - 6 ln a) = 0

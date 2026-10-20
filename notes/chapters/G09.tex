@@ -1,0 +1,385 @@
+% G09 -- global test: contact terms hidden in the external operators of the nonlocal tables (Papers A, B, C)
+% Paper A = arXiv:1409.7753v2: (80)-(91) p. 10; (104)-(114) p. 13; (115)-(119) p. 14; Table IV p. 16; (123), (129) p. 17.
+% Paper B = arXiv:1704.05880v3: (139)-(147) p. 20; (148)-(151) p. 21; Table VI p. 23; Table X p. 26; (152)-(174) pp. 23-29.
+% Paper C = arXiv:1708.01831v3: (11), (27), (43), (44), (54), (55); Tables I-III (Table III p. 11).
+% Code: code/G09/ (check_G09_engine.py, check_G09_tables.py, check_G09_content.py, check_G09_rows.py; run one at a time)
+\providecommand{\GnS}[1]{S_{#1}}
+\providecommand{\GnV}[1]{V[P_{#1}]}
+\providecommand{\GnL}{L_{\rm hid}}
+\providecommand{\Gnx}{x^{-\nu}}
+\section{G09: Contact terms hidden in the external operators of the nonlocal tables}
+\label{G09:sec}
+
+\subsection{Summary}
+\label{G09:summary}
+
+\begin{resultbox}[G09 in brief]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is tested.} The rows of A Table~IV, B Table~VI and B Table~X (copied into C Tables~I--III) are
+  operators $A(a,a')H^h\nabla^{2j}\square^k$ acting on $\frac{\ln x}{x}$, $\frac1x$ and $\ln x$, with $x=y/4$. Read as
+  distributions, such a row contains $\delta$-function terms at $x=x'$. G09 does three things:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item it computes these contact terms;
+  \item it decides whether the papers' local tables already contain them (double counting), omit them, or cancel them;
+  \item it classifies them as of counterterm form or not, and records what must go into the local source of \eqC{27}/\eqC{44}.
+  \end{itemize}
+\item \textbf{Method (new): the exponent scheme.} Regulate every row function by $\Gnx$, expand
+  $\nabla^{2j}\square^k\Gnx$ into monomials $C_M(\nu)a^\alpha a'^\beta x^{-\nu-i}$, and compute the local residues of
+  the monomials exactly. Two facts follow:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item The contact content of a combination of rows that vanishes for $x\ne x'$ is \emph{canonical}, i.e.\ it does not depend on any
+    finite-part prescription.
+  \item For a single row the content is canonical only when $\square^k$ acts on $\frac1x$, where it is \eqA{105}/\eqA{109}
+    iterated.
+  \end{itemize}
+  The engine passes seven independent validations (Sec.~\ref{G09:valid}).
+\item \textbf{Ledger baseline: passed.} The tables supply five combinations that vanish pointwise. All their canonical contents agree exactly
+  with the independent values of earlier tasks:
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item A Table~IV (V5): $\GnL=\frac{31}{60}\GnV2+\frac{161}{60}\GnS3-\frac{37}{90}\GnS4$; (V5b): $-\frac{47}{180}\GnV2-\frac{277}{180}\GnS3+\frac{23}{90}\GnS4$.
+    The $\GnS3$ parts equal T31's late-time constants. $L_{\rm T11}+\GnL$ is booking independent:
+    $K_4=\frac16\GnV2+\frac13\GnS3-\frac29\GnS4$.
+  \item B Table~VI, rep.~R minus canonical: $-\frac{277}{12}\GnV2-\frac{140}{3}\GnS3+\frac{151}{6}\GnS4$. The $\GnS3$ part equals T31's.
+  \item B Table~X: R3 minus canonical $=0$ (T26~(2)). R2 minus R3 equals $L_{\rm R3}-L_{\rm R2}$ of T25 in all nine structures, so
+    the R2 table compensates T25's non-counterterm $d_7$, $d_9$ exactly.
+  \end{itemize}
+  The papers' local tables contain none of these terms, so there is no double counting. In every corrected bookkeeping the hidden
+  terms are either of counterterm form or compensate the explicit local part exactly. No $\ln(aa')\delta^4$ term and no
+  $H^3a\partial_0\delta^4$ term independent of $\GnV2$ occurs. Nothing has to be added to \eqC{27}/\eqC{44}.
+\item \textbf{Printed versions.}
+  \begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item No double counting at this step either.
+  \item The canonical parts are of counterterm form.
+  \item Printed B Table~VI row~11 has no T24-4 companion. It carries a non-counterterm contact term ($\nabla^2\square$, $Ha^{-1}\nabla^2\partial_0$) that the companion would cancel.
+  \item The printed $\ln(aa')$ entries (T15-4) carry $\ln(aa')$-weighted contact terms.
+  \item Both of these are consequences of entries already in the ledger.
+  \end{itemize}
+\end{enumerate}
+\end{resultbox}
+
+\noindent\textbf{Units.} Local terms are written as $+i\kap^2\sum_jh_j\GnS j\,\delta^4(x-x')/16\pi^2$ in $-i\tilde M^2$ (rescaled frame,
+definition sign, B/C convention). $\GnS1,\dots,\GnS9$ are T10's structures, $\GnV1=\GnS1+2\GnS2+4\GnS5$ and $\GnV2=\GnS2+2\GnS6=H^2\partial^2$.
+
+\subsection{The question and the bookkeeping of the papers}
+\label{G09:question}
+
+\paragraph{Localization is exact only with distributional operators.} \tP\ \eqA{105} is
+$\square f(y)=H^2[(4y-y^2)f''+D(2-y)f']+{\rm Res}[y^{\frac D2-2}f]\frac{4\pi^{D/2}H^{2-D}}{\Gamma(\frac D2-1)}\frac{i}{\sqrt{-g}}\delta^D$,
+and \eqA{109} is its application to the propagator power.
+
+\tD\ In \eqA{110} the bracket $[(\frac4y)^{D-3}-(\frac4y)^{\frac D2-1}]/(D-4)$ converges to $\frac12\frac4y\ln\frac4y=-\frac12\frac4y\ln\frac y4$
+in $L^1_{\rm loc}$. The family $(\frac4y)^{D-3}-\frac{D(D-2)}{8(D-3)}(\frac4y)^{\frac D2-1}$ is $\order{D-4}$ in the same sense.
+Hence \eqA{111}/\eqA{112} hold as distributional identities in the limit, provided $\square$ acts on
+$\frac4y\ln\frac y4$ and $\frac4y$ as a distributional derivative. The same holds for \eqA{113}, obtained with \eqA{107}, and for
+(A.114$'$), obtained with \eqA{106}, because \eqA{106}--\eqA{108} are exact identities of analytic families in $D$.
+
+The exact-$D$ $1/y$ slot $a(D)y^{3-D}+b(D)y^{1-D/2}$ is a uniformly locally integrable family (T23~(2)). Under the external
+operators it therefore also tends to its $D=4$ value with no explicit local term. This is bookkeeping (L).
+
+\emph{Consequence.} The local tables (A Tables~I--III, B Tables~III--V and VII--IX) consist exactly of the external operators acting
+on the explicit $\delta^D$ terms. Any $\delta$ produced by $\square$ acting on the $D=4$ functions belongs to the nonlocal tables
+read as distributions. This is how T11, T23 and T25 reproduced the printed local tables.
+
+\emph{Example.} The finite part of \eqB{151} contains $-\frac13(aa')^3\square^2[2\frac{\ln x}x-\frac1x]$. Its $\frac1x$ component has
+the canonical contact content $\frac13(\GnV2+4\GnS3)$ (Sec.~\ref{G09:rows}). This content does not appear in the local part of
+\eqB{151}, which is $P_\alpha\times$\eqB{149} (T23-1).
+
+\paragraph{Reading of the rows in $D$ dimensions.} \tD\ (argument, not recomputed here.) The derivative-extraction identities of A Tables~V--VIII hold for
+generic powers $F=y^p$, $A=y^q$ (T07, G01). Both sides are analytic distribution-valued functions of $(p,q)$. By
+continuation from the region where everything is locally integrable, the rows read as distributions therefore equal the
+dimensionally regulated contraction \eqA{66}. In \eqA{66} no derivative acts on $F$, and graviton-line $\delta$'s multiply $F$ at
+coincidence, which vanishes (T04~(5)).
+
+\PB's kinetic rows were derived with the pointwise relation $\square F=mH^2F$, which drops a $\delta$. That is the origin of the
+correction T16-14, already in the ledger. The cross rows carry exactly the true kink $\delta$ (T21, T25~(6)).
+
+\paragraph{When is a contact content well defined?} \tD\ Two cases:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \emph{$\square^k$ acting on $\frac1x$.} Pointwise $\square\frac1x=\frac{2H^2}{x}$ and $\square^k\frac1x=\frac{(2H^2)^k}{x}$. These are
+  locally integrable, so the split ``function $+$ $\delta$ terms'' is unique; by \eqA{109} it is
+  $\square\frac1x=\frac{2H^2}x+16\pi^2iH^{-2}a^{-4}\delta^4$.
+\item \emph{$\frac{\ln x}{x}$, $\ln x$ components and rows with $\nabla^2$.} The pointwise image contains non-integrable powers
+  ($x^{-2}$, $(a-a')^2x^{-3}$, \dots). Its $\delta$ content then depends on how the finite part of those powers is defined; for
+  example, regulating with $x^{-\nu}$ or with $(\Delta x^2)^{-\nu}$ differs by $\ln(aa'H^2/4)\times$(residue) terms. Only a sum of rows
+  that vanishes for $x\ne x'$ is free of this ambiguity.
+\end{itemize}
+
+The corrected tables supply five such sums: A Table~IV in the bookings V5 and V5b, which is null pointwise (T08-1, T12~(4)), and
+the differences between representations of the same kernel, VI$_{\rm R}-$VI$_{\rm can}$, X$_{\rm R3}-$X$_{\rm can}$ and
+X$_{\rm R2}-$X$_{\rm R3}$ (T24, T26).
+
+\subsection{Method: the exponent scheme}
+\label{G09:method}
+
+\paragraph{Pointwise action.} \tD\ At $D=4$, with $x=\frac{aa'H^2\Delta x^2}{4}$ and $u-2=\frac{(a-a')^2}{aa'}$:
+\begin{gather}
+\square x^{-s}=H^2\big[s(s-1)x^{-s-1}+s(3-s)x^{-s}\big],\nonumber\\
+\nabla^2x^{-s}=aa'H^2s(s-\tfrac12)\,x^{-s-1}+\tfrac14H^2s(s+1)(a-a')^2x^{-s-2}.
+\label{G09:pw}
+\end{gather}
+The first relation is \eqA{105} for powers. The second follows from $\nabla^2F(y)=aa'H^2[4(y+u-2)F''+6F']$, where $aa'H^2|\Delta\vec x|^2=y+u-2$ (cf.\ T12-1).
+$\square$ and $\nabla^2$ commute, so $\square^k$ is applied first. A row with $g\in\{\frac1x,\frac{\ln x}x,\ln x\}$ is then
+$\sum_MC_M(\nu)a^\alpha a'^\beta x^{-\nu-i}$, taken at $\nu_0=1$ for $\frac1x$, as $-\partial_\nu$ at $\nu_0=1$ for $\frac{\ln x}x$, and as
+$-\partial_\nu$ at $\nu_0=0$ for $\ln x$. The polynomials $C_M$ come from \eqref{G09:pw}.
+
+\paragraph{Residues.} \tD\ Write $x^{-s}=(\frac{4}{H^2aa'})^s(\Delta x^2)^{-s}$ with $\Delta x^2=-\Delta\eta^2+|\Delta\vec x|^2$
+(Feynman prescription). Then $\partial^2\frac1{\Delta x^2}=4\pi^2i\delta^4$, which is exactly the normalization of \eqA{105}/\eqA{109}, and:
+\begin{gather}
+{\rm Res}_{s=2+n}(\Delta x^2)^{-s}=\frac{i\pi^2(\partial^2)^n\delta^4}{4^nn!(n+1)!},\nonumber\\
+\Delta\eta^j(\Delta x^2)^{-s}=\frac{\partial_0[\Delta\eta^{j-1}(\Delta x^2)^{1-s}]-(j-1)\Delta\eta^{j-2}(\Delta x^2)^{1-s}}{2(s-1)},
+\label{G09:res}\\
+a'^{\gamma}=a^\gamma\sum_{j\ge0}\frac{(-1)^j(\gamma)_j}{j!}(Ha\Delta\eta)^j\qquad(\text{exact, since }a'=a/(1+Ha\Delta\eta)).\nonumber
+\end{gather}
+Together these give $R_M={\rm Res}_{s=s_0}a^\alpha a'^\beta x^{-s}$ as a finite sum $\sum c(a,H)\,\partial_0^P\nabla^{2Q}\delta^4(x-x')$, with
+coefficients on the left. Only $j\le2n$ contributes.
+
+\paragraph{Contact content.} \tD\ $\Gnx$ is locally integrable for $\nu<2$, so $O[\Gnx]$ is analytic at $\nu_0$. Hence every row obeys
+the pole condition $\sum_MC_M(\nu_0)R_M=0$, and
+\begin{equation}
+O[\tfrac1x]=\sum_M\big[C_M(1)F_M+C_M'(1)R_M\big],\qquad
+O[\tfrac{\ln x}x]=-\sum_M\big[C_M'(1)F_M+C_M(1)F'_M+\tfrac12C_M''(1)R_M\big],
+\label{G09:row}
+\end{equation}
+where $F_M$, $F'_M$ are the finite parts of the monomials at the pole. In a combination that vanishes for $x\ne x'$ the coefficients of
+$F_M$ and $F'_M$ are exactly the coefficients of $a^\alpha a'^\beta x^{-s_0}$ and $a^\alpha a'^\beta x^{-s_0}\ln x$ in the pointwise
+sum, so they vanish. What remains,
+\begin{equation}
+L=\sum_{(\alpha,\beta,s_0)}R_{(\alpha,\beta,s_0)}\Big[\sum_{1/x}C_M'(\nu_0)-\tfrac12\sum_{\ln x/x,\,\ln x}C_M''(\nu_0)\Big],
+\label{G09:canon}
+\end{equation}
+is the canonical local kernel. For a single row, \eqref{G09:canon} defines its content in the exponent scheme ($x$-scheme). The residues contain no
+logarithm, so no $\ln(aa')$ can appear in any canonical content.
+
+\paragraph{Basis, symmetry, counterterms, units.} Local kernels are decomposed on $\GnS1,\dots,\GnS9$ (T10). The structure of the space is:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item The transposition $K(x,x')\to K(x',x)$ fixes a 6-dimensional subspace, $s_5=4s_1$, $s_6=2s_2-4s_1$, $s_9=4s_7$, which reproduces T10's relations at $D=4$.
+\item The counterterm span is $\{\GnV1,\GnV2,\GnS3,\GnS4\}$.
+\item A symmetric kernel lies in the counterterm span if and only if $s_7=s_8=0$.
+\end{itemize}
+A table with weight $W$ (that is, $-i\tilde M^2\supset WH^4(4\pi)^{-4}\times$rows) gives $h_j=\frac{W}{\kap^2}\frac{s_j}{16}$, where
+$L=\sum_js_j\frac{i\pi^2}{H^4}\GnS j$. The weights are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item corrected: $\frac W{\kap^2}=-\frac1{36}$ for A ($-4\tilde\kap^2$, T04-1, T11-5), $1$ for B~VI, and $\frac1{12}$ for B~X ($\kap\tilde\kap$, T18-1);
+\item printed headers: $\frac1{144}$, $1$, $\frac1{144}$.
+\end{itemize}
+
+\paragraph{Validation (\texttt{check\_G09\_engine.py}).} \tC\ All checks are exact unless stated otherwise.
+\label{G09:valid}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item (E1) ${\rm Res}\,x^{-s}$ for $s_0=2,\dots,6$ from \eqref{G09:res} equals the independent de Sitter-invariant recursion that follows from
+  $\square y^{-p}=H^2[4p(p-1)y^{-p-1}+p(3-p)y^{-p}]$.
+\item (E2) ${\rm Res}\,a^\beta a'^\alpha x^{-s}$ is the transpose of ${\rm Res}\,a^\alpha a'^\beta x^{-s}$ for $\alpha,\beta\le4$, $s_0\le5$.
+\item (E3) The engine gives $\square\frac1x\supset16\pi^2iH^{-2}a^{-4}\delta^4$, equal to \eqA{109} and \eqA{105} at $D=4$.
+\item (E4) The contents of $(aa')^3H^{4-2k}\square^k[\frac1x]$, $k=1,2,3$, reproduce T10's invariant images
+  $\GnS3$, $V[I_2]$ and $V[I_1]=\GnS1+4\GnS3+8\GnS4+4\GnS5-4\GnS6$.
+\item (E5) The pole condition holds for all 42 row types that occur.
+\item (E6) The pointwise engine agrees with brute-force differentiation in coordinates (exact rationals, relative difference $0$).
+\item (E7) The symmetric subspace is as stated above.
+\end{itemize}
+\texttt{check\_G09\_tables.py} evaluates every transcribed corrected table pointwise. The results equal the ledger closed forms:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item A: $0$ for V5 and V5b;
+\item B~VI: $-H^4[384(aa')^3y^{-3}+1920(aa')^2(a-a')^2y^{-4}]$ for R and the canonical representation;
+\item B~X: $-1536H^4(aa')^3(y+4)y^{-4}$ for the canonical representation, R3 and R2.
+\end{itemize}
+
+\subsection{Canonical contents of the null combinations}
+\label{G09:results}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\hspace{3pt}}ccccl@{}}
+\toprule
+null combination & $\GnV1$ & $\GnV2$ & $\GnS3$ & $\GnS4$ & independent value\\
+\midrule
+A Table IV, V5 & $0$ & $\frac{31}{60}$ & $\frac{161}{60}$ & $-\frac{37}{90}$ & $\GnS3$: T31~(4) $\frac{161}{60}$\\[2pt]
+A Table IV, V5b & $0$ & $-\frac{47}{180}$ & $-\frac{277}{180}$ & $\frac{23}{90}$ & $\GnS3$: T31~(4) $-\frac{277}{180}$\\[2pt]
+A, V5 $-$ V5b & $0$ & $\frac79$ & $\frac{38}9$ & $-\frac23$ & all: $L_{\rm T11}$(V5b)$-L_{\rm T11}$(V5)\\[2pt]
+B VI, R $-$ canonical & $0$ & $-\frac{277}{12}$ & $-\frac{140}3$ & $\frac{151}6$ & $\GnS3$: T31~(4) $-\frac{140}3$\\[2pt]
+B X, R3 $-$ canonical & $0$ & $0$ & $0$ & $0$ & T26~(2)\\[2pt]
+B X, R2 $-$ R3 & $\frac{55}{432}$ & $-\frac{295}{432}$ & $\frac{797}{72}$ & $\frac{217}{216}$ & all nine: $L_{\rm R3}-L_{\rm R2}$ (T25)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent X$_{\rm R2}-$X$_{\rm R3}$ also contains $-\frac{25}{216}(\GnS7+4\GnS9)$, which is symmetric and not of counterterm form. Every other content in the
+table is symmetric and of counterterm form, with no $\GnS1$, $\GnS5$, $\GnS7$--$\GnS9$, and with $s_6=2s_2$. \tC\ \texttt{check\_G09\_content.py}.
+
+\subsection{Paper A: the hidden local terms of the corrected Table IV}
+\label{G09:A}
+
+\begin{resultbox}[$\GnL$ and the complete conformal--conformal 3-point local kernel]
+\tD\tC\ The corrected Table~IV is null pointwise, so its whole distributional content is local:
+\begin{equation*}
+\GnL^{\rm V5}=\tfrac{31}{60}\GnV2+\tfrac{161}{60}\GnS3-\tfrac{37}{90}\GnS4,\qquad
+\GnL^{\rm V5b}=-\tfrac{47}{180}\GnV2-\tfrac{277}{180}\GnS3+\tfrac{23}{90}\GnS4 .
+\end{equation*}
+Adding T11's local parts (B/C sign: V5 $(d_2,d_3,d_4,d_6)=(-\frac7{20},-\frac{47}{20},\frac{17}{90},-\frac7{10})$, V5b
+$(\frac{77}{180},\frac{337}{180},-\frac{43}{90},\frac{77}{90})$) gives the same result for both bookings, structure by structure:
+\begin{equation*}
+K_4=L_{\rm T11}+\GnL=\tfrac16\GnV2+\tfrac13\GnS3-\tfrac29\GnS4\qquad\Big(\times\frac{i\kap^2}{16\pi^2}\Big).
+\end{equation*}
+This is the complete local kernel of A's CC--CC 3-point part at $D=4$. It has no pole, no nonlocal part, no $\ln(aa')$, no
+$H^3a\partial_0\delta^4$ term independent of $\GnV2$, and no $\GnS1,\GnS5,\GnS7,\GnS8,\GnS9$. With the 4-point term $2\GnS3$ (T03), A's complete local
+part is $\frac16\GnV2+\frac73\GnS3-\frac29\GnS4$. It is absorbed by $\Delta c_2,\Delta c_3,\Delta c_4$.
+\end{resultbox}
+
+\noindent The results bear on four earlier entries:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item T11's classification ($K_4\in{\rm span}\{\GnV2,\GnS3,\GnS4\}$, obtained by a symmetry argument) is confirmed by direct computation, with values.
+\item The values of $\GnL$, left open in T11~(6), T12~(4), T28 and G05, are now known.
+\item The late-time route of T31~(4) gave the $\GnS3$ parts only, as the constant source of the null rows under \eqC{54}. G09 reproduces them
+  exactly from a completely different calculation, residues instead of Schwinger--Keldysh integrals.
+\item No hidden term can explain or compensate the printed $\frac{9i\kap^2}{40}\frac{H^3a}{16\pi^2}\partial_0\delta^4$ of \eqA{123}/\eqA{129}:
+  every content has $s_6=2s_2$. T11-4 stands.
+\end{itemize}
+\noindent T28~(2) gave the corrected regulated $d_j$ (cross R3, kinetic rep.~R, A V5) with $\GnL$ excluded. Completed by $\GnL^{\rm V5}$, the finite parts become
+$d_2=\frac{229}9$, $d_3=\frac{257}6$, $d_4=-\frac{235}9$, $d_6=\frac{529}9$; the residues and $d_1,d_5$ are unchanged. The exact relation
+$d_6=(D-2)[d_2-(D-2)d_1]$ still holds, because $\GnL$ is a $\GnV2$ multiple in the $(\GnS2,\GnS6)$ sector.
+
+\subsection{Paper B, kinetic part: Table VI}
+\label{G09:B}
+
+\tD\tC\ $[{\rm VI}_{\rm R}-{\rm VI}_{\rm can}]=-\frac{277}{12}\GnV2-\frac{140}3\GnS3+\frac{151}6\GnS4$, of counterterm form. The $\GnS3$
+part is T31's inferred ``contact $+\frac{140}3$ of the canonical table relative to R''. The other two structures are new; T24~(4) left them uncomputed.
+
+The canonical table therefore pairs with T23's poles and $\gamma$ terms and with the finite parts
+\begin{equation*}
+(d_2,d_3,d_4,d_6)_{\rm can}=(\tfrac34,-\tfrac52,\tfrac32,\tfrac{21}2),\qquad\text{instead of }(\tfrac{143}6,\tfrac{265}6,-\tfrac{71}3,\tfrac{170}3)\text{ for rep.~R}.
+\end{equation*}
+Here $d_6=2d_2+9$, where $9$ is the residue of $d_2$. Combined with the late-time table constants of T31, $-\frac{265}6$ (R) and $\frac52$
+(canonical), both pairings give a zero constant source, as shift symmetry requires.
+
+\emph{Flat limit at the local level.} The $H^0$ kernel of the corrected Table~VI vanishes (G06). Its $H^0$ contact content
+($\GnS1$, $\GnS7$, $\GnS8$) is therefore canonical, and it is zero for R and for the canonical representation (\texttt{check\_G09\_rows.py}).
+This agrees with the flat dimensionally regulated kinetic part, which is zero (G06), and with $d_1=d_7=d_8=0$ in T23.
+
+In rep.~R the zero comes about as follows. Row~11, $(aa')^2\nabla^2\square^2/H^2[\frac{\ln x}{3x}]$, alone carries the $H^0$ contact terms
+$-\frac1{16}\GnS1-\frac{37}{36}\GnS7$, together with their symmetric partners $-\frac14\GnS5$ and $-\frac{37}9\GnS9$. The part
+$-\frac{37}{36}(\GnS7+4\GnS9)$ is not of counterterm form. The T24-4 row, $(aa')(a^2+a'^2)\nabla^2\square^2/H^2[-\frac{\ln x}{6x}]$,
+cancels all of this exactly. This is the local-level counterpart of G06's statement that Lorentz invariance requires the companion row.
+
+\subsection{Paper B, cross part: Table X}
+\label{G09:X}
+
+\tD\tC\ $[{\rm X}_{\rm R3}-{\rm X}_{\rm can}]=0$ in all nine structures, so T26's ``canonical $=$ R3 as distributions'' holds exactly.
+
+$[{\rm X}_{\rm R2}-{\rm X}_{\rm R3}]=\frac{55}{432}\GnV1-\frac{295}{432}\GnV2+\frac{797}{72}\GnS3+\frac{217}{216}\GnS4-\frac{25}{216}(\GnS7+4\GnS9)$.
+This equals $L_{\rm R3}-L_{\rm R2}$ of T25~(3), (4), structure by structure. Consequences:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The non-counterterm finite terms $d_7=\frac{25}{216}$ ($\nabla^2\square\delta^4$) and $d_9=\frac{25}{54}$ ($Ha^{-1}\nabla^2\partial_0\delta^4$) of the R2 local
+  part are cancelled exactly by the contact content of the R2 table. This item was left open in G05.
+\item T25~(6)'s booking of T18's hidden normal-part $\delta$ is confirmed: inside the table in R2, explicit in R3. A misbooking would
+  show up in the $\GnS3$ entry $\frac{797}{72}$, which also equals T31's late-time constant.
+\item Directly: the $\beta_1$ $\square$-slot of the R2 Totals ($1/y$ coefficient $\frac32H^4/\pi^4$, T26~(5)) enters the $(aa')^3H^2\square$
+  row as $96/x$. Its canonical content is $8\,\GnS3$, i.e.\ $4$ units of $k/H^2$, which is T25~(6)'s value ($\frac72$ from $b_1$ and $\frac12$ from $a_3$).
+\end{itemize}
+
+\subsection{Row by row (the plan's request)}
+\label{G09:rows}
+
+\tC\ \texttt{check\_G09\_rows.py} lists every row of the corrected and printed tables at two levels. The \emph{canonical} level is $\square^k$ on the $\frac1x$ component,
+i.e.\ \eqA{105}/\eqA{109}. The \emph{$x$-scheme} level is the full content of the row, prescription dependent unless summed to a null combination.
+Per unit coefficient, in $h$ units with $W=\kap^2$, the canonical parts are:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $(aa')^3H^2\square[\frac1x]\to\GnS3$;
+\item $(aa')^3\square^2[\frac1x]\to\GnV2+4\GnS3$;
+\item $(aa')^3\square^3/H^2[\frac1x]\to\GnV1+12\GnS3+8\GnS4$;
+\item $(aa')^2(a^2+a'^2)\square^k[\frac1x]$, $k=1,2,3$: $2\GnS3$, $2\GnV2+6\GnS3$, and $2\GnV1-12\GnV2+16\GnS3+24\GnS4$.
+\end{itemize}
+The $(aa')^3$ rows give de Sitter-invariant images, and the $(aa')^2(a^2+a'^2)$ rows give symmetric kernels with a Lorentz-invariant $H^0$ part.
+All of them are therefore of counterterm form. The table totals are:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+table & canonical part ($\square^k$ on $\frac1x$) & $x$-scheme total\\
+\midrule
+A IV corrected V5 ($W=-4\tilde\kap^2$) & $\frac16\GnV2+\frac7{12}\GnS3$ & $\frac{31}{60}\GnV2+\frac{161}{60}\GnS3-\frac{37}{90}\GnS4$ (canonical)\\[2pt]
+B VI corrected, R & $-12\GnV2-\frac{325}6\GnS3$ & $-\frac{67}{12}\GnV2-\frac{146}3\GnS3+\frac{17}2\GnS4$\\[2pt]
+B VI corrected, canonical & $\frac74\GnS3$ & $\frac{35}2\GnV2-2\GnS3-\frac{50}3\GnS4$\\[2pt]
+B X corrected, canonical $=$ R3 & $\frac16\GnV2+\frac43\GnS3$ & $-\frac59\GnV1+\frac7{18}\GnV2+\frac43\GnS3-\frac{40}9\GnS4$\\[2pt]
+A IV printed ($W=+\tilde\kap^2$) & $-\frac1{24}\GnV2-\frac{37}{240}\GnS3$ & $-\frac{53}{720}\GnV2-\frac{29}{180}\GnS3+\frac{331}{1080}\GnS4$\\[2pt]
+B VI printed & $-\frac13\GnV2-\frac56\GnS3$ & $-\frac{37}{36}(\GnS7+4\GnS9)+$ ct terms (non-ct)\\[2pt]
+B X printed ($W=\tilde\kap^2$) & $\frac1{72}\GnV2-\frac{35}{48}\GnS3$ & $-\frac5{54}\GnV1+\frac{2987}{1728}\GnV2+\frac{547}{288}\GnS3-\frac{1897}{1296}\GnS4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The $x$-scheme totals of non-null tables are recorded for completeness only. Their split into ``finite part'' and ``contact''
+is a convention: for example, the $-\frac59\GnV1$ of X$_{\rm can}$ is not a correction to the flat $d_1$ of G06, which the pair (T25 R3 local part, X$_{\rm can}$
+read as a distribution) already reproduces. The R2 rows with $\square^4/H^4$ have contents with six derivatives, which cancel only in sums.
+
+\subsection{Printed versions}
+\label{G09:printed}
+
+\begin{discbox}[How the printed papers fare]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Double counting at the 4D step: none.} The printed local tables are, up to their recorded slips (T11-1 to T11-4, T23-1 to T23-3,
+  T25-1 to T25-7), the external operators acting on the explicit $\delta^D$ of \eqA{112}--\eqA{114}/\eqB{145}--\eqB{147}. None contains
+  a $\delta$ of $\square$ acting on a $D=4$ function. The $D$-dimensional double counting of inner $\delta$'s in \PB's kinetic sector is the
+  separate, already recorded T16-14.
+\item \emph{Omission.} \eqA{123}/\eqA{129}, \eqB{152}/\eqB{174} and \eqC{11}/\eqC{43} display only the explicit local terms. The
+  tables read as distributions carry further contact terms. Their canonical parts (table above) are of counterterm form. With
+  correct inputs, everything they would add is absorbed by the $\Delta c_i$.
+\item \emph{Printed B Table~VI row 11} (read as $\nabla^2\square^2/H^2$, T24-5) lacks its T24-4 companion. In the $x$-scheme it leaves, besides counterterm structures,
+  $-\frac{37}{36}(\GnS7+4\GnS9)$: a $\nabla^2\square\delta^4$ term, which is Lorentz violating at order $H^0$, and its partner
+  $Ha^{-1}\nabla^2\partial_0\delta^4$. Neither is of counterterm form. Because the printed $H^0$ kernel is itself Lorentz violating (G06),
+  the value depends on the prescription. The cause is T24-4.
+\item \emph{Printed $\ln(aa')$ entries} of B Table~VI rows 9, 12, 14 (T15-4) are $\nabla^2$ rows acting on $\ln(aa')g$. Their contact terms
+  carry $\ln(aa')$, for example $\ln(aa')\frac{137}4\GnS3$ in the $x$-scheme. Such terms would matter at late times (T29-3) if
+  they survived. They vanish together with their rows at $k\to0$, and the correct $\ln(aa')$ kernel is zero (G08).
+\item \emph{A's $\frac9{40}$ term} is neither produced nor cancelled by any hidden term ($s_6=2s_2$ in every content). T11-4 stands.
+\end{enumerate}
+\end{discbox}
+
+\subsection{Consequences for the local source of Paper C}
+\label{G09:C}
+
+\tD\ \eqC{55} pulls $\square$ out of the $x'$ integral (T30~(2)). C's late-time evaluation of Tables~I--III therefore includes their contact terms
+automatically. These terms must not be added again to the local source of \eqC{27}/\eqC{44}.
+
+Under \eqC{54} ($k\to0$) only $\GnS3$ acts on the source: $\GnS1$, $\GnS2$, $\GnS5$, $\GnS6$ differentiate a constant, and $\GnS4$, $\GnS7$--$\GnS9$ contain
+$\nabla^2$. The $\nabla^2$ rows vanish identically, contact terms included. The constant source is therefore ``local $d_3$ + table constant''. G09 confirms T31's
+pairing with directly computed contact values:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item A: $-\frac{47}{20}+\frac{161}{60}=\frac{337}{180}-\frac{277}{180}=\frac13$;
+\item kinetic: R $\frac{265}6-\frac{265}6=0$ and canonical $-\frac52+\frac52=0$, with the difference $-\frac{140}3$ of the table constants equal to the G09 contact;
+\item cross: R2 $-\frac{917}{72}+\frac{797}{72}=$ R3 $-\frac53+0$.
+\end{itemize}
+No non-counterterm hidden term exists in any corrected pairing. The only one that ever appears, R2's $d_7,d_9$, is compensated inside
+the R2 table. No hidden $\ln(aa')\delta^4$ term exists, and no $H^3a\partial_0\delta^4$ term independent of $\GnV2$.
+
+The local source of \eqC{27}/\eqC{44} therefore remains T28/T29's: the arbitrary $\Delta c$ family plus the 4-point $2H^4a^2\delta^4$. The hidden
+terms only shift the arbitrary constant: $(4\pi)^2\Delta c_3+2+h_3+c_{\rm kin}+c_{\rm cross}$ of T31~(5), with $h_3=\frac{161}{60}$ now computed
+directly. The corrected (44$'$) of T29 is unchanged.
+
+\subsection{Verdict}
+\label{G09:verdict}
+
+\begin{resultbox}[G09: passed with the ledger baseline]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The localization of the papers is consistent when the nonlocal tables are read as distributions. Their contact terms are not in the
+  local tables, so there is no double counting.
+\item For every corrected representation pair the explicit local part plus the table contact terms is representation independent,
+  structure by structure: A V5/V5b, VI R/canonical, X R3/canonical and R2/R3. This is tested against three independent earlier
+  computations (T11, T25, T31) and holds exactly.
+\item A's complete CC--CC 3-point local kernel is $\frac16\GnV2+\frac13\GnS3-\frac29\GnS4$ (B/C sign, $i\kap^2/16\pi^2$). It is of counterterm form,
+  which confirms T11 with values.
+\item No hidden term is of non-counterterm form after pairing. No $\ln(aa')\delta^4$ term exists, and no independent $H^3a\partial_0\delta^4$ term. Nothing new enters
+  \eqC{27}/\eqC{44}.
+\item Printed: no double counting. The canonical parts are of counterterm form. The non-counterterm contact terms of printed B Table~VI (row~11; the $\ln(aa')$
+  entries) are consequences of T24-4 and T15-4. No ledger entry is overturned.
+\end{itemize}
+\end{resultbox}
+
+\noindent\textbf{Limits.}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Contact contents of single rows with $\frac{\ln x}x$, $\ln x$ or $\nabla^2$ are prescription dependent. Only null combinations and the
+  $\square^k$-on-$\frac1x$ parts are canonical, and only these are used for conclusions.
+\item For \PA, the independent checks of the absolute values are the $\GnS3$ parts (T31); the $\GnV2$ and $\GnS4$ parts are checked through the
+  booking difference (T11) and through the validated engine.
+\item The $D$-dimensional row identities of \PA\ are covered by an analytic-continuation argument, not recomputed. The kinetic inner-$\delta$
+  correction (T16-14) and the slot treatment ((L) versus Box-first, T23~(2)) are taken from the ledger.
+\item The KW07 analogue (prior limitation~3) was not recomputed, although the engine applies to it unchanged.
+\item The checks are exact symbolic computations at $D=4$.
+\end{itemize}

@@ -1,0 +1,19 @@
+PASS  (1) the flat representation equals 1/s^2, 1/s^3, 1/s^4 at x != x'
+PASS  (1) Lam(0.7) at mu = 0.9: quadrature -1.07644359065126 = closed form
+   kinetic: R = -9/(a - 1)**2;   cross: R = 2*(3*a**2 - 10*a + 4)/(3*(a - 1)**4)
+PASS  (1) exactly, for all a: R_kin = -9/(a-1)^2, R_cross = 2(3a^2-10a+4)/(3(a-1)^4); mu drops out
+   large a: R_nl = -7/a**2 - 50/(3*a**3) + O(a^-4)
+PASS  (1) flat representation: no a ln a, a, ln a or constant term; the corrected nonlocal source falls like -7/a^2
+PASS  (1) its response u~1 = -7/(2a^2) + ... falls too; u_CC = u~/a keeps redshifting like the tree mode 1/a
+   c1: a^2 Box^2 + 2H^2 a^2 Box + 4H a d_0 Box   : a^-2 O u~0 / u~0 = 8*H**2*k**2/a**2
+   c2: H^2 d^2 (flat)                            : a^-2 O u~0 / u~0 = 0
+   c3 and 4-point: H^4 a^2                       : a^-2 O u~0 / u~0 = H**4
+   c4: H^2 nabla^2                               : a^-2 O u~0 / u~0 = -H**2*k**2/a**2
+PASS  (2) only the mass structure H^4 a^2 delta^4 gives a non-falling (constant) source
+PASS  (2) with the audit's total s0 = (4pi)^2 c3 + 2/3 (an input here): u_CC -> (2k)^-1/2 [1/a + (G H^2/pi) (16 pi^2 c3 + 2/3) ln(a)/a]; it vanishes for c3 = -1/(24 pi^2) (no induced mass)
+PASS  (2) u~ = a^(nu - 1/2), nu = sqrt(1/4 + kappa^2 H^2 C): the ln a is the first term of a power law (mass shift)
+   printed source R = a [(-1201/40) ln a + 42827/240]
+   u~1 = -1201*a*log(a)/160 + 50033*a/960 (C's rules),  -1201*a*log(a)/80 + 13409*a/120 (derived operator)
+PASS  (3) in units kappa^2 H^2/pi^2 this is the bracket of C (56) [-3603/(2^9 15) a ln a + 50033/(2^10 15) a] (C prints the opposite overall sign, T32-1)
+PASS  (3) printed tables: u~1 grows like a ln a with either operator, so u_CC = u~/a would not redshift; the corrected source has no such term (part 1)
+ALL CHECKS PASS

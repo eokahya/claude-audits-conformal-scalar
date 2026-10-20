@@ -1,0 +1,6 @@
+E figure: exact solutions at k = H a(eta_i), a0 = 1.25 (eta0 = -0.8), memory from a = 1
+   zero bare counterterm  dh = -0.6667 S_tot = 0.6667  max |F_GMPW - F_audit| = 2.83e-19;  F(N = 30) = (-3.0945515 - 59.701043j);  F(N = 60) = (16.905449 - 59.701043j)
+   no induced mass        dh = 0.0    S_tot = 0.0     max |F_GMPW - F_audit| = 2.83e-19;  F(N = 30) = (-22.145642 - 60.19833j);  F(N = 60) = (-22.145642 - 60.19833j)
+   opposite sign          dh = 0.6667 S_tot = -0.6667  max |F_GMPW - F_audit| = 2.83e-19;  F(N = 30) = (-41.196733 - 60.695618j);  F(N = 60) = (-61.196733 - 60.695618j)
+   late-time constant for delta_fin = 0 (k = H, a0 = 1.25): C = (-22.1456 - 60.1983j)  (check_E2 component constants sum to -22.146 - 60.198i)
+   wrote mode_evolution.png and mode_evolution.pdf

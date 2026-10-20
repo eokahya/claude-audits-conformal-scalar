@@ -1,0 +1,12 @@
+A (94)   vertex vector (S1..S6) = [1, 0, 0, 0, 0, 0]
+A (95)   vertex vector (S1..S6) = [0, 1, 0, 0, 0, 0]
+A (96)   vertex vector (S1..S6) = [0, 0, 1, 0, 0, 0]
+A (103)  vertex vector (S1..S6) = [0, 0, 0, 1, 0, 0]
+B (132)  vertex vector (S1..S6) = [1, D - 2, 0, 0, 2*D - 4, 0]
+B (133)  vertex vector (S1..S6) = [0, 1, 0, 0, 0, 0]
+B (134)  vertex vector (S1..S6) = [0, 0, 1, 0, 0, 0]
+B (136)  vertex vector (S1..S6) = [0, 0, 0, 1, 0, 0]
+A (119) braces: [16*D - 32, -8*(D - 4)*(D - 2)**2, -D**2*(D - 2)**2, D*(16*D - 32), 32*(D - 2)**2, -8*(D - 2)**4]
+B (151) braces: [-D/(D**2 - 3*D + 2), D*(D - 4)/(2*D - 2), 1, D/(D - 1), -2*D/(D - 1), -D*(D - 2)/(D - 1)]
+B (158) braces: [0, 16*D - 16, 4*D*(D - 2)*(D - 1), 0, 0, (D - 1)*(16*D - 32)]
+B Table III/V alpha (S3, S4): {'S3': -D**3*(D - 2)/(16*D - 16), 'S4': D/(D - 1)} | B Tables VII/VIII beta1 (S3, S2): {'S3': -8*D*(D - 1), 'S2': -32/(D - 2)}
