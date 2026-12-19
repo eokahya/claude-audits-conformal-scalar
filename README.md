@@ -9,6 +9,8 @@ blocks hold up. The claimed late-time growth of a conformally coupled scalar dur
 [![notes: PDF](https://img.shields.io/badge/notes-PDF-red.svg)](notes/notes.pdf)
 [![findings: 158](https://img.shields.io/badge/findings-158-orange.svg)](docs/12-complete-list-of-findings.md)
 
+**Interactive guide** · [English](https://eokahya.github.io/projects/conformal-scalar/) · [Türkçe](https://eokahya.github.io/tr/projeler/konformal-skaler/)
+
 > **The paper** describing this audit is in preparation. It will be linked here once it is on arXiv. Until then, the
 > [derivation notes](notes/notes.pdf) and the [complete list of findings](docs/12-complete-list-of-findings.md) are the
 > reference.
